@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { cellFormatOf } from '@sittir/common/engine';
+import { cellFormatOf, wordOf } from '@sittir/common/engine';
+import { builtRecordOf } from '@sittir/common/utils';
+import { Arena } from '../../common/src/built-arena.ts';
+import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
 
@@ -29,6 +32,18 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
 		const longer = root.$with.statements(...read, rs.build.expressionStatement.terminated(rs.build.identifier('tail')));
 		expect(rs.render(longer).toString()).toBe(`${textOf(items)}tail;\n`);
+	});
+
+	it.each([LONG_RUN_WORDS, CHUNK_WORDS - 1, CHUNK_WORDS, 3 * CHUNK_WORDS + 1])('built of %i items is whole in the copy an edit of its holder makes, which a later update of the original leaves alone', async (items) => {
+		const { build, render } = await engine;
+		const call = (name: string) => build.expressionStatement.terminated(build.callExpression({ function: build.identifier(name), arguments: build.arguments(build.identifier('x')) }));
+		const fn = build.functionItem({ name: 'f', parameters: [], body: build.block({ statements: Array.from({ length: items }, (_, at) => call(`g${at}`)) }) });
+		const copy = fn.$with.name(build.identifier('h'));
+		const text = `fn h() {\n${Array.from({ length: items }, (_, at) => `    g${at}(x);\n`).join('')}}`;
+		expect(render(copy).toString()).toBe(text);
+		fn.$update((draft: any) => void draft.body.statements.splice(1, items - 2));
+		expect(render(fn).toString()).toBe(`fn f() {\n    g0(x);\n    g${items - 1}(x);\n}`);
+		expect(render(copy).toString()).toBe(text);
 	});
 
 	it.each([CHUNK_WORDS - 1, CHUNK_WORDS, 3 * CHUNK_WORDS + 1])('parsed of %i items, renders, reads back every item, and is built over and edited', async (items) => {
@@ -137,13 +152,112 @@ describe('a long run, in arena storage', () => {
 		expect(memory(rs)).toBeGreaterThan(before);
 	});
 
+	const EIGHT = [1, 800, 1600, 2400, 3200, 4000, 4800, 6399];
+	const addressOf = (node: object): number => arenaRefOf(node)!.at!;
+	const runOf = (node: any): number => {
+		const { arena, at } = arenaRefOf(node)!;
+		const [word] = arena.placesOf(node.$type).find((place): place is readonly [number, boolean, string] => typeof place[0] === 'number' && place[1] === true)!;
+		return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
+	};
+	const updated = (root: any, inOne: boolean, change: (draft: any, build: any, n: number) => void): void => {
+		if (inOne) root.$update((draft: any, build: any) => EIGHT.forEach((n) => change(draft, build, n)));
+		else for (const n of EIGHT) root.$update((draft: any, build: any) => change(draft, build, n));
+	};
+	const WAYS = [['eight updates', false], ['one update', true]] as const;
+
+	const eightUpdates = async (inOne: boolean): Promise<{ runs: number[]; roots: number[]; kept: number; line: string }> => {
+		using rs = await opened();
+		const b = rs.build;
+		const root = b.sourceFile({ statements: Array.from({ length: 6400 }, (_, n) => b.expressionStatement.terminated(b.identifier(`x${n}`))) });
+		const items = (): unknown[] => root.statements().map((item: object) => builtRecordOf(item, arenaRefOf(root)!.arena));
+		const [run, before, at] = [runOf(root), items(), addressOf(root)];
+		updated(root, inOne, (draft, build, n) => void (draft.statements[n] = build.expressionStatement.terminated(build.identifier(`y${n}`))));
+		const after = items();
+		return { runs: [run, runOf(root)], roots: [at, addressOf(root)], kept: after.filter((item, n) => item === before[n]).length, line: String(rs.render(root)).split('\n')[800]! };
+	};
+
+	it.each(WAYS)('a list of 6,400 items keeps its other 6,392 items through %s', async (_, inOne) => {
+		const { kept, line } = await eightUpdates(inOne);
+		expect([kept, line]).toEqual([6392, 'y800;']);
+	});
+
+	it.each(WAYS)('a list of 6,400 items keeps its run through %s in place', async (_, inOne) => {
+		const { runs, roots } = await eightUpdates(inOne);
+		expect([runs[1], roots[1]]).toEqual([runs[0], roots[0]]);
+	});
+
+	it.each(WAYS)("a list of 6,400 items keeps its run and every item through %s of an item's child", async (_, inOne) => {
+		using rs = await opened();
+		const b = rs.build;
+		const call = (build: any, name: string): any => build.callExpression({ function: build.identifier(name), arguments: build.arguments() });
+		const root = b.sourceFile({ statements: Array.from({ length: 6400 }, (_, n) => b.expressionStatement.terminated(call(b, `f${n}`))) });
+		const holders = (): number[] => root.statements().flatMap((item: any) => [addressOf(item), addressOf(item.content())]);
+		const children = (): number[] => root.statements().map((item: any) => addressOf(item.content().expression()));
+		const [run, at, items, before] = [runOf(root), addressOf(root), holders(), children()];
+		updated(root, inOne, (draft, build, n) => void (draft.statements[n].content.expression = call(build, `g${n}`)));
+		const after = children();
+		expect([runOf(root), addressOf(root)]).toEqual([run, at]);
+		expect(holders()).toEqual(items);
+		expect(after.filter((child, n) => child === before[n]).length).toBe(6392);
+		expect(String(rs.render(root)).split('\n')[800]).toBe('g800();');
+	});
+
+	it.each(WAYS)('a list of 6,400 items inside lists keeps every run and item through %s of inner items', async (_, inOne) => {
+		using rs = await opened();
+		const b = rs.build;
+		const call = (build: any, name: string): any => build.expressionStatement.terminated(build.callExpression({ function: build.identifier(name), arguments: build.arguments() }));
+		const root = b.sourceFile({ statements: Array.from({ length: 80 }, (_, f) => b.functionItem({ name: b.identifier(`f${f}`), parameters: [], body: b.block({ statements: Array.from({ length: 80 }, (_, s) => call(b, `g${f}_${s}`)) }) })) });
+		type Shape = readonly [fn: number, body: number, run: number, items: readonly number[]];
+		const shape = (): readonly Shape[] => root.statements().map((fn: any): Shape => [addressOf(fn), addressOf(fn.body()), runOf(fn.body()), fn.body().statements().map(addressOf)]);
+		const [run, at, before] = [runOf(root), addressOf(root), shape()];
+		const site = (n: number): readonly [number, number] => [EIGHT.indexOf(n) * 10 + 3, EIGHT.indexOf(n) * 9 + 5];
+		updated(root, inOne, (draft, build, n) => void (draft.statements[site(n)[0]].body.statements[site(n)[1]] = call(build, `h${n}`)));
+		const after = shape();
+		expect([runOf(root), addressOf(root)]).toEqual([run, at]);
+		expect(after.map(([fn, body, inner]) => [fn, body, inner])).toEqual(before.map(([fn, body, inner]) => [fn, body, inner]));
+		const changed = after.flatMap(([, , , items], f) => items.flatMap((item, s) => (item === before[f]![3][s] ? [] : [[f, s]])));
+		expect(changed).toEqual(EIGHT.map(site));
+		expect(String(rs.render(root.statements()[3].body().statements()[5]))).toBe('h1();');
+	});
+
+	it.each(WAYS)('a list of 6,400 items whose items change only in place writes no run through %s, and one for an item it replaces', async (_, inOne) => {
+		using rs = await opened();
+		const b = rs.build;
+		const root = b.sourceFile({ statements: Array.from({ length: 6400 }, (_, n) => b.functionItem({ name: b.identifier(`f${n}`), parameters: [], body: b.block() })) });
+		const runs = vi.spyOn(Arena.prototype, 'run');
+		try {
+			updated(root, inOne, (draft, _, n) => void (draft.statements[n].name = `g${n}`));
+			const renamed = runs.mock.calls.filter(([cells]) => cells > 1).length;
+			updated(root, inOne, (draft, build, n) => void (draft.statements[n] = build.functionItem({ name: `h${n}`, parameters: [], body: build.block() })));
+			expect([renamed, runs.mock.calls.filter(([cells]) => cells > 1).length]).toEqual([0, inOne ? 1 : 8]);
+		} finally {
+			runs.mockRestore();
+		}
+		expect(root.statements().map((fn: any) => fn.name().$text()).filter((name: string) => name.startsWith('h'))).toEqual(EIGHT.map((n) => `h${n}`));
+	});
+
+	it.each(WAYS)("a list of 6,400 items keeps its run, every item and every other text through %s of a leaf's text", async (_, inOne) => {
+		using rs = await opened();
+		const b = rs.build;
+		const root = b.sourceFile({ statements: Array.from({ length: 6400 }, (_, n) => b.functionItem({ name: b.identifier(`f${n}`), parameters: [], body: b.block() })) });
+		const texts = (): number[] => root.statements().map((fn: any) => arenaRefOf(fn.name())!.text!.at);
+		const [run, at, items, before] = [runOf(root), addressOf(root), root.statements().map(addressOf), texts()];
+		updated(root, inOne, (draft, _, n) => void (draft.statements[n].name = `g${n}`));
+		const after = texts();
+		expect([runOf(root), addressOf(root)]).toEqual([run, at]);
+		expect(root.statements().map(addressOf)).toEqual(items);
+		expect(after.filter((text, n) => text === before[n]).length).toBe(6392);
+		expect(String(rs.render(root.statements()[800]))).toBe('fn g800() {}');
+	});
+
 	it("a long run's chunk is freed with its last holder", async () => {
 		using rs = await opened();
 		const root = rs.parse(functions(ITEMS));
 		const read = [...root.statements()];
 		const kept = freshChunk(rs, root);
+		rs.release(root.$with.statements(...read));
 		const before = memory(rs);
-		const holder = root.$with.statements(...read);
+		const holder = root.$with.statements(...read.reverse());
 		expect(memory(rs)).toBeGreaterThan(before);
 		rs.release(holder);
 		expect(memory(rs)).toBe(before);

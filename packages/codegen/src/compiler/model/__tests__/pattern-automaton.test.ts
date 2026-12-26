@@ -5,7 +5,7 @@ import { allGrammars, grammarPackage, sittirDirOf } from '../../../grammars.ts';
 import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { anchoredLeafRegex } from '../leaf-pattern.ts';
-import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, uniqueShortestAccepted } from '../pattern-automaton.ts';
+import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, breaksStandAlone, carriageReturnsOf, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, uniqueShortestAccepted } from '../pattern-automaton.ts';
 import { CharSet, shortestAccepted, type PatternDfa } from '@sittir/model/pattern-automaton';
 import { lineTerminated, lineTerminatedKinds, triviaKinds } from '../trivia.ts';
 import { storageNodeOf } from '../node-map.ts';
@@ -143,7 +143,7 @@ describe('pattern automaton', () => {
 				trivia: ['line_comment'],
 				other: ['doc_comment', 'line_comment_doc_inner', 'line_comment_doc_outer', 'line_comment_extra_slashes', 'line_comment_regular']
 			},
-			typescript: { trivia: ['comment_line'], other: ['hash_bang_line'] },
+			typescript: { trivia: ['comment_line', 'html_comment'], other: ['hash_bang_line'] },
 			python: { trivia: ['comment'], other: [] },
 			regex: { trivia: [], other: [] },
 			scm: { trivia: ['comment'], other: [] }
@@ -160,7 +160,7 @@ describe('pattern automaton', () => {
 	it('flags only the outermost kind of each line-ending chain, trivia or not', async () => {
 		const expected: Record<string, string[]> = {
 			rust: ['line_comment'],
-			typescript: ['comment_line', 'hash_bang_line'],
+			typescript: ['comment_line', 'hash_bang_line', 'html_comment'],
 			python: ['comment'],
 			regex: [],
 			scm: ['comment']
@@ -192,6 +192,35 @@ describe('endsWithLineBreak and requiresNonSpace', () => {
 		expect(requiresNonSpace(dfa('[ \\t]*'), whitespace)).toBe(false);
 		expect(requiresNonSpace(dfa('\\u00a0'), whitespace)).toBe(true);
 		expect(requiresNonSpace(dfa('\\u00a0'), whitespace.union(CharSet.chars('\u00a0')))).toBe(false);
+	});
+});
+
+describe('breaksStandAlone', () => {
+	const standAlone = (pattern: string): boolean => breaksStandAlone(patternDfa(pattern)!, CharSet.chars('\r\n'));
+
+	it('is true when each text is line breaks or holds none, and some text is line breaks', () => {
+		expect(['\\n+', '(?:\\n+)|;|\\0', '\\r?\\n', '[^x]'].map(standAlone)).toEqual([true, true, true, true]);
+	});
+
+	it('is false when a text holds a line break beside another character, or no text holds one', () => {
+		expect(['[^x]+', '\\\\\\r?\\n', '\\n*;', ';', '.*\\n?'].map(standAlone)).toEqual([false, false, false, false, false]);
+	});
+});
+
+describe('carriageReturnsOf', () => {
+	const returnsOf = (pattern: string) => carriageReturnsOf(patternDfa(pattern)!);
+
+	it('is swallowed where a text that could end takes it and takes no line feed', () => {
+		for (const pattern of ['//[^\\n]*', '#.*', '[^"\\\\\\n]+']) expect(returnsOf(pattern), pattern).toEqual({ swallowed: true, held: false });
+	});
+
+	it('is held where the text takes a line feed there too', () => {
+		expect(returnsOf('\\\\[^xu]')).toEqual({ swallowed: false, held: true });
+		expect(returnsOf('\\S([^/\\n]|\\/[^*]|\\\\\\r?\\n)*')).toEqual({ swallowed: true, held: true });
+	});
+
+	it('is neither where a text never stops between the two, or a text that could not end takes it', () => {
+		for (const pattern of ['[^"\\\\]+', '//[^\\r\\n]*', '\\\\\\r?\\n', '\\\\.']) expect(returnsOf(pattern), pattern).toEqual({ swallowed: false, held: false });
 	});
 });
 

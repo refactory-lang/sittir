@@ -2,9 +2,9 @@ import { FromEmitter, type CoerceEmitDraft } from '../from.ts';
 import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
-import type { PropertyName, TypeExpression } from '../inputs/type-expression.ts';
+import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import type { InterfaceItem, NamespaceMember, TypesEmitInput, TypesItem } from '../inputs/types.ts';
-import { signatureTypes } from '../type-references.ts';
+import { signatureTypes, typeParameterTypes } from '../type-references.ts';
 import { builderNamespaceFiles } from '../overlays/builder-namespace.ts';
 import { collectPolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { verbatimValueTexts } from '../value-expression.ts';
@@ -37,6 +37,8 @@ const FACTORY_TEXT_SITES = new Set<string>([...SETTER_AND_LIST_TEXT_SITES, ...SU
 const isBlankArmRead = (type: TypeExpression): boolean =>
 	type.kind === 'unionType' && type.members.length === 2 && type.members[0]!.kind === 'verbatimType' && type.members[1]!.kind === 'predefinedType' && type.members[1]!.name === 'undefined';
 
+const typesOf = ({ type, write }: PropertySignature): readonly TypeExpression[] => (write === undefined ? [type] : [type, write]);
+
 function locations(type: TypeExpression, top: string, context: string): string[] {
 	switch (type.kind) {
 		case 'verbatimType':
@@ -47,7 +49,7 @@ function locations(type: TypeExpression, top: string, context: string): string[]
 		case 'intersectionType':
 			return type.members.flatMap((member) => locations(member, top, context));
 		case 'objectType':
-			return type.members.flatMap((member) => locations(member.type, top, context));
+			return type.members.flatMap(typesOf).flatMap((member) => locations(member, top, context));
 		case 'tupleType':
 			return type.elements.flatMap((element) => locations(element, top, context));
 		case 'arrayType':
@@ -82,17 +84,16 @@ const namingAccessor = (site: string, name: PropertyName): string =>
 function verbatimSites(items: readonly (TypesItem | NamespaceMember)[], depth = 0): string[] {
 	const at = depth === 0 ? '' : `[${depth}]`;
 	return items.flatMap((item) => {
+		const constraints = item.kind === 'interface' || item.kind === 'typeAlias' ? typeParameterTypes(item.typeParameters).flatMap((type) => locations(type, `constraint of ${item.name}`, 'alias')) : [];
 		if (item.kind === 'interface')
 			return [
-				...item.members.flatMap((member) => locations(member.type, typeof member.name === 'string' ? topOf(member.name, item) : `accessor of ${item.name}`, 'member').map((site) => namingAccessor(site, member.name))),
+				...constraints,
+				...item.members.flatMap((member) => typesOf(member).flatMap((type) => locations(type, typeof member.name === 'string' ? topOf(member.name, item) : `accessor of ${item.name}`, 'member')).map((site) => namingAccessor(site, member.name))),
 				...(item.extends ?? []).flatMap((type) => locations(type, `extends${at} ${item.name}`, 'alias')),
 				...((item.verbatimMembers ?? []).length > 0 ? [`member text${at} of ${item.name}`] : [])
 			];
 		if (item.kind === 'typeAlias')
-			return [
-				...locations(item.type, depth === 0 ? `alias ${item.name}` : `namespace${at} ${item.name}`, 'alias'),
-				...(item.typeParameters ?? []).flatMap((parameter) => (parameter.constraint === undefined ? [] : locations(parameter.constraint, `constraint of ${item.name}`, 'alias')))
-			];
+			return [...locations(item.type, depth === 0 ? `alias ${item.name}` : `namespace${at} ${item.name}`, 'alias'), ...constraints];
 		if (item.kind === 'namespace') return verbatimSites(item.members, depth + 1);
 		return [];
 	});
@@ -161,6 +162,12 @@ describe('the verbatim type walker', () => {
 		expect(verbatimSites([heritage])).toEqual(['extends Bound/BoundOf#0']);
 		const constrained: TypesItem = { kind: 'typeAlias', name: 'T', exported: true, typeParameters: [{ name: 'K', constraint: verbatimType('C') }], type: typeIdentifier('K') };
 		expect(verbatimSites([constrained])).toEqual(['constraint of T/alias']);
+		expect(verbatimSites([{ kind: 'interface', name: 'T', exported: true, typeParameters: [{ name: 'K', constraint: verbatimType('C') }], members: [] }])).toEqual(['constraint of T/alias']);
+	});
+
+	it('sees what a member takes as well as what it gives', () => {
+		const pair = { name: 'x', type: typeIdentifier('A'), write: verbatimType('B') };
+		expect(verbatimSites([{ kind: 'interface', name: 'Slots', exported: true, members: [pair, { name: 'nested', type: objectType([pair]) }] }])).toEqual(['accessor of Slots/member', 'accessor of Slots/member']);
 	});
 
 	it('allows an accessor only as the blank arm read, and refuses any other verbatim function return', () => {
@@ -232,7 +239,7 @@ function coercerLeaves(input: Pick<CoerceEmitDraft, 'items'>): [writer: string, 
 	return input.items.flatMap((item): [string, number][] => (item.kind === 'function' ? [[item.writer, [...item.overloads, item.implementation].flatMap(signatureTypes).flatMap(verbatimTypeTexts).length]] : []));
 }
 
-const COERCER_VERBATIM_LEAVES = { branch: 0, keyword: 0, 'leaf text': 0, optioned: 0, 'rest param': 0 };
+const COERCER_VERBATIM_LEAVES = { branch: 0, keyword: 0, 'leaf text': 0, optioned: 0, 'rest param': 0, 'slot resolver': 0 };
 
 describe('the coercer module input', async () => {
 	const inputs = await Promise.all(

@@ -45,7 +45,7 @@ Read this when a task touches generated packages, node data or the public API. W
 - **`$type` is the kind id** (`TSKindId`), a number. Code compares ids, never names.
 - **Two storages, one surface.** `nodeStorage: 'arena'`, the default, reads a parsed node as a view over its record and builds immutable records in the engine's arena. `'object'` keeps plain objects.
 - **In object storage** a node with slots is `{ $type, _<slot>…, $_layout? }`, with the slot's name as the grammar spells it, and a text leaf is `{ $type, $text, $_layout? }`. `$_layout` holds the place a read node came from and the trivia it owns. Keys that start with `$_` are the engine's own.
-- **Where a node came from** is a stamp under a symbol (`sourceOf`): read from a parse, or made by a builder. A `$with` rebuild counts as made.
+- **Nothing says who made a node.** An untouched parsed node holds its tree, which is what a read or a print of it needs; a builder's node and a changed copy hold their own values and name no other node.
 
 ## How data flows
 

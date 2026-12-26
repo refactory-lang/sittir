@@ -276,8 +276,8 @@ export function wholeHops(chain: WrapperChain, nodeMap: NodeMap, from = 0): read
 	return chain.storage.flatMap((_, hop) => (hop > from && (list < 0 || hop <= list) ? [hop] : []));
 }
 
-export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, factoryScope = '', holderOptional = false, from = 0, given: (value: string, items: boolean) => string = (value) => value): string {
-	const builder = (kind: string): string => `${factoryScope}${nodeMap.nodes.get(kind)!.rawFactoryName}`;
+export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, holderOptional = false, from = 0, given: (value: string, items: boolean) => string = (value) => value): string {
+	const builder = (kind: string): string => nodeMap.nodes.get(kind)!.rawFactoryName!;
 	const kindId = (hop: number): string => `TSKindId.${nodeMap.nodes.get(chain.storage[hop]!)!.typeName}`;
 	const rest = chain.storage.some((_, hop) => hop >= from && isListHop(nodeMap, chain, hop));
 	const givenWhole = new Set(wholeHops(chain, nodeMap, from));

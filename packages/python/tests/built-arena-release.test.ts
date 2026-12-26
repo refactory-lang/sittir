@@ -20,7 +20,9 @@ function keyword(engine: Engine<PythonAPI>) {
 it('a comment written through a placed leaf is its holder\'s, which frees it', async () => {
 	const { engine, memory } = await engineWithMemory();
 	const { holder, leaf } = keyword(engine);
-	leaf.$trivia.trailing(engine.build.comment('# c'));
+	leaf.$update((draft) => {
+		draft.$trivia.with({ trailing: [engine.build.comment('# c')] });
+	});
 	expect(memory().live).toBeGreaterThan(0);
 	engine.release(holder);
 	expect(memory().live).toBe(0);
@@ -32,7 +34,9 @@ it('a leaf literal placed again after its first holder is released takes sides t
 	const old = engine.build.keywordArgument({ parameter: name, value: engine.build.identifier('y') });
 	engine.release(old);
 	const current = engine.build.keywordArgument({ parameter: name, value: engine.build.identifier('y') });
-	current.parameter().$trivia.trailing(engine.build.comment('# c'));
+	current.parameter().$update((draft) => {
+		draft.$trivia.with({ trailing: [engine.build.comment('# c')] });
+	});
 	engine.release(current);
 	expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 });
@@ -45,11 +49,18 @@ it.each([
 	for (let n = 0; n < 128; n++) {
 		const { holder, leaf } = keyword(engine);
 		const old = engine.build.comment('# old');
-		leaf.$trivia[oldSide](old);
+		leaf.$update((draft) => {
+			draft.$trivia.with({ [oldSide]: [old] });
+		});
+		const written = holder.parameter();
 		engine.release(holder);
 		expect(engine.diagnostics.arenaMemory?.()?.live).toBe(0);
 		const fresh = engine.build.comment('# fresh');
-		expect(() => leaf.$trivia[newSide](fresh)).toThrow('was released');
+		expect(() =>
+			written.$update((draft) => {
+				draft.$trivia.with({ [newSide]: [fresh] });
+			})
+		).toThrow('was released');
 		expect(engine.render(fresh).toString()).toContain('fresh');
 		engine.release(fresh);
 		engine.release(old);

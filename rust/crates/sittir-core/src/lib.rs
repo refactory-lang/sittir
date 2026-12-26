@@ -11,6 +11,7 @@
 
 pub mod boundary;
 pub mod break_output;
+pub mod byte_facts;
 pub mod classify;
 pub mod codec;
 pub mod delimiters;
@@ -42,6 +43,7 @@ pub mod arena;
 pub mod record;
 pub mod render;
 pub mod slot;
+mod slot_routes;
 pub mod spacing;
 pub mod stack;
 pub mod trivia;
@@ -105,7 +107,7 @@ macro_rules! records_codec {
     ($($items:tt)*) => {};
 }
 
-pub use verbatim::VerbatimNode;
+pub use verbatim::{ErrorNode, VerbatimNode};
 pub use error_read::ErrorRead;
 // Flat re-export for the typed render sink: the sink a render writes into,
 // the trait a rendered value implements against it, and the one-writer

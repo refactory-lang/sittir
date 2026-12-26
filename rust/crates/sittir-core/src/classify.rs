@@ -32,6 +32,19 @@ pub fn classify_kind(kind: LayoutKinds, allowed: &[KindId], table: &WhitespaceTa
     classify(kind.rank(), |arm| table.gap_of(arm) == Some(kind), allowed, table)
 }
 
+/// The gap kind of the whitespace `ws`, for a stamp to hold in its place: one
+/// tab is its own kind, any other run is one by how many lines it breaks
+/// (`GeometryGap::kind`). It resolves to the arm `ws` itself does
+/// (`classify_kind`). Text that is not whitespace has none.
+#[must_use]
+pub(crate) fn whitespace_kind(ws: &[u8]) -> Option<LayoutKinds> {
+    if ws == b"\t" {
+        return Some(LayoutKinds::TAB);
+    }
+    let breaks = crate::line_endings::logical_breaks(ws);
+    crate::utf8::chars(ws).all(char::is_whitespace).then(|| GeometryGap { breaks: crate::types::narrow(breaks), spaces: crate::types::narrow(ws.len()) }.kind())
+}
+
 /// The admitted arm `spells` holds, else the one of seam rank `want`, else
 /// the widest admitted arm below it; depth arms never classify.
 fn classify(want: SeamRank, spells: impl Fn(KindId) -> bool, allowed: &[KindId], table: &WhitespaceTable) -> Option<KindId> {
@@ -54,23 +67,7 @@ fn classify(want: SeamRank, spells: impl Fn(KindId) -> bool, allowed: &[KindId],
         .map(|&(arm, _)| arm)
 }
 
-/// The whitespace two spans in one frame imply for the gap between them, `a`
-/// before `b`: the columns between them when `b` starts on `a`'s last row,
-/// else a break per row crossed and `b`'s column as its indentation. What
-/// geometry cannot give (tabs, trailing spaces, line endings) is left to the
-/// options. Columns count bytes, as a point's do.
-#[must_use]
-pub fn geometry_gap(a: &crate::points::PointSpan, b: &crate::points::PointSpan) -> GeometryGap {
-    let last = a.last_row();
-    if b.start.row == last {
-        let from = if a.end.row == last { a.end.column } else { 0 };
-        GeometryGap { breaks: 0, spaces: b.start.column.saturating_sub(from) }
-    } else {
-        GeometryGap { breaks: b.start.row.saturating_sub(last), spaces: b.start.column }
-    }
-}
-
-/// A gap as geometry implies it: `breaks` line breaks, then `spaces` spaces.
+/// A run of whitespace by its counts: `breaks` line breaks and `spaces` other bytes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GeometryGap {
     pub breaks: u32,

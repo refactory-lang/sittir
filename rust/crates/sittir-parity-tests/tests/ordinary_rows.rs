@@ -1,16 +1,15 @@
 //! A parsed record keeps a row only for a node its cells cannot state. A
 //! record that holds an error, a missing node, a trivia row or a row inside a
-//! row keeps every row, as an extra and an `ERROR` and every record under one
-//! do. In any other record a
+//! row keeps every row, as an extra and every record under one do; an
+//! `ERROR` has none. In any other record a
 //! leaf a cell names has no row: its kind and span are its `TextRef`'s, its
-//! field and named flag its slot's, and whether it abuts the next token its
-//! span's in the source (`NodeFacts::abuts_next_in`), except where those
-//! differ from the leaf's facts, as an aliased leaf's grammar kind, which its
-//! `TextRef` does not hold. What the navigation readers answer is
+//! field its slot's, and it is named, except where those differ from the
+//! leaf's facts, as an aliased leaf's grammar kind, which its `TextRef` does
+//! not hold. What the navigation readers answer is
 //! `navigation_parity`'s.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::side::{NodeFacts, RunEntry, SideRecord};
+use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::site::CellSite;
 use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, RecordCells, RecordGrammar};
 use sittir_core::engine::Engine;
@@ -40,7 +39,7 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
             let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
             let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {kind:?}, a kind with no record shape"));
             let side = side_of(arena, holder);
-            let mut keeps_every_row = kind == KindId::ERROR || side.held_by_error || side.node.is_some_and(|facts| facts.extra || facts.holds_error);
+            let mut keeps_every_row = kind == KindId::ERROR || side.node.is_some_and(|facts| facts.extra || facts.holds_error);
             let mut above = side.parent;
             while let Some(parent) = above.filter(|_| !keeps_every_row) {
                 let up = side_of(arena, parent);
@@ -73,7 +72,7 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
             for (facts, span, site) in rows {
                 let Some(cell) = site.and_then(|site| shape.cells.iter().find(|cell| cell.word == site.word)) else { continue };
                 let stamped = facts.stamped_kind();
-                if facts.alias.is_none() && facts.field == cell.field && facts.named == cell.shows_named(stamped, G::named_kind) && facts.abuts_next == NodeFacts::abuts_next_in(source.as_bytes(), span, stamped, G::WHITESPACE) {
+                if facts.alias.is_none() && facts.field == cell.field && facts.named {
                     found.push(format!("{name}: a record of {} keeps the row of the {} {} in its {} at {}..{}, {}", G::kind_name(kind), G::kind_name(stamped), &source[span.range()], cell.key, span.start, span.end, at(source)));
                 }
             }

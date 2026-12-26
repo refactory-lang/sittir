@@ -581,7 +581,7 @@ The node's kind id (`TSKindId`); a reader resolves it to a kind name through the
 
 ### `packages/tools/src/validate/common.ts::resolveChild`
 
-One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`) and built through its kind's factory (`buildWithFactory`), which records the node it built on the caller's `_built` list, so a refused call can dispose it; a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
+One child of a node as the config takes it. A scalar passes through. Given no tree or no factory map, a child object passes through unchanged: it is the read node itself, which a builder admits. Given both, the child is hydrated (`hydrateForConfig`). A child this validator built (`builtNodes`, which `buildWithFactory` fills with each node a builder returns) is handed on as it is, as a client hands a built child to a builder: `rebuildChildren` builds a case bottom up, so a parent's reference data holds its built children, and rebuilding them from their slots would leave the first build held by nothing. Any other child is built through its kind's factory (`buildWithFactory`), which records the node it built on the caller's `_built` list, so a refused call can dispose it; a kind with no factory of its own is resolved through its single wrapped child. A builder is never handed a node it could not build: an anonymous token object, a kind with no factory and no single wrapped child, and a node nested more than 64 deep each throw, naming the kind and its slot path (`pathOf`).
 
 #### body
 
@@ -653,7 +653,7 @@ A wrapped tree as plain data with no coordinates: `materialize` resolves every a
 
 Detaching removes the hold on the tree with the coordinates, and a leaf whose slots are projected from its text keeps a text-only coordinate that a render still slices. The result is therefore given the tree of the root it was made from (`holdingTreeOf`), so it renders for as long as it is held.
 
-Each copied node keeps the source identity of the node it copies (`carryPlace`), as a live rebuild does. A copy is not sliced, but its sides and its list slots' stored layouts are still read from the source, so the validator's render follows the source layout the way an edit would, rather than falling back to canonical.
+Each copied node holds the layout of the node it copies by value (`layoutOf`): its sides, its units' sides and its list slots' stored layouts. So the validator's render follows the source layout the way an edit would, rather than falling back to canonical.
 
 ### `packages/tools/src/validate/common.ts::holdingTreeOf`
 
@@ -720,7 +720,7 @@ The config of a group element carries its seat kind as a mark that is not a key 
  */
 ```
 
-The same rule serves the `elements`, `tuple` and `flatten` shapes; the container is the config (or argument list) the shape projects, and the first and last built values are found in it past array nesting. The edge child is replaced in its container by a copy carrying the moved entries, never changed in place: a child is the cached built value of the read node, and a second projection of the same group would otherwise append the moved comment again. The group's sides are `groupSides`, entries resolved through `resolveChild`. Only its comments and `ERROR`s move: its layout runs lie at its flanks, which the list's source flank spells (`sourceFlankOf`), and moved onto a child they would spell that gap twice. `seatedTriviaEdges` is the census hook: it is empty across the five grammars' ir lanes.
+The same rule serves the `elements`, `tuple` and `flatten` shapes; the container is the config (or argument list) the shape projects, and the first and last built values are found in it past array nesting. The entries join the edge child's own by an update of that child. A leaf literal, which holds no comments until it is placed, and a value without `$update` count as no child. The group's sides are `groupSides`, entries resolved through `resolveChild`. Only its comments and `ERROR`s move: its layout runs lie at its flanks, which the list's source flank spells (`sourceFlankOf`), and moved onto a child they would spell that gap twice. `seatedTriviaEdges` is the census hook: it is empty across the five grammars' ir lanes.
 
 ### `packages/tools/src/validate/common.ts::projectArmSlot`
 
@@ -817,7 +817,7 @@ otherwise.
 
 ### `packages/tools/src/validate/common.ts::buildWithFactory`
 
-Builds `referenceData` through `factory` by the calling convention its declared shape implies; on the `ir` surface the same convention is applied to the kind's `ir` binding (or its mount route) instead. A text-shaped kind takes the source span, since external-scanner delimiters can't be rebuilt from children. Otherwise its config is read with `nodeToConfig`, which builds each child through `resolveChild`. Every node built on the way, a config child or an entry of the node's sides (`writeSides`), goes on this call's own `_built` list. When the config, the factory or the side writes refuse, those nodes and the node itself, if it was built, are disposed (`disposeBuilt`) before the refusal is rethrown, so a refused build leaves no record in an arena. When the factory returns nothing (null or undefined), nothing holds them, so they are disposed too. Any other result goes on the caller's `_built` list together with that list: attaching a side can copy it rather than take it, so a later refusal by an ancestor disposes them all, and disposing one its holder already took is a no-op. A constant kind's factory-map entry is returned as it is and recorded nowhere, because this call did not build it. A child handed in already built is not this call's to dispose.
+Builds `referenceData` through `factory` by the calling convention its declared shape implies; on the `ir` surface the same convention is applied to the kind's `ir` binding (or its mount route) instead. A text-shaped kind takes the source span, since external-scanner delimiters can't be rebuilt from children. Otherwise its config is read with `nodeToConfig`, which builds each child through `resolveChild`. Every node built on the way, a config child or an entry of the node's sides (`writeSides`), goes on this call's own `_built` list. When the config, the factory or the side writes refuse, those nodes and the node itself, if it was built, are disposed (`disposeBuilt`) before the refusal is rethrown, so a refused build leaves no record in an arena. When the factory returns nothing (null or undefined), nothing holds them, so they are disposed too. Any other result goes on the caller's `_built` list together with that list: attaching a side can copy it rather than take it, so a later refusal by an ancestor disposes them all, and disposing one its holder already took is a no-op. A result that is an object is also remembered as built here (`builtNodes`), so wherever it turns up as reference data, `resolveChild` hands it on as it is. A constant kind's factory-map entry is returned as it is and recorded nowhere, because this call did not build it. A child handed in already built is not this call's to dispose.
 
 #### body
 
@@ -845,7 +845,7 @@ A read node's sides as the lanes build them: from its tree's table while it hold
 
 ### `packages/tools/src/validate/common.ts::writeSides`
 
-A factory rebuilds a node from its config alone, and trivia is not config, so the lanes copy a read node's sides onto the value built from it. It is a copy, not an edit: the sides are written where the built value holds them (`writeTrivia`: an object node's data, a built record's arena table), and none of the trivia writers' refusals apply (a parsed typescript block holds its zero-width automatic semicolon as a stored child, which a built block renders with width). A node read from a tree takes its sides from the tree's table (`tableSides`); a detached copy carries its sides as data, each entry resolved as a child: `rebuildChildren` takes them from the table, and the factory-source emitter seats them from the read. Each entry it builds goes on the `_built` list of the build it serves (`buildWithFactory`), so when a later entry is refused, the earlier ones are disposed with the node.
+A factory rebuilds a node from its config alone, and trivia is not config, so the lanes copy a read node's sides onto the value built from it. One `$update` of the built value writes its own sides and those of the leaves it holds (`placedLeafSides`), so a case with comments costs one edit and passes the public path a caller takes. A node read from a tree takes its sides from the tree's table (`tableSides`); a detached copy carries its sides as data, each entry resolved as a child: `rebuildChildren` takes them from the table, and the factory-source emitter seats them from the read. Each entry it builds goes on the `_built` list of the build it serves (`buildWithFactory`), so when a later entry is refused, the earlier ones are disposed with the node.
 
 ### `packages/tools/src/validate/common.ts::directFactoryValue`
 
@@ -1262,10 +1262,6 @@ Sets the render options every validation engine of the run renders with (`create
 
 A read tree as the plain data a validator hands to builders (`materialize`). Under arena storage, whose builders write records, the data holds the tree it was read from (`holdingTreeOf`), so an untouched child it passes to a builder still has its tree's token and its tree, and a built record links it rather than refusing it. Under object storage the data is `materialize`'s, unchanged.
 
-### `packages/tools/src/validate/common.ts::builtStorageOf`
-
-A builder's output as the stored values a storage comparison reads. An object node is its own storage. A record's view keeps no storage keys, so under arena storage its values are read through the slot readers (`materialize`), the same derivation the reference data takes.
-
 ### `packages/tools/src/validate/common.ts::validationStorage`
 
 The run's node storage. `runCountsCli` records validation history only for object storage: the history compares runs of one wire, and a record-view run is checked against it through its report.
@@ -1284,7 +1280,7 @@ The copy is a tool-internal render input, never builder input. It keeps its node
 
 ### `packages/tools/src/validate/common.ts::materializeValue`
 
-One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. The copy keeps where the node sits (`carryPlace`), its source stamp (`carrySourceStamp`) and its read (`carryParsed`).
+One value of `materialize`. An array maps entry by entry, and anything without a numeric `$type` passes through. A node keeps its non-`_` data keys: `$text` as `nodeText` gives it, and `$_layout` with its trivia entries materialized too. It drops its methods and the `_` keys its kind's model slots name, keeping as data a stored member the model has no slot for, and its slot values come from `slotValuesOf` instead, each through `slotValue`: materialized whole by default, or as `materializeShallow` maps them. A node that has a coordinate (`coordinateOf`) gives the copy its layout by value (`layoutOf`), beneath the layout the copy holds itself. That layout carries a list's separator, where its source writes another than the default (`slotSeparatorOf`), and whether the list ended with one (`trailing`), so a list that a printed builder source or a validator rebuilds from the copy has both.
 
 ### `packages/tools/src/validate/common.ts::wrappedNodesOfKind`
 
@@ -1332,7 +1328,7 @@ The slot path `resolveChild` names when it refuses a child: the steps `memberVal
 
 ### `packages/tools/src/validate/read-render-parse.ts::candidateData`
 
-The candidate as its own source span has it. Its leading and trailing sides lie outside the span, where its parent renders them, so a candidate rendered alone leaves both out and keeps its inner side. The full-source lanes render those sides in place. A side the table gives a node can lie where a reparse of the node alone would take it inside (python's comment between `case …:` and its body's first statement is the body's leading side, which a reparsed block absorbs), so keeping it would compare an extra the source node never had. The candidate is an edit of its node (`markEdited`) holding its sides with both outer ones empty, so a parsed candidate renders from its storage rather than as its coordinate, which the render would frame with the sides its tree's table gives it, and a filled side (`$_layout.sides`) never restores them. A record view is the candidate itself: it renders as its record's root, whose edges have no neighbour, so it renders none of its outer sides already, and a copy of it carries the record's stamp without being the record's node. `renderReparse` applies it first, so the read-render-parse, factory and ir lanes prepare a candidate in one place. The render fixtures the validator captures take their input through it too, so a fixture's input renders to the output it records.
+The candidate as its own source span has it. Its leading and trailing sides lie outside the span, where its parent renders them, so a candidate rendered alone leaves both out and keeps its inner side. The full-source lanes render those sides in place. A side the table gives a node can lie where a reparse of the node alone would take it inside (python's comment between `case …:` and its body's first statement is the body's leading side, which a reparsed block absorbs), so keeping it would compare an extra the source node never had. The candidate is an edit of its node (`markEdited`) holding its sides with both outer ones empty, so a parsed candidate renders from its storage rather than as its coordinate, which the render would frame with the sides its tree's table gives it, and a filled side (`$_layout.sides`) never restores them. A record view is updated instead, with both outer sides emptied, and is the candidate itself: a copy of it carries the record's stamp without being the record's node. `renderReparse` applies it first, so the read-render-parse, factory and ir lanes prepare a candidate in one place. The render fixtures the validator captures take their input through it too, so a fixture's input renders to the output it records.
 
 value. An `elements` seat projects each element, a `tuple` seat takes the
 group's call arguments as the slot's value, and a `forwarded` seat assigns the
@@ -1642,6 +1638,10 @@ The result of the factory-storage check.
 
 Everything factory storage validates one grammar against, as `loadFactoryModuleForGrammar` loads it: the raw factory map, the node model's calling conventions and slot metadata (shapes, field aliases, fields, slots, derived slots), the parser's kind name for each kind id, the name a node of each kind id rebuilds through (the display, for a kind under a fold), the folds the node model records, and the wrapped read.
 
+### `packages/tools/src/validate/factory-storage.ts::carriesSource`
+
+Whether a built tree still holds something of a parsed tree: a value that holds a tree token (`treeTokenOf`), which keeps a parsed tree alive, or a coordinate (`coordinateOf`), a position to be looked up in one, at the top or anywhere in its slots and its layout. `validateFactoryStorage` fails a case whose built tree holds either (`built node carries source identity`) before it renders it, so what it renders is only what the builders made.
+
 ### `packages/tools/src/validate/from.ts::FromValidationError`
 
 An error the from-check reports.
@@ -1850,9 +1850,17 @@ The kinds whose pattern leaf the node model stamps `admitsOnlyWhitespace` (`comp
 
 Disposes a node the validator built, or does nothing for `null`, `undefined` or a value with no dispose. Disposing a child its built parent already holds does nothing more: the parent's own dispose released it. `buildWithFactory` disposes what it built for a refused call with it, and `validateFactoryStorage` disposes each case's roots and, when a case's build refuses, the children it built for that case.
 
-### `packages/tools/src/validate/common.ts::writePlacedLeafSides`
+### `packages/tools/src/validate/common.ts::placedLeafSides`
 
-A leaf builder's result holds no trivia, so the rebuild writes a leaf's sides once its holder is built: slot by slot and item by item, each item of the reference beside the one the built holder holds, the sides of the reference's leaf (`groupSides`) are written through the built holder's read of that leaf (`storedSlotRead`). It descends into the children the holder's factory built from a config, by the decision `nodeToConfig` made (`seatProjects`), and stops at a child built by a call of its own, which wrote its own leaves. A reference item that is itself a literal (data whose leaves were rebuilt first, as `rebuildChildren` passes it) reads its sides from the reference the literal was built from (`leafSources`, which the text branch of `buildWithFactory` fills).
+A leaf builder's result holds no trivia, so the rebuild gives a leaf its sides once its holder is built. This lists them: slot by slot and item by item, each item of the reference beside the one the built holder holds, the sides of the reference's leaf (`groupSides`) with the way to that leaf in a draft of the holder, an accessor and, in a list, an index. `writeSides` writes them. It descends into the children the holder's factory built from a config, by the decision `nodeToConfig` made (`seatProjects`), and stops at a child built by a call of its own, which wrote its own leaves. A reference item that is itself a literal (data whose leaves were rebuilt first, as `rebuildChildren` passes it) reads its sides from the reference the literal was built from (`leafSources`, which the text branch of `buildWithFactory` fills).
+
+### `packages/tools/src/validate/common.ts::SidedDraft`
+
+What the validator uses of a draft: its `$trivia`, with the two outer sides to read and `with` to write any of them.
+
+### `packages/tools/src/validate/common.ts::BuiltSided`
+
+A built value whose sides are written by an update. A node has `$update`, and the factory-source printer's `Printed` has one of its own, so `writeSides` and `carryGroupTrivia` serve both.
 
 ### `packages/tools/src/validate/common.ts::isTextKind`
 

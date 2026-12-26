@@ -1,5 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { Admit, BoundOf, FoldRead, HoldsSource, HoldsTree, ListItems, ListOptions, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
+import type { Admit, BoundOf, FoldRead, NodeMarker, HoldsTree, ListItems, ListOptions, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
 
 const enum K {
 	Fn = 1,
@@ -60,39 +60,39 @@ interface Lone {
 	};
 }
 declare namespace Param {
-	interface Bound extends BoundOf<Param, ByB>, Pick<NodeMethods, '$render'>, HoldsSource {
+	interface Bound extends BoundOf<Param, ByB>, Pick<NodeMethods, '$render'>, NodeMarker {
 		readonly $with: WithNode<this, ByB>;
 	}
-	interface Parsed extends ParsedOf<Param, ByP>, Pick<NodeMethods, '$render'>, HoldsSource, HoldsTree {
+	interface Parsed extends ParsedOf<Param, ByP>, Pick<NodeMethods, '$render'>, NodeMarker, HoldsTree {
 		readonly $with: WithNode<this, ByB>;
 	}
 }
 declare namespace Items {
-	interface Bound extends BoundOf<Items, ByB>, Pick<NodeMethods, '$render'>, HoldsSource {
+	interface Bound extends BoundOf<Items, ByB>, Pick<NodeMethods, '$render'>, NodeMarker {
 		readonly $with: WithNode<this, ByB>;
 	}
-	interface Parsed extends ParsedOf<Items, ByP>, Pick<NodeMethods, '$render'>, HoldsSource, HoldsTree {
+	interface Parsed extends ParsedOf<Items, ByP>, Pick<NodeMethods, '$render'>, NodeMarker, HoldsTree {
 		readonly $with: WithNode<this, ByB>;
 	}
 }
 declare namespace Params {
-	interface Bound extends BoundOf<Params, ByB>, Pick<NodeMethods, '$render'>, HoldsSource {
+	interface Bound extends BoundOf<Params, ByB>, Pick<NodeMethods, '$render'>, NodeMarker {
 		readonly $with: WithNode<this, ByB>;
 	}
-	interface Parsed extends ParsedOf<Params, ByP>, Pick<NodeMethods, '$render'>, HoldsSource, HoldsTree {
+	interface Parsed extends ParsedOf<Params, ByP>, Pick<NodeMethods, '$render'>, NodeMarker, HoldsTree {
 		readonly $with: WithNode<this, ByB>;
 	}
 }
 declare namespace Fn {
-	interface Bound extends BoundOf<Fn, ByB>, Pick<NodeMethods, '$render'>, HoldsSource {
+	interface Bound extends BoundOf<Fn, ByB>, Pick<NodeMethods, '$render'>, NodeMarker {
 		readonly $with: WithNode<this, ByB>;
 	}
-	interface Parsed extends ParsedOf<Fn, ByP>, Pick<NodeMethods, '$render'>, HoldsSource, HoldsTree {
+	interface Parsed extends ParsedOf<Fn, ByP>, Pick<NodeMethods, '$render'>, NodeMarker, HoldsTree {
 		readonly $with: WithNode<this, ByB>;
 	}
 }
 declare namespace Lone {
-	interface Bound extends BoundOf<Lone, ByB>, Pick<NodeMethods, '$render'>, HoldsSource {
+	interface Bound extends BoundOf<Lone, ByB>, Pick<NodeMethods, '$render'>, NodeMarker {
 		readonly $with: WithNode<this, ByB>;
 	}
 }

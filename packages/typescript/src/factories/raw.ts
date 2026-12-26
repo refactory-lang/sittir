@@ -2,6 +2,7 @@
 
 import * as O from './objects.js';
 import { dispatched, recordBuilders } from '@sittir/common/utils';
+import { TSKindId } from '../kinds.js';
 
 export * from './objects.js';
 
@@ -644,6 +645,3603 @@ export const buildOrTypeExpression = /* @__PURE__ */ dispatched(
 export const buildAndTypeExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildAndTypeExpression ?? O.buildAndTypeExpression
 );
+
+export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
+	let placed: unknown[] | undefined;
+	for (let i = 0; i < items.length; i++) {
+		const item = place(items[i]);
+		if (item !== items[i]) (placed ??= [...items])[i] = item;
+	}
+	return (placed ?? items) as A;
+}
+
+export function placeStatement<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.VariableDeclaration:
+		case TSKindId.LexicalDeclaration:
+		case TSKindId.UsingDeclaration:
+		case TSKindId.StatementBlock:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.EmptyStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.FunctionSignature:
+		case TSKindId.AmbientDeclaration:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.Module:
+		case TSKindId.InternalModule:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.TypeAliasDeclaration:
+		case TSKindId.ExportStatementAssignment:
+		case TSKindId.ExportStatementNamespaceExport:
+		case TSKindId.ExportStatementDefaultFrom:
+		case TSKindId.ExportStatementDefaultDeclaration:
+		case TSKindId.ImportAliasEntityName:
+		case TSKindId.ImportAliasExternalModuleReference:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExpressionStatement(value as never) as T;
+		case TSKindId.AmbientDeclarationGlobal:
+			return buildAmbientDeclaration(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place0<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return buildStringDouble(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place1<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExportSpecifiers:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.ExportSpecifier:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildExportSpecifiers(place57(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place2<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return buildStringDouble(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place3<T>(value: T, itemsOf?: number): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.NamespaceImport:
+		case TSKindId.NamedImports:
+		case TSKindId.ImportClauseDefaultImport:
+			return value;
+		case TSKindId.Identifier:
+			return buildImportClauseDefaultImport({ identifier: value } as never) as T;
+		case TSKindId.ImportSpecifiers:
+		case TSKindId.ImportSpecifierName:
+		case TSKindId.ImportSpecifierRenamed:
+			return (itemsOf === TSKindId.NamedImports ? value : buildNamedImports(place4(value) as never)) as T;
+		default:
+			return value;
+	}
+}
+
+export function place4<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportSpecifiers:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ImportSpecifierName:
+		case TSKindId.ImportSpecifierRenamed:
+			return buildImportSpecifiers(placeImportSpecifier(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place5<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Pair:
+			return buildImportAttributeElements(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeVariableDeclarator<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.VariableDeclaratorPlain:
+		case TSKindId.VariableDeclaratorDefinite:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+			return buildVariableDeclaratorPlain({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place6<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExpressionStatement:
+		case TSKindId.VariableDeclaration:
+		case TSKindId.StatementBlock:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.EmptyStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.FunctionSignature:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.EnumDeclaration:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExpressionStatement(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place7<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ParenthesizedExpression:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildParenthesizedExpression(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place8<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExpressionStatement:
+		case TSKindId.VariableDeclaration:
+		case TSKindId.StatementBlock:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.FunctionSignature:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.EnumDeclaration:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExpressionStatement(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place9<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ElseClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.VariableDeclaration:
+		case TSKindId.StatementBlock:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.EmptyStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionExpression:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.FunctionSignature:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildElseClause(place6(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place10<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SwitchBody:
+			return value;
+		case TSKindId.SwitchCase:
+		case TSKindId.SwitchDefault:
+			return buildSwitchBody(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place11<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.ForDeclarationFunctionScoped:
+		case TSKindId.ForDeclarationBlockScoped:
+		case TSKindId.ForDeclarationDisposable:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildLhsExpression(place30(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place12<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StatementBlock:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ImportStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.VariableDeclaration:
+		case TSKindId.LexicalDeclaration:
+		case TSKindId.UsingDeclaration:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.EmptyStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionExpression:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.FunctionSignature:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.AmbientDeclaration:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.Module:
+		case TSKindId.InternalModule:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.TypeAliasDeclaration:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.AmbientDeclarationGlobal:
+		case TSKindId.ExportStatementAssignment:
+		case TSKindId.ExportStatementNamespaceExport:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.ExportStatementDefaultFrom:
+		case TSKindId.ExportStatementDefaultDeclaration:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+		case TSKindId.ImportAliasEntityName:
+		case TSKindId.ImportAliasExternalModuleReference:
+			return buildStatementBlock(placeStatement(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place13<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FinallyClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ImportStatement:
+		case TSKindId.ExpressionStatement:
+		case TSKindId.VariableDeclaration:
+		case TSKindId.LexicalDeclaration:
+		case TSKindId.UsingDeclaration:
+		case TSKindId.StatementBlock:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.EmptyStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionExpression:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.FunctionSignature:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.AmbientDeclaration:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.Module:
+		case TSKindId.InternalModule:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.TypeAliasDeclaration:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.AmbientDeclarationGlobal:
+		case TSKindId.ExportStatementAssignment:
+		case TSKindId.ExportStatementNamespaceExport:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.ExportStatementDefaultFrom:
+		case TSKindId.ExportStatementDefaultDeclaration:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+		case TSKindId.ImportAliasEntityName:
+		case TSKindId.ImportAliasExternalModuleReference:
+			return buildFinallyClause(place12(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place14<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExpressionStatement:
+		case TSKindId.StatementBlock:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.EmptyStatement:
+		case TSKindId.LabeledStatement:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExpressionStatement(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place15<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExpressionStatement:
+		case TSKindId.VariableDeclaration:
+		case TSKindId.LexicalDeclaration:
+		case TSKindId.StatementBlock:
+		case TSKindId.IfStatement:
+		case TSKindId.SwitchStatement:
+		case TSKindId.ForStatement:
+		case TSKindId.ForInStatement:
+		case TSKindId.WhileStatement:
+		case TSKindId.DoStatement:
+		case TSKindId.TryStatement:
+		case TSKindId.WithStatement:
+		case TSKindId.BreakStatement:
+		case TSKindId.ContinueStatement:
+		case TSKindId.DebuggerStatement:
+		case TSKindId.ReturnStatement:
+		case TSKindId.ThrowStatement:
+		case TSKindId.EmptyStatement:
+		case TSKindId.LabeledStatement:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.FunctionSignature:
+		case TSKindId.AmbientDeclaration:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.Module:
+		case TSKindId.InternalModule:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.TypeAliasDeclaration:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExpressionStatement(value as never) as T;
+		case TSKindId.AmbientDeclarationGlobal:
+		case TSKindId.ImportAliasEntityName:
+		case TSKindId.ImportAliasExternalModuleReference:
+			return buildAmbientDeclaration(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place16<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ObjectProperties:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.SpreadElement:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.Pair:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+		case TSKindId.MethodDefinitionPlain:
+		case TSKindId.MethodDefinitionGetter:
+		case TSKindId.MethodDefinitionSetter:
+			return buildObjectProperties(place81(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place17<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ObjectPatternProperties:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+			return buildObjectPatternProperties(place82(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placePattern<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.NonNullExpression:
+			return buildLhsExpression(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place18<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildObjectPattern(place17(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place19<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AssignmentPattern:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.NonNullExpression:
+			return buildLhsExpression(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place20<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Decorator:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.DecoratorCallExpression:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildDecorator(place33(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place21<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeParameters:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.TypeParameter:
+		case TSKindId.TypeParametersElements:
+			return buildTypeParameters(place52(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place22<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ClassHeritage:
+			return value;
+		case TSKindId.ExtendsClause:
+		case TSKindId.ImplementsClause:
+		case TSKindId.ClassHeritageExtendsClause:
+			return buildClassHeritage(place24(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place23<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ClassBody:
+			return value;
+		case TSKindId.StatementBlock:
+		case TSKindId.ClassStaticBlock:
+		case TSKindId.IndexSignature:
+		case TSKindId.EmptyMember:
+		case TSKindId.ClassBodyMemberMethod:
+		case TSKindId.ClassBodyMemberMethodSig:
+		case TSKindId.ClassBodyMemberDeclaration:
+		case TSKindId.MethodDefinitionPlain:
+		case TSKindId.MethodDefinitionGetter:
+		case TSKindId.MethodDefinitionSetter:
+		case TSKindId.AbstractMethodSignaturePlain:
+		case TSKindId.AbstractMethodSignatureGetter:
+		case TSKindId.AbstractMethodSignatureSetter:
+		case TSKindId.PublicFieldDefinitionPlain:
+		case TSKindId.PublicFieldDefinitionAccessor:
+		case TSKindId.PublicFieldDefinitionAccessorDefinite:
+		case TSKindId.ConstructorDeclaration:
+			return buildClassBody(placeClassBodyMember(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place24<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExtendsClause:
+			return buildClassHeritageExtendsClause({ extendsClause: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place25<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FormalParameters:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.RequiredParameter:
+		case TSKindId.OptionalParameter:
+		case TSKindId.FormalParametersElements:
+		case TSKindId.ReceiverParameterDeclaration:
+		case TSKindId.FormalParametersElementsReceiver:
+			return buildFormalParameters(place34(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place26<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeAnnotation:
+		case TSKindId.AssertsAnnotation:
+		case TSKindId.TypePredicateAnnotation:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildTypeAnnotation(placeType(value) as never) as T;
+		case TSKindId.Asserts:
+			return buildAssertsAnnotation(value as never) as T;
+		case TSKindId.TypePredicate:
+			return buildTypePredicateAnnotation(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place27<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+			return buildArrowFunctionParameter(value as never) as T;
+		case TSKindId.FormalParameters:
+			return buildCallSignature({ parameters: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place28<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeArguments:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.Types:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildTypeArguments(place50(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place29<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Arguments:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.SpreadElement:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildArguments(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place30<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.ObjectPatternProperties:
+			return buildObjectPattern(place17(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place31<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.LhsExpression:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildLhsExpression(place30(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place32<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EscapeSequence:
+		case TSKindId.TemplateChars:
+		case TSKindId.TemplateSubstitution:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildTemplateSubstitution(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place33<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.DecoratorCallExpression:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildParenthesizedExpression(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeClassBodyMember<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ClassStaticBlock:
+		case TSKindId.EmptyMember:
+		case TSKindId.ClassBodyMemberMethod:
+		case TSKindId.ClassBodyMemberMethodSig:
+		case TSKindId.ClassBodyMemberDeclaration:
+			return value;
+		case TSKindId.MethodDefinitionPlain:
+		case TSKindId.MethodDefinitionGetter:
+		case TSKindId.MethodDefinitionSetter:
+		case TSKindId.ConstructorDeclaration:
+			return buildClassBodyMemberMethod({ methodDefinition: value } as never) as T;
+		case TSKindId.StatementBlock:
+			return buildClassStaticBlock(value as never) as T;
+		case TSKindId.IndexSignature:
+		case TSKindId.AbstractMethodSignaturePlain:
+		case TSKindId.AbstractMethodSignatureGetter:
+		case TSKindId.AbstractMethodSignatureSetter:
+		case TSKindId.PublicFieldDefinitionPlain:
+		case TSKindId.PublicFieldDefinitionAccessor:
+		case TSKindId.PublicFieldDefinitionAccessorDefinite:
+			return buildClassBodyMemberDeclaration(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place34<T>(value: T, itemsOf?: number): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FormalParametersElements:
+		case TSKindId.FormalParametersElementsReceiver:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.RequiredParameter:
+		case TSKindId.OptionalParameter:
+			return (
+				itemsOf === TSKindId.FormalParametersElements ? value : buildFormalParametersElements(place58(value) as never)
+			) as T;
+		case TSKindId.ReceiverParameterDeclaration:
+			return buildFormalParametersElementsReceiver({ receiver: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place35<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.PrivatePropertyIdentifier:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildComputedPropertyName(value as never) as T;
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return buildStringDouble(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeType<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildLiteralType(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place36<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExtendsClauseSingle:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExtendsClauseSingle({ value: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place37<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StatementBlock:
+			return buildAmbientDeclarationGlobal(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place38<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return buildStringDouble(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place39<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExtendsTypeClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.GenericType:
+			return buildExtendsTypeClause(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place40<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumBody:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.PrivatePropertyIdentifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.EnumAssignment:
+		case TSKindId.EnumBodyElementName:
+		case TSKindId.EnumBodyElements:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildEnumBody(place41(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place41<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumBodyElements:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.PrivatePropertyIdentifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.EnumAssignment:
+		case TSKindId.EnumBodyElementName:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildEnumBodyElements(placeEnumBodyElement(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place42<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeAnnotation:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildTypeAnnotation(placeType(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place43<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.LhsExpression:
+		case TSKindId.This:
+		case TSKindId.RestPattern:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.NonNullExpression:
+			return buildLhsExpression(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place44<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Asserts:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.This:
+		case TSKindId.TypePredicate:
+			return buildAsserts(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place45<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.RestPattern:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildRestPattern(place30(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place46<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EscapeSequence:
+		case TSKindId.TemplateChars:
+		case TSKindId.TemplateType:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildTemplateType(placeType(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place47<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return buildStringDouble(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place48<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildLiteralType(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placePrimaryType<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildLiteralType(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place49<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return buildStringDouble(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place50<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Types:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildTypes(placeType(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place51<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ObjectTypeContent:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.PrivatePropertyIdentifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.FormalParameters:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.CallSignature:
+		case TSKindId.PropertySignature:
+		case TSKindId.ConstructSignature:
+		case TSKindId.IndexSignature:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.ExportStatementAssignment:
+		case TSKindId.ExportStatementNamespaceExport:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.ExportStatementDefaultFrom:
+		case TSKindId.ExportStatementDefaultDeclaration:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+		case TSKindId.MethodSignaturePlain:
+		case TSKindId.MethodSignatureGetter:
+		case TSKindId.MethodSignatureSetter:
+			return buildObjectTypeContent(place64(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place52<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TypeParametersElements:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.TypeParameter:
+			return buildTypeParametersElements(place59(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place53<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Constraint:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildConstraint(placeType(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place54<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.DefaultType:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildDefaultType(placeType(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place55<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TupleTypeMembers:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.TupleParameter:
+		case TSKindId.OptionalTupleParameter:
+		case TSKindId.OptionalType:
+		case TSKindId.RestType:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildTupleTypeMembers(place60(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place56<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildLiteralType(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place57<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExportSpecifier:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildExportSpecifier({ name: place0(value) } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeImportSpecifier<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+			return buildImportSpecifierName({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place58<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.RequiredParameter:
+		case TSKindId.OptionalParameter:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.NonNullExpression:
+			return buildRequiredParameter({ name: placePattern(value) } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeEnumBodyElement<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.EnumAssignment:
+		case TSKindId.EnumBodyElementName:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.PrivatePropertyIdentifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildEnumBodyElementName(place35(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place59<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+			return buildTypeParameter({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place60<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildLiteralType(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place61<T>(value: T, itemsOf?: number): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.NamespaceImport:
+		case TSKindId.NamedImports:
+			return value;
+		case TSKindId.Identifier:
+			return buildNamespaceImport(value as never) as T;
+		case TSKindId.ImportSpecifiers:
+		case TSKindId.ImportSpecifierName:
+		case TSKindId.ImportSpecifierRenamed:
+			return (itemsOf === TSKindId.NamedImports ? value : buildNamedImports(place4(value) as never)) as T;
+		default:
+			return value;
+	}
+}
+
+export function placeString<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return buildStringDouble(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place62<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportTypeAttributes:
+			return value;
+		case TSKindId.Pair:
+		case TSKindId.ImportAttributeElements:
+			return buildImportTypeAttributes(place5(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place63<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.MappedTypeQuestionToken:
+			return value;
+		case TSKindId.Dash:
+		case TSKindId.Plus:
+			return buildMappedTypeQuestionToken(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place64<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CallSignature:
+		case TSKindId.PropertySignature:
+		case TSKindId.ConstructSignature:
+		case TSKindId.IndexSignature:
+		case TSKindId.ExportStatementAssignment:
+		case TSKindId.ExportStatementNamespaceExport:
+		case TSKindId.ExportStatementDefaultFrom:
+		case TSKindId.ExportStatementDefaultDeclaration:
+		case TSKindId.MethodSignaturePlain:
+		case TSKindId.MethodSignatureGetter:
+		case TSKindId.MethodSignatureSetter:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExportStatementAssignment(value as never) as T;
+		case TSKindId.Identifier:
+		case TSKindId.PrivatePropertyIdentifier:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildPropertySignature({ name: value } as never) as T;
+		case TSKindId.FormalParameters:
+			return buildCallSignature({ parameters: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place65<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.IndexSignature:
+		case TSKindId.MethodSignaturePlain:
+		case TSKindId.MethodSignatureGetter:
+		case TSKindId.MethodSignatureSetter:
+		case TSKindId.AbstractMethodSignaturePlain:
+		case TSKindId.AbstractMethodSignatureGetter:
+		case TSKindId.AbstractMethodSignatureSetter:
+		case TSKindId.PublicFieldDefinitionPlain:
+		case TSKindId.PublicFieldDefinitionAccessor:
+		case TSKindId.PublicFieldDefinitionAccessorDefinite:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.PrivatePropertyIdentifier:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildPublicFieldDefinitionPlain({ name: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place66<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.NamespaceImport:
+		case TSKindId.NamedImports:
+		case TSKindId.ImportSpecifiers:
+		case TSKindId.ImportSpecifierName:
+		case TSKindId.ImportSpecifierRenamed:
+		case TSKindId.ImportClauseDefaultImport:
+			return buildImportClause(place3(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place67<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TemplateString:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.EscapeSequence:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.TemplateChars:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.SequenceExpression:
+		case TSKindId.TemplateSubstitution:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildTemplateString(place32(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place68<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExtendsClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.ExtendsClauseSingle:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExtendsClause(place36(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place69<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImplementsClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ConstKeyword:
+		case TSKindId.VoidKeyword:
+		case TSKindId.AnyKeyword:
+		case TSKindId.NumberKeyword:
+		case TSKindId.BooleanKeyword:
+		case TSKindId.StringKeyword:
+		case TSKindId.SymbolKeyword:
+		case TSKindId.ObjectKeyword:
+		case TSKindId.Undefined:
+		case TSKindId.Unique:
+		case TSKindId.UnknownKeyword:
+		case TSKindId.NeverKeyword:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.ConstructorType:
+		case TSKindId.TemplateLiteralType:
+		case TSKindId.InferType:
+		case TSKindId.ConditionalType:
+		case TSKindId.GenericType:
+		case TSKindId.TypeQuery:
+		case TSKindId.IndexTypeQuery:
+		case TSKindId.LookupType:
+		case TSKindId.LiteralType:
+		case TSKindId.ParenthesizedType:
+		case TSKindId.ObjectType:
+		case TSKindId.ArrayType:
+		case TSKindId.TupleType:
+		case TSKindId.ReadonlyType:
+		case TSKindId.FunctionType:
+		case TSKindId.ImportType:
+		case TSKindId.MappedType:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.OrTypeExpression:
+		case TSKindId.AndTypeExpression:
+		case TSKindId.ThisType:
+			return buildImplementsClause(placeType(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place70<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ImportClauseGroup:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.NamespaceImport:
+		case TSKindId.NamedImports:
+		case TSKindId.ImportSpecifiers:
+		case TSKindId.ImportSpecifierName:
+		case TSKindId.ImportSpecifierRenamed:
+			return buildImportClauseGroup(place61(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place71<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildExportStatementDefaultFromAll(value as never) as T;
+		case TSKindId.ExportClause:
+			return buildExportStatementDefaultFromNamed({ exportClause: value } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place72<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.VariableDeclaration:
+		case TSKindId.LexicalDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.FunctionSignature:
+		case TSKindId.AmbientDeclaration:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.Module:
+		case TSKindId.InternalModule:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.EnumDeclaration:
+		case TSKindId.TypeAliasDeclaration:
+		case TSKindId.ExportStatementDefaultDeclarationDefault:
+		case TSKindId.ImportAliasEntityName:
+		case TSKindId.ImportAliasExternalModuleReference:
+			return value;
+		case TSKindId.StatementBlock:
+		case TSKindId.AmbientDeclarationGlobal:
+			return buildAmbientDeclaration(place37(value) as never) as T;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.ExportStatementDefaultDeclarationDefaultValue:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExportStatementDefaultDeclarationDefault(place75(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place73<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.NamespaceExport:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildNamespaceExport(place0(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place74<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExportClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.ExportSpecifier:
+		case TSKindId.ExportSpecifiers:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildExportClause(place1(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place75<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ClassDeclaration:
+		case TSKindId.FunctionDeclaration:
+		case TSKindId.GeneratorFunctionDeclaration:
+		case TSKindId.FunctionSignature:
+		case TSKindId.AbstractClassDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.ExportStatementDefaultDeclarationDefaultValue:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildExportStatementDefaultDeclarationDefaultValue(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place76<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ForBinding:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildForBinding(place18(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place77<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.LiteralTypeNegativeNumber:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return buildLiteralType(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place78<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SetterParameter:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.This:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildSetterParameter({ pattern: place79(value) } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place79<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.LhsExpression:
+		case TSKindId.This:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildLhsExpression(place30(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place80<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.SetterParameters:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.This:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.SetterParameter:
+		case TSKindId.ObjectPatternProperties:
+			return buildSetterParameters(place78(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place81<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.SpreadElement:
+		case TSKindId.Pair:
+		case TSKindId.MethodDefinitionPlain:
+		case TSKindId.MethodDefinitionGetter:
+		case TSKindId.MethodDefinitionSetter:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return buildSpreadElement(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place82<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.ObjectAssignmentPattern:
+		case TSKindId.RestPattern:
+		case TSKindId.PairPattern:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.NonNullExpression:
+		case TSKindId.ObjectPatternProperties:
+			return buildRestPattern(place30(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place83<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FormalParametersElementsReceiverGroup:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.RequiredParameter:
+		case TSKindId.OptionalParameter:
+		case TSKindId.FormalParametersElements:
+			return buildFormalParametersElementsReceiverGroup(place84(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place84<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.FormalParametersElements:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Undefined:
+		case TSKindId.ObjectPattern:
+		case TSKindId.ArrayPattern:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.LhsExpression:
+		case TSKindId.RestPattern:
+		case TSKindId.NonNullExpression:
+		case TSKindId.RequiredParameter:
+		case TSKindId.OptionalParameter:
+			return buildFormalParametersElements(place58(value) as never) as T;
+		default:
+			return value;
+	}
+}
 
 export const _factoryMap = {
 	program: buildProgram,

@@ -196,7 +196,10 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	 */
 	ofType<P extends PortableKind<keyof Ids & string>>(kind: P): View<NarrowTo<T, Extract<Ids[P['$path']], number>>, Ids, Members>;
 	/**
-	 * The elements whose slots satisfy the condition `condition` records, evaluated natively.
+	 * The elements whose slots satisfy the condition `condition` records, evaluated natively. The callback runs when
+	 * `where` is called, so a variable it reads counts with the value it has then, however often the view is run. Where
+	 * the view's kinds are not known yet, as for a slot's items with no `ofType` before, it runs again when the view
+	 * first meets each kind.
 	 *
 	 * @throws When the callback returns anything but a recorded condition, or reads a slot the element type does not have.
 	 */
@@ -210,7 +213,7 @@ export interface View<T, Ids = {}, Members = {}> extends Iterable<T> {
 	some(predicate: (node: T, index: number) => unknown): boolean;
 	/** Whether every element satisfies `predicate`. */
 	every(predicate: (node: T, index: number) => unknown): boolean;
-	/** Whether `node` is one of the elements, compared by `$equals`: the same occurrence in the same tree for a parsed node, the same object for a node of object construction. */
+	/** Whether `node` is one of the elements, compared by `$equals`: the same occurrence in the same tree. */
 	includes(node: T): boolean;
 	/** The elements folded by `fn`, from the first element. @throws On an empty view. */
 	reduce(fn: (accumulated: T, node: T, index: number) => T): T;

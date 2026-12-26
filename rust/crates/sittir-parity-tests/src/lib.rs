@@ -553,6 +553,24 @@ pub fn same_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine:
         .collect()
 }
 
+/// Each node `records` lists beside the same node of `tree`, by their
+/// indices, as `same_nodes` matches them, leaving out a node `tree` holds
+/// none for.
+#[must_use]
+pub fn tree_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::Backing<G>>(tree: &sittir_core::engine::ParsedTree<G>, records: &B) -> std::collections::HashMap<sittir_core::types::NodeIndex, sittir_core::types::NodeIndex> {
+    let ctx = tree.read_ctx();
+    let of_tree = read_kids::<G, _>(tree);
+    let mut from = 0;
+    read_kids::<G, _>(records)
+        .into_iter()
+        .filter_map(|kid| {
+            let at = if kid.index == sittir_core::types::NodeIndex::ROOT { Some(0) } else { of_tree[from..].iter().position(|other| (other.grammar, ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)).map(|at| from + at) }?;
+            from = at + 1;
+            Some((kid.index, of_tree[at].index))
+        })
+        .collect()
+}
+
 /// An edge chain a read's records give otherwise than the position walk of
 /// the tree they were read from: the source, the side, and both chains.
 #[cfg(feature = "arena")]
@@ -613,7 +631,7 @@ fn placed(options: &sittir_core::options::ResolvedOptions, table: &sittir_core::
         pairs.reverse();
     }
     for pair in pairs {
-        let Some(arms) = [pair[0].stamp, pair[0].grammar].into_iter().find_map(|kind| options.boundary_arms(kind, side)) else { continue };
+        let Some(arms) = options.boundary_arms(pair[0].stamp, side) else { continue };
         out.extend(ResolvedOptions::boundary_marks(arms, pair[1].stamp, pair[1].field).iter().filter(|mark| match **mark {
             BoundaryMark::Site(site) | BoundaryMark::Flank(site) => ![table.indent, table.dedent].contains(&options.site_arm(site).arm),
             BoundaryMark::Seam(_) => true,
@@ -730,6 +748,24 @@ macro_rules! each_grammar_read {
             ("typescript", $check::<_, ::sittir_typescript::render::AnyNode>("typescript", ::sittir_typescript::TypeScriptGrammar, ::sittir_typescript::render::options::defaults)),
         ]
     };
+}
+
+/// `each_grammar_read!`, and the three grammars it leaves out.
+#[macro_export]
+macro_rules! every_grammar_read {
+    ($check:ident) => {{
+        let [python, regex, rust, scm, typescript] = $crate::each_grammar_read!($check);
+        [
+            python,
+            regex,
+            rust,
+            scm,
+            typescript,
+            ("csharp", $check::<_, ::sittir_csharp::render::AnyNode>("csharp", ::sittir_csharp::CsharpGrammar, ::sittir_csharp::render::options::defaults)),
+            ("go", $check::<_, ::sittir_go::render::AnyNode>("go", ::sittir_go::GoGrammar, ::sittir_go::render::options::defaults)),
+            ("java", $check::<_, ::sittir_java::render::AnyNode>("java", ::sittir_java::JavaGrammar, ::sittir_java::render::options::defaults)),
+        ]
+    }};
 }
 
 /// `tree` read whole into plain data that names no tree: each node with its
@@ -919,12 +955,14 @@ pub fn probe_input(name: &str) -> String {
     std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"))
 }
 
-/// An engine that read a tree's source and kept no tree, the record its
-/// read left for the root, and the record it left for each of the tree's
-/// nodes that has one, by the node's index in the tree.
+/// An engine that read a tree's source and kept no tree, the read as its
+/// holder names it, the record the read left for the root, and the record
+/// it left for each of the tree's nodes that has one, by the node's index in
+/// the tree.
 #[cfg(feature = "arena")]
 pub struct OverRead<G: sittir_core::arena::RecordGrammar> {
     pub engine: sittir_core::engine::Engine<G>,
+    pub read: sittir_core::arena::ReadIdentity,
     pub root: sittir_core::arena::Address,
     pub records: std::collections::HashMap<sittir_core::types::NodeIndex, sittir_core::arena::Address>,
     /// The tree's nodes the read holds as units, by index.
@@ -982,7 +1020,8 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         use sittir_core::trivia_store::Place;
         use sittir_core::types::NodeIndex;
         let mut engine = sittir_core::engine::Engine::new(grammar, options.clone()).expect("an engine");
-        let root = engine.parse_records::<N>(source_str(tree)).expect("a parse").root.expect("a root");
+        let parsed = engine.parse_records::<N>(source_str(tree)).expect("a parse");
+        let (read, root) = (parsed.identity(), parsed.root.expect("a root"));
         let mut units = Vec::new();
         let records = {
             let built = engine.written().built();
@@ -1004,7 +1043,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
             }
             records
         };
-        Self { engine, root, records, units }
+        Self { engine, read, root, records, units }
     }
 
     /// Whether `written` is `spelled` less what lies between the tokens of a
@@ -1044,13 +1083,6 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     #[must_use]
     pub fn name(&self, index: sittir_core::types::NodeIndex) -> Option<sittir_core::types::NodeId> {
         self.records.get(&index).map(|at| sittir_core::types::NodeId::record(at.0))
-    }
-
-    /// `coord`, a node of the tree, named by the record the read left it.
-    #[must_use]
-    pub fn named(&self, coord: sittir_core::slot::NodeCoordinate) -> sittir_core::slot::NodeCoordinate {
-        let name = self.name(coord.index);
-        coord.named(name)
     }
 
     /// The record at `at` rendered as a render root whose `changed` edges

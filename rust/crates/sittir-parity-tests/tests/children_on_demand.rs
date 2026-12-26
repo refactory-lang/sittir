@@ -16,9 +16,10 @@ fn children_agree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &
     let (mut asked, mut parents) = (0, 0);
     for source in read_fixtures(name) {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}")).root else { continue };
+        let read = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"));
+        let Some(root) = read.root else { continue };
         engine
-            .read_node(root, |parsed, at| {
+            .read_node(read.identity(), root, |parsed, at| {
                 let mut nodes = parsed.nodes();
                 assert_eq!(nodes.kid(at).count, 0, "{name} {source:?}: the root's record is met with no count");
                 let mut pending = vec![at];

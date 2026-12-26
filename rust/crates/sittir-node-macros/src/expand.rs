@@ -441,6 +441,9 @@ pub(crate) enum Role {
     Layout,
     /// `#[text]`: a text leaf's text.
     Text,
+    /// `#[verbatim]`: a token interior's text where its interior does not
+    /// read it. It is no slot of its node, and a record has no cell for it.
+    Verbatim,
     /// `#[wire(key = "$type")]`: the id the node is shown as, its kind or
     /// one of the displays its struct declares.
     Kind,
@@ -484,8 +487,11 @@ fn role_of(field: &syn::Field, ident: &Ident, key: Option<&LitStr>) -> syn::Resu
     if attrs::marker(&field.attrs, "text")? {
         roles.push(Role::Text);
     }
+    if attrs::marker(&field.attrs, "verbatim")? {
+        roles.push(Role::Verbatim);
+    }
     let role = roles.pop().ok_or_else(|| {
-        syn::Error::new_spanned(ident, format!("`{ident}` has no stamp naming its role: `#[layout]`, `#[text]`, `#[slot]`, `#[flank]`, `#[separator_kind]`, `#[space]` or the `$type` wire key"))
+        syn::Error::new_spanned(ident, format!("`{ident}` has no stamp naming its role: `#[layout]`, `#[text]`, `#[verbatim]`, `#[slot]`, `#[flank]`, `#[separator_kind]`, `#[space]` or the `$type` wire key"))
     })?;
     if !roles.is_empty() {
         return Err(syn::Error::new_spanned(ident, format!("`{ident}` has more than one role stamp")));
@@ -785,14 +791,16 @@ fn interior_body(ident: &Ident, fields: &[Field<'_>], pattern: &LitStr, affixes:
     regex::Regex::new(&flagged)
         .map_err(|e| syn::Error::new_spanned(pattern, format!("`{ident}`'s token interior does not compile as a Rust regex: {e}")))?;
     let flagged = LitStr::new(&flagged, pattern.span());
-    if !fields.iter().any(|f| f.ident == "verbatim" && is_text(f.ty)) {
-        return Err(syn::Error::new_spanned(ident, "a token interior has a `verbatim: Option<String>` field, the text a spelling outside the interior reads as"));
-    }
+    let verbatim = fields
+        .iter()
+        .find(|field| matches!(field.role, Role::Verbatim) && is_text(field.ty))
+        .ok_or_else(|| syn::Error::new_spanned(ident, "a token interior has a `#[verbatim]` field, an `Option<String>`: the text a spelling outside the interior reads as"))?
+        .ident;
     let layout = fields.iter().find(|field| matches!(field.role, Role::Layout)).map(|field| field.ident);
     let mut inits = common_inits(fields, layout, false);
     let mut opaque = inits.clone();
-    inits.push(quote!(verbatim: ::core::option::Option::None,));
-    opaque.push(quote!(verbatim: ::core::option::Option::Some(text.owned()),));
+    inits.push(quote!(#verbatim: ::core::option::Option::None,));
+    opaque.push(quote!(#verbatim: ::core::option::Option::Some(text.owned()),));
     let captured = capture_fields(fields)?;
     for (field, capture) in &captured {
         let (name, ty) = (field.ident, field.ty);
@@ -847,20 +855,52 @@ fn interior_body(ident: &Ident, fields: &[Field<'_>], pattern: &LitStr, affixes:
     })
 }
 
-/// A token interior's capture fields with their captures, in declaration
-/// order: a field's place here is its stamped capture index, the one the read
-/// writes its span at (`NodeLayout::captures`) and the record writer reads it
-/// from.
+/// A token interior's capture fields with their captures, in the order of
+/// their numbers (`stamped_number`): a field's place here is its number, the
+/// capture index the read writes its span at (`NodeLayout::captures`), the
+/// record writer reads it from and a query names it by.
 pub(crate) fn capture_fields<'f, 'a>(fields: &'f [Field<'a>]) -> syn::Result<Vec<(&'f Field<'a>, &'f LitStr)>> {
-    fields
+    let mut captured = numbered_slots(fields)?;
+    captured.sort_by_key(|&(number, ..)| number);
+    captured
+        .into_iter()
+        .map(|(_, field, slot)| slot.capture.as_ref().map(|capture| (field, capture)).ok_or_else(|| syn::Error::new_spanned(field.ident, "a token interior's slot names its capture")))
+        .collect()
+}
+
+/// A struct's slot fields in declaration order, each with its number
+/// (`stamped_number`), refused unless the numbers are dense (`dense`).
+pub(crate) fn numbered_slots<'f, 'a>(fields: &'f [Field<'a>]) -> syn::Result<Vec<(u16, &'f Field<'a>, &'f SlotAttrs)>> {
+    let slots = fields
         .iter()
-        .filter(|field| field.ident != "verbatim")
         .filter_map(|field| match &field.role {
             Role::Slot(slot) => Some((field, slot)),
             _ => None,
         })
-        .map(|(field, slot)| slot.capture.as_ref().map(|capture| (field, capture)).ok_or_else(|| syn::Error::new_spanned(field.ident, "a token interior's slot names its capture")))
-        .collect()
+        .map(|(field, slot)| Ok((stamped_number(field, slot)?, field, slot)))
+        .collect::<syn::Result<Vec<_>>>()?;
+    dense(&slots)?;
+    Ok(slots)
+}
+
+/// The number codegen stamps on a slot field (`#[slot(number = …)]`): its
+/// number among its node's slots, never counted here.
+fn stamped_number(field: &Field<'_>, slot: &SlotAttrs) -> syn::Result<u16> {
+    slot.number.ok_or_else(|| syn::Error::new_spanned(field.ident, format!("`{}` has no `number`: codegen stamps each slot field with its number among its node's slots", field.ident)))
+}
+
+/// Refuses `numbered` unless its numbers run from 0 to one less than how
+/// many there are, each once, naming the first field that breaks that.
+fn dense<T>(numbered: &[(u16, &Field<'_>, T)]) -> syn::Result<()> {
+    let mut seen = vec![false; numbered.len()];
+    for (number, field, _) in numbered {
+        match seen.get_mut(usize::from(*number)) {
+            Some(held) if !*held => *held = true,
+            Some(_) => return Err(syn::Error::new_spanned(field.ident, format!("`{}` has number {number}, which another slot field has", field.ident))),
+            None => return Err(syn::Error::new_spanned(field.ident, format!("`{}` has number {number}, past its node's {} slots", field.ident, numbered.len()))),
+        }
+    }
+    Ok(())
 }
 
 fn envelope_body(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) -> syn::Result<Body> {
@@ -875,6 +915,11 @@ fn envelope_body(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], height:
     let inner = inner_of(field.ty, "SlotValue")
         .ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content is a `SlotValue<…>`"))?;
     let key = field.key.as_ref().ok_or_else(|| syn::Error::new_spanned(content, "an envelope's content has its wire key"))?;
+    if let Role::Slot(slot) = &field.role {
+        if stamped_number(field, slot)? != 0 {
+            return Err(syn::Error::new_spanned(content, "an envelope's content is its one slot, number 0"));
+        }
+    }
     let layout_ty = fields
         .iter()
         .find(|f| matches!(f.role, Role::Layout))
@@ -951,20 +996,13 @@ fn slot_kind<'a>(field: &Field<'a>, slot: &'a SlotAttrs) -> SlotKind<'a> {
 }
 
 fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) -> syn::Result<Body> {
-    let slot_fields: Vec<(&Field<'_>, &SlotAttrs)> = fields
-        .iter()
-        .filter_map(|field| match &field.role {
-            Role::Slot(slot) => Some((field, slot)),
-            _ => None,
-        })
-        .collect();
-    if u16::try_from(slot_fields.len()).is_err() {
+    let slots = numbered_slots(fields)?;
+    if u16::try_from(slots.len()).is_err() {
         return Err(syn::Error::new_spanned(attrs.kind.as_ref(), "a kind indexes its slots by u16: at most 65535"));
     }
     if attrs.wrapped_items && attrs.item.is_none() {
         return Err(syn::Error::new_spanned(attrs.kind.as_ref(), "`wrapped_items` describes a list's items: the kind names its item slot with `item = …`"));
     }
-    let slots: Vec<(u16, &Field<'_>, &SlotAttrs)> = (0..=u16::MAX).zip(slot_fields).map(|(i, (field, slot))| (i, field, slot)).collect();
     let mut tagged_separators = Vec::new();
     let mut tagged = Vec::new();
     let mut untagged = Vec::new();
@@ -1082,10 +1120,10 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
                 }
                 let children = nodes.kids(at.index).to_vec();
                 let routes = children.iter().map(__route).collect::<::core::result::Result<::std::vec::Vec<__rt::Route>, __rt::ReadError>>().ok()?;
-                ::core::option::Option::Some(__rt::Routed { children, routes, keys: __KEYS, elided: __ELIDED, presences: __PRESENCES })
+                ::core::option::Option::Some(__rt::Routed { children, routes, slots: __SLOTS })
             }
             fn router(grammar: __Kind, display: __Kind) -> ::core::option::Option<__rt::Router> {
-                <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Children(__route, __unit, <Self as __rt::ReadNode>::routes))
+                <Self as __rt::ReadNode>::admits(grammar, display).then_some(__rt::Router::Children(__route, __unit, <Self as __rt::ReadNode>::routes, __SLOTS))
             }
             #delimiter
         },
@@ -1093,6 +1131,7 @@ fn routed_body(attrs: &KindAttrs, fields: &[Field<'_>], height: Option<&Ident>) 
             const __KEYS: &[&str] = &[#(#keys),*];
             const __ELIDED: &[bool] = &[#(<#tys as __rt::ReadSlot>::ELIDED),*];
             const __PRESENCES: &[::core::option::Option<__rt::Presence>] = &[#(#presences),*];
+            const __SLOTS: &__rt::KindSlots = &__rt::KindSlots { keys: __KEYS, lists: &[#(<#tys as ::sittir_core::record::RecordCell>::LIST),*], elided: __ELIDED, presences: __PRESENCES };
             #[allow(unused_variables)]
             fn __unit(slot: ::sittir_core::types::SlotId, nodes: &mut dyn __rt::Nodes<'_>, at: &__rt::Kid) -> ::core::option::Option<__Kind> {
                 match slot {
@@ -1196,9 +1235,9 @@ fn delimiter_call(attrs: &KindAttrs, slots: &[(u16, &Field<'_>, &SlotAttrs)], na
     Ok(quote!(__rt::delimiter(__list, &children, &routes, #slot, #leading, #trailing)))
 }
 
-/// A slot position as the `SlotId` a route names it by.
-fn slot_id(position: u16) -> TokenStream {
-    quote!(::sittir_core::types::SlotId(#position))
+/// A slot's number (`stamped_number`) as the `SlotId` a route names it by.
+fn slot_id(number: u16) -> TokenStream {
+    quote!(::sittir_core::types::SlotId(#number))
 }
 
 fn option(value: Option<u16>) -> TokenStream {
@@ -1228,10 +1267,10 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_key")]
-                #[slot(field = field::KEY)]
+                #[slot(number = 0, field = field::KEY)]
                 pub key: SlotValue<KeyNode>,
                 #[wire(key = "_value")]
-                #[slot(field = field::KEY)]
+                #[slot(number = 1, field = field::KEY)]
                 pub value: SlotValue<ValueNode>,
             }
         });
@@ -1247,6 +1286,37 @@ mod tests {
         ));
     }
 
+    /// A pair whose `value` is declared before its `key`, each slot field
+    /// stamped with the number given for it, `None` leaving its `number` out.
+    fn pair_numbered(value: Option<u16>, key: Option<u16>) -> syn::DeriveInput {
+        let number = |number: Option<u16>| number.map_or_else(String::new, |number| format!("number = {number}, "));
+        syn::parse_str(&format!(
+            "#[node(kind = kind::PAIR)] pub struct PairNode {{ #[wire(key = \"$_layout\")] #[layout] pub layout: Option<Box<NodeLayout>>, #[height] height: u16, #[wire(key = \"_value\")] #[slot({}field = field::VALUE)] pub value: SlotValue<ValueNode>, #[wire(key = \"_key\")] #[slot({}field = field::KEY)] pub key: SlotValue<KeyNode>, }}",
+            number(value),
+            number(key)
+        ))
+        .expect("a struct")
+    }
+
+    /// A slot routes a child to the number codegen stamps on it, whatever its
+    /// place among the struct's fields: `value`, declared first, is slot 1.
+    #[test]
+    fn a_slot_routes_to_its_stamped_number_not_its_place_among_the_fields() {
+        let out = expand(&pair_numbered(Some(1), Some(0)));
+        assert!(has(&out, "<SlotValue<ValueNode> as __rt::ReadSlot>::takes_tagged(child.grammar, child.display, child.named) => { return ::core::result::Result::Ok(__rt::Route::Slot { slot: ::sittir_core::types::SlotId(1u16),"));
+        assert!(has(&out, "<SlotValue<KeyNode> as __rt::ReadSlot>::takes_tagged(child.grammar, child.display, child.named) => { return ::core::result::Result::Ok(__rt::Route::Slot { slot: ::sittir_core::types::SlotId(0u16),"));
+    }
+
+    /// A slot field with no number, two with one number and a number past
+    /// the struct's slots are each refused, naming the field.
+    #[test]
+    fn a_slot_number_left_out_shared_or_past_the_slots_is_refused() {
+        for (value, key, refusal) in [(None, Some(0), "`value` has no `number`"), (Some(0), Some(0), "`key` has number 0, which another slot field has"), (Some(2), Some(0), "`value` has number 2, past its node's 2 slots")] {
+            let error = super::derive(&pair_numbered(value, key)).expect_err("a refused number");
+            assert!(error.to_string().contains(refusal), "{error}");
+        }
+    }
+
     fn envelope(list: bool) -> syn::DeriveInput {
         let extra = if list { ", content_list" } else { "" };
         syn::parse_str(&format!(
@@ -1258,7 +1328,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = \"_content\")]
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }}"
         ))
@@ -1274,6 +1344,16 @@ mod tests {
         let plain = expand(&envelope(false));
         assert!(has(&plain, "let content = <ArgumentsNode as __rt::ReadNode>::read(cursor, ctx, depth);"));
         assert!(has(&plain, "content: ::sittir_core::SlotValue::Node(content),"));
+    }
+
+    /// A record's walk resolves the kind it stores from its node once: its
+    /// draft and its finish take the same binding.
+    #[test]
+    fn a_record_s_walk_resolves_the_kind_it_stores_once() {
+        let out = expand(&envelope(false)).replace(' ', "");
+        assert_eq!(out.matches("__stored_kind(&__node)").count(), 1, "{out}");
+        assert!(out.contains("let__kind=__stored_kind(&__node);let__draft=records.draft(__kind,"), "{out}");
+        assert!(out.contains("::sittir_core::arena::parsed_side(::core::option::Option::None,::core::option::Option::None),__kind)"), "{out}");
     }
 
     #[test]
@@ -1308,10 +1388,10 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_content")]
-                #[slot(capture = "content")]
+                #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         }
@@ -1331,13 +1411,13 @@ mod tests {
             #[node(kind = kind::DECIMAL, interior = "^(?<whole>[0-9]+)(?<suffix>[a-z]+)?$", affixes = ("", ""))]
             pub struct DecimalNode {
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole")]
+                #[slot(number = 0, capture = "whole")]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix")]
+                #[slot(number = 1, capture = "suffix")]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         };
@@ -1354,7 +1434,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_mutable")]
-                #[slot(field = field::MUTABLE, presence = kind::MUT)]
+                #[slot(number = 0, field = field::MUTABLE, presence = kind::MUT)]
                 pub mutable: bool,
             }
         });
@@ -1370,7 +1450,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_dot")]
-                #[slot(presence = kind::DOT, word = 2, count, least = 1)]
+                #[slot(number = 0, presence = kind::DOT, word = 2, count, least = 1)]
                 pub dot: u32,
             }
         });

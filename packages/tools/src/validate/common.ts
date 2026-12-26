@@ -22,21 +22,17 @@ import {
 	slotValuesOf as readSlotValues,
 	storedSlotValues as readStoredSlotValues,
 	spelledMember,
-	writeTrivia,
 	writtenSides,
 	type RefusedSlot
 } from '@sittir/common/utils';
 import { scopeBuilders } from '@sittir/common/engine';
 import {
-	carryParsed,
-	carryPlace,
+	carryRoute,
 	detachCoordinate,
 	holdsSlots,
-	SOURCE,
-	Source,
-	sourceOf,
 	holdTree,
 	holdTreeOn,
+	layoutOf,
 	sideOf,
 	sidesOf,
 	nodeText,
@@ -47,7 +43,6 @@ import {
 	type TreeToken
 } from '@sittir/common/utils';
 import {
-	isFactoryNode,
 	isNode,
 	treeOf,
 	type TriviaSideName,
@@ -874,10 +869,6 @@ export function materializeBuildInput(
 	return validationNodeStorage === 'arena' ? materializeHoldingTree(root, accessorOf, onAccessorThrow) : materialize(root, accessorOf, onAccessorThrow);
 }
 
-export function builtStorageOf(node: unknown, accessorOf: SlotAccessorOf): unknown {
-	return validationNodeStorage === 'arena' ? materialize(node, accessorOf) : node;
-}
-
 export function materializeDetached(
 	root: unknown,
 	accessorOf: SlotAccessorOf,
@@ -981,12 +972,16 @@ function materializeValue(
 	for (const [storageKey, resolved] of slotValuesOf(value, accessorOf, onAccessorThrow)) {
 		if (resolved !== undefined) materialized[storageKey] = slotValue(resolved);
 	}
-	carryPlace(value, materialized);
-	const source = sourceOf(value);
-	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
+	if (coordinateOf(value) !== undefined) {
+		const layout = { ...layoutOf(value), ...(materialized.$_layout as NodeLayout | undefined) };
+		if (Object.keys(layout).length > 0) materialized.$_layout = layout;
+	}
 	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
-	if (token !== undefined) holdTreeOn(materialized, token);
-	return carryParsed(value, materialized);
+	if (token !== undefined) {
+		holdTreeOn(materialized, token);
+		carryRoute(value, materialized);
+	}
+	return materialized;
 }
 
 export function slotValuesOf(
@@ -1181,7 +1176,7 @@ function resolveChild(child: unknown, opts: NodeToConfigOpts): unknown {
 	const { tree, factoryMap, fieldAliasMap, _depth = 0, _parentKind, _fieldName } = opts;
 	if (!tree || !factoryMap) return child;
 	const hydrated = hydrateForConfig(c, opts);
-	if (isFactoryNode(hydrated)) return hydrated;
+	if (builtNodes.has(hydrated)) return hydrated;
 	const rawTypeId = hydrated.$type ?? c.$type;
 	const rawKind = rawTypeId !== undefined ? (opts.kindNameFromId?.(rawTypeId) ?? String(rawTypeId)) : undefined;
 	if (!rawKind) return hydrated;
@@ -1343,12 +1338,11 @@ function carryGroupTrivia(group: ReadNodeLike, seat: string, container: Record<s
 	const move = (at: { holder: Record<string, unknown>; key: string } | undefined, side: 'leading' | 'trailing', entries: readonly unknown[] | undefined): void => {
 		if (entries === undefined || entries.length === 0) return;
 		const child = at?.holder[at.key];
-		if (at === undefined || typeof child !== 'object' || child === null) {
-			seatedTriviaEdges.push({ seat, group: String(group.$type), children: at === undefined ? 'none' : typeof child });
+		if (at === undefined || isLeafLiteral(child) || typeof (child as Partial<BuiltSided> | null | undefined)?.$update !== 'function') {
+			seatedTriviaEdges.push({ seat, group: String(group.$type), children: at === undefined ? 'none' : isLeafLiteral(child) ? 'leaf' : typeof child });
 			return;
 		}
-		const existing = writtenSides(child);
-		writeTrivia(child, { [side]: side === 'leading' ? [...entries, ...(existing?.leading ?? [])] : [...(existing?.trailing ?? []), ...entries] } as NodeTrivia);
+		(child as BuiltSided).$update((draft) => void draft.$trivia.with({ [side]: side === 'leading' ? [...entries, ...draft.$trivia.leading()] : [...draft.$trivia.trailing(), ...entries] }));
 	};
 	const nodes = (entries: readonly unknown[] | undefined) => entries?.filter((entry) => typeof entry !== 'number');
 	move(holders[0], 'leading', nodes(resolved.leading));
@@ -1565,7 +1559,6 @@ function buildWithFactory(
 		} else {
 			const config = nodeToConfig(referenceData, tracked);
 			built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
-			writePlacedLeafSides(referenceData, built, tracked);
 			writeSides(referenceData, built, tracked);
 		}
 	} catch (error) {
@@ -1573,7 +1566,10 @@ function buildWithFactory(
 		throw error;
 	}
 	if (built === null || built === undefined) for (const node of children) disposeBuilt(node);
-	else opts._built?.push(built, ...children);
+	else {
+		if (typeof built === 'object') builtNodes.add(built);
+		opts._built?.push(built, ...children);
+	}
 	return built;
 }
 
@@ -1589,29 +1585,35 @@ function isTextKind(value: unknown, opts: NodeToConfigOpts): boolean {
 
 const leafSources = new WeakMap<object, ReadNodeLike>();
 
-function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
+const builtNodes = new WeakSet<object>();
+
+export type SidedDraft = { readonly $trivia: { leading(): readonly unknown[]; trailing(): readonly unknown[]; with(sides: object): unknown } };
+export type BuiltSided = { $update(callback: (draft: SidedDraft) => void): void };
+type LeafSides = { readonly path: readonly (string | number)[]; readonly sides: NodeTrivia };
+
+function* placedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts, path: readonly (string | number)[] = []): Generator<LeafSides> {
 	if (built === null || typeof built !== 'object') return;
 	const kind = (built as { readonly $type?: unknown }).$type;
 	if (typeof kind !== 'number' || kind !== source.$type) return;
 	const parentKind = opts.kindNameFromId?.(kind);
 	const reads = new Map(storedSlotValues(source as object, opts.accessorOf));
 	for (const [storage, held] of storedSlotValues(built, opts.accessorOf)) {
+		if (typeof held !== 'object' || held === null) continue;
 		const value = reads.get(storage);
 		const sources = [value].flat();
-		const items = Array.isArray(held) ? held : [held];
-		let placed: readonly unknown[] | undefined;
+		const accessor = opts.accessorOf(kind).accessors[storage] ?? storage.slice(1);
+		const items = [storedSlotRead(built, accessor, storage, Array.isArray(held))].flat();
 		for (let index = 0; index < items.length && index < sources.length; index++) {
 			const read = hydrateForConfig(sources[index] as ReadNodeLike, opts);
 			if (typeof read !== 'object' || read === null) continue;
+			const at = [...path, accessor, ...(Array.isArray(held) ? [index] : [])];
 			if (!isTextKind(items[index], opts)) {
-				if (parentKind !== undefined && seatProjects(parentKind, storage.slice(1), value, read, opts)) writePlacedLeafSides(read, items[index], opts);
+				if (parentKind !== undefined && seatProjects(parentKind, storage.slice(1), value, read, opts)) yield* placedLeafSides(read, items[index], opts, at);
 				continue;
 			}
 			const from = isLeafLiteral(read) ? leafSources.get(read) : read;
-			const trivia = from === undefined ? undefined : groupSides(from, opts);
-			if (trivia === undefined) continue;
-			placed ??= [storedSlotRead(built, opts.accessorOf(kind).accessors[storage] ?? storage.slice(1), storage, Array.isArray(held))].flat();
-			writeTrivia(placed[index] as object, trivia);
+			const sides = from === undefined ? undefined : groupSides(from, opts);
+			if (sides !== undefined) yield { path: at, sides };
 		}
 	}
 }
@@ -1620,8 +1622,7 @@ export function tableSides(source: ReadNodeLike, accessorOf: SlotAccessorOf, bui
 	const entries = (side: TriviaSideName): readonly TriviaEntry[] =>
 		sideOf(source as object, side).flatMap((entry): TriviaEntry[] => {
 			if (!isCoordinate(entry) && !(isNode(entry) && coordinateOf(entry) !== undefined)) return isNode(entry) || typeof entry === 'number' ? [entry] : [];
-			const comment = isCoordinate(entry) ? hydrateTriviaEntry(entry) : entry;
-			const built = build(materializeHoldingTree(comment, accessorOf));
+			const built = build(commentOf(entry, accessorOf));
 			if (!isNode(built)) throw new Error(`ir lane: a comment built to ${JSON.stringify(built)}, not a node`);
 			return [built];
 		});
@@ -1634,13 +1635,23 @@ function groupSides(source: ReadNodeLike, opts: NodeToConfigOpts): NodeTrivia | 
 	const tree = treeOf(source as object);
 	if (tree !== undefined) return tableSides(source, opts.accessorOf, (read) => resolveChild(read, { ...childOpts(opts), tree }));
 	const carried = writtenSides(source as object);
-	return carried &&(mapTriviaEntries(carried, (entries) => entries.map((entry) => resolveChild(entry, childOpts(opts)))) as NodeTrivia);
+	const built = (entry: TriviaEntry): unknown => resolveChild(isCoordinate(entry) ? commentOf(entry, opts.accessorOf) : entry, childOpts(opts));
+	return carried && (mapTriviaEntries(carried, (entries) => entries.map(built)) as NodeTrivia);
+}
+
+function commentOf(entry: unknown, accessorOf: SlotAccessorOf): AnyUntypedNode {
+	return materializeHoldingTree(isCoordinate(entry) ? hydrateTriviaEntry(entry) : entry, accessorOf);
 }
 
 function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
 	if (built === null || typeof built !== 'object') return;
-	const trivia = groupSides(source, opts);
-	if (trivia !== undefined) writeTrivia(built, trivia);
+	const leaves = [...placedLeafSides(source, built, opts)];
+	const own = groupSides(source, opts);
+	if (own === undefined && leaves.length === 0) return;
+	(built as BuiltSided).$update((draft) => {
+		for (const { path, sides } of leaves) (path.reduce<unknown>((part, step) => (part as Readonly<Record<string | number, unknown>>)[step], draft) as SidedDraft).$trivia.with(sides);
+		if (own !== undefined) draft.$trivia.with(own);
+	});
 }
 
 function directFactoryValue(

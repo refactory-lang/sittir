@@ -1,5 +1,5 @@
 import { detachCoordinates, sliceSpan } from '@sittir/common';
-import { isNode, isStorageKey, placeOf } from '@sittir/common/utils';
+import { isStorageKey, spanOf } from '@sittir/common/utils';
 import type { AnyUntypedNode } from '@sittir/types';
 import { holdingTreeOf, type LoadedNodeModel } from '../validate/common.ts';
 import { displayStorageKinds } from '../validate/display-families.ts';
@@ -49,13 +49,13 @@ export function refuseRespelledOutput(value: unknown, check: OutputSpellingCheck
 	}
 	if (value === null || typeof value !== 'object') return;
 	for (const [key, child] of Object.entries(value)) if (isStorageKey(key)) refuseRespelledOutput(child, check);
-	if (isNode(value)) refuseRespelledNode(value, check);
+	if (typeof (value as { readonly $type?: unknown }).$type === 'number') refuseRespelledNode(value as AnyUntypedNode, check);
 }
 
 function refuseRespelledNode(node: AnyUntypedNode, check: OutputSpellingCheck): void {
 	const kind = check.kindNameFromId(node.$type);
 	const site = kind === undefined ? undefined : check.sites(kind);
-	const span = placeOf(node)?.span;
+	const span = spanOf(node);
 	if (kind === undefined || site === undefined || span === undefined || !holdsValue(Reflect.get(node, site.storageKey))) return;
 	const written = sliceSpan(check.source, span);
 	const spelled = check.render(holdingTreeOf(node, detachCoordinates(structuredClone(node))));

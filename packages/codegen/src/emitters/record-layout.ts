@@ -27,10 +27,6 @@ export function slotRecordForm(presence: boolean, multiple: boolean): RecordForm
 	return { tag: 'cell', run: multiple };
 }
 
-export function firstCell(layout: RecordLayout): number {
-	return layout.places.reduce((first, place) => ('run' in place ? Math.min(first, place.word) : first), layout.words);
-}
-
 export function recordLayoutOf(fields: readonly RecordField[]): RecordLayout {
 	const bits = fields.filter(({ form }) => form.tag === 'bit').length;
 	const counts = fields.filter(({ form }) => form.tag === 'count').length;

@@ -5,7 +5,7 @@ import { codeKit, pinnedGapsOf, stringOf, type B } from './code.ts';
 import type { PinnedKinds, PinnedRead } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 import { genericType, keyofType, literalType, lookupType, typeIdentifier, unionType, verbatimTypeTexts } from '../type-expression.ts';
-import { signatureOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
+import { signaturesOf, typeNodeOf, type OperandPosition, type VerbatimTypes } from './type-expression.ts';
 import { valueNodeOf } from './value-expression.ts';
 import { verbatimValueTexts } from '../value-expression.ts';
 import { itemTypes, itemValues, readsLooseParam } from '../type-references.ts';
@@ -72,7 +72,8 @@ export function emitItems<E extends { readonly kind: string }>(builders: B, item
 	};
 	const values = { read: (text: string) => pendingValues.get(text)!.shift() as never };
 	const exportedWhen = <N>(exported: boolean, declaration: N) => (exported ? t.exportStatementDefaultDeclaration({ content: declaration as never }) : declaration);
-	const typeParametersOf = (parameters: readonly TypeParameter[]) => {
+	const typeParametersOf = (parameters: readonly TypeParameter[] = []) => {
+		if (parameters.length === 0) return {};
 		const [first, ...rest] = parameters.map((parameter) =>
 			t.typeParameter({
 				name: parameter.name,
@@ -81,25 +82,17 @@ export function emitItems<E extends { readonly kind: string }>(builders: B, item
 				...(parameter.default === undefined ? {} : { default: t.defaultType(typeNodeOf(t, kinds, parameter.default, verbatim) as never) })
 			})
 		);
-		return t.typeParameters(first!, ...rest);
+		return { typeParameters: t.typeParameters(first!, ...rest) };
 	};
 	const alias = (item: TypeAliasItem) =>
 		exportedWhen(
 			item.exported,
-			t.typeAliasDeclaration({ name: item.name, ...(item.typeParameters === undefined || item.typeParameters.length === 0 ? {} : { typeParameters: typeParametersOf(item.typeParameters) }), value: typeNodeOf(t, kinds, item.type, verbatim) })
+			t.typeAliasDeclaration({ name: item.name, ...typeParametersOf(item.typeParameters), value: typeNodeOf(t, kinds, item.type, verbatim) })
 		);
 	const declaredInterface = (item: InterfaceItem) => {
-		const body = t.interfaceBody.curly({ members: [...item.members.map((member) => signatureOf(t, kinds, member, verbatim)), ...(surfaces.get(item) ?? [])] as never });
+		const body = t.interfaceBody.curly({ members: [...item.members.flatMap((member) => signaturesOf(t, kinds, member, verbatim)), ...(surfaces.get(item) ?? [])] as never });
 		const heritage = item.extends === undefined || item.extends.length === 0 ? undefined : t.extendsTypeClause(...(item.extends.map((type) => typeNodeOf(t, kinds, type, verbatim)) as [never, ...never[]]));
-		return exportedWhen(
-			item.exported,
-			t.interfaceDeclaration({
-				name: item.name,
-				...(item.typeParameters === undefined || item.typeParameters.length === 0 ? {} : { typeParameters: typeParametersOf(item.typeParameters) }),
-				...(heritage === undefined ? {} : { extendsTypeClause: heritage }),
-				body
-			})
-		);
+		return exportedWhen(item.exported, t.interfaceDeclaration({ name: item.name, ...typeParametersOf(item.typeParameters), ...(heritage === undefined ? {} : { extendsTypeClause: heritage }), body }));
 	};
 	const enumeration = (item: EnumItem) => {
 		const [first, ...rest] = item.members.map((member) => t.enumAssignment({ name: member.name, value: stringOf(t, member.value) }));
@@ -195,7 +188,7 @@ export function emitItems<E extends { readonly kind: string }>(builders: B, item
 		const [first, ...rest] = signature.parameters.map(parameterOf);
 		return {
 			name,
-			...(signature.typeParameters === undefined || signature.typeParameters.length === 0 ? {} : { typeParameters: typeParametersOf(signature.typeParameters) }),
+			...typeParametersOf(signature.typeParameters),
 			parameters: first === undefined ? t.formalParameters() : t.formalParameters(t.formalParametersElements(first as never, ...(rest as never[]))),
 			returnType: t.typeAnnotation(typeNodeOf(t, kinds, signature.returnType, verbatim) as never)
 		};

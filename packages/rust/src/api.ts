@@ -14,6 +14,7 @@ import type { FixedTextKindId, TypeKeyOf, NamespaceMap, RustNode, RustTypeMap } 
 import type { IndentChar, Options } from './options.js';
 import { querySlots, structure, triviaFacts } from './utils.js';
 import { coerceToLineComment, coerceToBlockComment } from './factories/coerce.js';
+import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type SourceFileRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type SourceFileTree } from './wrap.js';
@@ -53,6 +54,9 @@ export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
+	draftBuilders: () => import('./factories/draft.js'),
+	setters: () => import('./factories/setters.js'),
+	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({
 		...triviaFacts,
 		comment: coerceToLineComment,
@@ -69,6 +73,7 @@ export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI
 	createNative: (options) => nativeLanguageEngine<RustAPI, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as SourceFileRoot & ParsedRoot, tree as TreeHandle),
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
+	view: viewNode,
 	portableModules: Object.freeze({
 		build: () => import('./portable/build.js').then((m) => m.portableBuild),
 		project: () => import('./portable/project.js').then((m) => m.project)

@@ -4,7 +4,8 @@ import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-d
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
 import { storedSlotRead } from '../stored-slot.ts';
-import { engineSlotsOf, slotItems, treeOfNode } from '../record-view.ts';
+import { isRecordPosition } from '../handle.ts';
+import { engineSlotsOf, slotItems } from '../record-view.ts';
 import { asList, Carrying, hasKind, isNode, NO_KIND, presentItems, valueKind, valueText, type ReadNode } from './slot-values.ts';
 
 export const accessedValues = (node: object, accessor: string): readonly unknown[] => slotItems(node, accessor).filter((item) => item !== null);
@@ -17,7 +18,7 @@ export const storedValues = (node: object, accessor: string, storage: string): r
 export const presentValue = (value: unknown): unknown => (value === null || (Array.isArray(value) && value.length === 0) ? undefined : value);
 
 export const storedRead = (node: object, native: (this: object) => unknown, accessor: string, storage: string): unknown =>
-	treeOfNode(node) === undefined ? storedSlotRead(node, accessor, storage) : native.call(node);
+	isRecordPosition(node) ? native.call(node) : storedSlotRead(node, accessor, storage);
 
 const firstText = (value: unknown): string | undefined => valueText(presentItems(value)[0], () => undefined);
 

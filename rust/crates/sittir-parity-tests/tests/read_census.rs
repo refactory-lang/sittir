@@ -382,7 +382,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         let parsed = engine.parse_records::<N>(source).expect("a read");
         if let Some(root) = parsed.root {
             engine
-                .read_node(root, |tree, at| stage_one(grammar, tree, at, source, label, &model, &mut tally.stage_one))
+                .read_node(parsed.identity(), root, |tree, at| stage_one(grammar, tree, at, source, label, &model, &mut tally.stage_one))
                 .expect("the records read")
                 .expect("a read wrote the root's record");
         }
@@ -398,16 +398,14 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         tally.extents.clear();
         if let Some(root) = parsed.root {
             let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
-            let own_spans = SideRecord::read(arena, read).expect("the read's own side record").spans_and_starts;
-            let text_refs = own_spans.map_or_else(Vec::new, |at| SideRecord::read(arena, at).expect("the read's spans and starts").text_refs);
-            let spans_and_starts = SideRecord {
+            let own_spans = SideRecord::read(arena, read).expect("the read's own side record").spans_and_positions;
+            let spans_and_positions = SideRecord {
                 spans: sittir_core::arena::read_spans(arena, read).expect("the read's spans"),
-                starts: sittir_core::arena::read_entry_starts(arena, read).expect("the read's starts").map(<[u32]>::to_vec),
-                text_refs,
+                positions: sittir_core::arena::read_positions(arena, read).expect("the read's positions"),
                 ..SideRecord::default()
             };
-            let own = encoded(&SideRecord::of_read(parsed.source, sittir_core::arena::read_breaks_lf(arena, parsed.read).expect("the read's line breaks"))).len() as u64;
-            let spans = encoded(&spans_and_starts).len() as u64;
+            let own = encoded(&SideRecord::of_read(parsed.source)).len() as u64;
+            let spans = encoded(&spans_and_positions).len() as u64;
             tally.read_sides.add(own + spans);
             allocated(&mut tally, read, own);
             if let Some(at) = own_spans {
@@ -541,7 +539,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
     let mut own: Vec<(KindId, Naming)> = Vec::new();
     let record_entry: HashMap<Address, usize> = side.run.iter().enumerate().filter_map(|(entry, run_entry)| match *run_entry { RunEntry::Record { at, .. } => Some((at, entry)), RunEntry::Row { .. } => None }).collect();
     let mut lists: Vec<Vec<usize>> = Vec::new();
-    let holder_start = side.at.and_then(text_span).map_or(0, |span| span.start);
+    let holder_start = sittir_core::arena::record_span(arena, at).map_or(0, |span| span.start);
     if let Some(shape) = record_shape {
         let record = arena.words(at, shape.words.max(2)).expect("a record");
         let cell_words = u32::try_from(shape.cells.len()).expect("a record's cells fit a word count");
@@ -669,7 +667,6 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
                     ("aliased", facts.alias.is_some()),
                     ("field", facts.field.is_some()),
                     ("named", facts.named),
-                    ("abuts_next", facts.abuts_next),
                     ("inner", inner > 0),
                     ("zero_width", span.start == span.end),
                     ("error_kind", facts.kind == KindId::ERROR),
@@ -746,11 +743,10 @@ fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellS
         Cell::Child { at, .. } => Some(Item::Record(at)),
         _ => None,
     };
-    let span_of = |text| text_span(arena.text_ref_at(text).expect("a TextRef")).expect("a read's slice");
     let form = match cell {
         Cell::Absent => "absent",
         Cell::Leaf { kind, text, .. } => {
-            let span = span_of(text);
+            let span = sittir_core::arena::leaf_span(arena, holder, text).expect("a read's leaf");
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(1);
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
@@ -772,13 +768,15 @@ fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellS
             "leaf"
         }
         Cell::Text { text } => {
-            let span = span_of(text);
-            tally.longest_text = tally.longest_text.max(span.end - span.start);
-            *tally.textref.text_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
-            tally.textref.largest_end = tally.textref.largest_end.max(span.end);
-            count_span_bits(tally, "text", (span.start, span.end), holder_start);
-            let holder_kind = header_of(arena.word(holder).expect("a header")).0;
-            dump_cell(tally, "text", (holder, holder_kind, holder_start), shape.key, KindId(0), (span.start, span.end));
+            let len = u32::try_from(arena.resolve_text(text).expect("a captured text").len()).expect("a length");
+            tally.longest_text = tally.longest_text.max(len);
+            *tally.textref.text_lengths.entry(length_bucket(len)).or_default() += 1;
+            if let Some(span) = text_span(arena.text_ref_at(text).expect("a TextRef")) {
+                tally.textref.largest_end = tally.textref.largest_end.max(span.end);
+                count_span_bits(tally, "text", (span.start, span.end), holder_start);
+                let holder_kind = header_of(arena.word(holder).expect("a header")).0;
+                dump_cell(tally, "text", (holder, holder_kind, holder_start), shape.key, KindId(0), (span.start, span.end));
+            }
             "text"
         }
         Cell::Child { at, .. } => {
@@ -819,11 +817,10 @@ fn encoded(side: &SideRecord) -> Vec<u32> {
 
 type Clear = fn(&mut SideRecord);
 
-const SIDE_FIELDS: [(&str, Clear); 17] = [
+const SIDE_FIELDS: [(&str, Clear); 16] = [
     ("at", |side| side.at = None),
     ("edges", |side| side.edges = None),
     ("span", |side| side.span = None),
-    ("sides", |side| side.sides = None),
     ("delimiter", |side| side.delimiter = None),
     ("separator_kind", |side| side.separator_kind = None),
     ("flanks", |side| side.flanks = sittir_core::layout_kinds::Flanks::default()),
@@ -835,8 +832,8 @@ const SIDE_FIELDS: [(&str, Clear); 17] = [
     ("depth", |side| side.depth = 0),
     ("run", |side| side.run.clear()),
     ("spans", |side| side.spans.clear()),
-    ("starts", |side| side.starts = None),
-    ("spans_and_starts", |side| side.spans_and_starts = None),
+    ("positions", |side| side.positions.clear()),
+    ("spans_and_positions", |side| side.spans_and_positions = None),
 ];
 
 fn words_after_flags(side: &SideRecord) -> u64 {
@@ -1073,7 +1070,7 @@ fn cell_holds_row_kind(cell: KindId, row: sittir_core::arena::side::NodeFacts) -
 
 #[test]
 fn a_cell_holding_the_grammar_kind_of_a_row_stamped_as_another_does_not_match() {
-    let row = sittir_core::arena::side::NodeFacts { kind: KindId(1), field: None, alias: Some(KindId(2)), named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+    let row = sittir_core::arena::side::NodeFacts { kind: KindId(1), field: None, alias: Some(KindId(2)), named: true, extra: false, missing: false, holds_error: false };
     assert!(cell_holds_row_kind(KindId(2), row));
     assert!(!cell_holds_row_kind(KindId(1), row));
     assert!(cell_holds_row_kind(KindId(1), sittir_core::arena::side::NodeFacts { alias: None, ..row }));
@@ -1183,4 +1180,144 @@ fn read_census() {
     let mut line = serde_json::to_string(&tally).expect("json");
     line.push('\n');
     std::fs::OpenOptions::new().create(true).append(true).open(std::env::var("SITTIR_CENSUS_OUT").expect("SITTIR_CENSUS_OUT")).expect("out").write_all(line.as_bytes()).expect("write");
+}
+
+/// The holders a parsed root's walk meets for each entry it reaches, by
+/// address: a record by the cell, list item or row naming it, or, named by
+/// no cell of its parent, by the residual run; a run by its list cell or
+/// row; a side record by its record or the rows over it; a `TextRef` by its
+/// cell. And the records the residual run holds. The source side record,
+/// which each side record of the tree names, is left out.
+fn holders_from<N: RecordCells>(arena: &dyn ArenaRead, root: Address) -> (HashMap<Address, u32>, HashSet<Address>) {
+    fn named(holders: &mut HashMap<Address, u32>, at: Address) -> bool {
+        let held = holders.entry(at).or_insert(0);
+        *held += 1;
+        *held == 1
+    }
+    fn listed(holders: &mut HashMap<Address, u32>, arena: &dyn ArenaRead, word: CellWord, cells: &mut Vec<Cell>) {
+        if word.0 == 0 {
+            return;
+        }
+        let list = ListCell::of_word(word, arena).expect("a list");
+        if named(holders, run_entry(list)) {
+            cells.extend(list.cells(arena).expect("its items").map(|item| Cell::decode(item, arena).expect("an item")));
+        }
+    }
+    let (mut holders, mut residual, mut pending, mut cells) = (HashMap::new(), HashSet::new(), vec![root], Vec::new());
+    while let Some(record) = pending.pop() {
+        cells.clear();
+        if let Some(shape) = N::shape(header_of(arena.word(record).expect("a header")).0) {
+            let words = arena.words(record, shape.words.max(2)).expect("its words");
+            for cell in shape.cells {
+                let word = CellWord(words[cell.word as usize]);
+                if cell.run {
+                    listed(&mut holders, arena, word, &mut cells);
+                } else {
+                    cells.push(Cell::decode(word, arena).expect("a cell"));
+                }
+            }
+        }
+        let by_cell: HashSet<Address> = cells.iter().filter_map(|cell| if let Cell::Child { at, .. } = cell { Some(*at) } else { None }).collect();
+        let side = Address(arena.words(record, 2).expect("its header")[1]);
+        let mut fields = side;
+        if side != Address::NONE && named(&mut holders, side) {
+            if let Some(rows) = sittir_core::arena::RowFields::read(arena, side).expect("its side record") {
+                for row in rows.cells() {
+                    listed(&mut holders, arena, row, &mut cells);
+                }
+                fields = rows.next.unwrap_or(Address::NONE);
+                if fields != Address::NONE {
+                    named(&mut holders, fields);
+                }
+            }
+        }
+        if fields != Address::NONE {
+            for entry in SideRecord::read(arena, fields).expect("its fields").run {
+                if let RunEntry::Record { at } = entry {
+                    if !by_cell.contains(&at) {
+                        residual.insert(at);
+                        if named(&mut holders, at) {
+                            pending.push(at);
+                        }
+                    }
+                }
+            }
+        }
+        for cell in &cells {
+            match *cell {
+                Cell::Child { at, .. } if named(&mut holders, at) => pending.push(at),
+                Cell::Leaf { text, .. } | Cell::Text { text } => {
+                    named(&mut holders, text);
+                }
+                _ => {}
+            }
+        }
+    }
+    (holders, residual)
+}
+
+/// Each of `sources` whose parsed tree breaks the one-holder census: an
+/// entry with other than one holder, save a placed extra, which its row and
+/// the residual run hold; an entry whose count is not the number of its
+/// holders; or a live entry of the source's spans its root's walk does not
+/// reach.
+fn holder_census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, sources: &[String]) -> (usize, Vec<String>) {
+    let mut broken = Vec::new();
+    for source in sources {
+        let mut engine = Engine::new(grammar, options()).expect("an engine");
+        let Some(root) = engine.parse_records::<N>(source).expect("a parsed tree").root else { continue };
+        let mut built = engine.written().built_mut();
+        let (holders, residual) = holders_from::<N>(&*built, root);
+        let read = sittir_core::arena::RunNodes::read_of(&*built, root).expect("the root's source side record");
+        let own = [Some(read), SideRecord::read(&*built, read).expect("the source side record").spans_and_positions];
+        let mut wrong = Vec::new();
+        for (&at, &held) in &holders {
+            match built.chunk_kind(at.chunk()) {
+                Some(sittir_core::arena::ChunkKind::TextRefs) if held != 1 => wrong.push(format!("TextRef {at:?} held by {held}")),
+                Some(sittir_core::arena::ChunkKind::Words) => {
+                    let count = built.count_of(at).expect("a count") & 0x7f;
+                    if u32::from(count) != held || !(held == 1 || (held == 2 && residual.contains(&at))) {
+                        wrong.push(format!("entry {at:?} counted {count}, held by {held}"));
+                    }
+                }
+                _ => {}
+            }
+        }
+        if built.count_of(root) != Ok(0x81) {
+            wrong.push(format!("the root counted {:?}, its handle's one count", built.count_of(root)));
+        }
+        for span in sittir_core::arena::read_spans(&*built, read).expect("the source's spans") {
+            for chunk in span.start.chunk()..=Address(span.end.0 - 1).chunk() {
+                for word in built.entry_starts(chunk) {
+                    let at = Address::new(chunk, word).expect("an address");
+                    if span.contains(&at) && at != root && !own.contains(&Some(at)) && !holders.contains_key(&at) && built.count_of(at).is_ok_and(|count| count != 0) {
+                        wrong.push(format!("entry {at:?} live and unreached"));
+                    }
+                }
+            }
+        }
+        if !wrong.is_empty() {
+            broken.push(format!("{source:?}: {}", wrong.join("; ")));
+        }
+    }
+    (sources.len(), broken)
+}
+
+#[test]
+fn every_entry_a_parsed_tree_leaves_has_one_holder_a_placed_extra_two_each_counted_and_its_root_reaches_them() {
+    use sittir_parity_tests::{edge_and_malformed_sources as edge, fixture_sources as fixtures};
+    let checked = [
+        ("python", holder_census::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge("python"))),
+        ("regex", holder_census::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &edge("regex"))),
+        ("rust", holder_census::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge("rust"))),
+        ("scm", holder_census::<_, sittir_scm::render::AnyNode>(sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &edge("scm"))),
+        ("typescript", holder_census::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &edge("typescript"))),
+        ("go", holder_census::<_, sittir_go::render::AnyNode>(sittir_go::GoGrammar, sittir_go::render::options::defaults, &fixtures("go"))),
+        ("java", holder_census::<_, sittir_java::render::AnyNode>(sittir_java::JavaGrammar, sittir_java::render::options::defaults, &fixtures("java"))),
+        ("csharp", holder_census::<_, sittir_csharp::render::AnyNode>(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, &fixtures("csharp"))),
+    ];
+    for (name, (sources, broken)) in checked {
+        assert!(sources > 0, "{name} has edge and malformed sources");
+        assert!(broken.is_empty(), "{name}: {} of {sources} sources break the census:\n{}", broken.len(), broken.iter().take(6).cloned().collect::<Vec<_>>().join("\n"));
+    }
 }

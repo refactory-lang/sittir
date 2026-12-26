@@ -8,8 +8,8 @@ import {
 	listItems,
 	listOption,
 	ownerElements,
-	ownerView,
-	refuseParsedStub
+	ownedList,
+	ownerView
 } from '../src/utils.ts';
 
 const wrapperSpec = { kind: 5, content: 'content', decorations: ['attributes'] };
@@ -38,15 +38,6 @@ const wrappedOwner = (list: object | undefined, wrapper?: typeof wrapperSpec, tr
 		...sharedMembers(view)
 	};
 	holdListItems(node, listItems(ownerElements((node.items as () => unknown)(), 'elements'), wrapper));
-	return node as any;
-};
-
-const builtOwner = (list: object | undefined, storage = '_items') => {
-	const view = ownerView(list, '_element');
-	if (view.stored === undefined) refuseParsedStub(storage);
-	const items = listItems(ownerElements(view.list, 'elements'), undefined);
-	const node: Record<PropertyKey, unknown> = { $type: 1, _items: list, length: items.length, ...sharedMembers(view) };
-	holdListItems(node, items);
 	return node as any;
 };
 
@@ -107,7 +98,7 @@ describe('a list owner', () => {
 	});
 
 	it('built over a coordinate no tree can read, is refused at the build', () => {
-		expect(() => builtOwner({ $type: 9, $treeHandle: 4, $span: { start: 0, end: 3 } })).toThrow(/read stub/);
+		expect(() => ownedList({ $type: 9, $treeHandle: 4, $span: { start: 0, end: 3 } })).toThrow(/does not hold that tree/);
 	});
 
 	it('reads an empty list node that carries its own handle as empty, not as a stub', () => {

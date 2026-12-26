@@ -18,6 +18,9 @@ import type {
 	FloatPoint,
 	FloatLeadingPoint,
 	FloatScientific,
+	BareTuplePattern,
+	SpreadPattern,
+	MapSpreadPattern,
 	LambdaExpression,
 	Identifier,
 	IntegerDecimalPlain,
@@ -48,31 +51,43 @@ export namespace FExpression {
 
 export type ListSplatPattern = {
 	readonly $type: TSKindId.SpreadPattern;
+	readonly __slotHints__?: SpreadPattern['__slotHints__'];
+	readonly __draftSlots__?: SpreadPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
 export type Lambda = {
 	readonly $type: TSKindId.LambdaExpression;
+	readonly __slotHints__?: LambdaExpression['__slotHints__'];
+	readonly __draftSlots__?: LambdaExpression['__draftSlots__'];
 	readonly body: () => Expression;
 };
 
 export type PatternList = {
 	readonly $type: TSKindId.BareTuplePattern;
+	readonly __slotHints__?: BareTuplePattern['__slotHints__'];
+	readonly __draftSlots__?: BareTuplePattern['__draftSlots__'];
 	readonly elements: () => NonEmptyArray<Pattern>;
 };
 
 export type CasePatternList = {
 	readonly $type: TSKindId.BareTuplePattern;
+	readonly __slotHints__?: BareTuplePattern['__slotHints__'];
+	readonly __draftSlots__?: BareTuplePattern['__draftSlots__'];
 	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList>;
 };
 
 export type SplatPatternList = {
 	readonly $type: TSKindId.SpreadPattern;
+	readonly __slotHints__?: SpreadPattern['__slotHints__'];
+	readonly __draftSlots__?: SpreadPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
 
 export type SplatPatternDictionary = {
 	readonly $type: TSKindId.MapSpreadPattern;
+	readonly __slotHints__?: MapSpreadPattern['__slotHints__'];
+	readonly __draftSlots__?: MapSpreadPattern['__draftSlots__'];
 	readonly pattern: () => Identifier;
 };
 

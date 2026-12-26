@@ -13,6 +13,7 @@ import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from './linked.ts';
 import { coerceText } from './emit-from.ts';
 import { evaluateTempGrammar } from './temp-grammar.ts';
+import { IR_STAND_IN } from './ir-stand-in.ts';
 
 export async function emitted(grammar: { rules: readonly string[]; options: string }): Promise<{ factories: string; loose: string; pkg: EmitAllResult }> {
 	const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: grammar.rules.join(', ') }, grammar.options);
@@ -37,9 +38,12 @@ export async function typeProbe(pkg: EmitAllResult, probe: string): Promise<Type
 				'types-internal.ts': flatSpecifiers(printTypesInput(pkg.typesInternal)),
 				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
 				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
-				'factories.ts': flatSpecifiers(pkg.factories),
+				'objects.ts': flatSpecifiers(pkg.factories),
+				'data.ts': flatSpecifiers(pkg.factoriesData),
+				'factories.ts': "export * from './objects.ts';",
 				'from.ts': flatSpecifiers(coerceText(pkg.from)),
-				'raw.ts': flatSpecifiers(pkg.factories),
+				'raw.ts': flatSpecifiers(pkg.factoriesDispatch),
+				'ir.ts': IR_STAND_IN,
 				'probe.ts': probe
 			}
 		},

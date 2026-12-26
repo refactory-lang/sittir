@@ -31,7 +31,7 @@ const shape = (entries: readonly unknown[]): unknown[] => entries.map((entry) =>
 describe("a built record's side is read from its record in the arena, with no native call", () => {
 	it('reads a written leading side back: its gap codes, then its row', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
-		const statement = rs.build.expressionStatement(rs.build.identifier('a')).$trivia.leading(rs.build.layout.blankline, '// c', rs.build.layout.newline);
+		const statement = rs.build.expressionStatement(rs.build.identifier('a')).$trivia.with({ leading: [rs.build.layout.blankline, '// c', rs.build.layout.newline] });
 		const read = crossings(() => statement.$trivia.leading());
 		expect(shape(read.value)).toEqual([rs.kinds.Blankline, '// c\n', rs.kinds.Newline]);
 		expect(read.calls).toBe(0);
@@ -39,7 +39,7 @@ describe("a built record's side is read from its record in the arena, with no na
 
 	it('reads a side its codes hold whole, and a side no write gave it as empty', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
-		const statement = rs.build.expressionStatement(rs.build.identifier('a')).$trivia.trailing(rs.build.layout.space);
+		const statement = rs.build.expressionStatement(rs.build.identifier('a')).$trivia.with({ trailing: [rs.build.layout.space] });
 		const read = crossings(() => [statement.$trivia.trailing(), statement.$trivia.leading()]);
 		expect(read.value.map(shape)).toEqual([[rs.kinds.Space], []]);
 		expect(read.calls).toBe(0);
@@ -49,7 +49,7 @@ describe("a built record's side is read from its record in the arena, with no na
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const gaps = ['tight', 'space', 'tab', 'newline', 'blankline', 'doubleBlankline'] as const;
 		const kinds = [rs.kinds.Tight, rs.kinds.Space, rs.kinds.Tab, rs.kinds.Newline, rs.kinds.Blankline, rs.kinds.DoubleBlankline];
-		const statements = gaps.map((gap) => rs.build.expressionStatement(rs.build.identifier('a')).$trivia.leading(rs.build.layout[gap]).$trivia.trailing(rs.build.layout[gap]));
+		const statements = gaps.map((gap) => rs.build.expressionStatement(rs.build.identifier('a')).$trivia.with({ leading: [rs.build.layout[gap]], trailing: [rs.build.layout[gap]] }));
 		const read = crossings(() => statements.map((statement) => [...statement.$trivia.leading(), ...statement.$trivia.trailing()]));
 		expect(read.value).toEqual(kinds.map((kind) => [kind, kind]));
 		expect(read.calls).toBe(0);
@@ -57,7 +57,7 @@ describe("a built record's side is read from its record in the arena, with no na
 
 	it('reads a comment and a layout member written to an inner side', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
-		const block = rs.build.block().$trivia.inner('/* c */', rs.build.layout.newline);
+		const block = rs.build.block().$trivia.with({ inner: ['/* c */', rs.build.layout.newline] });
 		const read = crossings(() => block.$trivia.inner());
 		expect(shape(read.value)).toEqual(['/* c */', rs.kinds.Newline]);
 		expect(read.calls).toBe(0);
@@ -67,23 +67,30 @@ describe("a built record's side is read from its record in the arena, with no na
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const read = rs.parse('fn f() { § }\n');
 		const error = read.$query().$descendants.ofType(rust.kinds.Block).at(0).$trivia.inner().find(isErrorNode);
-		const block = rs.build.block().$trivia.trailing(error);
+		const block = rs.build.block().$trivia.with({ trailing: [error] });
 		expect(block.$trivia.trailing().map((entry: { $text(): string }) => entry.$text())).toEqual(['§']);
 		expect(String(block.$render())).toBe('{} §');
 	});
 });
 
-describe("a built record's sides are written into its record in the arena, with no native call", () => {
+describe("a built record's sides are written into its record in the arena, with no native call but the release of what an update replaced", () => {
 	it("writes a record's own side, a leaf's site and a copy's sites", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const comment = rs.build.lineComment(' c');
 		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
+		assignment.left().$update((draft: any) => {
+			draft.$trivia.with({ leading: ['/* l */'] });
+		});
 		const statement = rs.build.expressionStatement(assignment);
-		const leaf = assignment.left();
+		const made = (write: () => unknown): unknown => {
+			const before = calls;
+			const written = write();
+			return [calls - before, written];
+		};
+		expect(made(() => statement.$update((draft: any) => draft.$trivia.with({ leading: [rs.build.layout.newline, comment] })))).toEqual([1, undefined]);
+		const held = statement.content().expression();
 		const before = calls;
-		statement.$trivia.leading(rs.build.layout.newline, comment);
-		leaf.$trivia.leading('/* l */');
-		const copy = assignment.$with.right(rs.build.identifier('c'));
+		const copy = held.$with.right(rs.build.identifier('c'));
 		expect(calls - before).toBe(0);
 		expect(shape(statement.$trivia.leading())).toEqual([rs.kinds.Newline, '// c\n']);
 		expect(String(copy.$render())).toBe('/* l */ a = c');
@@ -92,19 +99,24 @@ describe("a built record's sides are written into its record in the arena, with 
 	it("copies its source's leaf sites but not one at the word it replaces, holds each copied row once more, and writes a row the two share anew for the one written", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
+		assignment.left().$update((draft: any) => {
+			draft.$trivia.with({ leading: ['/* l */'] });
+		});
+		assignment.right().$update((draft: any) => {
+			draft.$trivia.with({ leading: ['/* r */'] });
+		});
 		const [left, right] = [assignment.left(), assignment.right()];
-		left.$trivia.leading('/* l */');
-		right.$trivia.leading('/* r */');
 		const copy = assignment.$with.right(rs.build.identifier('c'));
 		const { arena } = arenaRefOf(copy)!;
 		const [, word, item] = siteOf(left.$site);
 		const [, rightWord] = siteOf(right.$site);
 		const [from, to] = [arenaRefOf(assignment)!.at!, arenaRefOf(copy)!.at!];
-		expect(shape(arena.leafSide(to, word!, item!, 'leading')!)).toEqual(['/* l */']);
-		expect(arena.leafSide(to, rightWord!, 0, 'leading')).toBeUndefined();
+		const link = copy.left().$link;
+		expect(shape(arena.leafSide(to, word!, item!, 'leading', link)!)).toEqual(['/* l */']);
+		expect(arena.leafSide(to, rightWord!, 0, 'leading', link)).toBeUndefined();
 		arena.writeLeafSide(to, word!, item!, 'leading', [{ $type: rs.kinds.BlockComment, $record: arenaRefOf(rs.build.blockComment(rs.build.blockCommentRegular(' n ')))!.at! }]);
-		expect(shape(arena.leafSide(from, word!, item!, 'leading')!)).toEqual(['/* l */']);
-		expect(shape(arena.leafSide(to, word!, item!, 'leading')!)).toEqual(['/* n */']);
+		expect(shape(arena.leafSide(from, word!, item!, 'leading', left.$link)!)).toEqual(['/* l */']);
+		expect(shape(arena.leafSide(to, word!, item!, 'leading', link)!)).toEqual(['/* n */']);
 		assignment[Symbol.dispose]();
 		expect(String(copy.$render())).toBe('/* n */ a = c');
 	});
@@ -113,7 +125,9 @@ describe("a built record's sides are written into its record in the arena, with 
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse('fn a() {}\n/* c */ ;\nfn b() {}\n');
 		const [one, other] = [root.$with.statements(...root.statements()), root.$with.statements(...root.statements())];
-		one.$trivia.leading('// own');
+		one.$update((draft: any) => {
+			draft.$trivia.with({ leading: ['// own'] });
+		});
 		const units = (node: object) => unitSidesOf(node)!.map((unit) => ({ ...unit, leading: unit.leading === undefined ? undefined : shape(unit.leading), trailing: unit.trailing === undefined ? undefined : shape(unit.trailing) }));
 		expect(() => writeUnitSides(one, [{ slot: '_statements', item: 1, leading: [rs.build.lineComment(' a')], inner: [rs.build.lineComment(' in')] }])).toThrow(/inner side on a node with no record/);
 		expect(units(one)).toEqual([{ slot: '_statements', item: 1, leading: ['/* c */'] }]);
@@ -139,16 +153,18 @@ describe("a built record's unit and leaf sites are read from its record in the a
 	it("reads a built leaf's written side from the site its holder keeps", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
+		assignment.left().$update((draft: any) => {
+			draft.$trivia.with({ leading: ['/* c */'] });
+		});
 		const leaf = assignment.left();
 		const [holder, word, item] = siteOf(leaf.$site);
-		leaf.$trivia.leading('/* c */');
 		const arena = arenaRefOf(assignment)!.arena;
-		const read = crossings(() => [arena.leafSide(holder!, word!, item!, 'leading'), arena.leafSide(holder!, word!, item!, 'trailing')]);
+		const read = crossings(() => [arena.leafSide(holder!, word!, item!, 'leading', leaf.$link), arena.leafSide(holder!, word!, item!, 'trailing', leaf.$link)]);
 		expect([shape(read.value[0]!), read.value[1]]).toEqual([['/* c */'], undefined]);
 		expect(read.calls).toBe(0);
 	});
 
-	it("reads a copy's unit sides, once the work waiting on its source has run", async () => {
+	it("reads the unit sides of an edited record's copy", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse('fn a() {}\n/* c */ ;\nfn b() {}\n');
 		const rebuilt = root.$with.statements(...root.statements());
@@ -161,10 +177,12 @@ describe("a built record's unit and leaf sites are read from its record in the a
 		const assignment = rs.build.assignmentExpression({ left: rs.build.identifier('a'), right: rs.build.identifier('b') });
 		const leaf = assignment.left();
 		const [, word, item] = siteOf(leaf.$site);
-		leaf.$trivia.leading('/* c */');
+		leaf.$update((draft: any) => {
+			draft.$trivia.with({ leading: ['/* c */'] });
+		});
 		const copy = assignment.$with.right(rs.build.identifier('c'));
 		const { arena, at } = arenaRefOf(copy)!;
-		expect(shape(arena.leafSide(at!, word!, item!, 'leading')!)).toEqual(['/* c */']);
+		expect(shape(arena.leafSide(at!, word!, item!, 'leading', copy.left().$link)!)).toEqual(['/* c */']);
 		expect(String(copy.$render())).toBe('/* c */ a = c');
 	});
 });

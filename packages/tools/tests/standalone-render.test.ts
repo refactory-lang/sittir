@@ -66,7 +66,7 @@ const GRAMMARS: Record<'rust' | 'python' | 'typescript', Grammar> = {
 			error: 'if e:\n    f\n    $',
 			edited: 'if z:\n    f',
 			nested: 'if b:\n    c',
-			leading: 'if e:\n    f\n    # w\n    h',
+			leading: 'if e:\n    f\n    # w\n    h\n',
 			trailing: 'if e:\n    f\n    h # w\n',
 			built: 'if e:\n    f\n'
 		},
@@ -93,8 +93,8 @@ const GRAMMARS: Record<'rust' | 'python' | 'typescript', Grammar> = {
 			error: 'if (a) {\n  @;\n  b;\n}',
 			edited: 'if (z) {\n  b;\n}',
 			nested: 'if (b) {\n  c;\n}',
-			leading: 'if (a) {\n  b;\n  // w\n  c;\n}',
-			trailing: 'if (a) {\n  b;\n  c; // w\n}',
+			leading: 'if (a) {\n  b;\n  // w\n  c;\n}\n',
+			trailing: 'if (a) {\n  b;\n  c; // w\n}\n',
 			built: 'if (a) {\n  b;\n}'
 		},
 		condition: (e, name) => e.build.parenthesizedExpression(e.build.identifier(name)),
@@ -145,10 +145,12 @@ describe.each(Object.entries(GRAMMARS))('a nested %s node rendered on its own st
 		});
 
 		it.each(['leading', 'trailing'] as const)('parsed, a %s side written on a statement inside it', (side) => {
-			const node = parsedIf(grammar.sources.two);
-			const [, second] = [...node.$query().$descendants.ofType(e.kinds[grammar.statement])];
-			second.$trivia[side](grammar.comment(e));
-			expect(render(node)).toBe(grammar.alone[side]);
+			const root = e.parse(grammar.sources.two);
+			const [, second] = [...root.$query().$descendants.ofType(kind).at(0).$query().$descendants.ofType(e.kinds[grammar.statement])];
+			second.$update((draft: any) => {
+				draft.$trivia.with({ [side]: [grammar.comment(e)] });
+			});
+			expect(render(find(root, kind))).toBe(grammar.alone[side]);
 		});
 
 		it('built on its own', () => {

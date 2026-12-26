@@ -29,6 +29,10 @@ pub struct KindAttrs {
     /// it reads as when its span is empty or its tokens do not tile it.
     #[allow(clippy::option_option, reason = "the attribute's three spellings: absent, bare `text`, and `text = \"…\"`")]
     pub text: Option<Option<LitStr>>,
+    /// `swallows_cr`, beside `text`: the leaf's text takes the `\r` of a
+    /// `\r\n` after it, which a built holder writes with the line break
+    /// (`options::KindFlags::SWALLOWS_CR`).
+    pub swallows_cr: bool,
     pub interior: Option<LitStr>,
     /// `affixes = ("open", "close")`, beside `interior`: the interior is its
     /// one capture between these fixed texts, so a matching text's capture
@@ -175,6 +179,13 @@ impl CellStamp {
 /// `#[slot]` or `#[slot(…)]` on a field.
 #[derive(Default)]
 pub struct SlotAttrs {
+    /// The slot's number among its node's slots, as codegen numbers them for
+    /// a read and a query alike: what a read routes a child to
+    /// (`Route::Slot`), what a token interior's capture list is indexed by,
+    /// and where the record shape keeps the slot (`RecordShape::slots`). A
+    /// token interior's `verbatim` text is no slot of the node, so it has
+    /// none.
+    pub number: Option<u16>,
     pub fields: Vec<Path>,
     pub untagged: bool,
     pub presence: Option<Presence>,
@@ -183,6 +194,8 @@ pub struct SlotAttrs {
     /// query lists as named.
     pub listed: Vec<Path>,
     pub capture: Option<LitStr>,
+    /// The fixed text a capture kept as a bit spells when it is set.
+    pub spelling: Option<LitStr>,
     pub scalar: bool,
     pub cell: CellStamp,
     /// The slot's gaps take its seat table's arms at prepare (`SeatSlot`).
@@ -320,6 +333,7 @@ pub fn kind_attrs(attrs: &[Attribute]) -> syn::Result<KindAttrs> {
                 "shown_as" => out.shown_as = paths(meta.value()?)?,
                 "content_list" => out.content_list = true,
                 "text" => out.text = Some(if meta.input.peek(Token![=]) { Some(meta.value()?.parse()?) } else { None }),
+                "swallows_cr" => out.swallows_cr = true,
                 "interior" => out.interior = Some(meta.value()?.parse()?),
                 "affixes" => out.affixes = Some(affixes(meta.value()?)?),
                 "scanned" => out.scanned = true,
@@ -356,12 +370,14 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
     }
     attr.parse_nested_meta(|meta| {
         match key(&meta.path).as_str() {
+            "number" => out.number = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "field" => out.fields.extend(paths(meta.value()?)?),
             "untagged" => out.untagged = true,
             "presence" => out.presence = Some(presence(meta.value()?)?),
             "separator" => out.separators.extend(token_groups(meta.value()?)?),
             "listed" => out.listed.extend(paths(meta.value()?)?),
             "capture" => out.capture = Some(meta.value()?.parse()?),
+            "spelling" => out.spelling = Some(meta.value()?.parse()?),
             "scalar" => out.scalar = true,
             "word" => out.cell.word = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "run" => out.cell.run = true,

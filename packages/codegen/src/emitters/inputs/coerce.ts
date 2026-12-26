@@ -9,6 +9,7 @@ export interface CoercerCall {
 export interface ListCall {
 	readonly coercer: string;
 	readonly unwraps: boolean;
+	readonly takes?: string;
 }
 
 export interface RefusedText {
@@ -58,6 +59,12 @@ export interface SlotFunctionInput {
 	readonly config?: TaggedResult;
 	readonly list?: ListCall;
 	readonly takes: string;
+}
+
+export interface ListTestInput {
+	readonly kind: 'listTest';
+	readonly name: string;
+	readonly lists: readonly KindRefInput[];
 }
 
 export interface TaggedCall {
@@ -119,7 +126,7 @@ export interface ItemFunctionInput {
 	readonly slot?: string;
 }
 
-export type CoerceHelper = '_refuse' | '_member' | '_word' | '_text' | '_constant' | '_only' | '_each' | '_isConfig' | '_led';
+export type CoerceHelper = '_refuse' | '_member' | '_word' | '_text' | '_constant' | '_only' | '_each' | '_hasItems' | '_isConfig' | '_led';
 
 export const NUMBER_FUNCTION = '_number';
 
@@ -132,7 +139,7 @@ export interface RefusedWordsImport {
 	readonly kind: 'refusedWordsImport';
 }
 
-export type CoerceItem = SlotFunctionInput | TaggedFunctionInput | LexedFunctionInput | SpellingPattern | LeadFunctionInput | NumberFunctionInput | ItemFunctionInput | CoerceHelperItem | RefusedWordsImport;
+export type CoerceItem = SlotFunctionInput | ListTestInput | TaggedFunctionInput | LexedFunctionInput | SpellingPattern | LeadFunctionInput | NumberFunctionInput | ItemFunctionInput | CoerceHelperItem | RefusedWordsImport;
 
 export interface CoerceEmitInput {
 	readonly items: readonly (TypesItem | CoerceItem)[];

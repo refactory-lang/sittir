@@ -25,11 +25,11 @@ pub const RELEASED: u32 = 1 << 31;
 
 /// The layout a record's header word holds above its flags, each value a
 /// `LayoutKinds::code`: up to three for its leading side, then one for its
-/// trailing side. A built record's are the gap members at the head of each
-/// side a write gave it, read before what the store's row holds for the
-/// side (`TriviaStore`); a read's record's is the blank-line kind its parse
-/// set the item after it apart with, as its trailing side's whole
-/// (`Hydration::set_apart`).
+/// trailing side. A side's codes are the whole of it, a side of gap members
+/// alone that fits, and stand only where the store holds no row for the
+/// side (`TriviaStore`). A read's record's trailing code is the blank-line
+/// kind its parse set the item after it apart with
+/// (`Hydration::set_apart`), until the side takes a comment and is a row.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct HeaderLayout {
     pub leading: [LayoutKinds; LEADING_CODES],
@@ -482,33 +482,23 @@ pub(super) fn cells_in(arena: &dyn ArenaRead, words: &[u32], record: RecordShape
     Ok(())
 }
 
-/// What a walk over a parsed record's cells visits: each cell, decoded,
-/// with its slot's shape and its item, and each list slot's run, at the
-/// entry its list cell names, its length word.
-#[derive(Debug, Clone, Copy)]
-pub(super) enum ParsedCell {
-    Cell(CellShape, u32, Cell),
-    Run(Address),
-}
-
-/// Visits each cell of the parsed record at `at`, of shape `record`: a
-/// slot's one cell as item 0, and a list slot's run, then each of its items'
-/// cells.
+/// Visits each cell of the parsed record at `at`, of shape `record`, decoded,
+/// with its slot's shape and its item: a slot's one cell as item 0, and each
+/// item's cell of a list slot's run.
 ///
 /// # Errors
 ///
 /// What reading the record or a run or decoding a cell refuses, and
 /// `ArenaError::Malformed` for a cell word past the record; and what
 /// `visit` refuses.
-pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, mut visit: impl FnMut(ParsedCell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
+pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, mut visit: impl FnMut(CellShape, u32, Cell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
     record_cells(arena, at, record, Lists::Runs, |shape, _, word| {
         if !shape.run {
-            return visit(ParsedCell::Cell(shape, 0, Cell::decode(word, arena)?));
+            return visit(shape, 0, Cell::decode(word, arena)?);
         }
         let Some(run) = run_of(word)? else { return Ok(()) };
-        visit(ParsedCell::Run(run))?;
         for (item, n) in ListCell::of_run(run, arena)?.cells(arena)?.zip(0..) {
-            visit(ParsedCell::Cell(shape, n, Cell::decode(item, arena)?))?;
+            visit(shape, n, Cell::decode(item, arena)?)?;
         }
         Ok(())
     })

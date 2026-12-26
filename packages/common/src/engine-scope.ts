@@ -1,10 +1,13 @@
 import type { Arena } from './built-arena.ts';
+import type { DraftSession } from './draft.ts';
 import type {
 	AnyUntypedNode,
 	EngineIdentity,
+	KindMembership,
 	LanguageAPI,
 	LanguageHooks,
 	NativeSlots,
+	NodeCoordinate,
 	NodeStorage,
 	NodeStorageOptions,
 	Pending,
@@ -12,9 +15,10 @@ import type {
 	Rendered,
 	StructureTable
 } from '@sittir/types';
-import { isLeafLiteral } from './handle.ts';
+import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
+import type { NodeData, ObjectStorage } from './object-storage.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
-import { decodeTree, isCoordinate } from './read.ts';
+import { decodeTree, isCoordinate, type TreeHandle } from './read.ts';
 
 export interface LiveEngine extends EngineIdentity {
 	render(node: AnyUntypedNode | number, options?: object): Rendered;
@@ -26,6 +30,9 @@ export interface EngineHandle {
 	current: LiveEngine | EngineIdentity;
 	/** The arena an engine's record builders write into. */
 	arena?: Arena;
+	objects?: ObjectStorage;
+	withNode?: (node: object, setter: string, args: readonly unknown[]) => unknown;
+	editors?: DraftEditors;
 	/** The record builder module the engine's builders dispatch to; without one they build objects. */
 	records?: object;
 	readonly settle: <T>(node: T) => T;
@@ -39,23 +46,58 @@ export interface EngineHandle {
 	readonly admitHoisted?: (kind: number, property: string, values: readonly unknown[]) => void;
 }
 
+export interface OpenDraft {
+	readonly build: object;
+	readonly session: DraftSession;
+	readonly handle: TreeEngineHandle;
+}
+
+export interface DraftEditors {
+	readonly open: () => OpenDraft;
+	readonly withDraft: <N extends object>(node: N, callback: unknown) => N;
+	readonly updateDraft: (node: object, callback: unknown) => void;
+}
+
+export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
+
 export interface TreeEngineHandle extends EngineHandle {
 	hydrate: LanguageHooks<LanguageAPI>['hydrate'];
+	readonly view: ViewNode;
 	readonly querySlots: QuerySlots;
 	readonly nativeSlots?: NativeSlots;
 	readonly structure: StructureTable;
+	readonly membership: KindMembership;
 }
 
 export function sameLanguage(a: EngineIdentity, b: EngineIdentity): boolean {
 	return a.language === b.language;
 }
 
-export function engineOf(value: unknown): EngineHandle['current'] | undefined {
+export interface PartEdit {
+	readonly language: object;
+	refuse(): never;
+	held(part: Part, accessor: string): unknown;
+}
+
+export abstract class Part {
+	abstract get $engine(): () => PartEdit;
+}
+
+export const isPart = (value: object): value is Part => value instanceof Part || Array.isArray(value);
+
+type Owner = EngineHandle['current'] | PartEdit | undefined;
+
+export function ownerOf(value: unknown): Owner {
 	if (typeof value !== 'object' || value === null) return undefined;
 	const bound = (value as { readonly $engine?: unknown }).$engine;
-	if (typeof bound === 'function') return (bound as (this: unknown) => EngineHandle['current'] | undefined).call(value);
+	if (typeof bound === 'function') return (bound as (this: unknown) => Owner).call(value);
 	const tree = treeOf(value);
 	return tree === undefined ? undefined : treeHandles.get(tree)?.current;
+}
+
+export function engineOf(value: unknown): EngineHandle['current'] | undefined {
+	const owner = ownerOf(value);
+	return owner !== undefined && 'refuse' in owner ? owner.refuse() : owner;
 }
 
 export function foreignEngine(value: unknown, identity: EngineIdentity): EngineHandle['current'] | undefined {
@@ -82,7 +124,7 @@ function kindLabel(current: EngineIdentity, kind: string | number): string {
 	return typeof kind === 'string' ? kind : (current.trivia.kindName(kind) ?? String(kind));
 }
 
-function admitChild(current: EngineIdentity, own: object | undefined, kind: string | number, slot: string, child: unknown): void {
+export function admitChild(current: EngineIdentity, own: object | undefined, kind: string | number, slot: string, child: unknown): void {
 	if (own !== undefined && typeof child === 'object' && child !== null && (child as { readonly $tree?: unknown }).$tree === own) return;
 	const engine = engineOf(child);
 	if (engine === undefined || engine === current) return;
@@ -105,13 +147,6 @@ export function admitEngines(handle: EngineHandle | undefined, kind: string | nu
 	else for (const child of value) admitChild(current, own, kind, slot, child);
 }
 
-export function admitSlot<T>(handle: EngineHandle | undefined, kind: number, slot: string, value: T): T {
-	if (handle === undefined) return value;
-	handle.admit?.(kind, [{ [slot]: value }], [slot], true);
-	admitEngines(handle, kind, slot, value);
-	return value;
-}
-
 let active: EngineHandle | undefined;
 
 export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
@@ -130,9 +165,11 @@ export function currentHandle(): EngineHandle | undefined {
 
 export const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
 
+export const ENGINE_DISPOSED = 'engine disposed; render it with engine.render(node)';
+
 export function renderText(handle: EngineHandle | undefined, node: object): string {
 	if (handle === undefined) throw new Error(NO_ENGINE);
-	if (!isLive(handle.current)) throw new Error('engine disposed; render it with engine.render(node)');
+	if (!isLive(handle.current)) throw new Error(ENGINE_DISPOSED);
 	return handle.current.render(node as AnyUntypedNode).toString();
 }
 
@@ -177,16 +214,35 @@ export function treeEngineHandle(tree: object): TreeEngineHandle | undefined {
 	return treeHandles.get(tree);
 }
 
+export function handleOf(node: object): EngineHandle | undefined {
+	return isObjectNode(node) ? node[HANDLE] : treeEngineHandle((node as { readonly $tree: object }).$tree);
+}
+
+export function editorOf(node: object): DraftEditors {
+	return editorsOf(handleOf(node));
+}
+
+export function editorsOf(handle: EngineHandle | undefined): DraftEditors {
+	if (handle === undefined) throw new Error(NOT_EDITABLE);
+	if (!isLive(handle.current)) throw new Error(ENGINE_DISPOSED);
+	if (handle.editors === undefined) throw new Error(NOT_EDITABLE);
+	return handle.editors;
+}
+
+export function liveTreeOf(coordinate: NodeCoordinate): TreeHandle {
+	assertHoldsTree(coordinate);
+	const tree = treeOf(coordinate);
+	const current = tree === undefined ? undefined : treeHandles.get(tree)?.current;
+	if (tree === undefined || current === undefined || !isLive(current)) {
+		throw new Error(`this coordinate names tree ${decodeTree(coordinate.$treeHandle)}, which is no longer live: its engine was disposed or its tree released`);
+	}
+	return tree;
+}
+
 export function hydrateStored(value: unknown): unknown {
 	if (!isCoordinate(value)) return value;
-	assertHoldsTree(value);
-	const tree = treeOf(value);
-	const handle = tree === undefined ? undefined : treeHandles.get(tree);
-	if (tree === undefined || handle === undefined || !isLive(handle.current)) {
-		throw new Error(
-			`this coordinate names tree ${decodeTree(value.$treeHandle)}, which is no longer live: its engine was disposed or its tree released`
-		);
-	}
+	const tree = liveTreeOf(value);
+	const handle = treeHandles.get(tree)!;
 	const caller = currentHandle();
 	if (caller !== undefined && !sameLanguage(caller.current, handle.current)) {
 		throw new Error(`a ${handle.current.language.name} node read through a ${caller.current.language.name} engine`);
@@ -200,10 +256,6 @@ export function treeSlotTable(tree: object): QuerySlots | undefined {
 
 export function treeNativeSlots(tree: object): NativeSlots | undefined {
 	return treeHandles.get(tree)?.nativeSlots;
-}
-
-export function treeStructureTable(tree: object): StructureTable | undefined {
-	return treeHandles.get(tree)?.structure;
 }
 
 /** `value` as an accessor of a node of `tree` returns it, through the engine `tree` is bound to; `value` as it is when none is. */

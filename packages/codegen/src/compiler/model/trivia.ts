@@ -3,18 +3,21 @@ import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,
+	AssembledEnum,
 	AssembledPattern,
 	type AssembledNode,
 	AssembledPunctuation,
 	AssembledSupertype,
+	isLexicalToken,
+	type StorageNode,
 	storageKindOfRef,
 	type AdmitsOnlyTightCtx,
 	surfaceNodeOf
 } from './node-map.ts';
-import { endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
+import { breaksStandAlone, carriageReturnsOf, edgeChars, endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
-import { SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { extrasClosure } from '../../dsl/extras.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { DEDENT_TEXT } from '@sittir/model/spacing';
@@ -22,6 +25,7 @@ import { admitsWhitespaceMember } from '../../dsl/whitespace.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import type { RenderRule } from '@sittir/model/rule';
+import { CharSet, type PatternDfa } from '@sittir/model/pattern-automaton';
 
 const triviaKindsByNodeMap = new WeakMap<NodeMap, ReadonlySet<string>>();
 const lineTerminatedByNodeMap = new WeakMap<NodeMap, Map<string, boolean | undefined>>();
@@ -47,6 +51,17 @@ export function triviaKinds(nodeMap: NodeMap): ReadonlySet<string> {
 	return kinds;
 }
 
+export function triviaWithoutFullForm(nodeMap: NodeMap): number[] {
+	const trivia = triviaKinds(nodeMap);
+	return [...nodeMap.nodes]
+		.flatMap(([kind, node]) => {
+			const nodeStorage = storageNodeOf(node);
+			const leavesTextOut = nodeStorage instanceof AbstractAssembledCompound && nodeStorage.fullForm === undefined;
+			return node.kindId !== undefined && leavesTextOut && (node.triviaInterior || trivia.has(kind)) ? [node.kindId] : [];
+		})
+		.sort((a, b) => a - b);
+}
+
 export function depthTriviaKinds(nodeMap: NodeMap): string[] {
 	if (whitespaceTriviaKinds(nodeMap).length === 0) return [];
 	const { indent, dedent } = depthMembersOf(nodeMap);
@@ -66,12 +81,68 @@ export function whitespaceTriviaKinds(nodeMap: NodeMap): string[] {
 	});
 }
 
+const layoutBreakKindsByNodeMap = new WeakMap<NodeMap, ReadonlySet<string>>();
+const carriageReturnKindsByNodeMap = new WeakMap<NodeMap, ReadonlySet<string>>();
+
+export function isLineBreakText(nodeMap: NodeMap, text: string): boolean {
+	const breaks = lineEndingsOf(nodeMap).breaks.chars;
+	return text !== '' && [...text].every((char) => breaks.has(char.codePointAt(0)!));
+}
+
+export function layoutBreakKinds(nodeMap: NodeMap): ReadonlySet<string> {
+	const cached = layoutBreakKindsByNodeMap.get(nodeMap);
+	if (cached !== undefined) return cached;
+	const endsInItsBreak = (nodeStorage: StorageNode): boolean =>
+		nodeStorage.endTerminals.length > 0 && nodeStorage.endTerminals.every((end) => end !== 'empty' && 'literal' in end && isLineBreakText(nodeMap, end.literal));
+	const kinds = new Set(layoutTriviaKinds(nodeMap));
+	for (const [kind, node] of nodeMap.nodes) {
+		const nodeStorage = storageNodeOf(node);
+		if (lineTerminated(nodeMap, kind) === true || (node.triviaInterior && carriageReturnKinds(nodeMap).has(kind)) || (isLexicalToken(nodeStorage) && ((!nodeStorage.immediate && endsInItsBreak(nodeStorage)) || isBreaksOrHoldsNone(nodeMap, nodeStorage)))) kinds.add(kind);
+	}
+	layoutBreakKindsByNodeMap.set(nodeMap, kinds);
+	return kinds;
+}
+
+function isBreaksOrHoldsNone(nodeMap: NodeMap, nodeStorage: StorageNode): boolean {
+	const breaks = lineEndingsOf(nodeMap).breaks.chars;
+	const apart = (chars: CharSet): boolean => breaks.covers(chars) || !breaks.meets(chars);
+	if (nodeStorage instanceof AssembledEnum) {
+		return nodeStorage.values.some((value) => isLineBreakText(nodeMap, value)) && nodeStorage.values.every((value) => apart(CharSet.chars(value)));
+	}
+	const text = wholeTextOf(nodeStorage);
+	return text !== undefined && breaksStandAlone(text, breaks) && endPatternsOf(nodeStorage).every((end) => apart(edgeChars(end)));
+}
+
+export function carriageReturnKinds(nodeMap: NodeMap): ReadonlySet<string> {
+	const cached = carriageReturnKindsByNodeMap.get(nodeMap);
+	if (cached !== undefined) return cached;
+	const swallows = (node: AssembledNode): boolean => {
+		const nodeStorage = storageNodeOf(node);
+		if (!isLexicalToken(nodeStorage)) return false;
+		const text = wholeTextOf(nodeStorage);
+		const returns = (text === undefined ? endPatternsOf(nodeStorage) : [text]).map(carriageReturnsOf);
+		return returns.some(({ swallowed }) => swallowed) && (node.triviaInterior || !returns.some(({ held }) => held));
+	};
+	const kinds = new Set([...nodeMap.nodes].flatMap(([kind, node]) => (lineTerminated(nodeMap, kind) === true || swallows(node) ? [kind] : [])));
+	carriageReturnKindsByNodeMap.set(nodeMap, kinds);
+	return kinds;
+}
+
+function wholeTextOf(nodeStorage: StorageNode | undefined): PatternDfa | undefined {
+	return nodeStorage instanceof AssembledPattern && nodeStorage.textPattern !== undefined ? patternDfa(nodeStorage.textPattern) : undefined;
+}
+
+function endPatternsOf(nodeStorage: StorageNode): PatternDfa[] {
+	return nodeStorage.endTerminals.flatMap((end) => {
+		const dfa = end !== 'empty' && 'pattern' in end ? patternDfa(end.pattern) : undefined;
+		return dfa === undefined ? [] : [dfa];
+	});
+}
+
 function continuesLine(nodeMap: NodeMap, kind: string): boolean {
-	const nodeStorage = storageNodeOf(nodeMap.nodes.get(kind));
-	if (!(nodeStorage instanceof AssembledPattern) || nodeStorage.textPattern === undefined) return false;
-	const dfa = patternDfa(nodeStorage.textPattern);
+	const text = wholeTextOf(storageNodeOf(nodeMap.nodes.get(kind)));
 	const { breaks, whitespace } = lineEndingsOf(nodeMap);
-	return dfa !== undefined && requiresNonSpace(dfa, whitespace) && endsWithLineBreak(dfa, breaks.chars);
+	return text !== undefined && requiresNonSpace(text, whitespace) && endsWithLineBreak(text, breaks.chars);
 }
 
 export function layoutTriviaKinds(nodeMap: NodeMap): string[] {
@@ -154,7 +225,8 @@ export function stampTriviaInterior(nodeMap: NodeMap): void {
 	const referencers = new Map<string, Set<string>>();
 	for (const [kind, rule] of Object.entries(nodeMap.normalizedRules)) {
 		referenceWalker.fold(rule, undefined, (_, r) => {
-			if (r.type === SYMBOL && r.name !== kind) referencers.set(r.name, (referencers.get(r.name) ?? new Set()).add(kind));
+			for (const { name } of r.type === SUPERTYPE ? r.subtypes : r.type === SYMBOL ? [r] : [])
+				if (name !== kind) referencers.set(name, (referencers.get(name) ?? new Set()).add(kind));
 			return undefined;
 		});
 	}

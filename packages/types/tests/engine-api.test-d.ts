@@ -13,7 +13,7 @@ import type {
 	TriviaSetter,
 	Types
 } from '../src/index.ts';
-import type { HoldsSource, HoldsTree } from '../src/node-surface.ts';
+import type { NodeMarker, HoldsTree } from '../src/node-surface.ts';
 import type { IsExactly } from '../src/type-utils.ts';
 
 interface FakeNode {
@@ -22,7 +22,7 @@ interface FakeNode {
 interface EmptyFake extends FakeNode {
 	readonly empty: true;
 }
-interface ParsedFake extends FakeNode, HoldsSource, HoldsTree {
+interface ParsedFake extends FakeNode, NodeMarker, HoldsTree {
 	readonly parsed: true;
 }
 interface EmptyParsedFake extends ParsedFake {
@@ -140,9 +140,11 @@ engine.render(() => other.build.leaf('a'));
 declare const guardEngine: Engine<API>;
 declare const unknownValue: unknown;
 if (guardEngine.isNode(unknownValue)) unknownValue satisfies FakeNode;
-if (guardEngine.isParsedNode(unknownValue)) unknownValue satisfies FakeNode;
-if (guardEngine.isFactoryNode(unknownValue)) unknownValue satisfies FakeNode;
 if (guardEngine.isErrorNode(unknownValue)) unknownValue satisfies ErrorNode;
+// @ts-expect-error an engine asks no node whether a parser or a builder made it
+guardEngine.isParsedNode(unknownValue);
+// @ts-expect-error an engine asks no node whether a parser or a builder made it
+guardEngine.isFactoryNode(unknownValue);
 
 declare const fakeNode: FakeNode;
 if (guardEngine.isEmptyNode(fakeNode)) fakeNode satisfies EmptyFake;

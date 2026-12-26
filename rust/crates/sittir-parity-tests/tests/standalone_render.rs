@@ -113,3 +113,49 @@ fn a_declaration_renders_the_error_its_declarator_holds_past_the_parser_inserted
     let (checked, mismatches) = standalone_mismatches!(sittir_typescript, sittir_typescript::TypeScriptGrammar, ["let x: import('a')();".to_string()]);
     assert_eq!((checked, mismatches), (1, Vec::<String>::new()));
 }
+
+/// The index of the first node of `kind` in `tree`, in preorder.
+fn first_of_kind(tree: &tree_sitter::Tree, kind: &str) -> NodeIndex {
+    let mut cursor = tree.walk();
+    let mut index = 0;
+    loop {
+        if cursor.node().kind() == kind {
+            return NodeIndex::new(index);
+        }
+        index += 1;
+        if cursor.goto_first_child() {
+            continue;
+        }
+        while !cursor.goto_next_sibling() {
+            assert!(cursor.goto_parent(), "no {kind} in the tree");
+        }
+    }
+}
+
+/// A token rendered on its own, from its source bytes and through its
+/// template, writes the line breaks inside it as its source spells them: a
+/// Python raw string's end keeps a CRLF and a lone CR, as it keeps an LF.
+#[test]
+fn a_token_rendered_alone_keeps_the_line_breaks_inside_it() {
+    let mut differing = Vec::new();
+    for (source, end) in [("r\"\\\r\n\"\n", "\\\r\n\""), ("r\"\"\"\\\\\r\"\"\"\n", "\\\\\r\"\"\""), ("r\"\"\"\\\\\n\"\"\"\n", "\\\\\n\"\"\"")] {
+        let tree = sittir_parity_tests::parsed(sittir_python::PythonGrammar, sittir_python::render::options::defaults(), source);
+        let options = sittir_python::render::options::defaults();
+        let seating = tree.seating();
+        let ctx = seating.ctx();
+        let at = first_of_kind(tree.tree(), "string_end");
+        let mut cursor = tree.tree().walk();
+        sittir_core::read::goto(&mut cursor, at);
+        let coord = ctx.coordinate(&cursor.node(), at);
+        let through = sittir_core::render::ThroughTemplates(&seating);
+        let ways: [(&str, &dyn sittir_core::render::SourceTable); 2] = [("from its source", &seating), ("through its template", &through)];
+        for (way, sources) in ways {
+            let rctx = sittir_core::prepare::RenderContext::new(&options, sources);
+            let rendered = sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(coord.clone()), &rctx).expect("a render").1;
+            if rendered != end.as_bytes() {
+                differing.push(format!("{source:?} {way}: {:?}, its source {end:?}", String::from_utf8_lossy(&rendered)));
+            }
+        }
+    }
+    assert!(differing.is_empty(), "{differing:#?}");
+}

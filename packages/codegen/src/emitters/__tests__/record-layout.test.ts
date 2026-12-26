@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RECORD_HEADER_WORDS, firstCell, recordArgs, recordLayoutOf, slotRecordForm } from '../record-layout.ts';
+import { RECORD_HEADER_WORDS, recordArgs, recordLayoutOf, slotRecordForm } from '../record-layout.ts';
 import { argumentsText } from './rust-arguments-text.ts';
 
 describe('recordLayoutOf', () => {
@@ -17,7 +17,6 @@ describe('recordLayoutOf', () => {
 			{ field: 'text', word: RECORD_HEADER_WORDS + 3, run: false }
 		]);
 		expect(layout.words).toBe(RECORD_HEADER_WORDS + 4);
-		expect(firstCell(layout)).toBe(RECORD_HEADER_WORDS + 1);
 	});
 
 	it('opens a new presence word every 32 bits', () => {
@@ -26,7 +25,6 @@ describe('recordLayoutOf', () => {
 		expect(layout.places.at(31)).toEqual({ field: 'k31', word: RECORD_HEADER_WORDS, bit: 31 });
 		expect(layout.places.at(32)).toEqual({ field: 'k32', word: RECORD_HEADER_WORDS + 1, bit: 0 });
 		expect(layout.words).toBe(RECORD_HEADER_WORDS + 2);
-		expect(firstCell(layout)).toBe(layout.words);
 	});
 
 	it('gives a record with no fields its header alone', () => {

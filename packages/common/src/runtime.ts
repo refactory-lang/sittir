@@ -1,6 +1,7 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
-import { describeValue, isNode as isAnyNode, isNodeWhere, nodeText } from './utils.ts';
-import { sidesOf } from './node-data.ts';
+import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere, nodeText } from './utils.ts';
+import { draftInScope } from './draft.ts';
+import { sidesOf, slotOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';
 
 type NamespacePart<M extends GrammarTypeMap, K, P extends 'Node' | 'Loose'> = K extends keyof M['namespaces']
@@ -44,7 +45,7 @@ function refuseBareText(value: unknown, where: string, expected: string, at: str
 export type AliasBuilder = readonly [storage: readonly number[], build: (content: unknown) => unknown];
 
 export function admitAliasContent<T = unknown>(value: unknown, aliases: readonly AliasBuilder[]): T {
-	if (Array.isArray(value)) return value.map((item) => admitAliasContent(item, aliases)) as T;
+	if (Array.isArray(value) && !isNodeValue(value)) return value.map((item) => admitAliasContent(item, aliases)) as T;
 	const id =
 		isRecord(value) && typeof value.$type === 'number' ? value.$type : typeof value === 'number' ? value : undefined;
 	if (id === undefined) return value as T;
@@ -55,14 +56,15 @@ export function admitAliasContent<T = unknown>(value: unknown, aliases: readonly
 export type SplicedEnvelope = readonly [kind: number, content: string, name: string];
 
 export function admitSplicedEnvelope<T = unknown>(value: unknown, envelope: SplicedEnvelope, where: string): T {
-	if (Array.isArray(value)) return value.map((item) => admitSplicedEnvelope(item, envelope, where)) as T;
+	if (Array.isArray(value) && !isNodeValue(value)) return value.map((item) => admitSplicedEnvelope(item, envelope, where)) as T;
 	const [kind, content, name] = envelope;
 	if (!isRecord(value) || value.$type !== kind) return value as T;
-	const sides = sidesOf(value);
+	const draft = draftInScope();
+	const sides = draft === undefined ? sidesOf(value) : draft.sidesOf(value);
 	if (sides !== undefined) {
 		throw new Error(`${where}: takes a ${name}'s content, and this ${name} holds ${Object.keys(sides).join(' and ')} trivia of its own; give that trivia to its content`);
 	}
-	return (value[content] as () => T)();
+	return slotOf(value, content) as T;
 }
 
 export function listStorage<T = unknown>(
@@ -87,6 +89,9 @@ export function kindIdStorage<T = unknown>(value: unknown): T {
 
 export function memberStorage<T = unknown>(value: unknown, where: string): T {
 	if (typeof value === 'string') throw new Error(`${where}: an enum member is given by its kind id, never by its spelling (${JSON.stringify(value)})`);
+	if (isRecord(value) && draftInScope()?.partOf(value)?.base.form !== 'unit') {
+		throw new Error(`${where}: an enum member is given by its kind id, never by a node (${describeValue(value)})`);
+	}
 	return kindIdStorage<T>(value);
 }
 
@@ -101,7 +106,7 @@ export function coerceMixedEnumStorage<T = unknown>(
 		return (mapped ? mapped[1] : value) as T;
 	}
 	if (isRecord(value) && typeof value.$type === 'number' && byText.some(([, id]) => id === value.$type)) {
-		return value.$type as T;
+		return (draftInScope()?.partOf(value) === undefined ? value.$type : value) as T;
 	}
 	return value as T;
 }

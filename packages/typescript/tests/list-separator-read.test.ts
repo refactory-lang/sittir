@@ -42,3 +42,27 @@ describe('a read list answers the separator its source used', () => {
 		}
 	});
 });
+
+describe.each(['object', 'arena'] as const)('the separator of an edited list, in %s storage', (nodeStorage) => {
+	const edited = async (source: string) => {
+		const engine = await createEngine(typescript, { nodeStorage });
+		const members = (engine.parse(source).statements()[0] as any).$query().$descendants.ofType(engine.kinds.ObjectTypeContent).at(0);
+		return { engine, list: members.$withEdits((draft: any) => void draft.splice(1, 1)) };
+	};
+
+	it.each([
+		['type T = { a: string, b: number, c: boolean };', 'Comma', 'a: string,\nc: boolean'],
+		['type T = {\n  a: string\n  b: number\n  c: boolean\n};', 'AutomaticSemicolon', 'a: string\nc: boolean']
+	] as const)('is the one its own slot stores: %s', async (source, separator, printed) => {
+		const { engine, list } = await edited(source);
+		expect(list.separator()).toBe(engine.kinds[separator]);
+		expect(String(list)).toBe(printed);
+	});
+
+	it('is the default where the source wrote it, and for a list a builder made without choosing one', async () => {
+		const { engine, list } = await edited('type T = { a: string; b: number; c: boolean };');
+		expect(list.separator()).toBe(engine.kinds.Semi);
+		expect(String(list)).toBe('a: string;\nc: boolean');
+		expect(engine.build.objectTypeContent(...list.items()).separator()).toBe(engine.kinds.Semi);
+	});
+});

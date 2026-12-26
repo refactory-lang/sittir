@@ -5,12 +5,8 @@
  * merged from the former `object_type_content_comma`/`_semi` split by the
  * plan's Task 7. Three concerns:
  *
- * - Wire capture (the `_delimiter` bitflag: leading = 1, trailing = 2): the
- *   `wrap-separated-list-emit` unit tests only assert the EMITTED SOURCE
- *   contains the expected calls; this exercises the actual generated
- *   `wrapObjectTypeContent` against a real parse, locking in the
- *   span-comparison mechanism's runtime correctness (see
- *   `emitSeparatedListWrap`'s doc comment, codegen/src/emitters/wrap.ts).
+ * - Capture (the `_delimiter` bitflag: leading = 1, trailing = 2): what a
+ *   read of a real parse stores for the delimiters its source writes.
  * - Render (Task 5/7's `emitListSlot`/`buildSeparatorKindMatchLines`): a
  *   real production bug here (a hardcoded space silently dropping every
  *   separator) was found and fixed only by Task 7's manual `probe-kind`
@@ -21,6 +17,7 @@
  *   through as a factory option, rather than the factory's default.
  */
 import { afterAll, describe, expect, it } from 'vitest';
+import type { AnyUntypedNode } from '@sittir/types';
 import { probeTrace } from '../../src/probe/kind.ts';
 import { disposeNativeEngines, loadCoercers, loadNativeEngine } from '../../src/validate/common.ts';
 
@@ -62,16 +59,24 @@ describe('separatedList render — real typescript grammar integration (nontermi
 		expect(rendered).not.toContain(',');
 	});
 
-	it('renders a layout-free copy of a comma list with the options separator between its members', async () => {
+	it('renders a copy of a comma list with the separator the source wrote between its members', async () => {
 		const trace = await probeTrace('typescript', 'type Foo = { a: string, b: number };', {
 			kind: 'object_type_content',
 			engine: 'native'
 		});
 
-		// The probe's copy holds no layout, so the separator is the options' (a source's own choice
-		// is its list slot's stored layout, which a read through the engine keeps).
-		const rendered = trace.trace.native?.deep?.rendered ?? '';
-		expect(rendered).toMatch(/a: string;\s*b: number/);
+		expect(trace.trace.native?.deep?.rendered ?? '').toMatch(/a: string,\s*b: number/);
+	});
+
+	it('renders a copy without its layout with the options separator between its members', async () => {
+		const trace = await probeTrace('typescript', 'type Foo = { a: string, b: number };', {
+			kind: 'object_type_content',
+			engine: 'native'
+		});
+		const { $_layout: layout, ...bare } = trace.trace.native!.deep!.untypedNode as AnyUntypedNode & { readonly $_layout?: object };
+
+		expect(layout).toBeDefined();
+		expect((await loadNativeEngine('typescript')).render(bare as AnyUntypedNode).toString()).toMatch(/a: string;\s*b: number/);
 	});
 
 	it('recovers from a mixed comma/semicolon separator without dropping content', async () => {

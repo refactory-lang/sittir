@@ -1,49 +1,55 @@
-// A built node is empty when nothing is stored inside its kind's inner gap
-// (`TriviaFacts.innerRegions`); a parsed node is empty when no child of it
-// holds sides, which its tree answers. Every parsed node of a kind with an
-// inner side, across each grammar's corpus, must get the same answer from
-// both, so the stored rule and the parsed rule cannot drift. A node known to
-// disagree is named with its reason, and must still disagree, so a fix
-// retires it.
+// A node is empty when nothing it stores inside its kind's inner gap holds
+// sides (`TriviaFacts.innerRegions`), whatever made it. Every node of a kind
+// with an inner side, across each grammar's corpus and in both storages, is
+// held to that one rule: the engine's guard gives its answer, and a node empty
+// by its slots takes an inner comment and prints it, where every other refuses.
 import { describe, expect, it } from 'vitest';
 import type { AnyUntypedNode, TriviaFacts } from '@sittir/types';
 import { createEngine } from '@sittir/common';
-import { isCoordinate, isEmptyNode, storesNothingIn } from '@sittir/common/utils';
+import { isCoordinate, storesNothingIn } from '@sittir/common/utils';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries, loadKindIdFromName, loadLanguageForGrammar, loadNodeModel, loadSlotAccessorOf, walkWrappedTree } from '../src/validate/common.ts';
 
-const NATIVE_COUNTS_ANYWHERE =
-	'the tree counts a named child anywhere in the node, here a capture after the closing paren, where the inner gap holds nothing';
+const INNER_COMMENT: Readonly<Record<string, string>> = { python: '# inner', rust: '/* inner */', scm: '; inner', typescript: '/* inner */' };
 
-const KNOWN: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-	scm: { 'Missing keyword: missing_node': NATIVE_COUNTS_ANYWHERE }
+type Sided = { readonly $trivia: { with(sides: { readonly inner: readonly string[] }): unknown } };
+type Rendered = { $render(): unknown };
+
+const outcome = (edit: () => unknown): string => {
+	try {
+		return String(edit());
+	} catch (error) {
+		return `refused: ${(error as Error).message}`;
+	}
 };
 
-describe.each(['python', 'rust', 'scm', 'typescript'])('%s: inner-gap emptiness agrees with the parsed rule', (grammar) => {
-	it('gives every parsed node of an inner kind in the corpus the answer its tree gives', async () => {
+describe.each(['python', 'rust', 'scm', 'typescript'])('%s: one rule for an empty node', (grammar) => {
+	it.each(['object', 'arena'] as const)('gives a node of an inner kind an inner comment exactly when it is empty by its slots, in %s storage', async (nodeStorage) => {
 		const language = await languageByName(grammar);
-		using engine = await createEngine(language, { nodeStorage: 'object' });
+		using engine = await createEngine(language, { nodeStorage });
 		const { hooks } = (await import(`@sittir/${grammar}/api`)) as { hooks: { trivia: TriviaFacts } };
-		const regions = hooks.trivia.innerRegions;
+		const { innerRegions, namedUnits } = hooks.trivia;
 		const accessorOf = await loadSlotAccessorOf(grammar);
-		const known = KNOWN[grammar] ?? {};
-		const disagreeing = new Set<string>();
-		let checked = 0;
+		const comment = INNER_COMMENT[grammar]!;
+		const wrong: string[] = [];
+		const seen = { empty: 0, full: 0 };
 		for (const entry of loadCorpusEntries(grammar)) {
 			walkWrappedTree(engine.parse(entry.source, { depth: Infinity }), accessorOf, (node) => {
 				if (isCoordinate(node) || typeof node.$type !== 'number') return;
-				const region = regions.get(node.$type);
+				const region = innerRegions.get(node.$type);
 				if (region === undefined) return;
-				checked++;
-				const parsed = isEmptyNode(node as AnyUntypedNode);
-				if (storesNothingIn(node as AnyUntypedNode, region, hooks.trivia.namedUnits) !== parsed) {
-					disagreeing.add(`${entry.name}: ${hooks.trivia.kindName(node.$type)}`);
-				}
+				const at = `${entry.name}: ${hooks.trivia.kindName(node.$type)}`;
+				const empty = storesNothingIn(node as AnyUntypedNode, region, namedUnits);
+				seen[empty ? 'empty' : 'full']++;
+				if (engine.isEmptyNode(node as never) !== empty) wrong.push(`${at}: empty by its slots is ${empty}, the guard says ${!empty}`);
+				const printed = outcome(() => ((node as any).$withEdits((draft: any) => void (draft as unknown as Sided).$trivia.with({ inner: [comment] })) as unknown as Rendered).$render());
+				const refusal = `refused: trivia: ${hooks.trivia.kindName(node.$type)} is not empty; attach to a child with leading/trailing`;
+				if (empty ? printed.startsWith('refused: ') || !printed.includes(comment) : printed !== refusal) wrong.push(`${at}: empty by its slots is ${empty}, the comment gives ${printed.slice(0, 160)}`);
 			});
 		}
-		expect(checked).toBeGreaterThan(0);
-		expect([...disagreeing].filter((at) => !(at in known))).toEqual([]);
-		expect(Object.keys(known).filter((at) => !disagreeing.has(at)), 'named exceptions that now agree').toEqual([]);
+		expect(seen.empty).toBeGreaterThan(0);
+		expect(seen.full).toBeGreaterThan(0);
+		expect(wrong).toEqual([]);
 	});
 });
 

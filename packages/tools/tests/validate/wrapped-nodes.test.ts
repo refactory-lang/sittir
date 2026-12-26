@@ -3,10 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { calleeOf, GRAMMARS, isNode, slotsOf, written, type Builder, type Node, type Root } from './typed-calls.ts';
 
+/** The wrappers between `value` and the node of it that stands for `given`: a tree gives a view of its own of a node placed in it, so it is known by its kind and its text. */
 const holding = (value: unknown, given: Node): readonly Node[] | undefined => {
 	for (const held of Array.isArray(value) ? value : [value]) {
-		if (held === given) return [];
 		if (!isNode(held)) continue;
+		if (held.$type === given.$type && written(String(held)) === written(String(given))) return [];
 		for (const [, inner] of slotsOf(held)) {
 			const within = holding(inner, given);
 			if (within !== undefined) return [held, ...within];

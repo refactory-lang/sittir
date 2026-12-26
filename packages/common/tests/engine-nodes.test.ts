@@ -2,10 +2,9 @@ import { describe, expect, it } from 'vitest';
 import type { AnyUntypedNode, TriviaFacts } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
 import { createRenderHandle } from '../src/engine.ts';
-import { inTreeEngine } from '../src/engine-scope.ts';
+import { inEngine, inTreeEngine, type EngineHandle } from '../src/engine-scope.ts';
 import { languageGuards } from '../src/language.ts';
 import { ERROR_KIND_ID } from '../src/error-kind.ts';
-import { Source } from '../src/source.ts';
 import { factoryNode } from './support/factory-node.ts';
 import { withMembers as withMethods } from './support/members.ts';
 import { asRead, triviaFacts } from './support/fake-engine.ts';
@@ -43,6 +42,9 @@ function fakeLanguage(name: string) {
 			}),
 			strict: async () => ({})
 		},
+		draftBuilders: async () => ({}),
+		setters: async () => ({}),
+		resolveSlot: async () => (_kind: number, _slot: string, value: unknown) => value,
 		trivia,
 		createNative: (opts?: { options?: Options }) => {
 			const label = String.fromCharCode(65 + engines++);
@@ -58,10 +60,11 @@ function fakeLanguage(name: string) {
 					trees.push(tree);
 					return { root: { $type: 4, _items: [] }, tree };
 				},
+				release: () => undefined,
 				dispose: () => undefined
 			};
 		},
-		wrap: (root: object, tree: object) => inTreeEngine(tree, () => asRead(node({ ...root })))
+		view: (data: object, handle: EngineHandle) => inEngine(handle, () => asRead(node({ ...data })))
 	};
 	const language = { name, kinds: {}, load: async () => hooks, get is() { return is; } };
 	const is = languageGuards(
@@ -238,15 +241,12 @@ describe('the node guards of an engine', () => {
 		b.parse('src');
 		const built = b.build.leaf('x');
 		const parsed = b.parse('src');
-		for (const guard of ['isNode'] as const) {
-			expect(a[guard](built)).toBe(true);
-			expect(a[guard](parsed)).toBe(true);
-		}
-		expect(a.isFactoryNode(built)).toBe(true);
-		expect(a.isFactoryNode(parsed)).toBe(false);
-		expect(a.isParsedNode(parsed)).toBe(true);
-		expect(a.isParsedNode(built)).toBe(false);
-		expect(a.isParsedNode(parsedLeaf(fake))).toBe(true);
+		for (const node of [built, parsed, parsedLeaf(fake)]) expect(a.isNode(node)).toBe(true);
+	});
+
+	it('ask no node whether a parser or a builder made it', async () => {
+		const engine = await engineOf(fakeLanguage('fake'));
+		expect(Object.keys(engine).filter((name) => name === 'isParsedNode' || name === 'isFactoryNode')).toEqual([]);
 	});
 
 	it('reject a node of another language whose kind id is valid in both', async () => {
@@ -255,17 +255,14 @@ describe('the node guards of an engine', () => {
 		const foreign = other.build.leaf('x');
 		expect(foreign.$type).toBe(a.build.leaf('x').$type);
 		expect(a.isNode(foreign)).toBe(false);
-		expect(a.isFactoryNode(foreign)).toBe(false);
 		expect(a.isEmptyNode(other.build.group())).toBe(false);
 	});
 
 	it('reject every value that carries no engine', async () => {
 		const engine = await engineOf(fakeLanguage('fake'));
-		const unstamped = withMethods({ $type: 1, $text: 'x', $source: Source.Factory } as unknown as AnyUntypedNode);
-		for (const value of [unstamped, { $type: 1, $source: Source.Factory }, 'x', 1, null, undefined]) {
+		const unbranded = withMethods({ $type: 1, $text: 'x', $source: 2 } as unknown as AnyUntypedNode);
+		for (const value of [unbranded, { $type: 1, $source: 2 }, 'x', 1, null, undefined]) {
 			expect(engine.isNode(value)).toBe(false);
-			expect(engine.isFactoryNode(value)).toBe(false);
-			expect(engine.isParsedNode(value)).toBe(false);
 			expect(engine.isErrorNode(value)).toBe(false);
 		}
 	});
@@ -275,15 +272,15 @@ describe('the node guards of an engine', () => {
 		const built = engine.build.leaf('x');
 		engine.dispose();
 		expect(engine.isNode(built)).toBe(true);
-		expect(engine.isFactoryNode(built)).toBe(true);
 	});
 
-	it('recognise an error node only when it is parsed and of their language', async () => {
+	it('recognise an error node by its kind, whatever made it, and only of their language', async () => {
 		const fake = fakeLanguage('fake');
 		const engine = await engineOf(fake);
 		engine.parse('src');
 		const error = inTreeEngine(fake.trees[0]!, () => asRead(node({ $type: ERROR_KIND_ID, $text: '' })));
 		expect(engine.isErrorNode(error)).toBe(true);
+		expect(engine.isErrorNode(inTreeEngine(fake.trees[0]!, () => built({ $type: ERROR_KIND_ID, $text: '' })))).toBe(true);
 		expect(engine.isErrorNode(parsedLeaf(fake))).toBe(false);
 		const other = await engineOf(fakeLanguage('other'));
 		expect(other.isErrorNode(error)).toBe(false);
@@ -294,7 +291,7 @@ describe('the node guards of an engine', () => {
 		expect(engine.isEmptyNode(engine.build.group())).toBe(true);
 		expect(engine.isEmptyNode(engine.build.group(engine.build.leaf('a')))).toBe(false);
 		expect(engine.isEmptyNode(engine.build.leaf('a'))).toBe(false);
-		expect(engine.isEmptyNode({ $type: 3, $source: Source.Factory } as never)).toBe(false);
+		expect(engine.isEmptyNode({ $type: 3, $source: 2 } as never)).toBe(false);
 	});
 });
 
@@ -324,8 +321,8 @@ describe('the kind guards of an engine', () => {
 
 	it('reject every value that carries no engine', async () => {
 		const engine = await engineOf(fakeLanguage('fake'));
-		const unstamped = withMethods({ $type: 1, $text: 'x', $source: Source.Factory } as unknown as AnyUntypedNode);
-		for (const value of [unstamped, { $type: 1 }, 'x', 1, null, undefined]) {
+		const unbranded = withMethods({ $type: 1, $text: 'x', $source: 2 } as unknown as AnyUntypedNode);
+		for (const value of [unbranded, { $type: 1 }, 'x', 1, null, undefined]) {
 			expect(engine.is.leaf(value)).toBe(false);
 		}
 	});

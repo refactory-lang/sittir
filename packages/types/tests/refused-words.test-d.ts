@@ -8,7 +8,7 @@
  * Run with: pnpm --filter @sittir/types type-check
  */
 
-import type { Admit, HoldsSource, LeafLiteral, RefuseUndeclared, RefusedWordsAt, RefusesWords, ShadowsTexts } from '../src/index.ts';
+import type { Admit, NodeMarker, LeafLiteral, RefuseUndeclared, RefusedWordsAt, RefusesWords, ShadowsTexts } from '../src/index.ts';
 
 type Expect<T extends true> = T;
 type Equal<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
@@ -44,7 +44,7 @@ export type ReadByKey = [
 	Expect<Equal<RefusedWordsAt<Holder, 'free'>, never>>
 ];
 
-type NarrowedNode = { readonly $type: 8; readonly pattern: () => Word } & HoldsSource;
+type NarrowedNode = { readonly $type: 8; readonly pattern: () => Word } & NodeMarker;
 
 export type Assignable = [
 	Expect<Equal<Admit<NarrowedNode & RefusesWords<'class'>>, Admit<NarrowedNode>>>,

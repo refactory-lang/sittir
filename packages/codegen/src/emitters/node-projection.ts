@@ -24,6 +24,7 @@ import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, slotDropKindIds } from './shared.ts';
 import { isTextLeaf } from '../compiler/model/shared.ts';
+import { carriageReturnKinds } from '../compiler/model/trivia.ts';
 import { affixedInterior } from './interior.ts';
 import { interiorOf } from '../compiler/model/interior.ts';
 import { ruleListParts } from '../dsl/rule-patterns.ts';
@@ -319,7 +320,8 @@ export function nodeArgs(
 	];
 	if (isTextLeaf(node)) {
 		const fixed = kindIdText(node);
-		return [...args, fixed === undefined ? rustArg.path('text') : rustArg.named('text', rustArg.text(fixed))];
+		if (fixed !== undefined) return [...args, rustArg.named('text', rustArg.text(fixed))];
+		return [...args, rustArg.path('text'), ...(carriageReturnKinds(ctx.nodeMap).has(node.kind) ? [rustArg.path('swallows_cr')] : [])];
 	}
 	const interior = interiorOf(node);
 	if (interior !== undefined) {
@@ -526,8 +528,9 @@ export function slotArgs(slot: AssembledNonterminal, owner: AssembledNode, shape
 	return args;
 }
 
-export function captureArgs(slot: AssembledNonterminal): RustArgumentInput[] {
-	return [rustArg.named('capture', rustArg.text(slot.name))];
+export function captureArgs(slot: AssembledNonterminal, shape: NodeSlotShape): RustArgumentInput[] {
+	const spelling = shape.tag === 'presence' && shape.kind === undefined ? [rustArg.named('spelling', rustArg.text(shape.text))] : [];
+	return [rustArg.named('capture', rustArg.text(slot.name)), ...spelling];
 }
 
 export function flankArgs(list: AssembledList): RustArgumentInput[] | undefined {

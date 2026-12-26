@@ -15,14 +15,35 @@ describe('an ERROR root', () => {
 			expect(typeof (root as { $snapshot?: unknown }).$snapshot).toBe('function');
 		});
 
+		it(`${nodeStorage}: lists the region of its source that did not parse`, async () => {
+			using rs = await createEngine(rust, { nodeStorage });
+			const source = '{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}';
+			expect(rs.parse(source).$errors).toEqual([{ kind: 'error', span: { start: 0, end: source.length } }]);
+		});
+
 		it(`${nodeStorage}: renders as its source, untouched and as a snapshot`, async () => {
 			using rs = await createEngine(rust, { nodeStorage });
-			for (const source of ['{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}']) {
+			const arms = '{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}';
+			for (const source of [arms, `\n\n  ${arms}  \n\n`, `\n// c\n${arms}\n`]) {
 				const root = rs.parse(source);
 				expect(isErrorNode(root), source).toBe(true);
 				expect(rs.render(root as never).toString(), source).toBe(source);
 				expect(rs.render((root as unknown as Snapshotted).$snapshot() as never).toString(), source).toBe(source);
 			}
+		});
+
+		it(`${nodeStorage}: takes comments beside it by $update, and prints them around its text`, async () => {
+			using rs = await createEngine(rust, { nodeStorage });
+			const source = 'impl Foo {\n  const default fn bar() -> i32 {\n    x';
+			const root = rs.parse(source) as any;
+			root.$update((draft: any) => draft.$trivia.with({ leading: ['// a'], trailing: ['/* b */'] }));
+			expect(isErrorNode(root)).toBe(true);
+			expect(root.$text()).toBe(source);
+			expect(String(rs.render(root))).toBe(`// a\n${source} /* b */`);
+			root.$update((draft: any) => draft.$trivia.with({ trailing: [...draft.$trivia.trailing(), '/* c */'] }));
+			expect(String(rs.render(root))).toBe(`// a\n${source} /* b */ /* c */`);
+			root.$update((draft: any) => draft.$trivia.with({ leading: [], trailing: [] }));
+			expect(String(rs.render(root))).toBe(source);
 		});
 	}
 });

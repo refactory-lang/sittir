@@ -1,6 +1,7 @@
 import type { AnyUntypedNode, ErrorNode, ErrorRegion, GrammarTriviaEntry, TriviaItem, TriviaSetter } from './core-types.ts';
 import type { IndentOption } from './options.ts';
-import type { Admit, HoldsSource, HoldsTree, Snapshot } from './node-surface.ts';
+import type { Admit, HoldsTree, NodeMarker, Snapshot } from './node-surface.ts';
+import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlots } from './query.ts';
 import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
@@ -19,13 +20,6 @@ export interface TriviaFacts<Kind extends number = number> {
 	 * it holds stands for it where source adjacency is judged.
 	 */
 	readonly rebuildWrappers: ReadonlySet<number>;
-	/**
-	 * Engine plumbing, not for callers: the kind ids of the grammar's list
-	 * kinds, the nodes whose one array slot holds a list's items. A rebuilt
-	 * list of one of these stands for the list it replaces; a construct that
-	 * holds an array between its own delimiters, such as a string, is not one.
-	 */
-	readonly listKinds: ReadonlySet<number>;
 	/**
 	 * The kind ids of the trivia members that spell layout rather than
 	 * content: the whitespace members, the depth members and the line
@@ -108,7 +102,7 @@ export interface GrammarTypeMap {
 	readonly trivia: unknown;
 }
 
-export interface NodeMethods {
+export interface NodeMethods<Build = unknown> {
 	$render(): string;
 	/**
 	 * The node's rendered text, the same as `$render()`, so a node interpolated into a template string or
@@ -126,13 +120,28 @@ export interface NodeMethods {
 	toJSON(): never;
 	/**
 	 * Whether `other` is this node, by address: a node a query returns and the node an accessor returns for the same
-	 * position are `$equals` though they may be two objects. A built node of object construction, and a node built
-	 * but not yet placed, equal only themselves. Reads no record, so it answers after the node is released.
+	 * position are `$equals` though they may be two objects, and so are a built node and the first place it was put in.
+	 * Two placements of one spelling are not. A copy of a node (a spread or `Object.assign` of it) equals only itself. In
+	 * arena storage a node whose owner was released or whose engine was disposed equals only itself; in object storage it
+	 * still equals the other views of its site. Never throws.
 	 *
 	 * @param other - Any value.
 	 * @returns `true` when `other` names the same node of the same engine, of the same kind.
 	 */
 	$equals(other: unknown): boolean;
+	/**
+	 * Edits the tree this node is in, where the node stands: `callback` gets a draft of the node and the builders of its
+	 * language, and what it changes is written into the tree once it returns. A callback that changes nothing leaves the
+	 * tree and its views as they were. After a change every node read from the tree before it is out of date, this one
+	 * too unless it is the root: read them again from the root, which a caller who edits through a child keeps, above all
+	 * across an `await`.
+	 *
+	 * @param callback - A synchronous function that changes the draft; what it returns is ignored.
+	 * @throws When the node's engine is disposed, when the node was released or read before another change of its tree,
+	 *   when the callback is asynchronous or returns a promise, when a callback is editing the same tree, and when the
+	 *   draft breaks the grammar.
+	 */
+	$update<Self>(this: Self, callback: DraftCallback<Self, DraftBuilders<Build>>): void;
 }
 
 /** What a node of the grammar's root kind carries, parsed, built or edited: a way to save itself to a file. */
@@ -148,15 +157,29 @@ export interface SavesFile {
 
 /**
  * The trivia a node holds: its leading and trailing sides, read and written through `$trivia`. Every node
- * holds them but a node of an extra's kind and the nodes it is made of: an extra gets no extras.
+ * holds them but a node of an extra's kind and the nodes it is made of: an extra gets no extras. A leaf has no
+ * `$trivia.with`: its sides change through `$update`.
  */
-export interface HoldsTrivia<Trivia = any> {
-	$trivia: TriviaSetter<this, Trivia>;
+export interface HoldsTrivia<Trivia = any, Leaf extends boolean = false> {
+	$trivia: Leaf extends true ? Omit<TriviaSetter<this, Trivia>, 'with'> : TriviaSetter<this, Trivia>;
 }
 
 export interface GrammarInnerTrivia<N, Trivia> {
 	inner(): readonly TriviaItem<Trivia>[];
 	inner(...items: GrammarTriviaEntry<Trivia>[]): N;
+	/**
+	 * Returns a copy of the node with the sides named replaced, the inner side included, and leaves the node as it was.
+	 * An empty array clears a side; a side that is absent or `undefined` keeps what the node holds.
+	 *
+	 * @param sides - The entries of each side to replace: comment nodes or the text of a comment.
+	 * @returns The changed copy, or the node itself when no side is given.
+	 * @throws As `$trivia.with` does.
+	 */
+	with(sides: {
+		readonly leading?: readonly GrammarTriviaEntry<Trivia>[] | undefined;
+		readonly trailing?: readonly GrammarTriviaEntry<Trivia>[] | undefined;
+		readonly inner?: readonly GrammarTriviaEntry<Trivia>[] | undefined;
+	}): N;
 }
 
 /**
@@ -267,7 +290,7 @@ export interface StructureRow {
 	readonly nonEmpty?: readonly (readonly [storageKey: string, label: string])[];
 	/** `[storageKey, label, rest, last]`: the list ends with a node of one of `last`, and every item before it is a node of one of `rest` (membership). */
 	readonly final?: readonly (readonly [storageKey: string, label: string, rest: readonly number[], last: readonly number[]])[];
-	/** `[storageKey, label, expected, kinds]`: the slot holds a built node, a coordinate or a kind id, never bare text or any other value; when `kinds` is given, a built node of one of those kinds (membership, so a supertype admits its members). */
+	/** `[storageKey, label, expected, kinds]`: the slot holds a built node, a coordinate or a kind id, never bare text or any other value; when `kinds` is given, a node of one of those kinds, a coordinate by the kind it carries (membership, so a supertype admits its members). */
 	readonly nodeOnly?: readonly (readonly [storageKey: string, label: string, expected: string, kinds?: readonly number[]])[];
 	/** `[storageKey, label]`: the slot holds a boolean, or nothing. */
 	readonly booleans?: readonly (readonly [storageKey: string, label: string])[];
@@ -301,6 +324,12 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly namespaces: { readonly [M in BuilderMode]: () => Promise<API['build'][M]> };
 	/** Loads the record builders, which an engine with record construction builds through. */
 	readonly records: () => Promise<object>;
+	/** Loads the draft builders, which a callback's `build` builds through. */
+	readonly draftBuilders: () => Promise<object>;
+	/** Loads the setters, which a node's `$with` calls. */
+	readonly setters: () => Promise<object>;
+	/** Loads what a slot of a draft calls with a value no slot of its kind holds as it is: the value the default builder's config makes of it for that slot, and the value itself for a slot whose config takes it as it is. Only an engine with the default builders loads it. */
+	readonly resolveSlot: () => Promise<(kind: number, slot: string, value: unknown) => unknown>;
 	readonly trivia: TriviaFacts<API['kindId']>;
 	/** The kinds of the grammar's root, stamped at generation. */
 	readonly rootKinds: readonly number[];
@@ -314,6 +343,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	createNative(options?: NativeEngineOptions<API['options']>): NativeLanguageEngine<API>;
 	wrap(root: unknown, tree: unknown): API['root'];
 	hydrate(node: unknown, tree: unknown): unknown;
+	/** The node an engine's object storage shows for `data`, reached by `route` from its tree's root; `given` and `contents` are what a builder was given for a list it shows. */
+	view(data: object, handle: unknown, route: unknown, given?: unknown, contents?: unknown): object;
 	/** Loads the language's portable build functions and projection, which only a portable engine uses; a language with no bindings has none. */
 	readonly portableModules?: PortableModules;
 }
@@ -432,7 +463,7 @@ type ExactEmptyForm<Entries, N> = Entries extends { readonly node: infer Node; r
 		: never
 	: never;
 
-type Representation<N> = N extends HoldsTree ? 'parsed' : N extends HoldsSource ? 'bound' : 'plain';
+type Representation<N> = N extends HoldsTree ? 'parsed' : N extends NodeMarker ? 'bound' : 'plain';
 
 type NarrowedEmptyForm<Entries, N> = Entries extends { readonly node: infer Node; readonly empty: infer Empty }
 	? [Representation<Node>] extends [Representation<N>]
@@ -458,9 +489,9 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	/**
 	 * The builders of this engine's mode, each returning a node this engine built. A builder reads its input while it
 	 * builds, so an accessor on that input (a getter, or a proxy's trap) runs inside the build. An accessor may build
-	 * further input, but one that releases or keeps a node or writes a side is unsupported: in arena storage a build's
-	 * refusal can't account for it. In arena storage, opening or closing a scope, or calling `render` or `create` with a
-	 * build callback, from inside a build throws.
+	 * further input, which stays built when the build it runs in throws. One that releases a node or writes a side is
+	 * unsupported: in arena storage a build's refusal can't account for it. Opening or closing a scope, or calling
+	 * `render` or `create` with a build callback, from inside a build throws.
 	 */
 	readonly build: BuildSurface<API, M>;
 	readonly is: API['is'];
@@ -468,9 +499,7 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	readonly types: API['types'];
 	readonly diagnostics: EngineDiagnostics<AnyUntypedNode>;
 	readonly isNode: (value: unknown) => value is API['node'];
-	readonly isParsedNode: (value: unknown) => value is API['node'];
-	readonly isFactoryNode: (value: unknown) => value is API['node'];
-	/** Whether `value` is a parsed ERROR node of this engine's language, read in a slot or as a trivia item. */
+	/** Whether `value` is a node of this engine's language whose kind is `ERROR`, wherever it stands: in a slot or among a node's trivia. */
 	readonly isErrorNode: (value: unknown) => value is ErrorNode;
 	/**
 	 * A `JSON.parse` reviver. A node has no JSON form (`NodeMethods.toJSON`), so there is nothing to revive:
@@ -481,12 +510,12 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	readonly reviver: (key: string, value: unknown) => never;
 	/**
 	 * Whether `node` is this engine's node of a kind with an inner gap and nothing in it holds
-	 * sides, so it takes `$trivia.inner`. A parsed node answers from its tree: no child is named,
-	 * not an extra or `ERROR`, and with width. A built node answers from what it stores inside the
-	 * gap: a stored node, text, or token of a named kind (a real `;`) holds sides; an anonymous
-	 * token does not, nor does a slot outside the gap, such as typescript's automatic-semicolon
-	 * terminator after `}`, which still renders. A `true` answer narrows `node` to the empty
-	 * form of its own type: a plain, built or parsed node to that form's empty counterpart only.
+	 * sides, so it takes `$trivia.inner`. Every node answers from what it stores inside the gap,
+	 * whatever made it: a stored node, text, or token of a named kind (a real `;`) holds sides; an
+	 * anonymous token does not, nor does a slot outside the gap, such as typescript's
+	 * automatic-semicolon terminator after `}`, which still renders. A `true` answer narrows
+	 * `node` to the empty form of its own type: a plain, built or parsed node to that form's empty
+	 * counterpart only.
 	 */
 	readonly isEmptyNode: <N extends API['empty']['node']>(node: N) => node is N & EmptyFormOf<API['empty'], N>;
 	/**
@@ -505,8 +534,9 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A parsed
 	 * leaf has no `$query` member; its facet has no slots and nothing below it.
 	 *
-	 * @throws When `node` holds no parsed tree (a built node, a draft, or a copy that lost its tree):
-	 * render it, parse the text, and query the root that `parse` returns. Also when its tree's engine is disposed.
+	 * @throws When `node` holds no parsed tree: it was built, changed after it was parsed, or copied
+	 * without its tree. Render it, parse the text, and query the root that `parse` returns. Also when its
+	 * tree's engine is disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;
 	/**
@@ -516,27 +546,32 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 */
 	readonly read: (path: string, options?: ParseOptions) => Promise<API['root']>;
 	/**
-	 * Renders `node`, a node this engine built, parsed or edited, as source text. A node a build callback returns is
-	 * released when the handle is disposed, so a node kept from inside the callback is then a released record. If the
-	 * callback throws, what it built is released, and so is a node it placed into that. A scope the callback opened
-	 * and left open is closed when the callback ends, as `using` would close it.
+	 * Renders `node`, a node this engine built, parsed or edited, as source text. With a build callback the handle owns
+	 * what is rendered: the root the callback built and returned, or a copy of a node that is part of a tree or was made
+	 * outside. Everything else the callback parsed, built or edited is released when it returns, and so is all of it when
+	 * it throws, with the nodes it placed into it. A node kept from inside the callback is out of date from then on. A
+	 * scope the callback opened and left open is closed when the callback ends, as `using` would close it. The handle
+	 * works on after a scope around the call has closed. It releases what it owns once its text was asked for, which it
+	 * keeps, or when it is disposed; one that was only saved, or never used, keeps it until then or until the engine is
+	 * disposed.
 	 *
-	 * @throws When `node` was built by another engine, and when it is a built record that was released, as a commit
-	 * scope's close releases the records it did not keep. What a build callback throws, and, in arena storage, a
-	 * build callback called while a build is running.
+	 * @throws When `node` is of another language, and, under record construction, when it was released. What a build
+	 * callback throws, a callback that returns no node of this engine, and one called while a build is running. On a
+	 * disposed engine a build callback is refused before it runs.
 	 */
-	readonly render: RenderCall<API, Draft<API>> & RenderCall<API, StoredInput<API> | RenderBuilder<API, M> | SnapshotInput<API>>;
+	readonly render: RenderCall<API, NodeInput<API>> & RenderCall<API, StoredInput<API> | RenderBuilder<API, M> | SnapshotInput<API>>;
 	/**
 	 * Builds a root with `fn`, a node of the grammar's root kind, built, parsed or edited, and returns the pending
 	 * creation of `path` holding its render. `fn` runs now, so a builder that throws throws from `create`. Nothing is
 	 * written until the result is awaited or disposed, and then once: as {@link write} commits, except that a file
-	 * already at `path` is refused, never replaced. Once the commit is done, written, refused or skipped by a file
-	 * interceptor, the root `fn` built is released: a node kept from inside `fn` is then a released record, which a
-	 * later read or render refuses, and so does the pending's `diff()`. If `fn` throws, what it built is released, and
-	 * so is a node it placed into that. A scope `fn` opened and left open is closed when `fn` ends, as `using` would
-	 * close it.
+	 * already at `path` is refused, never replaced. The pending owns the root from the call on, as the handle of
+	 * {@link render} owns what a callback returned: a node kept from inside `fn` is out of date when `create` returns,
+	 * and a later edit through it, a comment included, doesn't reach the file. Once the commit is done, written, refused
+	 * or skipped by a file interceptor, the root is released, and the pending's `diff()` refuses. Disposing the engine
+	 * first releases it too, and nothing is written. A pending neither awaited nor disposed keeps the root until then.
 	 *
-	 * @throws What `fn` throws, and, in arena storage, when called while a build is running.
+	 * @throws What `fn` throws, when `fn` returns no root of this engine, and when called while a build is running or on
+	 * a disposed engine, where `fn` doesn't run.
 	 */
 	readonly create: (path: string, fn: (build: BuildSurface<API, M>) => RootInput<API>) => Pending;
 	/**
@@ -554,41 +589,33 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * Releases what a builder result holds, a `$with` result included, as its `[Symbol.dispose]` does. Under record
 	 * construction a result holds its record until it is placed into a parent or a side, and a built
 	 * leaf holds the records written to its sides until it is placed; a node already placed, read,
-	 * parsed or released, and any node of object construction, holds nothing, so its release does
-	 * nothing. A record nothing holds any more is freed with every child only it held, and a read
-	 * through a node whose memory was freed throws. A result dropped without a release keeps its
-	 * record until the engine is disposed.
+	 * parsed or released holds nothing, so its release does nothing. A record nothing holds any more
+	 * is freed with every child only it held, and a read through a node whose memory was freed throws.
+	 * A result dropped without a release keeps its record until the engine is disposed. Under object
+	 * construction a result dropped without a release stays in memory until the synchronous run that
+	 * built it ends, and a release lets go of it at once. The node itself reads on there, and `$with` on it still
+	 * gives a changed copy, but it and its children can no longer be updated or placed.
 	 *
-	 * @throws When `node` was built by another engine.
+	 * @throws When another engine parsed or built `node`.
 	 */
 	readonly release: (node: { readonly $type: API['kindId'] }) => void;
 	/**
-	 * Opens a commit scope, which `using` closes at the end of its block. Under record construction, each record this
-	 * engine builds or edits while the scope is the innermost one open, and each built leaf whose sides hold records,
-	 * is released when the scope closes, except the nodes its `keep` keeps. Scopes nest, and a close releases only its
-	 * own scope's nodes. Parsed trees are left alone. Under object construction a scope holds nothing, so its close
-	 * does nothing and its `keep` returns what it is given.
+	 * Opens a commit scope, which `using` closes at the end of its block. Each root this engine parses, builds or makes
+	 * with `$with` while the scope is the innermost one open is released when the scope closes ({@link release}).
+	 * Scopes nest, and a close releases only its own scope's roots. An `$update` changes a tree where it is: one made
+	 * before the scope opened stays, with what was placed in it inside the scope. A node built before the scope opened
+	 * stays a node of its own: one built inside the scope gets a copy of it. What a handle of {@link render} or a pending
+	 * of {@link create} owns stays with it when the scope closes.
 	 *
-	 * @throws When the engine is disposed, and under record construction while a build is running, as from an
-	 * accessor on a builder's input.
+	 * @throws When the engine is disposed, and while a build is running, as from an accessor on a builder's input.
 	 */
 	readonly scope: () => CommitScope;
 	/** Releases the native engine; `using` invokes the same cleanup at scope exit. */
 	readonly dispose: () => void;
 }
 
-/** What `engine.scope()` opens: its close releases what was built or edited while it was the innermost open scope. */
+/** What `engine.scope()` opens: its close releases what was parsed, built or edited while it was the innermost open scope. */
 export interface CommitScope extends Disposable {
-	/**
-	 * Keeps `node` past this scope's close and returns it. It moves to the enclosing scope, which releases it unless
-	 * that scope keeps it too; with no scope open around this one, the caller releases it (`[Symbol.dispose]`,
-	 * `engine.release`), or the engine's dispose does. A kept node holds a count of its own (a leaf, of the records its
-	 * sides hold) whether it is placed in a parent before or after the keep, so it outlives every parent it sits in. A
-	 * parsed node, a node of object construction and a leaf whose sides hold no records are returned as they are.
-	 *
-	 * @throws When the scope is closed or its engine disposed, when `node` was released, and when another engine built it.
-	 */
-	keep<N extends object>(node: N): N;
 	/**
 	 * Closes the scope, releasing what it holds. A close of a scope already closed, or after the engine is disposed,
 	 * does nothing.
@@ -612,7 +639,7 @@ export type RenderCall<API extends LanguageAPI, Input> = <const R extends API['o
  */
 export type Renderable<Kind extends number> = Admit<{ readonly $type: Kind }>;
 
-type Draft<API extends LanguageAPI> = Renderable<Extract<API['node']['$type'], number>>;
+type NodeInput<API extends LanguageAPI> = Renderable<Extract<API['node']['$type'], number>>;
 
 type StoredInput<API extends LanguageAPI> = API['node'] | API['fixedTextKindId'];
 
@@ -622,7 +649,7 @@ type RenderBuilder<API extends LanguageAPI, M extends ApiSurface = 'default'> = 
 
 type SnapshotInput<API extends LanguageAPI> = Snapshot<Extract<API['node']['$type'], number>>;
 
-type RenderInput<API extends LanguageAPI> = StoredInput<API> | Draft<API> | SnapshotInput<API>;
+type RenderInput<API extends LanguageAPI> = StoredInput<API> | NodeInput<API> | SnapshotInput<API>;
 
 export type RenderArgument<API extends LanguageAPI, M extends ApiSurface = 'default'> = RenderInput<API> | RenderBuilder<API, M>;
 

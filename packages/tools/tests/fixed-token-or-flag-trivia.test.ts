@@ -2,9 +2,9 @@
 // or a flag, which has no cell: the source parses and renders as itself in
 // both storages. A rebuild of the holder keeps a flag's comment beside the
 // flag's keyword, and a comment before a token the render glues to the one
-// before it keeps no space after it. Arena storage seats a comment beside a named fixed
-// token as if the token were unnamed, on the slot beside it, and places none
-// where only the inside of a kind with no inside is left.
+// before it keeps no space after it. A comment beside a named fixed token goes,
+// as if the token were unnamed, to the slot beside it, and to none where only
+// the inside of a kind with no inside is left.
 // The holder is the innermost node whose render holds the keyword.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
@@ -18,17 +18,17 @@ type Root = Rebuilt & { $query(): { readonly $descendants: Iterable<unknown> } }
 
 const CASES = {
 	rust: [
-		['fn f() { let y = & /*c*/ mut x; }\n', 'mut', '&mut x'],
-		['fn f() { let y = &mut /*c*/ x; }\n', 'mut', '&mut x'],
+		['fn f() { let y = & /*c*/ mut x; }\n', 'mut', '&mut /*c*/ x'],
+		['fn f() { let y = &mut /*c*/ x; }\n', 'mut', '&mut /*c*/ x'],
 		['static /*d*/ mut X: u8 = 0;\n', 'mut', 'static /*d*/ mut X: u8 = 0;'],
 		['fn f(&mut /*c*/ self) {}\n', 'mut', '&mut /*c*/ self'],
 		['fn f() { let /*c*/ mut x = 1; }\n', 'mut', 'let /*c*/ mut x = 1;'],
 		['fn f() { let mut /*c*/ x = 1; }\n', 'mut', 'let mut /*c*/ x = 1;'],
 		['fn f(x: & /*c*/ mut u8) {}\n', 'mut', '& /*c*/ mut u8'],
 		['fn f() { let &mut /*c*/ x = y; }\n', 'mut', '&mut /*c*/ x'],
-		['fn f(x: *mut /*c*/ u8) {}\n', 'mut', '*mut u8'],
-		['fn f() { let y = &raw mut /*c*/ x; }\n', 'mut', '&raw mut x'],
-		['extern crate /*c*/ foo;\n', 'crate', 'extern crate foo;'],
+		['fn f(x: *mut /*c*/ u8) {}\n', 'mut', '*mut /*c*/ u8'],
+		['fn f() { let y = &raw mut /*c*/ x; }\n', 'mut', '&raw mut /*c*/ x'],
+		['extern crate /*c*/ foo;\n', 'crate', 'extern crate /*c*/ foo;'],
 		['pub(crate /*c*/) fn f() {}\n', 'crate', '(crate /*c*/)'],
 		['pub(/*c*/ crate) fn f() {}\n', 'crate', '(/*c*/ crate)'],
 		['fn f(& /*c*/ self) {}\n', 'self', '& /*c*/self'],
@@ -38,7 +38,7 @@ const CASES = {
 	],
 	typescript: [
 		["let x = import /*c*/ ('a');\n", 'import', "import /*c*/('a')"],
-		['function f(this /*c*/: T) {}\n', 'this', 'this: T'],
+		['function f(this /*c*/: T) {}\n', 'this', 'this /*c*/ : T'],
 		['a?. /*c*/ [0];\n', '?.', 'a?. /*c*/[0]'],
 		['a /*c*/ ?.[0];\n', '?.', 'a /*c*/?.[0]'],
 		['class C extends B { override /*c*/ m() {} }\n', 'override', 'override /*c*/ m() {}'],
@@ -46,15 +46,6 @@ const CASES = {
 		['class C { constructor(override /*c*/ x: T) {} }\n', 'override', 'override /*c*/ x: T']
 	]
 } as const;
-
-const ARENA_REBUILDS: Readonly<Record<string, string>> = {
-	'fn f() { let y = & /*c*/ mut x; }\n': '&mut /*c*/ x',
-	'fn f() { let y = &mut /*c*/ x; }\n': '&mut /*c*/ x',
-	'fn f(x: *mut /*c*/ u8) {}\n': '*mut /*c*/ u8',
-	'fn f() { let y = &raw mut /*c*/ x; }\n': '&raw mut /*c*/ x',
-	'extern crate /*c*/ foo;\n': 'extern crate /*c*/ foo;',
-	'function f(this /*c*/: T) {}\n': 'this /*c*/ : T'
-};
 
 const STORAGES = ['arena', 'object'] as const;
 
@@ -91,7 +82,7 @@ describe.each(STORAGES)('a comment beside a node its holder keeps as a fixed tok
 				expect(String(root.$render())).toBe(source);
 				const all = rebuilds(holderOf(root, keyword));
 				expect(all.length).toBeGreaterThan(0);
-				expect(new Set(all)).toEqual(new Set([storage === 'arena' ? (ARENA_REBUILDS[source] ?? rebuilt) : rebuilt]));
+				expect(new Set(all)).toEqual(new Set([rebuilt]));
 			});
 		}
 	}

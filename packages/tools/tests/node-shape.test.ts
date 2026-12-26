@@ -126,6 +126,7 @@ describe('a built node without an engine', () => {
 	it('has no engine and refuses to render', () => {
 		const node = buildIdentifier('x');
 		expect(() => node.$render()).toThrow('node has no engine');
+		expect(() => node.toString()).toThrow('node has no engine');
 		expect('$trivia' in node).toBe(false);
 		expect((node as unknown as { $engine(): unknown }).$engine()).toBeUndefined();
 	});
@@ -138,7 +139,15 @@ describe.skipIf(!onV8)('a built node without an engine, or with trivia, keeps fa
 
 	it('a placed leaf that gets trivia attached stays fast', () => {
 		const comment = rs.build.comment(' c');
-		expect(fastCount(() => rs.build.functionItem({ name: rs.build.identifier('x'), parameters: rs.build.parameters(), body: rs.build.block() }).name().$trivia.leading(comment))).toBe(COUNT);
+		expect(
+			fastCount(() => {
+				const fn = rs.build.functionItem({ name: rs.build.identifier('x'), parameters: rs.build.parameters(), body: rs.build.block() });
+				fn.name().$update((draft) => {
+					draft.$trivia.with({ leading: [comment] });
+				});
+				return fn.name();
+			})
+		).toBe(COUNT);
 	});
 });
 

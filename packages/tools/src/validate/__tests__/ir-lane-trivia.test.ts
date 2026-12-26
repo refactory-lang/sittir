@@ -76,7 +76,7 @@ describe('the ir lane spells comments from the trivia table', () => {
 	it("reads a source node's side from its tree's table", async () => {
 		const { read } = await lane('rust');
 		const root = await read('// a\nfn f() {}\n');
-		const [statement] = (root as unknown as { _statements: ReadNodeLike[] })._statements;
+		const [statement] = (root as unknown as { statements(): readonly ReadNodeLike[] }).statements();
 		if (statement === undefined) throw new Error('expected a statement');
 		const leading = sideOf(statement, 'leading').filter(isCoordinate);
 		expect(leading.map((entry) => entry.$span)).toEqual([{ start: 0, end: 4 }]);

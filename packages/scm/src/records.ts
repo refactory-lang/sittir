@@ -7,7 +7,7 @@ export const RECORD_HEADER_WORDS = 2;
 
 export const records = {
 	ProgramNode: { words: 3, definitions: { word: 2, run: true } },
-	EscapeSequenceNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	EscapeSequenceNode: { words: 3, content: { word: 2 } },
 	IdentifierNode: { words: 2 },
 	ImmediateIdentifierNode: { words: 2 },
 	CaptureNode: { words: 3, name: { word: 2 } },
@@ -16,7 +16,7 @@ export const records = {
 	StringContentNode: { words: 3, content: { word: 2, run: true } },
 	StringContentTextNode: { words: 2 },
 	ParametersNode: { words: 3, elements: { word: 2, run: true } },
-	CommentNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	CommentNode: { words: 3, content: { word: 2 } },
 	ListNode: { words: 4, definitions: { word: 2, run: true }, elements: { word: 3, run: true } },
 	GroupingNode: { words: 4, grouping_group: { word: 2, run: true }, elements: { word: 3, run: true } },
 	MissingNodeNode: { words: 4, name: { word: 2 }, elements: { word: 3, run: true } },

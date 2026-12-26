@@ -2,8 +2,7 @@
 import { expect } from 'vitest';
 import { createEngine } from '@sittir/common';
 import type { NodeMethods } from '@sittir/types';
-import { coordinateOf, isLeafLiteral, recordOf } from '@sittir/common/utils';
-import { arenaRefOf } from '../../common/src/built-ref.ts';
+import { coordinateOf, isLeafLiteral } from '@sittir/common/utils';
 import { carryTree } from '../../common/src/tree-token.ts';
 import rust from '../src/index.ts';
 
@@ -18,9 +17,7 @@ export const constructions: readonly [string, Engine][] = [
 type Read = { readonly $type: number; $text?(): string };
 
 // What a holder reads back for a child its builder was given: for a leaf, a
-// view of the given kind and text, under either construction; otherwise under
-// object construction the given object itself, and under record construction
-// another handle of the given record.
+// view of the given kind and text; otherwise another view of the given node.
 export function expectGiven(read: unknown, given: object): void {
 	if (isLeafLiteral(given)) {
 		expect(read).not.toBe(given);
@@ -28,11 +25,7 @@ export function expectGiven(read: unknown, given: object): void {
 		expect((read as Read).$text?.()).toBe(given.$text());
 		return;
 	}
-	if (arenaRefOf(given) === undefined) {
-		expect(read).toBe(given);
-		return;
-	}
-	expect(recordOf(read as object)).toBe(recordOf(given));
+	expect(asNode(read).$equals(given)).toBe(true);
 	expect((read as Read).$type).toBe((given as Read).$type);
 	expect((read as Read).$text?.()).toBe((given as Read).$text?.());
 }

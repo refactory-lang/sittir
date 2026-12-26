@@ -98,15 +98,15 @@ An ERROR region read as a value. `$text()` returns the region's own bytes, a met
 
 ### `packages/types/src/core-types.ts::TriviaSetter`
 
-`$trivia` over a grammar's trivia union: called with entries (rest arguments are leading, or one `{ leading, trailing }` object) or through `leading`/`trailing`, it rebuilds the node; called with no arguments, `leading`/`trailing` read the stored entries. With its defaults (`Self = AnyUntypedNode`, `Trivia = any`) it is the loose `$trivia` every `AnyUntypedNode` may carry, so a grammar's narrower setter is assignable to it.
+`$trivia` over a grammar's trivia union: called with entries (rest arguments are leading, or one `{ leading, trailing }` object) or through `leading`/`trailing`, it rebuilds the node; called with no arguments, `leading`/`trailing` read the stored entries. With its defaults (`Self = AnyUntypedNode`, `Trivia = any`) it is the loose `$trivia` every `AnyUntypedNode` may carry, so a grammar's narrower setter is assignable to it. `with(sides)` returns a changed copy, or the node itself when no side is given; it returns `Self`, as the in-place setters do.
 
 ### `packages/types/src/engine-api.ts::NodeMethods`
 
-The members every built and wrapped node carries: `$render`, `toString` (its text, so a node renders inside a template string) and `$trivia` over the grammar's trivia union (`Trivia`, defaulting to `any` like `TriviaSetter`'s). The polymorphic `this` makes it self-referential, because a `$trivia` position setter writes the node's own trivia and hands back that same node, typed as the same kind. NodeNs' default `Built` is the node with these methods.
+The members every built and wrapped node carries: `$render`, `toString` (its text, so a node renders inside a template string) and `$trivia` over the grammar's trivia union (`Trivia`, defaulting to `any` like `TriviaSetter`'s). The polymorphic `this` makes it self-referential, because a `$trivia` position setter writes the node's own trivia and hands back that same node, typed as the same kind. NodeNs' default `Built` is the node with these methods. `$update(callback)`, typed by the grammar's default builder namespace `Build`: the callback's `draft` and `build` come from the node it is called on through a generic `this`, so one signature serves every kind and a union of kinds gets a union of drafts. A generated grammar gives every node type `NodeMethods<typeof ir>`; `Build` defaults to `unknown` for a node type written without a grammar.
 
 ### `packages/types/src/engine-api.ts::GrammarInnerTrivia`
 
-The inner trivia of a node that realizes empty: `inner()` reads its inner entries and `inner(...items)` rebuilds the node with them.
+The inner trivia of a node that realizes empty: `inner()` reads its inner entries and `inner(...items)` rebuilds the node with them. `with(sides)` takes `inner` beside the outer sides, for a node of an empty form.
 
 ### `packages/types/src/engine-api.ts::LanguageAPI`
 
@@ -132,9 +132,17 @@ The options a language's native engine is created with: the render options under
 
 ### `packages/types/src/engine-api.ts::LanguageHooks`
 
-What a language's `load()` resolves to: the builder namespaces, guards, kind ids, trivia facts and the render module hash as data, plus `createNative` to create a native engine and `wrap` to turn a read root and its tree into the language's root node. `membership` is the language's one membership test, shared by its `is.*` guards and a query's `ofType`. `queryFlags`, present for a grammar with bindings, is each kind's flag plans (`QueryFlags`) for a `where` recorder's `is`.
+What a language's `load()` resolves to: the builder namespaces, guards, kind ids, trivia facts and the render module hash as data, plus `createNative` to create a native engine, `wrap` to turn a read root and its tree into the language's root node, `view` to show the data an object engine stores as a node, and `setters` to load the setters every `$with` runs through. `membership` is the language's one membership test, shared by its `is.*` guards and a query's `ofType`. `queryFlags`, present for a grammar with bindings, is each kind's flag plans (`QueryFlags`) for a `where` recorder's `is`.
 
 The optional `hydrate` hook reuses the grammar's `hydrateChild` for a shallow child read from its own tree. Generated languages supply it so factories can consume parsed list stubs without duplicating the grammar's depth or envelope normalization.
+
+### `packages/types/src/engine-api.ts::LanguageHooks::draftBuilders`
+
+The language's draft builders (`factories/draft.ts`), loaded with every engine so that a synchronous callback can build through them.
+
+### `packages/types/src/engine-api.ts::LanguageHooks::resolveSlot`
+
+The generated `resolveSlot` of the default builders' module (`factories/coerce.ts`). The default builders are in that module, so loading it for an engine that has them adds no module, and an engine with the strict or the portable builders never loads it.
 
 ### `packages/types/src/engine-api.ts::NativeLanguageEngine`
 
@@ -198,7 +206,7 @@ When `R` is exactly the language's declared options type, the check is `unknown`
 
 ### `packages/types/src/type-utils.ts::NarrowedKeys`
 
-The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors. `Markers` names the keys a node may carry besides its accessors. A kind's own interface has storage keys, so it gives none. Both the node surface (`Resolve`) and the loose config (`LooseProjection`) ask it. The package does not re-export its module, so it is not public.
+The keys `Admit` keeps from a narrowed node, its accessors that a narrowing retyped. It gives `never`, meaning a full node (kept as its `$type` and node marker), when the node has any `_`- or `$`-prefixed, symbol or number key besides its `$type`, the hints a narrowing repeats from its fold (`NarrowingKeys`), its node marker and `RefusesWords`' key. That last key is skipped because a value carrying a slot's words is still the narrowed node it was: counted, it would read as a full node and lose its narrowed accessors. `Markers` names the keys a node may carry besides its accessors. A kind's own interface has storage keys, so it gives none. Both the node surface (`Resolve`) and the loose config (`LooseProjection`) ask it. The package does not re-export its module, so it is not public.
 
 ### `packages/types/src/type-utils.ts::ReadAt`
 
@@ -264,15 +272,15 @@ It distributes over the config so that the argument union is worked out where a 
 
 The rest type of a form that leaves a list slot, taken from the array the slot's config key holds, so a non-empty list still asks for its first item.
 
-### `packages/types/src/node-surface.ts::SlotHint`
+### `packages/types/src/slot-hints.ts::SlotHint`
 
-What one slot of a kind interface contributes to its node surfaces: the type its `$with` setter and factory take (`input`), whether the slot is optional, and whether the setter takes the input as rest arguments (`rest`, where the input is the rest type) rather than as one value. An elements seat also names the config object of its group (`config`): the setter admits it beside each element, while the accessor and the stored input keep reading elements only. The emitter stamps one per slot on the interface's `__slotHints__`; every node surface reads the hints and never infers a slot's input from its storage key.
+What one slot of a kind interface contributes to its node surfaces: the type its `$with` setter and factory take (`input`), whether the slot is optional, and whether the setter takes the input as rest arguments (`rest`, where the input is the rest type) rather than as one value. `config` names what the setter admits beside each element: the config object of the group an elements seat holds, or what an item reads as in a list that reads its items through their wrapper. The stored input keeps elements only. The emitter stamps one per slot on the interface's `__slotHints__`; every node surface reads the hints and never infers a slot's input from its storage key.
 
-### `packages/types/src/node-surface.ts::ListViewHint`
+### `packages/types/src/slot-hints.ts::ListViewHint`
 
-Marks a kind that reads as a list, a separated list or a list owner: the item type its list factory accepts (`Element`) and the options that factory takes. Stamped under the reserved `$listView` key of `__slotHints__`. The node's surface becomes a `ListView` of those items, so one item type serves every surface: indexing and every array method yield it, and a slot's setter admits it, so a read item is always accepted back.
+Marks a kind that reads as a list, a separated list or a list owner: the type its items read as (`Element`) and the options its list factory takes. Stamped under the reserved `$listView` key of `__slotHints__`. The node's surface becomes a `ListView` of those items, so one item type serves every surface: indexing and every array method yield it, and a slot's setter admits it, so a read item is always accepted back.
 
-### `packages/types/src/node-surface.ts::ListSlotHint`
+### `packages/types/src/slot-hints.ts::ListSlotHint`
 
 Marks a slot that holds a list, carrying the arguments of the kind its setter builds (`Args`, that kind's `BuildArgs`). Stamped per slot under the reserved `$listSlots` key of `__slotHints__`. The slot's setter (`ItemsSetter`) takes the same arguments as that kind's strict builder, so `$with.<slot>` is that builder. The kind is either the slot's own list kind or the list a chain of wrappers holds (`hoistedListKind`); a builder whose sole slot repeats counts as a list (`buildsFromItems`). When a wrapper above the list is optional, `Args` adds `[]`, so the empty call drops the optional wrapper. An empty array is among `Args` where it builds something. Where it leaves an optional slot out, `Cleared` is true instead, and the slot of the result reads as `undefined`. The whole node and, on an optional slot, no argument stay separate setter forms.
 
@@ -286,7 +294,7 @@ The flattened members of a seated node, one shape per seat, intersected; both th
 
 The present shape reads the seat and every flattened field, and its `$with` sets every flattened field and the seat; clearing the seat yields the absent shape. The absent shape pins every flattened field to `undefined`, reads the seat as `undefined`, and its `$with` sets only the group's required field (when the group has exactly one) and the seat, each yielding the present shape; an optional field cannot be set on an absent group. Each setter names the node it yields (the surface, the other seats' shapes, and this seat's new shape), so a chain keeps the shapes. The surface's own `$with` omits the seat and its keys, so the shape's setters are the only ones. The union is one level per seat, which keeps it shallow for the checker.
 
-### `packages/types/src/node-surface.ts::FlatHint`
+### `packages/types/src/slot-hints.ts::FlatHint`
 
 Marks a kind that seats a flattened group: the slot that holds the group (`Slot`), the group's type, the keys that flatten it (`Keys`, a map from the name the parent reads and sets each key by to the group field it stands for; the two differ only for a key the seat prefixed), and whether the seat is optional. Stamped under the reserved `$flat` key of `__slotHints__`, from the fact that gives the strict factory its flattened config keys; a kind that seats several groups stamps the union of their hints, and the surface types read each key, accessor and setter from the hint that names it. Each key is a reader property and a `$with` setter on the parent, with the shape the group's own accessor and setter have for its field, present or absent as `FlatShapesOf` gives them; the seat's own accessor stays, except where a key spells it.
 
@@ -294,19 +302,19 @@ Marks a kind that seats a flattened group: the slot that holds the group (`Slot`
 
 What a supertype guard narrows its input to, given the supertype's member kind ids `D`. A numeric input keeps the ids in `D`. A node whose `$type` is a union of ids keeps the whole node when they all lie in `D`, and is intersected with `{ $type: D }` on the ids that do. A node broadly typed `$type: number` is intersected with `{ $type: D }`; it is detected by identity with `number`, because a numeric enum member accepts any `number` in assignability and would otherwise be taken for a member. It reads the `$type` property only, so a `.Parsed` union is never related to a storage interface.
 
-### `packages/types/src/node-surface.ts::Remap`
+### `packages/types/src/slot-hints.ts::Remap`
 
 Key-remapping removal of the keys `K` from `T`. It is the only form used to drop members: `Omit` does not distribute over a union and collapses it to its common keys, and a declared type built on it lost its keys and cascaded into thousands of errors. Remapping keeps each member's keys.
 
-### `packages/types/src/node-surface.ts::ModifiersHintOf`
+### `packages/types/src/slot-hints.ts::ModifiersHintOf`
 
 The vocabulary flags a node type's kind declares, read from its `__flags__`, which a bound grammar's `portable.ts` declares on the kind's node interface and the parsed surface carries (`SurfaceOf`); `never` for a kind with none.
 
-### `packages/types/src/node-surface.ts::SlotHintsOf`
+### `packages/types/src/slot-hints.ts::SlotHintsOf`
 
-The slot hints of a kind interface with the reserved entries (`$listView`, `$listSlots`, `$placed`, `$flat`, `$branch`, `$clears`) removed, so a setter is produced per slot and never for those facts.
+The slot hints of a kind interface without the reserved entries (`$listView`, `$listSlots`, `$placed`, `$flat`, `$branch`, `$clears`, `$text`, `$counted`), so a setter is produced per slot and never for those facts.
 
-### `packages/types/src/node-surface.ts::PlacedHint`
+### `packages/types/src/slot-hints.ts::PlacedHint`
 
 What the builder takes at a slot (`Input`, the slot's type in the loose config, texts and configs included), and the kind ids among it that it puts into a kind the slot holds, given alone (`Alone`) and in an array (`Items`). Stamped per slot under the reserved `$placed` key of `__slotHints__`, for a slot that takes more than it holds. A setter takes the nodes of `Input` and these ids, and puts each into the kind the builder puts it into; the texts, numbers and configs of `Input` go to the builder alone.
 
@@ -364,9 +372,73 @@ The nodes among a slot's builder input. It is a conditional type of its own, sin
 
 The narrowed readers of a value a setter is given, each with the type the slot admits. It is exported because the declaration files of the grammar packages name it: without a name, the declaration of a setter over a narrowed list refers to itself and can't be written.
 
-### `packages/types/src/node-surface.ts::ListViewOf`
+### `packages/types/src/slot-hints.ts::CountedHintOf`
+
+The `$counted` entry of a node type's `__slotHints__`: each slot that counts a repeated keyword, by its accessor, with the keyword's kind id; `{}` for a type with none. The accessor's type is the count, so the element type of the slot's view (`query.ts::SlotItem`) and its recorder member (`query.ts::SlotRefOf`) are read from here.
+
+### `packages/types/src/slot-hints.ts::ListViewOf`
 
 The `$listView` hint of a kind interface, or `never` when the kind does not read as a list. It is the single test, so no surface infers it from an accessor's name or from storage keys.
+
+### `packages/types/src/slot-hints.ts::module`
+
+The hints a grammar's interfaces carry about their slots, and the types that read them. The node surface and the draft types both learn a slot's input, whether it may be empty and what a kind holds as a list from here, so neither derives them again and neither module imports the other. `node-surface.ts` re-exports the ones generated code and callers name.
+
+### `packages/types/src/slot-hints.ts::HintsOf`
+
+The slot hints a node type is stamped with, reserved entries included; `never` where it has none.
+
+### `packages/types/src/slot-hints.ts::FlatOf`
+
+The `$flat` hint of a kind interface, a union where the kind seats several groups; `never` where it seats none.
+
+### `packages/types/src/slot-hints.ts::FlatKeyNames`
+
+The names a kind reads and sets its flattened groups' fields by.
+
+### `packages/types/src/slot-hints.ts::FlatSeatSlots`
+
+The slots that hold a flattened group.
+
+### `packages/types/src/slot-hints.ts::BranchOf`
+
+The `$branch` hint of a kind interface; `never` where the kind has no optional branch.
+
+### `packages/types/src/slot-hints.ts::BranchNames`
+
+The slots of an optional branch.
+
+### `packages/types/src/slot-hints.ts::ListSlotsOf`
+
+The `$listSlots` hints of a kind interface, by slot; an empty object where no slot holds a list.
+
+### `packages/types/src/slot-hints.ts::ClearedBy`
+
+The slots a setter clears besides the one it sets, by the `$clears` hint; `never` for a slot that clears none.
+
+### `packages/types/src/slot-hints.ts::SlotInput`
+
+What a slot's setter takes, by its hint.
+
+### `packages/types/src/slot-hints.ts::SlotOptional`
+
+Whether a slot may be empty, by its hint.
+
+### `packages/types/src/slot-hints.ts::SlotRest`
+
+Whether a slot's setter takes its input as rest arguments, by its hint.
+
+### `packages/types/src/slot-hints.ts::SlotConfig`
+
+What a slot's setter admits beside each element, by its hint.
+
+### `packages/types/src/slot-hints.ts::IntersectionOf`
+
+The intersection of a union's members.
+
+### `packages/types/src/slot-hints.ts::IsBroadNumber`
+
+Whether a type is `number` itself, by identity: a numeric enum member accepts any `number` in assignability, so a test by `extends` would take `number` for one of the members.
 
 ### `packages/types/src/node-surface.ts::ListView`
 
@@ -386,9 +458,9 @@ The type of `$with` on a node: its slot setters. A node passes itself in (`WithO
 
 The node after `$with.<slot>(v)` (the accessor reads the slot's input resolved through the `.Bound` map, so the replaced slot reads as its kind's `.Bound` surface): the node with the slot's accessor and `$with` removed by key-remapping and re-added, the accessor reading the slot's input type and `$with` pointing back at this type, so a chain accumulates. A plain intersection would leave each an overload pair in which the original signature wins. A resolved node that is itself a `ReadonlyArray` (a list view) is kept as it is, not read as a plain array. On a kind that is a required choice of arms, the slots the setter clears (the kind's `$clears` hint) are re-added reading `undefined`, so a refinement an earlier setter in the chain gave a cleared slot does not outlive the switch.
 
-An edited node keeps its parsed shape, so a child the edit left alone still reads as the parsed node it is. Its `$trivia` is retyped too (`DraftTrivia`): the setters return the kind's `.Bound` rather than the parsed node. An edited node is no longer the parsed node it was built from, and typing it this way is what lets the checker compare an edited node with the kind's `.Bound` and finish. With a parsed `$trivia`, that comparison asked again whether the parsed node is a `.Bound`, through `$with`, and each turn built a new edited type (`WithSlot<WithSlot<…>>`). The cycle never met a pair it had already seen, so the check ran out of stack depth (TS2321), or failed, depending on which files the program had checked first. An edited node is therefore not assignable to the parsed type; a slot takes it as an admitted input.
+An edited node keeps its parsed shape, so a child the edit left alone still reads as the parsed node it is. Its `$trivia` is retyped too (`EditedTrivia`): the setters return the kind's `.Bound` rather than the parsed node. An edited node is no longer the parsed node it was built from, and typing it this way is what lets the checker compare an edited node with the kind's `.Bound` and finish. With a parsed `$trivia`, that comparison asked again whether the parsed node is a `.Bound`, through `$with`, and each turn built a new edited type (`WithSlot<WithSlot<…>>`). The cycle never met a pair it had already seen, so the check ran out of stack depth (TS2321), or failed, depending on which files the program had checked first. An edited node is therefore not assignable to the parsed type; a slot takes it as an admitted input.
 
-### `packages/types/src/node-surface.ts::DraftTrivia`
+### `packages/types/src/node-surface.ts::EditedTrivia`
 
 The `$trivia` of an edited node: the trivia setter of `Self` with its result retyped to the kind's `.Bound` (`BoundFormOf`), keeping the trivia entry type.
 
@@ -427,6 +499,10 @@ A slot's setter: `ValueSetter`, and for a list slot also `ItemsSetter`. Where an
 ### `packages/types/src/node-surface.ts::WithNode`
 
 `$with` for a node: the slot setters of `WithOf`, whose results read a replaced slot through the `.Bound` map. Each emitted `.Bound` and `.Parsed` interface declares it over `this`.
+
+### `packages/types/src/node-surface.ts::WithEdits`
+
+`$withEdits(callback)` for the node types that have a `$with`. One generic signature for every kind, whose `this` is the node it is called on, so the draft is typed by that node, a union of kinds included, and the result is the kind's bound node (`BoundFormOf`), since a callback's type can't prove it wrote nothing. `Build` is the grammar's default builder namespace, which the draft builders are typed from (`DraftBuilders`); `ByBound` maps a kind id to its bound node. A generated grammar gives it once, in `NodeMethodsOf`, to every node type with slots, and to each comment kind beside `NodeMethods` (a comment has slots but no sides); a leaf does not get it. The result of a setter (`WithSlot`) keeps it, since `WithSlot` keeps every member of the node but `$with`, `$trivia`, `$query` and `$snapshot`.
 
 ### `packages/types/src/index.ts::LayoutNs`
 
@@ -476,11 +552,7 @@ Whether a type carries the `CountedKeyword` brand. It distributes over a union, 
 
 The plan language one condition compiles to, which the native walk and `holds` both evaluate. Leaves read the values a slot holds, the slot named by its number in each kind (`SlotSubject`): `eq` and `match` their text, `present` that one exists, `absent` that the node has the slot and it holds none, so on a node without the slot both fail and only a `not` around one holds, and `is` their kind ids: the id the read stores for a value it stores as a unit (an enum kind's member, however its node spells it), and the stamped kind id of any other. An `is` leaf may instead test the reached value itself (`SelfText`), a node by its stamped kind and a unit by the id the read stores for it: under a `child` step that guards a kind's own plan to the nodes of that kind. The ids are expanded by membership when the plan is compiled, as `ofType` expands them, so the evaluators compare ids and never names. `child` moves the condition to a value the slot holds, a node or a unit, narrowed by an anchor that counts both, so a flag spelled inside a wrapper (rust `function_item (function_modifiers "async")`) is still one plan. `not`, `and` and `or` combine. A constant is `and` or `or` over no plans, never an op of its own: a plan that always holds (a flag the kind's own form spells) is `{ op: 'and', of: [] }`, and one that never holds is `{ op: 'or', of: [] }`.
 
-### `packages/types/src/node-surface.ts::CountedHintOf`
-
-The `$counted` entry of a node type's `__slotHints__`: each slot that counts a repeated keyword, by its accessor, with the keyword's kind id; `{}` for a type with none. The accessor's type is the count, so the element type of the slot's view (`query.ts::SlotItem`) and its recorder member (`query.ts::SlotRefOf`) are read from here.
-
-### `packages/types/src/node-surface.ts::SlotModifiersHintOf`
+### `packages/types/src/slot-hints.ts::SlotModifiersHintOf`
 
 The vocabulary flags a slot test can read on each of a node type's slots, by slot accessor, read from its `__slotFlags__`, which a bound grammar's `portable.ts` declares on the node interface beside `__flags__` and the parsed surface carries (`SurfaceOf`); `never` for a type with none. It is what types a flag carried by a kind read as a kind-id leaf, which has no node interface of its own.
 
@@ -573,7 +645,7 @@ A refusal's path one key or tuple index deeper, dotted, with no leading dot at t
 
 ### `packages/types/src/node-surface.ts::NodeMarker`
 
-What makes an object a node, for admission and for the refusal walk alike: a source stamp (`HoldsSource`) or a held tree (`HoldsTree`), the same fact `isNode` tests at run time. `Admit` requires it of a member with a numeric `$type`, the walk stops at a value that carries it (`MemberRefusals`), and a declared shape's members that carry it are nodes, not configs to check keys against (`Configs`). One definition serves all three. Neither member's symbol is exported as a value, so no literal carries one: a config that names `$render` or `$source` is still a config, and both keys are undeclared, refused like any other. No node has a `$source` member; provenance is read by `sourceOf`.
+What makes an object a node, for admission and for the refusal walk alike, the same fact `isNode` tests at run time. Every `.Bound` and `.Parsed` node and every leaf a builder made has it; a parsed node also holds its tree (`HoldsTree`). `Admit` requires it of a member with a numeric `$type`, the walk stops at a value that carries it (`MemberRefusals`), and a declared shape's members that carry it are nodes, not configs to check keys against (`Configs`). One definition serves all three. Its symbol (`NodeBrand`) is not exported as a value, so no literal carries it: a config that names `$render` is still a config, and the key is undeclared, refused like any other.
 
 ### `packages/types/src/node-surface.ts::ListOf`
 
@@ -982,7 +1054,7 @@ The synonyms the `Type` vocabulary resolves: each canonical kind mapped to the s
 
 ### `packages/types/src/engine-api.ts::HoldsTrivia`
 
-The shape of a value that holds trivia side entries.
+The shape of a value that holds trivia side entries. `Leaf` takes `$trivia.with` away, for a leaf, whose sides change through `$update`.
 
 ### `packages/types/src/index.ts::WidenSlots`
 
@@ -1064,7 +1136,7 @@ The numeric kind id a node carries at runtime, the `$type` property. `AdmitNode`
 
 The numeric refusal a `Seat` applies to the first argument of its row: `RefuseNumeric` of it, and `unknown` when the seat names no numeric slot or bare value, or the row is called with no argument.
 
-### `packages/types/src/node-surface.ts::BranchHint`
+### `packages/types/src/slot-hints.ts::BranchHint`
 
 The `$branch` entry of a node's `__slotHints__`: the names the optional branch holds (`Names`), the ones whose presence makes it present (`Required`), and the config slots a present-shaped `$with` setter needs (`Needed`). `BranchShapesOf` reads it to type the node as branch-present or branch-absent; `SlotHintsOf` removes it so the hint never appears as a slot.
 
@@ -1118,7 +1190,11 @@ The refusals a row adds to `RefusingInput`: `RefuseLoneList` and `RefuseNumericF
 
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 
-The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and nothing a placed node has: no `$trivia`, `$equals`, `$with` or `toString`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
+The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the node's brand (`NodeMarker`), so a slot admits it (`Admit`) as it admits a built node of the kind, and only the members a node has before it is placed: no `$trivia`, `$equals` or `$with`. `$type` and `$text` are read-only here, since the object itself isn't frozen; `$update` alone changes the text, so a `Text` literal says what the leaf was built with. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written. `Text` is the literal a word builder was given (its text parameter is `const`), which `WordRefusals` reads against the slot's words; text known only at run time leaves it `string`.
+
+### `packages/types/src/node-surface.ts::LeafLiteral::toString`
+
+The member every other node has (`NodeMethods::toString`), so a leaf stands in a template string before it is placed as it does after.
 
 ### `packages/types/src/node-surface.ts::FoldRead`
 
@@ -3651,6 +3727,98 @@ The texts of the kind ids a kind reads at a slot and its narrowing does not, les
 ### `packages/types/src/index.ts::WrapperLooseValue`
 
 What a hoisted slot takes for its wrapper beside its items: the wrapper node, and the wrapper's own loose forms other than a list, which is the items. A slot of a kind and a slot of its narrowing take the same.
+
+### `packages/types/src/draft-surface.ts::DraftNode`
+
+The type of a callback's construction, by its kind. Its one member is keyed by a symbol nothing exports, so it is no node, no node is it, and a construction of one kind does not pass for another. A part of a draft carries the same member (`DraftKind`), so it goes wherever a construction of its kind goes, and to nothing that takes a node.
+
+### `packages/types/src/draft-surface.ts::DraftNodeOf`
+
+A builder's result as a callback's builder returns it: a draft node of the kind in place of a node, and a constant unchanged.
+
+### `packages/types/src/draft-surface.ts::WithDrafts`
+
+A builder's argument with a draft node admitted wherever a node is: beside each node type, beside each kind id, which a slot that can hold nodes shows as an object, and inside a config, a list and a nested group. Every other type stays as it is, so a key or a kind the builder refuses is still refused.
+
+### `packages/types/src/draft-surface.ts::TextSeat`
+
+A leaf's builder as a callback's `build` offers it. Reading a generic builder's parameters loses its type parameter, and with it the reserved words it refuses, so the arguments are checked against the builder itself: assigning it to a function of those arguments fills the parameter in with the literal text, and a refused one leaves `never`.
+
+### `packages/types/src/draft-surface.ts::DraftBuilders`
+
+A callback's builder namespace, derived from the engine's own rather than generated, so its paths, aliases and argument forms cannot differ from the engine's. Each builder is read as its arguments and its result (`ArgsOf`, `Seat`). A builder of a text alone keeps what it refuses of a literal text: the engine's own builder is tried on the literal arguments (`TextSeat`), so a reserved word is refused by the compiler as it is outside a callback.
+
+### `packages/types/src/draft-surface.ts::Draft`
+
+What a callback's draft is typed as, derived from the node's type: the part's kind, one accessor pair for each accessor of the kind out of the grammar's `DraftSlots`, the text of a leaf, and an array for a kind read as a list. It distributes over a union of node types, so `$type` narrows a union of parts as it does a union of nodes. Nothing is generated per kind but the pointer to the pairs (`__draftSlots__`).
+
+### `packages/types/src/draft-surface.ts::DraftKind`
+
+What a part is before its slots: a `$type`, and the member that lets it go where a construction of the kind goes.
+
+### `packages/types/src/draft-surface.ts::DraftUnit`
+
+A part for a value the accessor gives as a kind id, in a slot that can hold nodes too: an object with `$type` and `$trivia`, as the draft gives it. Its own member lets a slot that takes any kind id take such a part while it refuses a part for a node.
+
+### `packages/types/src/draft-surface.ts::DraftSlotsOf`
+
+The properties of a part of one kind: the grammar's pairs for the kind's own slots, its setters and the members of the groups it seats. A kind with none is a leaf when it has a text, and has no properties otherwise.
+
+### `packages/types/src/draft-surface.ts::DraftItem`
+
+One value a draft gives, by what the accessor gives: a part for a node, and for a kind id beside nodes, and anything else as it is. A slot that never holds a node keeps its kind ids.
+
+### `packages/types/src/draft-surface.ts::DraftArray`
+
+A list of a draft. It is JavaScript's own array type with the methods that add items widened to what a builder takes for an item, since an array gives parts and takes nodes and constructions as well. `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds.
+
+### `packages/types/src/draft-surface.ts::DraftArray::push`
+
+Takes what the list's builder takes for an item. An overriding method may take more than the one it overrides, so a list of a draft still passes for an `Array` of its items.
+
+### `packages/types/src/draft-surface.ts::DraftArray::unshift`
+
+Widened as `push` is.
+
+### `packages/types/src/draft-surface.ts::DraftArray::splice`
+
+Widened as `push` is, in the two signatures the library declares, so that a call without new items keeps its optional count.
+
+### `packages/types/src/draft-surface.ts::DraftArray::fill`
+
+Widened as `push` is. The value stands at every place filled, and each place gets its own node.
+
+### `packages/types/src/draft-surface.ts::DraftRead`
+
+What a draft's property gives: what the accessor gives, or the slot's input where the kind has a setter and no accessor, with every node as a part and every list as an array. A list slot that is not optional and that no other setter clears always reads as an array, even where the accessor may give `undefined`: the draft gives an empty one.
+
+### `packages/types/src/draft-surface.ts::DraftWrite`
+
+What a draft's property takes: what the default builder's config takes for the slot (`LooseConfig` in the grammar's namespace map, `$kinds`), with a construction or a part wherever a node goes, and `undefined` for a slot that may be empty. A list also takes an array of its items whose length the compiler can't see, such as the result of a `filter`; the config's own type refuses that where the list must hold an item, and the draft checks it when the node is made. A property no config names, such as an option of a list, takes what it gives.
+
+### `packages/types/src/draft-surface.ts::DraftTrivia`
+
+The comments beside a part. `with` returns nothing, since a draft is changed where it stands, where a node's own `$trivia.with` returns the edited node.
+
+### `packages/types/src/draft-surface.ts::DraftTrivia::leading`
+
+Reads as a node's own `$trivia.leading()` does, so code that looks at a node's comments looks at a part's unchanged.
+
+### `packages/types/src/draft-surface.ts::DraftTrivia::trailing`
+
+As `leading`, for the entries after the part.
+
+### `packages/types/src/draft-surface.ts::DraftTrivia::inner`
+
+As `leading`, for a part that holds nothing else.
+
+### `packages/types/src/draft-surface.ts::DraftTrivia::with`
+
+Names sides and gives each its whole content, where a node's `$trivia.leading(…)` sets one side: a draft has one way to change comments, and it says by omission which sides stay.
+
+### `packages/types/src/draft-surface.ts::DraftCallback`
+
+A draft callback. Its result is ignored, so an arrow may return whatever `push`, `splice` or an assignment gives. A promise is refused in the type (`Ignored`) as it is when the callback has run.
 
 ### `packages/types/src/index.ts::ExceptKinds`
 

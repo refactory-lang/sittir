@@ -2,22 +2,23 @@ import type { KindMembership, StructureRow, StructureTable } from '@sittir/types
 
 export interface NamedMembership extends KindMembership {
 	readonly nameOf?: (kind: number) => string | undefined;
+	readonly view?: (data: object) => object;
 }
 import { checkArms } from './arm-check.ts';
 import { rejectBareText } from './runtime.ts';
-import { Source } from './source.ts';
 import { isItemConfig, isNodeValue } from './utils.ts';
-import { isCoordinate } from './read.ts';
-import { sourceOf } from './source-stamp.ts';
 import { isArenaNode } from './built-arena.ts';
+import { dataOf } from './handle.ts';
+import { isTypedNode, opaqueText } from './stored-slot.ts';
+import { treeTokenOf } from './tree-token.ts';
 
 export function verifyStructure(value: unknown, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
-	if (typeof value === 'object' && value !== null && !seen.has(value) && !isArenaNode(value)) verifyNode(value as Record<string, unknown>, table, membership, seen);
+	if (typeof value === 'object' && value !== null && !seen.has(dataOf(value)) && !isArenaNode(value)) verifyNode(dataOf(value) as Record<string, unknown>, table, membership, seen);
 }
 
 function verifyNode(node: Record<string, unknown>, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
 	const row = typeof node.$type === 'number' ? table[node.$type] : undefined;
-	if (row !== undefined) checkRow(node, row, membership, table);
+	if (row !== undefined && opaqueText(node) === undefined) checkRow(node, row, membership, table);
 	for (const [key, child] of Object.entries(node)) {
 		if (!key.startsWith('$')) verifyBuilt(child, table, membership, seen);
 	}
@@ -29,9 +30,9 @@ function verifyBuilt(value: unknown, table: StructureTable, membership: NamedMem
 		for (const item of value) verifyBuilt(item, table, membership, seen);
 		return;
 	}
-	if (typeof value !== 'object' || value === null || seen.has(value)) return;
-	const node = value as Record<string, unknown>;
-	if (sourceOf(node) === Source.Factory) verifyNode(node, table, membership, seen);
+	if (typeof value !== 'object' || value === null) return;
+	const node = dataOf(value) as Record<string, unknown>;
+	if (!seen.has(node) && typeof node.$type === 'number' && treeTokenOf(node) === undefined) verifyNode(node, table, membership, seen);
 }
 
 export function checkHoisted(row: StructureRow, property: string, values: readonly unknown[], membership: NamedMembership): void {
@@ -66,10 +67,10 @@ type NarrowingRead = NonNullable<StructureRow['narrowings']>[number][1][number];
 
 function placementMisfit(value: unknown, [foldId, held]: readonly [fold: number, held: readonly string[]], membership: NamedMembership, table: StructureTable): string | undefined {
 	const fold = table[foldId];
-	if (fold === undefined || typeof value !== 'object' || value === null || isCoordinate(value)) return undefined;
+	if (fold === undefined || typeof value !== 'object' || value === null) return undefined;
 	const type = (value as { $type?: unknown }).$type;
 	if (typeof type !== 'number' || !membership.isMember(foldId, type)) return undefined;
-	const node = value as Readonly<Record<string, unknown>>;
+	const node = (isTypedNode(value) ? value : (membership.view?.(value) ?? value)) as Readonly<Record<string, unknown>>;
 	let misfit: string | undefined;
 	for (const name of held) {
 		const reads = fold.narrowings?.find(([narrowing]) => narrowing === name)?.[1];
@@ -80,7 +81,7 @@ function placementMisfit(value: unknown, [foldId, held]: readonly [fold: number,
 }
 
 function readMisfit(node: Readonly<Record<string, unknown>>, [accessor, kinds, required, folds, items]: NarrowingRead, membership: NamedMembership, table: StructureTable): string | undefined {
-	const read = node[accessor];
+	const read = opaqueText(node) === undefined ? node[accessor] : undefined;
 	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
 	if (value === undefined || value === null) return required ? `its ${accessor} is absent` : undefined;
 	if (required && Array.isArray(value) && value.length === 0) return `its ${accessor} is empty`;
@@ -138,20 +139,31 @@ function listInput(args: readonly unknown[], slot: string, arrival: 'key' | numb
 	return isListConfig(only, own) && slot in only ? (Array.isArray(only[slot]) ? (only[slot] as readonly unknown[]) : [only[slot]]) : rest;
 }
 
-export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
+export function checkFilled(node: Readonly<Record<string, unknown>>, row: StructureRow, written: (storage: string) => boolean = () => true): void {
 	for (const [storage, slot] of row.required ?? []) {
-		if (node[storage] === undefined || node[storage] === null) throw new Error(`Missing required slot '${slot}' on ${row.kind}`);
-	}
-	for (const [storage, label] of row.single ?? []) {
-		if (Array.isArray(node[storage])) throw new Error(`${label}: holds one value, not a list`);
+		if (written(storage) && (node[storage] === undefined || node[storage] === null)) throw new Error(`Missing required slot '${slot}' on ${row.kind}`);
 	}
 	for (const [storage, label] of row.nonEmpty ?? []) {
 		const items = node[storage];
-		if (!Array.isArray(items) || items.length === 0) throw new Error(`${label}: requires at least one element`);
+		if (written(storage) && (!Array.isArray(items) || items.length === 0)) throw new Error(`${label}: requires at least one element`);
+	}
+}
+
+export function checkTexts(node: Readonly<Record<string, unknown>>, row: StructureRow): void {
+	for (const [storage, label, expected] of row.nodeOnly ?? []) rejectBareText(node[storage], label, expected);
+	for (const [storage, label] of row.booleans ?? []) rejectBareText(node[storage], label, 'a boolean');
+	for (const [storage, label] of row.kindIds ?? []) rejectBareText(node[storage], label, 'a kind id');
+}
+
+export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
+	checkFilled(node, row);
+	for (const [storage, label] of row.single ?? []) {
+		if (Array.isArray(node[storage])) throw new Error(`${label}: holds one value, not a list`);
 	}
 	for (const [storage, label, rest, last] of row.final ?? []) checkFinal(node[storage], label, rest, last, membership);
+	checkTexts(node, row);
 	for (const [storage, label, expected, kinds] of row.nodeOnly ?? []) {
-		const value = rejectNonNode(rejectBareText(node[storage], label, expected), label, expected);
+		const value = rejectNonNode(node[storage], label, expected);
 		if (kinds !== undefined) rejectForeignKind(value, label, expected, kinds, membership);
 	}
 	for (const [storage, label, fold, held] of row.folds ?? []) {
@@ -161,10 +173,10 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 		}
 	}
 	for (const [storage, label] of row.booleans ?? []) {
-		requireScalar(rejectBareText(node[storage], label, 'a boolean'), label, 'a boolean', (value) => typeof value === 'boolean');
+		requireScalar(node[storage], label, 'a boolean', (value) => typeof value === 'boolean');
 	}
 	for (const [storage, label, kinds] of row.kindIds ?? []) {
-		requireScalar(rejectBareText(node[storage], label, 'a kind id'), label, `a kind id of ${kinds.join(' / ')}`, (value) => typeof value === 'number' && kinds.includes(value));
+		requireScalar(node[storage], label, `a kind id of ${kinds.join(' / ')}`, (value) => typeof value === 'number' && kinds.includes(value));
 	}
 	for (const [storage, label, texts] of row.texts ?? []) {
 		requireScalar(node[storage], label, `one of ${texts.map((text) => `'${text}'`).join(' / ')}`, (value) => typeof value === 'string' && texts.includes(value));
@@ -220,7 +232,7 @@ function rejectForeignKind(value: unknown, label: string, expected: string, kind
 		for (const item of value) rejectForeignKind(item, label, expected, kinds, membership);
 		return;
 	}
-	if (typeof value !== 'object' || value === null || isCoordinate(value)) return;
+	if (typeof value !== 'object' || value === null) return;
 	const type = (value as { $type?: unknown }).$type;
 	if (typeof type === 'number' && !kinds.some((kind) => membership.isMember(kind, type))) {
 		const named = (kind: number): string => membership.nameOf?.(kind) ?? String(kind);

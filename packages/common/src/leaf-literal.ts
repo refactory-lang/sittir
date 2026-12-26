@@ -1,45 +1,7 @@
-import { currentHandle, renderText, type EngineHandle } from './engine-scope.ts';
+import { currentHandle, editorsOf, renderText, type EngineHandle } from './engine-scope.ts';
 import { refuseReleasedLeaf } from './built-ref.ts';
-import { HANDLE, LEAF_TEXT, RELEASE_COUNT, type Held, type LeafHandle } from './handle.ts';
-import { Source } from './source.ts';
-import { SOURCE } from './source-stamp.ts';
-
-export const LEAF_VIEW: unique symbol = Symbol('sittir.leafView');
-export const LEAF_LITERAL: unique symbol = Symbol('sittir.leafLiteral');
-export const LEAF_HOLDER: unique symbol = Symbol('sittir.leafHolder');
-
-export type LeafView = (literal: LeafLiteral, holder: Held) => object;
-
-export interface HeldLeaf {
-	readonly [LEAF_LITERAL]: LeafLiteral;
-	readonly [LEAF_HOLDER]: object;
-}
-
-export interface LeafLiteral {
-	readonly $type: number;
-	$text(): string;
-	$render(): string;
-	$engine(): unknown;
-	readonly [LEAF_TEXT]: string;
-	readonly [HANDLE]: EngineHandle | undefined;
-	readonly [LEAF_VIEW]: LeafView | undefined;
-	readonly [LEAF_LITERAL]: LeafLiteral;
-}
-
-export function viewOfLiteral(value: unknown, holder: object): unknown {
-	if (typeof value !== 'object' || value === null) return value;
-	const leaf = value as Partial<HeldLeaf>;
-	const literal = leaf[LEAF_LITERAL];
-	if (literal === undefined || leaf[LEAF_HOLDER] === holder) return value;
-	const view = literal[LEAF_VIEW];
-	return view === undefined ? literal : view(literal, holder as Held);
-}
-
-export function heldLeafLiteral(value: unknown, holder: object): LeafLiteral | undefined {
-	if (typeof value !== 'object' || value === null) return undefined;
-	const leaf = value as Partial<HeldLeaf>;
-	return leaf[LEAF_HOLDER] === holder ? leaf[LEAF_LITERAL] : undefined;
-}
+import { calledOn, HANDLE, LEAF_TEXT, RELEASE_COUNT, type LeafHandle, type RouteStep } from './handle.ts';
+import { NODE_BRAND } from './node-brand.ts';
 
 export function leafText(this: LeafHandle): string {
 	const literal = (this as { readonly [LEAF_TEXT]?: string })[LEAF_TEXT];
@@ -53,26 +15,64 @@ export function leafText(this: LeafHandle): string {
 	return arena.textOfBuilt(this.$textRef);
 }
 
-function literalRender(this: LeafLiteral): string {
-	return renderText(this[HANDLE], this);
+export interface LeafPlace {
+	readonly holder: object;
+	readonly at: number | string | readonly RouteStep[];
+	readonly item: number;
 }
 
-function literalEngine(this: LeafLiteral): EngineHandle['current'] | undefined {
-	return this[HANDLE]?.current;
+export let placeOf: (leaf: LeafLiteral) => LeafPlace | undefined;
+export let isPlaced: (leaf: LeafLiteral) => boolean;
+export let notePlace: (leaf: LeafLiteral, holder: object | undefined, at: LeafPlace['at'], item: number) => void;
+
+export class LeafLiteral {
+	static {
+		placeOf = (leaf) => (leaf.#holder === undefined ? undefined : { holder: leaf.#holder, at: leaf.#at, item: leaf.#item });
+		isPlaced = (leaf) => leaf.#holder !== undefined;
+		notePlace = (leaf, holder, at, item) => {
+			leaf.#holder = holder;
+			leaf.#at = at;
+			leaf.#item = item;
+		};
+	}
+
+	readonly $type: number;
+	readonly $text: () => string;
+	[LEAF_TEXT]: string;
+	[HANDLE]: EngineHandle | undefined;
+	#holder: object | undefined = undefined;
+	#at: LeafPlace['at'] = 0;
+	#item = -1;
+
+	constructor(type: number, text: string, handle: EngineHandle | undefined) {
+		this.$type = type;
+		this.$text = leafText;
+		this[LEAF_TEXT] = text;
+		this[HANDLE] = handle;
+	}
+
+	get [NODE_BRAND](): true {
+		return true;
+	}
+
+	$render(): string {
+		return renderText(this[HANDLE], this);
+	}
+
+	toString(): string {
+		return this.$render();
+	}
+
+	$engine(): EngineHandle['current'] | undefined {
+		return this[HANDLE]?.current;
+	}
+
+	$update(callback: unknown): void {
+		const leaf = calledOn<LeafLiteral>(this, '$update');
+		editorsOf(leaf[HANDLE]).updateDraft(leaf, callback);
+	}
 }
 
-export function leafLiteral(type: number, text: string, view?: LeafView, handle: EngineHandle | undefined = currentHandle()): LeafLiteral {
-	const literal = {
-		$type: type,
-		$text: leafText,
-		$render: literalRender,
-		$engine: literalEngine,
-		[LEAF_TEXT]: text,
-		[HANDLE]: handle,
-		[LEAF_VIEW]: view,
-		[LEAF_LITERAL]: undefined as unknown as LeafLiteral,
-		[SOURCE]: Source.Factory
-	};
-	literal[LEAF_LITERAL] = literal as LeafLiteral;
-	return Object.freeze(literal) as LeafLiteral;
+export function leafLiteral(type: number, text: string, handle: EngineHandle | undefined = currentHandle()): LeafLiteral {
+	return new LeafLiteral(type, text, handle);
 }

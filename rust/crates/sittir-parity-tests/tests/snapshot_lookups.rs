@@ -29,8 +29,8 @@ impl SideLookup for Alone<'_> {
         self.0.seating().slots(index)
     }
 
-    fn end_children(&self, index: NodeIndex) -> Option<[sittir_core::nodes::Kid; 2]> {
-        self.0.seating().end_children(index)
+    fn flanks(&self) -> sittir_core::layout_kinds::Flanks {
+        self.0.seating().flanks()
     }
 
     fn leading_start(&self, index: NodeIndex) -> Option<u32> {

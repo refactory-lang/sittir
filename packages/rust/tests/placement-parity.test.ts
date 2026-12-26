@@ -7,14 +7,13 @@
 // of a built leaf of the same kind and text placed the same way), both, or
 // only its text, kind and span. Whether the placed node $equals the read's is
 // recorded apart, as an observation. Object storage is the oracle: its answers
-// equal the records', except for the identity and the span of a leaf's row,
-// which records place by the leaf's TextRef, its sides copied to its site,
-// giving up its identity and its read's coordinate and span (the
-// record-deduplication spec, § Links and § Ownership).
+// equal the records', except for the span and the query address of a leaf's
+// row, which records place by the leaf's TextRef, its sides copied to its site,
+// giving up the coordinate it was parsed at.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { coordinateOf, nodeAddressOf } from '@sittir/common/utils';
+import { coordinateOf, nodeAddressOf, treeOf } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
 const records = await sharedEngine(() => createEngine(rust));
@@ -31,7 +30,7 @@ interface Placed {
 interface Holder {
 	name(): Placed;
 	readonly $with: Record<string, (...args: unknown[]) => Holder>;
-	readonly $trivia: { leading(...items: unknown[]): unknown };
+	readonly $trivia: { with(sides: { readonly leading: readonly unknown[] }): Holder };
 }
 
 const SOURCES = ['fn /* n */ f /* m */ () /* b */ {}\nfn g() {}\n', 'fn h() {}\nfn g() {}\n', 'fn k() { /* i */ }\nfn g() {}\n'];
@@ -108,8 +107,7 @@ const PATHS: readonly Path[] = [
 		place: (rs, slot, value) => {
 			const holder = hollow(rs, slot, value);
 			const comment = rs.build.blockComment(rs.build.blockCommentRegular(' c '));
-			const written = holder.$trivia.leading(comment) as Holder | undefined;
-			return written !== undefined && 'name' in written ? written : holder;
+			return holder.$trivia.with({ leading: [comment] });
 		}
 	}
 ];
@@ -120,8 +118,8 @@ const TEXT_ONLY = 'text, kind and span only';
 
 const oracleOf = (key: string, row: unknown): unknown => {
 	if (!key.includes(` ${SLOTS.name.what} `)) return row;
-	const { observed } = row as { readonly observed: Observed };
-	return { ...observed, span: undefined };
+	const { observed, identity, classified } = row as { readonly observed: Observed; readonly identity: object; readonly classified: string };
+	return { observed: { ...observed, span: undefined }, identity: { ...identity, queryAddress: undefined }, classified };
 };
 
 const EXCEPTIONS: readonly string[] = [];
@@ -150,12 +148,13 @@ function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly 
 					const address = nodeAddressOf(node as never);
 					return address === undefined ? undefined : JSON.stringify(address);
 				};
+				const shareAnAddress = (one: Placed, other: Placed): boolean => addressOf(one) !== undefined && addressOf(one) === addressOf(other) && treeOf(one) === treeOf(other);
 				const identity = {
 					twoPlacementsAreOneNode: slotOf(placed).$equals(again),
 					equalSpellingFromAnotherReadIsOneNode: slotOf(placed).$equals(spelled),
 					queryAddress: addressOf(slotOf(placed)) !== undefined,
-					twoPlacementsShareAnAddress: addressOf(slotOf(placed)) !== undefined && addressOf(slotOf(placed)) === addressOf(again),
-					equalSpellingFromAnotherReadSharesAnAddress: addressOf(slotOf(placed)) !== undefined && addressOf(slotOf(placed)) === addressOf(spelled)
+					twoPlacementsShareAnAddress: shareAnAddress(slotOf(placed), again),
+					equalSpellingFromAnotherReadSharesAnAddress: shareAnAddress(slotOf(placed), spelled)
 				};
 				const keepsIdentity = identity.twoPlacementsAreOneNode || identity.equalSpellingFromAnotherReadIsOneNode || identity.twoPlacementsShareAnAddress || identity.equalSpellingFromAnotherReadSharesAnAddress;
 				const key = rowKey(source, slot, path);

@@ -238,7 +238,7 @@ describe('the portable read', () => {
 		const carries: unknown[] = [];
 		runtime.read(runtime.engine.parse('extern "C" extern "C" fn f() {}'), (_, carry) => carries.push(carry));
 		expect(carries).toEqual([{ reason: 'error' }]);
-		expect(roundTrip('extern "C" extern "C" fn f() {}')).toBe('extern "C" extern "C" fn f() {}');
+		expect(roundTrip('extern "C" extern "C" fn f() {}')).toBe('extern "C" extern "C" fn f() {}\n');
 	});
 
 	it.each([

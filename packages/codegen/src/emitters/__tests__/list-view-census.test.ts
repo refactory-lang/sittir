@@ -49,9 +49,12 @@ function functionsOf(source: string, head: RegExp): string[] {
 	return source.split(/\n(?=(?:export )?function )/).filter((block) => head.test(block));
 }
 
-/** How many list views the blocks install: a `withListView`, `holdListItems`, `holdReadItems` or `holdBuiltItems` call each. */
-function installsIn(blocks: readonly string[]): number {
-	return blocks.reduce((sum, block) => sum + (block.match(/withListView\(|holdListItems\(|holdReadItems\(|holdBuiltItems\(/g)?.length ?? 0), 0);
+/** The names `head` captures of the view functions in `source` that install a list on the node they make. */
+function listViewsIn(source: string, head: RegExp): string[] {
+	return functionsOf(source, head)
+		.filter((block) => /hold(?:Owned|Read|Built)Items\(/.test(block))
+		.map((block) => head.exec(block)![1]!)
+		.sort();
 }
 
 describe('every kind that reads as a list is stamped, wired and typed from one fact', () => {
@@ -66,16 +69,16 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 			expect(stamped.sort()).toEqual(views.map((node) => node.typeName).sort());
 			for (const node of views) {
 				const hint = listViewHint(node, nodeMap, kindEntriesOf[grammar]!)!;
-				const element = factoryElement(raw, hint.factory);
-				expect(element, `${node.kind} list factory`).toBeDefined();
+				const plan = listViewPlanOf(node, nodeMap, kindEntriesOf[grammar]!)!;
+				const accepted = factoryElement(raw, hint.factory);
+				expect(accepted, `${node.kind} list factory`).toBeDefined();
+				const list = [...nodeMap.nodes.values()].find((candidate) => candidate.rawFactoryName === hint.factory)!;
+				const element = plan.hoisted ? `ReturnType<T.${list.typeName}['${plan.elements}']>[number]` : accepted;
 				expect(compact(interfaceBlock(types, node.typeName)), `${node.kind} view element`).toContain(`$listView:ListViewHint<${element}`);
 			}
-			expect(installsIn(functionsOf(raw, /^/)), 'factories/objects.ts').toBe(views.length);
-			const wrap = read(grammar, 'wrap.ts');
-			expect(installsIn(functionsOf(wrap, /^export function wrap/)), 'wrap.ts wraps').toBe(views.length);
-			const viewed = functionsOf(wrap, /^function view/).filter((block) => installsIn([block]) > 0).map((block) => /^function view(\w+)\(/.exec(block)![1]!);
-			if (views.length > 0) expect(viewed.length, 'wrap.ts views').toBeGreaterThan(0);
-			for (const name of viewed) expect(installsIn(functionsOf(wrap, new RegExp(`^export function wrap${name}\\(`))), `view${name} views a list its wrap views`).toBe(1);
+			const named = views.map((node) => node.typeName).sort();
+			expect(listViewsIn(raw, /^function object(\w+)\$view\(/), 'factories/objects.ts').toEqual(named);
+			expect(listViewsIn(read(grammar, 'wrap.ts'), /^function view(\w+)\(/), 'wrap.ts').toEqual(named);
 		});
 
 		it(`${grammar}: every slot that holds a list is stamped with its held kind's builder arguments and wired to its builder`, () => {
@@ -94,12 +97,10 @@ describe('every kind that reads as a list is stamped, wired and typed from one f
 			const absentLists = [...nodeMap.nodes.values()].flatMap((node) => groupSeatHints(node, nodeMap, kindEntriesOf[grammar]!)).flatMap(({ optional, kind, keys }) => (optional ? keys.filter(({ field }) => listsOf(nodeMap.nodes.get(kind)!).includes(field)) : []));
 			const stamped = [...types.matchAll(/readonly \$listSlots: \{/g)];
 			expect(stamped).toHaveLength(parents.length);
-			for (const file of ['wrap.ts', 'factories/objects.ts']) {
-				const text = read(grammar, file);
-				const wired = [...text.matchAll(/kind: TSKindId\.(\w+) as const,\s*items: '(\w+)',\s*(?:nests: true,\s*)?optional: (?:true|false),\s*(?:empty: \(\) => [\w.()]+,\s*)?make:/g)];
-				expect(wired, file).toHaveLength(parents.reduce((total, node) => total + listsOf(node).length, 0) + absentLists.length);
-				for (const [, kind, items] of wired) expect(functionsOf(text, new RegExp(`^function (?:build|wrap)${kind}\\$with\\(`)).join(''), `${kind}.${items} takes the list's items`).toContain(`case '${items}':`);
-			}
+			const setters = read(grammar, 'factories/setters.ts');
+			const wired = [...setters.matchAll(/kind: TSKindId\.(\w+) as const,\s*items: '(\w+)',\s*(?:nests: true,\s*)?optional: (?:true|false),\s*(?:empty: \(\) => [\w.()]+,\s*)?make:/g)];
+			expect(wired).toHaveLength(parents.reduce((total, node) => total + listsOf(node).length, 0) + absentLists.length);
+			for (const [, kind, items] of wired) expect(functionsOf(setters, new RegExp(`^function with${kind}\\(`)).join(''), `${kind}.${items} takes the list's items`).toContain(`case '${items}':`);
 		});
 	}
 });

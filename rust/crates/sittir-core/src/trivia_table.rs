@@ -260,12 +260,13 @@ pub fn with_line_breaks<E>(side: TriviaSide, entries: impl IntoIterator<Item = (
 /// in `static /* c */ mut X` it leads it. A count slot's keyword holds no
 /// side: it passes an extra or `ERROR` before it forward, to the slot after
 /// it, and nothing backward: behind an extra or `ERROR` it stops the search
-/// as a token does.
+/// as a token does. A child its holder keeps as a fixed token, `mut` in
+/// `*mut T`, holds no side and stops the search as any token does: a render
+/// of the holder writes the token from the grammar, so nothing would read a
+/// side of it.
 ///
 /// An `ERROR` is source content: it goes only to a side every render of
-/// the tree writes, a parsed node edited in place included, and a node its
-/// holder keeps as a fixed token or a count slot's keyword holds none of
-/// its sides. After
+/// the tree writes, a parsed node edited in place included. After
 /// answers 1 to 3, it goes to the `inner` side of the node holding them
 /// where that node holds one, so a rebuild writes it where the source has
 /// it; then to the nearest holder as in 4, so a rebuild moves it past the
@@ -274,7 +275,7 @@ pub fn with_line_breaks<E>(side: TriviaSide, entries: impl IntoIterator<Item = (
 #[must_use]
 pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], source: &[u8], inner: bool) -> Owner {
     let error = extra == KindId::ERROR;
-    let holds = |sibling: &Sibling| sibling.holder && !sibling.count && !(error && sibling.fixed);
+    let holds = |sibling: &Sibling| sibling.holder && !sibling.count && !sibling.fixed;
     let passed = |sibling: &Sibling| sibling.entry || (!sibling.holder && sibling.span.start == sibling.span.end);
     let beside_before = before.iter().rposition(|sibling| !passed(sibling)).filter(|&at| holds(&before[at]));
     let beside_after = after.iter().position(|sibling| !passed(sibling) && !sibling.count).filter(|&at| holds(&after[at]));
@@ -307,14 +308,9 @@ pub fn edge_item(nodes: &mut dyn Nodes<'_>, list: &Kid, kinds: SurfaceKinds, sid
     if !passes_edges(list, kinds) {
         return None;
     }
-    let leading = side == TriviaSide::Leading;
-    let edge = if leading { crate::options::Side::Before } else { crate::options::Side::After };
-    let placed = nodes.edge(list.index, edge);
-    let mut item = placed;
-    while let Some(passed) = item.filter(|kid| !kid.holder()) {
-        item = if leading { nodes.next(passed.index) } else { nodes.previous(passed.index) };
-    }
-    item.filter(|item| takes_edge_of(item, list, kinds, side)).or_else(|| nodes.edge_unit(list, edge, placed))
+    let edge = if side == TriviaSide::Leading { crate::options::Side::Before } else { crate::options::Side::After };
+    let item = nodes.spelled_edge(list, edge).filter(|item| item.holder() && takes_edge_of(item, list, kinds, side));
+    item.or_else(|| nodes.edge_unit(list, edge))
 }
 
 /// `edge_item`, the holder nearest the edge on `side` among `kids`, which a
@@ -385,6 +381,13 @@ impl SurfaceKinds {
     #[must_use]
     pub fn has_depth_members(&self) -> bool {
         self.indent != KindId::BLANK || self.dedent != KindId::BLANK
+    }
+
+    /// The levels a node of `kind` opens (1), closes (-1) or neither: a
+    /// depth member's.
+    #[must_use]
+    pub(crate) fn depth_of(&self, kind: KindId) -> i32 {
+        if self.is_depth_member(kind) { i32::from(kind == self.indent) - i32::from(kind == self.dedent) } else { 0 }
     }
 
     /// Whether a node of `kind` has an inside, a side its extras and
@@ -467,7 +470,7 @@ impl DepthMembers {
     /// Counts `kid`, the next node in preorder, when it is a depth member.
     fn meet(&mut self, kid: &Kid, kinds: SurfaceKinds) {
         if kinds.is_depth_member(kid.grammar) {
-            let net = self.net.last().copied().unwrap_or(0) + i32::from(kid.grammar == kinds.indent) - i32::from(kid.grammar == kinds.dedent);
+            let net = self.net.last().copied().unwrap_or(0) + kinds.depth_of(kid.grammar);
             self.at.push(kid.index);
             self.net.push(net);
         }
@@ -504,9 +507,6 @@ impl HeapBytes for DepthMembers {
 pub struct Walk {
     pub tokens: Vec<Span>,
     pub entries: Vec<NodeIndex>,
-    /// Where each token and entry ends whose text goes on after the line
-    /// break it ends in (`Kid::breaks_inside_text`), in source order.
-    pub(crate) broken: Vec<u32>,
     /// The bounds the walk folded into the nodes it was inside (`Bounds`):
     /// one for each token it pushed inside a node and one for each node it
     /// left inside another.
@@ -575,7 +575,6 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &
     let mut spans = Spans { base: index, spans: vec![(0, 0); nodes.kid(index).count as usize] };
     let mut tokens: Vec<Span> = Vec::new();
     let mut entries: Vec<NodeIndex> = Vec::new();
-    let mut broken: Vec<u32> = Vec::new();
     let mut frames: Vec<Frame> = Vec::new();
     let mut folds = 0;
     let hidden = |from: u32, to: u32| {
@@ -641,13 +640,10 @@ pub fn walk(nodes: &mut dyn Nodes<'_>, index: NodeIndex, source: &[u8], table: &
         if let Some(frame) = frames.last_mut() {
             frame.at = end;
         }
-        if kid.breaks_inside_text(source, table) {
-            broken.push(end);
-        }
         Visit::Pass
     });
     tokens.sort_by_key(|token| (token.start, token.end));
-    Walk { tokens, entries, broken, folds, spans }
+    Walk { tokens, entries, folds, spans }
 }
 
 /// Where the assignment puts an entry of a gap.
@@ -692,6 +688,19 @@ mod tests {
         let count = |start, end| Sibling { count: true, ..sibling(start, end, true) };
         let source = "from . /* c */ . import x";
         assert_eq!(owner(&[sibling(0, 4, false), count(5, 6)], Span { start: 7, end: 14 }, COMMENT, &[count(15, 16), sibling(17, 23, false), sibling(24, 25, true)], source.as_bytes(), false), Owner::Leading { at: 2 });
+    }
+
+    #[test]
+    fn owner_gives_an_entry_beside_a_fixed_token_to_the_nearest_holder_past_it() {
+        let fixed = |start, end| Sibling { fixed: true, ..sibling(start, end, true) };
+        let source = "*mut /* c */ T";
+        assert_eq!(owner(&[sibling(0, 1, false), fixed(1, 4)], Span { start: 5, end: 12 }, COMMENT, &[sibling(13, 14, true)], source.as_bytes(), false), Owner::Leading { at: 0 });
+        let source = "* /* c */ mut T";
+        assert_eq!(owner(&[sibling(0, 1, false)], Span { start: 2, end: 9 }, COMMENT, &[fixed(10, 13), sibling(14, 15, true)], source.as_bytes(), true), Owner::Leading { at: 1 });
+        let source = "x as /* c */ crate";
+        assert_eq!(owner(&[sibling(0, 1, true), sibling(2, 4, false)], Span { start: 5, end: 12 }, COMMENT, &[fixed(13, 18)], source.as_bytes(), false), Owner::Trailing { at: 0 });
+        let source = "& /* c */ self";
+        assert_eq!(owner(&[sibling(0, 1, false)], Span { start: 2, end: 9 }, COMMENT, &[fixed(10, 14)], source.as_bytes(), false), Owner::Inner);
     }
 
     #[test]
@@ -816,12 +825,10 @@ mod tests {
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[count(4, 7), sibling(8, 9, true)], source.as_bytes(), false), Owner::Leading { at: 1 });
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), true), Owner::Inner);
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), false), Owner::Leading { at: 1 });
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 7), sibling(8, 9, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
         let source = "&mut @ x";
         assert_eq!(owner(&[sibling(0, 1, false), count(1, 4)], at(5, 6), KindId::ERROR, &[sibling(7, 8, true)], source.as_bytes(), true), Owner::Leading { at: 0 });
         let source = "& @ self";
         assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), KindId::ERROR, &[fixed(4, 8)], source.as_bytes(), false), Owner::Inner);
-        assert_eq!(owner(&[sibling(0, 1, false)], at(2, 3), COMMENT, &[fixed(4, 8)], source.as_bytes(), false), Owner::Leading { at: 0 });
         let source = "(a, @ )";
         let before = [sibling(0, 1, false), sibling(1, 2, true), sibling(2, 3, false)];
         assert_eq!(owner(&before, at(4, 5), KindId::ERROR, &[sibling(6, 7, false)], source.as_bytes(), true), Owner::Inner);

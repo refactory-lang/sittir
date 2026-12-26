@@ -80,7 +80,6 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 		parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'node', type: t.typeAnnotation(kinds.ObjectKeyword) }))),
 		returnType: t.typeAnnotation(kinds.VoidKeyword),
 		body: t.statementBlock(
-			expectation(of('sourceOf', node), dottedValue('Source', 'Factory')),
 			t.expressionStatement(
 				t.callExpressionCall({
 					callee: t.memberExpression({ object: t.callExpressionCall({ callee: 'expect', arguments: t.arguments(t.binaryExpression.in({ left: str('$source'), right: id('node') })) }), operator: '.', property: 'toBe' }),
@@ -104,7 +103,7 @@ export function emitNodeTests(builders: B, input: NodeTestsEmitInput, pin: strin
 		values('vitest', 'describe', 'it', 'expect'),
 		values('@sittir/common', 'createEngine'),
 		values('@sittir/common/testing', 'sharedEngine'),
-		values('@sittir/common/utils', 'isNode', 'Source', 'sourceOf'),
+		values('@sittir/common/utils', 'isNode'),
 		t.importStatement.clauseFrom({ importClause: t.importClause.defaultImport({ identifier: 'language' }), source: str('../src/index.ts') })
 	];
 	const root = t.program({

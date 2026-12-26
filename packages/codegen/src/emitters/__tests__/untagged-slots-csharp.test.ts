@@ -60,7 +60,7 @@ describe("C#'s reader", () => {
 			const { halts, nodeRs } = await csharpEmit();
 			expect(halts).toEqual([]);
 			const struct = nodeRs.slice(nodeRs.indexOf('pub struct VariableDeclaratorNode {'));
-			expect(struct.slice(0, struct.indexOf('\n}'))).toContain('#[slot(field = field::NAME, untagged,');
+			expect(struct.slice(0, struct.indexOf('\n}'))).toContain('#[slot(number = 0, field = field::NAME, untagged,');
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

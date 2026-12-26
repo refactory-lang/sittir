@@ -46,7 +46,7 @@ program.$render() === source; // true
 
 ## Comments
 
-`$trivia` attaches comments to a node. A loose string is built into the grammar's default comment.
+`$trivia.with` gives a copy of a node with other comments around it; `$update` changes them on the node itself. A loose string is built into the grammar's default comment.
 
 ```ts
 import typescript from '@sittir/typescript';
@@ -58,7 +58,7 @@ const iface = ts.build.interfaceDeclaration({
 	body: ts.build.interfaceBody.curly()
 });
 
-iface.$trivia.leading('// the user').$render(); // "// the user\ninterface User {}"
+iface.$trivia.with({ leading: ['// the user'] }).$render(); // "// the user\ninterface User {}"
 ```
 
 ## Guards
@@ -75,8 +75,7 @@ const built = ts.build.interfaceDeclaration({
 });
 
 ts.isNode(built); // true
-ts.isFactoryNode(built); // true
-ts.isParsedNode(built); // false
+ts.isNode({ $type: built.$type }); // false
 ```
 
 ## Types

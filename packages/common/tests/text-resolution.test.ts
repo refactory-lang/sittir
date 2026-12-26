@@ -5,9 +5,16 @@ import { grantBuilderBytes } from '../src/built-arena.ts';
 import { PLAIN_KINDS } from '../src/node-data.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 
-const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-resolution.json', import.meta.url), 'utf8')) as {
+const fixture = JSON.parse(
+	readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-resolution.json', import.meta.url), 'utf8')
+) as {
 	readonly sources: readonly string[];
-	readonly refs: readonly { readonly source: number; readonly entry: number; readonly at: number; readonly text: string | null }[];
+	readonly refs: readonly {
+		readonly source: number;
+		readonly entry: number;
+		readonly at: number;
+		readonly text: string | null;
+	}[];
 	readonly words: readonly number[];
 };
 
@@ -26,8 +33,8 @@ function chunks(): Records['read'] {
 	new Uint32Array(meta.buffer, 0, 2).set([1, fixture.words.length]);
 	const sources = new Set(fixture.refs.map(({ entry }) => chunkOf(entry, format!)));
 	return (chunk) => {
-		if (chunk === refsChunk) return { refs, meta };
-		return sources.has(chunk) ? { meta: new Uint8Array(8) } : undefined;
+		if (chunk === refsChunk) return { refs, meta, allocation: 1 };
+		return sources.has(chunk) ? { meta: new Uint8Array(8), allocation: 1 } : undefined;
 	};
 }
 
@@ -43,8 +50,11 @@ const arenaOf = (): Arena =>
 				words: never,
 				textRefs: never,
 				bump: () => undefined,
+				copy: never,
 				release: () => [],
+				reserve: () => undefined,
 				cross: () => undefined,
+				crossKeepingFailure: () => undefined,
 				onFreed: () => undefined,
 				read: chunks(),
 				entryText,
@@ -53,20 +63,22 @@ const arenaOf = (): Arena =>
 				query: { descendants: never, planHolds: never },
 				snapshotLayouts: never,
 				slotLayouts: never,
-				slotSeparator: never,
-				isEmpty: never
+				slotSeparator: never
 			},
 			never
 		),
 		(data) => data,
 		{ current: {}, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} } as never,
-		{ withs: {}, words: {}, cells: {}, places: {}, leaves: {} }
+		{ words: {}, places: {}, leaves: {} }
 	);
 
 describe('one resolver gives a TextRef its text', () => {
-	it.each(fixture.refs.filter((ref) => ref.text !== null).map((ref) => [JSON.stringify(ref.text), ref] as const))('%s: as the Rust resolver gives it', (_name, ref) => {
-		expect(arenaOf().textOf(ref.at)).toBe(ref.text);
-	});
+	it.each(fixture.refs.filter((ref) => ref.text !== null).map((ref) => [JSON.stringify(ref.text), ref] as const))(
+		'%s: as the Rust resolver gives it',
+		(_name, ref) => {
+			expect(arenaOf().textOf(ref.at)).toBe(ref.text);
+		}
+	);
 
 	it('refuses a slice past its entry', () => {
 		const past = fixture.refs.find((ref) => ref.text === null)!;

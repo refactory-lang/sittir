@@ -36,7 +36,7 @@ describe('a coordinate names its tree across grammars', () => {
 		expect(() => root.$with.statements(item)).toThrow(refusal);
 	});
 
-	it('refuses a record another grammar built in a side, naming both languages', async () => {
+	it('refuses a node another grammar built in a side, naming both languages', async () => {
 		const recordEngine = async (grammar: 'rust' | 'typescript') => {
 			const engine = await createEngine(await languageByName(grammar), { nodeStorage: 'arena' });
 			return engine as unknown as { build: Record<string, (...args: unknown[]) => object> };
@@ -44,11 +44,11 @@ describe('a coordinate names its tree across grammars', () => {
 		const [rust, typescript] = [await recordEngine('rust'), await recordEngine('typescript')];
 		const statement = rust.build.expressionStatement!(rust.build.identifier!('x'));
 		const foreign = typescript.build.expressionStatement!(typescript.build.identifier!('y')) as TriviaEntry;
-		expect(() => writeTrivia(statement, { trailing: [foreign] })).toThrow('cannot write a typescript record into a side of a rust node');
+		expect(() => writeTrivia(statement, { trailing: [foreign] })).toThrow('cannot write a typescript node into a side of a rust node');
 	});
 
 	it.each(['object', 'arena'] as const)('refuses a comment another grammar parsed in a side, naming both languages: %s', async (storage) => {
-		type Sided = { readonly $trivia: { trailing(...items: unknown[]): readonly unknown[] } };
+		type Sided = { readonly $trivia: { trailing(): readonly unknown[]; with(sides: { readonly trailing: readonly unknown[] }): unknown } };
 		type Engine = { parse(source: string): { statements(): readonly unknown[] }; build: Record<string, (...args: unknown[]) => object> };
 		const engineOf = async (grammar: 'rust' | 'typescript'): Promise<Engine> => {
 			const engine = await createEngine(await languageByName(grammar), { nodeStorage: storage });
@@ -59,8 +59,8 @@ describe('a coordinate names its tree across grammars', () => {
 		const built = rust.build.expressionStatement!(rust.build.identifier!('y')) as Sided;
 		const parsed = (rust.parse('fn g() {\n    z();\n}\n').statements()[0] as { body(): { statements(): readonly Sided[] } }).body().statements()[0]!;
 		const refusal = 'cannot write a typescript node into a side of a rust node';
-		expect(() => built.$trivia.trailing(comment)).toThrow(refusal);
-		expect(() => parsed.$trivia.trailing(comment)).toThrow(refusal);
+		expect(() => built.$trivia.with({ trailing: [comment] })).toThrow(refusal);
+		expect(() => parsed.$trivia.with({ trailing: [comment] })).toThrow(refusal);
 	});
 
 	it('mints every tree id from one counter, whichever grammar parses, and keeps none on globalThis', async () => {

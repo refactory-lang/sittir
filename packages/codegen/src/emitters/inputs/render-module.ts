@@ -234,11 +234,11 @@ export interface ContentKindInput {
 export interface PrepareFunctionInput {
 	readonly name: string;
 	readonly parts: string;
-	readonly rootFlanks?: { readonly fields: readonly string[]; readonly before?: string; readonly after?: string };
+	readonly rootFlanks?: { readonly before?: string; readonly after?: string };
 	readonly edges?: { readonly kindId: number; readonly before?: string; readonly after?: string };
 	readonly gaps: readonly { readonly field: string; readonly key: string }[];
 	readonly seats: readonly { readonly field: string; readonly table: string; readonly runs?: { readonly table: string; readonly any: string } }[];
-	readonly delimiter?: { readonly site: string; readonly sourceKindId?: number };
+	readonly delimiter?: { readonly site: string; readonly trailingChoice: boolean };
 	readonly separator?: { readonly type: string; readonly key: string; readonly site: string };
 	readonly units: readonly { readonly field: string; readonly site: string }[];
 	readonly slots: readonly string[];

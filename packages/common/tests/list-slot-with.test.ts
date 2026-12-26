@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Source } from '../src/source.ts';
-import { SOURCE } from '../src/source-stamp.ts';
 import { listSlotWith } from '../src/utils.ts';
+import { factoryNode } from './support/factory-node.ts';
 
 const LIST = 9;
 const STORED = 70;
@@ -49,7 +48,7 @@ describe('a list slot setter given one argument that is a kind the slot admits',
 
 	it('keeps a lone node its own list gave as that list\'s item, where only an array means items', () => {
 		const { units: _units, forms: _forms, ...rest } = spec;
-		const list = (...items: unknown[]) => ({ $type: LIST, [SOURCE]: Source.Factory, items: () => items });
+		const list = (...items: unknown[]) => factoryNode({ $type: LIST, items: () => items });
 		const inner = list();
 		const held = { ...list(inner), $with: { items: (...items: unknown[]) => ({ $type: LIST, items }) } };
 		const holder = { list: () => held };
@@ -61,7 +60,7 @@ describe('a list slot setter given one argument that is a kind the slot admits',
 	});
 
 	it('builds one list for a node that goes into the list, and none where the slot holds one', () => {
-		const node = (type: number) => ({ $type: type, [SOURCE]: Source.Factory });
+		const node = (type: number) => factoryNode({ $type: type });
 		const built: string[] = [];
 		const listOf = (by: string) => (...items: unknown[]) => {
 			built.push(by);

@@ -93,6 +93,7 @@ fn record_shapes_order_cells_as_their_bodies_write_them() {
                 "flag".to_owned()
             }
             BodySlot::Count { .. } => "count".to_owned(),
+            BodySlot::TextFlag { .. } => panic!("an order names no text flag"),
         })
         .collect();
     assert_eq!(written, ["_lifetime", "flag", "_type"]);
@@ -144,16 +145,6 @@ macro_rules! each_grammar {
         $check::<_, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults);
         $check::<_, sittir_regex::render::AnyNode>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults);
         $check::<_, sittir_scm::render::AnyNode>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults);
-    };
-}
-
-/// `each_grammar`, and the three grammars it leaves out.
-macro_rules! every_grammar {
-    ($check:ident) => {
-        each_grammar!($check);
-        $check::<_, sittir_csharp::render::AnyNode>("csharp", sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults);
-        $check::<_, sittir_go::render::AnyNode>("go", sittir_go::GoGrammar, sittir_go::render::options::defaults);
-        $check::<_, sittir_java::render::AnyNode>("java", sittir_java::JavaGrammar, sittir_java::render::options::defaults);
     };
 }
 
@@ -234,6 +225,40 @@ fn an_edge_under_a_kind_gated_arm_reads_the_arm_the_cell_s_kind_picks() {
         &["class A { void m() { int y = 0; assert y > 0; assert y > 0 : \"m\"; y = 1; } }"],
         &[(java::ASSERT_STATEMENT, Side::Before), (java::ASSERT_STATEMENT, Side::After)],
     );
+}
+
+/// A display kind's edges read from its record as its tree gives them, and
+/// a chain that differs places through its stamped kind's arms what the
+/// tree's places: Rust's method declarations with and without a body, in a
+/// trait and in an impl, Python's method declaration, bare and decorated,
+/// and Go's type constraint.
+#[test]
+fn a_display_kind_s_edges_read_as_its_tree_gives_them() {
+    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[&str], displays: &[KindId]) {
+        let sources: Vec<String> = sources.iter().map(|source| (*source).to_owned()).collect();
+        let chains = edge_chains::<G, N>(name, grammar, options, &sources);
+        let listed: Vec<_> = chains.listed.iter().chain(&chains.reordered).filter(|chain| displays.contains(&chain.in_source[0].stamp)).collect();
+        assert!(listed.is_empty(), "{name}: a display kind's edge ends elsewhere than its tree's: {listed:#?}");
+        for display in displays {
+            assert!(chains.compared.iter().any(|level| level.stamp == *display), "{name}: an edge of {display:?} compared");
+        }
+    }
+    use sittir_rust::render::kind_ids as rust;
+    check::<_, sittir_rust::render::AnyNode>(
+        "rust",
+        sittir_rust::RustGrammar,
+        sittir_rust::render::options::defaults,
+        &["trait T { fn m(&self); pub fn n(&self) {} }\nimpl S { async fn o(&self) {} }\n"],
+        &[rust::_METHOD_DECLARATION, rust::_SIGNATURE_METHOD_DECLARATION],
+    );
+    check::<_, sittir_python::render::AnyNode>(
+        "python",
+        sittir_python::PythonGrammar,
+        sittir_python::render::options::defaults,
+        &["class C:\n    def m(self):\n        pass\n\n    @property\n    def n(self):\n        pass\n"],
+        &[sittir_python::render::kind_ids::_METHOD_DECLARATION],
+    );
+    check::<_, sittir_go::render::AnyNode>("go", sittir_go::GoGrammar, sittir_go::render::options::defaults, &["package p\n\nfunc f[T int | ~string, U any]() {}\n"], &[sittir_go::render::kind_ids::_TYPE_CONSTRAINT]);
 }
 
 #[test]
@@ -383,21 +408,6 @@ fn a_named_fixed_token_leaves_query_results() {
     each_grammar!(check);
 }
 
-fn line_starts_agree<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions, source: &str) -> usize {
-    let mut compared = 0;
-    over_tree_and_records::<G, N>(grammar, options, source, |tree, records| {
-        let held = records.seating();
-        let mut nodes = tree.nodes();
-        for (same, kid) in same_nodes::<G, _>(tree, records) {
-            let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
-            let by_position = sittir_core::engine::line_starts_inside_tokens(&mut nodes, same.index, source.as_bytes(), G::WHITESPACE);
-            assert_eq!(by_position, held.line_starts_inside_tokens(NodeIdOrCoordinate::of(id)), "{name} {source:?}: at {kid:?}");
-            compared += 1;
-        }
-    });
-    compared
-}
-
 #[test]
 fn depth_moves_agree_without_depth_member_rows() {
     fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {
@@ -420,76 +430,6 @@ fn depth_moves_agree_without_depth_member_rows() {
     each_grammar!(check);
 }
 
-#[test]
-fn line_starts_agree_from_the_stamped_bit() {
-    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {
-        let compared: usize = read_fixtures(name).iter().map(|source| line_starts_agree::<G, N>(name, grammar, options, source)).sum();
-        eprintln!("{name}: {compared} nodes' line starts equal");
-    }
-    every_grammar!(check);
-}
-
-/// The lines of `source` that start inside a token, as its tree and its
-/// records both answer for its root.
-fn lines_inside_tokens<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<&str> {
-    let mut lines = Vec::new();
-    over_tree_and_records::<G, N>(grammar, options, source, |tree, records| {
-        let starts = tree.line_starts_inside_tokens(NodeIndex::ROOT).expect("the root's line starts");
-        let root = records.node_names().and_then(|names| names.name(NodeIndex::ROOT)).expect("the root's name");
-        assert_eq!(starts, records.seating().line_starts_inside_tokens(NodeIdOrCoordinate::of(root)), "{source:?}");
-        lines = starts.iter().map(|&at| source[at as usize..].lines().next().unwrap_or_default()).collect();
-    });
-    lines
-}
-
-#[test]
-fn a_line_after_a_token_s_line_break_starts_inside_a_token_only_where_text_goes_on() {
-    let java = |source| lines_inside_tokens::<_, sittir_java::render::AnyNode>(sittir_java::JavaGrammar, sittir_java::render::options::defaults, source);
-    assert_eq!(java("class C {\nString s = \"\"\"\na\n  b\n\"\"\";\n}\n"), ["a", "  b", "\"\"\";"], "a text block's lines, its closing quotes' too");
-    assert_eq!(java("class C {\nString s = \"\"\"\n\\t a\n\"\"\";\n}\n"), ["\\t a", "\"\"\";"], "a text block that starts with an escape");
-    assert_eq!(java("class C {\nString s = \"\"\"\n\"\"\";\n}\n"), ["\"\"\";"], "an empty text block");
-    assert_eq!(java("class C {\n// c\nint a;\n}\n"), [""; 0], "a comment");
-    let go = |source| lines_inside_tokens::<_, sittir_go::render::AnyNode>(sittir_go::GoGrammar, sittir_go::render::options::defaults, source);
-    assert_eq!(go("package p\n\nconst (\na = 1\nb = 2\n)\n\nfunc f() {\na()\nl:\nb()\n}\n"), [""; 0], "what a statement's line break ends");
-    assert_eq!(go("package p\n\nvar x = `a\n b\n`\n"), [" b", "`"], "a raw string");
-    let csharp = |source| lines_inside_tokens::<_, sittir_csharp::render::AnyNode>(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, source);
-    assert_eq!(csharp("#define A\n#undef B\n#if A\n#endif\nclass C { string s = @\"a\n b\n\"; }\n"), [" b", "\"; }"], "directives, and a verbatim string");
-    let rust = |source| lines_inside_tokens::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source);
-    assert_eq!(rust("mod m {\n/// c\nfn f() {}\n//! d\n/** e\nf */\nfn g() { h(\"a\\\nb\"); }\n}\n"), ["f */", "b\"); }"], "comments, and a string's escaped line break");
-    let python = |source| lines_inside_tokens::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, source);
-    assert_eq!(python("x = f\"\"\"a\n{b}\n\"\"\"\ny = \\\n1\n"), ["{b}", "\"\"\""], "an interpolated string, and a continued line");
-    assert_eq!(python("x = f\"\"\"a\\\n {b}\"\"\"\n"), [" {b}\"\"\""], "a string piece after an escaped line break, starting with a space");
-}
-
-#[test]
-fn a_crlf_leaf_followed_by_a_fixed_token_keeps_its_line_start() {
-    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {
-        let source = match name {
-            "typescript" => "`a\r\n${b}`;\n",
-            "python" => "f\"\"\"a\r\n{b}\"\"\"\n",
-            _ => return,
-        };
-        assert!(line_starts_agree::<G, N>(name, grammar, options, source) > 0, "{name}: the source holds nodes");
-    }
-    each_grammar!(check);
-}
-
-#[test]
-fn a_token_read_by_its_interior_keeps_the_lines_inside_it() {
-    fn check<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) {
-        let source = match name {
-            "rust" => "fn f() { let c = '\n'; }\n",
-            _ => return,
-        };
-        assert!(line_starts_agree::<G, N>(name, grammar, options, source) > 0, "{name}: the source holds nodes");
-        over_tree_and_records::<G, N>(grammar, options, source, |tree, _| {
-            let nodes = &mut tree.nodes();
-            assert!(!sittir_core::engine::line_starts_inside_tokens(nodes, NodeIndex::ROOT, source.as_bytes(), G::WHITESPACE).is_empty(), "{name}: a line starts inside the token");
-        });
-    }
-    each_grammar!(check);
-}
-
 /// What holds a placed side: its kind and span, for a leaf no row describes
 /// its `TextRef`'s, and no span for a unit, which a read without rows knows
 /// by its cell alone, or for a flag's keyword, which it knows by its
@@ -499,7 +439,7 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
         NodeSite::Record(at) => {
             let side = side_of(arena, at);
             let kind = side.node.map_or_else(|| header_of(arena.words(at, 1).expect("a header")[0]).0, |facts| facts.kind);
-            (kind, side.at.and_then(text_span))
+            (kind, sittir_core::arena::record_span(arena, at).ok())
         }
         NodeSite::Row { holder, word } => {
             let mut at = 0;

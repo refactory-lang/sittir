@@ -141,11 +141,12 @@ describe.each([
 		expect(rendered(() => engine.render(node))).toMatch(afterwards);
 	});
 
-	it('is released with the scope it was built in, unless the scope keeps it', async () => {
+	it('is released with the scope it was built in, and stays where it was built outside it', async () => {
 		using engine = await createEngine(python, { api: 'portable', nodeStorage });
-		const [dropped, held] = (() => {
-			using scope = engine.scope();
-			return [engine.build.statement.if(IF as never), scope.keep(engine.build.statement.if(IF as never))];
+		const held = engine.build.statement.if(IF as never);
+		const dropped = (() => {
+			using _scope = engine.scope();
+			return engine.build.statement.if(IF as never);
 		})();
 		expect(rendered(() => engine.render(dropped))).toMatch(afterwards);
 		expect(engine.render(held).toString()).toBe(SOURCE);

@@ -292,9 +292,19 @@ fn a_node_rendered_on_its_own_starts_at_column_zero() {
     assert_eq!(at(&send(), 16), "send(\n    alpha,\n    beta\n)");
 }
 
+struct NoSources;
+
+impl sittir_core::render::SourceTable for NoSources {
+    fn source_of(&self, _: sittir_core::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+        None
+    }
+}
+
 #[test]
 fn a_broken_gap_writes_the_configured_line_ending() {
-    let spelled = sittir_core::line_endings::spell(at(&send(), 12).into_bytes(), "\r\n");
+    let options = ResolvedOptions { width: Some(12), newline: "\r\n".to_owned(), indent: "    ".to_owned(), ..options_over(SITES) };
+    let ctx = sittir_core::prepare::RenderContext::new(&options, &NoSources);
+    let spelled = sittir_core::render::write_root(&ctx, WordMatcher::default_ident(), &TABLE, |_| false, |w| send().render(w)).unwrap();
     assert_eq!(String::from_utf8(spelled).unwrap(), "send(\r\n    alpha,\r\n    beta\r\n)");
 }
 

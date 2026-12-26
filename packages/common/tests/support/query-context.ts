@@ -21,8 +21,8 @@ const modifierHooks = ({ kinds = {}, slots = {} }: DeclaredModifiers): Pick<Quer
 	}
 });
 
-/** The descendants view of a node on an empty synthetic tree that records each walk, with kinds named `kind_<id>`. */
-export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY, modifiers: DeclaredModifiers = {}) {
+/** The descendants view of a node on an empty synthetic tree that records each walk, with kinds named `kind_<id>`; a walk of it ends after `calls` calls. */
+export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY, modifiers: DeclaredModifiers = {}, calls = 1) {
 	const walks: DescendantWalk[] = [];
 	const node = { $type: 0, $_layout: { at: { $treeHandle: 1, $span: { start: 0, end: 0 }, $type: 0 } } } as const;
 	const token = mintTreeToken(1);
@@ -30,7 +30,7 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 		query: {
 			descendants(walk) {
 				walks.push(walk);
-				return { items: [], resume: null, origin: { handle: 0 } };
+				return { items: [], resume: walks.length < calls ? [0] : null, origin: { handle: 0 }, prefixes: [], routes: [] };
 			},
 			planHolds: () => []
 		}
@@ -43,7 +43,8 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 		kindTest: holdsKinds,
 		queryPaths: undefined,
 		kindName: (kind) => `kind_${kind}`,
-		wrap: (data) => data
+		wrap: (data) => data,
+		view: (data) => data
 	};
 	const facet = queryFacet(node, hooks) as { readonly $descendants: View };
 	return { view: facet.$descendants, walks };

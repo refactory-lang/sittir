@@ -2,12 +2,13 @@ import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
 import { Arena, type NativeModuleLike } from '@sittir/common/engine';
 import { recordOf, storeList } from '@sittir/common/utils';
-import type { TriviaSetter } from '@sittir/types';
+import type { AnyUntypedNode, TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
+import type { Link, RecordHandle } from '../../common/src/handle.ts';
 import { arenaRefOf, builtLeafOf } from '../../common/src/built-ref.ts';
-import { coordinateIndex, coordinateOf } from '../../common/src/node-data.ts';
-import { decodeCell, decodeListCell, decodeSideRows, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
+import { coordinateOf } from '../../common/src/node-data.ts';
+import { type BuiltSide, decodeBuiltSide, decodeCell, decodeListCell, decodeSideRows, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
 import { textRefWords } from '../../common/src/text-ref.ts';
 import { asNode, expectGiven } from './constructions.mts';
 
@@ -190,20 +191,20 @@ describe('record construction', () => {
 
 	it('writes a TextRef whose entry lies in a string chunk that only the full TextRef chunk it opens past holds', async () => {
 		using engine = await rust.createEngine({ nodeStorage: 'arena' });
-		type Texts = { textRef(kind: number, text: string): { readonly at: number; readonly data: ArrayLike<number> }; textOf(at: number): string };
+		type Texts = { textRef(kind: number, text: string): number; textRefs(at: number): ArrayLike<number> | undefined; textOf(at: number): string };
 		const b = engine.build;
 		const seed = b.functionItem({ name: b.identifier('seed'), parameters: b.parameters(), body: b.block() });
 		const arena = arenaRefOf(seed)!.arena as unknown as Texts;
 		engine.release(seed);
 		const name = (index: number) => `n${String(index).padStart(59, '0')}`;
-		const full = arena.textRef(TSKindId.Identifier, name(0)).data;
-		for (let index = 1; index < full.length / 2 - 1; index++) expect(arena.textRef(TSKindId.Identifier, name(index)).data).toBe(full);
+		const full = arena.textRefs(arena.textRef(TSKindId.Identifier, name(0)))!;
+		for (let index = 1; index < full.length / 2 - 1; index++) expect(arena.textRefs(arena.textRef(TSKindId.Identifier, name(index)))).toBe(full);
 		const other = arena.textRef(TSKindId.PrimitiveType, name(0));
-		expect(other.data === full).toBe(false);
-		expect(arena.textOf(other.at)).toBe(name(0));
+		expect(arena.textRefs(other) === full).toBe(false);
+		expect(arena.textOf(other)).toBe(name(0));
 		let index = 0;
-		while (arena.textRef(TSKindId.Identifier, `m${index}`).data === other.data) index++;
-		expect(arena.textOf(arena.textRef(TSKindId.Identifier, 'after').at)).toBe('after');
+		while (arena.textRefs(arena.textRef(TSKindId.Identifier, `m${index}`)) === arena.textRefs(other)) index++;
+		expect(arena.textOf(arena.textRef(TSKindId.Identifier, 'after'))).toBe('after');
 	});
 
 	it('takes how it stores built nodes from its storage alone, ignoring a construction key as it ignores any key it does not know', async () => {
@@ -253,37 +254,39 @@ describe('record construction', () => {
 		expect(rebuilt(records)).toEqual(rebuilt(objects));
 	});
 
-	it('rebuilds through $with, sharing the unchanged children', () => {
+	it('rebuilds through $with, with a copy of each unchanged child', () => {
 		const b = records.build;
 		const body = b.block({ statements: [] });
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body });
 		const renamed = fn.$with.name(b.identifier('g'));
 		expect(recordOf(renamed)).not.toBe(recordOf(fn));
 		expect(leafText(renamed.name())).toBe('g');
-		expectGiven(renamed.body(), body);
+		expect(recordOf(renamed.body())).not.toBe(recordOf(body));
+		expect(String(renamed)).toBe('fn g() {}');
+		expectGiven(fn.body(), body);
 		expect(leafText(fn.name())).toBe('f');
 	});
 
-	it("resolves the record of a rebuild's source once in the rebuild, beside the two the setter's copy resolves", () => {
+	it("resolves the record of a setter's source twice: to see that it can be copied, and to copy it", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const live = vi.spyOn(Arena.prototype, 'liveAt');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
-			expect(live.mock.calls.filter(([node]) => node === fn)).toHaveLength(3);
+			expect(live.mock.calls.filter(([node]) => node === fn)).toHaveLength(2);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			live.mockRestore();
 		}
 	});
 
-	it("asks whether a read made a rebuild's source 12 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
+	it("asks of no setter's node whether a read made it", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const reads = vi.spyOn(Arena.prototype, 'parsed');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
-			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(12);
+			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toEqual([]);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			reads.mockRestore();
@@ -315,13 +318,13 @@ describe('record construction', () => {
 		expect(recordOf(records.build.useWildcard(records.build.identifier('a')))).toBeTypeOf('number');
 	});
 
-	it('holds an untouched parsed child with a record as that record, and names a parsed leaf with no side by its TextRef', () => {
+	it('holds a copy of a parsed child with a record, and names a parsed leaf with no side by its TextRef', () => {
 		const parsed = functionItemOf(records, 'fn f() { g(); }');
 		const name = parsed.name();
 		const body = parsed.body();
 		const fn = records.build.functionItem({ name, parameters: records.build.parameters(), body });
 		expect(recordOf(fn)).toBeTypeOf('number');
-		expect(asNode(fn.body()).$equals(body)).toBe(true);
+		expect([asNode(fn.body()).$equals(body), String(records.render(fn.body()))]).toEqual([false, '{ g(); }']);
 		expect(asNode(fn.name()).$equals(name)).toBe(false);
 		expect([fn.name().$type, String(records.render(fn.name()))]).toEqual([name.$type, 'f']);
 	});
@@ -355,24 +358,8 @@ describe('record construction', () => {
 		const own = arena.leafTextRef(record, 2, 0, holder, site, name.$type);
 		const other = arena.leafTextRef(record, 2, 1, holder, site, TSKindId.Metavariable);
 		expect(other).not.toBe(own);
-		expect(arena.textRefSlice(other)).toEqual({ ...arena.textRefSlice(own), kind: TSKindId.Metavariable });
+		expect(arena.textRefFields(other)).toEqual({ ...arena.textRefFields(own), kind: TSKindId.Metavariable });
 		expect(arena.textOf(other)).toBe('f');
-	});
-
-	it("places a read leaf's side written after another leaf of the same holder was placed in the same record", async () => {
-		using rs = await rust.createEngine();
-		const root = rs.parse('const A: [u8; 2] = [/* c */ a, b];\n');
-		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<{ readonly $type: number; readonly $trivia: { leading(text: string): unknown } }> } }).value().elements()];
-		const { arena } = arenaRefOf(rs.build.block())!;
-		const at = (leaf: object) => coordinateOf(leaf as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
-		const record = arena.draft(TSKindId.Arguments, 3);
-		arena.leafTextRef(record, 2, 0, at(a!).$node, at(a!).$site, a!.$type);
-		b!.$trivia.leading('/* w */');
-		arena.leafTextRef(record, 2, 1, at(b!).$node, at(b!).$site, b!.$type);
-		expect(record.placedSides?.map(({ key, cells }) => [key, cells.map((cell) => decodeCell(arena, cell)?.form)])).toEqual([
-			[siteKey(2, 0, 'leading', arena.format), ['child']],
-			[siteKey(2, 1, 'leading', arena.format), ['child']]
-		]);
 	});
 
 	it("reads a holder's facts once for a list of its leaves placed in one record", async () => {
@@ -396,15 +383,6 @@ describe('record construction', () => {
 		const [x, y, z] = elements('const B: [u8; 3] = [x, /* y */ y, /* z */ z];\n');
 		const list = rs.build.arrayExpressionList({ elements: [z, a, y, b, x, c] as never });
 		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[/*z*/z,/*a*/a,/*y*/y,b,x,/*c*/c]');
-	});
-
-	it("places a list's leaf with the side written while an earlier leaf of its holder was being placed", async () => {
-		using rs = await rust.createEngine();
-		const root = rs.parse('const A: [u8; 2] = [/* c */ a, b];\n');
-		const [a, b] = [...(root.statements()[0] as unknown as { value(): { elements(): Iterable<{ readonly $type: number; readonly $trivia: { leading(text: string): unknown } }> } }).value().elements()];
-		actOnceAfterFirstPlacement(arenaRefOf(rs.build.block())!.arena, b!, () => b!.$trivia.leading('/* w */'));
-		const list = rs.build.arrayExpressionList({ elements: [a, b] as never });
-		expect((list as unknown as { $render(): string }).$render().replace(/\s/g, '')).toBe('[/*c*/a,/*w*/b]');
 	});
 
 	it("refuses a list's leaf whose read was released while an earlier leaf of its holder was being placed", async () => {
@@ -448,7 +426,7 @@ describe('record construction', () => {
 		expect(arena.textOf(other)).toBe('f');
 	});
 
-	it("names a read record placed at a kind not its own by its own leaf's TextRef, with the record's own sides", async () => {
+	it("names a read record placed at a kind not its own by a copy of its own leaf's TextRef, with the record's own sides", async () => {
 		using rs = await rust.createEngine();
 		const item = functionItemOf(rs, '// own\nfn f() {}');
 		const { arena } = arenaRefOf(rs.build.block())!;
@@ -460,12 +438,30 @@ describe('record construction', () => {
 		const record = arena.draft(TSKindId.Arguments, 3);
 		const text = arena.leafTextRef(record, 2, 0, holder, undefined, kind);
 		const cell = decodeCell(arena, arena.words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
-		expect(cell).toMatchObject({ form: 'leaf', kind, text });
-		const { run, len } = decodeListCell(arena, decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!);
+		expect(cell).toMatchObject({ form: 'leaf', kind });
+		const { text: holderText } = cell as { readonly text: number };
+		expect([text === holderText, arena.textOf(text)]).toEqual([false, arena.textOf(holderText)]);
+		const row = decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!;
+		const { run, len } = decodeListCell(arena, row);
 		const words = arena.words(run, len);
 		const own = Array.from({ length: len }, (_, item) => words[wordOf(run, arena.format) + item]!);
 		expect(own.map((word) => decodeCell(arena, word))).toMatchObject([{ form: 'child' }]);
-		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own }]);
+		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own, row }]);
+	});
+
+	it("passes the route of a read record's own leaf, which its coordinate names by the record alone", async () => {
+		using rs = await rust.createEngine();
+		const item = functionItemOf(rs, '// own\nfn f() {}');
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const { $node: holder } = coordinateOf(item as never) as unknown as { readonly $node: number };
+		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		nameOwnNode(arena, holder, site);
+		const { $link, $cellWord, $item } = item as unknown as { readonly $link: Link; readonly $cellWord: number; readonly $item: number };
+		const name = (arena.node(holder, $link, $cellWord, $item) as typeof item).name();
+		expect(coordinateOf(name as never)).toMatchObject({ $node: holder });
+		expect(coordinateOf(name as never)).not.toHaveProperty('$site');
+		expect(() => arena.refuseStaleRoute(name)).not.toThrow();
+		expect(() => arena.refuseStaleRoute({ ...name, $type: TSKindId.Metavariable })).toThrow('no longer holds');
 	});
 
 	it.each([
@@ -482,20 +478,60 @@ describe('record construction', () => {
 		expect(String(rs.render(item.$with.parameters(rs.build.parameters())))).toBe('// own\nfn f() {}');
 	});
 
-	it.each([
-		['in place', true],
-		['as a copy', false]
-	])("gives a built record holding a read record's own leaf the record's sides once when it is rebuilt from that record %s", async (_, own) => {
+	it("gives a list in the place of a read one none of its comments, but for those of the leaf that is that list's own node", async () => {
 		using rs = await rust.createEngine();
-		const item = functionItemOf(rs, '// own\nfn f() {}');
+		type ReadArray = RecordHandle & { elements(): Iterable<{ readonly $type: number }>; readonly $with: { elements(list: object): object } };
+		const array = (rs.parse('const A: [u8; 1] = [a, /* own */];\n').statements()[0] as unknown as { value(): ReadArray }).value();
 		const { arena } = arenaRefOf(rs.build.block())!;
-		const { $node: holder, $span: span } = coordinateOf(item as never) as unknown as { readonly $node: number; readonly $span: { readonly start: number; readonly end: number } };
-		const { $site: site } = coordinateOf(item.name() as never) as unknown as { readonly $site: readonly [number, number] };
+		const listOf = (item: unknown): never => rs.build.arrayExpressionListElements(item as never) as never;
+		const { $node: holder, $site: site } = coordinateOf([...array.elements()][0] as never) as unknown as { readonly $node: number; readonly $site: readonly [number, number] };
+		expect(String(array.$with.elements(listOf(rs.build.integerLiteral(9))))).toBe('[9]');
 		nameOwnNode(arena, holder, site);
-		const built = rs.build.functionItem({ name: item.name(), parameters: rs.build.parameters(), body: rs.build.block() });
-		expect(String(rs.render(built))).toBe('fn // own\nf() {}');
-		const rebuilt = arena.rebuiltFromParsed(built, coordinateIndex({ $node: holder } as never, arena.format.nodeId), span, own);
-		expect(String(rs.render(rebuilt as never))).toBe('// own\nfn f() {}');
+		const [own] = (arena.node(array.$at, array.$link, array.$cellWord, array.$item) as ReadArray).elements();
+		expect(coordinateOf(own as never)).not.toHaveProperty('$site');
+		expect(String(array.$with.elements(listOf(own))).match(/own/g)).toHaveLength(1);
+	});
+
+	it("copies what a read's record says of its list by value, and names no other record", async () => {
+		using rs = await rust.createEngine();
+		const { arena } = arenaRefOf(rs.build.block())!;
+		const array = (rs.parse('const A: [u8; 2] = [1, 2,];\n').statements()[0] as unknown as { value(): AnyUntypedNode & { readonly $with: { elements(item: object): AnyUntypedNode } } }).value();
+		const listIn = (node: AnyUntypedNode): number => {
+			const at = arenaRefOf(node)!.at!;
+			const word = arena.placesOf(node.$type as number).find((place) => place[1] === false)![0] as number;
+			const cell = decodeCell(arena, arena.words(at, word + 1)[wordOf(at, arena.format) + word]!);
+			if (cell.form !== 'child' || cell.kind !== TSKindId.ArrayExpressionListElements) throw new Error('an array holds its elements as a list');
+			return cell.at;
+		};
+		const settingsOf = (at: number): BuiltSide => {
+			const under = sideUnderRows(arena, arena.words(at, 2)[wordOf(at, arena.format) + 1]!);
+			return decodeBuiltSide(arena.words(under, 1), wordOf(under, arena.format), arena.format);
+		};
+		const read = settingsOf(listIn(array));
+		expect(read.delimiter).toBeDefined();
+		expect(settingsOf(listIn(array.$with.elements(rs.build.integerLiteral(9))))).toEqual(read);
+	});
+
+	it('makes no view of the child a node setter replaces, not even where the new one takes the comments of the old', async () => {
+		using rs = await rust.createEngine();
+		const b = rs.build;
+		const arena = arenaRefOf(b.block())!.arena;
+		const views = [vi.spyOn(arena, 'node'), vi.spyOn(arena, 'leafAt')];
+		const viewsMade = (edit: () => unknown): unknown[] => {
+			for (const view of views) view.mockClear();
+			edit();
+			return views.flatMap((view) => view.mock.calls.map((call: readonly unknown[]) => call[0]));
+		};
+		const made = build(rs);
+		expect(viewsMade(() => made.$with.body(b.block()))).toEqual([]);
+		expect(viewsMade(() => made.$with.name(b.identifier('other')))).toEqual([]);
+		const root = rs.parse('fn f(a: u8) { g(); }\n');
+		const replaced = recordOf(functionItemOf(rs, root).body());
+		const unread = root.$query().$descendants.ofType(rust.kinds.FunctionItem).at(0)!;
+		expect(viewsMade(() => unread.$with.body(b.block()))).not.toContain(replaced);
+		const called = b.callExpression({ function: b.identifier('f'), arguments: b.arguments(b.identifier('a')) });
+		const given = b.arguments(b.identifier('b'));
+		expect(viewsMade(() => called.$with.arguments(given))).toEqual([]);
 	});
 
 	it('keeps the $type of a type name it places, as object storage does', () => {
@@ -590,17 +626,14 @@ describe('record construction', () => {
 			expect(text(records, fn(records, [kept]))).toBe(text(objects, fn(objects, [call(objects, 'kept')])));
 		});
 
-		it('render in every parent that holds the record, written after the parents were built', () => {
-			const parents = (engine: typeof objects) => {
-				const shared = call(engine, 'shared');
-				const held = [fn(engine, [shared]), fn(engine, [call(engine, 'other'), shared])];
-				sides(shared).leading('// note');
-				return held;
-			};
-			const built = parents(records).map((parent) => text(records, parent));
-			expect(built).toEqual(parents(objects).map((parent) => text(objects, parent)));
-			for (const rendered of built) expect(rendered).toContain('// note');
-		});
+		const isWhereItWent = (engine: typeof objects) => (): void => {
+			const placed = call(engine, 'placed');
+			const parents = [fn(engine, [placed]), fn(engine, [call(engine, 'other'), placed])];
+			sides(placed).leading('// note');
+			expect(parents.map((parent) => text(engine, parent).includes('// note'))).toEqual([true, false]);
+		};
+		it('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: records', isWhereItWent(records));
+		it('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: objects', isWhereItWent(objects));
 
 		it("render a built comment entry as the object builders render it, and read it back as the builder's node", () => {
 			const written = (engine: typeof objects) => {

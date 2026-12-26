@@ -5,7 +5,7 @@ import typescript from '../src/index.ts';
 
 const SOURCE = '<!-- x -->\nlet a = 1;\n';
 
-type Sided = { readonly $trivia: { leading(...entries: unknown[]): unknown }; $query(): { readonly $descendants: Iterable<unknown> } };
+type Sided = { readonly $trivia: { leading(): unknown; with(sides: { readonly leading: readonly unknown[] }): object }; $query(): { readonly $descendants: Iterable<unknown> } };
 
 /** The node of `root`'s tree whose leading side holds the comment. */
 function holderOf(root: unknown): Sided {
@@ -37,7 +37,7 @@ describe('an extra no reader reads, held in a side', () => {
 		using ts = await createEngine(typescript, { nodeStorage: 'arena' });
 		const root = ts.parse(SOURCE);
 		const sided = holderOf(root);
-		const again = sided.$trivia.leading(...(sided.$trivia.leading() as readonly unknown[]));
+		const again = sided.$trivia.with({ leading: [...(sided.$trivia.leading() as readonly unknown[])] });
 		expect(ts.render(again as never).toString()).toBe(sided === (root as unknown) ? SOURCE : SOURCE.trimEnd());
 	});
 });

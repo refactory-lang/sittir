@@ -50,7 +50,7 @@ it('puts a node into the one kind of the slot that takes it, by its kind id, and
 			'  switch (typeof value === "number" ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {',
 			'    case TSKindId.Word:',
 			'    case TSKindId.Call:',
-			'      return (recordBuilders<{ readonly buildExpressionStatement: typeof buildExpressionStatement }>()?.buildExpressionStatement ?? buildExpressionStatement)(value as never) as T;',
+			'      return buildExpressionStatement(value as never) as T;',
 			'    default:',
 			'      return value;',
 			'  }',
@@ -95,8 +95,7 @@ it('writes one function for slots that take the same nodes, and none for a slot 
 	const [body, statements, name] = [slotAt('loop', 'body'), storageNodeOf(nodeMap.nodes.get('block')!).slots[0]!, slotAt('loop', 'name')];
 	expect(placerAt(statements, nodeMap)).toBe(placerAt(body, nodeMap));
 	expect(placedItems(statements, 'items', nodeMap)).toBe(`placeEach(items, ${placerAt(body, nodeMap)})`);
-	expect(placedItems(statements, 'items', nodeMap, 'RAW.')).toBe(`RAW.placeEach(items, RAW.${placerAt(body, nodeMap)})`);
-	expect(placedIn(body, 'value', nodeMap, 'RAW.')).toBe(`RAW.${placerAt(body, nodeMap)}(value)`);
+	expect(placedIn(body, 'value', nodeMap)).toBe(`${placerAt(body, nodeMap)}(value)`);
 	expect(placerAt(name, nodeMap)).toBeUndefined();
 	expect(placedItems(name, 'items', nodeMap)).toBe('items');
 	expect([...functions.keys()].filter((name) => name !== 'placeEach').length).toBe(new Set([...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots.flatMap((slot) => placerAt(slot, nodeMap) ?? []))).size);

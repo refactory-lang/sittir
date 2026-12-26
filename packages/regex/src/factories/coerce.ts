@@ -47,9 +47,14 @@ function _only(items: readonly unknown[]): unknown {
 	return items.length === 1 && isNodeValue(items[0]) ? items[0] : items;
 }
 
-function _each(v: unknown, one: (item: unknown, where: string) => any, where: string): any {
+function _each(
+	v: unknown,
+	one: (item: unknown, where: string) => any,
+	where: string,
+	takesList?: (kind: unknown) => boolean
+): any {
 	if (v === undefined || v === null) return [];
-	const items = Array.isArray(v) ? v : [v];
+	const items = Array.isArray(v) && !(takesList !== undefined && isNodeValue(v) && takesList(v.$type)) ? v : [v];
 	return items.map((item) => one(item, where));
 }
 
@@ -82,7 +87,10 @@ function _resolve0(v: unknown, where: string): any {
 
 function _resolve_term(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place0(v);
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve_term([...v], where);
+		return F.place0(v);
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -175,7 +183,10 @@ function _resolve2(v: unknown, where: string): any {
 
 function _resolve_pattern(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place2(v);
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve_pattern([...v], where);
+		return F.place2(v);
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -239,7 +250,10 @@ function _resolve_posix_class_name(v: unknown, where: string): any {
 
 function _resolve4(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return F.place4(v);
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve4([...v], where);
+		return F.place4(v);
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -350,7 +364,10 @@ function _resolve7(v: unknown, where: string): any {
 
 function _resolve_unicode_property_value_expression_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place5(v);
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve_unicode_property_value_expression_group([...v], where);
+		return F.place5(v);
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -483,7 +500,10 @@ function _resolve_decimal_digits(v: unknown, where: string): any {
 
 function _resolve_count_quantifier_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place7(v);
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve_count_quantifier_group([...v], where);
+		return F.place7(v);
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -577,7 +597,10 @@ function _resolve_flags(v: unknown, where: string): any {
 
 function _resolve_pattern1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place2(v);
+	if (isNodeValue(v)) {
+		if (Array.isArray(v)) return _resolve_pattern1([...v], where);
+		return F.place2(v);
+	}
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -1745,4 +1768,244 @@ export function coerceToUnicodePropertyName(
 		return input as unknown as ReturnType<typeof F.buildUnicodePropertyName>;
 	}
 	return F.buildUnicodePropertyName(input as Parameters<typeof F.buildUnicodePropertyName>[0]);
+}
+
+export function resolveSlot(kind: number, slot: string, value: unknown): unknown {
+	let where: string;
+	switch (kind) {
+		case TSKindId.Pattern:
+			where = 'Pattern.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve0(value, where);
+			}
+			break;
+		case TSKindId.Alternation:
+			where = 'Alternation.' + slot;
+			switch (slot) {
+				case 'terms':
+					return _each(value, _resolve_term, where);
+			}
+			break;
+		case TSKindId.Term:
+			where = 'Term.' + slot;
+			switch (slot) {
+				case 'termGroups':
+					return _each(value, _resolve_term_group, where);
+			}
+			break;
+		case TSKindId.LookaroundAssertion:
+			where = 'LookaroundAssertion.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve1(value, where);
+			}
+			break;
+		case TSKindId.LookaheadAssertion:
+			where = 'LookaheadAssertion.' + slot;
+			switch (slot) {
+				case 'operator':
+					return _resolve2(value, where);
+				case 'pattern':
+					return _resolve_pattern(value, where);
+			}
+			break;
+		case TSKindId.LookbehindAssertion:
+			where = 'LookbehindAssertion.' + slot;
+			switch (slot) {
+				case 'operator':
+					return _resolve2(value, where);
+				case 'pattern':
+					return _resolve_pattern(value, where);
+			}
+			break;
+		case TSKindId.CharacterClass:
+			where = 'CharacterClass.' + slot;
+			switch (slot) {
+				case 'negation':
+				case 'leading':
+				case 'trailing':
+					return typeof value === 'string' ? true : value;
+				case 'classAtoms':
+					return _each(value, _resolve3, where);
+			}
+			break;
+		case TSKindId.PosixCharacterClass:
+			where = 'PosixCharacterClass.' + slot;
+			switch (slot) {
+				case 'posixClassName':
+					return _resolve_posix_class_name(value, where);
+			}
+			break;
+		case TSKindId.ClassRange:
+			where = 'ClassRange.' + slot;
+			switch (slot) {
+				case 'start':
+				case 'end':
+					return _resolve4(value, where);
+			}
+			break;
+		case TSKindId.AnonymousCapturingGroup:
+			where = 'AnonymousCapturingGroup.' + slot;
+			switch (slot) {
+				case 'pattern':
+					return _resolve_pattern(value, where);
+			}
+			break;
+		case TSKindId.NamedCapturingGroup:
+			where = 'NamedCapturingGroup.' + slot;
+			switch (slot) {
+				case 'operator':
+					return _resolve5(value, where);
+				case 'groupName':
+					return _resolve_group_name(value, where);
+				case 'pattern':
+					return _resolve_pattern(value, where);
+			}
+			break;
+		case TSKindId.NonCapturingGroup:
+			where = 'NonCapturingGroup.' + slot;
+			switch (slot) {
+				case 'pattern':
+					return _resolve_pattern(value, where);
+			}
+			break;
+		case TSKindId.ZeroOrMore:
+			where = 'ZeroOrMore.' + slot;
+			switch (slot) {
+				case 'lazy':
+					return typeof value === 'string' ? true : value;
+			}
+			break;
+		case TSKindId.OneOrMore:
+			where = 'OneOrMore.' + slot;
+			switch (slot) {
+				case 'lazy':
+					return typeof value === 'string' ? true : value;
+			}
+			break;
+		case TSKindId.Optional:
+			where = 'Optional.' + slot;
+			switch (slot) {
+				case 'lazy':
+					return typeof value === 'string' ? true : value;
+			}
+			break;
+		case TSKindId.CountQuantifier:
+			where = 'CountQuantifier.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve6(value, where);
+				case 'lazy':
+					return typeof value === 'string' ? true : value;
+			}
+			break;
+		case TSKindId.BackreferenceEscape:
+			where = 'BackreferenceEscape.' + slot;
+			switch (slot) {
+				case 'groupName':
+					return _resolve_group_name(value, where);
+			}
+			break;
+		case TSKindId.NamedGroupBackreference:
+			where = 'NamedGroupBackreference.' + slot;
+			switch (slot) {
+				case 'groupName':
+					return _resolve_group_name(value, where);
+			}
+			break;
+		case TSKindId.CharacterClassEscape:
+			where = 'CharacterClassEscape.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve7(value, where);
+			}
+			break;
+		case TSKindId.UnicodePropertyValueExpression:
+			where = 'UnicodePropertyValueExpression.' + slot;
+			switch (slot) {
+				case 'unicodePropertyValueExpressionGroup':
+					return _resolve_unicode_property_value_expression_group(value, where);
+				case 'unicodePropertyValue':
+					return _resolve_unicode_property_value(value, where);
+			}
+			break;
+		case TSKindId.IdentityEscape:
+			where = 'IdentityEscape.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve8(value, where);
+			}
+			break;
+		case TSKindId.TermGroup:
+			where = 'TermGroup.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve9(value, where);
+				case 'quantifier':
+					return _resolve10(value, where);
+			}
+			break;
+		case TSKindId.CountQuantifierGroup:
+			where = 'CountQuantifierGroup.' + slot;
+			switch (slot) {
+				case 'decimalDigits':
+					return _resolve_decimal_digits(value, where);
+			}
+			break;
+		case TSKindId.CountQuantifierArm:
+			where = 'CountQuantifierArm.' + slot;
+			switch (slot) {
+				case 'decimalDigits':
+					return _resolve_decimal_digits(value, where);
+				case 'countQuantifierGroup':
+					return _resolve_count_quantifier_group(value, where);
+			}
+			break;
+		case TSKindId.CharacterClassEscapeArm:
+			where = 'CharacterClassEscapeArm.' + slot;
+			switch (slot) {
+				case 'characterClassEscapeText2':
+					return _resolve_character_class_escape_text2(value, where);
+				case 'unicodePropertyValueExpression':
+					return _resolve_unicode_property_value_expression(value, where);
+			}
+			break;
+		case TSKindId.UnicodePropertyValueExpressionGroup:
+			where = 'UnicodePropertyValueExpressionGroup.' + slot;
+			switch (slot) {
+				case 'unicodePropertyName':
+					return _resolve_unicode_property_name(value, where);
+			}
+			break;
+		case TSKindId.InlineFlagsGroupEnable:
+			where = 'InlineFlagsGroupEnable.' + slot;
+			switch (slot) {
+				case 'enabled':
+					return _resolve_flags(value, where);
+				case 'pattern':
+					return _resolve_pattern1(value, where);
+			}
+			break;
+		case TSKindId.InlineFlagsGroupToggle:
+			where = 'InlineFlagsGroupToggle.' + slot;
+			switch (slot) {
+				case 'enabled':
+				case 'disabled':
+					return _resolve_flags(value, where);
+				case 'pattern':
+					return _resolve_pattern1(value, where);
+			}
+			break;
+		case TSKindId.InlineFlagsGroupDisable:
+			where = 'InlineFlagsGroupDisable.' + slot;
+			switch (slot) {
+				case 'disabled':
+					return _resolve_flags(value, where);
+				case 'pattern':
+					return _resolve_pattern1(value, where);
+			}
+			break;
+	}
+	return value;
 }

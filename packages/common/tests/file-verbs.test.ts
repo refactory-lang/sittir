@@ -83,7 +83,9 @@ describe.each(['object', 'arena'] as const)('engine.write and engine.create (%s)
 		const engine = await engineOf();
 		const root = engine.parse('fn a() {}\n');
 		const written = engine.write(at('a.rs'), root);
-		root.$trivia.leading('// note');
+		root.$update((draft) => {
+			draft.$trivia.with({ leading: ['// note'] });
+		});
 		await written;
 		const text = engine.render(root).toString();
 		expect(text).toContain('// note');
@@ -364,65 +366,264 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 	const builtRoot = (engine: Engine<RustAPI>, build: BuildSurface<RustAPI, 'default'>) =>
 		build.sourceFile({ statements: [...engine.parse('fn a() {}\n').statements()] } as never);
 
-	function expectReleased(engine: Engine<RustAPI>, kept: unknown): void {
-		if (nodeStorage === 'arena') expect(() => engine.render(kept as never).toString()).toThrow(/was released/);
-		else expect(engine.render(kept as never).toString()).toBe('fn a() {}\n');
+	const live = (engine: Engine<RustAPI>): number => engine.diagnostics.arenaMemory?.()?.live ?? 0;
+	const at = (name: string): string => join(directory, name);
+	const text = (engine: Engine<RustAPI>, node: unknown): string => String(engine.render(node as never));
+	const changed = (node: unknown): void => (node as any).$update((draft: any) => void draft.statements.pop());
+
+	// What a callback kept of its result is out of date once the callback has returned; in object storage it reads on.
+	function expectOutOfDate(engine: Engine<RustAPI>, kept: unknown): void {
+		expect(() => changed(kept)).toThrow(/belongs to what a callback of render or create returned/);
+		if (nodeStorage === 'arena') expect(() => text(engine, kept)).toThrow(/belongs to what a callback of render or create returned/);
+		else expect(text(engine, kept)).toBe('fn a() {}\n');
 	}
 
-	it('create releases the root it built once its pending commits', async () => {
+	it('create owns the root it built until its pending commits', async () => {
 		const engine = await engineOf();
+		const start = live(engine);
 		let kept: unknown;
-		const created = engine.create(join(directory, 'a.rs'), (build) => (kept = builtRoot(engine, build)));
-		expect(engine.render(kept as never).toString()).toBe('fn a() {}\n');
+		const created = engine.create(at('a.rs'), (build) => (kept = builtRoot(engine, build)));
+		expectOutOfDate(engine, kept);
+		expect(created.diff().after).toBe('fn a() {}\n');
 		await created;
-		expect(readFileSync(join(directory, 'a.rs'), 'utf8')).toBe('fn a() {}\n');
-		expectReleased(engine, kept);
+		expect(readFileSync(at('a.rs'), 'utf8')).toBe('fn a() {}\n');
+		expect(() => created.diff()).toThrow(/the create of .* is done/);
+		await created;
+		expectOutOfDate(engine, kept);
+		expect(live(engine)).toBe(start);
 	});
 
 	it('create releases the root it built once its pending is disposed', async () => {
 		const engine = await engineOf();
-		let kept: unknown;
+		const start = live(engine);
 		{
-			await using _ = engine.create(join(directory, 'a.rs'), (build) => (kept = builtRoot(engine, build)));
+			await using _ = engine.create(at('a.rs'), (build) => builtRoot(engine, build));
 		}
-		expectReleased(engine, kept);
+		expect(readFileSync(at('a.rs'), 'utf8')).toBe('fn a() {}\n');
+		expect(live(engine)).toBe(start);
 	});
 
-	it('create releases the root it built when a file interceptor skips the write', async () => {
-		const engine = await createEngine(rust, { nodeStorage, intercept: [{ file: async () => undefined }] });
+	it.each([
+		['a file interceptor skips the write', { file: async () => undefined }, undefined],
+		['a file interceptor throws', { file: () => Promise.reject(new Error('hook failed')) }, /hook failed/],
+		['a file interceptor writes late', { file: async (_: unknown, next: () => Promise<void>) => (await settled(), next()) }, undefined],
+		[
+			'a render interceptor throws',
+			{
+				render: () => {
+					throw new Error('hook failed');
+				}
+			},
+			/hook failed/
+		]
+	] as const)('create releases the root it built when %s', async (_, hook, refusal) => {
+		const engine = await createEngine(rust, { nodeStorage, intercept: [hook as never] });
 		engines.push(engine);
-		let kept: unknown;
-		await engine.create(join(directory, 'a.rs'), (build) => (kept = builtRoot(engine, build)));
-		expect(existsSync(join(directory, 'a.rs'))).toBe(false);
-		expectReleased(engine, kept);
+		const start = live(engine);
+		const created = engine.create(at('a.rs'), (build) => builtRoot(engine, build));
+		if (refusal === undefined) await created;
+		else await expect(created).rejects.toThrow(refusal);
+		expect(live(engine)).toBe(start);
 	});
 
-	it('a render of a build callback releases what it built once its handle is disposed', async () => {
+	it('create releases the root it built when the write fails', async () => {
 		const engine = await engineOf();
-		let kept: unknown;
-		const rendered = engine.render((build) => (kept = builtRoot(engine, build)));
+		const start = live(engine);
+		await expect(engine.create(directory, (build) => builtRoot(engine, build))).rejects.toThrow();
+		expect(live(engine)).toBe(start);
+	});
+
+	it('create writes nothing, and refuses, once its engine is disposed', async () => {
+		const engine = await engineOf();
+		const created = engine.create(at('a.rs'), (build) => builtRoot(engine, build));
+		engine.dispose();
+		await expect(created).rejects.toThrow(/engine disposed/);
+		expect(existsSync(at('a.rs'))).toBe(false);
+	});
+
+	it('create refuses at the call what is no root, and holds nothing of it', async () => {
+		const engine = await engineOf();
+		const other = await engineOf();
+		const start = live(engine);
+		expect(() => engine.create(at('a.rs'), ((build: BuildSurface<RustAPI, 'default'>) => build.functionItem({ name: build.identifier('f'), parameters: build.parameters(), body: build.block() })) as never)).toThrow(/cannot write function_item as a file/);
+		expect(() => engine.create(at('a.rs'), ((build: BuildSurface<RustAPI, 'default'>) => void builtRoot(engine, build)) as never)).toThrow(/returns the node it built, not undefined/);
+		expect(() => engine.create(at('a.rs'), () => other.parse('fn a() {}\n'))).toThrow(/another engine parsed or built/);
+		expect(live(engine)).toBe(start);
+		expect(existsSync(at('a.rs'))).toBe(false);
+	});
+
+	it('a render of a build callback owns what it built until its handle is disposed', async () => {
+		const engine = await engineOf();
+		const start = live(engine);
+		let [kept, child]: any[] = [];
+		const rendered = engine.render((build) => {
+			builtRoot(engine, build);
+			kept = builtRoot(engine, build);
+			child = (kept as any).statements()[0];
+			return kept as never;
+		});
+		expectOutOfDate(engine, kept);
+		expect(() => child.$update(() => {})).toThrow(/belongs to what a callback of render or create returned/);
+		expect(() => engine.build.sourceFile({ statements: [child] } as never)).toThrow(/belongs to what a callback of render or create returned/);
+		(kept as Disposable)[Symbol.dispose]();
 		expect(rendered.toString()).toBe('fn a() {}\n');
-		expect(engine.render(kept as never).toString()).toBe('fn a() {}\n');
+		expect(rendered.toString()).toBe('fn a() {}\n');
 		rendered[Symbol.dispose]();
-		expectReleased(engine, kept);
+		rendered[Symbol.dispose]();
+		expect(() => rendered.toString()).toThrow(/disposed/);
+		expect(live(engine)).toBe(start);
 	});
 
-	it('a render handle disposed twice releases what its callback built once', async () => {
+	it('a render handle works on after the scope around its call closed, and after the callback updated its root', async () => {
 		const engine = await engineOf();
+		const start = live(engine);
+		let rendered: ReturnType<typeof engine.render>;
 		let kept: unknown;
-		const rendered = engine.render((build) => (kept = build.expressionStatement.terminated(build.identifier('a'))));
-		const parent = engine.build.sourceFile({ statements: [kept] } as never);
-		rendered[Symbol.dispose]();
 		{
-			using scope = engine.scope();
-			scope.keep(kept as object);
+			using _scope = engine.scope();
+			rendered = engine.render((build) => {
+				kept = builtRoot(engine, build);
+				changed(kept);
+				return kept as never;
+			});
+		}
+		expect(() => changed(kept)).toThrow(/belongs to what a callback of render or create returned/);
+		expect(rendered.toString()).toBe('\n');
+		rendered[Symbol.dispose]();
+		expect(live(engine)).toBe(start);
+	});
+
+	const SOURCE = '\n\n  fn /* n */ a(  x: T  ) { x(); }\n\n\nfn b() {}\n\n';
+
+	it.each<[title: string, pick: (root: any) => any, printed: string]>([
+		['a root', (root) => root, SOURCE],
+		['a statement', (root) => root.statements()[0], 'fn /* n */ a(  x: T  ) { x(); }'],
+		['a leaf with a comment beside it', (root) => root.statements()[0].name(), '/* n */ a']
+	])('a render callback returning %s of a tree made outside prints a copy of it, and leaves the tree to its caller', async (_, pick, printed) => {
+		const engine = await engineOf();
+		const root = engine.parse(SOURCE);
+		const rendered = engine.render(() => pick(root));
+		root.$update((draft: any) => void draft.statements.pop());
+		expect(rendered.toString()).toBe(printed);
+		rendered[Symbol.dispose]();
+		(root as any).statements()[0].$update((draft: any) => void (draft.name = 'z'));
+		expect(text(engine, root)).toContain('z(  x: T  ) { x(); }');
+	});
+
+	it.each<[title: string, pick: (root: any) => any, printed: string]>([
+		['a root', (root) => root, SOURCE],
+		['a statement', (root) => root.statements()[0], 'fn /* n */ a(  x: T  ) { x(); }'],
+		['a leaf with a comment beside it', (root) => root.statements()[0].name(), '/* n */ a']
+	])('a render callback returning %s of a file it parsed holds none of the file once its handle is disposed', async (_, pick, printed) => {
+		const engine = await engineOf();
+		const start = live(engine);
+		const bytes = (): number => engine.diagnostics.arenaMemory?.()?.chunks ?? 0;
+		const before = bytes();
+		for (let round = 0; round < 3; round++) {
+			const rendered = engine.render(() => pick(engine.parse(SOURCE + 'fn c() { x(); }\n'.repeat(4000)).$with.statements(...engine.parse(SOURCE).statements() as never)));
+			expect(rendered.toString()).toContain(printed.trim());
 			rendered[Symbol.dispose]();
 		}
-		engine.release(parent);
-		expect(engine.render(kept as never).toString()).toBe('a;');
+		expect(live(engine)).toBe(start);
+		expect(bytes() - before).toBeLessThan(1_000_000);
 	});
 
-	const live = (engine: Engine<RustAPI>): number => engine.diagnostics.arenaMemory?.()?.live ?? 0;
+	it('a render callback returning no node of its engine is refused, and holds nothing', async () => {
+		const engine = await engineOf();
+		const other = await engineOf();
+		const start = live(engine);
+		const results: readonly (readonly [refusal: RegExp, make: (build: BuildSurface<RustAPI, 'default'>) => unknown])[] = [
+			[/not undefined/, (build) => void builtRoot(engine, build)],
+			[/not null/, (build) => (builtRoot(engine, build), null)],
+			[/not an array/, (build) => [builtRoot(engine, build)]],
+			[/not object/, async (build) => builtRoot(engine, build)],
+			[/another engine parsed or built/, (build) => (builtRoot(engine, build), other.parse('fn a() {}\n'))],
+			[
+				/was released/,
+				(build) => {
+					using root = builtRoot(engine, build) as unknown as Disposable;
+					return root;
+				}
+			]
+		];
+		for (const [refusal, make] of results) expect(() => engine.render(make as never)).toThrow(refusal);
+		expect(live(engine)).toBe(start);
+	});
+
+	const readOf = (node: any): unknown => ({
+		statements: node.statements?.().map(String),
+		name: node.name && String(node.name()),
+		own: node.$text?.(),
+		changed: node.$with?.name && String(node.$with.name(node.name())),
+		beside: node.$trivia?.leading?.().map(String),
+		snapshot: typeof node.$snapshot === 'function' && typeof node.$snapshot().$type
+	});
+
+	it.each<[title: string, verbs: readonly ('create' | 'render')[], pick: (root: any, build: any) => unknown]>([
+		['a root it built', ['create', 'render'], (root, build) => build.sourceFile({ statements: root.statements().map((statement: any) => statement.$with.name(build.identifier('z'))) })],
+		['a file parsed outside it', ['create', 'render'], (root) => root],
+		['a changed copy of that file', ['create', 'render'], (root) => root.$with.statements(root.statements()[1])],
+		['a statement of that file', ['render'], (root) => root.statements()[0]],
+		['a leaf of that file', ['render'], (root) => root.statements()[0].name()],
+		['a leaf it built', ['render'], (_, build) => build.identifier('z')]
+	])('a render interceptor reads %s as the callback that returned it did', async (_, verbs, pick) => {
+		const seen: unknown[] = [];
+		let reads = false;
+		const engine = await createEngine(rust, {
+			nodeStorage,
+			intercept: [
+				{
+					render: ({ node }, next) => {
+						if (reads) {
+							reads = false;
+							seen.push(readOf(node));
+						}
+						return next();
+					}
+				}
+			]
+		});
+		engines.push(engine);
+		const root = engine.parse('// top\nfn a() { x(); }\nfn b() {}\n');
+		for (const verb of verbs) {
+			const own = pick(root, engine.build);
+			const [expected, printed] = [readOf(own), String(own)];
+			reads = true;
+			if (verb === 'create') {
+				await engine.create(at('a.rs'), ((build: unknown) => pick(root, build)) as never);
+				expect(readFileSync(at('a.rs'), 'utf8')).toBe(printed);
+			} else {
+				using rendered = engine.render(((build: unknown) => pick(root, build)) as never);
+				expect(rendered.toString()).toBe(printed);
+			}
+			expect(seen.splice(0)).toEqual([expected]);
+		}
+	});
+
+	it('a render of a build callback holds nothing of what it built once it was printed, and is still saved', async () => {
+		const engine = await engineOf();
+		const start = live(engine);
+		const rendered = engine.render((build) => builtRoot(engine, build));
+		expect([rendered.toString(), live(engine)]).toEqual(['fn a() {}\n', start]);
+		rendered.save(at('a.rs'));
+		expect(readFileSync(at('a.rs'), 'utf8')).toBe('fn a() {}\n');
+		const later = builtRoot(engine, engine.build as never);
+		rendered[Symbol.dispose]();
+		expect(text(engine, later)).toBe('fn a() {}\n');
+	});
+
+	it.each(['create', 'render'] as const)('a %s with a callback on a disposed engine is refused before the callback runs', async (verb) => {
+		const engine = await engineOf();
+		engine.dispose();
+		let runs = 0;
+		const run = (): never => {
+			runs++;
+			throw new Error('the callback ran');
+		};
+		expect(() => (verb === 'create' ? engine.create(at('a.rs'), run) : engine.render(run))).toThrow(`${verb}: engine disposed`);
+		expect(runs).toBe(0);
+	});
+
 	const failing = (verb: 'create' | 'render', engine: Engine<RustAPI>, fn: (build: BuildSurface<RustAPI, 'default'>) => void) => () => {
 		const run = (build: BuildSurface<RustAPI, 'default'>): never => {
 			fn(build);
@@ -443,20 +644,19 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		expect(existsSync(join(directory, 'a.rs'))).toBe(false);
 	});
 
-	it.each(['create', 'render'] as const)('a node a throwing %s callback placed into what it built goes with it', async (verb) => {
+	it.each(['create', 'render'] as const)('a node a throwing %s callback placed into what it built stays as it was', async (verb) => {
 		const engine = await engineOf();
-		const start = live(engine);
 		const outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
+		const start = live(engine);
 		expect(failing(verb, engine, (build) => build.sourceFile({ statements: [outer] } as never))).toThrow('callback failed');
 		expect(live(engine)).toBe(start);
-		if (nodeStorage === 'arena') expect(() => engine.render(outer).toString()).toThrow(/was released/);
-		else expect(engine.render(outer).toString()).toBe('a;');
+		expect(engine.render(outer).toString()).toBe('a;');
 	});
 
 	it.each(['create', 'render'] as const)('a %s callback that throws after disposing a nested render keeps its own error and holds nothing', async (verb) => {
 		const engine = await engineOf();
-		const start = live(engine);
 		const outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
+		const start = live(engine);
 		const call = failing(verb, engine, (build) => {
 			engine.render((inner) => inner.sourceFile({ statements: [outer] } as never))[Symbol.dispose]();
 			build.sourceFile({});
@@ -465,25 +665,23 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		expect(live(engine)).toBe(start);
 	});
 
-	it.each(['create', 'render'] as const)('a node a scope opened before a throwing %s kept is held once, by that scope', async (verb) => {
+	it.each(['create', 'render'] as const)('a root of a scope opened before a throwing %s stays with that scope', async (verb) => {
 		const engine = await engineOf();
 		const start = live(engine);
-		let outer: ReturnType<Engine<RustAPI>['build']['expressionStatement']['terminated']>;
+		const { build } = engine;
+		let outer: unknown;
 		{
-			using scope = engine.scope();
-			outer = engine.build.expressionStatement.terminated(engine.build.identifier('a'));
-			const call = failing(verb, engine, (build) => {
-				build.sourceFile({ statements: [outer] } as never);
-				scope.keep(outer);
-			});
-			expect(call).toThrow('callback failed');
+			using _scope = engine.scope();
+			outer = build.sourceFile({ statements: [build.functionItem({ name: build.identifier('a'), parameters: build.parameters(), body: build.block() })] });
+			expect(failing(verb, engine, (inner) => inner.sourceFile({ statements: (outer as any).statements() }))).toThrow('callback failed');
+			changed(outer);
+			expect(text(engine, outer)).toBe('\n');
 		}
-		expect(engine.render(outer).toString()).toBe('a;');
-		engine.release(outer);
+		expect(() => changed(outer)).toThrow(/was released/);
 		expect(live(engine)).toBe(start);
 	});
 
-	it('a build callback an input getter calls inside a running build is refused in arena storage, as engine.scope() is', async () => {
+	it('a build callback an input getter calls inside a running build is refused, as engine.scope() is', async () => {
 		const seen: string[] = [];
 		const engine: Engine<RustAPI> = await createEngine(rust, { nodeStorage });
 		engines.push(engine);
@@ -503,13 +701,8 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 					})
 				)
 				.toString();
-		if (nodeStorage === 'arena') {
-			expect(built).toThrow(/build callback .*while a build is running/);
-			expect(seen).toEqual([]);
-		} else {
-			expect(built()).toBe('a + b');
-			expect(seen).toEqual(['seen']);
-		}
+		expect(built).toThrow(/build callback .*while a build is running/);
+		expect(seen).toEqual([]);
 	});
 
 	type Scope = ReturnType<Engine<RustAPI>['scope']>;
@@ -525,8 +718,9 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 				build.sourceFile({});
 			});
 			expect(call).toThrow('callback failed');
-			if (nodeStorage === 'arena') expect(() => escaped!.keep(engine.build.identifier('late'))).toThrow(/is closed/);
+			const late = builtRoot(engine, engine.build);
 			escaped![Symbol.dispose]();
+			changed(late);
 		}
 		expect(live(engine)).toBe(start);
 	});
@@ -552,8 +746,9 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		let escaped: Scope | undefined;
 		const make = (build: BuildSurface<RustAPI, 'default'>) => {
 			expect(failing(inner, engine, () => (escaped = engine.scope()))).toThrow('callback failed');
-			if (nodeStorage === 'arena') expect(() => escaped!.keep(build.identifier('late'))).toThrow(/is closed/);
-			return builtRoot(engine, build);
+			const made = builtRoot(engine, build);
+			escaped![Symbol.dispose]();
+			return made;
 		};
 		if (outer === 'create') {
 			await engine.create(join(directory, 'b.rs'), make);
@@ -567,7 +762,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		expect(live(engine)).toBe(start);
 	});
 
-	it.each(['create', 'render'] as const)('a scope a returning %s callback left open closes, and what it kept is released when done', async (verb) => {
+	it.each(['create', 'render'] as const)('a scope a returning %s callback left open closes, and the root made in it belongs to the result', async (verb) => {
 		const engine = await engineOf();
 		const start = live(engine);
 		let escaped: Scope | undefined;
@@ -575,7 +770,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 			using _enclosing = engine.scope();
 			const make = (build: BuildSurface<RustAPI, 'default'>) => {
 				escaped = engine.scope();
-				return escaped.keep(builtRoot(engine, build));
+				return builtRoot(engine, build);
 			};
 			if (verb === 'create') {
 				const created = engine.create(join(directory, 'a.rs'), make);
@@ -595,14 +790,19 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 	it('engine.scope() opens inside a build callback as well as before it', async () => {
 		const engine = await engineOf();
 		const inside = engine.render((build) => {
-			using scope = engine.scope();
-			return scope.keep(builtRoot(engine, build));
+			const root = builtRoot(engine, build);
+			{
+				using _scope = engine.scope();
+				changed(root);
+			}
+			return root;
 		});
-		expect(inside.toString()).toBe('fn a() {}\n');
+		expect(inside.toString()).toBe('\n');
 		inside[Symbol.dispose]();
-		using scope = engine.scope();
-		const before = engine.render((build) => scope.keep(builtRoot(engine, build)));
-		expect(before.toString()).toBe('fn a() {}\n');
-		before[Symbol.dispose]();
+		const released = (build: BuildSurface<RustAPI, 'default'>) => {
+			using _scope = engine.scope();
+			return builtRoot(engine, build);
+		};
+		expect(() => engine.render(released)).toThrow(/was released/);
 	});
 });

@@ -38,6 +38,14 @@ describe('verifyStructure', () => {
 		expect(() => module(decorated(trustingObjects))).not.toThrow();
 	});
 
+	it("checks a changed copy of a parsed node as it checks a built one, in 'runtime' mode and either storage", () => {
+		for (const engine of [verifying, verifyingObjects]) {
+			const changed = decorated(engine).$with.decorators(...([[...engine.parse('@y\ndef g(): pass\n').$query().$descendants.ofType(engine.kinds.Decorator)][0]] as never[]));
+			expect(changed.$render()).toBe('@y\ndef f(): pass');
+			expect(() => (changed as unknown as Rebuildable).$with.decorators()).toThrow('decorated_definition.decorators: requires at least one element');
+		}
+	});
+
 	it('renders an untouched parse the same in either mode', () => {
 		expect(decorated(verifying).$render()).toBe(decorated(trusting).$render());
 	});

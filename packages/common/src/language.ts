@@ -1,11 +1,10 @@
-import { engineOf } from './engine-scope.ts';
-
-export { storedSlotRead } from './stored-slot.ts';
+import { isPart, ownerOf } from './engine-scope.ts';
+import { opaqueText, storedSlotRead } from './stored-slot.ts';
 
 export type KindTest = (value: unknown, kinds: ReadonlySet<number>) => boolean;
 
 export function inLanguage(language: object): (value: unknown) => boolean {
-	return (value) => typeof value === 'number' || engineOf(value)?.language === language;
+	return (value) => typeof value === 'number' || ownerOf(value)?.language === language;
 }
 
 export function kindOf(value: unknown): number | undefined {
@@ -18,6 +17,12 @@ export const holdsKinds: KindTest = (value, kinds) => {
 	const kind = kindOf(value);
 	return kind !== undefined && kinds.has(kind);
 };
+
+export function slotHolds(value: object, slot: string, holds: (held: unknown) => boolean, stored?: string): boolean {
+	if (isPart(value)) return holds((value as unknown as Readonly<Record<string, unknown>>)[slot]) || (stored !== undefined && holds(value.$engine().held(value, slot)));
+	if (opaqueText(value) !== undefined) return false;
+	return holds((value as Readonly<Record<string, () => unknown>>)[slot]!()) || (stored !== undefined && holds(storedSlotRead(value, slot, stored, false)));
+}
 
 const kindTests = new WeakMap<object, KindTest>();
 

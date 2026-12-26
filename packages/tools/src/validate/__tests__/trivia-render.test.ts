@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import type { AnyUntypedNode } from '@sittir/types';
-import { carryParsedTree, isCoordinate, sidesOf } from '@sittir/common/utils';
+import { TREE, isCoordinate, sidesOf, treeTokenOf } from '@sittir/common/utils';
 import { loadNativeEngine, loadSlotAccessorOf, readNodeOf, materializeDetached, parseNativeTree, fixtureReplayOf } from '../common.ts';
 import { detachedRenderer } from './helpers/detached-renderer.ts';
 import { createEngine } from '@sittir/common';
@@ -57,7 +57,7 @@ describe('read trivia layout, rendered detached', () => {
 		const at = source.indexOf('+');
 		const comment = sidesOf(binary._right)?.leading?.find(isCoordinate);
 		if (comment === undefined) throw new Error('expected the comment as a coordinate');
-		binary._operator = carryParsedTree(comment, { $type: binary._operator, $treeHandle: comment.$treeHandle, $end: comment.$end, $span: { start: at, end: at + 1 } });
+		binary._operator = { $type: binary._operator, $treeHandle: comment.$treeHandle, $end: comment.$end, $span: { start: at, end: at + 1 }, [TREE]: treeTokenOf(comment) };
 		expect((await fixtureReplayOf('rust'))(data as never as AnyUntypedNode, source)).toBe('fn f() {\n    x = a + /* x */ b;\n}');
 	});
 
@@ -123,10 +123,10 @@ describe('built and read trivia render alike', () => {
 		const todo = () => ir.lineComment(' TODO');
 		const f = (body: unknown) => ir.functionItem({ name: 'f', parameters: ir.parameters(), body });
 		const pairs: [unknown, string][] = [
-			[f(ir.block().$trivia.inner(todo())), 'fn f() {\n    // TODO\n}\n'],
-			[ir.expressionStatement(ir.callExpression({ function: 'f', arguments: ir.arguments().$trivia.inner(ir.blockComment(' a ')) })), 'f(/* a */);\n'],
+			[f(ir.block().$trivia.with({ inner: [todo()] })), 'fn f() {\n    // TODO\n}\n'],
+			[ir.expressionStatement(ir.callExpression({ function: 'f', arguments: ir.arguments().$trivia.with({ inner: [ir.blockComment(' a ')] }) })), 'f(/* a */);\n'],
 			[
-				f(ir.block({ statements: [ir.expressionStatement(ir.identifier('a')).$trivia.trailing('\n', ir.lineComment(' c'))] })),
+				f(ir.block({ statements: [ir.expressionStatement(ir.identifier('a')).$trivia.with({ trailing: ['\n', ir.lineComment(' c')] })] })),
 				'fn f() {\n    a;\n    // c\n}\n'
 			]
 		];

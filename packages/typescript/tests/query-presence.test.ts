@@ -4,6 +4,7 @@ import typescript from '../src/index.ts';
 import { hooks } from '../src/api.ts';
 import { createEngine } from '@sittir/common';
 import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 
@@ -44,7 +45,7 @@ describe.each(['arena', 'object'] as const)('a keyword over the forms of an expo
 		['not on this form', [false, false, true]]
 	] as const;
 	const read = forms.map((node) => ({
-		native: plans.map((plan) => treeOf(node)!.query!.planHolds([nodeAddressOf(node as never)!], plan)[0]),
+		native: plans.map((plan) => treeOf(node)!.query!.planHolds([nodeAddressOf(node as never)!], plan, routeReadOf(node))[0]),
 		javascript: plans.map((plan) => conditionReads(readRowsOf('typescript', hooks.querySlots), node, { up: 0, via: [], plan }))
 	}));
 

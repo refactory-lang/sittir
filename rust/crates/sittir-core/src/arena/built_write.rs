@@ -36,12 +36,21 @@ pub struct ParsedWriter<'a> {
     read: Option<Address>,
     /// The records the walk wrote and no run names: what lay inside a unit.
     unwritten: Vec<Address>,
-    /// The read's entry starts, which its end writes (`keep_starts`).
-    starts: Option<Vec<u32>>,
-    /// The `TextRef` chunks the read wrote into, each of which it counts once.
-    text_refs: Vec<u32>,
-    /// The pool entry of the read's source, its `TextRef`s' entry.
+    /// The source's positions, which `finish` writes (`keep_positions`).
+    positions: Vec<(Address, Span)>,
+    /// The facts of the source's bytes, which `finish` keeps with its entry
+    /// (`keep_facts`).
+    facts: Option<crate::byte_facts::ByteFacts>,
+    /// The addresses of the `TextRef`s this writer wrote, one range for each
+    /// run of them it wrote in turn.
+    text_ref_spans: Vec<std::ops::Range<Address>>,
+    /// The pool entry of the parsed source, and the holds of it that those
+    /// `TextRef`s and the records' spans take, which `finish` takes at once.
     source: Option<Address>,
+    holds: u32,
+    /// The other pool entries those `TextRef`s name, each held once more as
+    /// its `TextRef` was written.
+    held: Vec<Address>,
 }
 
 /// Where a read's writer took the words of a record.
@@ -55,7 +64,7 @@ enum Taken {
 impl<'a> ParsedWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
     pub fn new(chunks: &'a mut ArenaChunks) -> Self {
-        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), starts: None, text_refs: Vec::new(), source: None }
+        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), positions: Vec::new(), facts: None, text_ref_spans: Vec::new(), source: None, holds: 0, held: Vec::new() }
     }
 
     /// The addresses the writer's records lie in, one range for each run of
@@ -71,16 +80,15 @@ impl<'a> ParsedWriter<'a> {
         self.naming += 1;
     }
 
-    /// Writes the read's own side record, naming the source's entry
-    /// `source`, before any record of the read (`SideRecord::of_read`), and
-    /// answers its address. It takes the count `ArenaChunks::intern` took of
-    /// the entry.
+    /// Writes the source side record, naming the source's entry `source`,
+    /// before any record parsed from it (`SideRecord::of_read`), and answers
+    /// its address. It takes the count `ArenaChunks::intern` took of the entry.
     ///
     /// # Errors
     ///
     /// What the arena refuses the side record's words for.
-    pub fn open_read(&mut self, source: Address, breaks_lf: bool) -> Result<Address, ArenaError> {
-        let read = super::SideRecord::of_read(source, breaks_lf).write_in(self)?;
+    pub fn open_read(&mut self, source: Address) -> Result<Address, ArenaError> {
+        let read = super::SideRecord::of_read(source).write_in(self)?;
         self.read = Some(read);
         self.source = Some(source);
         Ok(read)
@@ -91,28 +99,82 @@ impl<'a> ParsedWriter<'a> {
         self.chunks
     }
 
-    /// Writes `text` into the engine's open `TextRef` chunk for the read
-    /// (`ArenaChunks::write_text_ref`), and answers its address. The read
-    /// counts each chunk it writes into once, from its first `TextRef` there,
-    /// and its end lists them (`finish`).
+    /// Writes `text` into the engine's open `TextRef` chunk for the one cell
+    /// of the parsed records that is to name it (`ArenaChunks::put_text_ref`),
+    /// and answers its address, its entry held once more (`holds_text`).
     ///
     /// # Errors
     ///
-    /// `ArenaError::Unwritable` for a writer with no read open
-    /// (`open_read`), and what writing the `TextRef` refuses.
+    /// `ArenaError::Unwritable` for a writer with no source open
+    /// (`open_read`), and what `holds_text` and writing the `TextRef` refuse.
     pub fn text_ref(&mut self, text: &super::TextRef) -> Result<Address, ArenaError> {
         if self.read.is_none() {
-            return Err(ArenaError::Unwritable("a TextRef no read counts"));
+            return Err(ArenaError::Unwritable("a TextRef outside a parsed tree"));
         }
-        let at = self.chunks.write_text_ref(text)?;
-        if self.text_refs.last() != Some(&at.chunk()) {
-            self.chunks.hold_text(at)?;
-            self.text_refs.push(at.chunk());
+        self.holds_text(text.entry())?;
+        let at = self.chunks.put_text_ref(text)?;
+        match self.text_ref_spans.last_mut() {
+            Some(span) if span.end == at => span.end = Address(at.0 + text.words()),
+            _ => self.text_ref_spans.push(at..Address(at.0 + text.words())),
         }
         Ok(at)
     }
 
-    /// The read's `TextRef` of `kind` naming the bytes `span` of its source
+    /// What the live `TextRef` at `at`, this tree's or another's, names, for
+    /// a copy of it that `text_ref` writes.
+    ///
+    /// # Errors
+    ///
+    /// What reading the `TextRef` refuses.
+    pub(super) fn live_text_ref(&mut self, at: Address) -> Result<super::TextRef, ArenaError> {
+        self.chunks.live_text_ref(at)
+    }
+
+    /// One more hold of the live pool entry `entry`, for a `TextRef` or a
+    /// span of the parsed records: the source's, which `finish` takes with
+    /// the others, or another's, taken at once.
+    ///
+    /// # Errors
+    ///
+    /// What reaching another entry than the source's refuses, and
+    /// `ArenaError::Full` past `u32::MAX` holds.
+    pub(super) fn holds_text(&mut self, entry: Address) -> Result<(), ArenaError> {
+        if self.source == Some(entry) {
+            self.holds = self.holds.checked_add(1).ok_or(ArenaError::Full)?;
+            return Ok(());
+        }
+        self.chunks.hold_text(entry)?;
+        self.held.push(entry);
+        Ok(())
+    }
+
+    /// The `TextRef` of `kind` naming the pool entry of `text`, written into a
+    /// `TextRef` chunk (`text_ref`): a text of its own, no slice of the
+    /// parsed source.
+    ///
+    /// # Errors
+    ///
+    /// What writing the entry and `text_ref` refuse.
+    pub fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError> {
+        let entry = self.chunks.pool_entry(text)?;
+        self.text_ref(&super::TextRef::Whole { kind, entry })
+    }
+
+    /// The text `text` that a parsed record keeps beside its cells
+    /// (`side::kept_text`), which its side record holds: a slice of the blank
+    /// kind over the whole of its pool entry, that entry held once more
+    /// (`holds_text`).
+    ///
+    /// # Errors
+    ///
+    /// What writing the entry and `holds_text` refuse.
+    pub fn kept_text(&mut self, text: &[u8]) -> Result<super::TextRef, ArenaError> {
+        let kept = whole_slice(self.chunks, text)?;
+        self.holds_text(kept.entry())?;
+        Ok(kept)
+    }
+
+    /// The `TextRef` of `kind` naming the bytes `span` of the parsed source
     /// (`slice`), written into a `TextRef` chunk (`text_ref`).
     ///
     /// # Errors
@@ -122,53 +184,60 @@ impl<'a> ParsedWriter<'a> {
         self.text_ref(&self.slice(kind, span)?)
     }
 
-    /// The slice of kind `kind` of the read's source's entry that spans
-    /// `span`.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Unwritable` for a writer with no read open and a span
-    /// that ends before it starts.
     /// The layout of a record of `kind`, none for a kind with no record
     /// shape.
     pub(super) fn shape(&self, kind: KindId) -> Option<super::RecordShape> {
         (self.chunks.shape)(kind)
     }
 
+    /// The slice of kind `kind` of the parsed source's entry that spans
+    /// `span`.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Unwritable` for a writer with no source open and a span
+    /// that ends before it starts.
     pub fn slice(&self, kind: KindId, span: Span) -> Result<super::TextRef, ArenaError> {
-        let entry = self.source.ok_or(ArenaError::Unwritable("a TextRef no read counts"))?;
+        let entry = self.source.ok_or(ArenaError::Unwritable("a TextRef outside a parsed tree"))?;
         let len = span.end.checked_sub(span.start).ok_or(ArenaError::Unwritable("a span that ends before it starts"))?;
         Ok(super::TextRef::Slice { kind, entry, offset: span.start, len })
     }
 
-    /// The read's entry starts, which its end writes beside its spans.
-    pub fn keep_starts(&mut self, starts: Option<Vec<u32>>) {
-        self.starts = starts;
+    /// Where the values with a text of their own stood in the source
+    /// (`SideRecord::positions`), in any order, which `finish` writes beside
+    /// its spans.
+    pub fn keep_positions(&mut self, positions: Vec<(Address, Span)>) {
+        self.positions = positions;
     }
 
-    /// Ends the read of the source's entry `source` whose root's record is
-    /// `root`: it writes the side record of the read's spans, starts and
-    /// `TextRef` chunks, which the read's own side record names
-    /// (`SideRecord::fill_spans_and_starts`), the root's one count becomes
-    /// its handle's, and each side record that names the read's own side
-    /// record holds a count of it in place of the writer's, so the read's
-    /// source, spans, starts, `TextRefs` and replaced ranges live as long as
-    /// one of its records does. A read whose end is refused before any count
-    /// leaves the writer is given back as `abandon` gives back a refused one,
-    /// and a writer that opened no read gives back the count
+    /// Ends the parsed tree of the source's entry `source` whose root's
+    /// record is `root`: it writes the side record of the source's spans and
+    /// positions, which the source side record names
+    /// (`SideRecord::fill_spans_and_positions`), the root's one count becomes
+    /// its handle's, the source's entry takes the holds of the tree's
+    /// `TextRef`s and spans (`holds_text`), and each side record that names
+    /// the source side record holds a count of it in place of the writer's,
+    /// so the source, its spans, its positions and its replaced ranges live
+    /// as long as one of the tree's records does. A tree whose end is refused
+    /// before any count leaves the writer is given back as `abandon` gives
+    /// one back, and a writer that opened no source gives back the count
     /// `ArenaChunks::intern` took of `source`, as `abandon` does.
     ///
     /// # Errors
     ///
-    /// What writing the side record, filling the read's side record's word
-    /// and handing the root to its handle refuse, each once the read is
+    /// What writing the side record, filling the source side record's word
+    /// and handing the root to its handle refuse, each once the tree is
     /// given back, and what giving it back refuses; then what reaching the
-    /// read's side record's and the unwritten records' counts refuses, which
+    /// source side record's and the unwritten records' counts refuses, which
     /// only a count table the writer did not leave as it wrote can.
     pub fn finish(mut self, source: Address, root: Option<Address>) -> Result<(), ArenaError> {
         if let Err(refusal) = self.end(root) {
             return self.abandon(source).and(Err(refusal));
         }
+        if let Some(facts) = self.facts.take() {
+            self.chunks.keep_facts(source, facts);
+        }
+        self.chunks.hold_text_more(source, self.holds)?;
         if let Some(read) = self.read {
             self.chunks.hold_more(read, self.naming)?;
             self.chunks.release(super::count::Held::Side(read), false)?;
@@ -181,43 +250,55 @@ impl<'a> ParsedWriter<'a> {
         Ok(())
     }
 
-    /// What `finish` does that may be refused while every count the read
-    /// took is still the writer's: the side record of the read's spans,
-    /// starts and `TextRef` chunks, written and named by the read's own side
-    /// record, then the root's one count handed to its handle, which is
-    /// refused before it changes the count.
+    /// What `finish` does that may be refused while every count the tree
+    /// took is still the writer's: the side record of the source's spans and
+    /// positions, written and named by the source side record, then the root's
+    /// one count handed to its handle, which is refused before it changes
+    /// the count.
     fn end(&mut self, root: Option<Address>) -> Result<(), ArenaError> {
         if let Some(read) = self.read {
-            let mut ends = super::SideRecord { spans: self.spans(), starts: self.starts.take(), text_refs: std::mem::take(&mut self.text_refs), ..super::SideRecord::default() };
-            let written = ends.write_in(self).and_then(|written| super::SideRecord::fill_spans_and_starts(self, read, written));
-            self.text_refs = std::mem::take(&mut ends.text_refs);
-            written?;
+            let mut positions = std::mem::take(&mut self.positions);
+            positions.sort_unstable_by_key(|&(at, _)| at);
+            let ends = super::SideRecord { spans: self.spans(), positions, ..super::SideRecord::default() };
+            let written = ends.write_in(self)?;
+            super::SideRecord::fill_spans_and_positions(self, read, written)?;
         }
         root.map_or(Ok(()), |root| self.chunks.hand_to_handle(root))
     }
 
-    /// Gives back what a refused read placed: each entry it wrote, which no
-    /// holder names yet, its count of each `TextRef` chunk it wrote into, and
-    /// the count `write_source` took of the source's entry `source`, which a
-    /// read that opened its side record had handed it. Entries an earlier
-    /// read placed in the same chunk stay; a chunk left with nothing live is
-    /// freed.
+    /// Gives back what a refused tree placed: each entry and `TextRef` it
+    /// wrote, which no holder names yet, each hold it took of another pool
+    /// entry than the source's, and the count `write_source` took of the
+    /// source's entry `source`, which a writer that opened the source side
+    /// record had handed it. The holds of the source's entry that it only
+    /// counted (`holds_text`) were never taken. Entries and `TextRef`s an
+    /// earlier tree placed in the same chunk stay; a chunk left with nothing
+    /// live is freed.
     ///
     /// # Errors
     ///
-    /// What reaching an entry's, a chunk's or the source's count refuses.
+    /// What reaching an entry's, a `TextRef`'s or the source's count refuses.
     pub fn abandon(self, source: Address) -> Result<(), ArenaError> {
         for span in self.spans {
             self.chunks.retire_placed(span)?;
         }
-        for chunk in self.text_refs {
-            self.chunks.release(super::count::Held::Text(Address::new(chunk, 0).ok_or(ArenaError::Full)?), false)?;
+        for span in self.text_ref_spans {
+            self.chunks.retire_placed_text_refs(span)?;
+        }
+        for entry in self.held {
+            self.chunks.release(super::count::Held::Text(entry), false)?;
         }
         self.chunks.release(super::count::Held::Text(source), false)
     }
 
+    /// The facts of the source's bytes, kept with its entry as the tree ends
+    /// (`ParsedWriter::finish`).
+    pub(crate) fn keep_facts(&mut self, facts: crate::byte_facts::ByteFacts) {
+        self.facts = Some(facts);
+    }
+
     /// The record at `at` is named by no run, and is released once the
-    /// read's counts are in (`ParsedWriter::finish`).
+    /// tree's counts are in (`ParsedWriter::finish`).
     pub(crate) fn leaves_unwritten(&mut self, at: Address) {
         self.unwritten.push(at);
     }
@@ -261,6 +342,22 @@ impl super::ArenaRead for ParsedWriter<'_> {
 
     fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
         super::ArenaRead::text_ref_chunk(&*self.chunks, n)
+    }
+
+    fn released(&self, at: Address) -> bool {
+        super::ArenaRead::released(&*self.chunks, at)
+    }
+
+    fn parsed_chunk(&self, n: u32) -> bool {
+        super::ArenaRead::parsed_chunk(&*self.chunks, n)
+    }
+
+    fn read_entry(&self, at: Address) -> bool {
+        super::ArenaRead::read_entry(&*self.chunks, at)
+    }
+
+    fn freed(&self, n: u32) -> bool {
+        super::ArenaRead::freed(&*self.chunks, n)
     }
 }
 
@@ -433,8 +530,8 @@ impl<'a> BuiltWriter<'a> {
         Ok(true)
     }
 
-    /// The whole `TextRef` of `kind` naming the pool entry of `text`
-    /// (`ArenaChunks::built_text_ref`), held by the one cell naming it.
+    /// A new whole `TextRef` of `kind` naming the pool entry of `text`
+    /// (`ArenaChunks::built_text_ref`), for the one cell that is to name it.
     ///
     /// # Errors
     ///
@@ -442,6 +539,26 @@ impl<'a> BuiltWriter<'a> {
     pub fn text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
         self.chunks.built_text_ref(kind, text)
     }
+
+    /// The text `text` that a record keeps beside its cells
+    /// (`side::kept_text`), which its side record holds, as a read's writer
+    /// writes it (`ParsedWriter::kept_text`): its entry held once more.
+    ///
+    /// # Errors
+    ///
+    /// What writing the entry and holding it refuse.
+    pub(super) fn kept_text(&mut self, text: &str) -> Result<super::TextRef, ArenaError> {
+        let kept = whole_slice(self.chunks, text.as_bytes())?;
+        self.chunks.hold_text(kept.entry())?;
+        Ok(kept)
+    }
+}
+
+/// `text` as the text a record keeps beside its cells: a slice of the blank
+/// kind over the whole of its pool entry, which no hold is taken of yet.
+fn whole_slice(chunks: &mut ArenaChunks, text: &[u8]) -> Result<super::TextRef, ArenaError> {
+    let len = u32::try_from(text.len()).map_err(|_| ArenaError::Full)?;
+    Ok(super::TextRef::Slice { kind: KindId::BLANK, entry: chunks.pool_entry(text)?, offset: 0, len })
 }
 
 #[cfg(test)]

@@ -1,4 +1,6 @@
-export type NarrowedKeys<T, Markers = never> = [Extract<Exclude<keyof T, '$type' | Markers>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof T, '$type' | Markers> : never;
+type NarrowingKeys = '$type' | '__slotHints__' | '__draftSlots__';
+
+export type NarrowedKeys<T, Markers = never> = [Extract<Exclude<keyof T, NarrowingKeys | Markers>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof T, NarrowingKeys | Markers> : never;
 
 export type ReadAt<T, P extends PropertyKey> = T extends { readonly [Q in P]: () => infer Read } ? Read : never;
 

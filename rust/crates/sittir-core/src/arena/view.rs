@@ -4,7 +4,7 @@
 //! prepared overlay; every word it reads is bounds-checked, and a cell no
 //! writer writes renders as a record refusal (`RenderError::Record`).
 
-use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode, Sides};
+use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode};
 use super::site::CellSite;
 use crate::layout::{list_units, render_framed, render_unit, BodyLayout, TriviaRole};
 use crate::options::Edges;
@@ -236,6 +236,24 @@ impl<'a, T> RecordCtx<'a, T> {
         self.arena.resolve_text(text)
     }
 
+    /// The text `text` names (`text`), less the `\r` that ends it before a
+    /// `\n` of its entry: the text of a leaf of a kind that swallows it
+    /// (`options::KindFlags::SWALLOWS_CR`). The two are one line break, which
+    /// is written with what holds its `\n`, as a slice of the leaf leaves it
+    /// (`SpacingWriter::at_whole_breaks`).
+    ///
+    /// # Errors
+    ///
+    /// What resolving the `TextRef` refuses.
+    pub fn text_at_whole_breaks(self, text: Address) -> Result<&'a [u8], ArenaError> {
+        let named = self.arena.text_ref_at(text)?;
+        let bytes = self.arena.text_of(named)?;
+        let super::TextRef::Slice { entry, offset, len, .. } = named else { return Ok(bytes) };
+        let end = (offset + len) as usize;
+        let swallowed = len > 0 && crate::line_endings::break_start(self.arena.entry_text(entry)?, end) < end;
+        Ok(&bytes[..bytes.len() - usize::from(swallowed)])
+    }
+
     /// The text a parsed cell's span names in its tree's source.
     ///
     /// # Errors
@@ -318,14 +336,12 @@ impl ParsedRow {
 /// from where it is kept: what its prepare left in the overlay (its sides,
 /// its units' sides, its slots' per-item separators), the edges the overlay
 /// gives it at its site (`Prepared::edges`), the edges its site marks
-/// changed, where its sides render without their layout runs, and where it
-/// came from, which frames it: a parsed node's row, or the node a built node
-/// was rebuilt from.
+/// changed, where its sides render without their layout runs, and, for a
+/// parsed node, the row it is, which frames it.
 pub struct RecordLayout<'a, T> {
     ctx: RecordCtx<'a, T>,
     place: PrepPlace,
     node: Option<&'a PreparedNode<T>>,
-    rebuilt_from: Option<Sides>,
     edges: Edges,
     changed: ChangedEdges,
 }
@@ -340,13 +356,12 @@ impl<T> Copy for RecordLayout<'_, T> {}
 
 impl<'a, T> RecordLayout<'a, T> {
     /// The layout of the node at `place`, held at `site`: `stored` is the
-    /// edges its record stores, `changed` the edges its site marks, and
-    /// `rebuilt_from` the node its side record names it rebuilt from.
+    /// edges its record stores, and `changed` the edges its site marks.
     #[must_use]
-    pub fn new(ctx: RecordCtx<'a, T>, place: PrepPlace, site: Option<Site<PrepPlace>>, stored: Edges, changed: ChangedEdges, rebuilt_from: Option<Sides>) -> Self {
+    pub fn new(ctx: RecordCtx<'a, T>, place: PrepPlace, site: Option<Site<PrepPlace>>, stored: Edges, changed: ChangedEdges) -> Self {
         let prepared = ctx.prepared;
         let node = prepared.node(place);
-        Self { ctx, place, node, rebuilt_from, edges: prepared.edges(stored, site, node), changed }
+        Self { ctx, place, node, edges: prepared.edges(stored, site, node), changed }
     }
 
     #[must_use]
@@ -376,25 +391,30 @@ impl<'a, T> RecordLayout<'a, T> {
         })
     }
 
-    /// Where a prepared node came from (`NodeLayout::at`, else
-    /// `NodeLayout::sides`): a parsed node, an envelope's content's envelope,
-    /// or the node a built node was rebuilt from.
+    /// Where a prepared node came from (`NodeLayout::at`): a parsed node, or
+    /// an envelope's content's envelope.
     fn origin(self) -> Option<NodeIdOrOwnedCoordinate> {
         self.node?;
-        match self.ctx.read_node(self.place) {
-            Some(id) => Some(NodeIdOrOwnedCoordinate::NodeId(id)),
-            None => self.rebuilt_from.map(Sides::at),
-        }
+        self.ctx.read_node(self.place).map(NodeIdOrOwnedCoordinate::NodeId)
     }
 
     fn trivia(self) -> Option<&'a NodeTrivia<T>> {
         self.node?.trivia.as_ref()
     }
+
+    /// The text the record keeps beside its cells (`side::kept_text`); none
+    /// for a node with no record of its own.
+    fn kept_text(self) -> Result<Option<&'a [u8]>, ArenaError> {
+        let PrepPlace::Stored(crate::trivia_store::Place::Node(id)) = self.place else { return Ok(None) };
+        let Some(record) = id.as_record() else { return Ok(None) };
+        super::side::kept_text(self.ctx.arena, Address(record))?.map(|text| self.ctx.arena.text_of(text)).transpose()
+    }
 }
 
 impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
     /// Writes a node of `kind` between its layout, as `NodeLayout::render`
-    /// writes a native node.
+    /// writes a native node, its body the text its record keeps beside its
+    /// cells (`side::kept_text`) or else `body`.
     ///
     /// # Errors
     ///
@@ -402,6 +422,11 @@ impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
     pub fn render(self, kind: Option<KindId>, role: TriviaRole, w: &mut dyn RenderSink, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let origin = self.origin();
         let origin = origin.as_ref().map(NodeIdOrOwnedCoordinate::at);
+        if let Some(kind) = kind.filter(|&kind| w.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT)) {
+            if let Some(text) = self.kept_text().map_err(crate::render::RenderError::Record)? {
+                return render_framed(self.trivia(), self.edges, Some(kind), origin, role, w, |w| crate::layout::write_kept_text(kind, self.edges, text, w));
+            }
+        }
         crate::stack::grown(|| match self.trivia() {
             Some(trivia) if self.changed.leading || self.changed.trailing => {
                 let mut trimmed = trivia.clone();
@@ -476,6 +501,16 @@ pub fn record_of<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: KindId) 
     Ok((words, ctx.side(side)?))
 }
 
+/// The text of the opaque token `side` is the side record of; none for a
+/// record that is not one (`SideRecord::opaque_token`).
+///
+/// # Errors
+///
+/// What reading the text refuses.
+pub fn opaque_text<'a, T>(ctx: RecordCtx<'a, T>, side: &super::SideRecord) -> Result<Option<&'a [u8]>, ArenaError> {
+    side.at.filter(|_| side.opaque_token).map(|text| ctx.arena.text_of(text)).transpose()
+}
+
 /// What `record_of` checks of a record before it reads its side record:
 /// its words, checked as `record_of` checks them, and the address of its
 /// side record, from one read of its words.
@@ -511,10 +546,8 @@ pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId)
     let kind = arena.header_kind(at)?;
     let record = shape(kind).ok_or(malformed("record shape", u32::from(kind.0)))?;
     let mut cells = Vec::new();
-    super::cell::parsed_cell_walk(arena, at, record, |walked| {
-        if let super::cell::ParsedCell::Cell(shape, n, cell) = walked {
-            cells.push((shape, n, cell));
-        }
+    super::cell::parsed_cell_walk(arena, at, record, |shape, n, cell| {
+        cells.push((shape, n, cell));
         Ok(())
     })?;
     Ok(cells)
@@ -931,7 +964,7 @@ mod tests {
         node.separator_kind = Some(KindId(7));
         node.slot_mut(2).space_before = Some(KindId(8));
         node.slot_mut(2).space_after = Some(KindId(9));
-        let layout = RecordLayout::new(fixture.ctx(), place, None, Edges::default(), ChangedEdges::default(), None);
+        let layout = RecordLayout::new(fixture.ctx(), place, None, Edges::default(), ChangedEdges::default());
         assert_eq!(layout.separator_kind(None), Some(KindId(7)));
         assert_eq!(layout.separator_kind(Some(KindId(17))), Some(KindId(17)));
         assert_eq!(layout.space(2, true, None), Some(KindId(8)));
@@ -967,6 +1000,18 @@ mod tests {
         let ctx = fixture.ctx();
         let slot = WordSlot::of_shape(ctx, site(0), &holding(text), Address(1), SLOT);
         assert_eq!(rendered(&slot).expect("rendered, not refused"), "a\u{FFFD}b\u{FFFD}");
+    }
+
+    #[test]
+    fn a_leaf_s_text_leaves_out_the_carriage_return_of_the_line_break_after_it_alone() {
+        let mut fixture = Fixture::new();
+        let entry = fixture.arena.entry("ab\r\nc\rd\r");
+        let mut slice = |offset, len| fixture.arena.text_ref(&crate::arena::TextRef::Slice { kind: WORD, entry, offset, len });
+        let texts = [slice(0, 3), slice(0, 2), slice(4, 2), slice(4, 4), slice(3, 0), slice(2, 1)];
+        let whole = fixture.arena.text_ref(&crate::arena::TextRef::Whole { kind: WORD, entry });
+        let ctx = fixture.ctx();
+        assert_eq!(texts.map(|text| ctx.text_at_whole_breaks(text).expect("its text")), [&b"ab"[..], b"ab", b"c\r", b"c\rd\r", b"", b""]);
+        assert_eq!(ctx.text_at_whole_breaks(whole), ctx.text(whole));
     }
 
     #[test]

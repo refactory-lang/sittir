@@ -1482,7 +1482,7 @@ export default grammar(enrich(base), wire({
 		})
 	},
 	renderAs: ($) => ({
-		html_comment: /<!--[\s\S]*?-->/,
+		html_comment: /(<!--|-->)[^\n\u2028\u2029]*/,
 		jsx_text: /[^{}<>]+/,
 		_template_chars: token.immediate(/(?:[^`\\$]|\$+[^`\\${])+\$*|\$+/),
 		_automatic_semicolon: string('\n'),

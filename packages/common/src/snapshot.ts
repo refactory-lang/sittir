@@ -1,10 +1,11 @@
 import type { Snapshot } from '@sittir/types';
-import { isCoordinate, type TreeHandle } from './read.ts';
+import { isCoordinate, readNode, type TreeHandle } from './read.ts';
 import { coordinateIndex, coordinateOf, enterPath, isDataKey, isStorageKey, mapSideEntries, mapUnitSides, nodeText, sidesOf, slotsOf, unitSidesOf } from './node-data.ts';
 import { treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';
 import { recordEntryNode, isRecordEntry, readCoordinate } from './built-arena.ts';
-import { storedSlotValues } from './record-view.ts';
+import { linkUnder, storedSlotValues } from './record-view.ts';
+import { dataOf, NO_STEP, resolveRoot, type Link } from './handle.ts';
 import { hydrateOn } from './engine-scope.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -38,6 +39,7 @@ interface Measure {
 	readonly tree: SnapshotTree;
 	readonly own: TreeToken | undefined;
 	readonly rows: ReadonlyMap<number, Record<string, unknown>>;
+	readonly link: Link | null;
 }
 
 interface Parsed {
@@ -85,23 +87,25 @@ function snapshotStep({ value, measure }: SnapshotTask, walk: SnapshotWalk): unk
 	if (at === undefined || tree === undefined) return copyStep(value, walk, undefined);
 	const row = coordinateIndex(at, tree.arena?.format.nodeId);
 	const measured = measure ?? measureOf(tree, row, value);
-	const layout = measured.rows.get(row);
-	if (layout === undefined) throw new Error(`snapshot: the measure of a parsed subtree holds no layout for its row ${row}`);
-	const node = isCoordinate(value) ? hydrateOn(tree, value) : value;
+	const node = !isCoordinate(value) ? value : tree.arena === undefined ? readNode(tree, value) : hydrateOn(tree, value);
 	if (!isRecord(node)) return node;
 	if (isCoordinate(node)) throw new Error(`snapshot: no live engine reads the coordinate of row ${row}`);
+	const layout = measured.rows.get(row);
+	if (layout === undefined) throw new Error(`snapshot: the measure of a parsed subtree holds no layout for its row ${row}`);
 	return copyStep(node, walk, { measure: measured, layout: detachedLayout(layout, measured) });
 }
 
 function measureOf(tree: SnapshotTree, row: number, value: object): Measure {
-	const pairs = tree.snapshotLayouts(row) as Iterable<readonly [number, Record<string, unknown>]>;
-	return { tree, own: treeTokenOf(value), rows: new Map(pairs) };
+	const arena = tree.arena;
+	const pairs = tree.snapshotLayouts(row, arena?.readOfView(value)) as Iterable<readonly [number, Record<string, unknown>]>;
+	return { tree, own: treeTokenOf(value), rows: new Map(pairs), link: arena === undefined ? null : linkUnder(value, arena) };
 }
 
-function detachedLayout(layout: Record<string, unknown>, { tree, own }: Measure): Record<string, unknown> {
+function detachedLayout(layout: Record<string, unknown>, { tree, own, link }: Measure): Record<string, unknown> {
+	const route = link === null ? undefined : { link, step: NO_STEP };
 	const visit = (entry: unknown): unknown => {
-		if (isRecordEntry(entry)) return snapshotIn(recordEntryNode(entry, tree), undefined);
-		if (isCoordinate(entry)) return snapshotIn('$node' in entry ? hydrateOn(tree, entry) : readCoordinate(tree, entry, own), undefined);
+		if (isRecordEntry(entry)) return snapshotIn(recordEntryNode(entry, tree, route), undefined);
+		if (isCoordinate(entry)) return snapshotIn('$node' in entry ? hydrateOn(tree, tree.arena?.named(entry as never, link) ?? entry) : readCoordinate(tree, entry, own), undefined);
 		return entry;
 	};
 	if (isRecord(layout.trivia)) layout.trivia = mapSideEntries(layout.trivia as TriviaSides<unknown>, visit);
@@ -110,16 +114,18 @@ function detachedLayout(layout: Record<string, unknown>, { tree, own }: Measure)
 }
 
 function copyStep(value: Record<string, unknown>, { work, path }: SnapshotWalk, parsed: Parsed | undefined): Record<string, unknown> {
-	enterPath(path, value);
+	resolveRoot(value);
+	const data = dataOf(value) as Record<string, unknown>;
+	enterPath(path, data);
 	const out: Record<string, unknown> = {};
-	for (const key of Object.keys(value)) {
-		const raw = value[key];
+	for (const key of Object.keys(data)) {
+		const raw = data[key];
 		if (key === '$text') {
-			out.$text = nodeText(value);
+			out.$text = nodeText(data);
 			continue;
 		}
 		if (isStorageKey(key) || !isDataKey(key) || key === '$_layout' || typeof raw === 'function') continue;
-		if (parsed !== undefined && key === '$errors') continue;
+		if (key === '$errors') continue;
 		out[key] = raw;
 	}
 	if (parsed !== undefined) out.$_layout = parsed.layout;
@@ -130,7 +136,7 @@ function copyStep(value: Record<string, unknown>, { work, path }: SnapshotWalk, 
 	}
 	work.push(() => {
 		if (parsed === undefined) finishCopy(value, out);
-		path.delete(value);
+		path.delete(data);
 	});
 	for (let at = children.length - 1; at >= 0; at -= 1) work.push(children[at]!);
 	return out;

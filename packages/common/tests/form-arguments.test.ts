@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { inEngine, type EngineHandle } from '../src/engine-scope.ts';
-import { formArgument, formConfig, isFormConfig, SOURCE } from '../src/utils.ts';
+import { formArgument, formConfig, isFormConfig } from '../src/utils.ts';
+import { factoryNode } from './support/factory-node.ts';
 
 const OWN = 7;
 const HELD = 9;
 const PINS = { operator: 1 };
-const node = (type: number): object => ({ $type: type, [SOURCE]: 1 });
+const node = (type: number): object => factoryNode({ $type: type });
 
 describe('isFormConfig tells the config of a form from its value', () => {
 	const config = (input: unknown): boolean => isFormConfig(input, 'operand', OWN, PINS, ['trailing']);

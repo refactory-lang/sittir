@@ -65,6 +65,9 @@ export interface GeneratedFiles {
 	templates: EmittedTemplates;
 	factories: string;
 	factoriesRecords: string;
+	factoriesSetters: string;
+	factoriesData: string;
+	factoriesDrafts: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
 	wrap: string;
@@ -318,6 +321,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			templates: emitted.templates,
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
+			factoriesSetters: emitted.factoriesSetters,
+			factoriesData: emitted.factoriesData,
+			factoriesDrafts: emitted.factoriesDrafts,
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: Object.fromEntries(overlayModules),
 			wrap: emitted.wrap,

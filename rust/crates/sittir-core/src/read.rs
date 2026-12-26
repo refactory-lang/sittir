@@ -253,12 +253,10 @@ pub trait SideLookup {
         let _ = index;
         Vec::new()
     }
-    /// The first and last child of the node at `index` as a survey finds
-    /// them, extras and `ERROR`s included; none for a node with no children
-    /// or a lookup that measures none.
-    fn end_children(&self, index: NodeIndex) -> Option<[Kid; 2]> {
-        let _ = index;
-        None
+    /// The flanks of the tree's root (`Backing::flanks`); none for a lookup
+    /// that measures none.
+    fn flanks(&self) -> crate::layout_kinds::Flanks {
+        crate::layout_kinds::Flanks::default()
     }
     /// The first byte of the extras and `ERROR`s the leading side of the node
     /// at `index` holds as its source has them, which lie before the node:
@@ -487,7 +485,7 @@ impl<'s> ReadCtx<'s> {
     fn snapshot_entry<T: crate::trivia::FromTriviaText>(&self, snapshot: &SnapshotCtx<'_>, side: SideEntry<T>) -> TriviaEntry<T> {
         match side {
             SideEntry::Source { kind, span, .. } => {
-                let text = crate::trivia::TriviaText::of_source(kind, self.source, span, Some(snapshot.span_of(span)));
+                let text = crate::trivia::TriviaText::of_snapshot(kind, self.source, span, snapshot.span_of(span));
                 TriviaEntry::new(SlotValue::Node(T::from_text(text)))
             }
             SideEntry::Layout(entry) | SideEntry::Written(entry) => entry,
@@ -513,35 +511,16 @@ impl<'s> ReadCtx<'s> {
         let leading = self.side(index, TriviaSide::Leading);
         let trailing = self.side(index, TriviaSide::Trailing);
         let seated = leading.is_some() || trailing.is_some() || inner.is_some();
-        let flanks = self.snapshot_flanks(index, &at);
+        let flanks = match self.sides {
+            Some(lookup) if index == NodeIndex::ROOT => lookup.flanks(),
+            _ => crate::layout_kinds::Flanks::default(),
+        };
         Box::new(NodeLayout {
             trivia: seated.then_some(NodeTrivia { leading, trailing, inner }),
             flanks,
             slots: self.sides.map_or_else(Vec::new, |lookup| lookup.slots(index)),
             ..placed_at(at)
         })
-    }
-
-    /// A snapshot root's flanks (`NodeLayout::flanks`), from its own span
-    /// `at` measured from its holder: the gap kind from its start to where
-    /// its first child's render begins, and from where its last child's ends
-    /// to its end, its children measured from the same holder. A list passes
-    /// its edge extras to its edge item, so its first child is where its
-    /// first item's render begins, leading trivia included; a trailing extra
-    /// reaches to its end point, and a bare item ends where its span does.
-    /// No other node, and no root without children, is stamped.
-    fn snapshot_flanks(&self, index: NodeIndex, at: &Origin) -> crate::layout_kinds::Flanks {
-        let (Some(snapshot), Some(lookup), Origin::Snapshot(own)) = (&self.snapshot, self.sides, at) else { return crate::layout_kinds::Flanks::default() };
-        if index != snapshot.root {
-            return crate::layout_kinds::Flanks::default();
-        }
-        let Some([first, last]) = lookup.end_children(index) else { return crate::layout_kinds::Flanks::default() };
-        let span = |child: Kid| snapshot.span_of(Span { start: child.start, end: child.end });
-        let last = if last.entry() { crate::points::PointSpan::at(span(last).end) } else { span(last) };
-        crate::layout_kinds::Flanks {
-            before: crate::classify::geometry_gap(&crate::points::PointSpan::at(own.start), &span(first)).kind(),
-            after: crate::classify::geometry_gap(&last, &crate::points::PointSpan::at(own.end)).kind(),
-        }
     }
 
     /// `layout`, holding the rows of the node's unit children and the sides
@@ -814,6 +793,37 @@ pub fn goto_from_noting_top(cursor: &mut TreeCursor<'_>, from: NodeIndex, index:
     moved
 }
 
+/// Visits each node under the one `cursor` stands on, in source order, and
+/// goes on below one where `visit` answers so. The cursor ends where it
+/// started.
+pub(crate) fn each_under<E>(cursor: &mut TreeCursor<'_>, mut visit: impl FnMut(&TreeCursor<'_>) -> Result<bool, E>) -> Result<(), E> {
+    if !cursor.goto_first_child() {
+        return Ok(());
+    }
+    let mut levels = 1;
+    let refused = loop {
+        match visit(cursor) {
+            Ok(true) if cursor.goto_first_child() => {
+                levels += 1;
+                continue;
+            }
+            Ok(_) => {}
+            Err(refusal) => break refusal,
+        }
+        while !cursor.goto_next_sibling() {
+            cursor.goto_parent();
+            levels -= 1;
+            if levels == 0 {
+                return Ok(());
+            }
+        }
+    };
+    for _ in 0..levels {
+        cursor.goto_parent();
+    }
+    Err(refused)
+}
+
 /// Whether a node's children tile its span `start..end`: none at all, or
 /// non-trivia children each starting where the one before ends, from the
 /// node's start to its end. A text leaf whose children tile it reads the text
@@ -902,18 +912,12 @@ impl<'s> Nodes<'s> for LentCursor<'_, '_, 's> {
         self.at(index, |cursor| survey(cursor).into())
     }
 
-    fn edge(&mut self, index: NodeIndex, side: crate::options::Side) -> Option<Kid> {
-        self.at(index, |cursor| {
-            let moved = match side {
-                crate::options::Side::Before => cursor.goto_first_child(),
-                crate::options::Side::After => cursor.goto_last_child(),
-            };
-            moved.then(|| {
-                let kid = Kid::at(cursor);
-                cursor.goto_parent();
-                kid
-            })
-        })
+    fn edge(&mut self, holder: &Kid, side: crate::options::Side) -> Option<Kid> {
+        self.at(holder.index, |cursor| crate::nodes::edge_child(cursor, holder, side, false))
+    }
+
+    fn spelled_edge(&mut self, holder: &Kid, side: crate::options::Side) -> Option<Kid> {
+        self.at(holder.index, |cursor| crate::nodes::edge_child(cursor, holder, side, true))
     }
 
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex> {
@@ -937,8 +941,8 @@ impl<'s> Nodes<'s> for LentCursor<'_, '_, 's> {
 pub enum Route {
     /// An extra or an `ERROR`: trivia, skipped by the read.
     Trivia,
-    /// Stored in slot `slot`. `scalar` when the slot stores it as a unit
-    /// variant.
+    /// Stored in slot `slot`, by the number codegen stamps on the slot's
+    /// field (`SlotId`). `scalar` when the slot stores it as a unit variant.
     Slot { slot: crate::types::SlotId, scalar: bool },
     /// A separator of slot `slot`, stored nowhere. `tagged` when it carries
     /// the slot's own field: only those mark an elided slot's holes.
@@ -1144,17 +1148,18 @@ pub type UnitId = fn(&mut dyn Nodes<'_>, &Kid) -> Option<KindId>;
 /// routes them.
 pub type KindRoutes = fn(&mut dyn Nodes<'_>, &Kid) -> Option<Routed>;
 
-/// How a kind finds its slots on a node, each slot by its number: the
-/// position of its field among the node's slot fields.
+/// How a kind finds its slots on a node, each slot by its number: the one
+/// codegen stamps on its field (`SlotId`).
 #[derive(Clone, Copy)]
 pub enum Router {
     /// Each child is routed by the kind's read, one child at a time; the
     /// function `routes` maps over the children. The second function gives
-    /// the id a slot stores for a child it stores as a unit, and the third
-    /// every child with its route and the slots' keys (`ReadNode::routes`).
-    Children(ChildRoute, SlotUnit, KindRoutes),
+    /// the id a slot stores for a child it stores as a unit, the third every
+    /// child with its route (`ReadNode::routes`), and the last is what the
+    /// read knows of the slots.
+    Children(ChildRoute, SlotUnit, KindRoutes, &'static KindSlots),
     /// The node is one token, and each slot is a named group of its text,
-    /// the names in slot order.
+    /// the names in the order of the slots' numbers.
     Interior(&'static Interior, &'static [&'static str]),
     /// The one slot is the node's one child that is not trivia, the hidden
     /// rule the envelope wraps; `unit` gives the id its content stores when
@@ -1163,23 +1168,31 @@ pub enum Router {
     Envelope { unit: UnitId, inner: fn(KindId, KindId) -> Option<Router> },
 }
 
-/// A node's children as its read routes them: each child (`survey`), the
-/// route it takes (`Route`), and, by each slot's number, its wire key,
-/// whether it is an elided list (`ReadSlot::ELIDED`) and whether it is a
-/// presence slot and how it is kept (`Presence`), whose keyword has no cell.
-#[derive(Debug, Clone)]
-pub struct Routed {
-    pub children: Vec<Kid>,
-    pub routes: Vec<Route>,
+/// What a kind's read knows of its slots, each by its number: its wire key,
+/// whether its field is a list (`RecordCell::LIST`), whether that is an
+/// elided one (`ReadSlot::ELIDED`), and whether it is a presence slot and how
+/// it is kept (`Presence`), whose keyword has no cell.
+#[derive(Debug)]
+pub struct KindSlots {
     pub keys: &'static [&'static str],
+    pub lists: &'static [bool],
     pub elided: &'static [bool],
     pub presences: &'static [Option<Presence>],
 }
 
+/// A node's children as its read routes them: each child (`survey`), the
+/// route it takes (`Route`), and what the read knows of the kind's slots.
+#[derive(Debug, Clone)]
+pub struct Routed {
+    pub children: Vec<Kid>,
+    pub routes: Vec<Route>,
+    pub slots: &'static KindSlots,
+}
+
 impl HeapBytes for Routed {
     fn heap_bytes(&self) -> usize {
-        let Self { children, routes, keys, elided: _, presences: _ } = self;
-        children.heap_bytes() + routes.heap_bytes() + keys.heap_bytes()
+        let Self { children, routes, slots: _ } = self;
+        children.heap_bytes() + routes.heap_bytes()
     }
 }
 
@@ -1190,7 +1203,7 @@ impl Routed {
     /// no child of it.
     #[must_use]
     pub fn keeps_as_fixed_token_or_presence(&self, child: NodeIndex) -> bool {
-        self.route(child).is_some_and(|route| route.keeps_as_fixed_token_or_presence(self.presences))
+        self.route(child).is_some_and(|route| route.keeps_as_fixed_token_or_presence(self.slots.presences))
     }
 
     /// How the presence slot whose keyword the child at `child` is is kept
@@ -1198,7 +1211,7 @@ impl Routed {
     /// no child of it.
     #[must_use]
     pub fn presence(&self, child: NodeIndex) -> Option<Presence> {
-        self.route(child).and_then(|route| route.presence(self.presences))
+        self.route(child).and_then(|route| route.presence(self.slots.presences))
     }
 
     fn route(&self, child: NodeIndex) -> Option<Route> {
@@ -1209,7 +1222,7 @@ impl Routed {
     /// and its item there (`slot_items`).
     #[must_use]
     pub fn slot_items(&self) -> Vec<(usize, crate::types::SlotId, ItemIndex)> {
-        slot_items(&self.routes, self.elided)
+        slot_items(&self.routes, self.slots.elided)
     }
 }
 
@@ -1222,38 +1235,55 @@ impl Routed {
 /// the children it took gives each its item.
 #[must_use]
 pub fn slot_items(routes: &[Route], elided: &[bool]) -> Vec<(usize, crate::types::SlotId, ItemIndex)> {
-    #[derive(Clone, Copy, Default)]
-    struct Arrivals {
-        taken: u32,
-        holes: u32,
-        after_item: bool,
+    let mut slots = vec![Arrivals::default(); elided.len()];
+    let mut taken = Vec::new();
+    for (child, &route) in routes.iter().enumerate() {
+        taken.extend(Arrivals::count(&mut slots, route, elided).map(|(slot, before)| (child, slot, before)));
     }
-    let mut lists = vec![Arrivals::default(); elided.len()];
-    let mut arrived = Vec::new();
-    for (child, route) in routes.iter().enumerate() {
-        match *route {
+    taken.into_iter().filter_map(|(child, slot, before)| before.item(slots[slot.index()].holes > 0).map(|item| (child, slot, item))).collect()
+}
+
+/// What a slot took of its node's children before one of them: how many it
+/// numbered, how many of those are the holes of an elided list, and whether
+/// the last was an item, so that the next is not its segment's first.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct Arrivals {
+    taken: u32,
+    holes: u32,
+    after_item: bool,
+}
+
+impl Arrivals {
+    /// Counts the child `route` sends to one of `slots`, in the order the
+    /// children come, `elided` saying by each slot's number whether it is an
+    /// elided list. Answers the slot that stores the child and what that
+    /// took before it; none for a child no slot stores.
+    pub(crate) fn count(slots: &mut [Self], route: Route, elided: &[bool]) -> Option<(crate::types::SlotId, Self)> {
+        match route {
             Route::Slot { slot, .. } => {
-                let list = &mut lists[slot.index()];
-                arrived.push((child, slot, list.taken, list.holes, !list.after_item));
-                list.taken += 1;
-                list.after_item = true;
+                let list = &mut slots[slot.index()];
+                let before = *list;
+                *list = Self { taken: before.taken + 1, after_item: true, ..before };
+                Some((slot, before))
             }
             Route::Separator { slot, tagged: true } if elided[slot.index()] => {
-                let list = &mut lists[slot.index()];
-                list.taken += 1;
-                list.holes += 1;
-                list.after_item = false;
+                let list = &mut slots[slot.index()];
+                *list = Self { taken: list.taken + 1, holes: list.holes + 1, after_item: false };
+                None
             }
-            _ => {}
+            _ => None,
         }
     }
-    arrived
-        .into_iter()
-        .filter_map(|(child, slot, arrival, segment, first)| match lists[slot.index()].holes {
-            0 => Some((child, slot, ItemIndex(arrival))),
-            _ => first.then_some((child, slot, ItemIndex(segment))),
-        })
-        .collect()
+
+    /// The item of the child its slot took after these, `holed` saying
+    /// whether the list has a hole anywhere (`slot_items`).
+    pub(crate) fn item(self, holed: bool) -> Option<ItemIndex> {
+        if holed {
+            (!self.after_item).then_some(ItemIndex(self.holes))
+        } else {
+            Some(ItemIndex(self.taken))
+        }
+    }
 }
 
 /// Each child's item in its slot (`slot_items`), by its place among
@@ -1279,16 +1309,16 @@ pub fn unit_items(routes: &[Route], elided: &[bool]) -> Vec<Option<ItemIndex>> {
 /// sides of its set flags' keywords (`flags_of`).
 #[must_use]
 pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx: &ReadCtx<'_>) -> Vec<crate::layout::UnitSides<T>> {
-    unit_items(&routed.routes, routed.elided)
+    unit_items(&routed.routes, routed.slots.elided)
         .into_iter()
         .enumerate()
         .filter_map(|(at, item)| {
             let (Route::Slot { slot, scalar: true }, Some(item)) = (routed.routes[at], item) else { return None };
             let item = ctx.names.and_then(|names| names.name(routed.children[at].index)).and_then(crate::types::NodeId::site).map_or(item, |[_, item]| ItemIndex(item));
             let trivia = ctx.unit_sides(routed.children[at].index, Depth::ONE)?;
-            Some(crate::layout::UnitSides { slot: routed.keys[slot.index()].to_owned(), item, trivia })
+            Some(crate::layout::UnitSides { slot: routed.slots.keys[slot.index()].to_owned(), item, trivia })
         })
-        .chain(flags_of(&routed.routes, &routed.children, routed.keys, routed.presences, ctx))
+        .chain(flags_of(&routed.routes, &routed.children, routed.slots.keys, routed.slots.presences, ctx))
         .collect()
 }
 
@@ -1340,8 +1370,8 @@ pub fn flags_of<T: crate::trivia::FromTriviaText + 'static>(
 /// there: the child `units_of` reads by that key and item.
 #[must_use]
 pub fn unit_child(routed: &Routed, key: &str, item: ItemIndex) -> Option<NodeIndex> {
-    unit_items(&routed.routes, routed.elided).into_iter().enumerate().find_map(|(at, found)| match (routed.routes[at], found) {
-        (Route::Slot { slot, scalar: true }, Some(found)) if found == item && routed.keys[slot.index()] == key => Some(routed.children[at].index),
+    unit_items(&routed.routes, routed.slots.elided).into_iter().enumerate().find_map(|(at, found)| match (routed.routes[at], found) {
+        (Route::Slot { slot, scalar: true }, Some(found)) if found == item && routed.slots.keys[slot.index()] == key => Some(routed.children[at].index),
         _ => None,
     })
 }
@@ -2039,7 +2069,7 @@ mod tests {
 
     impl SideLookup for OneOfEach {
         fn side(&self, _: NodeIndex, side: TriviaSide, edge_changed: bool) -> Box<dyn std::any::Any> {
-            let text = |text: &str| TriviaEntry::new(SlotValue::Node(crate::trivia::TriviaText { kind: KindId(7), text: text.into(), span: None, before: None, after: None }));
+            let text = |text: &str| TriviaEntry::new(SlotValue::Node(crate::trivia::TriviaText { kind: KindId(7), text: text.into(), span: None, before: None, after: None, facts: None }));
             let entries: Vec<SideEntry<crate::trivia::TriviaText>> = match side {
                 TriviaSide::Leading if !edge_changed => vec![
                     SideEntry::Source { entry: TriviaEntry::new(SlotValue::Coord(NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(3), crate::types::NodeIndex(4), Span { start: 4, end: 8 }))), kind: KindId(7), span: Span { start: 4, end: 8 } },
@@ -2058,7 +2088,7 @@ mod tests {
 
     impl SideLookup for EdgeRun {
         fn side(&self, _: NodeIndex, side: TriviaSide, _: bool) -> Box<dyn std::any::Any> {
-            let text = |text: &str| TriviaEntry::new(SlotValue::Node(crate::trivia::TriviaText { kind: KindId(7), text: text.into(), span: None, before: None, after: None }));
+            let text = |text: &str| TriviaEntry::new(SlotValue::Node(crate::trivia::TriviaText { kind: KindId(7), text: text.into(), span: None, before: None, after: None, facts: None }));
             let entries: Vec<SideEntry<crate::trivia::TriviaText>> = match side {
                 TriviaSide::Leading => vec![SideEntry::Layout(text(" ")), SideEntry::Written(text("// w"))],
                 _ => Vec::new(),
@@ -2094,9 +2124,9 @@ mod tests {
         let leading = ctx.layout::<crate::trivia::TriviaText>(NodeIndex(3), at, false).trivia.and_then(|trivia| trivia.leading).expect("a seated leading side");
         let texts: Vec<_> = leading.into_iter().map(|entry| entry.value().and_then(SlotValue::node).cloned().expect("a snapshot entry is text")).collect();
         assert_eq!(texts, [
-            crate::trivia::TriviaText { kind: KindId(7), text: "// x".into(), span: Some(PointSpan { start: Point { row: 0, column: 2 }, end: Point { row: 0, column: 6 } }), before: None, after: None },
-            crate::trivia::TriviaText { kind: KindId(7), text: "\n".into(), span: None, before: None, after: None },
-            crate::trivia::TriviaText { kind: KindId(7), text: "// w".into(), span: None, before: None, after: None },
+            crate::trivia::TriviaText { kind: KindId(7), text: "// x".into(), span: Some(PointSpan { start: Point { row: 0, column: 2 }, end: Point { row: 0, column: 6 } }), before: None, after: None, facts: None },
+            crate::trivia::TriviaText { kind: KindId(7), text: "\n".into(), span: None, before: None, after: None, facts: None },
+            crate::trivia::TriviaText { kind: KindId(7), text: "// w".into(), span: None, before: None, after: None, facts: None },
         ]);
     }
 

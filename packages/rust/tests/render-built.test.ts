@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { addressOf, cellFormatOf, nativeEngineOf } from '@sittir/common/engine';
-import { snapshotOf, treeOf, writeTrivia } from '@sittir/common/utils';
+import { recordOf, snapshotOf, treeOf, writeTrivia } from '@sittir/common/utils';
 import { sideEntryOf } from '../../common/src/built-arena.ts';
 import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
 import { coordinateIndex, coordinateOf, keyName, sitedLeaf } from '../../common/src/node-data.ts';
@@ -59,7 +59,7 @@ function arenaEngine() {
 		},
 		arenaWords,
 		readEntryText: (entry: number) => native.readEntryText!(entry),
-		arenaRender: (address: number) => arenaRender(native.handle, address, false, false),
+		arenaRender: (address: number) => arenaRender(native.handle, address, false, false, undefined, undefined),
 		renderBuiltLeaf: (kind: number, text: number) => renderBuiltLeaf(native.handle, kind, text, null, false, false),
 		dispose: () => native.dispose()
 	};
@@ -142,7 +142,9 @@ describe('a built arena rendered natively', () => {
 		const [owner, renderer] = [await recordEngine(), await recordEngine()];
 		const b = owner.build;
 		const noted = b.expressionStatement(b.identifier('x'));
-		noted.$trivia.leading(b.blockComment(b.blockCommentRegular(' owner ')));
+		noted.$update((draft) => {
+			draft.$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(' owner '))] });
+		});
 		expect(renderer.render(noted).toString()).toBe('/* owner */ x;');
 		owner.dispose();
 		expect(() => renderer.render(noted).toString()).toThrow(/the arena that built a side's record was released/);
@@ -193,7 +195,9 @@ describe('a built arena rendered natively', () => {
 		const noted = (engine: Awaited<ReturnType<typeof make>>, name: string, note: string) => {
 			const b = engine.build;
 			const statement = b.expressionStatement(b.identifier(name));
-			statement.$trivia.leading(b.blockComment(b.blockCommentRegular(note)));
+			statement.$update((draft) => {
+				draft.$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(note))] });
+			});
 			return statement;
 		};
 		const [owner, renderer] = [await make(), await make()];
@@ -205,18 +209,22 @@ describe('a built arena rendered natively', () => {
 
 	describe('a built record in a side of a node its own engine holds', () => {
 		type Engine = Awaited<ReturnType<typeof recordEngine>>;
-		type Statement = { $trivia: { trailing(...items: unknown[]): readonly unknown[] } };
+		type Statement = { $trivia: { trailing(): readonly unknown[]; with(sides: object): unknown }; $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void };
 		const statementOf = (engine: Engine) => {
 			const parsed = engine.parse('fn f() {\n    g();\n}\n');
-			return { parsed, statement: (parsed.statements()[0] as unknown as { body(): { statements(): readonly Statement[] } }).body().statements()[0]! };
+			return { parsed, statement: () => (parsed.statements()[0] as unknown as { body(): { statements(): readonly Statement[] } }).body().statements()[0]! };
 		};
 		const holders = async (make: () => Promise<Engine>) => {
 			const engine = await make();
 			const { parsed, statement } = statementOf(engine);
 			const built = engine.build.expressionStatement(engine.build.identifier('x'));
 			const comment = engine.build.blockComment(engine.build.blockCommentRegular(' c '));
-			statement.$trivia.trailing(comment);
-			built.$trivia.trailing(comment);
+			statement().$update((draft) => {
+				draft.$trivia.with({ trailing: [comment] });
+			});
+			built.$update((draft) => {
+				draft.$trivia.with({ trailing: [comment] });
+			});
 			return { engine, parsed, statement, built, comment };
 		};
 		const rendered = async (make: () => Promise<Engine>) => {
@@ -230,26 +238,27 @@ describe('a built arena rendered natively', () => {
 			expect(await rendered(recordEngine)).toEqual(objects);
 		});
 
-		it("reads back as its builder's node", async () => {
+		it("reads back as its builder's node where it was put first, and as a copy of it where it was put next", async () => {
 			const { statement, built, comment } = await holders(recordEngine);
-			expectGiven(statement.$trivia.trailing()[0]!, comment);
-			expectGiven(built.$trivia.trailing()[0]!, comment);
+			expectGiven(statement().$trivia.trailing()[0]!, comment);
+			const copied = built.$trivia.trailing()[0] as typeof comment;
+			expect([copied.$type, String(copied), recordOf(copied) === recordOf(comment)]).toEqual([comment.$type, String(comment), false]);
 		});
 
 		it("refuses by name another engine's record, in a parsed and a built holder", async () => {
 			const [builder, holder] = [await recordEngine(), await recordEngine()];
 			const comment = builder.build.blockComment(builder.build.blockCommentRegular(' c '));
 			const refusal = "cannot write another engine's record into a side: a side holds only its holder's engine's records";
-			expect(() => holder.build.expressionStatement(holder.build.identifier('x')).$trivia.trailing(comment)).toThrow(refusal);
-			expect(() => statementOf(holder).statement.$trivia.trailing(comment)).toThrow(refusal);
+			expect(() => holder.build.expressionStatement(holder.build.identifier('x')).$trivia.with({ trailing: [comment] })).toThrow(refusal);
+			expect(() => statementOf(holder).statement().$trivia.with({ trailing: [comment] })).toThrow(refusal);
 		});
 
 		it('refuses in a side of an object node, whose engine keeps no arena', async () => {
 			const comment = (await recordEngine()).build.blockComment(' c ');
 			const objects = await rust.createEngine({ nodeStorage: 'object' });
 			const statement = objects.build.expressionStatement(objects.build.identifier('x'));
-			expect(() => statement.$trivia.trailing(comment)).toThrow("a side names an arena's record, and its engine keeps no arena");
-			expect(() => statementOf(objects).statement.$trivia.trailing(comment)).toThrow("a side names an arena's record, and its engine keeps no arena");
+			expect(() => statement.$trivia.with({ trailing: [comment] })).toThrow("a side names an arena's record, and its engine keeps no arena");
+			expect(() => statementOf(objects).statement().$trivia.with({ trailing: [comment] })).toThrow("a side names an arena's record, and its engine keeps no arena");
 		});
 
 		it('names a parsed leaf by its holder and the cell that holds it', async () => {
@@ -270,19 +279,21 @@ describe('a built arena rendered natively', () => {
 			const block = (engine.parse('fn f() {\n    ;\n    x();\n}\n').statements()[0] as unknown as { body(): object }).body();
 			const tree = treeOf(block)!;
 			const holder = (block as { readonly $at: number }).$at;
+			const read = tree.arena!.readOfView(block);
 			const key = (site: readonly [number, number]): number => coordinateIndex({ $node: holder, $site: site, $span: { start: 0, end: 0 }, $type: 0 } as never, tree.arena!.format.nodeId);
 			const sites = Array.from({ length: 16 }, (_, word) => [word + 1, 0] as const);
 			const comments = sites.map(() => engine.build.blockComment(engine.build.blockCommentRegular(' c ')));
 			const unit = sites.findIndex((site, n) => {
 				try {
-					tree.writeTriviaSide!(key(site), 'leading', [writtenEntry(comments[n]!)]);
+					tree.writeTriviaSide!(key(site), read, 'leading', [writtenEntry(comments[n]!)]);
 				} catch {
 					return false;
 				}
-				return (tree.unitSides!(holder) as readonly unknown[]).length > 0 || (tree.writeTriviaSide!(key(site), 'leading', []), false);
+				return (tree.unitSides!(holder, block) as readonly unknown[]).length > 0 || (tree.writeTriviaSide!(key(site), read, 'leading', []), false);
 			});
 			expect(unit).not.toBe(-1);
-			expect((tree.unitSides!(holder) as readonly { leading: readonly unknown[] }[])[0]!.leading).toEqual([comments[unit]]);
+			const [entry, ...rest] = (tree.unitSides!(holder, block) as readonly { leading: readonly { $equals(other: unknown): boolean }[] }[])[0]!.leading;
+			expect([rest.length, entry?.$equals(comments[unit])]).toEqual([0, true]);
 			expect(JSON.stringify(snapshotOf(block))).toContain('" c "');
 		});
 	});

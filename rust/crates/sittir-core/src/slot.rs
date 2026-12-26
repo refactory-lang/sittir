@@ -232,6 +232,14 @@ impl<'c> NodeIdOrCoordinate<'c> {
         }
     }
 
+    /// The kind a coordinate says its node was read as; none for a node named by its id.
+    pub(crate) fn own_kind(self) -> Option<crate::types::KindId> {
+        match self {
+            Self::NodeId { .. } => None,
+            Self::Coordinate(coord) => coord.kind,
+        }
+    }
+
     /// The node's bytes, where `sources` holds it.
     #[must_use]
     pub fn span(self, sources: &dyn SourceTable) -> Option<Span> {
@@ -246,7 +254,7 @@ impl<'c> NodeIdOrCoordinate<'c> {
     pub fn stamp(self, sources: &dyn SourceTable) -> Option<crate::types::KindId> {
         match self {
             Self::NodeId { .. } => sources.stamp_of(self),
-            Self::Coordinate(coord) => coord.kind,
+            Self::Coordinate(_) => self.own_kind(),
         }
     }
 
@@ -274,11 +282,19 @@ impl<'c> NodeIdOrCoordinate<'c> {
 
     /// The bytes this names, or why the table cannot give them.
     pub fn resolve(self, sources: &dyn SourceTable) -> Result<&[u8], CoordinateError> {
+        let (source, span) = self.located(sources)?;
+        Ok(&source[span.range()])
+    }
+
+    /// The source this names bytes of, and the span they stand at, whole
+    /// characters of it, or why the table cannot give them.
+    pub(crate) fn located(self, sources: &dyn SourceTable) -> Result<(&[u8], Span), CoordinateError> {
         let source = sources.source_of(self).ok_or_else(|| self.unknown())?;
         let span = self.span(sources).ok_or_else(|| self.unknown())?;
-        crate::utf8::span(source, span.range()).ok_or_else(|| {
-            self.refusal(format!("span {}..{} is not a character range of its source of {} bytes", span.start, span.end, source.len()))
-        })
+        if crate::utf8::span(source, span.range()).is_none() {
+            return Err(self.refusal(format!("span {}..{} is not a character range of its source of {} bytes", span.start, span.end, source.len())));
+        }
+        Ok((source, span))
     }
 
     /// Write this node's bytes between its kind's edge seams and what the

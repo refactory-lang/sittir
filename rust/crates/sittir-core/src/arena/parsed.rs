@@ -27,7 +27,7 @@ pub struct BackerParity {
 /// its children, their parents and its edges, and, for a node with a
 /// record, whether each leaf and unit cell of it names one of its rows
 /// (`cells_name_rows`). A node of the tree the records answer no node for
-/// differs.
+/// differs, but for one its holder writes itself (`AlignedKids::fixed`).
 ///
 /// # Errors
 ///
@@ -50,15 +50,16 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
         }
         let top = row == NodeIndex::ROOT;
         let aligned = aligned_kids(parsed.grammar(), &mut runs, run, nodes, row);
-        let placed: Vec<NodeIndex> = aligned.held.iter().map(|(met, _)| met.index).filter(|&index| !crate::nodes::Nodes::is_unit(&mut runs, index)).collect();
+        let spelled: Vec<crate::nodes::Kid> = aligned.held.iter().map(|&(met, _)| met).filter(|kid| kid.width() > 0 && !crate::nodes::Nodes::is_unit(&mut runs, kid.index)).collect();
+        let edge = |child: Option<&crate::nodes::Kid>, side| child.filter(|child| child.span().at_edge(met.span(), side)).map(|child| child.index);
         let same = crate::nodes::Kid { index: kept.index, count: kept.count, start: if top { kept.start } else { met.start }, end: if top { kept.end } else { met.end }, ..met } == kept
             && runs.missing(run) == nodes.missing(row)
             && runs.holds_error(run) == nodes.holds_error(row)
             && runs.depth_move(run, kinds) == Ok(members.between(row, row + kept.count))
             && aligned.apart.is_none()
             && aligned.held.iter().all(|(kid, _)| runs.parent(kid.index) == Some(run))
-            && runs.edge(run, crate::options::Side::Before).map(|kid| kid.index) == placed.first().copied()
-            && runs.edge(run, crate::options::Side::After).map(|kid| kid.index) == placed.last().copied()
+            && runs.spelled_edge(&met, crate::options::Side::Before).map(|kid| kid.index) == edge(spelled.first(), crate::options::Side::Before)
+            && runs.spelled_edge(&met, crate::options::Side::After).map(|kid| kid.index) == edge(spelled.last(), crate::options::Side::After)
             && match runs.site(run) {
                 Some(super::NodeSite::Record(at)) => cells_name_rows::<N>(&mut runs, built, at).map_err(|refusal| refusal.to_string())?,
                 _ => true,
@@ -87,8 +88,8 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
 pub struct AlignedKids {
     /// Each child the read holds, as the records list it and as the tree does.
     pub held: Vec<(crate::nodes::Kid, crate::nodes::Kid)>,
-    /// Each child of the tree its holder's template writes, which the
-    /// records don't list.
+    /// Each child of the tree its holder's template writes, and each of an
+    /// `ERROR`, which is its text: the records don't list them.
     pub fixed: Vec<crate::nodes::Kid>,
     /// The first child of either that the other has no place for.
     pub apart: Option<crate::nodes::Kid>,
@@ -99,8 +100,8 @@ pub struct AlignedKids {
 /// unit by its kind and its slot route, as one of its holder's units in any
 /// order, since the records list a holder's units and flags as its render
 /// body writes its slots and the source may write them in another; and a
-/// child the holder routes as a fixed token or a separator as one the
-/// records don't list. A holder read without routing its children, an
+/// child the holder routes as a fixed token or a separator, or that an
+/// `ERROR` holds, as one the records don't list. A holder read without routing its children, an
 /// envelope, holds its content in its slot. A unit either side has and the
 /// other lacks is apart.
 pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut dyn crate::nodes::Nodes<'_>, run: NodeIndex, tree: &mut dyn crate::nodes::Nodes<'_>, row: NodeIndex) -> AlignedKids {
@@ -122,7 +123,7 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
         } else if let Some(at) = unit {
             aligned.held.push((units[at], *kid));
             taken[at] = true;
-        } else if matches!(route(kid), Some(Route::Layout | Route::Separator { .. })) {
+        } else if at.error() || matches!(route(kid), Some(Route::Layout | Route::Separator { .. })) {
             aligned.fixed.push(*kid);
         } else {
             aligned.apart = aligned.apart.or(Some(*kid));
@@ -150,12 +151,12 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
                     Some(row) => Some(runs.row_index(at, row.0)?),
                     None => runs.index_at(super::NodeSite::Leaf(crate::trivia_store::Site { holder: at, word: shape.word, item: crate::types::ItemIndex(item) })),
                 };
-                match (index, super::text_span(arena.text_ref_at(text)?)) {
-                    (Some(index), Some(span)) => {
+                match index {
+                    Some(index) => {
                         let kid = runs.kid(index);
-                        kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
+                        kid.span() == super::side::leaf_span(arena, at, text)? && kid.display == kind && (index == own || runs.parent(index).is_some())
                     }
-                    _ => false,
+                    None => false,
                 }
             }
             Cell::Unit { kind } if kind != KindId::BLANK => match rows.site_index(site)? {
@@ -180,8 +181,8 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
 pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineGrammar>::Trivia>> {
     /// Renders the record `root` names, prepared into a fresh overlay over
     /// the parsed trees' arenas `trees`, the built arena `built` and the
-    /// store of written sides `store`, and answers its text before its line
-    /// endings are spelled.
+    /// store of written sides `store`, and answers its text, its layout
+    /// spelled with the newline of `ctx`'s options.
     ///
     /// # Errors
     ///
@@ -200,8 +201,8 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     fn render_entry(self, root: CellAt, reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<Self::Trivia>, ctx: &RenderContext<'_>, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult;
 
     /// Renders the node a read left that `at` names as a render root, its
-    /// source bytes between its kind's edges, and answers its text before
-    /// its line endings are spelled.
+    /// source bytes between its kind's edges, and answers its text, as
+    /// `render_record` does.
     ///
     /// # Errors
     ///

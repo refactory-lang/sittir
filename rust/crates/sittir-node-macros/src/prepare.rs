@@ -18,7 +18,7 @@ use syn::Ident;
 /// place.
 fn slot_bound(field: &Field<'_>, slot: &SlotAttrs) -> syn::Result<Option<TokenStream>> {
     let ident = field.ident;
-    if slot.cell.is_presence() || slot.capture.is_some() || ident == "verbatim" {
+    if slot.cell.is_presence() || slot.capture.is_some() {
         if slot.seated || slot.defaulted || slot.delimiter || slot.bounded {
             return Err(syn::Error::new_spanned(ident, format!("`{ident}` is a presence or a capture, which prepare neither seats nor defaults")));
         }
@@ -77,7 +77,7 @@ fn record_handle(field: &Field<'_>, trivia: &TokenStream) -> syn::Result<(TokenS
             let (word, before) = (space.slot, space.before);
             setting(quote!(Space { word: #word, before: #before }))
         }
-        Role::Text | Role::Kind => Err(syn::Error::new_spanned(field.ident, "text and the kind shown are no place a prepare writes")),
+        Role::Text | Role::Verbatim | Role::Kind => Err(syn::Error::new_spanned(field.ident, "text and the kind shown are no place a prepare writes")),
     }
 }
 
@@ -103,7 +103,7 @@ pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], record: 
     for field in fields {
         let bound = match &field.role {
             Role::Layout => Some(quote!(::sittir_core::prepare::LayoutTarget<Self::Overlay>)),
-            Role::Text | Role::Kind => None,
+            Role::Text | Role::Verbatim | Role::Kind => None,
             Role::Slot(slot) => slot_bound(field, slot)?,
             Role::Flank(_) | Role::SeparatorKind(_) => Some(setting_bound(field)?),
             Role::Space(space) => {
@@ -200,13 +200,13 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_items")]
-                #[slot(field = field::ITEMS, word = 2, run, seated)]
+                #[slot(number = 0, field = field::ITEMS, word = 2, run, seated)]
                 pub items: Vec<SlotValue<ItemNode>>,
                 #[wire(key = "_terminator")]
-                #[slot(field = field::TERMINATOR, word = 3, defaulted)]
+                #[slot(number = 1, field = field::TERMINATOR, word = 3, defaulted)]
                 pub terminator: Option<SlotValue<Terminator>>,
                 #[wire(key = "_open")]
-                #[slot(word = 4, bit = 0)]
+                #[slot(number = 2, word = 4, bit = 0)]
                 pub open: bool,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
@@ -285,7 +285,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_name")]
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub name: SlotValue<NameNode>,
                 #[wire(key = "_name_separator_space")]
                 #[space(slot = 2, side = after, site = options::SITE_X)]
@@ -304,7 +304,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_items")]
-                #[slot(word = 2, run, defaulted)]
+                #[slot(number = 0, word = 2, run, defaulted)]
                 pub items: Vec<SlotValue<ItemNode>>,
             }
         });
@@ -316,7 +316,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_items")]
-                #[slot(field = field::ITEMS)]
+                #[slot(number = 0, field = field::ITEMS)]
                 pub items: Vec<SlotValue<ItemNode>>,
             }
         });

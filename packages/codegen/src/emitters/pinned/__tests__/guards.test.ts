@@ -46,7 +46,7 @@ const input: IsEmitInput = {
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module through the pinned builders', () => {
 	it('writes the membership tables, the guard interface and the runtime guards', async () => {
 		const text = await written(input);
-		expect(text).toContain("import { storedSlotRead } from '@sittir/common/language';");
+		expect(text).toContain("import { slotHolds } from '@sittir/common/language';");
 		expect(text).toContain("import type { NarrowTo } from '@sittir/types';");
 		expect(text).toMatch(/\[459\]:\s*\|?\s*TSKindId\.Alpha\s*\|\s*TSKindId\.Beta;/);
 		expect(text).toContain("'constructor'");
@@ -89,7 +89,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the guards module through the 
 		const text = await written(empty);
 		expect(text).toContain('export function isMember(kind: number, type: number): boolean');
 		expect(text).toContain('export function guardsWith(test: KindTest): IsGuards');
-		expect(text).not.toContain('storedSlotRead');
+		expect(text).not.toContain('slotHolds');
 		expect(text).not.toContain('NarrowTo');
 		expect(text).not.toContain('function _vg');
 		expect(text).not.toContain('function _at');

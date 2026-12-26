@@ -8191,8 +8191,15 @@
 	],
 	"string_literal": [
 		{
+			"kind": "seam",
+			"field": "string_literal_before"
+		},
+		{
 			"kind": "text",
 			"text": "\""
+		},
+		{
+			"kind": "adjacent"
 		},
 		{
 			"kind": "slot",
@@ -8215,6 +8222,10 @@
 					]
 				}
 			]
+		},
+		{
+			"kind": "seam",
+			"field": "string_literal_after"
 		}
 	],
 	"struct_declaration": [

@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import type { BuilderNamespaceItem, FunctionItem, ImportItem, ImportSpecifierInput, InterfaceItem, KindNameReaderItem, ModuleImport, TextBlockItem, LookupTableItem, NamespaceItem, NamespaceMember, SignatureInput, SignatureParameter, TypeAliasItem, TypeParameter, TypesItem } from './inputs/types.ts';
 import { kindRefType } from './kind-discriminant.ts';
-import { printPropertyName, printTypeExpression } from './type-expression.ts';
+import { printPropertyName, printSignatures, printTypeExpression } from './type-expression.ts';
 import { printValueExpression } from './value-expression.ts';
 import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE, LOOSE_PARAM } from './overlays/module.ts';
 import { readsLooseParam } from './type-references.ts';
@@ -44,8 +44,9 @@ function printMembers(members: readonly PropertySignature[], depth: number): str
 	const pad = '  '.repeat(depth);
 	return members
 		.map((member) => {
+			if (member.type.kind !== 'objectType' || member.type.members.length === 0 || member.write !== undefined) return printSignatures(member).map((line) => `${pad}${line};\n`).join('');
 			const head = `${pad}${member.readonly === true ? 'readonly ' : ''}${printPropertyName(member.name)}${member.optional === true ? '?' : ''}: `;
-			return member.type.kind === 'objectType' && member.type.members.length > 0 ? `${head}{\n${printMembers(member.type.members, depth + 1)}${pad}};\n` : `${head}${printTypeExpression(member.type)};\n`;
+			return `${head}{\n${printMembers(member.type.members, depth + 1)}${pad}};\n`;
 		})
 		.join('');
 }

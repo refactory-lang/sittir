@@ -14,6 +14,7 @@ import type { FixedTextKindId, TypeKeyOf, NamespaceMap, PythonNode, PythonTypeMa
 import type { IndentChar, Options } from './options.js';
 import { querySlots, structure, triviaFacts } from './utils.js';
 import { coerceToComment } from './factories/coerce.js';
+import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ModuleRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ModuleTree } from './wrap.js';
@@ -53,6 +54,9 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
+	draftBuilders: () => import('./factories/draft.js'),
+	setters: () => import('./factories/setters.js'),
+	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
 	rootKinds: Object.freeze([133]),
 	querySlots,
@@ -62,6 +66,7 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 	createNative: (options) => nativeLanguageEngine<PythonAPI, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as ModuleRoot & ParsedRoot, tree as TreeHandle),
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
+	view: viewNode,
 	portableModules: Object.freeze({
 		build: () => import('./portable/build.js').then((m) => m.portableBuild),
 		project: () => import('./portable/project.js').then((m) => m.project)

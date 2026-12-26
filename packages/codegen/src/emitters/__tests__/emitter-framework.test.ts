@@ -100,14 +100,14 @@ describe('loop-driven emitters', () => {
 	it('emitAll routes group nodes through the wrap emitter', () => {
 		const { wrap } = emitAll({ grammar: 'synth', joins: NO_JOINS, ...withGeneratedIdTables((kindEntries) => makeHiddenHelperNodeMap(kindEntries))});
 
-		expect(wrap).toContain('export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle): T.AssignmentEq.Parsed {');
-		expect(wrap).toContain('[TSKindId.AssignmentEq]: (d, t) => wrapAssignmentEq(d as unknown as T.AssignmentEq, t),');
+		expect(wrap).toContain('function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {');
+		expect(wrap).toMatch(/\/\* AssignmentEq \*\/:\s+return viewAssignmentEq\(data, tree\);/);
 	});
 
-	it('emitAll emits no wrap for a supertype node', () => {
+	it('emitAll emits no view for a supertype node', () => {
 		const { wrap } = emitAll({ grammar: 'synth', joins: NO_JOINS, ...withGeneratedIdTables((kindEntries) => makeHiddenSupertypeNodeMap(kindEntries))});
 
-		expect(wrap).not.toContain('wrapExportStatementDefault');
+		expect(wrap).not.toContain('viewExportStatementDefault');
 		expect(wrap).not.toContain("'_export_statement_default'");
 	});
 });

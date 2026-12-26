@@ -13,11 +13,12 @@
 //! `NAVIGATION_PARITY_RECORD=1` rewrites the committed digests, which only a
 //! change of the fixtures or of what a reader is meant to answer may do.
 //!
-//! Each node's field is its parent cell's slot's, and its named flag follows
-//! from the slot and its kind; a node for which they do not is listed in
-//! `navigation_parity.exceptions.txt`, a fact the cells cannot state. A slot
-//! holding a leaf whose node the reader does not find from the cell's site
-//! (`site::node_site`, `RunNodes::index_at`) is listed as a lost lookup, never skipped,
+//! Each node's field is its parent cell's slot's, a record or leaf is named,
+//! and a unit's named flag follows from its slot and its kind; a node for
+//! which they do not is listed in `navigation_parity.exceptions.txt`, a fact
+//! the cells cannot state. A slot holding a leaf whose node the reader does
+//! not find from the cell's site (`site::node_site`, `RunNodes::index_at`)
+//! is listed as a lost lookup, never skipped,
 //! and each line names its source and its place in that source's walk, so a
 //! second occurrence of one mismatch is a line of its own. The audit also
 //! records how many holders it visited in each source, so a change that
@@ -134,7 +135,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
             }
             let _ = writeln!(edges, "{at} spelled end {:?}", seating.spelled_end_kind(place).map(kind_text::<G>));
             let _ = writeln!(depths, "{at} {}", seating.depth_move(place));
-            let _ = writeln!(lines, "{at} {:?}", seating.line_starts_inside_tokens(place));
+            let _ = writeln!(lines, "{at} {:?}", seating.byte_facts(place).map_or_else(Vec::new, |facts| facts.lines(kid.span())));
         }
         let layouts: Vec<String> = records
             .slot_layouts(kid.index)
@@ -209,10 +210,11 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
     SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
-/// Each child a record's cells name, with the slot's field and whether the
-/// slot shows the child's kind as named, beside the field and named flag the
-/// reader answers for that child: a record's, found by its address, and a
-/// leaf's or unit's, found from its cell's site (`site::node_site`).
+/// Each child a record's cells name, with the slot's field and whether it
+/// is named, a record or leaf always and a unit where the slot shows its
+/// kind as named, beside the field and named flag the reader answers for
+/// that child: a record's, found by its address, and a leaf's or unit's,
+/// found from its cell's site (`site::node_site`).
 fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, language: &Language, arena: &dyn ArenaRead, root: Address, records: &Records<'_, G>) -> (Vec<String>, usize) {
     let named = G::named_kind;
     let mut runs = match records.nodes() {
@@ -230,8 +232,8 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
         let own = side_of(arena, holder).at_site;
         for &cell in shape.cells {
             for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
-                let index = match Cell::decode(value, arena).expect("a cell") {
-                    Cell::Child { at, .. } => runs.index_of(at).ok(),
+                let (index, unit) = match Cell::decode(value, arena).expect("a cell") {
+                    Cell::Child { at, .. } => (runs.index_of(at).ok(), false),
                     held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if own != Some(CellSite { word: cell.word, item }) => {
                         let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item), &mut sites) {
                             Ok(NodeSite::Unit(_)) | Err(_) => None,
@@ -240,14 +242,14 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                         if index.is_none() && matches!(held, Cell::Leaf { .. }) {
                             found.push(format!("{name}: a {}: its slot {} holds a leaf at item {item} and the reader finds no node at its site (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key));
                         }
-                        index
+                        (index, matches!(held, Cell::Unit { .. }))
                     }
-                    _ => None,
+                    _ => (None, false),
                 };
                 let Some(index) = index else { continue };
                 let kid = runs.kid(index);
                 let stamped = kid.display;
-                let expected_named = named(stamped) || (cell.listed)(stamped, named);
+                let expected_named = !unit || named(stamped) || (cell.listed)(stamped, named);
                 if kid.field != cell.field || kid.named != expected_named {
                     found.push(format!(
                         "{name}: {} in a {}: the node says field={} named={}, its slot {} says field={} named={}",

@@ -40,9 +40,11 @@ function callsOf(node: Node): Call[] {
 		const members = node[facet];
 		if (members === undefined || members === null) continue;
 		for (const key of functionKeys(members)) {
-			if (facet === '$trivia') {
+			if (key === 'with' && facet === '$trivia') {
+				calls.push({ member: '$trivia.with(sides)', run: (stale) => stale.$trivia.with({ leading: [COMMENT] }) });
+			} else if (facet === '$trivia') {
 				calls.push({ member: `$trivia.${key}()`, run: (stale) => stale.$trivia[key]() });
-				calls.push({ member: `$trivia.${key}(text)`, run: (stale) => stale.$trivia[key](COMMENT) });
+				calls.push({ member: `$update(${key})`, run: (stale) => stale.$update((draft: Node) => void draft.$trivia.with({ [key]: [COMMENT] })) });
 			} else {
 				const value: unknown = node[key]?.();
 				const args = Array.isArray(value) ? value : [value];
@@ -160,8 +162,8 @@ function census(shapes: Partial<Shapes>, other: Node): Record<string, string[]> 
 	for (const [shape, stale] of Object.entries(shapes) as [string, Node][]) {
 		const calls = CALLS.get(stale)!;
 		const surveyed = calls.map(({ member }) => member);
-		expect(surveyed).toEqual(expect.arrayContaining(['$render', '$trivia.leading()', '$trivia.leading(text)']));
-		if (shape.endsWith('with an inner site')) expect(surveyed).toEqual(expect.arrayContaining(['$trivia.inner()', '$trivia.inner(text)']));
+		expect(surveyed).toEqual(expect.arrayContaining(['$render', '$trivia.leading()', '$update(leading)']));
+		if (shape.endsWith('with an inner site')) expect(surveyed).toEqual(expect.arrayContaining(['$trivia.inner()', '$trivia.with(sides)', '$update(inner)']));
 		out[shape] = unrefused(stale, calls, other);
 	}
 	return out;

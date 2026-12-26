@@ -13,17 +13,17 @@ use crate::trivia_store::TriviaStore;
 use crate::types::{KindId, NodeIndex};
 
 impl<G: RecordGrammar> Engine<G> {
-    /// The bytes of the unit `name` names, a site of a record a read left,
-    /// in that read's source (`unit_span`).
+    /// The bytes of the unit `name` names, a site of a record the read
+    /// `read` left, in that read's source (`unit_span`).
     ///
     /// # Errors
     ///
-    /// `ArenaError::Malformed` for a name whose record is address 0, names
-    /// no source or no node of its read, and what finding the unit's bytes
-    /// refuses.
-    pub fn read_unit_span(&self, name: crate::types::NodeId) -> Result<crate::types::Span, ArenaError> {
+    /// What `read_named` refuses, `ArenaError::Malformed` for a name whose
+    /// record is address 0, lies outside the read or names no node of it,
+    /// and what finding the unit's bytes refuses.
+    pub fn read_unit_span(&self, read: crate::arena::ReadIdentity, name: crate::types::NodeId) -> Result<crate::types::Span, ArenaError> {
         let record = Address(name.address()).record()?;
-        self.read_named(crate::types::NodeId::record(record.0), |tree, index| {
+        self.read_named(read, crate::types::NodeId::record(record.0), |tree, index| {
             use crate::nodes::Nodes as _;
             let holder = tree.nodes().kid(index);
             self.unit_span(crate::engine::Backing::source(tree).as_bytes(), holder, name)
@@ -49,7 +49,7 @@ impl<G: RecordGrammar> Engine<G> {
         let malformed = |what| ArenaError::Malformed { what, word: name.address() };
         let kind = self.written().built().readable()?.header_kind(Address(name.address()))?;
         let (key, item) = G::slot_key(kind, word, item).ok_or(malformed("unit slot word"))?;
-        let Some(crate::read::Router::Children(_, _, routes)) = self.grammar().router(holder.grammar, holder.display) else { return Err(malformed("unit holder routes")) };
+        let Some(crate::read::Router::Children(_, _, routes, _)) = self.grammar().router(holder.grammar, holder.display) else { return Err(malformed("unit holder routes")) };
         let mut parser = crate::tree_sitter::Parser::new();
         self.grammar().configure_parser(&mut parser).map_err(|_| malformed("unit parser"))?;
         let tree = parser.parse(source, None).ok_or(malformed("unit parse"))?;
@@ -64,54 +64,74 @@ impl<G: RecordGrammar> Engine<G> {
             .children
             .iter()
             .zip(&routed.routes)
-            .filter(|&(_, route)| matches!(route, crate::read::Route::Slot { slot, .. } if routed.keys.get(slot.index()) == Some(&key)))
+            .filter(|&(_, route)| matches!(route, crate::read::Route::Slot { slot, .. } if routed.slots.keys.get(slot.index()) == Some(&key)))
             .nth(item as usize)
             .map(|(child, _)| child.span())
             .ok_or(malformed("unit site item"))
     }
 
-    /// What `f` answers of the node a read left a record of at `at`: the
-    /// tree over its source's records, made for this call, and the id the
-    /// call gives the node. `None` for an address no read wrote.
+    /// What `f` answers of the node the read `read` left a record of at
+    /// `at`, as `read_named` answers it.
     ///
     /// # Errors
     ///
-    /// What making the tree refuses.
-    pub fn read_node<R>(&self, at: Address, f: impl FnOnce(&crate::engine::Records<'_, G>, NodeIndex) -> R) -> Result<Option<R>, ArenaError> {
-        self.read_named(crate::types::NodeId::record(at.0), f)
+    /// What `read_named` refuses.
+    pub fn read_node<R>(&self, read: crate::arena::ReadIdentity, at: Address, f: impl FnOnce(&crate::engine::Records<'_, G>, NodeIndex) -> R) -> Result<Option<R>, ArenaError> {
+        self.read_named(read, crate::types::NodeId::record(at.0), f)
     }
 
-    /// What `f` answers of the node a read left that `name` names: the tree
-    /// over its source's records, made for this call, and the id the call
-    /// gives the node. `None` for a name whose record no read wrote.
+    /// What `f` answers of the node `name` names in the read `read`, which
+    /// its caller supplies and the name never gives: the tree over the
+    /// read's records, made for this call, and the id the call gives the
+    /// node. `None` for a name whose record the read did not write.
     ///
     /// # Errors
     ///
-    /// What making the tree refuses, and `ArenaError::Malformed` for a name
-    /// its source's records hold no node of.
-    pub fn read_named<R>(&self, name: crate::types::NodeId, f: impl FnOnce(&crate::engine::Records<'_, G>, NodeIndex) -> R) -> Result<Option<R>, ArenaError> {
+    /// `ArenaError::Released` for a read released, or whose directory's
+    /// chunk was freed or handed out again; what making the tree refuses;
+    /// `ArenaError::Malformed` for a name its read's records hold no node of.
+    pub fn read_named<R>(&self, read: crate::arena::ReadIdentity, name: crate::types::NodeId, f: impl FnOnce(&crate::engine::Records<'_, G>, NodeIndex) -> R) -> Result<Option<R>, ArenaError> {
+        let built = self.written().built();
+        built.readable()?;
+        let record = Address(name.address());
+        let Some(tree) = crate::engine::Records::in_read(self, &built, read, record)? else { return Ok(None) };
+        let index = tree.index_named(name).ok_or(ArenaError::Malformed { what: "node name", word: record.0 })?;
+        Ok(Some(f(&tree, index)))
+    }
+
+    /// The read the record `name` names says it was left by, for a caller
+    /// that holds no read to supply: one whose view reaches its owner only
+    /// through a route. `None` for a name whose record lies in no chunk a
+    /// read wrote.
+    ///
+    /// # Errors
+    ///
+    /// What reading the record's side record refuses.
+    pub fn read_holding(&self, name: crate::types::NodeId) -> Result<Option<crate::arena::ReadIdentity>, ArenaError> {
         let built = self.written().built();
         built.readable()?;
         let record = Address(name.address());
         if !built.read_record(record) {
             return Ok(None);
         }
-        let tree = crate::engine::Records::over(self, &built, record)?;
-        let index = tree.index_named(name).ok_or(ArenaError::Malformed { what: "node name", word: record.0 })?;
-        Ok(Some(f(&tree, index)))
+        Ok(built.read_identity(crate::arena::RunNodes::read_of(&*built, record)?))
     }
 }
 
 impl<G: RecordGrammar> Engine<G> {
     /// One batch of the walk `ParsedTree::descendants` makes under the node
-    /// `from` names among the records reads left in the engine's built
-    /// arena, each node it finds and its start named past the call.
+    /// `from` names among the records the read `read` left in the engine's
+    /// built arena, each node it finds and its start named past the call,
+    /// with the route from the start to each (`crate::query::BatchRoutes`).
     ///
     /// # Errors
     ///
-    /// A name no read's record holds, and what the walk refuses.
+    /// A read no longer live, a name of a record it did not leave, and what
+    /// the walk refuses.
+    #[allow(clippy::too_many_arguments, reason = "the read and the walk's start, then its filters, then where it stops")]
     pub fn descendants_of(
         &self,
+        read: crate::arena::ReadIdentity,
         from: crate::query::NamedAddress,
         kinds: &[KindId],
         plan: Option<&crate::query::Plan>,
@@ -122,50 +142,64 @@ impl<G: RecordGrammar> Engine<G> {
         use crate::query::{NamedBatch, NamedCoordinate, NamedItem, NamedLeaf};
         let built = self.written().built();
         built.readable().map_err(|e| e.to_string())?;
-        let tree = crate::engine::Records::over(self, &built, Address(from.name().address())).map_err(|e| e.to_string())?;
+        let tree = self.records_of(&built, read, from.name())?;
         let mut nodes = crate::engine::Backing::nodes(&tree);
         let index = tree.address_index(&mut nodes, from)?;
         let (found, resume) = crate::engine::Backing::descendants_under(&tree, &mut nodes, index, kinds, plan, resume, limit, depth)?;
         let named = |index: NodeIndex| tree.name_at(index).ok_or_else(|| format!("the walk found node {}, which its records do not name", index.0));
         let ctx = crate::engine::Backing::read_ctx(&tree);
+        let origin = named(index)?;
+        let mut routes = tree.routes_from(origin, found.len());
         let items = found
             .into_iter()
             .map(|item| match item {
                 crate::engine::Descendant::Node(kid) => {
                     let name = named(kid.index)?;
+                    routes.node(kid.index, name).map_err(|e| e.to_string())?;
                     Ok(match super::cell::site_text_ref(&*built, name).map_err(|e| e.to_string())? {
                         Some(text) => NamedItem::Leaf(NamedLeaf { name, text_ref: text.0 }),
                         None => NamedItem::Node(NamedCoordinate { name, span: kid.span(), kind: ctx.stamped_kind(kid.grammar, kid.display) }),
                     })
                 }
-                crate::engine::Descendant::Unit(kind) => Ok(NamedItem::Unit(kind)),
+                crate::engine::Descendant::Unit(kind) => {
+                    routes.unit();
+                    Ok(NamedItem::Unit(kind))
+                }
             })
             .collect::<Result<_, String>>()?;
-        Ok(NamedBatch { items, resume, origin: named(index)? })
+        let crate::query::BatchRoutes { prefixes, routes } = routes.finish();
+        Ok(NamedBatch { items, resume, origin, prefixes, routes })
     }
 
-    /// Whether each node `addresses` names among the records reads left in
-    /// the engine's built arena, all of one source, satisfies `plan`, in
-    /// order (`ParsedTree::plan_holds`).
+    /// The records of the read `read` in `built`, as one call over the node
+    /// `name` names reads them.
+    fn records_of<'a>(&'a self, built: &'a crate::arena::ArenaChunks, read: crate::arena::ReadIdentity, name: crate::types::NodeId) -> Result<crate::engine::Records<'a, G>, String> {
+        crate::engine::Records::in_read(self, built, read, Address(name.address()))
+            .map_err(|e| e.to_string())?
+            .ok_or_else(|| format!("{name:?} names no record the read at {} left", read.at.0))
+    }
+
+    /// Whether each node `addresses` names among the records the read `read`
+    /// left in the engine's built arena satisfies `plan`, in order
+    /// (`ParsedTree::plan_holds`).
     ///
     /// # Errors
     ///
-    /// A name no read's record holds, and a name of another source than the
-    /// first's (`Records::address_index`).
-    pub fn plan_holds_of(&self, addresses: &[crate::query::NamedAddress], plan: &crate::query::Plan) -> Result<Vec<bool>, String> {
+    /// A read no longer live, and a name of a record it did not leave
+    /// (`Records::address_index`).
+    pub fn plan_holds_of(&self, read: crate::arena::ReadIdentity, addresses: &[crate::query::NamedAddress], plan: &crate::query::Plan) -> Result<Vec<bool>, String> {
         let Some(first) = addresses.first() else { return Ok(Vec::new()) };
         let built = self.written().built();
         built.readable().map_err(|e| e.to_string())?;
-        let tree = crate::engine::Records::over(self, &built, Address(first.name().address())).map_err(|e| e.to_string())?;
+        let tree = self.records_of(&built, read, first.name())?;
         crate::engine::Backing::plan_holds_over(&tree, addresses, |nodes, address| tree.address_index(nodes, address), plan)
     }
 
     /// The built record at `at`, of the arena `arena`, rendered as a
-    /// render root whose `changed` edges have no neighbour, under `ctx`, its
-    /// line endings unspelled. The records it reaches are admitted first;
-    /// each parsed tree a cell links is held from `trees` for the render,
-    /// and every tree's source and every trivia entry's record are read
-    /// through `ctx`'s table.
+    /// render root whose `changed` edges have no neighbour, under `ctx`.
+    /// The records it reaches are admitted first; each parsed tree a cell
+    /// links is held from `trees` for the render, and every tree's source
+    /// and every trivia entry's record are read through `ctx`'s table.
     ///
     /// # Errors
     ///
@@ -185,8 +219,7 @@ impl<G: RecordGrammar> Engine<G> {
     }
     /// The record at `at` of the engine's built arena `built`, a built one
     /// or one a read left, rendered under `options` as a render root whose
-    /// `changed` edges have no neighbour, its line endings unspelled, from
-    /// the arena alone: a built
+    /// `changed` edges have no neighbour, from the arena alone: a built
     /// record is admitted first, and the tree over each source the render
     /// reaches is made for the call; through the sources' templates when
     /// `templates`.
@@ -207,10 +240,10 @@ impl<G: RecordGrammar> Engine<G> {
 
     /// The lone built leaf of `kind` whose `TextRef` is at `text` in the
     /// engine's built arena `built`, rendered under `options` as a render
-    /// root whose `changed` edges have no neighbour, its line endings
-    /// unspelled, with the sides `store` holds for it: a root has no site,
-    /// so its sides come with the call (`TriviaStore::root_leaf`). The tree
-    /// over each source a side's entry reaches is made for the call.
+    /// root whose `changed` edges have no neighbour, with the sides `store`
+    /// holds for it: a root has no site, so its sides come with the call
+    /// (`TriviaStore::root_leaf`). The tree over each source a side's entry
+    /// reaches is made for the call.
     ///
     /// # Errors
     ///

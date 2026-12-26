@@ -3,20 +3,65 @@
 
 use std::collections::HashMap;
 
-use crate::nodes::Nodes;
+use crate::nodes::{Nodes, SlotContent};
 use crate::read::{Kid, Route, Router};
 use crate::slot::NodeCoordinate;
 use crate::types::Span;
 
 /// One batch of [`crate::engine::ParsedTree::descendants`]: the items found
 /// ([`QueryItem`]), the path to resume after (`None` once the walk is done),
-/// and the walk's start as its own handle, so the next batch names it without
-/// minting it again.
+/// the walk's start as its own handle, so the next batch names it without
+/// minting it again, and the route from the start to each item
+/// ([`BatchRoutes`]).
 #[derive(serde::Serialize)]
 pub struct DescendantBatch {
     pub items: Vec<QueryItem>,
     pub resume: Option<Vec<crate::types::ChildPosition>>,
     pub origin: crate::types::TreeHandle,
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
+}
+
+/// The routes from a walk's start to the items of one batch, their common
+/// steps once.
+///
+/// `prefixes` holds four numbers for each step, first the entry of the step
+/// before it, `START` for the walk's start. Over a parsed tree a step leads
+/// from a node to one its slot stores: the kind the holder is stamped with,
+/// the slot's number and the item, `ONE_VALUE` in a slot that holds one
+/// value. Over records it leads to a record: the record's own address, and
+/// the word and the item of the cell naming it in its holder.
+///
+/// `routes` holds one entry for each item, in order. Over a parsed tree it is
+/// the item's own step; over records a record's node takes its own record's,
+/// and a leaf the one of the record that holds it, whose cell its name
+/// spells. An item no route leads to takes `NO_ROUTE`: a unit, which is no
+/// node, or a node no slot stores.
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub struct BatchRoutes {
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
+}
+
+impl BatchRoutes {
+    /// The entry of the walk's start: no step from it.
+    pub const START: i64 = -1;
+    /// The entry of an item no route leads to.
+    pub const NO_ROUTE: i64 = -2;
+    /// The item of a step through a slot that holds one value.
+    pub const ONE_VALUE: i64 = -1;
+
+    #[cfg(feature = "arena")]
+    pub(crate) fn with_capacity(items: usize) -> Self {
+        Self { prefixes: Vec::with_capacity(items * 4), routes: Vec::with_capacity(items) }
+    }
+
+    /// Writes the step `[from, at, slot, item]` and answers its entry.
+    pub(crate) fn step(&mut self, step: [i64; 4]) -> u32 {
+        let entry = crate::types::narrow(self.prefixes.len() / 4);
+        self.prefixes.extend(step);
+        entry
+    }
 }
 
 /// One element a walk found, as it crosses: the coordinate a read of its
@@ -90,12 +135,18 @@ impl NamedAddress {
 }
 
 /// A `DescendantBatch` whose nodes are named past the call: each item's
-/// coordinate and the walk's start by name (`NodeId`).
+/// coordinate and the walk's start by name (`NodeId`), with the route from
+/// the start to each item (`BatchRoutes`). The walk of a later batch lists
+/// the holders on its resume path again, so its routes come from the cells it
+/// reads there, never from the path.
+#[cfg(feature = "arena")]
 #[derive(serde::Serialize)]
 pub struct NamedBatch {
     pub items: Vec<NamedItem>,
     pub resume: Option<Vec<crate::types::ChildPosition>>,
     pub origin: crate::types::NodeId,
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
 }
 
 /// A `QueryItem` whose node is named past the call.
@@ -132,8 +183,8 @@ pub struct NamedCoordinate {
 
 /// A slot by its number in each kind that has it, keyed by the kind a
 /// coordinate of the node carries (`ReadCtx::node_kind`). The number is the
-/// slot field's position among the kind's node slots, the numbering
-/// `Route::Slot` uses. A node of a kind the map lacks holds nothing there.
+/// one codegen stamps on the slot's field (`SlotId`), which `Route::Slot`
+/// uses too. A node of a kind the map lacks holds nothing there.
 #[derive(serde::Deserialize, Debug, Clone, Default)]
 pub struct Slots {
     #[serde(deserialize_with = "numbered_by_kind")]
@@ -342,24 +393,38 @@ fn any_hit(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slot
     slot_hits(nodes, at, ctx, slots, &mut |hit| found |= test(&hit)) && found
 }
 
-/// Visit each value the slot holds on the node `at`, found through `nodes`,
-/// as the node's read finds it (`Router`). `false` when the node holds
-/// nothing there: its kind has no number for the slot, no router, or a child
-/// the read cannot route, so the query and the read agree.
+/// Visit each value the slot holds on the node `at`, found through `nodes`:
+/// as the node's record holds it, where `nodes` reads records
+/// (`Nodes::slot_values`), a unit's text being its kind's; else as the
+/// node's read finds it in its children (`Router`). `false` when the slot
+/// is unavailable: the node's kind has no number for it, or none of its own
+/// slots has that number, the record is an opaque token, or the node's
+/// children don't read, so the query and the read agree.
 fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, visit: &mut dyn for<'h> FnMut(Hit<'h>)) -> bool {
-    let (Some(&slot), Some(router)) = (slots.slots.get(&(ctx.stamp)(at)), (ctx.router)(at)) else {
-        return false;
-    };
+    let Some(&slot) = slots.slots.get(&(ctx.stamp)(at)) else { return false };
     let text = |kid: &Kid| ctx.source.get(kid.span().range()).unwrap_or_default();
-    let unit_text = |nodes: &mut dyn Nodes<'_>, kid: &Kid| nodes.is_unit(kid.index).then(|| (ctx.unit_text)(kid.grammar)).flatten();
+    let decoded = nodes.slot_values(at, slot, &mut |value| match value {
+        SlotContent::Node { kid, kind, unit } => {
+            let held = if unit { (ctx.unit_text)(kind) } else { None };
+            visit(Hit { node: Some((kid.index, kind)), text: held.as_deref().unwrap_or_else(|| text(&kid)) });
+        }
+        SlotContent::Text(text) => visit(Hit { node: None, text }),
+    });
+    if let Some(available) = decoded {
+        return available;
+    }
+    let Some(router) = (ctx.router)(at) else { return false };
     match router {
-        Router::Children(route, unit, _) => {
+        Router::Children(route, unit, _, kind_slots) => {
+            if slot.index() >= kind_slots.presences.len() {
+                return false;
+            }
             let mut routed = true;
             for child in nodes.kids(at.index).iter() {
                 match route(child) {
                     Ok(Route::Slot { slot: taken, .. }) if taken == slot => {
                         let kind = unit(slot, nodes, child).unwrap_or_else(|| (ctx.stamp)(child));
-                        let held = unit_text(nodes, child);
+                        let held = own_text(nodes, child, kind, ctx);
                         visit(Hit { node: Some((child.index, kind)), text: held.as_deref().unwrap_or_else(|| text(child)) });
                     }
                     Ok(_) => {}
@@ -369,8 +434,9 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
             routed
         }
         Router::Interior(interior, captures) => {
+            let Some(capture) = captures.get(slot.index()) else { return false };
             let Some(groups) = interior.captures(text(at)) else { return false };
-            if let Some(group) = captures.get(slot.index()).and_then(|name| groups.name(name)) {
+            if let Some(group) = groups.name(capture) {
                 visit(Hit { node: None, text: group.text().as_bytes() });
             }
             true
@@ -381,11 +447,37 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
             }
             let Some(child) = nodes.kids(at.index).iter().find(|child| !child.entry()).copied() else { return false };
             let kind = unit(nodes, &child).unwrap_or_else(|| (ctx.stamp)(&child));
-            let held = unit_text(nodes, &child);
+            let held = own_text(nodes, &child, kind, ctx);
             visit(Hit { node: Some((child.index, kind)), text: held.as_deref().unwrap_or_else(|| text(&child)) });
             true
         }
     }
+}
+
+/// The own text of the kind `kind`, where the source's bytes are not it: a
+/// node `kid` of a tree with an empty span, as a word of no width
+/// (typescript's automatic semicolon, go's end of file) or one the parser
+/// added to broken code (`MISSING`) is, and a word with an `ERROR` between
+/// its tokens. None for any other node, whose text is its bytes, and for a
+/// kind with no text of its own. A record's unit has this text always. A
+/// tree with no error in it answers from its root's facts.
+fn own_text(nodes: &mut dyn Nodes<'_>, kid: &Kid, kind: crate::types::KindId, ctx: &QueryCtx<'_>) -> Option<Vec<u8>> {
+    let spelled = kid.start != kid.end && !(nodes.holds_error(crate::types::NodeIndex::ROOT) && nodes.holds_error(kid.index));
+    if spelled {
+        return None;
+    }
+    (ctx.unit_text)(kind)
+}
+
+/// Visits each value the slot holds on the node `at`, found through
+/// `nodes`, as `slot_hits` visits them: the node that spells it, by its
+/// descendant index and kind, none for a group of a token's text, and its
+/// bytes. `false` where `slot_hits` answers that the node holds nothing
+/// there.
+#[cfg(any(test, feature = "read-counts"))]
+#[must_use]
+pub fn slot_values(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, visit: &mut impl FnMut(Option<(crate::types::NodeIndex, crate::types::KindId)>, &[u8])) -> bool {
+    slot_hits(nodes, at, ctx, slots, &mut |hit| visit(hit.node, hit.text))
 }
 
 #[cfg(test)]
@@ -448,6 +540,14 @@ mod tests {
 
     const UNITS: [crate::read::SlotUnit; 5] = [unit::<0>, unit::<1>, unit::<2>, unit::<3>, unit::<4>];
 
+    /// The slots of a test kind: none is a flag, so all it tells is their number.
+    const fn slots_of<const T: usize>() -> crate::read::KindSlots {
+        const UNFLAGGED: &[Option<crate::read::Presence>] = &[None, None, None];
+        crate::read::KindSlots { keys: &[], lists: &[], elided: &[], presences: UNFLAGGED.split_at(TABLES[T].1.len()).0 }
+    }
+
+    static SLOTS: [crate::read::KindSlots; 5] = [slots_of::<0>(), slots_of::<1>(), slots_of::<2>(), slots_of::<3>(), slots_of::<4>()];
+
     static INTEGER: Interior = Interior::new("^(?<digits>[0-9]+)(?<suffix>u8|i32)?$");
     static STRING: Interior = Interior::new("^\"(?<content>.*)\"$");
 
@@ -456,7 +556,7 @@ mod tests {
             "integer_literal" => Some(Router::Interior(&INTEGER, &["digits", "suffix"])),
             "string_literal" => Some(Router::Interior(&STRING, &["content"])),
             "match_pattern" => Some(Router::Envelope { unit: |_, _| None, inner: |_, _| None }),
-            kind => TABLES.iter().position(|(name, ..)| *name == kind).map(|t| Router::Children(ROUTES[t], UNITS[t], |_, _| None)),
+            kind => TABLES.iter().position(|(name, ..)| *name == kind).map(|t| Router::Children(ROUTES[t], UNITS[t], |_, _| None, &SLOTS[t])),
         }
     }
 
@@ -507,7 +607,8 @@ mod tests {
         let absent = |of: (&str, u16)| plan(&format!(r#"{{"op":"absent",{}}}"#, slots(&[of])));
         let source = "async fn a() {}\nfn b() {}\n";
         assert_eq!(eval(&absent(("function_item", 2)), source, "function_item"), [false, true]);
-        assert_eq!(eval(&absent(("parameters", 0)), source, "function_item"), [false, false], "a function has no slot of that number");
+        assert_eq!(eval(&absent(("parameters", 0)), source, "function_item"), [false, false], "the plan numbers no slot of a function");
+        assert_eq!(eval(&absent(("function_item", 3)), source, "function_item"), [false, false], "a function has no slot of that number");
         let negated = Plan::Not(Box::new(absent(("parameters", 0))));
         assert_eq!(eval(&negated, source, "function_item"), [true, true]);
         assert_eq!(eval(&absent(("source_file", 0)), "struct A;\n", "source_file"), [false], "the struct is a child the read cannot route");

@@ -13,9 +13,9 @@
 //! `HydrateNode` sits inside `::sittir_core::records_codec!`, beside the read
 //! it mirrors.
 
-use crate::attrs::{KindAttrs, SlotAttrs};
+use crate::attrs::KindAttrs;
 use crate::codec::WireVariant;
-use crate::expand::{capture_fields, inner_of, Field, Role};
+use crate::expand::{capture_fields, inner_of, numbered_slots, Field, Role};
 use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 use syn::{Ident, LitStr, Type};
@@ -54,17 +54,19 @@ fn struct_impl(ident: &Ident, body: &TokenStream) -> TokenStream {
     })
 }
 
-/// The start of the walk of a struct with a record: its record, reserved.
+/// The start of the walk of a struct with a record: the kind it stores,
+/// resolved once from the node, and its record of that kind, reserved.
 fn record_start(words: u32) -> TokenStream {
     quote! {
         let __span = ::sittir_core::arena::hydrated_span(&__at, ctx);
         records.node(&__at, &__node);
-        let __draft = records.draft(__stored_kind(&__node), #words)?;
+        let __kind = __stored_kind(&__node);
+        let __draft = records.draft(__kind, #words)?;
     }
 }
 
 fn record_end(delimiter: &TokenStream, separator: &TokenStream) -> TokenStream {
-    quote!(records.finish(__draft, __span, ::sittir_core::arena::parsed_side(#delimiter, #separator), __stored_kind(&__node)))
+    quote!(records.finish(__draft, __span, ::sittir_core::arena::parsed_side(#delimiter, #separator), __kind))
 }
 
 fn words_of(ident: &Ident, attrs: &KindAttrs) -> syn::Result<u32> {
@@ -80,7 +82,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
     }
     let hydrate = if leaf {
         struct_impl(ident, &quote! {
-            records.meet_under(cursor, __at.count)?;
+            records.meet_under(cursor, &__at)?;
             ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Leaf { kind: __stored_kind(&__node), row: index, span: ::sittir_core::types::Span { start: __at.start, end: __at.end } })
         })
     } else if let Some(pattern) = &attrs.interior {
@@ -99,13 +101,7 @@ fn site(label: &LitStr) -> TokenStream {
 
 fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
     let words = words_of(ident, attrs)?;
-    let slots: Vec<(u16, &Field<'_>, &SlotAttrs)> = (0..=u16::MAX)
-        .zip(fields.iter().filter_map(|field| match &field.role {
-            Role::Slot(slot) => Some((field, slot)),
-            _ => None,
-        }))
-        .map(|(i, (field, slot))| (i, field, slot))
-        .collect();
+    let slots = numbered_slots(fields)?;
     let mut starts = Vec::new();
     let mut takes = Vec::new();
     let mut separators = Vec::new();
@@ -213,7 +209,7 @@ fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result
                     _ => false,
                 };
                 if !__entered {
-                    if let ::core::result::Result::Err(refusal) = records.meet_under(cursor, __child.count) {
+                    if let ::core::result::Result::Err(refusal) = records.meet_under(cursor, &__child) {
                         break 'walk ::core::result::Result::Err(refusal);
                     }
                 }
@@ -233,54 +229,35 @@ fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result
 fn interior(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], _pattern: &LitStr) -> syn::Result<TokenStream> {
     let words = words_of(ident, attrs)?;
     let mut cells = Vec::new();
-    let mut opaque = Vec::new();
-    let empty = quote!(::core::option::Option::Some(::sittir_core::arena::Hydrated::Text { span: ::sittir_core::types::Span { start: base, end: base } }));
     for (field, capture) in capture_fields(fields)? {
         let Role::Slot(slot) = &field.role else { continue };
         if let Some(bit) = slot.cell.bit {
             let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(field.ident, "a capture's bit states its `word`"))?;
             cells.push(quote!(records.flag(__draft, #word, #bit, captures.name(#capture).is_some())?;));
-            opaque.push(quote!(records.flag(__draft, #word, #bit, false)?;));
             continue;
         }
         let shape = crate::views::cell_shape(field, slot)?;
         let span = quote!(__rt::capture_span(&captures, #capture, base).map(|span| ::sittir_core::arena::Hydrated::Text { span }));
         if inner_of(field.ty, "Option").is_some() {
             cells.push(quote!(records.cell(__draft, #shape, #span)?;));
-            opaque.push(quote!(records.cell(__draft, #shape, ::core::option::Option::None)?;));
         } else {
             cells.push(quote! {
                 let __text = #span.ok_or(__rt::ReadError::Missing { kind: __KIND, slot: #capture, index })?;
                 records.cell(__draft, #shape, ::core::option::Option::Some(__text))?;
             });
-            opaque.push(quote!(records.cell(__draft, #shape, #empty)?;));
         }
     }
-    let verbatim = fields
-        .iter()
-        .find_map(|field| match &field.role {
-            Role::Slot(slot) if field.ident == "verbatim" => Some(crate::views::cell_shape(field, slot)),
-            _ => None,
-        })
-        .transpose()?
-        .ok_or_else(|| syn::Error::new_spanned(ident, "a token interior's record has a `verbatim` cell, the text a spelling outside the interior reads as"))?;
     let start = record_start(words);
-    let end = record_end(&quote!(::core::option::Option::None), &quote!(::core::option::Option::None));
     Ok(quote! {
         #start
-        records.meet_under(cursor, __at.count)?;
+        records.meet_under(cursor, &__at)?;
         let base = ::sittir_core::types::Span::of(&__node).start;
-        match __INTERIOR.captures(ctx.text(&__node)) {
-            ::core::option::Option::Some(captures) => {
-                records.cell(__draft, #verbatim, ::core::option::Option::None)?;
-                #(#cells)*
-            }
-            ::core::option::Option::None => {
-                records.cell(__draft, #verbatim, ::core::option::Option::Some(::sittir_core::arena::Hydrated::Text { span: ::sittir_core::types::Span::of(&__node) }))?;
-                #(#opaque)*
-            }
+        let __captures = __INTERIOR.captures(ctx.text(&__node));
+        let __side = ::sittir_core::arena::SideRecord { opaque_token: __captures.is_none(), ..::core::default::Default::default() };
+        if let ::core::option::Option::Some(captures) = __captures {
+            #(#cells)*
         }
-        #end
+        records.finish(__draft, __span, __side, __kind)
     })
 }
 
@@ -342,7 +319,7 @@ pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> 
         let value = match (variant.payload, &variant.first) {
             (Some(payload), _) => quote!(<#payload as ::sittir_core::arena::HydrateNode>::hydrate(cursor, ctx, records)),
             (None, Some(first)) => quote! {
-                records.meet_under(cursor, ctx.current(cursor).count)?;
+                records.meet_under(cursor, &ctx.current(cursor))?;
                 ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: #first, row: ::core::option::Option::Some(__rt::index_of(cursor)) })
             },
             (None, None) => continue,
@@ -404,7 +381,7 @@ pub fn members(ident: &Ident) -> TokenStream {
             ) -> ::core::result::Result<::sittir_core::arena::Hydrated, ::sittir_core::arena::HydrateError> {
                 let at = ctx.current(cursor);
                 let member = __resolve(&mut __rt::LentCursor::new(cursor, ctx.source.as_bytes()), &at).ok_or(__rt::ReadError::Unspelled { kind: at.grammar, index: at.index })?;
-                records.meet_under(cursor, at.count)?;
+                records.meet_under(cursor, &at)?;
                 ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: __id(&member), row: ::core::option::Option::Some(at.index) })
             }
         }

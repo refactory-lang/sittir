@@ -218,7 +218,6 @@ function placePending(parent, field, token) {
 	const { rule, text, config } = pending;
 	check(rule.accepts(field), 'Unsupported value for ' + field.name);
 	if (text !== undefined) {
-		if (field.name === 'name') rules(session).validate(text, parent.kind);
 		return { changed: true, node: { session, parent, kind: rule.kind, literal: text, schema: { proto: leaf } } };
 	}
 	// Initialize privately. A failed placement must not dirty the receiver.
@@ -254,9 +253,6 @@ function replacement(parent, field, value) {
 		}),
 		'Unsupported value for ' + field.name
 	);
-	if (literal && field.name === 'name' && value.$type === rules(session).identifier.kind) {
-		rules(session).validate(value[LEAF_TEXT], parent.kind);
-	}
 	const node = literal
 		? { session, parent, literal: value[LEAF_TEXT], kind: value.$type, schema: { proto: leaf } }
 		: record(session, parent, pin(session, value));

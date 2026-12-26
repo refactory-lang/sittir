@@ -2,12 +2,13 @@ import type { ByteSpan } from '@sittir/types';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import type { RecordWords } from './read.ts';
-import { decodeTextRef, textRefWords } from './text-ref.ts';
+import { decodeTextRef, textRefWords, writeTextRef } from './text-ref.ts';
 
 export type CellSite = readonly [word: number, item: number];
 
 /** The record codec's constants as an addon built with the `arena` feature exports them. */
 export interface RecordCodecConstants {
+	readonly RECORD_CODEC_VERSION: number;
 	readonly CELL_BLANK_UNIT: number;
 	readonly TEXT_REF_LENGTH_BITS: number;
 	readonly TEXT_REF_WHOLE: number;
@@ -42,8 +43,6 @@ export interface RecordCodecConstants {
 	readonly SIDE_WORDS_EDGES: number;
 	readonly SIDE_FIELD_SPAN: number;
 	readonly SIDE_WORDS_SPAN: number;
-	readonly SIDE_FIELD_SIDES: number;
-	readonly SIDE_WORDS_SIDES: number;
 	readonly SIDE_FIELD_SOURCE: number;
 	readonly SIDE_WORDS_SOURCE: number;
 	readonly SIDE_FIELD_READ: number;
@@ -52,6 +51,10 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_CHANGED_TRAILING: number;
 	readonly SIDE_FIELD_DELIMITER: number;
 	readonly SIDE_FIELD_SEPARATOR_KIND: number;
+	readonly SIDE_FIELD_TRAILING_CHOICE: number;
+	readonly SIDE_FIELD_TRAILING_CHOICE_VALUE: number;
+	readonly SIDE_FIELD_OPAQUE_TOKEN: number;
+	readonly SIDE_FIELD_KEEPS_TEXT: number;
 	readonly SIDE_FIELD_NEXT: number;
 	readonly SIDE_FIELD_LEADING: number;
 	readonly SIDE_FIELD_TRAILING: number;
@@ -70,12 +73,16 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_FLANKS: number;
 	readonly SIDE_FIELD_SLOTS: number;
 	readonly SIDE_WORDS_SLOT_ENTRY: number;
+	readonly SIDE_SLOT_ENTRY_SEPARATOR: number;
 	readonly SIDE_FIELD_PARENT: number;
 	readonly SIDE_FIELD_NODE: number;
 	readonly SIDE_FIELD_DEPTH: number;
 	readonly SIDE_FIELD_RUN: number;
 	readonly SIDE_FIELD_AT_SITE: number;
 	readonly SIDE_WORDS_AT_SITE: number;
+	readonly SIDE_FIELD_SPANS_AND_POSITIONS: number;
+	readonly SIDE_FIELD_POSITIONS: number;
+	readonly SIDE_WORDS_POSITION: number;
 	readonly NODE_KIND_MASK: number;
 	readonly NODE_ALIASED: number;
 	readonly NODE_RECORD: number;
@@ -134,7 +141,7 @@ export interface SideCodes {
 
 export interface SideRunFormat {
 	readonly fixed: readonly (SideField | SideSpanField)[];
-	readonly slots: SideField;
+	readonly slots: SideField & { readonly separator: number };
 	readonly parent: number;
 	readonly node: number;
 	readonly depth: number;
@@ -170,11 +177,11 @@ export interface CellFormat {
 	readonly longRunWords: number;
 	/** The side record's `at`, its first field: a parsed node's coordinate kind and its byte span. */
 	readonly sideAt: number;
+	readonly sideOpaqueToken: number;
+	readonly sideKeepsText: number;
 	/** The fields a side record holds before a list's delimiters setting, in its order. */
 	readonly sideBeforeDelimiter: readonly (SideField | SideSpanField)[];
 	readonly sideDelimiter: number;
-	/** The side record's `sides`: the parsed node a built one stands for, by its tree, rows and byte span. */
-	readonly sideSides: SideField;
 	readonly sideSource: SideField;
 	readonly sideRead: SideField;
 	readonly sideReplaced: { readonly bit: number; readonly entryWords: number; readonly sideBits: number; readonly slot: number; readonly siteShift: number };
@@ -182,9 +189,14 @@ export interface CellFormat {
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
 	readonly sideSeparatorKind: number;
+	/** The mask bits of a list's own trailing choice, which take no words: whether it holds one, and whether that is for a separator. */
+	readonly sideTrailingChoice: { readonly bit: number; readonly value: number };
+	readonly sideFlanks: { readonly bit: number };
 	readonly sideRows: SideRowFields;
 	readonly sideCodes: SideCodes;
 	readonly sideRun: SideRunFormat;
+	/** A read's positions: the field of its own side record that names the side record holding them, their mask bit there, and the words of one, an address and the bytes it starts and ends at. */
+	readonly sidePositions: { readonly heldIn: SideField; readonly bit: number; readonly words: number };
 	readonly nodeId: NodeIdFormat;
 }
 
@@ -192,6 +204,12 @@ export interface CellFormat {
 export interface SideSpan {
 	readonly entry: number;
 	readonly span: ByteSpan;
+}
+
+/** A side record's span, with whether it is the text its record keeps in place of one (`BuiltSide.text`). */
+export interface HeldSpan extends SideSpan {
+	readonly opaqueToken: boolean;
+	readonly kept: boolean;
 }
 
 /** One slot's cell, decoded, a read's or a builder's: a leaf and captured text name their TextRef's address. */
@@ -218,7 +236,10 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
+const RECORD_CODEC_VERSION = 9;
+
 const CODEC_KEYS = [
+	'RECORD_CODEC_VERSION',
 	'CELL_BLANK_UNIT',
 	'TEXT_REF_LENGTH_BITS',
 	'TEXT_REF_WHOLE',
@@ -253,8 +274,6 @@ const CODEC_KEYS = [
 	'SIDE_WORDS_EDGES',
 	'SIDE_FIELD_SPAN',
 	'SIDE_WORDS_SPAN',
-	'SIDE_FIELD_SIDES',
-	'SIDE_WORDS_SIDES',
 	'SIDE_FIELD_SOURCE',
 	'SIDE_WORDS_SOURCE',
 	'SIDE_FIELD_READ',
@@ -263,6 +282,10 @@ const CODEC_KEYS = [
 	'SIDE_FIELD_CHANGED_TRAILING',
 	'SIDE_FIELD_DELIMITER',
 	'SIDE_FIELD_SEPARATOR_KIND',
+	'SIDE_FIELD_TRAILING_CHOICE',
+	'SIDE_FIELD_TRAILING_CHOICE_VALUE',
+	'SIDE_FIELD_OPAQUE_TOKEN',
+	'SIDE_FIELD_KEEPS_TEXT',
 	'SIDE_FIELD_NEXT',
 	'SIDE_FIELD_LEADING',
 	'SIDE_FIELD_TRAILING',
@@ -281,12 +304,16 @@ const CODEC_KEYS = [
 	'SIDE_FIELD_FLANKS',
 	'SIDE_FIELD_SLOTS',
 	'SIDE_WORDS_SLOT_ENTRY',
+	'SIDE_SLOT_ENTRY_SEPARATOR',
 	'SIDE_FIELD_PARENT',
 	'SIDE_FIELD_NODE',
 	'SIDE_FIELD_DEPTH',
 	'SIDE_FIELD_RUN',
 	'SIDE_FIELD_AT_SITE',
 	'SIDE_WORDS_AT_SITE',
+	'SIDE_FIELD_SPANS_AND_POSITIONS',
+	'SIDE_FIELD_POSITIONS',
+	'SIDE_WORDS_POSITION',
 	'NODE_ALIASED',
 	'NODE_RECORD',
 	'SOURCE_HEAD_BYTES',
@@ -303,14 +330,18 @@ export function leafItemPastNames(item: number, format: NodeIdFormat): string {
 /** The cell format of `native`, `undefined` for an addon built without the record codec. */
 export function cellFormatOf(native: object): CellFormat | undefined {
 	const exported = native as Partial<Record<(typeof CODEC_KEYS)[number], unknown>>;
-	if (!CODEC_KEYS.every((key) => typeof exported[key] === 'number')) return undefined;
+	const missing = CODEC_KEYS.filter((key) => typeof exported[key] !== 'number');
+	if (missing.length === CODEC_KEYS.length) return undefined;
+	const version = exported.RECORD_CODEC_VERSION;
+	if (version !== RECORD_CODEC_VERSION)
+		throw new Error(`the native addon keeps arena records in version ${version ?? 'none'}, and this package reads version ${RECORD_CODEC_VERSION}: build or install both from one version`);
+	if (missing.length > 0) throw new Error(`the native addon exports no ${missing.join(', ')}, which reading arena records needs`);
 	const codec = exported as RecordCodecConstants;
 	const sideBeforeDelimiter: (SideField | SideSpanField)[] = [
 		{ bit: codec.SIDE_FIELD_REPLACED, words: 1 },
 		{ bit: codec.SIDE_FIELD_AT, span: true },
 		{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
 		{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
-		{ bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
 		{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
 		{ bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ }
 	];
@@ -335,9 +366,10 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		firstChunkWords: codec.ARENA_FIRST_CHUNK_WORDS,
 		longRunWords: codec.ARENA_LONG_RUN_WORDS,
 		sideAt: codec.SIDE_FIELD_AT,
+		sideOpaqueToken: codec.SIDE_FIELD_OPAQUE_TOKEN,
+		sideKeepsText: codec.SIDE_FIELD_KEEPS_TEXT,
 		sideBeforeDelimiter,
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
-		sideSides: { bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
 		sideSource: { bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
 		sideRead: { bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ },
 		sideReplaced: {
@@ -350,11 +382,13 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
+		sideTrailingChoice: { bit: codec.SIDE_FIELD_TRAILING_CHOICE, value: codec.SIDE_FIELD_TRAILING_CHOICE_VALUE },
+		sideFlanks: { bit: codec.SIDE_FIELD_FLANKS },
 		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
 		sideCodes: { leading: codec.SIDE_LEADING, trailing: codec.SIDE_TRAILING, inner: codec.SIDE_INNER },
 		sideRun: {
 			fixed: [...sideBeforeDelimiter, { bit: codec.SIDE_FIELD_DELIMITER, words: 1 }, { bit: codec.SIDE_FIELD_SEPARATOR_KIND, words: 1 }, { bit: codec.SIDE_FIELD_FLANKS, words: 1 }],
-			slots: { bit: codec.SIDE_FIELD_SLOTS, words: codec.SIDE_WORDS_SLOT_ENTRY },
+			slots: { bit: codec.SIDE_FIELD_SLOTS, words: codec.SIDE_WORDS_SLOT_ENTRY, separator: codec.SIDE_SLOT_ENTRY_SEPARATOR },
 			parent: codec.SIDE_FIELD_PARENT,
 			node: codec.SIDE_FIELD_NODE,
 			depth: codec.SIDE_FIELD_DEPTH,
@@ -363,6 +397,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 			aliased: codec.NODE_ALIASED,
 			record: codec.NODE_RECORD
 		},
+		sidePositions: { heldIn: { bit: codec.SIDE_FIELD_SPANS_AND_POSITIONS, words: 1 }, bit: codec.SIDE_FIELD_POSITIONS, words: codec.SIDE_WORDS_POSITION },
 		nodeId: { holderBits: codec.NODE_ID_HOLDER_BITS, itemBits: codec.NODE_ID_ITEM_BITS, wordBits: codec.NODE_ID_WORD_BITS }
 	};
 }
@@ -398,12 +433,12 @@ export function chunkOf(address: number, format: CellFormat): number {
 	return address >>> format.chunkShift;
 }
 
-export function wordMaskOf(format: CellFormat): number {
+export function wordMaskOf(format: Pick<CellFormat, 'chunkShift'>): number {
 	return (1 << format.chunkShift) - 1;
 }
 
 /** The word within its chunk a packed address names. */
-export function wordOf(address: number, format: CellFormat): number {
+export function wordOf(address: number, format: Pick<CellFormat, 'chunkShift'>): number {
 	return address & wordMaskOf(format);
 }
 
@@ -495,24 +530,45 @@ export function decodeListCell(records: RecordWords, word: number): RecordListCe
 }
 
 /** The span the side record at `at` in `words` holds, `undefined` when it holds none. */
-export function decodeSideSpan(words: ArrayLike<number>, at: number, format: CellFormat): SideSpan | undefined {
+export function decodeSideSpan(words: ArrayLike<number>, at: number, format: CellFormat): HeldSpan | undefined {
 	const mask = words[at];
 	if (mask === undefined) throw new Error(`no side record at word ${at}`);
 	if ((mask & format.sideAt) === 0) return undefined;
 	const { entry, offset, length } = decodeTextRef(words, at + sideFieldOffset(words, at, mask, format, format.sideAt), format);
 	if (length === undefined) throw new Error(`the side record at word ${at} spans a whole string, not a slice of its read's source`);
-	return { entry, span: { start: offset, end: offset + length } };
+	return { entry, span: { start: offset, end: offset + length }, kept: (mask & format.sideKeepsText) !== 0, opaqueToken: (mask & format.sideOpaqueToken) !== 0 };
 }
 
-/** The gap kind ids the record header `header` keeps at the head of `side`, by its layout codes up to the first empty one: none for an inner side. */
+function sideCodesIn({ kindBits, flagBits, layout: { codeBits, leadingCodes, trailingCodes } }: CellFormat, side: 'leading' | 'trailing' | 'inner'): readonly [bit: number, count: number] {
+	const bit = kindBits + flagBits;
+	return side === 'leading' ? [bit, leadingCodes] : [bit + leadingCodes * codeBits, side === 'trailing' ? trailingCodes : 0];
+}
+
+export function headerSideBits(format: CellFormat, side: 'leading' | 'trailing' | 'inner'): number {
+	const [bit, count] = sideCodesIn(format, side);
+	return ((2 ** (count * format.layout.codeBits) - 1) * 2 ** bit) >>> 0;
+}
+
+export function headerGapCodes(kinds: readonly (number | undefined)[], format: CellFormat, side: 'leading' | 'trailing' | 'inner'): number | undefined {
+	const [bit, count] = sideCodesIn(format, side);
+	if (kinds.length === 0 || kinds.length > count) return undefined;
+	const { codeBits, gapKinds } = format.layout;
+	let codes = 0;
+	for (let n = 0; n < kinds.length; n++) {
+		const code = kinds[n] === undefined ? 0 : gapKinds.indexOf(kinds[n]!);
+		if (code <= 0) return undefined;
+		codes |= code << (bit + n * codeBits);
+	}
+	return codes >>> 0;
+}
+
+/** The gap kind ids the record header `header` keeps as the whole of `side`, by its layout codes up to the first empty one: none for an inner side. */
 export function headerGapKinds(header: number, format: CellFormat, side: 'leading' | 'trailing' | 'inner'): number[] {
-	if (side === 'inner') return [];
-	const { codeBits, leadingCodes, trailingCodes, gapKinds, none } = format.layout;
-	const [first, count] = side === 'leading' ? [0, leadingCodes] : [leadingCodes, trailingCodes];
-	const codes = header >>> (format.kindBits + format.flagBits);
+	const { codeBits, gapKinds, none } = format.layout;
+	const [bit, count] = sideCodesIn(format, side);
 	const kinds: number[] = [];
-	for (let n = first; n < first + count; n++) {
-		const code = (codes >>> (n * codeBits)) & ((1 << codeBits) - 1);
+	for (let n = 0; n < count; n++) {
+		const code = (header >>> (bit + n * codeBits)) & ((1 << codeBits) - 1);
 		if (code === 0) break;
 		const kind = gapKinds[code];
 		if (kind === undefined || kind === none) throw new Error(`a record header's layout code ${code} names no gap kind of the grammar`);
@@ -533,8 +589,10 @@ export interface SideRows {
 /** The rows the side record at `side` holds, `undefined` for none or a side record that holds no rows. */
 export function decodeSideRows(records: RecordWords, side: number): SideRows | undefined {
 	const head = sideRowsHead(records, side);
-	if (head === undefined) return undefined;
-	const { siteWords } = records.format.sideRows;
+	return head === undefined ? undefined : sideRowsOf(head, records.format);
+}
+
+export function sideRowsOf(head: SideRowsHead, { sideRows: { siteWords } }: Pick<CellFormat, 'sideRows'>): SideRows {
 	const { table, at } = head;
 	const sites = Array.from({ length: head.count }, (_, n) => [table[at + n * siteWords]!, table[at + n * siteWords + 1]!] as const);
 	return { next: head.next, leading: head.leading, trailing: head.trailing, inner: head.inner, sites };
@@ -546,12 +604,12 @@ export function sideSiteRow(records: RecordWords, side: number, key: number): nu
 	return head === undefined ? undefined : siteRowIn(head, key, records.format);
 }
 
-export function siteRowIn(head: SideRowsHead, key: number, format: CellFormat): number | undefined {
+export function siteRowIn(head: SideRowsHead, key: number, format: Pick<CellFormat, 'sideRows'>): number | undefined {
 	const at = siteIndexIn(head, key, format);
 	return at < 0 ? undefined : head.table[head.at + at * format.sideRows.siteWords + 1];
 }
 
-export function siteIndexIn(head: SideRowsHead, key: number, format: CellFormat, near = -1): number {
+export function siteIndexIn(head: SideRowsHead, key: number, format: Pick<CellFormat, 'sideRows'>, near = -1): number {
 	const { siteWords } = format.sideRows;
 	const { table, at, count } = head;
 	if (near >= 0 && near < count) {
@@ -574,11 +632,18 @@ export type SideRowsHead = Omit<SideRows, 'sites'> & { readonly count: number; r
 /** The fields of the side record of rows at `side` before its sites, and its `count` sites from word `at` of `table`; `undefined` for none or a side record that holds no rows. */
 export function sideRowsHead(records: RecordWords, side: number): SideRowsHead | undefined {
 	if (side === 0) return undefined;
-	const rows = records.format.sideRows;
 	const start = wordOf(side, records.format);
-	const mask = records.words(side, 1)[start]!;
+	return sideRowsIn(records, side, start, records.words(side, 1)[start]!);
+}
+
+export function rowFieldWords(mask: number, { next, leading, trailing, inner }: CellFormat['sideRows']): number {
+	return ((mask & next) === 0 ? 0 : 1) + ((mask & leading) === 0 ? 0 : 1) + ((mask & trailing) === 0 ? 0 : 1) + ((mask & inner) === 0 ? 0 : 1);
+}
+
+export function sideRowsIn(records: { readonly format: Pick<CellFormat, 'sideRows'>; words(address: number, length: number): ArrayLike<number> }, side: number, start: number, mask: number): SideRowsHead | undefined {
+	const rows = records.format.sideRows;
 	if ((mask & (rows.next | rows.leading | rows.trailing | rows.inner | rows.sites)) === 0) return undefined;
-	const fields = [rows.next, rows.leading, rows.trailing, rows.inner].filter((bit) => (mask & bit) !== 0).length;
+	const fields = rowFieldWords(mask, rows);
 	const head = records.words(side, 1 + fields + ((mask & rows.sites) === 0 ? 0 : 1));
 	let at = start + 1;
 	const field = (bit: number): number | undefined => ((mask & bit) === 0 ? undefined : head[at++]!);
@@ -595,6 +660,68 @@ export function sideRowsHead(records: RecordWords, side: number): SideRowsHead |
 export function siteKey(word: number, item: number, side: 'leading' | 'trailing' | 'inner', format: CellFormat): number | undefined {
 	if (side === 'inner') return undefined;
 	return (((word << format.nodeId.itemBits) | item) << format.sideRows.siteSideBits) | format.sideCodes[side];
+}
+
+export interface BuiltSide {
+	readonly delimiter: number | undefined;
+	readonly separator: number | undefined;
+	readonly trailingChoice: boolean | undefined;
+	readonly flanks: number | undefined;
+	readonly slots: readonly number[] | undefined;
+	readonly text?: SideSpan | undefined;
+	readonly opaqueToken?: boolean;
+}
+
+export function wordsFrom(words: ArrayLike<number>, at: number, length: number): number[] {
+	return Array.from({ length }, (_, n) => words[at + n]!);
+}
+
+export function decodeBuiltSide(words: ArrayLike<number>, at: number, format: CellFormat): BuiltSide {
+	const { fixed, slots } = format.sideRun;
+	const mask = words[at];
+	if (mask === undefined) throw new Error(`no side record at word ${at}`);
+	let delimiter: number | undefined;
+	let separator: number | undefined;
+	let flanks: number | undefined;
+	let next = at + 1;
+	for (const field of fixed) {
+		if ((mask & field.bit) === 0) continue;
+		const length = sideFieldWords(field, words, next, format);
+		if (field.bit === format.sideDelimiter) delimiter = words[next];
+		else if (field.bit === format.sideSeparatorKind) separator = words[next];
+		else if (field.bit === format.sideFlanks.bit) flanks = words[next];
+		next += length;
+	}
+	const { bit, value } = format.sideTrailingChoice;
+	const choice = mask & (bit | value);
+	if (choice === value) throw new Error(`the side record at word ${at} holds a trailing choice's value without the choice, which no writer writes`);
+	const trailingChoice = choice === 0 ? undefined : choice !== bit;
+	return { delimiter, separator, trailingChoice, flanks, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
+}
+
+export function storedSeparatorIn({ slots }: BuiltSide, { sideRun }: CellFormat): number | undefined {
+	const { words, separator } = sideRun.slots;
+	for (let at = 1; slots !== undefined && at < slots.length; at += words) if (slots[at + separator] !== 0) return slots[at + separator]! - 1;
+	return undefined;
+}
+
+export function builtSideWords({ delimiter, separator, trailingChoice, flanks, slots, text, opaqueToken }: BuiltSide, format: CellFormat): number[] {
+	const words = [0];
+	const put = (bit: number, field: readonly number[]): void => {
+		words[0] = (words[0]! | bit) >>> 0;
+		words.push(...field);
+	};
+	if (text !== undefined) {
+		const at: number[] = [];
+		writeTextRef(at, 0, { kind: BLANK_KIND_ID, entry: text.entry, offset: text.span.start, length: text.span.end - text.span.start }, format);
+		put(format.sideAt | format.sideKeepsText | (opaqueToken === true ? format.sideOpaqueToken : 0), at);
+	}
+	if (delimiter !== undefined) put(format.sideDelimiter, [delimiter]);
+	if (separator !== undefined) put(format.sideSeparatorKind, [separator]);
+	if (trailingChoice !== undefined) put(trailingChoice ? format.sideTrailingChoice.bit | format.sideTrailingChoice.value : format.sideTrailingChoice.bit, []);
+	if (flanks !== undefined) put(format.sideFlanks.bit, [flanks]);
+	if (slots !== undefined) put(format.sideRun.slots.bit, slots);
+	return words;
 }
 
 /** The slot word, the item and the side a site's key holds (`siteKey`). */
@@ -630,24 +757,11 @@ function sideFieldOffset(words: ArrayLike<number>, at: number, mask: number, for
 	return offset;
 }
 
-function sideFieldWords(field: SideField | SideSpanField, words: ArrayLike<number>, at: number, format: CellFormat): number {
+export function sideFieldWords(field: SideField | SideSpanField, words: ArrayLike<number>, at: number, format: Pick<CellFormat, 'textRef'>): number {
 	if (!('span' in field)) return field.words;
 	const head = words[at];
 	if (head === undefined) throw new Error(`a side record's span ends at word ${at}`);
 	return textRefWords(head, format);
-}
-
-export interface NamedSource {
-	readonly holder: number;
-	readonly site: number;
-	readonly span: ByteSpan;
-}
-
-export function decodeSideSides(words: ArrayLike<number>, at: number, format: CellFormat): NamedSource | undefined {
-	const holder = sideAddress(words, at, format, format.sideSides, 'source node');
-	if (holder === undefined) return undefined;
-	const from = at + sideFieldOffset(words, at, words[at]!, format, format.sideSides.bit);
-	return { holder, site: words[from + 1]!, span: { start: words[from + 3]!, end: words[from + 4]! } };
 }
 
 export function decodeSideSource(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
@@ -656,6 +770,28 @@ export function decodeSideSource(words: ArrayLike<number>, at: number, format: C
 
 export function decodeSideRead(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
 	return sideAddress(words, at, format, format.sideRead, 'read');
+}
+
+export function decodePosition(records: RecordWords, read: number, at: number): ByteSpan | undefined {
+	const { format } = records;
+	const { heldIn, bit, words } = format.sidePositions;
+	const holder = sideAddress(records.words(read, 1), wordOf(read, format), format, heldIn, 'positions');
+	if (!holder) return undefined;
+	const head = wordOf(holder, format);
+	const held = records.words(holder, 2);
+	if ((held[head]! & bit) === 0) return undefined;
+	const count = held[head + 1]!;
+	const table = records.words(holder + 2, count * words);
+	const first = head + 2;
+	let low = 0;
+	let high = count;
+	while (low < high) {
+		const middle = (low + high) >>> 1;
+		if (table[first + middle * words]! < at) low = middle + 1;
+		else high = middle;
+	}
+	const row = first + low * words;
+	return low < count && table[row] === at ? { start: table[row + 1]!, end: table[row + 2]! } : undefined;
 }
 
 function sideAddress(words: ArrayLike<number>, at: number, format: CellFormat, field: SideField, what: string): number | undefined {

@@ -34,3 +34,9 @@ describe('a node read through the native read', () => {
 		expect(() => native.read(treeId, 99)).toThrow(`index 99 names no node of tree ${treeId}`);
 	});
 });
+
+describe('a copy asked of the native engine', () => {
+	it('refuses a batch without the four words that say where to write', () => {
+		expect(() => engine().arenaCopy!(new Uint32Array(3))).toThrow('a batch of copies starts with 4 numbers, and this one holds 3');
+	});
+});

@@ -8,7 +8,7 @@
 
 use super::small::{SmallMap, SmallStack};
 
-use super::{Address, ArenaError, ArenaRead, Cell, SideRecord};
+use super::{Address, ArenaError, ArenaRead, Cell, SideRecord, TextRef};
 use crate::record::HEADER_WORDS;
 use crate::types::{FieldId, KindId, NodeId};
 
@@ -22,6 +22,11 @@ pub struct RecordShape {
     /// Each cell and presence slot, in the order the kind's render body
     /// writes their slots.
     pub order: &'static [BodySlot],
+    /// Each of the kind's slots by its number (`SlotId`), dense from 0: its
+    /// cell or presence slot, and for a token interior's capture kept as a
+    /// bit, a flag of the blank kind. A slot is available when the kind has
+    /// a shape and this an entry at its number.
+    pub slots: &'static [BodySlot],
     /// What the kind's render body writes at its `Side::Before` and
     /// `Side::After` edges, nearest the edge first.
     pub edges: [&'static [EdgePart]; 2],
@@ -35,7 +40,15 @@ pub struct RecordShape {
 
 impl RecordShape {
     /// No cells and no render-body facts, for a struct update to fill.
-    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], edges: [&[], &[]], own_text: false, ranks: &[] };
+    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], slots: &[], edges: [&[], &[]], own_text: false, ranks: &[] };
+
+    /// Whether the kind is a token interior: a token of its own text that has
+    /// slots, whose records alone can be opaque tokens
+    /// (`SideRecord::opaque_token`).
+    #[must_use]
+    pub const fn interior(&self) -> bool {
+        self.own_text && !self.slots.is_empty()
+    }
 
     /// The rank `rank_words` gives a word no cell of `order` is at, and one
     /// two of its cells are at.
@@ -70,12 +83,15 @@ impl RecordShape {
 /// hold it, or a count, the word that holds how many times its keyword
 /// occurs; with the kind its keyword shows as, and the tokens its keyword
 /// is, the stored one first and then each raw symbol the grammar folds
-/// into it.
+/// into it. A token interior's capture kept as a bit has no keyword and no
+/// kind: a text flag, the word and bit that hold it and the fixed text it
+/// spells when set, named in `RecordShape::slots` only.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BodySlot {
     Cell(u8),
     Flag { word: u32, bit: u8, kind: KindId, tokens: &'static [KindId], field: Option<FieldId> },
     Count { word: u32, kind: KindId, tokens: &'static [KindId], field: Option<FieldId> },
+    TextFlag { word: u32, bit: u8, spelling: &'static str },
 }
 
 /// One part of a kind's render body at an edge.
@@ -153,7 +169,7 @@ impl<N: RecordCells + ?Sized> RecordCells for Box<N> {
 }
 
 /// An `ERROR` node a built record holds is a leaf with a header-only record.
-impl RecordCells for crate::verbatim::VerbatimNode {
+impl<T> RecordCells for crate::verbatim::VerbatimNode<T> {
     fn shape(kind: KindId) -> Option<RecordShape> {
         (kind == KindId::ERROR).then_some(RecordShape { words: HEADER_WORDS, cells: &[], ..RecordShape::BARE })
     }
@@ -224,6 +240,9 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
         pending.push(Step::Leave(at, kind));
         arena.words(at, record.words.max(HEADER_WORDS))?;
         side.read_over(arena, super::borrowed::side_of(arena, at)?)?;
+        if side.opaque_token {
+            admit_opaque(arena, at, record, side.at)?;
+        }
         super::cell::record_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
             match Cell::decode(word, arena)? {
                 Cell::Child { at: child, .. } if arena.read_record(child) => linked.push(NodeId::record(child.0)),
@@ -245,6 +264,32 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
     Ok(linked)
 }
 
+/// Refuses an opaque token the record at `at` contradicts, `shape` its kind's
+/// and `text` what its side record holds as its text: the rules its side
+/// record's mask does not tell alone.
+///
+/// # Errors
+///
+/// `ArenaError::Malformed` for a kind that is no token interior, for a model
+/// word that is not 0, and for a text that is not its entry's whole; and what
+/// reading the record and the entry refuses.
+pub fn admit_opaque(arena: &dyn ArenaRead, at: Address, shape: RecordShape, text: Option<TextRef>) -> Result<(), ArenaError> {
+    if !shape.interior() {
+        return Err(malformed("opaque token kind", u32::from(arena.header_kind(at)?.0)));
+    }
+    let words = arena.words(at, shape.words)?;
+    if let Some(&word) = words.iter().skip(HEADER_WORDS as usize).find(|&&word| word != 0) {
+        return Err(malformed("opaque token model word", word));
+    }
+    let Some(TextRef::Slice { entry, offset, len, .. }) = text else {
+        return Err(ArenaError::Unwritable("an opaque token without its text"));
+    };
+    if offset != 0 || arena.entry_text(entry)?.len() != len as usize {
+        return Err(malformed("opaque token text length", len));
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -256,10 +301,11 @@ mod tests {
     const LEAF: KindId = KindId(8);
     const FORK: KindId = KindId(9);
     const LIST: KindId = KindId(10);
+    const TOKEN: KindId = KindId(11);
 
     /// A pair record holds one child cell, built at word 2; a fork two, at
-    /// words 2 and 3; a list the cell naming its run, at word 2; a leaf is
-    /// its header.
+    /// words 2 and 3; a list the cell naming its run, at word 2; a token
+    /// interior its one captured text, at word 2; a leaf is its header.
     fn shape(kind: KindId) -> Option<RecordShape> {
         const PAIR_CELLS: &[CellShape] = &[CellShape { word: 2, run: false, key: "_child", ..CellShape::BARE }];
         const FORK_CELLS: &[CellShape] = &[
@@ -272,6 +318,7 @@ mod tests {
             FORK => Some(RecordShape { words: 4, cells: FORK_CELLS, ..RecordShape::BARE }),
             LIST => Some(RecordShape { words: 3, cells: LIST_CELLS, ..RecordShape::BARE }),
             LEAF => Some(RecordShape { words: HEADER_WORDS, cells: &[], ..RecordShape::BARE }),
+            TOKEN => Some(RecordShape { words: 3, cells: PAIR_CELLS, slots: &[BodySlot::Cell(0)], own_text: true, ..RecordShape::BARE }),
             _ => None,
         }
     }
@@ -345,6 +392,32 @@ mod tests {
         assert_eq!(admit(&image, admitted, shape), Ok(Vec::new()));
         let after = image.record(FORK, 4, &[(2, cell(first)), (3, cell(refused))]);
         assert_eq!(admit(&image, after, shape), Err(ArenaError::Malformed { what: "side record of rows over another", word: mask::NEXT }));
+    }
+
+    /// The walk holds a record its side record marks as an opaque token to
+    /// that mark: a kind with an interior, no slot, and a whole entry for its
+    /// text.
+    #[test]
+    fn a_record_marked_as_an_opaque_token_is_admitted_with_its_text_alone() {
+        let mut image = BuiltImage::new();
+        let entry = image.entry("bf");
+        let marked = |image: &mut BuiltImage, len| {
+            let text = TextRef::Slice { kind: KindId::BLANK, entry, offset: 0, len };
+            let side = SideRecord { at: Some(text), keeps_text: true, opaque_token: true, ..SideRecord::default() };
+            side.write(&mut |words| Ok(BuiltImage::words(image, words))).expect("room")
+        };
+        let (whole, cut) = (marked(&mut image, 2), marked(&mut image, 1));
+        let captured = image.text_ref(&TextRef::Whole { kind: KindId::BLANK, entry });
+        let opaque = image.record(TOKEN, 3, &[(1, whole.0)]);
+        assert_eq!(admit(&image, opaque, shape), Ok(Vec::new()));
+        for (kind, words, held, refusal) in [
+            (LEAF, HEADER_WORDS, vec![(1, whole.0)], "opaque token kind"),
+            (TOKEN, 3, vec![(1, whole.0), (2, cell(captured))], "opaque token model word"),
+            (TOKEN, 3, vec![(1, cut.0)], "opaque token text length"),
+        ] {
+            let record = image.record(kind, words, &held);
+            assert!(matches!(admit(&image, record, shape), Err(ArenaError::Malformed { what, .. }) if what == refusal), "{refusal}");
+        }
     }
 
     #[test]

@@ -20,6 +20,14 @@ describe.each(Object.entries(engines))('%s text block', (_, engine) => {
 		expect(block.$render()).toBe('"""  \n  hi\n  """');
 	});
 
+	it.each(['ä b', '東京\n  x', '😀 '])('built with %j, takes a text outside ASCII, and builds again from its own parts', (text) => {
+		const block = build.stringLiteralTextBlock({ elements: [build.multilineStringFragment(text)] });
+		expect(block.$render()).toBe(`"""\n${text}"""`);
+		const root = engine.parse(`class A { String s = """\n${text}"""; }\n`);
+		const [parsed] = [...engine.query(root).$descendants.ofType(kinds.StringLiteralTextBlock)];
+		expect(parsed!.$with.elements(...parsed!.elements()).$render()).toBe(`"""\n${text}"""`);
+	});
+
 	it('reads a CRLF after the opening delimiter as its line terminator, not as content', () => {
 		const root = engine.parse('class A { String s = """\r\nx"""; }\n');
 		const [block] = [...engine.query(root).$descendants.ofType(kinds.StringLiteralTextBlock)];

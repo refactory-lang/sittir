@@ -52,7 +52,6 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 									}),
 									t.pair({ key: 'kindNames', value: id('KIND_NAMES') }),
 									t.pair({ key: 'rebuildWrappers', value: dot(id('triviaFacts'), 'rebuildWrappers') }),
-									t.pair({ key: 'listKinds', value: dot(id('triviaFacts'), 'listKinds') }),
 									'getActiveBackend'
 								),
 								id('options')
@@ -782,6 +781,9 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			)
 		),
 		pair('records', lambda([], call(t.import, str('./factories/records.js')))),
+		pair('draftBuilders', lambda([], call(t.import, str('./factories/draft.js')))),
+		pair('setters', lambda([], call(t.import, str('./factories/setters.js')))),
+		pair('resolveSlot', lambda([], loaded('./factories/coerce.js', dot(id('m'), 'resolveSlot')))),
 		pair('trivia', trivia),
 		pair('rootKinds', freeze(t.array(...input.rootKinds.map(num)))),
 		'querySlots',
@@ -820,6 +822,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 				call(id('hydrate'), id('node'), t.asExpression({ expression: id('tree'), type: 'TreeHandle' }))
 			)
 		),
+		pair('view', id('viewNode')),
 		...bound.flatMap(({ build, project }) => [
 			pair(
 				'portableModules',
@@ -853,6 +856,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			types('./options.js', 'IndentChar', 'Options'),
 			values('./utils.js', 'querySlots', 'structure', 'triviaFacts'),
 			...factoryImports,
+			values('./factories/objects.js', 'viewNode'),
 			values('./hash.js', 'RENDER_MODULE_HASH'),
 			imported('./render-engine.js', specifier('createRenderEngine'), typeSpecifier(`${rootTypeName}Root`)),
 			imported(

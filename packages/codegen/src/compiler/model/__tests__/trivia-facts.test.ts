@@ -4,7 +4,7 @@ import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
-import { lexicalExtrasRun, lineBreakTerminated, lineTerminated, triviaKinds, whitespaceTrivia, whitespaceTriviaKinds } from '../trivia.ts';
+import { lexicalExtrasRun, lineBreakTerminated, lineTerminated, triviaKinds, triviaWithoutFullForm, whitespaceTrivia, whitespaceTriviaKinds } from '../trivia.ts';
 import { assertWhitespaceAdmitted } from '../../assemble.ts';
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import type { NodeMap } from '../../types.ts';
@@ -25,7 +25,7 @@ function nodeMapOf(grammar: string): Promise<NodeMap> {
 	return nodeMap;
 }
 
-beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm'].map(nodeMapOf)), 120_000);
+beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm', 'csharp'].map(nodeMapOf)), 120_000);
 
 function innerGapsOf(nodeMap: NodeMap, kind: string, ctx: AdmitsOnlyTightCtx = {}): unknown {
 	const node = nodeMap.nodes.get(kind);
@@ -92,6 +92,21 @@ describe('trivia model facts', () => {
 		]);
 	});
 
+	it('names the extras whose slots do not hold all of their text, and the parts of theirs that do not: the directives of C#, and no comment', async () => {
+		const named = async (grammar: string): Promise<(string | undefined)[]> => {
+			const { nodes } = await nodeMapOf(grammar);
+			return triviaWithoutFullForm(await nodeMapOf(grammar)).map((id) => [...nodes.values()].find((node) => node.kindId === id)?.kind);
+		};
+		expect(await named('csharp')).toEqual(['region', 'endregion', 'line', 'pragma', 'nullable', 'error', 'warning', 'define', 'undef', 'line_arm1', 'line_arm2', 'pragma_arm1', 'pragma_arm2'].map((name) => `preproc_${name}`));
+		expect(await Promise.all(['rust', 'python', 'typescript', 'scm'].map(named))).toEqual([[], [], [], []]);
+	});
+
+	it('counts a kind as part of a comment only where nothing else refers to it, a supertype included: not the string literal a C# directive shares with every expression', async () => {
+		const { nodes } = await nodeMapOf('csharp');
+		const kinds = ['preproc_arg', 'preproc_line_arm1', 'string_literal', 'string_literal_content'];
+		expect(kinds.map((kind) => nodes.get(kind)?.triviaInterior)).toEqual([true, true, false, false]);
+	});
+
 	it('keeps the extras as the rule list the grammar declares', async () => {
 		expect((await nodeMapOf('rust')).extras).toEqual([
 			{ type: 'PATTERN', value: '\\s' },
@@ -133,7 +148,7 @@ describe('trivia model facts', () => {
 		expect(lineTerminated(python, 'line_continuation_nul')).toBe(false);
 		const typescript = await nodeMapOf('typescript');
 		expect(lineTerminated(typescript, 'comment_line')).toBe(true);
-		expect(lineTerminated(typescript, 'html_comment')).toBe(false);
+		expect(lineTerminated(typescript, 'html_comment')).toBe(true);
 	});
 
 	it('derives inner gaps from optional and repeat slots between the tokens, in render order, each with the slots inside it', async () => {

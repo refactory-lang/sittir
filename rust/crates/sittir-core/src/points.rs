@@ -56,25 +56,6 @@ impl HeapBytes for PointSpan {
     }
 }
 
-impl PointSpan {
-    /// The empty span at `point`.
-    #[must_use]
-    pub const fn at(point: Point) -> Self {
-        PointSpan { start: point, end: point }
-    }
-
-    /// The row of the span's last byte: a span that ends with its line break
-    /// ends on the row that break closes.
-    #[must_use]
-    pub fn last_row(&self) -> u32 {
-        if self.end.column == 0 && self.end.row > self.start.row {
-            self.end.row - 1
-        } else {
-            self.end.row
-        }
-    }
-}
-
 /// `{ row, column }`, both required.
 #[cfg(feature = "napi-bindings")]
 impl ::napi::bindgen_prelude::FromNapiValue for Point {
@@ -320,12 +301,5 @@ mod tests {
             let point = lines.point(byte).unwrap();
             assert_eq!(lines.byte(point), Some(byte), "byte {byte}");
         }
-    }
-
-    #[test]
-    fn a_span_that_ends_with_its_line_break_ends_on_the_row_it_closes() {
-        assert_eq!(PointSpan { start: p(0, 0), end: p(1, 0) }.last_row(), 0);
-        assert_eq!(PointSpan { start: p(0, 0), end: p(0, 3) }.last_row(), 0);
-        assert_eq!(PointSpan { start: p(1, 0), end: p(1, 0) }.last_row(), 1);
     }
 }

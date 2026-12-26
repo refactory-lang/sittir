@@ -15,6 +15,7 @@ import {
 	wordOf,
 	type RecordCell
 } from '@sittir/common/engine';
+import { builtSideWords, decodeBuiltSide, storedSeparatorIn, type BuiltSide } from '../../common/src/record-cell.ts';
 import { getActiveBackend } from '../src/backend.ts';
 
 type Entry = Record<string, unknown> & {
@@ -115,14 +116,37 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
+	it.each([false, true])('reads the text a builder writes beside a record, of an opaque token: %s', (opaqueToken) => {
+		const text = { entry: 12, span: { start: 0, end: 5 } };
+		const words = builtSideWords({ delimiter: 1, separator: undefined, trailingChoice: undefined, flanks: undefined, slots: undefined, text, opaqueToken }, format!);
+		expect(decodeSideSpan(words, 0, format!)).toEqual({ ...text, kept: true, opaqueToken });
+		expect(decodeSideDelimiter(words, 0, format!)).toBe(1);
+	});
+
 	it("reads each side record's span, source, read, delimiters setting and own node's site past the fields before it", () => {
 		for (const side of fixture.sides) {
-			const span = side.span === null ? undefined : { entry: side.span.entry, span: { start: side.span.start, end: side.span.endByte } };
+			const span = side.span === null ? undefined : { entry: side.span.entry, span: { start: side.span.start, end: side.span.endByte }, kept: false, opaqueToken: false };
 			expect(decodeSideSpan(side.words, 0, format!)).toEqual(span);
 			expect(decodeSideSource(side.words, 0, format!)).toBe(side.source ?? undefined);
 			expect(decodeSideRead(side.words, 0, format!)).toBe(side.read ?? undefined);
 			expect(decodeSideDelimiter(side.words, 0, format!)).toBe(side.delimiter ?? undefined);
 			expect(decodeSideAtSite(side.words, 0, format!)).toEqual(side.atSite === undefined ? undefined : [side.atSite.word, side.atSite.item]);
+			expect(decodeBuiltSide(side.words, 0, format!).delimiter).toBe(side.delimiter ?? undefined);
 		}
+	});
+
+	it("writes what a copy keeps of a side record, its list's settings and trailing choice, its document's flanks and its slots' layouts, and reads each back", () => {
+		const whole: BuiltSide = { delimiter: 2, separator: 5, trailingChoice: true, flanks: 1 + 8 * 2 ** 8, slots: [1, ...Array.from({ length: format!.sideRun.slots.words }, (_, n) => n + 1)] };
+		const fields = Object.keys(whole) as (keyof BuiltSide)[];
+		for (const trailingChoice of [true, false]) {
+			for (let held = 0; held < 2 ** fields.length; held++) {
+				const side = Object.fromEntries(fields.map((field, n) => [field, (held & (2 ** n)) === 0 ? undefined : field === 'trailingChoice' ? trailingChoice : whole[field]])) as unknown as BuiltSide;
+				expect(decodeBuiltSide([7, ...builtSideWords(side, format!)], 1, format!)).toEqual(side);
+			}
+		}
+		expect(builtSideWords({ delimiter: undefined, separator: undefined, trailingChoice: false, flanks: undefined, slots: undefined }, format!)).toEqual([format!.sideTrailingChoice.bit]);
+		expect(storedSeparatorIn(whole, format!)).toBe(3);
+		expect(storedSeparatorIn({ ...whole, slots: undefined }, format!)).toBeUndefined();
+		expect(() => decodeBuiltSide([format!.sideTrailingChoice.value], 0, format!)).toThrow("a trailing choice's value without the choice");
 	});
 });

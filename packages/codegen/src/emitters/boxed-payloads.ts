@@ -30,11 +30,11 @@ const LEAVES: ReadonlyMap<string, Layout> = new Map([
 	['Vec', BUFFER],
 	['NonEmptyVec', BUFFER],
 	['String', BUFFER],
-	['VerbatimNode', { size: 32, align: 8, niche: CAPACITY }],
+	['VerbatimNode', { ...BUFFER, niche: { ...CAPACITY, available: CAPACITY.available - 1n } }],
 	['KindId', { size: 2, align: 2, niche: undefined }],
 	['Delimiter', { size: 1, align: 1, niche: undefined }],
 	['Edges', { size: 8, align: 2, niche: { offset: 6, width: 1, available: 249n } }],
-	['TriviaText', { size: 96, align: 8, niche: CAPACITY }],
+	['TriviaText', { size: 104, align: 8, niche: CAPACITY }],
 	['NodeCoordinate', { size: 40, align: 8, niche: { offset: 36, width: 2, available: 65534n } }]
 ]);
 

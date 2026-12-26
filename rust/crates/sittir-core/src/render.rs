@@ -177,12 +177,21 @@ pub trait SourceTable {
         }
     }
 
-    /// Whether the source of `at` spells every line break `\n`, holding
-    /// no `\r`, as its parse found: a slice of it enters the writer as it is.
-    /// A table that does not know says no, and the writer respells the slice.
-    fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+    /// What the writer asks of the bytes of `at`'s source, whichever slice of
+    /// them it writes (`byte_facts`). A table that does not know answers
+    /// none: no line is known to begin inside a token, and no break to be a
+    /// token's.
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
         let _ = at;
-        false
+        None
+    }
+
+    /// How the source of `at` spells its line breaks outside tokens
+    /// (`ByteFacts::spelling`): a slice of it whose spelling agrees with the
+    /// render's newline goes out as it is. A table that does not know says
+    /// `Other`, and the writer splits the slice.
+    fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
+        self.byte_facts(at).map_or(crate::line_endings::BreakSpelling::Other, crate::byte_facts::ByteFacts::spelling)
     }
 
     /// The kind of the node a coordinate names, when the table still holds
@@ -198,23 +207,6 @@ pub trait SourceTable {
     /// visits none.
     fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         let _ = (coord, visit);
-    }
-
-    /// The byte offsets of the lines under the node a coordinate names that
-    /// begin inside a token (`engine::line_starts_inside_tokens`): a slice
-    /// re-indented to its new column leaves these lines as they are. A table
-    /// of bare sources knows no tokens and answers none.
-    fn line_starts_inside_tokens(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        let _ = coord;
-        Vec::new()
-    }
-
-    /// The delimiter the read resolved for the list of `kind` that `at`
-    /// names, found going down from `at`. A table of bare sources cannot
-    /// answer and says so.
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: KindId) -> Option<crate::types::Delimiter> {
-        let _ = (at, kind);
-        None
     }
 
     /// Visits the node a coordinate names, then each first (`Side::Before`)
@@ -289,18 +281,6 @@ pub trait SourceTable {
     fn slot_layouts(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         let _ = coord;
         Vec::new()
-    }
-
-    /// The bytes the node a coordinate names renders over with its sides: its
-    /// span, widened to the outermost extra or `ERROR` of its leading and
-    /// trailing sides. A layout run is the gap beside them, and a written
-    /// entry has no bytes. A table of bare sources knows no sides and answers
-    /// the span.
-    fn framed_span(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        match coord {
-            crate::slot::NodeIdOrCoordinate::Coordinate(at) => Some(at.span),
-            at @ crate::slot::NodeIdOrCoordinate::NodeId { .. } => self.span_of(at),
-        }
     }
 
     /// Whether the parsed node a coordinate names renders through its
@@ -436,8 +416,12 @@ impl SourceTable for ThroughTemplates<'_> {
         self.0.same_source(one, other)
     }
 
-    fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.0.breaks_spelled_lf(at)
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        self.0.byte_facts(at)
+    }
+
+    fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
+        self.0.breaks_spelled(at)
     }
 
     fn kind_of(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
@@ -446,14 +430,6 @@ impl SourceTable for ThroughTemplates<'_> {
 
     fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         self.0.for_each_descendant(coord, visit);
-    }
-
-    fn line_starts_inside_tokens(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.0.line_starts_inside_tokens(coord)
-    }
-
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: KindId) -> Option<crate::types::Delimiter> {
-        self.0.list_delimiter(at, kind)
     }
 
     fn for_each_edge_level(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(EdgeLevel)) {
@@ -482,10 +458,6 @@ impl SourceTable for ThroughTemplates<'_> {
 
     fn slot_layouts(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         self.0.slot_layouts(coord)
-    }
-
-    fn framed_span(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        self.0.framed_span(coord)
     }
 
     fn renders_through_template(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -643,14 +615,41 @@ impl JoinArm {
 }
 
 pub trait RenderSink {
-    /// Writes `text`'s bytes as text. Native reads no text it writes as
-    /// UTF-8; a bad sequence reaches the output as it is, and the string
-    /// made from the output replaces it (`utf8::REPLACEMENT`).
+    /// Writes `text`, the bytes of a token or a comment, which keep their
+    /// line breaks as they are spelled, save where it ends in layout
+    /// (`swallow_cr`, `layout_text_bytes`).
+    /// Native reads no text it writes as UTF-8; a bad sequence reaches the
+    /// output as it is, and the string made from the output replaces it
+    /// (`utf8::REPLACEMENT`).
     ///
     /// # Errors
     ///
     /// What writing the text refuses.
     fn text_bytes(&mut self, text: &[u8]) -> RenderResult;
+    /// Writes `text`, which ends in layout: that of an entry of a side, or
+    /// of a kind whose last line breaks take the render's newline
+    /// (`options::KindFlags::LAYOUT_BREAKS`), as a gap's do. Any other line
+    /// break in it keeps its bytes. A sink that keeps no line break apart
+    /// from another writes it as `text_bytes` does.
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    fn layout_text_bytes(&mut self, text: &[u8]) -> RenderResult {
+        self.text_bytes(text)
+    }
+    /// Writes `text`, an `ERROR`'s, `facts` those of its bytes: the line
+    /// breaks between the tokens it holds take the render's newline, as a
+    /// gap's do, and each token keeps its own. A sink that keeps no line
+    /// break apart from another writes it as `text_bytes` does.
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    fn error_text_bytes(&mut self, text: &[u8], facts: &crate::byte_facts::ByteFacts) -> RenderResult {
+        let _ = facts;
+        self.text_bytes(text)
+    }
     /// Arms the join test of the next write (`JoinArm`). Arms given before one
     /// write combine and that write takes them; an empty write leaves them for
     /// the one after it.
@@ -797,8 +796,10 @@ pub trait RenderSink {
     /// indentation it began with.
     fn close_frame(&mut self) {}
     /// Whether the open frame is `coord`'s node's: an alias envelope rebuilt
-    /// around its read content names one parser node twice, and its sides
-    /// frame the content once.
+    /// around its read content names one parser node twice, as two kinds,
+    /// and its sides frame the content once. A copy of the node itself that
+    /// stands below its rebuilt one has the node's kind, and a frame of its
+    /// own.
     fn in_frame_of(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         let _ = coord;
         false
@@ -975,10 +976,15 @@ pub trait RenderSink {
         let _ = (kind, flag);
         false
     }
-    /// Whether the text now being written belongs to a line-terminated kind,
-    /// whose pattern can take the `\r` of a `\r\n` as its last character: a
-    /// text ending in `\r` then drops it, and the break is written by whatever
-    /// follows. Returns the setting it replaces, so a caller can restore it.
+    /// Whether the text now being written ends in layout, as an entry's and
+    /// that of a kind the options name (`options::KindFlags::LAYOUT_BREAKS`)
+    /// do. A pattern in it can take the `\r` of a `\r\n` as its last
+    /// character: a text ending in `\r` then drops it, and the break is
+    /// written by whatever follows, a seam of the kind's own or the line end
+    /// held after it; the line breaks that end the text otherwise take the
+    /// render's newline. A caller-flanked text (`verbatim`) holds no line
+    /// end, so a `\r` ending it is its break. Returns the setting it
+    /// replaces, so a caller can restore it.
     fn swallow_cr(&mut self, on: bool) -> bool {
         let _ = on;
         false
@@ -1038,6 +1044,32 @@ impl dyn RenderSink + '_ {
     /// What writing the text refuses.
     pub fn text(&mut self, text: impl AsRef<[u8]>) -> RenderResult {
         self.text_bytes(text.as_ref())
+    }
+
+    /// Writes `text`, which ends in layout, through a sink of any type
+    /// (`RenderSink::layout_text_bytes`).
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    pub(crate) fn layout_text(&mut self, text: impl AsRef<[u8]>) -> RenderResult {
+        self.layout_text_bytes(text.as_ref())
+    }
+
+    /// Runs `body`, with `swallow_cr` on when the text it writes
+    /// `ends_in_layout`, then gives back the setting it replaced.
+    ///
+    /// # Errors
+    ///
+    /// What `body` refuses.
+    pub(crate) fn with_swallow_cr(&mut self, ends_in_layout: bool, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        if !ends_in_layout {
+            return body(self);
+        }
+        let outer = self.swallow_cr(true);
+        let written = body(self);
+        self.swallow_cr(outer);
+        written
     }
 }
 
@@ -1128,7 +1160,8 @@ pub fn write_root(
 }
 
 /// `write_root` past its closures, so the writer is compiled once here and not
-/// once per root.
+/// once per root. The output spells layout's line breaks with the options'
+/// newline as it appends them, so the bytes it holds are the render's.
 fn write_either(
     ctx: &crate::prepare::RenderContext<'_>,
     word: &WordMatcher,
@@ -1137,9 +1170,11 @@ fn write_either(
     root: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
 ) -> Result<Vec<u8>, RenderError> {
     let mut out = Vec::new();
+    let newline = ctx.options.newline.as_str();
     match ctx.options.width {
-        None => write_to(&mut out, ctx, word, table, document, root)?,
-        Some(width) => write_to(&mut crate::break_output::BreakOutput::new(&mut out, width, &ctx.options.indent), ctx, word, table, document, root)?,
+        None if newline == "\n" => write_to(&mut out, ctx, word, table, document, root)?,
+        None => write_to(&mut crate::output::Spelled { out: &mut out, newline: newline.as_bytes() }, ctx, word, table, document, root)?,
+        Some(width) => write_to(&mut crate::break_output::BreakOutput::new(&mut out, width, &ctx.options.indent).with_newline(newline), ctx, word, table, document, root)?,
     }
     Ok(out)
 }

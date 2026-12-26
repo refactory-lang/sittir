@@ -6,7 +6,7 @@
  * Run with: pnpm --filter @sittir/types type-check
  */
 
-import type { HoldsSource, KindEnum, LooseValue, NodeNs, RefuseUndeclared } from '../src/index.ts';
+import type { NodeMarker, KindEnum, LooseValue, NodeNs, RefuseUndeclared } from '../src/index.ts';
 
 declare enum Kind {
 	Path = 1,
@@ -85,9 +85,9 @@ type Started = LooseValue<StartedPath, {}, Texts, Rows>;
 declare function wide<const V extends Wide>(value: V & RefuseUndeclared<V, Wide>): void;
 declare function narrow<const V extends Narrow>(value: V & RefuseUndeclared<V, Narrow>): void;
 declare function started<const V extends Started>(value: V & RefuseUndeclared<V, Started>): void;
-declare const word: Word & HoldsSource;
-declare const call: Call & HoldsSource;
-declare const items: Items & HoldsSource;
+declare const word: Word & NodeMarker;
+declare const call: Call & NodeMarker;
+declare const items: Items & NodeMarker;
 
 export function aNamedKeyTakesWhatTheNarrowingReads(text: string): void {
 	narrow({ name: 'a', items: ['a'] });

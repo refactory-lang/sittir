@@ -203,16 +203,16 @@ impl<W: Nodes, T: Dismantle<W>> Dismantle<W> for std::vec::IntoIter<T> {
 #[doc(hidden)]
 #[macro_export]
 macro_rules! nodeless_codec {
-    ($($ty:ty),* $(,)?) => {
+    ($($ty:ty $(where $of:ident)?),* $(,)?) => {
         $(
-            impl<W: $crate::codec::Nodes> $crate::codec::Dismantle<W> for $ty {
+            impl<W: $crate::codec::Nodes $(, $of)?> $crate::codec::Dismantle<W> for $ty {
                 fn dismantle(self, _: &mut ::std::vec::Vec<W::Whole>) {}
             }
-            impl<W: $crate::codec::Nodes> $crate::codec::Parts<W> for $ty {
+            impl<W: $crate::codec::Nodes $(, $of)?> $crate::codec::Parts<W> for $ty {
                 fn parts(self, _: &mut ::std::vec::Vec<W::Whole>) {}
             }
             $crate::napi_codec! {
-                impl<W: $crate::codec::Frames> $crate::codec::Codec<W> for $ty {
+                impl<W: $crate::codec::Frames $(, $of: $crate::codec::WireNode)?> $crate::codec::Codec<W> for $ty {
                     type DecodeWait = !;
                     type EncodeWait = !;
                     unsafe fn decode(env: $crate::__napi::sys::napi_env, value: $crate::__napi::sys::napi_value, _: &mut ::core::option::Option<W::DecodeFrame>) -> $crate::__napi::Result<$crate::codec::Begun<Self, Self::DecodeWait>> {
@@ -239,9 +239,9 @@ macro_rules! nodeless_codec {
     };
 }
 
-nodeless_codec!(crate::verbatim::VerbatimNode, crate::trivia::TriviaText);
+nodeless_codec!(crate::verbatim::VerbatimNode<T> where T, crate::trivia::TriviaText);
 
-impl Height for crate::verbatim::VerbatimNode {
+impl<T> Height for crate::verbatim::VerbatimNode<T> {
     fn tallest(&self) -> Option<u16> {
         Some(0)
     }

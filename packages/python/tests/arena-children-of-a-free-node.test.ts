@@ -73,7 +73,7 @@ describe('a node a factory outside any engine builds around nodes of another are
 		using parser = await createEngine(python, { nodeStorage: 'arena' });
 		using renderer = await createEngine(python, { nodeStorage: 'arena' });
 		const [parsed] = stringsOf(parser, "x = r'a'\n");
-		expect(() => String(renderer.render(coerceToExecStatement({ code: parsed } as never) as never))).toThrow(/holds only nodes its own engine built or parsed, not a node of kind \d+ another engine parsed/);
-		expect(() => String(renderer.render(coerceToExecStatement({ code: builtString(parser) } as never) as never))).toThrow(/holds only nodes its own engine built or parsed, not a node of kind \d+ another engine built/);
+		expect(() => String(renderer.render(coerceToExecStatement({ code: parsed } as never) as never))).toThrow(/holds only nodes its own engine built or parsed, and the node of kind \d+ belongs to another engine/);
+		expect(() => String(renderer.render(coerceToExecStatement({ code: builtString(parser) } as never) as never))).toThrow(/holds only nodes its own engine built or parsed, and the node of kind \d+ belongs to another engine/);
 	});
 });

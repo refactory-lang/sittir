@@ -20,7 +20,9 @@ describe('an argument of the builder\'s own kind', () => {
 
 	it('is one element of a list that can hold itself', () => {
 		const inner = rs.build.tuplePattern(x, y);
-		expect(rs.build.tuplePattern(inner).elements()).toEqual([inner]);
+		const elements = rs.build.tuplePattern(inner).elements() ?? [];
+		const element = elements[0] as { $equals(other: unknown): boolean } | undefined;
+		expect([elements.length, element?.$equals(inner)]).toEqual([1, true]);
 	});
 
 	it('is one element of a spread kind', () => {

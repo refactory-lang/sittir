@@ -23,7 +23,7 @@ const facts = (inner: readonly string[] = []) => ({
 	kinds: new Set(['comment']),
 	innerKinds: new Set(inner),
 	rebuildWrappers: new Set<number>(),
-	listKinds: new Set<number>(), layout: new Set<number>(), innerRegions: new Map<number, readonly string[]>(), namedUnits: new Set<number>()
+	layout: new Set<number>(), innerRegions: new Map<number, readonly string[]>(inner.map(() => [1, ['_a', '_statements']])), namedUnits: new Set<number>()
 });
 const handleOf = (inner?: readonly string[]) => liveHandle({ render: () => 'rendered', trivia: facts(inner) });
 
@@ -39,13 +39,6 @@ describe('renderText', () => {
 });
 
 describe('rebuilt', () => {
-	it('hands the source node trivia to the node it returns', () => {
-		const handle = handleOf();
-		const source = factoryNode({ $type: 1, _a: undefined, $_layout: { trivia: { leading: [comment('// c')] } } }) as unknown as AnyUntypedNode;
-		const result = rebuilt(source, handle, () => factoryNode({ $type: 1, _a: 'v' }) as unknown as AnyUntypedNode);
-		expect(result.$_layout?.trivia).toBe(source.$_layout?.trivia);
-	});
-
 	it('runs the rebuild inside the engine of the node, and with no engine just runs it', () => {
 		const handle = handleOf();
 		const seen: unknown[] = [];
@@ -54,13 +47,19 @@ describe('rebuilt', () => {
 		expect(rebuilt(node, undefined, () => 5)).toBe(5);
 	});
 
+	const holding = (slots: object): AnyUntypedNode => factoryNode({ $type: 1, ...slots, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
+
 	it('refuses inner comments on a node that is no longer empty', () => {
+		const handle = handleOf(['block']);
+		const [source, filled, empty] = [holding({}), holding({ _a: 'v' }), holding({})];
+		expect(() => rebuilt(source, handle, () => filled)).toThrow('holds inner comments');
+		expect(rebuilt(source, handle, () => empty)).toBe(empty);
+	});
+
+	it('refuses inner comments on a node of a kind with no inner side, also when it was not empty before', () => {
 		const handle = handleOf();
-		const source = factoryNode({ $type: 1, $_layout: { trivia: { inner: [comment('// c')] } } }) as unknown as AnyUntypedNode;
-		expect(() => rebuilt(source, handle, () => factoryNode({ $type: 1, _a: 'v' }) as unknown as AnyUntypedNode)).toThrow(
-			'holds inner comments'
-		);
-		expect(rebuilt(source, handle, () => factoryNode({ $type: 1 }) as AnyUntypedNode).$_layout?.trivia).toBe(source.$_layout?.trivia);
+		expect(() => rebuilt(holding({}), handle, () => holding({ _a: 'v' }))).toThrow('holds inner comments');
+		expect(() => rebuilt(holding({ _a: 'v' }), handle, () => holding({ _a: 'w' }))).toThrow('holds inner comments');
 	});
 });
 
@@ -108,12 +107,13 @@ describe('list members', () => {
 		expect(list.with(0, 'z')).toEqual(['z', 'b', 'c']);
 	});
 
-	it('listItems freezes the elements and reads a content-only wrapper as its content', () => {
+	it('listItems gives the elements as they are, and reads a content-only wrapper as its content', () => {
 		const content = { $type: 5 };
 		const wrapped = { $type: 8, attr: () => undefined, expression: () => content };
-		const items = listItems([wrapped, 'x'], { kind: 8, content: 'expression', decorations: ['attr'] });
+		const elements = [wrapped, 'x'];
+		expect(listItems(elements, undefined)).toBe(elements);
+		const items = listItems(elements, { kind: 8, content: 'expression', decorations: ['attr'] });
 		expect(items).toEqual([content, 'x']);
-		expect(Object.isFrozen(items)).toBe(true);
 		const decorated = { ...wrapped, attr: () => 'a' };
 		expect(listItems([decorated], { kind: 8, content: 'expression', decorations: ['attr'] })[0]).toBe(decorated);
 	});

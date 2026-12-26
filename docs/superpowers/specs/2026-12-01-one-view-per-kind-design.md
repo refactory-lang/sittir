@@ -41,7 +41,7 @@ The maintainer, 2026-12-01:
 
 ### Built leaves
 
-- **Before placement, a leaf is its kind, its text, `$render` and `$engine`.** A leaf builder (`build.identifier('futures')`) returns a frozen plain literal of `$type`, `$text` (the same member a read leaf has), `$render` and `$engine`, and nothing else: no `$trivia`, no `$equals` (it has no address), no list of the sites it was placed at, and no trivia held for later. A builder takes it as it takes a leaf's text.
+- **Before placement, a leaf is its kind, its text, `$render`, `$engine` and `$update`.** A leaf builder (`build.identifier('futures')`) returns a plain literal of `$type`, `$text` (the same member a read leaf has), `$render`, `$engine` and `$update`, and nothing else: no `$trivia`, no `$equals` (it has no address), no list of the sites it was placed at, and no trivia held for later. It isn't frozen, since `$update` writes its text and it notes the [first place it is put in](2026-12-16-textref-rendered-text-design.md#first-placement); its members are read-only in the types. A builder takes it as it takes a leaf's text.
 - **A placed leaf is read as a view.** Reading a leaf slot gives a view bound to its site (holder, slot word, item), with the kind's members and its `$trivia` positions. Trivia written through it is written at that site only. In arena storage that is the view the cell's read makes today; in object storage the accessor makes the view over the stored literal the first time it reads the slot, and the holder keeps it.
 - **No trivia before placement, and none carried after it.** Trivia is written on a placed leaf through its view. A leaf literal placed in two holders is two sites, each with its own trivia. A side written at one site never reaches the other.
 - **What goes.** The leaf's per-placement site list (`[LEAF_SITES]`, its pruning of dead sites), the trivia a leaf held until placement, and the unplaced leaf's `$trivia`. A leaf literal has no address, so it is never `$equals` a view.
@@ -90,7 +90,7 @@ Each of these kept the registry and changed how it is held. The registry is the 
 - A built child read through its root is `$equals` the node its builder returned, in both storages, and in object storage is that object.
 - A `$with` draft of a parsed node is not `$equals` that node.
 - A query result and an accessor read of one parsed node are `$equals` in both storages; a node from another tree, another node, and an alias envelope against its own content are not.
-- A leaf builder's result has only `$type`, `$text`, `$render` and `$engine`, is frozen, and a builder places it as it would the text.
+- A leaf builder's result has only `$type`, `$text`, `$render`, `$engine` and `$update`, and a builder places it as it would the text.
 - A leaf read from its holder has the kind's members and `$trivia`; trivia written through it reaches its own site and no other placement of the same literal.
 - A tree never released and dropped by the caller keeps no view after a forced collection, in both storages.
 - After an arena root's release, its nodes' renders refuse; once the released bit is built, their accessors and text reads refuse too, in the same job as the release and after it, while another tree keeps the chunk live. An object-storage read after dispose works.

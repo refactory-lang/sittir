@@ -27,8 +27,10 @@ interface Model {
 	readonly textOf: ReadonlyMap<number, string>;
 }
 
-/** What a field of a Rust node struct says of its slot, which its place among the struct's slot fields numbers. */
-type RustSlot = Pick<SlotFacts, 'storageKey' | 'keywordKinds' | 'cardinality'>;
+/** What a field of a Rust node struct says of its slot. */
+interface RustSlot extends Pick<SlotFacts, 'storageKey' | 'keywordKinds' | 'cardinality'> {
+	readonly number: number;
+}
 
 interface RustSlots {
 	readonly slots: ReadonlyMap<number, readonly RustSlot[]>;
@@ -120,7 +122,7 @@ async function rustSlotsOf(source: string, kindIds: string): Promise<RustSlots> 
 					if (storageKey === undefined || !field.includes('#[slot')) return [];
 					const type = /^pub (?:r#)?\w+: (?:::sittir_core::)?(\w+)/m.exec(field)![1]!;
 					const presence = /\bpresence = (.*?)(?:, word|$)/.exec(args ?? '')?.[1] ?? '';
-					return [{ storageKey, keywordKinds: kindsIn(presence), cardinality: CARDINALITY_OF_TYPE[type] ?? 'one' }];
+					return [{ storageKey, number: Number(/\bnumber = (\d+)/.exec(args ?? '')?.[1]), keywordKinds: kindsIn(presence), cardinality: CARDINALITY_OF_TYPE[type] ?? 'one' }];
 				});
 				slots.set(kind!, fields);
 			}
@@ -145,7 +147,7 @@ function disagreements({ slots, textOf }: Model, javascript: QuerySlots, rust: R
 		const rows: readonly QuerySlotEntry[] = javascript[kind] ?? [];
 		const fields = rust.slots.get(holder);
 		compare('JavaScript', '', 'the number of each slot', numbered, [...rows].sort(([, a], [, b]) => a - b).map(([, number, , storageKey]) => `${number} ${storageKey}`));
-		if (fields !== undefined) compare('Rust', '', 'the number of each slot', numbered, fields.map(({ storageKey }, number) => `${number} ${storageKey}`));
+		if (fields !== undefined) compare('Rust', '', 'the number of each slot', numbered, [...fields].sort((a, b) => a.number - b.number).map(({ storageKey, number }) => `${number} ${storageKey}`));
 		else if (rust.shown.has(kind)) found.push(`${nameOf(kind)}: Rust shows a node as this kind and has no struct for its slots`);
 		for (const { storageKey, accessor, keyword, keywordKinds, cardinality, defaulted, blank } of facts) {
 			const row = rows.find(([, , , key]) => key === storageKey);
@@ -219,7 +221,7 @@ describe('a slot fact that no longer matches the model', async () => {
 	});
 
 	it.each([
-		['the order of two fields', /(    #\[wire\(key = "_async"\)\]\n.*\n.*\n)(    #\[wire\(key = "_name"\)\]\n.*\n.*\n)/, '$2$1', /^function_definition: the number of each slot is .*"0 _async","1 _name".* and .*"0 _name","1 _async".* in Rust$/],
+		['a number', 'number = 0, field = field::ASYNC', 'number = 7, field = field::ASYNC', /^function_definition: the number of each slot is .*"0 _async".* and .*"7 _async".* in Rust$/],
 		['a storage key', '"_async"', '"_asynchronous"', /^function_definition: the number of each slot is .* and .*"0 _asynchronous".* in Rust$/],
 		["a keyword's kind", 'presence = kind::ASYNC_KEYWORD', 'presence = kind::STAR', /^function_definition\._async: Rust reads kind 8 as the keyword, which is "\*"$/],
 		['a keyword read as a node', 'pub async_: bool', 'pub async_: Option<Node>', /^function_definition\._async: the cardinality is "keyword" in the model and "optional" in Rust$/],
@@ -229,6 +231,12 @@ describe('a slot fact that no longer matches the model', async () => {
 		const changed = source.replace(from, to);
 		expect(changed).not.toBe(source);
 		expect(await found(rows, changed)).toContainEqual(expect.stringMatching(report));
+	});
+
+	it('is not reported when two fields change places, since each states its number', async () => {
+		const swapped = source.replace(/(    #\[wire\(key = "_async"\)\]\n.*\n.*\n)(    #\[wire\(key = "_name"\)\]\n.*\n.*\n)/, '$2$1');
+		expect(swapped).not.toBe(source);
+		expect(await found(rows, swapped)).toEqual([]);
 	});
 
 	it('is reported when the JavaScript table has no row for a kind', async () => {
@@ -242,7 +250,7 @@ describe('a slot fact that no longer matches the model', async () => {
 	});
 
 	it("is reported when a Rust struct marks none of its kind's slots", async () => {
-		const unmarked = source.replace(/ +#\[slot\(presence = kind::DOT.*\n/, '');
+		const unmarked = source.replace(/ +#\[slot\(number = 0, presence = kind::DOT.*\n/, '');
 		expect(unmarked).not.toBe(source);
 		expect(await found(rows, unmarked)).toEqual(['import_prefix: the number of each slot is ["0 _dot"] in the model and [] in Rust']);
 	});

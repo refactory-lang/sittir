@@ -15,6 +15,7 @@ import { emitThroughPin } from '../../codegen/src/emitters/pinned/__tests__/supp
 import { emittedPathReader } from '../../codegen/src/emitters/pinned/__tests__/support.ts';
 import { conditionReads, isProbe, probeOf, readRowsOf, type ReadRows } from '../../common/tests/support/probed.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
 import { languageByName } from '../src/languages.ts';
 import { emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
@@ -356,7 +357,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(Object.entries(TESTED) as 
 			for (const [source, expected] of each.sources) {
 				const [node] = engine.query(engine.parse(source)).$descendants.ofType(kinds[each.kind] as never) as Iterable<{ readonly $type: number }>;
 				const condition = conditionOf(each);
-				const native = treeOf(node!)!.query!.planHolds([nodeAddressOf(node as never)!], condition.plan as QueryPlan)[0];
+				const native = treeOf(node!)!.query!.planHolds([nodeAddressOf(node as never)!], condition.plan as QueryPlan, routeReadOf(node!))[0];
 				expect({ source, native, classified: conditionReads(rows, node!, condition), generated: isProbe(path(node!)) }).toEqual({ source, native: expected, classified: expected, generated: expected });
 			}
 		});

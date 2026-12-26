@@ -8,11 +8,12 @@ const rs = await createEngine(rust);
 const objects = await createEngine(rust, { nodeStorage: 'object' });
 const { Blankline: blankline, Newline: newline } = rs.kinds;
 
-const statementsOf = (source: string, deep = false, engine = rs) => {
-	const item = engine.parse(source, { depth: deep ? Infinity : 1 }).statements()[0];
+const itemsIn = (engine: typeof rs, root: ReturnType<typeof rs.parse>) => {
+	const item = root.statements()[0];
 	if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function item');
 	return [...item.body().statements()].filter((statement) => engine.is.expressionStatement(statement));
 };
+const statementsOf = (source: string, deep = false, engine = rs) => itemsIn(engine, engine.parse(source, { depth: deep ? Infinity : 1 }));
 
 describe('a read node carries the whitespace beside a comment it owns, and the blank line that sets a list item apart, as whitespace trivia, and no other', () => {
 	it('holds the blank line between two statements on the first one\'s trailing side, and nothing on the second\'s leading side: an item owns the blank line after it (once the second\'s leading side held it)', () => {
@@ -64,10 +65,13 @@ describe('a read node carries the whitespace beside a comment it owns, and the b
 		['arena', rs],
 		['object', objects]
 	] as const)('keeps what was written over what was read, in %s storage', (_storage, engine) => {
-		const [, b] = statementsOf('fn f() {\n    a;\n\n    b;\n}\n', false, engine);
-		b!.$trivia.leading(newline);
-		expect(b!.$trivia.leading()).toEqual([newline]);
-		expect(b!.$trivia.trailing()).toEqual([]);
+		const root = engine.parse('fn f() {\n    a;\n\n    b;\n}\n');
+		itemsIn(engine, root)[1]!.$update((draft) => {
+			draft.$trivia.with({ leading: [newline] });
+		});
+		const b = itemsIn(engine, root)[1]!;
+		expect(b.$trivia.leading()).toEqual([newline]);
+		expect(b.$trivia.trailing()).toEqual([]);
 	});
 
 	it('reads the trivia of a type name of a deep read', () => {

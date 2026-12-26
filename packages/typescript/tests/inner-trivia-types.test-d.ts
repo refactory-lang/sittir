@@ -28,16 +28,18 @@ parsedArgs.$with.elements().$trivia.inner();
 parsedArgs.$with.elements().$trivia.leading();
 
 declare const plainNarrowed: T.StatementBlock & { readonly $type: T.StatementBlock['$type'] };
-if (engine.isEmptyNode(plainNarrowed)) plainNarrowed.$trivia.inner(engine.build.commentLine(' TODO')) satisfies T.EmptyStatementBlock;
+if (engine.isEmptyNode(plainNarrowed)) plainNarrowed.$trivia.with({ inner: [engine.build.commentLine(' TODO')] }) satisfies T.EmptyStatementBlock;
 
 declare const boundNarrowed: T.StatementBlock.Bound & { readonly $type: T.StatementBlock['$type'] };
-if (engine.isEmptyNode(boundNarrowed)) boundNarrowed.$trivia.inner(engine.build.commentLine(' TODO')) satisfies T.EmptyStatementBlock;
+if (engine.isEmptyNode(boundNarrowed)) boundNarrowed.$trivia.with({ inner: [engine.build.commentLine(' TODO')] }) satisfies T.EmptyStatementBlock;
 
 declare const parsedNarrowed: T.StatementBlock.Parsed & { readonly $type: T.StatementBlock['$type'] };
-if (engine.isEmptyNode(parsedNarrowed)) parsedNarrowed.$trivia.inner(engine.build.commentLine(' TODO')) satisfies T.EmptyStatementBlock.Parsed;
+if (engine.isEmptyNode(parsedNarrowed)) parsedNarrowed.$trivia.with({ inner: [engine.build.commentLine(' TODO')] }) satisfies T.EmptyStatementBlock.Parsed;
 
 declare const tagged: T.StatementBlock.Bound & { readonly reviewTag: 'tracked' };
 if (engine.isEmptyNode(tagged)) {
 	tagged.reviewTag satisfies 'tracked';
-	tagged.$trivia.inner(engine.build.commentLine(' TODO')) satisfies T.EmptyStatementBlock;
+	tagged.$update((draft) => {
+		draft.$trivia.with({ inner: [engine.build.commentLine(' TODO')] });
+	});
 }

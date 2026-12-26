@@ -9,13 +9,13 @@ vi.mock('../src/span.ts', async (importOriginal) => {
 
 const NAME = 'café_名前';
 
-type TextArena = { textRef(kind: number, text: string): { readonly at: number }; textOf(textRef: number): string };
+type TextArena = { textRef(kind: number, text: string): number; textOf(textRef: number): string };
 
 describe("a source's byte index table", () => {
 	it('is not built for a whole text, which no slice reads', async () => {
 		using rs = await rust.createEngine({ nodeStorage: 'arena' });
 		const arena = (rs.parse('fn a() {}\n') as unknown as { $tree: { arena: TextArena } }).$tree.arena;
-		const { at } = arena.textRef(rust.kinds.Identifier, NAME);
+		const at = arena.textRef(rust.kinds.Identifier, NAME);
 		vi.mocked(span.byteIndexTable).mockClear();
 		expect(arena.textOf(at)).toBe(NAME);
 		expect(span.byteIndexTable).not.toHaveBeenCalled();

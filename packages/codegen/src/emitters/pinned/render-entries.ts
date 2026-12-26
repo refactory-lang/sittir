@@ -80,8 +80,7 @@ export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =
 			t.useDeclaration({ argument: inCore('types', 'KindId') }),
 			t.useDeclaration({ argument: t.useAsClause({ path: inCore('layout', 'Layout'), name: '_' }) }).$trivia.leading('\n\n'),
 			t.useDeclaration({ argument: t.qualifiedIdentifier({ qualifier: kinds.Super, name: 'options' }) }),
-			t.useDeclaration({ argument: t.scopedUseList({ path: kinds.Super, list: t.useList(t.useAsClause({ path: 'field_ids', name: 'field' }), t.useAsClause({ path: 'kind_ids', name: 'kind' })) }) }),
-			t.useDeclaration({ argument: inRoot('VerbatimNode') })
+			t.useDeclaration({ argument: t.scopedUseList({ path: kinds.Super, list: t.useList(t.useAsClause({ path: 'field_ids', name: 'field' }), t.useAsClause({ path: 'kind_ids', name: 'kind' })) }) })
 		];
 	};
 
@@ -198,12 +197,12 @@ export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =
 					{ name: 'render_entry_record', exported: true, trailingComma: true },
 					[...taken, sink],
 					types.renderResult,
-					[fromSource(call(inCore('slot', 'write_coordinate'), 'at', kinds.FalseKeyword, 'w'))],
+					[fromSource(call(inCore('slot', 'write_coordinate'), t.tryExpression(call(inCore('prepare', 'prepared_source'), 'at', 'ctx')), kinds.FalseKeyword, 'w'))],
 					withNode(on('node', 'render', 'w'))
 				),
-				'Write the built record `root` names into `w` as a trivia entry in',
-				'the side that holds it (`sittir_core::arena::RecordGrammar::render_entry`),',
-				'as `render_record` renders it, where `w` stands.'
+				'Write the record `root` names into `w` as a trivia entry in the side',
+				'that holds it (`sittir_core::arena::RecordGrammar::render_entry`), as',
+				'`render_record` renders it, where `w` stands.'
 			),
 			documented(
 				fn(

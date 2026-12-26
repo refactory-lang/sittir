@@ -61,13 +61,13 @@ describe('factory ergonomics', () => {
 		it('emits $with setter that calls factory with direct value', async () => {
 			const { readFileSync } = await import('node:fs');
 			const { resolve } = await import('node:path');
-			const content = readFileSync(resolve(import.meta.dirname, '../../../rust/src/factories/objects.ts'), 'utf-8');
-			// The setter of a forwarding factory calls the direct builder with the value, so it stores the
-			// slot type only: neither the config-spread form nor the dispatcher that builds the target.
-			const labelMatch = content.match(/function buildLabel\$with\(node[\s\S]*?\n\}/);
+			const content = readFileSync(resolve(import.meta.dirname, '../../../rust/src/factories/setters.ts'), 'utf-8');
+			// The setter of a forwarding factory writes the value as the direct builder stores it, so it
+			// takes the slot type only: neither the config-spread form nor the dispatcher that builds the target.
+			const labelMatch = content.match(/function withLabel\(node[\s\S]*?\n\}/);
 			expect(labelMatch).not.toBeNull();
 			const labelBody = labelMatch![0];
-			expect(labelBody).toMatch(/=> buildLabel\(value\)/);
+			expect(labelBody).toMatch(/=> buildLabel\$patch\(node, value\)/);
 			// Not the config-spread form
 			expect(labelBody).not.toMatch(/\.\.\.\s*config/);
 		});

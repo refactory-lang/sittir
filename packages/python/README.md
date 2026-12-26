@@ -48,7 +48,7 @@ module.$render() === source; // true
 
 ## Comments
 
-`$trivia` attaches comments to a node. A loose string is built into the grammar's default comment.
+`$trivia.with` gives a copy of a node with other comments around it; `$update` changes them on the node itself. A loose string is built into the grammar's default comment.
 
 ```ts
 import python from '@sittir/python';
@@ -61,7 +61,7 @@ const fn = py.build.functionDefinition({
 	body: py.build.suiteBlock(py.build.passStatement)
 });
 
-fn.$trivia.leading('# entry point').$render(); // "# entry point\ndef greet():\n    pass\n"
+fn.$trivia.with({ leading: ['# entry point'] }).$render(); // "# entry point\ndef greet():\n    pass\n"
 ```
 
 ## Guards
@@ -79,8 +79,7 @@ const built = py.build.functionDefinition({
 });
 
 py.isNode(built); // true
-py.isFactoryNode(built); // true
-py.isParsedNode(built); // false
+py.isNode({ $type: built.$type }); // false
 ```
 
 ## Types

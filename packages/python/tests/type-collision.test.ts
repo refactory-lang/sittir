@@ -10,12 +10,13 @@
 
 import { describe, it, expect } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine, Source, sourceOf } from '@sittir/common';
+import { createEngine } from '@sittir/common';
+import { dataOf } from '@sittir/common/utils';
 
 const py = await createEngine(python, { nodeStorage: 'object' });
 
 const typeNode = (text: string) => py.build.type(py.build.identifier(text));
-const keysOf = (n: unknown) => Object.keys(n as Record<string, unknown>);
+const keysOf = (n: object) => Object.keys(dataOf(n));
 
 describe('python type_alias_statement collision', () => {
 	it('$type holds the kind discriminant and the `type` keyword has no storage key', () => {
@@ -25,7 +26,6 @@ describe('python type_alias_statement collision', () => {
 		expect(node.$type).not.toBe(py.kinds.Type);
 		expect(keysOf(node)).not.toContain('_type');
 		expect(keysOf(node)).toEqual(expect.arrayContaining(['_name', '_value']));
-		expect(sourceOf(node)).toBe(Source.Factory);
 	});
 
 	it('renders the keyword from the template, not from storage', () => {

@@ -1,9 +1,12 @@
 import type { AnyUntypedNode } from '@sittir/types';
 import { isLive, type EngineHandle, type LiveEngine } from './engine-scope.ts';
 import { applyHost } from './reparse.ts';
-import { enterPath, Leave } from './node-data.ts';
+import { byteLength } from './span.ts';
+import { dataOf } from './handle.ts';
+import { enterPath, Leave, type NodeDataLayout, sidesOf } from './node-data.ts';
 import { storedSlotValues } from './record-view.ts';
-import { isNode, nodeText, spanOf } from './utils.ts';
+import { handleArenaOf } from './built-ref.ts';
+import { isNode, nodeText, spanOf, writeTrivia } from './utils.ts';
 
 export interface DelimitedSpec {
 	readonly kind: string;
@@ -83,11 +86,27 @@ function parseBack(
 	})[0];
 	if (found === undefined) return `no ${spec.kind} starts where it was rendered`;
 	const end = found.span.end;
-	if (end !== hosted.offset + text.length) return `the ${spec.kind} ends early, at ${end - hosted.offset}`;
+	if (end !== hosted.offset + byteLength(text)) return `the ${spec.kind} ends early, at ${end - hosted.offset}`;
 	if (spec.nodeKinds.length === 0) return undefined;
 	const keep = new Set(spec.nodeKinds);
 	const actual = [...(engine.query(found.node) as Facet).$children].map((child) => child.$type).filter((kind) => keep.has(kind));
 	return actual.join() === expectedKinds.join() ? undefined : 'its children change';
+}
+
+function textWithoutComments(engine: LiveEngine, node: AnyUntypedNode): string {
+	if (sidesOf(node) === undefined) return engine.render(node).toString();
+	const arena = handleArenaOf(node);
+	if (arena === undefined) {
+		const data = dataOf(node) as { readonly $_layout?: NodeDataLayout };
+		return engine.render({ ...data, $_layout: { ...data.$_layout, trivia: undefined } } as unknown as AnyUntypedNode).toString();
+	}
+	const bare = arena.view(arena.copy(node, node.$type as number, true)) as AnyUntypedNode;
+	try {
+		writeTrivia(bare, { leading: [], trailing: [] });
+		return engine.render(bare).toString();
+	} finally {
+		arena.releaseHandle(bare);
+	}
 }
 
 function refusal(spec: DelimitedSpec, content: string, open: string, close: string, why: string): Error {
@@ -135,6 +154,6 @@ export function checkDelimited(
 	if (engine === undefined) throw refusal(spec, body, openText, closeText, 'this content needs an engine to be checked');
 	const keep = new Set(spec.nodeKinds);
 	const nodes = kindsOf(content, keep);
-	const why = parseBack(engine, spec, engine.render(node as AnyUntypedNode).toString(), nodes);
+	const why = parseBack(engine, spec, textWithoutComments(engine, node as AnyUntypedNode), nodes);
 	if (why !== undefined) throw refusal(spec, body, openText, closeText, why);
 }

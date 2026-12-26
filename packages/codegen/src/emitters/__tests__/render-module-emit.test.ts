@@ -336,7 +336,7 @@ describe('render options on nodes', () => {
 		const listFill = prepareBody(src, 'FormalParametersElements');
 		expect(listFill).not.toContain('SEPARATOR_SPACE');
 		expect(listFill).toMatch(
-			/let delimiter = ::sittir_core::prepare::source_trailing_delimiter\(::sittir_core::prepare::LayoutTarget::sides\(&parts\.layout, overlay\)\.as_ref\(\), ::sittir_core::types::KindId\(\d+\), ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\), ctx\);\n\s*::sittir_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
+			/let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter\(&parts\.layout, overlay, ctx\.options\.delimiter_at\(options::DELIM_FORMAL_PARAMETERS_ELEMENTS_ITEM\)\)\?;\n\s*::sittir_core::prepare::Setting::fill\(&mut parts\.delimiter, overlay, delimiter\);/
 		);
 		expect(extractStructBody(src, 'FormalParametersElementsNode')).toMatch(
 			/    #\[space\(slot = \d+, side = before, site = options::SITE_FORMAL_PARAMETERS_ELEMENTS_ITEM_SEPARATOR_SPACE_BEFORE\)\]\n    pub item_separator_space_before: Option<KindId>,/
@@ -601,7 +601,7 @@ describe('the typed sink replaces the mark-based Display path', () => {
 
 	it('admits verbatim text only where a slot admits a pattern kind', async () => {
 		const nodeRs = await getRustTemplatesRs();
-		expect(nodeRs).toContain('use ::sittir_core::VerbatimNode;');
+		expect(nodeRs).toContain('pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;');
 		// MacroInvocation.function admits identifier, a pattern-modeled kind.
 		expect(nodeRs).toMatch(/pub enum MacroInvocationCalleeNodeSlot \{[^}]*Verbatim\(VerbatimNode\),/s);
 		// EnumVariant.body admits two field lists and no pattern kind.
@@ -872,6 +872,10 @@ describe('node read facts', () => {
 		expect(args('IdentifierNode')).toBe('kind = kind::IDENTIFIER, text');
 	});
 
+	it('marks a leaf whose text takes the carriage return of a line break after it', () => {
+		expect(args('LineCommentRegularNode')).toBe('kind = kind::LINE_COMMENT_REGULAR, text, swallows_cr');
+	});
+
 	it('reads as text exactly the kinds whose node holds text', async () => {
 		const src = await getRustTemplatesRs();
 		const holdsText = new Map(
@@ -955,7 +959,7 @@ describe('node attributes', () => {
 		expect(src).toMatch(
 			/#\[derive\(Debug, Clone, PartialEq, ?::sittir_core::Node\)\]\n#\[node\(kind = kind::FUNCTION_ITEM, displays = \[kind::_METHOD_DECLARATION\], layout = \[kind::FN_KEYWORD, kind::DASH_GT\], words = 11, order = \[visibility_modifier, defaultness, const_, async_, unsafe_, extern_, name, type_parameters, parameters, return_type, where_clause, body\], edges = ?\(\[slot\(visibility_modifier\), slot\(defaultness\), slot\(const_\), slot\(async_\), slot\(unsafe_\), slot\(extern_\), token\(kind::FN_KEYWORD\)\], \[slot\(body\)\]\), fields = FunctionItemFields, prepare = FunctionItemPrepare, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item\)\]\npub struct FunctionItemNode \{\n    #\[wire\(key = "\$type"\)\]\n    pub kind: KindId,/
 		);
-		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(field = field::NAME, word = 5\)\]\n    pub name: /);
+		expect(extractStructBody(src, 'FunctionItemNode')).toMatch(/    #\[slot\(number = 6, field = field::NAME, word = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'ParametersElementsNode')).toMatch(/    #\[flank\(trailing = 0\)\]\n    pub delimiter: Option<::sittir_core::types::Delimiter>,/);
 	});
 
@@ -1047,10 +1051,10 @@ describe('the wire codec facts', () => {
 		for (const gone of ['napi(object)', 'FromNapiValue', 'ToNapiValue', 'debug-node', 'decodes as none of its members', 'pub struct VerbatimNode']) {
 			expect(src).not.toContain(gone);
 		}
-		expect(src).toContain('use ::sittir_core::VerbatimNode;');
+		expect(src).toContain('pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;');
 		const item = extractStructBody(src, 'FunctionItemNode');
 		expect(item).toMatch(/    #\[wire\(key = "\$_layout"\)\]\n    #\[layout\]\n    pub layout: Option<Box<NodeLayout>>,/);
-		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(field = field::NAME, word = 5\)\]\n    pub name: /);
+		expect(item).toMatch(/    #\[wire\(key = "_name"\)\]\n    #\[slot\(number = 6, field = field::NAME, word = 5\)\]\n    pub name: /);
 		expect(extractStructBody(src, 'IdentifierNode')).toMatch(/    #\[wire\(key = "\$text"\)\]\n    #\[text\]\n    pub text: String,/);
 	});
 

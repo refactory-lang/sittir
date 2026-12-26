@@ -73,6 +73,7 @@ export interface BoundaryKind {
 export interface BoundaryInputs {
 	readonly templates: ReadonlyMap<string, BoundaryTemplate>;
 	readonly members: ReadonlyMap<string, readonly BoundaryMember[]>;
+	readonly displays: ReadonlyMap<string, string>;
 	readonly kindOf: (kind: string) => BoundaryKind;
 	readonly tokenIdOf: (text: string) => number | undefined;
 	readonly concrete: (kinds: readonly string[]) => ReadonlySet<string>;
@@ -507,6 +508,20 @@ function merged(kind: string, side: BoundarySide, raw: readonly RawArm[], droppe
 	return arms;
 }
 
+function withShownArms(rows: readonly KindBoundary[], inputs: BoundaryInputs): KindBoundary[] {
+	const own = new Map(rows.map((row) => [row.kind, row]));
+	const taken = new Map(own);
+	for (const [display, shown] of inputs.displays) {
+		const id = inputs.kindOf(display).id;
+		const shownId = inputs.kindOf(shown).id;
+		const of = shownId === undefined ? undefined : own.get(shownId);
+		if (id === undefined || of === undefined) continue;
+		const row = own.get(id);
+		taken.set(id, { kind: id, before: row !== undefined && row.before.length > 0 ? row.before : of.before, after: row !== undefined && row.after.length > 0 ? row.after : of.after });
+	}
+	return [...taken.values()].sort((a, b) => a.kind - b.kind);
+}
+
 export function boundaryTableOf(inputs: BoundaryInputs): BoundaryTable {
 	const walk = new BoundaryWalk(inputs);
 	const byId = new Map<number, { kinds: string[]; before: RawArm[]; after: RawArm[] }>();
@@ -527,5 +542,5 @@ export function boundaryTableOf(inputs: BoundaryInputs): BoundaryTable {
 		const after = merged(name, 'after', row.after, dropped);
 		if (before.length > 0 || after.length > 0) rows.push({ kind: id, before, after });
 	}
-	return { rows, dropped };
+	return { rows: withShownArms(rows, inputs), dropped };
 }

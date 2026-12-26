@@ -155,8 +155,12 @@ fn no_height(height: Option<&Ident>) -> syn::Result<()> {
     }
 }
 
-/// The read of field `field` from `obj`, by its key.
-fn field_read(owner: &str, field: &WireField<'_>) -> syn::Result<TokenStream> {
+/// The key of a token's whole text, beside its interior's slots.
+const VERBATIM_KEY: &str = "$verbatim";
+
+/// Reads field `field` from `obj`, by its key. A slot of a token interior
+/// (`interior`) may be left out beside the token's whole text.
+fn field_read(owner: &str, field: &WireField<'_>, interior: bool) -> syn::Result<TokenStream> {
     let key = c_key(field.key)?;
     if is_kind_key(field.key) {
         return Ok(quote!({
@@ -177,6 +181,8 @@ fn field_read(owner: &str, field: &WireField<'_>) -> syn::Result<TokenStream> {
         quote!(optional)
     } else if is_presence(field.ty) {
         quote!(presence)
+    } else if interior {
+        quote!(interior)
     } else {
         quote!(required)
     };
@@ -185,10 +191,11 @@ fn field_read(owner: &str, field: &WireField<'_>) -> syn::Result<TokenStream> {
 
 /// The initializers that read `fields` from `obj`, each by its key.
 fn field_reads(owner: &str, fields: &[&WireField<'_>]) -> syn::Result<Vec<TokenStream>> {
+    let interior = fields.iter().any(|field| field.key.value() == VERBATIM_KEY);
     fields
         .iter()
         .map(|field| {
-            let (ident, read) = (field.ident, field_read(owner, field)?);
+            let (ident, read) = (field.ident, field_read(owner, field, interior)?);
             Ok(quote!(#ident: #read,))
         })
         .collect()
@@ -306,7 +313,7 @@ fn framed(ident: &Ident, fields: &[WireField<'_>], height: &Ident) -> syn::Resul
         // SAFETY: a field at or past `read` was never read, so it is still the frame's to drop.
         let unread_field = quote!(unsafe { ::core::ptr::read(&self.node.#name) });
         if !field.holds_nodes() {
-            let read = field_read(&owner, field)?;
+            let read = field_read(&owner, field, false)?;
             let stored = write(quote!(value));
             reads.push(quote!(#at => {
                 let value = #read;
@@ -1026,10 +1033,10 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_pattern")]
-                #[slot(field = field::PATTERN)]
+                #[slot(number = 0, field = field::PATTERN)]
                 pub pattern: SlotValue<PatternNode>,
                 #[wire(key = "_value")]
-                #[slot(field = field::VALUE)]
+                #[slot(number = 1, field = field::VALUE)]
                 pub value: Option<SlotValue<ExpressionNode>>,
             }
         });
@@ -1082,7 +1089,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_pattern")]
-                #[slot(field = field::PATTERN)]
+                #[slot(number = 0, field = field::PATTERN)]
                 pub pattern: SlotValue<PatternNode>,
             }
         });
@@ -1096,10 +1103,10 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(capture = "content")]
+                #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         });
@@ -1262,14 +1269,14 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_content")]
-                #[slot(capture = "content")]
+                #[slot(number = 0, capture = "content")]
                 pub content: String,
                 #[wire(key = "$verbatim")]
-                #[slot]
+                #[verbatim]
                 pub verbatim: Option<String>,
             }
         });
-        assert!(has(&out, r#"content: unsafe { ::sittir_core::boundary::required(env, obj, c"_content", "CommentNode")? },"#));
+        assert!(has(&out, r#"content: unsafe { ::sittir_core::boundary::interior(env, obj, c"_content", "CommentNode")? },"#));
         assert!(has(&out, "::sittir_core::nodeless_codec!(CommentNode);"));
         assert!(has(&out, "::sittir_core::nodeless_steps!(CommentNode; <CommentNode as ::sittir_core::trivia::HasTrivia>::Trivia);"));
         assert!(has(&out, "impl ::sittir_core::codec::Height for CommentNode { fn tallest(&self) -> ::core::option::Option<u16> { ::core::option::Option::Some(0) } }"));
@@ -1281,7 +1288,7 @@ mod tests {
         let input: syn::DeriveInput = parse_quote! {
             #[node(kind = kind::X)]
             pub struct XNode {
-                #[slot(field = field::NAME)]
+                #[slot(number = 0, field = field::NAME)]
                 pub name: SlotValue<IdentifierNode>,
             }
         };

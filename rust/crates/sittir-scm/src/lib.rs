@@ -36,7 +36,7 @@ use render::{AnyNode, RENDER_MODULE_HASH};
 use render::RenderRoot;
 
 #[cfg(feature = "napi-bindings")]
-const NATIVE_RENDER_NODE_ABI: u32 = 27;
+const NATIVE_RENDER_NODE_ABI: u32 = 28;
 
 #[derive(Clone, Copy, Default)]
 pub struct ScmGrammar;
@@ -96,7 +96,7 @@ impl EngineGrammar for ScmGrammar {
         nodes.stored_delimiter(at).unwrap_or_else(| | <AnyNode as sittir_core::read::ReadNode>::delimiter(nodes, at))
     }
 
-    sittir_core::records_codec!{fn shape(kind: sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape> {<AnyNode as sittir_core::arena::RecordCells>::shape(kind)} fn named_kind(kind: sittir_core::types::KindId) -> bool {sittir_core::read::kind_is_named(&crate::language(), kind)}}
+    sittir_core::records_codec!{fn shape(kind: sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape> {<AnyNode as sittir_core::arena::RecordCells>::shape(kind)} fn named_kind(kind: sittir_core::types::KindId) -> bool {sittir_core::read::kind_is_named(&crate::language(), kind)} fn render_unit(self, kind: sittir_core::types::KindId, built: &dyn sittir_core::arena::ArenaRead, store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>, ctx: &sittir_core::prepare::RenderContext<'_>) -> Option<Vec<u8> > {render::node::render_record(sittir_core::arena::CellAt {cell: sittir_core::arena::Cell::Unit {kind}, node: None, site: None}, None, built, store, ctx).ok()}}
 }
 
 sittir_core::records_codec!{impl sittir_core::arena::RecordGrammar for ScmGrammar {fn render_record(self, root: sittir_core::arena::CellAt, reads: Option<&dyn sittir_core::arena::ArenaRead>, built: &dyn sittir_core::arena::ArenaRead, store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>, ctx: &sittir_core::prepare::RenderContext<'_>,) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {render::node::render_record(root, reads, built, store, ctx)} fn render_entry(self, root: sittir_core::arena::CellAt, reads: Option<&dyn sittir_core::arena::ArenaRead>, built: &dyn sittir_core::arena::ArenaRead, store: &sittir_core::trivia_store::TriviaStore<Self::Trivia>, ctx: &sittir_core::prepare::RenderContext<'_>, w: &mut dyn sittir_core::render::RenderSink,) -> sittir_core::render::RenderResult {render::node::render_entry_record(root, reads, built, store, ctx, w)} fn render_source(self, at: sittir_core::slot::NodeIdOrCoordinate<'_>, ctx: &sittir_core::prepare::RenderContext<'_>,) -> std::result::Result<Vec<u8>, sittir_core::render::RenderError> {render::node::render_source_root(at, ctx)} fn slot_key(kind: sittir_core::types::KindId, word: u32, item: u32) -> Option<(&'static str, u32)> {<AnyNode as sittir_core::arena::PrepareRecord<Self::Trivia >>::slot_key(kind, word, item)}}}

@@ -18,7 +18,7 @@ describe('disposing a tree no read made records of', () => {
 		const tree = rs.diagnostics.parseTree('fn f() {}\n') as TreeHandle;
 		const held = comment('held');
 		const words = wordsOf(held);
-		tree.writeTriviaSide!(0, 'leading', [{ $type: held.$type, $record: arenaRefOf(held)!.at }]);
+		tree.writeTriviaSide!(0, undefined, 'leading', [{ $type: held.$type, $record: arenaRefOf(held)!.at }]);
 		const fillers = [comment('filler')];
 		while (wordsOf(fillers.at(-1)!) === words) fillers.push(comment('filler'));
 		for (const filler of fillers) rs.release(filler);

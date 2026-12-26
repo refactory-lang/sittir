@@ -82,11 +82,10 @@ fn nth_of_kind<G: EngineGrammar>(tree: &ParsedTree<G>, edited: &str) -> NodeInde
         .unwrap_or_else(|| panic!("a {edited}"))
 }
 
-/// A read node's layout made a rebuilt one's: its sides are the node's it
-/// was read from, and it no longer stands there.
+/// A read node's layout made a rebuilt one's: it no longer stands where it
+/// was read.
 fn rebuilt_layout<T>(layout: &mut Option<Box<sittir_core::layout::NodeLayout<T>>>) {
-    let layout = layout.as_mut().expect("a read node names itself");
-    layout.sides = layout.at.take();
+    layout.as_mut().expect("a read node names itself").at = None;
 }
 
 fn rust() -> Case<sittir_rust::RustGrammar, sittir_rust::render::AnyNode> {
@@ -195,18 +194,6 @@ fn grammar_nodes_agree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(na
     nodes
 }
 
-/// A node under an `ERROR` root answers from its records the kind its read
-/// decides, as through its tree: a closure parameter, which the grammar
-/// shows as a kind it claims, and a keyword read as an identifier.
-#[test]
-fn a_node_under_an_error_root_answers_its_decided_kind_from_its_records() {
-    use sittir_core::nodes::Nodes as _;
-    for source in ["{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: |x| x, ..} => g\n}", "{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: default, ..} => g\n}"] {
-        assert!(sittir_parity_tests::parsed_rust(source).nodes().kid(NodeIndex::ROOT).error(), "{source:?}: the root is an ERROR");
-        assert_eq!(nodes_agree::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source).map(|_| ()), Ok(()));
-    }
-}
-
 #[test]
 fn the_records_answer_every_node_as_the_tree_does() {
     let nodes = [
@@ -221,12 +208,11 @@ fn the_records_answer_every_node_as_the_tree_does() {
     }
 }
 
-/// Over every fixture of `name`, each node's `next` and `previous` read from
-/// its records are its neighbours among its parent's children, and those
-/// children keep the order the tree holds them in: the sibling steps taken.
-fn siblings_follow_the_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
+/// Over every fixture of `name`, the children of each node read from its
+/// records keep the order the tree holds them in: how many there are.
+fn children_follow_the_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
     use sittir_core::nodes::Nodes as _;
-    let mut steps = 0;
+    let mut children = 0;
     for source in fixture_sources(name) {
         let tree = parsed(grammar, options(), &source);
         let mut engine = shaped_engine(grammar, options());
@@ -236,13 +222,7 @@ fn siblings_follow_the_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCell
         let (mut ours, mut theirs) = (records.nodes(), tree.nodes());
         let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
         while let Some((run, row)) = pending.pop() {
-            let kids = ours.kids(run);
-            for (at, kid) in kids.iter().enumerate() {
-                let before = at.checked_sub(1).map(|at| kids[at].index);
-                assert_eq!(ours.next(kid.index).map(|next| next.index), kids.get(at + 1).map(|next| next.index), "{name} {source:?}: the next of child {at} of {run}");
-                assert_eq!(ours.previous(kid.index).map(|previous| previous.index), before, "{name} {source:?}: the previous of child {at} of {run}");
-                steps += 1;
-            }
+            children += ours.kids(run).len();
             if ours.is_unit(run) {
                 continue;
             }
@@ -251,21 +231,21 @@ fn siblings_follow_the_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCell
             pending.extend(aligned.held.iter().map(|(one, same)| (one.index, same.index)));
         }
     }
-    steps
+    children
 }
 
 #[test]
-fn a_record_s_siblings_follow_the_tree() {
-    let steps = [
-        ("python", siblings_follow_the_tree::<_, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults)),
-        ("regex", siblings_follow_the_tree::<_, sittir_regex::render::AnyNode>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults)),
-        ("rust", siblings_follow_the_tree::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults)),
-        ("scm", siblings_follow_the_tree::<_, sittir_scm::render::AnyNode>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults)),
-        ("typescript", siblings_follow_the_tree::<_, sittir_typescript::render::AnyNode>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults)),
+fn a_record_s_children_follow_the_tree() {
+    let children = [
+        ("python", children_follow_the_tree::<_, sittir_python::render::AnyNode>("python", sittir_python::PythonGrammar, sittir_python::render::options::defaults)),
+        ("regex", children_follow_the_tree::<_, sittir_regex::render::AnyNode>("regex", sittir_regex::RegexGrammar, sittir_regex::render::options::defaults)),
+        ("rust", children_follow_the_tree::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults)),
+        ("scm", children_follow_the_tree::<_, sittir_scm::render::AnyNode>("scm", sittir_scm::ScmGrammar, sittir_scm::render::options::defaults)),
+        ("typescript", children_follow_the_tree::<_, sittir_typescript::render::AnyNode>("typescript", sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults)),
     ];
-    for (name, steps) in steps {
-        eprintln!("{name}: {steps} sibling steps");
-        assert!(steps > 0, "{name}: its fixtures hold children");
+    for (name, children) in children {
+        eprintln!("{name}: {children} children");
+        assert!(children > 0, "{name}: its fixtures hold children");
     }
 }
 
@@ -284,7 +264,7 @@ fn a_list_item_is_numbered_once() {
     assert_eq!(items(tree.unit_sides(array)), typed, "through the tree, the units around the hole");
     let from_records = over
         .engine
-        .read_named(over.name(array).expect("an array has a record"), |parsed, at| items(parsed.unit_sides(at)))
+        .read_named(over.read, over.name(array).expect("an array has a record"), |parsed, at| items(parsed.unit_sides(at)))
         .expect("the records read")
         .expect("a read wrote the record");
     assert_eq!(from_records, typed, "from the records");
@@ -346,7 +326,7 @@ fn a_built_record_over_a_read_s_records_renders_as_natively() {
 
 fn line_comment(text: &str) -> Vec<sittir_core::trivia::TriviaEntry<sittir_rust::render::node::TriviaNode>> {
     use sittir_rust::render::node::TriviaNode;
-    let comment = sittir_core::trivia::TriviaText { kind: sittir_rust::render::kind_ids::LINE_COMMENT, text: text.to_owned(), span: None, before: None, after: None };
+    let comment = sittir_core::trivia::TriviaText { kind: sittir_rust::render::kind_ids::LINE_COMMENT, text: text.to_owned(), span: None, before: None, after: None, facts: None };
     [TriviaNode::Text(comment), TriviaNode::Newline].into_iter().map(|entry| sittir_core::trivia::TriviaEntry::new(SlotValue::Node(entry))).collect()
 }
 
@@ -369,9 +349,6 @@ fn a_built_node_s_written_gap_members_render_from_its_record_as_natively() {
         layout.as_mut().expect("a read node names itself").trivia = trivia;
         let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
         let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
-        let AnyNode::BinaryExpression(BinaryExpressionNode { layout, .. }) = &mut node else { panic!("a binary expression") };
-        let layout = layout.as_mut().expect("a read node names itself");
-        layout.sides = layout.sides.take().map(|sides| over.named(sides));
         (over.render(&node, &options), native)
     };
     let written = sittir_core::trivia::NodeTrivia { leading: Some(entries(&[TriviaNode::Blankline, TriviaNode::Space, TriviaNode::Space, TriviaNode::Newline])), trailing: Some(entries(&[TriviaNode::Space])), ..Default::default() };
@@ -382,22 +359,19 @@ fn a_built_node_s_written_gap_members_render_from_its_record_as_natively() {
 
 /// A built node rebuilt from a parsed one renders from its record as it does
 /// natively: the sides written on it and on its unit child from the store,
-/// each side it holds none of from the node it was rebuilt from, and its list
-/// slot's layout from its side record or, when it stores none, from the
-/// options.
+/// and its list slot's layout from its side record or, when it stores none,
+/// from the options.
 #[test]
 fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_natively() {
     use sittir_rust::render::AnyNode;
-    type Edit = fn(&mut NodeLayout<sittir_rust::render::node::TriviaNode>, &ParsedTree<sittir_rust::RustGrammar>);
+    type Edit = fn(&mut NodeLayout<sittir_rust::render::node::TriviaNode>);
     let written = |layout: &mut NodeLayout<_>| layout.trivia = Some(sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// node")), ..Default::default() });
     let cases: [(&str, Edit, &str); 3] = [
-        ("binary_expression:0", |layout, _| layout.units.push(UnitSides { slot: "_operator".into(), item: sittir_core::types::ItemIndex(0), trivia: sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// unit")), ..Default::default() } }), "// unit"),
-        ("closure_parameters:0", |layout, _| assert!(layout.slots.is_empty(), "a read stores no slot layout: prepare takes its tree's"), "|p: A, q: B|"),
+        ("binary_expression:0", |layout| layout.units.push(UnitSides { slot: "_operator".into(), item: sittir_core::types::ItemIndex(0), trivia: sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// unit")), ..Default::default() } }), "// unit"),
+        ("closure_parameters:0", |layout| assert!(layout.slots.is_empty(), "a read stores no slot layout: the options decide its gaps"), "|p: A, q: B|"),
         (
             "closure_parameters:0",
-            |layout, tree| {
-                let source = sittir_core::render::SourceTable::slot_layouts(&tree.seating(), layout.sides.as_ref().expect("rebuilt from its read").into());
-                assert!(source.is_empty(), "a read stores no slot layout: the options decide its gaps");
+            |layout| {
                 let (space, tight) = (sittir_rust::render::kind_ids::_SPACE, sittir_rust::render::kind_ids::_TIGHT);
                 layout.slots = vec![sittir_core::layout::SlotLayout { slot: "_parameters".into(), before: Some(space), after: Some(tight), ..Default::default() }];
             },
@@ -412,12 +386,9 @@ fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_native
         rebuilt_layout(layout);
         let layout = layout.as_mut().expect("a read node names itself");
         written(layout);
-        edit(layout, &tree);
+        edit(layout);
         let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
         let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
-        let (AnyNode::BinaryExpression(sittir_rust::render::node::BinaryExpressionNode { layout, .. }) | AnyNode::ClosureParameters(sittir_rust::render::node::ClosureParametersNode { layout, .. })) = &mut node else { panic!("a node of {kind}") };
-        let layout = layout.as_mut().expect("a read node names itself");
-        layout.sides = layout.sides.take().map(|sides| over.named(sides));
         let record = over.render(&node, &options);
         assert_eq!(record, native, "{kind}");
         assert!(record.contains("// node") && record.contains(expected), "{kind}: {record:?}");
@@ -442,9 +413,6 @@ fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
     layout.as_mut().expect("a read node names itself").trivia = Some(sittir_core::trivia::NodeTrivia { inner: Some(line_comment("// inside")), ..Default::default() });
     let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
     let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
-    let AnyNode::Block(BlockNode { layout, .. }) = &mut node else { panic!("a block") };
-    let layout = layout.as_mut().expect("a read node names itself");
-    layout.sides = layout.sides.take().map(|sides| over.named(sides));
     let at = {
         let mut link = |coord: &sittir_core::slot::NodeCoordinate| over.records.get(&coord.index).map(|&at| Linked::Record(at)).ok_or(sittir_core::arena::ArenaError::Unwritable("a child with no record"));
         let store = over.engine.written().clone();

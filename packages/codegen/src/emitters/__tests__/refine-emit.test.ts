@@ -427,7 +427,7 @@ const PRESETS = [
 describe('builder namespace — a refined kind carries its forms', () => {
 	it("sets each form's literals on the kind's own builder, and no raw builder is emitted per form", () => {
 		const { factoriesSrc, wiring } = runPipeline(CURLY_AND_FLOW);
-		expect(factoriesSrc.match(/export function buildIfaceBody\w*/g)).toEqual(['export function buildIfaceBody']);
+		expect(factoriesSrc.match(/export function buildIfaceBody[\w$]*/g)).toEqual(['export function buildIfaceBody', 'export function buildIfaceBody$data']);
 		for (const preset of PRESETS) expect(wiring).toContain(preset);
 	});
 

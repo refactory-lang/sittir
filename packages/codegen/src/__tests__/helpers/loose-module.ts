@@ -1,6 +1,4 @@
 import * as utils from '@sittir/common/utils';
-import { SOURCE } from '@sittir/common/utils';
-import { Source } from '@sittir/common';
 import { nameRefusedWords } from '@sittir/model/portable-table';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { builtFromText } from '../../emitters/built-from-text.ts';
@@ -66,6 +64,6 @@ export function looseModule(config: EmitFromConfig, scope: Pick<LooseScope, 'han
 	return {
 		loose: runLoose(coerceDraft(config), { kinds, patterns, ...scope }),
 		kinds,
-		node: (member) => ({ $type: kinds[member], [SOURCE]: Source.Factory })
+		node: (member) => utils.leafLiteral(kinds[member]!, member)
 	};
 }

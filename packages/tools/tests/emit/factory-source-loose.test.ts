@@ -168,11 +168,11 @@ describe('loose surface printing', () => {
 			"rs.build.pair({ item: rs.build.wrapper('x') })"
 		);
 	});
-	it('writes the trivia of a leaf it holds through its accessor, and returns the holder', () => {
+	it('writes the trivia of a leaf it holds through a draft of the holder', () => {
 		const leaf = map.identifier!('main') as Printed;
 		leaf.$_layout = { trivia: { leading: [printedAs(3, "rs.build.lineComment(' a')", 'line_comment')] } } as never;
 		expect(printedText(map.function_item!({ name: leaf }))).toBe(
-			"((node) => (node.name().$trivia.leading(rs.build.lineComment(' a')), node))(rs.build.functionItem({ name: rs.build.identifier('main') }))"
+			"rs.build.functionItem({ name: rs.build.identifier('main') }).$withEdits((draft) => draft.name.$trivia.with({ leading: [rs.build.lineComment(' a')] }))"
 		);
 	});
 	it('keeps a wrapper whose inner kind an alias of the slot already admits by id', () => {
@@ -371,22 +371,22 @@ describe('the trivia of the leaves a list or holder holds', () => {
 			seats: { elements: { '*': { attributed: { kind: 'attributed', shape: 'elements' } } } }
 		});
 		const list = seated.elements!(attributed({ attrs: seated.identifier!('a'), expression: seated.identifier!('x') }), commented(seated, 'y'));
-		expect(printedText(list)).toMatch(/^\(\(node\) => \(node\.items\(\)\[1\]\.\$trivia\.leading\(/);
+		expect(printedText(list)).toContain('.$withEdits((draft) => draft.items[1].$trivia.with({ leading: [');
 	});
 	it('stays with its list when an owner forwards to that list', () => {
 		const owning = mapFor({ ...ctx, surface: 'strict', slotKinds: listed, facts: { ...facts, forwardsTo: { ...facts.forwardsTo, wrapper: 'elements' } } });
-		expect(printedText(owning.wrapper!(owning.elements!(commented(owning, 'x'))))).toContain("$trivia.leading(rs.build.lineComment(' a'))");
+		expect(printedText(owning.wrapper!(owning.elements!(commented(owning, 'x'))))).toContain("$trivia.with({ leading: [rs.build.lineComment(' a')] })");
 	});
 	it('stays with its list where a loose slot would take the list as a bare array', () => {
 		const loose = mapFor({ ...ctx, slotKinds: listed });
 		expect(printedText(loose.function_item!({ params: loose.arguments!(commented(loose, 'x')) }))).toContain(
-			"$trivia.leading(rs.build.lineComment(' a'))"
+			"$trivia.with({ leading: [rs.build.lineComment(' a')] })"
 		);
 	});
 	it('stays with its holder where a nested config would take the holder as its config', () => {
 		const configs = mapFor({ ...ctx, nested: 'configs' });
 		expect(printedText(configs.function_item!({ body: configs.block!({ statements: [commented(configs, 'x')] }) }))).toContain(
-			"$trivia.leading(rs.build.lineComment(' a'))"
+			"$trivia.with({ leading: [rs.build.lineComment(' a')] })"
 		);
 	});
 });

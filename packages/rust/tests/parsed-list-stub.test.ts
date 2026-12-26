@@ -1,19 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import type { NodeCoordinate } from '@sittir/types';
+import { coordinateOf } from '@sittir/common/utils';
+import { dataOf } from '../../common/src/handle.ts';
 import { isCoordinate } from '../../common/src/read.ts';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });
 const rsStrict = await createEngine(rust, { api: 'strict', nodeStorage: 'object' });
 
+const itemsOf = (list: object) => (dataOf(list) as { readonly _item: readonly object[] })._item;
+
 const shallowList = (engine = rs) => {
 	const item = engine.parse('fn f(a: u8, b: u16) {}').statements()[0];
 	if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected function item');
 	const list = item.parameters();
 	if (list === undefined) throw new Error('expected parameter list');
-	const stored = (list as unknown as { readonly _item: readonly unknown[] })._item;
-	if (stored.length !== 2 || stored.some(isCoordinate)) throw new Error('expected the items the list read');
+	if (itemsOf(list).length !== 2 || itemsOf(list).some(isCoordinate)) throw new Error('expected the items the list read');
 	return list;
 };
 
@@ -36,11 +38,11 @@ const elementsOf = (owner: object): object => {
 const rendered = (node: object) => String(Reflect.apply(Reflect.get(node, '$render'), node, []));
 
 describe('builders consuming a parsed list and its items', () => {
-	it('strict construction retains both items and renders them', () => {
+	it('strict construction reads both items of a position of its own and renders them', () => {
 		const built = buildParameters(shallowList());
 		expect(Reflect.get(elementsOf(built), 'length')).toBe(2);
 		expect(rendered(built)).toBe('(a: u8, b: u16)');
-		expect(isCoordinate(Reflect.get(built, '_elements'))).toBe(false);
+		expect(isCoordinate(Reflect.get(dataOf(built), '_elements'))).toBe(true);
 	});
 
 	it('loose construction hydrates the same stored list', () => {
@@ -52,8 +54,7 @@ describe('builders consuming a parsed list and its items', () => {
 	});
 
 	it('still refuses item coordinates that have lost their reading tree', () => {
-		const stored = (shallowList() as unknown as { readonly _item: readonly NodeCoordinate[] })._item;
-		const detached = stored.map(({ $treeHandle, $span, $type }) => ({ $treeHandle, $span, $type }));
+		const detached = itemsOf(shallowList()).map((item) => ({ ...coordinateOf(item)! }));
 		expect(() => rendered(buildParameters(detached))).toThrow('does not hold that tree');
 	});
 
@@ -68,12 +69,12 @@ describe('builders consuming a parsed list and its items', () => {
 		}
 	});
 
-	it('builds from a list whose reading engine is disposed, its items rendering from the tree they hold', async () => {
+	it('renders a list whose reading engine is disposed from the tree it holds, and refuses to read it again', async () => {
 		const reader = await createEngine(rust, { nodeStorage: 'object' });
 		const list = shallowList(reader);
 		reader.dispose();
 		const built = buildParameters(list);
-		expect(Reflect.get(elementsOf(built), 'length')).toBe(2);
 		expect(rendered(built)).toBe('(a: u8, b: u16)');
+		expect(() => elementsOf(built)).toThrow(/names tree \d+, which is no longer live: its engine was disposed/);
 	});
 });

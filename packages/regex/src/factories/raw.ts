@@ -2,6 +2,7 @@
 
 import * as O from './objects.js';
 import { dispatched, recordBuilders } from '@sittir/common/utils';
+import { TSKindId } from '../kinds.js';
 
 export * from './objects.js';
 
@@ -127,6 +128,171 @@ export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildUnicodePropertyName = /* @__PURE__ */ dispatched(
 	() => records()?.buildUnicodePropertyName ?? O.buildUnicodePropertyName
 );
+
+export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
+	let placed: unknown[] | undefined;
+	for (let i = 0; i < items.length; i++) {
+		const item = place(items[i]);
+		if (item !== items[i]) (placed ??= [...items])[i] = item;
+	}
+	return (placed ?? items) as A;
+}
+
+export function place0<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Term:
+			return value;
+		case TSKindId.AnyCharacter:
+		case TSKindId.EndAssertion:
+		case TSKindId.BoundaryAssertion:
+		case TSKindId.NonBoundaryAssertion:
+		case TSKindId.PatternCharacter:
+		case TSKindId.DecimalEscape:
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.ControlLetterEscape:
+		case TSKindId.IdentityEscape:
+		case TSKindId.StartAssertion:
+		case TSKindId.LookaroundAssertion:
+		case TSKindId.LookaheadAssertion:
+		case TSKindId.LookbehindAssertion:
+		case TSKindId.CharacterClass:
+		case TSKindId.PosixCharacterClass:
+		case TSKindId.PosixClassName:
+		case TSKindId.AnonymousCapturingGroup:
+		case TSKindId.NamedCapturingGroup:
+		case TSKindId.NonCapturingGroup:
+		case TSKindId.BackreferenceEscape:
+		case TSKindId.NamedGroupBackreference:
+		case TSKindId.CharacterClassEscape:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.ControlEscape:
+		case TSKindId.TermGroup:
+		case TSKindId.CharacterClassEscapeArm:
+		case TSKindId.InlineFlagsGroupEnable:
+		case TSKindId.InlineFlagsGroupToggle:
+		case TSKindId.InlineFlagsGroupDisable:
+			return buildTerm(place1(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place1<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.TermGroup:
+			return value;
+		case TSKindId.AnyCharacter:
+		case TSKindId.EndAssertion:
+		case TSKindId.BoundaryAssertion:
+		case TSKindId.NonBoundaryAssertion:
+		case TSKindId.PatternCharacter:
+		case TSKindId.DecimalEscape:
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.ControlLetterEscape:
+		case TSKindId.IdentityEscape:
+		case TSKindId.StartAssertion:
+		case TSKindId.LookaroundAssertion:
+		case TSKindId.LookaheadAssertion:
+		case TSKindId.LookbehindAssertion:
+		case TSKindId.CharacterClass:
+		case TSKindId.PosixCharacterClass:
+		case TSKindId.PosixClassName:
+		case TSKindId.AnonymousCapturingGroup:
+		case TSKindId.NamedCapturingGroup:
+		case TSKindId.NonCapturingGroup:
+		case TSKindId.BackreferenceEscape:
+		case TSKindId.NamedGroupBackreference:
+		case TSKindId.CharacterClassEscape:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.ControlEscape:
+		case TSKindId.CharacterClassEscapeArm:
+		case TSKindId.InlineFlagsGroupEnable:
+		case TSKindId.InlineFlagsGroupToggle:
+		case TSKindId.InlineFlagsGroupDisable:
+			return buildTermGroup({ content: place6(value) } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place2<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Pattern:
+			return value;
+		case TSKindId.Alternation:
+		case TSKindId.Term:
+			return buildPattern(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place3<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.CharacterClassEscapeArm:
+			return buildCharacterClassEscape(value as never) as T;
+		case TSKindId.PosixClassName:
+			return buildPosixCharacterClass(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place4<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.CharacterClassEscapeArm:
+			return buildCharacterClassEscape(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place5<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnicodePropertyName:
+			return buildUnicodePropertyValueExpressionGroup(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place6<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.LookaheadAssertion:
+		case TSKindId.LookbehindAssertion:
+			return buildLookaroundAssertion(value as never) as T;
+		case TSKindId.PosixClassName:
+			return buildPosixCharacterClass(value as never) as T;
+		case TSKindId.CharacterClassEscapeText1:
+		case TSKindId.UnicodeCharacterEscape:
+		case TSKindId.CharacterClassEscapeArm:
+			return buildCharacterClassEscape(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place7<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.DecimalDigits:
+			return buildCountQuantifierGroup(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place8<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.UnicodePropertyValue:
+			return buildUnicodePropertyValueExpression({ unicodePropertyValue: value } as never) as T;
+		default:
+			return value;
+	}
+}
 
 export const _factoryMap = {
 	pattern: buildPattern,

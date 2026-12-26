@@ -59,7 +59,6 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 		['kinds', setOf(kinds.StringKeyword, t.array(...trivia.kinds.map(str)))],
 		['innerKinds', id('INNER_SITES')],
 		['rebuildWrappers', setOf(kinds.NumberKeyword, numbers(trivia.rebuildWrappers))],
-		['listKinds', setOf(kinds.NumberKeyword, numbers(trivia.listKinds))],
 		['layout', setOf(kinds.NumberKeyword, numbers(trivia.layout))],
 		['innerRegions', innerRegions],
 		['namedUnits', setOf(kinds.NumberKeyword, numbers(trivia.namedUnits))],

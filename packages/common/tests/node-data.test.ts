@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { markEdited, detachCoordinates, carryPlace, holdParsedTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
+import { markEdited, detachCoordinates, holdParsedTree, holdTree, PLAIN_KINDS, sideOf, toNodeData, treeHandleOf } from '../src/node-data.ts';
 import { mintTreeToken, registerTree, treeTokenOf } from '../src/tree-token.ts';
 
 // A coordinate crosses only while it holds its tree, so a copy of each
 // hand-written node below is given one, the way a read gives it to what it
 // returns, and the token names a live tree, as a parse registers it.
-const project = (node: never): ReturnType<typeof toNodeData> => {
+const project = (node: never, named?: object[]): ReturnType<typeof toNodeData> => {
 	const held = structuredClone(node);
 	const token = mintTreeToken(1);
 	registerTree(token, { id: 1 });
 	holdTree(held, token);
-	return toNodeData(held, PLAIN_KINDS);
+	return toNodeData(held, PLAIN_KINDS, undefined, named);
 };
 
 /** The coordinate a read gives the node at `start..end`; its handle is its start, a stand-in for its descendant index. */
@@ -49,10 +49,13 @@ describe('toNodeData', () => {
 		expect(() => project({ $type: 3, _content: [{ $treeHandle: null, $span: span, $type: 7 }] } as never)).toThrow(/kind 7 .*slot _content/);
 	});
 
-	it('crosses a coordinate that names its node by its id as that name', () => {
-		const span = { start: 0, end: 1 };
-		const out = project({ $type: 3, _code: { $node: 5, $site: [2, 0], $span: span, $type: 8 } } as never) as unknown as Record<string, unknown>;
-		expect(out._code).toEqual({ $node: 5, $site: [2, 0], $span: span, $type: 8 });
+	it('crosses a coordinate that names its node by its id as that name, and hands the node to a caller that takes its read', () => {
+		const code = { $node: 5, $site: [2, 0], $span: { start: 0, end: 1 }, $type: 8 };
+		const named: object[] = [];
+		const out = project({ $type: 3, _code: code } as never, named) as unknown as Record<string, unknown>;
+		expect(out._code).toEqual(code);
+		expect(named).toMatchObject([code]);
+		expect(() => project({ $type: 3, _code: code } as never)).toThrow(/takes no read/);
 	});
 
 	it('crosses a child past the read\'s depth inside an edited parent as its coordinate', () => {
@@ -213,14 +216,13 @@ describe('sideOf', () => {
 		expect(sideOf(read, 'leading')).toEqual([{ side: '2:leading' }]);
 	});
 
-	it("reads a built node's stored side, else the side of the node it was rebuilt from", () => {
+	it("reads a built node's stored side, and none where it stores none, whatever node it was edited from", () => {
 		const { token } = tableTree(12);
 		const read = { $type: 5, $_layout: { at: at(5, 4, 5) } };
 		holdTree(read, token);
 		const draft = markEdited({ ...read, $_layout: { ...read.$_layout, trivia: { trailing: [8] } } });
-		carryPlace(read, draft);
 		expect(sideOf(draft, 'trailing')).toEqual([8]);
-		expect(sideOf(draft, 'leading')).toEqual([{ side: '4:leading' }]);
+		expect(sideOf(draft, 'leading')).toEqual([]);
 		expect(sideOf({ $type: 5 }, 'leading')).toEqual([]);
 	});
 });
@@ -249,14 +251,11 @@ describe('the edges of the render root', () => {
 });
 
 describe('a built node rebuilt from a parsed one', () => {
-	it('names that node for the sides it does not hold', () => {
+	it('crosses with what it holds, and names no other node', () => {
 		const { token } = tableTree(13);
 		const read = { $type: 5, $_layout: { at: at(5, 6, 7) } };
 		holdTree(read, token);
-		const draft = markEdited({ ...read, _a: 1 });
-		carryPlace(read, draft);
-		const out = toNodeData(draft as never, PLAIN_KINDS) as unknown as { $_layout: Record<string, unknown> };
-		expect(out.$_layout.sides).toEqual(at(5, 6, 7));
+		expect(toNodeData(markEdited({ ...read, _a: 1 }) as never, PLAIN_KINDS)).toEqual({ $type: 5, _a: 1 });
 	});
 });
 

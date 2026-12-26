@@ -31,19 +31,19 @@ describe('emitFactorySourceText (real rust grammar)', () => {
 		for (const text of [' a ', ' t ', ' i ']) {
 			expect(withoutLayout(source)).toContain(withoutLayout(`rs.build.blockComment(rs.build.blockCommentRegular('${text}'))`));
 		}
-		expect(withoutLayout(source)).toContain('rs.build.arguments().$trivia.inner(');
+		expect(withoutLayout(source)).toContain('rs.build.arguments().$trivia.with({inner:[');
 		expect(source).not.toContain('innerAt(');
 	});
 
 	it('prints an empty owner of inner trivia through its no-argument form', async () => {
 		const source = await emitFactorySourceText('rust', 'fn f() { // TODO\n}\n', 'rebuild');
-		expect(withoutLayout(source)).toContain(withoutLayout("rs.build.block().$trivia.inner(rs.build.lineComment(rs.build.lineCommentRegular(' TODO')))"));
+		expect(withoutLayout(source)).toContain(withoutLayout("rs.build.block().$trivia.with({ inner: [rs.build.lineComment(rs.build.lineCommentRegular(' TODO'))] })"));
 	});
 
 	it('prints a leading comment through its kind builder', async () => {
 		const source = await emitFactorySourceText('rust', '// hello\nfn main() {}\n', 'rebuildMain');
-		expect(withoutLayout(source)).toContain(withoutLayout("$trivia.leading(rs.build.lineComment(rs.build.lineCommentRegular(' hello')))"));
-		expect(withoutLayout(source)).not.toMatch(/\$trivia\.leading\(['"]/);
+		expect(withoutLayout(source)).toContain(withoutLayout("$trivia.with({ leading: [rs.build.lineComment(rs.build.lineCommentRegular(' hello'))] })"));
+		expect(withoutLayout(source)).not.toMatch(/leading: ?\[['"]/);
 	});
 	it('prints a token tree through its form with kind-id punctuation', async () => {
 		const source = await emitFactorySourceText('rust', '#[derive(Debug, Clone)]\nstruct S;\n', 'rebuildDerive');

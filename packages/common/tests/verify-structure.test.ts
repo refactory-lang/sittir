@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { KindMembership, StructureTable } from '@sittir/types';
+import { holdTreeOn, mintTreeToken } from '../src/tree-token.ts';
 import { checkInput, verifyStructure } from '../src/verify-structure.ts';
 import { factoryNode } from './support/factory-node.ts';
 
@@ -229,7 +230,10 @@ describe('verifyStructure', () => {
 	it('skips what it holds but did not build: a coordinate, or a read node', () => {
 		const coordinate = { $treeHandle: 7, $span: { start: 0, end: 1 } };
 		const read = { $type: BLOCK, _statements: [] };
-		expect(() => verify(built(BLOCK, { _statements: [coordinate, read] }))).not.toThrow();
+		const holder = built(BLOCK, { _statements: [coordinate, read] });
+		expect(() => verify(holder)).toThrow('block.statements: requires at least one element');
+		holdTreeOn(read, mintTreeToken(7));
+		expect(() => verify(holder)).not.toThrow();
 	});
 
 	it('checks the node it is given whatever wrote it, since a rebuild of a read node writes its slots', () => {

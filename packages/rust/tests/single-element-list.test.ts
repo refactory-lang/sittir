@@ -133,6 +133,12 @@ describe.each(['object', 'arena'] as const)("a tuple expression's elements read 
 		expect(readList('(x,)').$with.delimiter(Delimiter.Trailing).$render()).toBe('x,');
 	});
 
+	it('refuse such a delimiter given with the one element an edit leaves', () => {
+		const one = (delimiter: Delimiter): ReadList => readList('(x, y)').$with.items({ delimiter }, stored.build.identifier('z'));
+		expect(() => one(Delimiter.None)).toThrow('tuple_expression_elements: one element always spells its trailing separator, so its delimiter is never None');
+		expect(one(Delimiter.Trailing).$render()).toBe('z,');
+	});
+
 	it('drop the delimiter they were given when an edit leaves one element', () => {
 		const edited = readList('(x, y)').$with.delimiter(Delimiter.None).$with.items(stored.build.identifier('z'));
 		expect(edited.delimiter).toBeUndefined();

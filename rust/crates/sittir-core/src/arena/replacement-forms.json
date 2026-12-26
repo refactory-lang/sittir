@@ -1,0 +1,139 @@
+{
+	"words": {
+		"target_words": 2,
+		"row_words": 3,
+		"record_tag": 0,
+		"text_tag": 1,
+		"targets": [
+			{ "names": "record", "address": 12, "words": [0, 12] },
+			{ "names": "text", "address": 20, "words": [1, 20] },
+			{ "names": "nothing", "address": 0, "words": [1, 0] }
+		],
+		"tables": [
+			{ "rows": [{ "start": 9, "length": 4, "target": 30 }], "words": [1, 9, 4, 30] },
+			{
+				"rows": [
+					{ "start": 3, "length": 1, "target": 32 },
+					{ "start": 4, "length": 7, "target": 28 }
+				],
+				"words": [2, 3, 1, 32, 4, 7, 28]
+			}
+		]
+	},
+	"tables": [
+		{
+			"name": "a list and the call inside it, one row for both",
+			"text": "[f(x), f(x)]",
+			"rows": [{ "start": 9, "length": 1, "text": "long" }],
+			"slices": [
+				{ "start": 0, "end": 12, "bytes": "[f(x), f(long)]", "place": { "start": 0, "end": 15 } },
+				{ "start": 7, "end": 11, "bytes": "f(long)", "place": { "start": 7, "end": 14 } },
+				{ "start": 1, "end": 5, "bytes": "f(x)", "place": { "start": 1, "end": 5 } },
+				{ "start": 9, "end": 10, "bytes": "long", "place": { "start": 9, "end": 13 } },
+				{ "start": 10, "end": 12, "bytes": ")]", "place": { "start": 13, "end": 15 } },
+				{ "start": 9, "end": 9, "bytes": "", "place": { "start": 9, "end": 9 } },
+				{ "start": 10, "end": 10, "bytes": "", "place": { "start": 13, "end": 13 } }
+			]
+		},
+		{
+			"name": "the same bytes under another owner's row",
+			"text": "[f(x), f(x)]",
+			"rows": [{ "start": 9, "length": 1, "text": "z" }],
+			"slices": [
+				{ "start": 0, "end": 12, "bytes": "[f(x), f(z)]", "place": { "start": 0, "end": 12 } },
+				{ "start": 7, "end": 11, "bytes": "f(z)", "place": { "start": 7, "end": 11 } }
+			]
+		},
+		{
+			"name": "a row over a whole call, which a slice may hold and not cut",
+			"text": "[f(x), f(x)]",
+			"rows": [
+				{ "start": 1, "length": 4, "text": "z" },
+				{ "start": 9, "length": 1, "text": "東" }
+			],
+			"slices": [
+				{ "start": 0, "end": 12, "bytes": "[z, f(東)]", "place": { "start": 0, "end": 11 } },
+				{ "start": 1, "end": 5, "bytes": "z", "place": { "start": 1, "end": 2 } },
+				{ "start": 5, "end": 7, "bytes": ", ", "place": { "start": 2, "end": 4 } },
+				{ "start": 7, "end": 11, "bytes": "f(東)", "place": { "start": 4, "end": 10 } },
+				{ "start": 2, "end": 5, "refused": "crosses" },
+				{ "start": 0, "end": 4, "refused": "crosses" },
+				{ "start": 2, "end": 4, "refused": "crosses" },
+				{ "start": 3, "end": 3, "refused": "crosses" }
+			]
+		},
+		{
+			"name": "rows that abut, the second a deletion",
+			"text": "abcd",
+			"rows": [
+				{ "start": 1, "length": 1, "text": "XY" },
+				{ "start": 2, "length": 1, "text": "" }
+			],
+			"slices": [
+				{ "start": 0, "end": 4, "bytes": "aXYd", "place": { "start": 0, "end": 4 } },
+				{ "start": 1, "end": 3, "bytes": "XY", "place": { "start": 1, "end": 3 } },
+				{ "start": 1, "end": 2, "bytes": "XY", "place": { "start": 1, "end": 3 } },
+				{ "start": 2, "end": 2, "bytes": "", "place": { "start": 3, "end": 3 } },
+				{ "start": 2, "end": 3, "bytes": "", "place": { "start": 3, "end": 3 } },
+				{ "start": 2, "end": 4, "bytes": "d", "place": { "start": 3, "end": 4 } }
+			]
+		},
+		{
+			"name": "lines that end in CRLF around characters of one to three bytes",
+			"text": "[\r\n  f(東),\r\n  f(x),\r\n  f(café),\r\n]",
+			"rows": [
+				{ "start": 7, "length": 3, "text": "γγ" },
+				{ "start": 18, "length": 1, "text": "" },
+				{ "start": 27, "length": 5, "text": "/* note */ 東京" }
+			],
+			"slices": [
+				{ "start": 0, "end": 37, "bytes": "[\r\n  f(γγ),\r\n  f(),\r\n  f(/* note */ 東京),\r\n]", "place": { "start": 0, "end": 49 } },
+				{ "start": 3, "end": 14, "bytes": "  f(γγ),\r\n", "place": { "start": 3, "end": 15 } },
+				{ "start": 14, "end": 23, "bytes": "  f(),\r\n", "place": { "start": 15, "end": 23 } },
+				{ "start": 23, "end": 36, "bytes": "  f(/* note */ 東京),\r\n", "place": { "start": 23, "end": 48 } },
+				{ "start": 14, "end": 36, "bytes": "  f(),\r\n  f(/* note */ 東京),\r\n", "place": { "start": 15, "end": 48 } },
+				{ "start": 0, "end": 2, "refused": "splits" },
+				{ "start": 2, "end": 14, "refused": "splits" }
+			]
+		},
+		{
+			"name": "a token's edit, the gaps around it kept and a later name moved",
+			"text": "fn f() { x  +=  1; }\nfn 東京() {}",
+			"rows": [{ "start": 9, "length": 1, "text": "long" }],
+			"slices": [
+				{ "start": 9, "end": 17, "bytes": "long  +=  1", "place": { "start": 9, "end": 20 } },
+				{ "start": 21, "end": 35, "bytes": "fn 東京() {}", "place": { "start": 24, "end": 38 } },
+				{ "start": 24, "end": 30, "bytes": "東京", "place": { "start": 27, "end": 33 } },
+				{ "start": 24, "end": 26, "refused": "splits" },
+				{ "start": 25, "end": 30, "refused": "splits" }
+			]
+		},
+		{
+			"name": "a row as long as its text",
+			"text": "x",
+			"rows": [{ "start": 0, "length": 1, "text": "f(g(y))" }],
+			"slices": [
+				{ "start": 0, "end": 1, "bytes": "f(g(y))", "place": { "start": 0, "end": 7 } },
+				{ "start": 0, "end": 0, "bytes": "", "place": { "start": 0, "end": 0 } },
+				{ "start": 1, "end": 1, "bytes": "", "place": { "start": 7, "end": 7 } }
+			]
+		}
+	],
+	"refused": [
+		{ "name": "an insertion, whose offset names neither neighbour", "text": "xy", "rows": [{ "start": 1, "length": 0, "text": "!" }], "why": "empty" },
+		{ "name": "a row that starts inside a character", "text": "東京", "rows": [{ "start": 1, "length": 2, "text": "e" }], "why": "splits" },
+		{ "name": "a row that ends inside a character", "text": "東京", "rows": [{ "start": 3, "length": 1, "text": "e" }], "why": "splits" },
+		{ "name": "a row that ends between the bytes of a line break", "text": "x\r\ny", "rows": [{ "start": 0, "length": 2, "text": "z" }], "why": "splits" },
+		{ "name": "a row that starts between the bytes of a line break", "text": "x\r\ny", "rows": [{ "start": 2, "length": 1, "text": "" }], "why": "splits" },
+		{ "name": "a row that ends past its text", "text": "xy", "rows": [{ "start": 1, "length": 2, "text": "z" }], "why": "splits" },
+		{
+			"name": "rows that overlap",
+			"text": "[f(x), f(x)]",
+			"rows": [
+				{ "start": 1, "length": 4, "text": "z" },
+				{ "start": 3, "length": 3, "text": "w" }
+			],
+			"why": "crosses-edit"
+		}
+	]
+}

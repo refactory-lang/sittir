@@ -21,7 +21,8 @@ describe('leaf factory guards', () => {
 	let factories: string;
 
 	beforeAll(async () => {
-		factories = (await generate({ grammar: 'rust', outputDir: `${tmpdir()}/rust-leaf-guards` })).factories;
+		const files = await generate({ grammar: 'rust', outputDir: `${tmpdir()}/rust-leaf-guards` });
+		factories = `${files.factories}\n${files.factoriesData}`;
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it('hoists leaf pattern checks to module-level regex consts', () => {

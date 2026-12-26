@@ -208,8 +208,10 @@ id_newtype! {
 }
 
 id_newtype! {
-    /// A kind's slot: the slot field's position among the kind's node
-    /// slots, the number a read routes a child to.
+    /// A kind's slot: its number among the kind's node slots, which codegen
+    /// stamps on the slot field (`#[slot(number = …)]`) for a read and a
+    /// query alike, the number a read routes a child to and a record shape
+    /// keeps the slot at (`RecordShape::slots`).
     SlotId(u16)
 }
 
@@ -561,6 +563,26 @@ impl Delimiter {
     pub const fn within(self, allowed: Self) -> bool {
         self.0 & !allowed.0 == 0
     }
+
+    /// The trailing choice a list makes whose read stamped this set on it
+    /// (`layout::NodeLayout::trailing`): for a separator after its last item
+    /// when the set holds `TRAILING`.
+    #[must_use]
+    pub(crate) const fn trailing_choice(self) -> bool {
+        self.has(Self::TRAILING)
+    }
+
+    /// The set with its `TRAILING` delimiter as a list's trailing choice
+    /// says (`layout::NodeLayout::trailing`): added for `true`, removed for
+    /// `false`, left as it is for none.
+    #[must_use]
+    pub(crate) const fn chosen(self, trailing: Option<bool>) -> Self {
+        match trailing {
+            None => self,
+            Some(true) => self.with(Self::TRAILING),
+            Some(false) => self.without(Self::TRAILING),
+        }
+    }
 }
 
 id_newtype! {
@@ -698,6 +720,13 @@ impl Span {
     #[must_use]
     pub fn range(self) -> std::ops::Range<usize> {
         self.start as usize..self.end as usize
+    }
+
+    /// Whether it reaches the edge on `side` of `holder`: starts where that
+    /// starts, or ends where that ends.
+    #[must_use]
+    pub(crate) fn at_edge(self, holder: Span, side: crate::options::Side) -> bool {
+        if side == crate::options::Side::Before { self.start == holder.start } else { self.end == holder.end }
     }
 
     /// Whether the bytes of `text` it spans end in a line break.

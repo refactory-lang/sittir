@@ -16,10 +16,16 @@ const identifier = <N extends number | { readonly $type: number }>(rs: Engine, n
 };
 
 describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s storage', (_, rs) => {
-	it('a leaf builder returns only $type, $text, $render and $engine, frozen', () => {
+	it('a leaf builder returns only $type, $text, $render, $engine, $update and toString', () => {
 		const id = rs.build.identifier('futures');
-		expect(Object.keys(id).sort()).toEqual(['$engine', '$render', '$text', '$type']);
-		expect(Object.isFrozen(id)).toBe(true);
+		expect([...Object.keys(id), ...Object.getOwnPropertyNames(Object.getPrototypeOf(id))].sort()).toEqual(['$engine', '$render', '$text', '$type', '$update', 'constructor', 'toString']);
+	});
+
+	it('a leaf not placed yet gives what it renders as its toString, so a string takes its text', () => {
+		const id = rs.build.identifier('futures');
+		expect(id.toString()).toBe(id.$render());
+		expect(`use ${id};`).toBe('use futures;');
+		expect(String(id)).toBe('futures');
 	});
 
 	it('a placed leaf read back has the kind members and $trivia positions', () => {
@@ -37,7 +43,9 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 		const id = b.identifier('f');
 		const one = b.functionItem({ name: id, parameters: b.parameters(), body: b.block() });
 		const two = b.functionItem({ name: id, parameters: b.parameters(), body: b.block() });
-		one.name().$trivia.leading(comment(rs, 'one'));
+		one.name().$update((draft) => {
+			draft.$trivia.with({ leading: [comment(rs, 'one')] });
+		});
 		expect(rs.render(one).toString()).toBe('fn /* one */ f() {}');
 		expect(rs.render(two).toString()).toBe('fn f() {}');
 	});
@@ -46,7 +54,9 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 		const b = rs.build;
 		const one = b.awaitExpression(b.identifier('x'));
 		const two = b.awaitExpression(one.expression());
-		identifier(rs, two.expression()).$trivia.leading(comment(rs, 'two'));
+		identifier(rs, two.expression()).$update((draft) => {
+			draft.$trivia.with({ leading: [comment(rs, 'two')] });
+		});
 		expect(rs.render(one).toString()).toBe('x.await');
 		expect(rs.render(two).toString()).toBe('/* two */ x.await');
 	});
@@ -54,8 +64,12 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 	it('a $with copy keeps the trivia written through its source\'s leaves at the slots it leaves alone', () => {
 		const b = rs.build;
 		const assignment = b.assignmentExpression({ left: b.identifier('a'), right: b.identifier('b') });
-		identifier(rs, assignment.left()).$trivia.leading(comment(rs, 'l'));
-		identifier(rs, assignment.right()).$trivia.leading(comment(rs, 'r'));
+		identifier(rs, assignment.left()).$update((draft) => {
+			draft.$trivia.with({ leading: [comment(rs, 'l')] });
+		});
+		identifier(rs, assignment.right()).$update((draft) => {
+			draft.$trivia.with({ leading: [comment(rs, 'r')] });
+		});
 		expect(rs.render(assignment.$with.right(b.identifier('c'))).toString()).toBe('/* l */ a = c');
 	});
 
@@ -87,7 +101,9 @@ describe('a leaf literal placed in an object node by another engine of its langu
 		const fn = rs.build.functionItem({ name: engines.arena.build.identifier('f'), parameters: rs.build.parameters(), body: rs.build.block() });
 		const name = identifier(rs, fn.name());
 		expect(typeof name.$equals).toBe('function');
-		name.$trivia.leading(comment(rs, 'c'));
+		name.$update((draft) => {
+			draft.$trivia.with({ leading: [comment(rs, 'c')] });
+		});
 		expect(rs.render(fn).toString()).toBe('fn /* c */ f() {}');
 	});
 

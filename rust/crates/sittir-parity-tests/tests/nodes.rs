@@ -1,6 +1,6 @@
 //! The tree backer of the navigation interface (`TreeNodes`) answers each
-//! node's facts, children and parent as the tree does, and its walk, byte
-//! search and sibling steps as the interface's defaults built on those do,
+//! node's facts, children, edges and parent as the tree does, and its walk
+//! and byte search as the interface's defaults built on those do,
 //! moving its cursor from where it last stood: a preorder sweep never
 //! descends from the root.
 
@@ -47,8 +47,11 @@ fn assert_reads_as_the_tree(name: &str, tree: &tree_sitter::Tree, nodes: &mut dy
         let (node, kids) = walked(tree, at);
         assert_eq!(nodes.kid(at), node, "{name}: the node at {index}");
         assert_eq!(&*nodes.kids(at), kids.as_slice(), "{name}: the children of {index}");
-        assert_eq!(nodes.edge(at, Side::Before), kids.first().copied(), "{name}: the first child of {index}");
-        assert_eq!(nodes.edge(at, Side::After), kids.last().copied(), "{name}: the last child of {index}");
+        let spelled = |kid: &&Kid| kid.width() > 0;
+        assert_eq!(nodes.edge(&node, Side::Before), kids.first().filter(|kid| kid.start == node.start).copied(), "{name}: the child at the start of {index}");
+        assert_eq!(nodes.edge(&node, Side::After), kids.last().filter(|kid| kid.end == node.end).copied(), "{name}: the child at the end of {index}");
+        assert_eq!(nodes.spelled_edge(&node, Side::Before), kids.iter().find(spelled).filter(|kid| kid.start == node.start).copied(), "{name}: the child with bytes at the start of {index}");
+        assert_eq!(nodes.spelled_edge(&node, Side::After), kids.iter().rfind(spelled).filter(|kid| kid.end == node.end).copied(), "{name}: the child with bytes at the end of {index}");
         let mut cursor = tree.walk();
         goto(&mut cursor, at);
         let parent = cursor.goto_parent().then(|| index_of(&cursor));
@@ -56,7 +59,7 @@ fn assert_reads_as_the_tree(name: &str, tree: &tree_sitter::Tree, nodes: &mut dy
     }
 }
 
-/// Navigation that answers `kid`, `kids`, `edge` and `parent` through a
+/// Navigation that answers `kid`, `kids`, the edges and `parent` through a
 /// `TreeNodes` and takes the interface's defaults for the rest.
 struct Plain<'n, 't>(&'n mut TreeNodes<'t>);
 
@@ -73,8 +76,12 @@ impl<'t> Nodes<'t> for Plain<'_, 't> {
         self.0.kids(index)
     }
 
-    fn edge(&mut self, index: NodeIndex, side: Side) -> Option<Kid> {
-        self.0.edge(index, side)
+    fn edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        self.0.edge(holder, side)
+    }
+
+    fn spelled_edge(&mut self, holder: &Kid, side: Side) -> Option<Kid> {
+        self.0.spelled_edge(holder, side)
     }
 
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex> {
@@ -112,36 +119,32 @@ fn steps(nodes: &mut dyn Nodes<'_>, enter: fn(&Kid) -> bool, stop: usize) -> Vec
     steps
 }
 
-/// What a navigation answers to every walk, byte search and sibling step
-/// over a tree (`answers`).
+/// What a navigation answers to every walk and byte search over a tree
+/// (`answers`).
 struct Answers {
     walks: Vec<Vec<(Step, NodeIndex)>>,
-    siblings: Vec<(Option<Kid>, Option<Kid>)>,
     searches: Vec<Option<Kid>>,
 }
 
-/// The answers `nodes` gives to every walk, byte search and sibling step
-/// over `tree`: walks entering every node, the named ones, and stopping
-/// early; for each node, the next and previous sibling; and for each node
-/// with children, the first child ending past each child's first and last
-/// byte and past the node's own end.
+/// The answers `nodes` gives to every walk and byte search over `tree`:
+/// walks entering every node, the named ones, and stopping early; and for
+/// each node with children, the first child ending past each child's first
+/// and last byte and past the node's own end.
 fn answers(tree: &tree_sitter::Tree, nodes: &mut dyn Nodes<'_>) -> Answers {
     let count = descendant_count(&tree.root_node());
     let walks = vec![steps(nodes, |_| true, usize::MAX), steps(nodes, |kid| kid.named, usize::MAX), steps(nodes, |_| true, 50)];
-    let indexes = (0..count).map(NodeIndex::new);
-    let siblings = indexes.clone().map(|at| (nodes.next(at), nodes.previous(at))).collect();
     let mut searches = Vec::new();
-    for at in indexes {
+    for at in (0..count).map(NodeIndex::new) {
         let (node, kids) = walked(tree, at);
         for byte in kids.iter().flat_map(|kid| [kid.start, kid.end.saturating_sub(1)]).chain([node.end]) {
             searches.push(nodes.child_past(at, byte));
         }
     }
-    Answers { walks, siblings, searches }
+    Answers { walks, searches }
 }
 
 /// Every node of `name`'s longest fixture read through a `TreeNodes` of its
-/// own, and every walk, search and step through it as through the defaults:
+/// own, and every walk and search through it as through the defaults:
 /// the tree's count.
 fn nodes_match_the_tree<G: EngineGrammar + Copy>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> u32 {
     let source = longest_fixture(name);
@@ -151,15 +154,12 @@ fn nodes_match_the_tree<G: EngineGrammar + Copy>(name: &str, grammar: G, options
     let mut nodes = TreeNodes::new(tree, source.as_bytes(), &work);
     assert_eq!(nodes.text(), source.as_bytes());
     assert_reads_as_the_tree(name, tree, &mut nodes);
-    let Answers { walks, siblings, searches } = answers(tree, &mut nodes);
+    let Answers { walks, searches } = answers(tree, &mut nodes);
     let plain = answers(tree, &mut Plain(&mut TreeNodes::new(tree, source.as_bytes(), &work)));
-    let (plain_walks, plain_siblings, plain_searches) = (plain.walks, plain.siblings, plain.searches);
+    let (plain_walks, plain_searches) = (plain.walks, plain.searches);
     for (at, (walk, plain)) in walks.iter().zip(&plain_walks).enumerate() {
         let apart = walk.iter().zip(plain).position(|(step, plain)| step != plain);
         assert!(apart.is_none() && walk.len() == plain.len(), "{name}: walk {at} parts from the defaults' at step {apart:?}: {:?} against {:?}", apart.map(|i| &walk[i.saturating_sub(2)..(i + 2).min(walk.len())]), apart.map(|i| &plain[i.saturating_sub(2)..(i + 2).min(plain.len())]));
-    }
-    for (index, (steps, plain)) in siblings.iter().zip(&plain_siblings).enumerate() {
-        assert_eq!(steps, plain, "{name}: the siblings of {index}");
     }
     for (at, (search, plain)) in searches.iter().zip(&plain_searches).enumerate() {
         assert_eq!(search, plain, "{name}: search {at}");
@@ -214,11 +214,9 @@ fn root_descents<G: EngineGrammar + Copy>(name: &str, grammar: G, options: fn() 
 }
 
 /// The lines under the root of `source` that begin inside a token, as its
-/// tree's source table gives them.
+/// tree gives them.
 fn line_starts<G: EngineGrammar>(grammar: G, options: ResolvedOptions, source: &str) -> Vec<u32> {
-    let parsed = parsed(grammar, options, source);
-    let root = parsed.row_coordinate(NodeIndex::ROOT).expect("the root's coordinate");
-    let starts = sittir_core::render::SourceTable::line_starts_inside_tokens(&parsed.seating(), (&root).into());
+    let starts = parsed(grammar, options, source).byte_facts().lines(sittir_core::types::Span::whole(source));
     assert!(starts.iter().all(|&at| source.is_char_boundary(at as usize) && source.as_bytes()[at as usize - 1] == b'\n'), "{source:?}: {starts:?}");
     starts
 }

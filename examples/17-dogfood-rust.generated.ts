@@ -12,61 +12,63 @@ export function rebuildSpliceGenerated() {
 						name: rs.build.identifier('Edit')
 					})
 				})
-				.$trivia.leading(
-					rs.build.lineComment.docInner(rs.build.docComment(' Byte-level `apply_edits` on a source string.\n')),
-					rs.build.lineComment.docInner(rs.build.docComment('\n')),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' Sorts edits by `start_pos` descending, applies each as a raw byte\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' splice on a `String`. Descending order guarantees earlier edits\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(" aren't shifted by later ones, so consumers can produce edits in any\n")
-					),
-					rs.build.lineComment.docInner(rs.build.docComment(' order and let us canonicalize.\n')),
-					rs.build.lineComment.docInner(rs.build.docComment('\n')),
-					rs.build.lineComment.docInner(rs.build.docComment(' # Overlap handling\n')),
-					rs.build.lineComment.docInner(rs.build.docComment('\n')),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(" Overlap detection is **explicitly** the consumer's responsibility \u2014\n")
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' see contracts/napi-api.md `applyEdits` contract. This function does\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' NOT validate that edits are disjoint; overlapping edits fall through\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' to last-wins behavior (after sort-descending, the edit with the\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' greatest `start_pos` applies first, and subsequent edits whose\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' ranges still reference valid offsets within the intermediate string\n')
-					),
-					rs.build.lineComment.docInner(rs.build.docComment(' apply afterward).\n')),
-					rs.build.lineComment.docInner(rs.build.docComment('\n')),
-					rs.build.lineComment.docInner(rs.build.docComment(' # Validation\n')),
-					rs.build.lineComment.docInner(rs.build.docComment('\n')),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' Per-edit validation: `start_pos <= end_pos <= source.len()` (bytes).\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' Violations return `Err` rather than panic so the napi wrapper can\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' surface a typed error to JS. UTF-8 boundary correctness is also\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' checked on the splice (via `String::replace_range`) \u2014 non-char-\n')
-					),
-					rs.build.lineComment.docInner(
-						rs.build.docComment(' boundary ranges produce a `Result::Err` instead of panicking.\n')
-					),
-					rs.kinds.Blankline
-				),
+				.$trivia.with({
+					leading: [
+						rs.build.lineComment.docInner(rs.build.docComment(' Byte-level `apply_edits` on a source string.\n')),
+						rs.build.lineComment.docInner(rs.build.docComment('\n')),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' Sorts edits by `start_pos` descending, applies each as a raw byte\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' splice on a `String`. Descending order guarantees earlier edits\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(" aren't shifted by later ones, so consumers can produce edits in any\n")
+						),
+						rs.build.lineComment.docInner(rs.build.docComment(' order and let us canonicalize.\n')),
+						rs.build.lineComment.docInner(rs.build.docComment('\n')),
+						rs.build.lineComment.docInner(rs.build.docComment(' # Overlap handling\n')),
+						rs.build.lineComment.docInner(rs.build.docComment('\n')),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(" Overlap detection is **explicitly** the consumer's responsibility \u2014\n")
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' see contracts/napi-api.md `applyEdits` contract. This function does\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' NOT validate that edits are disjoint; overlapping edits fall through\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' to last-wins behavior (after sort-descending, the edit with the\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' greatest `start_pos` applies first, and subsequent edits whose\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' ranges still reference valid offsets within the intermediate string\n')
+						),
+						rs.build.lineComment.docInner(rs.build.docComment(' apply afterward).\n')),
+						rs.build.lineComment.docInner(rs.build.docComment('\n')),
+						rs.build.lineComment.docInner(rs.build.docComment(' # Validation\n')),
+						rs.build.lineComment.docInner(rs.build.docComment('\n')),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' Per-edit validation: `start_pos <= end_pos <= source.len()` (bytes).\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' Violations return `Err` rather than panic so the napi wrapper can\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' surface a typed error to JS. UTF-8 boundary correctness is also\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' checked on the splice (via `String::replace_range`) \u2014 non-char-\n')
+						),
+						rs.build.lineComment.docInner(
+							rs.build.docComment(' boundary ranges produce a `Result::Err` instead of panicking.\n')
+						),
+						rs.kinds.Blankline
+					]
+				}),
 			rs.build
 				.attributeItem(
 					rs.build.attribute.input({
@@ -82,11 +84,13 @@ export function rebuildSpliceGenerated() {
 						)
 					})
 				)
-				.$trivia.leading(
-					rs.build.lineComment.docOuter(
-						rs.build.docComment(' Error returned from [`apply_edits`] when an edit is invalid.\n')
-					)
-				),
+				.$trivia.with({
+					leading: [
+						rs.build.lineComment.docOuter(
+							rs.build.docComment(' Error returned from [`apply_edits`] when an edit is invalid.\n')
+						)
+					]
+				}),
 			rs.build.enumItem({
 				visibilityModifier: rs.build.visibilityModifier.public(),
 				name: rs.build.identifier('SpliceError'),
@@ -100,11 +104,13 @@ export function rebuildSpliceGenerated() {
 								rs.build.fieldDeclaration({ name: rs.build.identifier('end'), type: rs.kinds.U32Keyword })
 							)
 						})
-						.$trivia.leading(
-							rs.build.lineComment.docOuter(
-								rs.build.docComment(' `end_pos < start_pos` \u2014 the edit range is reversed.\n')
-							)
-						),
+						.$trivia.with({
+							leading: [
+								rs.build.lineComment.docOuter(
+									rs.build.docComment(' `end_pos < start_pos` \u2014 the edit range is reversed.\n')
+								)
+							]
+						}),
 					rs.build
 						.enumVariant({
 							name: rs.build.identifier('OutOfBounds'),
@@ -114,11 +120,13 @@ export function rebuildSpliceGenerated() {
 								rs.build.fieldDeclaration({ name: rs.build.identifier('source_len'), type: rs.kinds.UsizeKeyword })
 							)
 						})
-						.$trivia.leading(
-							rs.build.lineComment.docOuter(
-								rs.build.docComment(' `end_pos > source.len()` \u2014 edit reaches past end of source.\n')
-							)
-						),
+						.$trivia.with({
+							leading: [
+								rs.build.lineComment.docOuter(
+									rs.build.docComment(' `end_pos > source.len()` \u2014 edit reaches past end of source.\n')
+								)
+							]
+						}),
 					rs.build
 						.enumVariant({
 							name: rs.build.identifier('NonCharBoundary'),
@@ -128,11 +136,13 @@ export function rebuildSpliceGenerated() {
 								rs.build.fieldDeclaration({ name: rs.build.identifier('end'), type: rs.kinds.U32Keyword })
 							)
 						})
-						.$trivia.leading(
-							rs.build.lineComment.docOuter(
-								rs.build.docComment(" `start_pos` or `end_pos` isn't a UTF-8 char boundary.\n")
-							)
-						)
+						.$trivia.with({
+							leading: [
+								rs.build.lineComment.docOuter(
+									rs.build.docComment(" `start_pos` or `end_pos` isn't a UTF-8 char boundary.\n")
+								)
+							]
+						})
 				)
 			}),
 			rs.build.implItem.positiveClause({
@@ -327,12 +337,14 @@ export function rebuildSpliceGenerated() {
 										arguments: rs.build.arguments()
 									})
 								})
-								.$trivia.leading(
-									rs.build.lineComment(
-										rs.build.lineCommentRegular(' Pre-validate every edit up-front so we fail atomically (no')
-									),
-									rs.build.lineComment(rs.build.lineCommentRegular(' partial application).'))
-								),
+								.$trivia.with({
+									leading: [
+										rs.build.lineComment(
+											rs.build.lineCommentRegular(' Pre-validate every edit up-front so we fail atomically (no')
+										),
+										rs.build.lineComment(rs.build.lineCommentRegular(' partial application).'))
+									]
+								}),
 							rs.build.expressionStatement(
 								rs.build.forExpression({
 									target: rs.build.identifier('e'),
@@ -582,23 +594,25 @@ export function rebuildSpliceGenerated() {
 										)
 									})
 								)
-								.$trivia.leading(
-									rs.build.lineComment(
-										rs.build.lineCommentRegular(
-											' Sort descending by start_pos. Ties broken by end_pos descending \u2014'
-										)
-									),
-									rs.build.lineComment(
-										rs.build.lineCommentRegular(' with identical start positions, the longer replacement applies')
-									),
-									rs.build.lineComment(
-										rs.build.lineCommentRegular(" first so the shorter doesn't overwrite its tail. (Tie-breaking is")
-									),
-									rs.build.lineComment(
-										rs.build.lineCommentRegular(' documented consumer-visible behavior; overlap detection is still')
-									),
-									rs.build.lineComment(rs.build.lineCommentRegular(' theirs.)'))
-								),
+								.$trivia.with({
+									leading: [
+										rs.build.lineComment(
+											rs.build.lineCommentRegular(
+												' Sort descending by start_pos. Ties broken by end_pos descending \u2014'
+											)
+										),
+										rs.build.lineComment(
+											rs.build.lineCommentRegular(' with identical start positions, the longer replacement applies')
+										),
+										rs.build.lineComment(
+											rs.build.lineCommentRegular(" first so the shorter doesn't overwrite its tail. (Tie-breaking is")
+										),
+										rs.build.lineComment(
+											rs.build.lineCommentRegular(' documented consumer-visible behavior; overlap detection is still')
+										),
+										rs.build.lineComment(rs.build.lineCommentRegular(' theirs.)'))
+									]
+								}),
 							rs.build.letDeclaration({
 								mutable: true,
 								name: rs.build.identifier('buf'),
@@ -668,29 +682,31 @@ export function rebuildSpliceGenerated() {
 						})
 					})
 				})
-				.$trivia.leading(
-					rs.build.lineComment.docOuter(
-						rs.build.docComment(' Apply a batch of edits to a source string, returning the modified\n')
-					),
-					rs.build.lineComment.docOuter(
-						rs.build.docComment(' source. See module docs for the sort-descending strategy and the\n')
-					),
-					rs.build.lineComment.docOuter(rs.build.docComment(' consumer-owned overlap contract.\n')),
-					rs.build.lineComment.docOuter(rs.build.docComment('\n')),
-					rs.build.lineComment.docOuter(rs.build.docComment(' # Errors\n')),
-					rs.build.lineComment.docOuter(rs.build.docComment('\n')),
-					rs.build.lineComment.docOuter(
-						rs.build.docComment(' - [`SpliceError::InvalidRange`] if any edit has `end_pos < start_pos`.\n')
-					),
-					rs.build.lineComment.docOuter(
-						rs.build.docComment(" - [`SpliceError::OutOfBounds`] if any edit's `end_pos` exceeds\n")
-					),
-					rs.build.lineComment.docOuter(rs.build.docComment('   `source.len()` (bytes).\n')),
-					rs.build.lineComment.docOuter(
-						rs.build.docComment(" - [`SpliceError::NonCharBoundary`] if any edit's start or end is\n")
-					),
-					rs.build.lineComment.docOuter(rs.build.docComment('   not a UTF-8 character boundary of the source.\n'))
-				)
+				.$trivia.with({
+					leading: [
+						rs.build.lineComment.docOuter(
+							rs.build.docComment(' Apply a batch of edits to a source string, returning the modified\n')
+						),
+						rs.build.lineComment.docOuter(
+							rs.build.docComment(' source. See module docs for the sort-descending strategy and the\n')
+						),
+						rs.build.lineComment.docOuter(rs.build.docComment(' consumer-owned overlap contract.\n')),
+						rs.build.lineComment.docOuter(rs.build.docComment('\n')),
+						rs.build.lineComment.docOuter(rs.build.docComment(' # Errors\n')),
+						rs.build.lineComment.docOuter(rs.build.docComment('\n')),
+						rs.build.lineComment.docOuter(
+							rs.build.docComment(' - [`SpliceError::InvalidRange`] if any edit has `end_pos < start_pos`.\n')
+						),
+						rs.build.lineComment.docOuter(
+							rs.build.docComment(" - [`SpliceError::OutOfBounds`] if any edit's `end_pos` exceeds\n")
+						),
+						rs.build.lineComment.docOuter(rs.build.docComment('   `source.len()` (bytes).\n')),
+						rs.build.lineComment.docOuter(
+							rs.build.docComment(" - [`SpliceError::NonCharBoundary`] if any edit's start or end is\n")
+						),
+						rs.build.lineComment.docOuter(rs.build.docComment('   not a UTF-8 character boundary of the source.\n'))
+					]
+				})
 		]
 	});
 }

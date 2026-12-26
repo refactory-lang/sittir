@@ -41,15 +41,17 @@ describe.each(['object', 'arena'] as const)('an ERROR read in %s storage', (node
 		}
 	});
 
-	it('read in its tree holds sides; read as a side entry it holds none, and a write to one is refused', async () => {
+	it('read in its tree holds sides; read as a side entry it holds none and takes none', async () => {
 		const re = await createEngine(regex, { nodeStorage });
-		const root = re.parse(')') as unknown as { $trivia: { leading(...items: unknown[]): unknown; trailing(...items: unknown[]): { $render(): unknown; $trivia: { trailing(): readonly { $text(): string }[] } } } };
+		const root = re.parse(')') as unknown as { $trivia: { leading(): unknown; trailing(): readonly { $text(): string }[] }; $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void };
 		const entry = sideEntryOf(re.parse('a)b')) as unknown as typeof root;
 		expect(entry.$trivia.leading()).toEqual([]);
-		expect(() => entry.$trivia.trailing(entry)).toThrow(/an ERROR read as a side entry holds no sides/);
+		expect(() => entry.$update((draft) => draft.$trivia.with({ trailing: [] }))).toThrow(/an ERROR read as a side entry holds no sides/);
 		expect(root.$trivia.leading()).toEqual([]);
-		const written = root.$trivia.trailing(entry);
-		expect(written.$trivia.trailing().map((item) => item.$text())).toEqual(['a)']);
+		root.$update((draft) => {
+			draft.$trivia.with({ trailing: [entry] });
+		});
+		expect(root.$trivia.trailing().map((item) => item.$text())).toEqual(['a)']);
 	});
 
 	it('written as a side entry, it renders with no gap the grammar does not admit', async () => {

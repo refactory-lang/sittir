@@ -127,7 +127,7 @@ pub enum SeatPath {
 
 /// A kind's flags in the kind flag table, as a set.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct KindFlags(pub u8);
+pub struct KindFlags(pub u16);
 
 impl KindFlags {
     pub const NONE: Self = Self(0);
@@ -154,6 +154,31 @@ impl KindFlags {
     /// of its list ends with (an empty statement): no line break goes
     /// before it, whatever the options' arm for the list's gaps.
     pub const TERMINATOR_ONLY: Self = Self(1 << 5);
+    /// A kind whose text ends in layout: the run of line breaks that ends it
+    /// takes the render's newline, where any other line break in a token or a
+    /// comment keeps its bytes. A layout trivia kind (a whitespace member, a
+    /// depth member, a line continuation), a token that is either line breaks
+    /// or holds none (go's statement terminator, java's line terminator after
+    /// a text block's opening delimiter), a token whose own last piece is its
+    /// line's break (rust's shebang), a kind whose text ends only at a line
+    /// break, a line comment and each part of it that runs to the end of the
+    /// line, and a part of a directive whose text takes the `\r` of its
+    /// line's break (`SWALLOWS_CR`), C#'s directive argument. The text of any
+    /// entry of a side ends so, whatever its kind (`TriviaText::write`).
+    pub const LAYOUT_BREAKS: Self = Self(1 << 6);
+    /// A kind whose text can stop between the two bytes of a `\r\n` that is
+    /// its line's: its pattern takes a `\r` where it takes no `\n`. A `\r`
+    /// that ends it with a `\n` after it in the source begins the line break
+    /// after it, and is written with that break (a line comment, C#'s
+    /// directive argument). A token that takes either there, an escape, keeps
+    /// its `\r`: the token after it holds the `\n`.
+    pub const SWALLOWS_CR: Self = Self(1 << 7);
+    /// A comment or directive, or a part of one, whose slots don't spell all
+    /// of its text, as C#'s directives don't: the blanks between their tokens
+    /// and a comment behind them are in no slot. A node of the kind keeps its text beside
+    /// its slots (`NodeLayout::text`, a parsed record's `SideRecord::at`),
+    /// which is what it prints until a slot of it changes.
+    pub const KEEPS_TEXT: Self = Self(1 << 8);
 
     /// Whether the set holds any flag of `other`.
     #[must_use]
