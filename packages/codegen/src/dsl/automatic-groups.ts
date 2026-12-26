@@ -85,6 +85,8 @@ export function collapseSingletonMintOrdinals(
 	for (const name of Object.keys(mergedRules)) rewrite(mergedRules[name]);
 }
 
+export const hiddenSubsequenceName = (parentKind: string, ordinal: number): string => `_${parentKind}_optional${ordinal}`;
+
 export function visibleGroupSynthName(
 	content: Rule,
 	parentKind: string,

@@ -54,7 +54,7 @@ For every peer, again:
     - The user sees one list of API and behaviour rows, by language.
 
 17. **No full test suite on this machine** (the user, 2026-12-25: "Yes, CI only"). Before a push, run the type-check, the lint and the tests for what you changed. Then push and open the PR as a draft: CI runs the full suite, the validation and the native builds of every language there. The working standards say the same in their three-way verification. A test that fails only in CI is reproduced here by itself.
-18. **Exhaustive checks run in the cloud, by an agent on a small model** (the user, 2026-12-25: "having a sonnet or haiku cloud agent run them"): every slot with every node, type counts over a whole grammar, before and after records. You write the script and say what counts as a finding; the agent runs it on a pushed branch and brings back the results. Working out what a finding means stays with you. Timings stay on CI's ARM64 runners (rule 9).
+18. **Exhaustive checks run in the cloud, by an agent on a small model** (the user, 2026-12-25: "having a sonnet or haiku cloud agent run them"): every slot with every node, type counts over a whole grammar, before and after records. You write the script, push it on a branch `check/<topic>` and say what counts as a finding; `sittir-brainstorm` starts the agent and brings you the results. [What to hand over](../docs/cloud-checks.md). Working out what a finding means stays with you. Timings stay on CI's ARM64 runners (rule 9).
 
 ## Bindings
 

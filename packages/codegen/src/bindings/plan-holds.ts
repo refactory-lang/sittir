@@ -20,7 +20,7 @@ export interface PlanSubjects {
 	readonly types?: (subject: QuerySubject) => readonly number[];
 	readonly children?: (subject: SlotSubject) => readonly PlanSubjects[];
 	readonly empty?: (subject: SlotSubject) => boolean;
-	readonly count?: (subject: SlotSubject) => number;
+	readonly count?: (subject: SlotSubject) => number | undefined;
 	readonly delimiters?: () => readonly number[];
 }
 
@@ -37,8 +37,10 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 			return texts(plan).length > 0;
 		case 'absent':
 			return empty(plan);
-		case 'count':
-			return count(plan) >= plan.min;
+		case 'count': {
+			const held = count(plan);
+			return held !== undefined && held >= plan.min;
+		}
 		case 'delimiter':
 			return delimiters().some((stamped) => (stamped & plan.delimiter) !== 0);
 		case 'is':

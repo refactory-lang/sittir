@@ -399,6 +399,23 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 		});
 	});
 
+	describe('a count of at least none', () => {
+		const { root, labelled } = read('type T = (u8, A);\nfn f() {}\n');
+		const nodes = ['statements[0].value.elements', 'statements[1].body'].map((label) => labelled.at(label) as object);
+		const listed: QueryPlan = { op: 'count', ...slotOf('TupleTypeElements', 'items'), min: 0 };
+		const empty: QueryPlan = { op: 'count', ...slotOf('Block', 'statements'), min: 0 };
+
+		it.each([
+			['a slot that holds two items', listed, [true, false]],
+			['a slot that holds none', empty, [false, true]],
+			['a slot of either node', { op: 'or', of: [listed, empty] }, [true, true]],
+			['a slot the node does not have, negated', { op: 'not', of: listed }, [false, true]]
+		] satisfies [string, QueryPlan, boolean[]][])('holds on the node that has the slot alone, for %s', (_, plan, expected) => {
+			expect(nodes.map((node) => treeOf(root)!.query!.planHolds([nodeAddressOf(node as never)!], plan)[0])).toEqual(expected);
+			expect(nodes.map((node) => reads(node, onItself(plan)))).toEqual(expected);
+		});
+	});
+
 	describe('a step into a token', () => {
 		const inTokens = reaching(TOKENS, { n: 'statements[0].body.trailingExpression', b: 'statements[1].body.trailingExpression' });
 		const parts: SlotSubject = { slots: { ...slotOf('IntegerLiteralDecimal', 'suffix').slots, ...slotOf('CharLiteralPlain', 'byte').slots } };
