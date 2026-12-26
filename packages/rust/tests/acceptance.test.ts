@@ -198,3 +198,35 @@ describe('the parameters of a function type', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('weak keywords as names', () => {
+	it.each([
+		['a type alias, a return type and a struct expression', 'type raw = u8;\nfn f(a: raw) -> union { raw { x: 1 } }\n'],
+		[
+			'paths, calls, a macro and a binding',
+			'fn f() { raw::<u8>(); raw::n(); raw!(); default(raw); let gen = union + 1; }\n'
+		],
+		[
+			'patterns and a type parameter',
+			'fn f<raw>(x: raw) { match x { raw @ 0..=1 => {} union(a) => {} raw::<u8> => {} E::default => {} gen { a } => {} } }\n'
+		],
+		[
+			'declarations',
+			'trait raw {} struct union; enum gen { default } mod raw {} const default: u8 = 1; static union: u8 = 1; fn raw() {}\n'
+		],
+		['macro definitions', 'macro_rules! raw { () => {} }\nmacro_rules! safe { () => {} }\n'],
+		[
+			'impls and types',
+			'impl raw for union {} impl<T> default<T> for raw<T> {} type A = Box<dyn raw>; type B = raw::union;\n'
+		]
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['a raw borrow of a name without its mutability', 'fn f() { let x = &raw y; }\n'],
+		['two weak keywords in a row', 'fn f() { union raw; }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

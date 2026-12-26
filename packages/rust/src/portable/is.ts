@@ -1673,7 +1673,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case '&=':
 			return [96];
 		case "'":
-			return [52];
+			return [55];
 		case '(':
 			return [6];
 		case '()':
@@ -1703,7 +1703,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case '..':
 			return [103, 321, 400];
 		case '...':
-			return [51];
+			return [54];
 		case '..=':
 			return [137];
 		case '/':
@@ -1717,11 +1717,11 @@ const kindsOfText = (text: string | undefined): any => {
 		case ':':
 			return [4];
 		case '::':
-			return [49];
+			return [52];
 		case ';':
 			return [2, 181];
 		case '<':
-			return [45];
+			return [48];
 		case '<<':
 			return [87];
 		case '<<=':
@@ -1729,13 +1729,13 @@ const kindsOfText = (text: string | undefined): any => {
 		case '<=':
 			return [85];
 		case '=':
-			return [40];
+			return [43];
 		case '==':
 			return [83];
 		case '=>':
 			return [3];
 		case '>':
-			return [46];
+			return [49];
 		case '>=':
 			return [86];
 		case '>>':
@@ -1757,7 +1757,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case '_':
 			return [136, 440];
 		case 'as':
-			return [50];
+			return [53];
 		case 'async':
 			return [114];
 		case 'await':
@@ -1777,7 +1777,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'crate':
 			return [130, 498];
 		case 'default':
-			return [54];
+			return [38];
 		case 'dyn':
 			return [59];
 		case 'else':
@@ -1797,9 +1797,9 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'fn':
 			return [139];
 		case 'for':
-			return [44];
+			return [47];
 		case 'gen':
-			return [55];
+			return [39];
 		case 'i128':
 			return [70];
 		case 'i16':
@@ -1815,7 +1815,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'if':
 			return [104];
 		case 'impl':
-			return [42];
+			return [45];
 		case 'in':
 			return [109];
 		case 'isize':
@@ -1823,7 +1823,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'item':
 			return [16];
 		case 'let':
-			return [47];
+			return [50];
 		case 'lifetime':
 			return [17];
 		case 'literal':
@@ -1851,17 +1851,17 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'pub':
 			return [141];
 		case 'raw':
-			return [56];
+			return [40];
 		case 'ref':
 			return [132];
 		case 'return':
 			return [101];
 		case 'safe':
-			return [38];
+			return [41];
 		case 'self':
 			return [128, 503];
 		case 'static':
-			return [53];
+			return [56];
 		case 'stmt':
 			return [23];
 		case 'str':
@@ -1871,7 +1871,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'super':
 			return [129];
 		case 'trait':
-			return [43];
+			return [46];
 		case 'try':
 			return [115];
 		case 'tt':
@@ -1879,7 +1879,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'ty':
 			return [25];
 		case 'type':
-			return [39];
+			return [42];
 		case 'u128':
 			return [69];
 		case 'u16':
@@ -1895,13 +1895,13 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'unsafe':
 			return [31, 378];
 		case 'use':
-			return [48];
+			return [51];
 		case 'usize':
 			return [72];
 		case 'vis':
 			return [26];
 		case 'where':
-			return [41];
+			return [44];
 		case 'while':
 			return [107];
 		case 'yield':

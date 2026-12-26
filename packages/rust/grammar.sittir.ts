@@ -495,6 +495,9 @@ const orArm =
 
 const orKeyword = (word: (typeof STRICT_KEYWORDS)[number] | 'safe') => orArm(($) => alias(word, $.identifier));
 
+const WEAK_KEYWORDS = ['default', 'gen', 'raw', 'safe', 'union'] as const;
+const orWeakKeyword = orArm(($) => choice(...WEAK_KEYWORDS.map((word) => alias(word, $.identifier))));
+
 const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: (rule: AuthoringRule) => AuthoringRule = repeat) => {
 	const item = field('item', $._trait_object_bound);
 	return seq(item, more(seq('+', item)));
@@ -710,7 +713,7 @@ export default grammar(enrich(base), wire({
 		comment: { 0: arm.default },
 		else_clause: { 1: field('body') },
 		attributed_parameter: { '.': group() },
-		generic_pattern: [{ 0: orKeyword('safe') }, { 0: field('name') }],
+		generic_pattern: [{ 0: orWeakKeyword }, { 0: field('name') }],
 		integer_literal: {
 			0: variant('decimal', { default: true }),
 			1: variant('hex'),
@@ -953,7 +956,7 @@ export default grammar(enrich(base), wire({
 		extern_modifier: { '1/0': field('abi') },
 		lifetime: [{ 1: field('name') }, { 'name:': orKeyword('static') }],
 		label: { 1: field('name') },
-		captured_pattern: [{ 0: orKeyword('safe') }, { 0: field('name') }],
+		captured_pattern: [{ 0: orWeakKeyword }, { 0: field('name') }],
 		base_field_initializer: { 1: field('value') },
 		unsafe_block: { 1: field('body') },
 		try_block: { 1: field('body') },
@@ -1000,7 +1003,7 @@ export default grammar(enrich(base), wire({
 
 		field_pattern: { '2/0': field('mutable'), '3/0': variant('shorthand'), '3/1': variant('named') },
 
-		macro_definition: { '2/0': variant('paren', { default: true }), '2/1': variant('bracket'), '2/2': variant('brace') },
+		macro_definition: { 'name:': orKeyword('safe'), '2/0': variant('paren', { default: true }), '2/1': variant('bracket'), '2/2': variant('brace') },
 
 		range_pattern: [
 			{
@@ -1023,15 +1026,16 @@ export default grammar(enrich(base), wire({
 
 		_type: { '(macro_invocation)': alias('macro_type') },
 
-		// `safe` is a word of its own where an item can start, and a name
-		// everywhere else: each place that takes a path, a type or a pattern
-		// takes it as an identifier.
-		_type_identifier: { '.': orKeyword('safe') },
+		// `default`, `gen`, `raw`, `safe` and `union` are words of their own
+		// where a rule names them and names everywhere else: each place that
+		// takes a path, a type or a pattern takes them as an identifier. Where
+		// upstream lists the other four itself, only `safe` is added.
+		_type_identifier: { '.': orWeakKeyword },
 		_expression_except_range: { '.': orArm(($) => prec.left(alias('safe', $.identifier))) },
-		generic_function: { 'function:': orKeyword('safe') },
-		tuple_struct_pattern: { 'type:': orKeyword('safe') },
-		scoped_identifier: { 'name:': orKeyword('safe') },
-		const_item: { 'name:': orKeyword('safe') }
+		generic_function: { 'function:': orWeakKeyword },
+		tuple_struct_pattern: { 'type:': orWeakKeyword },
+		scoped_identifier: { 'name:': orWeakKeyword },
+		const_item: { 'name:': orWeakKeyword }
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['_let_chain'],

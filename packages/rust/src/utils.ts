@@ -64,7 +64,7 @@ export const triviaFacts = Object.freeze({
 		[457, ['_declarations']]
 	]),
 	namedUnits: new Set<number>([
-		2, 3, 4, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 40, 45, 46, 49, 51, 58, 60,
+		2, 3, 4, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 30, 43, 48, 49, 52, 54, 58, 60,
 		61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89,
 		90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 103, 112, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 165,
 		166, 181, 244, 254, 281, 321, 338, 339, 440, 498, 503
@@ -205,7 +205,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	209: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
 		['unsafe', 1, 'unsafe', '_unsafe', 31],
-		['safe', 2, 'safe', '_safe', 38],
+		['safe', 2, 'safe', '_safe', 41],
 		['byReference', 3, 'ref', '_by_reference', 132],
 		['mutable', 4, 'mut', '_mutable', 60],
 		['name', 5, undefined, '_name'],
@@ -222,7 +222,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	211: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 54],
+		['defaultness', 1, 'default', '_defaultness', 38],
 		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
 		['unsafe', 4, 'unsafe', '_unsafe', 31],
@@ -236,11 +236,11 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	212: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 54],
+		['defaultness', 1, 'default', '_defaultness', 38],
 		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
 		['unsafe', 4, 'unsafe', '_unsafe', 31],
-		['safe', 5, 'safe', '_safe', 38],
+		['safe', 5, 'safe', '_safe', 41],
 		['extern', 6, undefined, '_extern'],
 		['name', 7, undefined, '_name'],
 		['typeParameters', 8, undefined, '_type_parameters'],
@@ -591,7 +591,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['arguments', 1, undefined, '_arguments']
 	],
 	381: [
-		['static', 0, 'static', '_static', 53],
+		['static', 0, 'static', '_static', 56],
 		['async', 1, 'async', '_async', 114],
 		['move', 2, 'move', '_move', 133],
 		['parameters', 3, undefined, '_parameters'],
@@ -599,7 +599,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['body', 5, undefined, '_body']
 	],
 	382: [
-		['static', 0, 'static', '_static', 53],
+		['static', 0, 'static', '_static', 56],
 		['async', 1, 'async', '_async', 114],
 		['move', 2, 'move', '_move', 133],
 		['parameters', 3, undefined, '_parameters'],
@@ -807,7 +807,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	502: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 54],
+		['defaultness', 1, 'default', '_defaultness', 38],
 		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
 		['unsafe', 4, 'unsafe', '_unsafe', 31],
@@ -821,11 +821,11 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	504: [
 		['visibilityModifier', 0, undefined, '_visibility_modifier'],
-		['defaultness', 1, 'default', '_defaultness', 54],
+		['defaultness', 1, 'default', '_defaultness', 38],
 		['const', 2, 'const', '_const', 37],
 		['async', 3, 'async', '_async', 114],
 		['unsafe', 4, 'unsafe', '_unsafe', 31],
-		['safe', 5, 'safe', '_safe', 38],
+		['safe', 5, 'safe', '_safe', 41],
 		['extern', 6, undefined, '_extern'],
 		['name', 7, undefined, '_name'],
 		['typeParameters', 8, undefined, '_type_parameters'],
@@ -2339,7 +2339,7 @@ export const structure: StructureTable = Object.freeze({
 			['_right', 'BinaryExpression.right', 'a built Expression', [258]]
 		],
 		kindIds: [
-			['_operator', 'BinaryExpression.operator', [8, 9, 45, 46, 58, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]]
+			['_operator', 'BinaryExpression.operator', [8, 9, 48, 49, 58, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90]]
 		],
 		folds: [
 			['_left', 'binary_expression.left', 263, ['scoped_identifier']],
@@ -3715,7 +3715,7 @@ export const structure: StructureTable = Object.freeze({
 			['_start', 'RangeExpressionBounded.start', 'a built Expression', [258]],
 			['_end', 'RangeExpressionBounded.end', 'a built Expression', [258]]
 		],
-		kindIds: [['_operator', 'RangeExpressionBounded.operator', [51, 103, 137]]],
+		kindIds: [['_operator', 'RangeExpressionBounded.operator', [54, 103, 137]]],
 		folds: [
 			['_start', 'range_expression_bounded.start', 263, ['scoped_identifier']],
 			['_end', 'range_expression_bounded.end', 263, ['scoped_identifier']]
@@ -4091,7 +4091,7 @@ export const structure: StructureTable = Object.freeze({
 			['_start', 'RangePatternBounded.start', 'buildIdentifier(\u2026)', [1, 129, 130, 263, 329, 503]],
 			['_end', 'RangePatternBounded.end', 'buildIdentifier(\u2026)', [1, 129, 130, 263, 329, 503]]
 		],
-		kindIds: [['_operator', 'RangePatternBounded.operator', [51, 103, 137]]],
+		kindIds: [['_operator', 'RangePatternBounded.operator', [54, 103, 137]]],
 		folds: [
 			['_start', 'range_pattern_bounded.start', 263, ['scoped_identifier']],
 			['_end', 'range_pattern_bounded.end', 263, ['scoped_identifier']]

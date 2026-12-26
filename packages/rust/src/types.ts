@@ -375,25 +375,25 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[35, 'enum_keyword'],
 	[36, 'extern_keyword'],
 	[37, 'const_keyword'],
-	[38, 'safe_keyword'],
-	[39, 'type_keyword'],
-	[40, 'eq'],
-	[41, 'where_keyword'],
-	[42, 'impl_keyword'],
-	[43, 'trait_keyword'],
-	[44, 'for_keyword'],
-	[45, 'lt'],
-	[46, 'gt'],
-	[47, 'let_keyword'],
-	[48, 'use_keyword'],
-	[49, 'colon_colon'],
-	[50, 'as_keyword'],
-	[51, 'dot_dot_dot'],
-	[52, 'squote'],
-	[53, 'static_keyword'],
-	[54, 'default_keyword'],
-	[55, 'gen_keyword'],
-	[56, 'raw_keyword'],
+	[38, 'default_keyword'],
+	[39, 'gen_keyword'],
+	[40, 'raw_keyword'],
+	[41, 'safe_keyword'],
+	[42, 'type_keyword'],
+	[43, 'eq'],
+	[44, 'where_keyword'],
+	[45, 'impl_keyword'],
+	[46, 'trait_keyword'],
+	[47, 'for_keyword'],
+	[48, 'lt'],
+	[49, 'gt'],
+	[50, 'let_keyword'],
+	[51, 'use_keyword'],
+	[52, 'colon_colon'],
+	[53, 'as_keyword'],
+	[54, 'dot_dot_dot'],
+	[55, 'squote'],
+	[56, 'static_keyword'],
 	[57, 'lt2'],
 	[58, 'amp'],
 	[59, 'dyn_keyword'],
@@ -876,25 +876,25 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[35, 'enum'],
 	[36, 'extern'],
 	[37, 'const'],
-	[38, 'safe'],
-	[39, 'type'],
-	[40, '='],
-	[41, 'where'],
-	[42, 'impl'],
-	[43, 'trait'],
-	[44, 'for'],
-	[45, '<'],
-	[46, '>'],
-	[47, 'let'],
-	[48, 'use'],
-	[49, '::'],
-	[50, 'as'],
-	[51, '...'],
-	[52, "'"],
-	[53, 'static'],
-	[54, 'default'],
-	[55, 'gen'],
-	[56, 'raw'],
+	[38, 'default'],
+	[39, 'gen'],
+	[40, 'raw'],
+	[41, 'safe'],
+	[42, 'type'],
+	[43, '='],
+	[44, 'where'],
+	[45, 'impl'],
+	[46, 'trait'],
+	[47, 'for'],
+	[48, '<'],
+	[49, '>'],
+	[50, 'let'],
+	[51, 'use'],
+	[52, '::'],
+	[53, 'as'],
+	[54, '...'],
+	[55, "'"],
+	[56, 'static'],
 	[57, '<'],
 	[58, '&'],
 	[59, 'dyn'],
@@ -1417,6 +1417,12 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ExternKeyword;
 		case 'const_keyword':
 			return TSKindId.ConstKeyword;
+		case 'default_keyword':
+			return TSKindId.DefaultKeyword;
+		case 'gen_keyword':
+			return TSKindId.GenKeyword;
+		case 'raw_keyword':
+			return TSKindId.RawKeyword;
 		case 'safe_keyword':
 			return TSKindId.SafeKeyword;
 		case 'type_keyword':
@@ -1449,12 +1455,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Squote;
 		case 'static_keyword':
 			return TSKindId.StaticKeyword;
-		case 'default_keyword':
-			return TSKindId.DefaultKeyword;
-		case 'gen_keyword':
-			return TSKindId.GenKeyword;
-		case 'raw_keyword':
-			return TSKindId.RawKeyword;
 		case 'lt2':
 			return TSKindId.Lt2;
 		case 'amp':
@@ -2397,6 +2397,12 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ExternKeyword;
 		case 'const':
 			return TSKindId.ConstKeyword;
+		case 'default':
+			return TSKindId.DefaultKeyword;
+		case 'gen':
+			return TSKindId.GenKeyword;
+		case 'raw':
+			return TSKindId.RawKeyword;
 		case 'safe':
 			return TSKindId.SafeKeyword;
 		case 'type':
@@ -2429,12 +2435,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Squote;
 		case 'static':
 			return TSKindId.StaticKeyword;
-		case 'default':
-			return TSKindId.DefaultKeyword;
-		case 'gen':
-			return TSKindId.GenKeyword;
-		case 'raw':
-			return TSKindId.RawKeyword;
 		case '&':
 			return TSKindId.Amp;
 		case 'dyn':
@@ -15525,6 +15525,8 @@ type _N3 =
 	| TSKindId.UnionKeyword
 	| TSKindId.EnumKeyword
 	| TSKindId.ConstKeyword
+	| TSKindId.DefaultKeyword
+	| TSKindId.GenKeyword
 	| TSKindId.TypeKeyword
 	| TSKindId.Eq
 	| TSKindId.WhereKeyword
@@ -15540,8 +15542,6 @@ type _N3 =
 	| TSKindId.DotDotDot
 	| TSKindId.Squote
 	| TSKindId.StaticKeyword
-	| TSKindId.DefaultKeyword
-	| TSKindId.GenKeyword
 	| TSKindId.Amp
 	| TSKindId.MutableSpecifier
 	| TSKindId.Dash
@@ -15624,6 +15624,8 @@ type _N4 =
 	| TSKindId.UnionKeyword
 	| TSKindId.EnumKeyword
 	| TSKindId.ConstKeyword
+	| TSKindId.DefaultKeyword
+	| TSKindId.GenKeyword
 	| TSKindId.TypeKeyword
 	| TSKindId.Eq
 	| TSKindId.WhereKeyword
@@ -15639,8 +15641,6 @@ type _N4 =
 	| TSKindId.DotDotDot
 	| TSKindId.Squote
 	| TSKindId.StaticKeyword
-	| TSKindId.DefaultKeyword
-	| TSKindId.GenKeyword
 	| TSKindId.Amp
 	| TSKindId.MutableSpecifier
 	| TSKindId.Dash
@@ -15721,6 +15721,8 @@ type _N5 =
 	| TSKindId.UnionKeyword
 	| TSKindId.EnumKeyword
 	| TSKindId.ConstKeyword
+	| TSKindId.DefaultKeyword
+	| TSKindId.GenKeyword
 	| TSKindId.TypeKeyword
 	| TSKindId.Eq
 	| TSKindId.WhereKeyword
@@ -15736,8 +15738,6 @@ type _N5 =
 	| TSKindId.DotDotDot
 	| TSKindId.Squote
 	| TSKindId.StaticKeyword
-	| TSKindId.DefaultKeyword
-	| TSKindId.GenKeyword
 	| TSKindId.Amp
 	| TSKindId.MutableSpecifier
 	| TSKindId.Dash
@@ -15803,6 +15803,8 @@ type _N6 =
 	| TSKindId.UnionKeyword
 	| TSKindId.EnumKeyword
 	| TSKindId.ConstKeyword
+	| TSKindId.DefaultKeyword
+	| TSKindId.GenKeyword
 	| TSKindId.TypeKeyword
 	| TSKindId.Eq
 	| TSKindId.WhereKeyword
@@ -15818,8 +15820,6 @@ type _N6 =
 	| TSKindId.DotDotDot
 	| TSKindId.Squote
 	| TSKindId.StaticKeyword
-	| TSKindId.DefaultKeyword
-	| TSKindId.GenKeyword
 	| TSKindId.Amp
 	| TSKindId.MutableSpecifier
 	| TSKindId.Dash
@@ -16479,6 +16479,8 @@ type _N37 =
 	| TSKindId.UnionKeyword
 	| TSKindId.EnumKeyword
 	| TSKindId.ConstKeyword
+	| TSKindId.DefaultKeyword
+	| TSKindId.GenKeyword
 	| TSKindId.TypeKeyword
 	| TSKindId.Eq
 	| TSKindId.WhereKeyword
@@ -16494,8 +16496,6 @@ type _N37 =
 	| TSKindId.DotDotDot
 	| TSKindId.Squote
 	| TSKindId.StaticKeyword
-	| TSKindId.DefaultKeyword
-	| TSKindId.GenKeyword
 	| TSKindId.Amp
 	| TSKindId.MutableSpecifier
 	| TSKindId.Dash

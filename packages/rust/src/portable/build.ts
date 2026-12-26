@@ -135420,7 +135420,7 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -135442,7 +135442,7 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -135452,11 +135452,11 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -135464,13 +135464,13 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -135488,7 +135488,7 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -135502,21 +135502,21 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -135532,23 +135532,23 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -135566,33 +135566,33 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -135601,33 +135601,33 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -135650,8 +135650,8 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -135678,7 +135678,7 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -135690,21 +135690,21 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -135716,21 +135716,21 @@ const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -135844,7 +135844,7 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -135866,7 +135866,7 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -135876,11 +135876,11 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -135888,13 +135888,13 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -135912,7 +135912,7 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -135926,21 +135926,21 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -135956,23 +135956,23 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -135990,33 +135990,33 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -136025,33 +136025,33 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -136074,8 +136074,8 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -136102,7 +136102,7 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -136114,21 +136114,21 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -136140,21 +136140,21 @@ const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -136268,7 +136268,7 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -136290,7 +136290,7 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -136300,11 +136300,11 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -136312,13 +136312,13 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -136336,7 +136336,7 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -136350,21 +136350,21 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -136380,23 +136380,23 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -136414,33 +136414,33 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -136449,33 +136449,33 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -136498,8 +136498,8 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -136526,7 +136526,7 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -136538,21 +136538,21 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -136564,21 +136564,21 @@ const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -136692,7 +136692,7 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -136714,7 +136714,7 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -136724,11 +136724,11 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -136736,13 +136736,13 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -136760,7 +136760,7 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -136774,21 +136774,21 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -136804,23 +136804,23 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -136838,33 +136838,33 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -136873,33 +136873,33 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -136922,8 +136922,8 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -136950,7 +136950,7 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -136962,21 +136962,21 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -136988,21 +136988,21 @@ const macro_group_brace$422_tokens = (value: macro_group_brace$422_tokens$Item) 
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -137116,7 +137116,7 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -137138,7 +137138,7 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -137148,11 +137148,11 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -137160,13 +137160,13 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -137184,7 +137184,7 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -137198,21 +137198,21 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -137228,23 +137228,23 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -137262,33 +137262,33 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -137297,33 +137297,33 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -137346,8 +137346,8 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -137374,7 +137374,7 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -137386,21 +137386,21 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -137412,21 +137412,21 @@ const macro_group_bracket$421_tokens = (value: macro_group_bracket$421_tokens$It
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -137540,7 +137540,7 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -137562,7 +137562,7 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -137572,11 +137572,11 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -137584,13 +137584,13 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -137608,7 +137608,7 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -137622,21 +137622,21 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -137652,23 +137652,23 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -137686,33 +137686,33 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -137721,33 +137721,33 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -137770,8 +137770,8 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -137798,7 +137798,7 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -137810,21 +137810,21 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -137836,21 +137836,21 @@ const macro_group_paren$420_tokens = (value: macro_group_paren$420_tokens$Item) 
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -138326,7 +138326,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -138348,7 +138348,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -138358,11 +138358,11 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -138370,13 +138370,13 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -138394,7 +138394,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -138408,21 +138408,21 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -138438,23 +138438,23 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -138472,33 +138472,33 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -138507,33 +138507,33 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -138556,8 +138556,8 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -138584,7 +138584,7 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -138596,21 +138596,21 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -138622,21 +138622,21 @@ const macro_repetition_one_or_more$188_tokens = (value: macro_repetition_one_or_
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -138825,7 +138825,7 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -138847,7 +138847,7 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -138857,11 +138857,11 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -138869,13 +138869,13 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -138893,7 +138893,7 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -138907,21 +138907,21 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -138937,23 +138937,23 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -138971,33 +138971,33 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -139006,33 +139006,33 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -139055,8 +139055,8 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -139083,7 +139083,7 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -139095,21 +139095,21 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -139121,21 +139121,21 @@ const macro_repetition_one_or_more$191_tokens = (value: macro_repetition_one_or_
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -139279,7 +139279,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -139301,7 +139301,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -139311,11 +139311,11 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -139323,13 +139323,13 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -139347,7 +139347,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -139361,21 +139361,21 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -139391,23 +139391,23 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -139425,33 +139425,33 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -139460,33 +139460,33 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -139509,8 +139509,8 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -139537,7 +139537,7 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -139549,21 +139549,21 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -139575,21 +139575,21 @@ const macro_repetition_zero_or_more$188_tokens = (value: macro_repetition_zero_o
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -139778,7 +139778,7 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -139800,7 +139800,7 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -139810,11 +139810,11 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -139822,13 +139822,13 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -139846,7 +139846,7 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -139860,21 +139860,21 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -139890,23 +139890,23 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -139924,33 +139924,33 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -139959,33 +139959,33 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -140008,8 +140008,8 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -140036,7 +140036,7 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -140048,21 +140048,21 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -140074,21 +140074,21 @@ const macro_repetition_zero_or_more$191_tokens = (value: macro_repetition_zero_o
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -140232,7 +140232,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -140254,7 +140254,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -140264,11 +140264,11 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -140276,13 +140276,13 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -140300,7 +140300,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -140314,21 +140314,21 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -140344,23 +140344,23 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -140378,33 +140378,33 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -140413,33 +140413,33 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -140462,8 +140462,8 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -140490,7 +140490,7 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -140502,21 +140502,21 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -140528,21 +140528,21 @@ const macro_repetition_zero_or_one$188_tokens = (value: macro_repetition_zero_or
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -140731,7 +140731,7 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -140753,7 +140753,7 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -140763,11 +140763,11 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -140775,13 +140775,13 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -140799,7 +140799,7 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -140813,21 +140813,21 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -140843,23 +140843,23 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -140877,33 +140877,33 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -140912,33 +140912,33 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -140961,8 +140961,8 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -140989,7 +140989,7 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -141001,21 +141001,21 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -141027,21 +141027,21 @@ const macro_repetition_zero_or_one$191_tokens = (value: macro_repetition_zero_or
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -141169,7 +141169,7 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -141191,7 +141191,7 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -141201,11 +141201,11 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -141213,13 +141213,13 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -141237,7 +141237,7 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -141251,21 +141251,21 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -141281,23 +141281,23 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -141315,33 +141315,33 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -141350,33 +141350,33 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -141399,8 +141399,8 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -141427,7 +141427,7 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -141439,21 +141439,21 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -141465,21 +141465,21 @@ const macro_token_tree_brace$416_tokens = (value: macro_token_tree_brace$416_tok
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -141652,7 +141652,7 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -141674,7 +141674,7 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -141684,11 +141684,11 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -141696,13 +141696,13 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -141720,7 +141720,7 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -141734,21 +141734,21 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -141764,23 +141764,23 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -141798,33 +141798,33 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -141833,33 +141833,33 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -141882,8 +141882,8 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -141910,7 +141910,7 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -141922,21 +141922,21 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -141948,21 +141948,21 @@ const macro_token_tree_brace$419_tokens = (value: macro_token_tree_brace$419$Slo
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -142090,7 +142090,7 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -142112,7 +142112,7 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -142122,11 +142122,11 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -142134,13 +142134,13 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -142158,7 +142158,7 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -142172,21 +142172,21 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -142202,23 +142202,23 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -142236,33 +142236,33 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -142271,33 +142271,33 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -142320,8 +142320,8 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -142348,7 +142348,7 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -142360,21 +142360,21 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -142386,21 +142386,21 @@ const macro_token_tree_bracket$415_tokens = (value: macro_token_tree_bracket$415
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -142573,7 +142573,7 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -142595,7 +142595,7 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -142605,11 +142605,11 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -142617,13 +142617,13 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -142641,7 +142641,7 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -142655,21 +142655,21 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -142685,23 +142685,23 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -142719,33 +142719,33 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -142754,33 +142754,33 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -142803,8 +142803,8 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -142831,7 +142831,7 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -142843,21 +142843,21 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -142869,21 +142869,21 @@ const macro_token_tree_bracket$418_tokens = (value: macro_token_tree_bracket$418
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -143011,7 +143011,7 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -143033,7 +143033,7 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -143043,11 +143043,11 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -143055,13 +143055,13 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -143079,7 +143079,7 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -143093,21 +143093,21 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -143123,23 +143123,23 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -143157,33 +143157,33 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -143192,33 +143192,33 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -143241,8 +143241,8 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -143269,7 +143269,7 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -143281,21 +143281,21 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -143307,21 +143307,21 @@ const macro_token_tree_paren$414_tokens = (value: macro_token_tree_paren$414_tok
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -143494,7 +143494,7 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			case '&=':
 				return b.nonSpecialToken(96);
 			case "'":
-				return b.nonSpecialToken(52);
+				return b.nonSpecialToken(55);
 			case '*':
 				return b.nonSpecialToken(9);
 			case '*=':
@@ -143516,7 +143516,7 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			case '..':
 				return b.nonSpecialToken(103);
 			case '...':
-				return b.nonSpecialToken(51);
+				return b.nonSpecialToken(54);
 			case '..=':
 				return b.nonSpecialToken(137);
 			case '/':
@@ -143526,11 +143526,11 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			case ':':
 				return b.nonSpecialToken(4);
 			case '::':
-				return b.nonSpecialToken(49);
+				return b.nonSpecialToken(52);
 			case ';':
 				return b.nonSpecialToken(2);
 			case '<':
-				return b.nonSpecialToken(45);
+				return b.nonSpecialToken(48);
 			case '<<':
 				return b.nonSpecialToken(87);
 			case '<<=':
@@ -143538,13 +143538,13 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			case '<=':
 				return b.nonSpecialToken(85);
 			case '=':
-				return b.nonSpecialToken(40);
+				return b.nonSpecialToken(43);
 			case '==':
 				return b.nonSpecialToken(83);
 			case '=>':
 				return b.nonSpecialToken(3);
 			case '>':
-				return b.nonSpecialToken(46);
+				return b.nonSpecialToken(49);
 			case '>=':
 				return b.nonSpecialToken(86);
 			case '>>':
@@ -143562,7 +143562,7 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			case '_':
 				return b.nonSpecialToken(136);
 			case 'as':
-				return b.nonSpecialToken(50);
+				return b.nonSpecialToken(53);
 			case 'async':
 				return b.nonSpecialToken(114);
 			case 'await':
@@ -143576,21 +143576,21 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			case 'crate':
 				return b.nonSpecialToken(130);
 			case 'default':
-				return b.nonSpecialToken(54);
+				return b.nonSpecialToken(38);
 			case 'enum':
 				return b.nonSpecialToken(35);
 			case 'fn':
 				return b.nonSpecialToken(139);
 			case 'for':
-				return b.nonSpecialToken(44);
+				return b.nonSpecialToken(47);
 			case 'gen':
-				return b.nonSpecialToken(55);
+				return b.nonSpecialToken(39);
 			case 'if':
 				return b.nonSpecialToken(104);
 			case 'impl':
-				return b.nonSpecialToken(42);
+				return b.nonSpecialToken(45);
 			case 'let':
-				return b.nonSpecialToken(47);
+				return b.nonSpecialToken(50);
 			case 'loop':
 				return b.nonSpecialToken(108);
 			case 'match':
@@ -143606,23 +143606,23 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			case 'self':
 				return b.nonSpecialToken(128);
 			case 'static':
-				return b.nonSpecialToken(53);
+				return b.nonSpecialToken(56);
 			case 'struct':
 				return b.nonSpecialToken(142);
 			case 'super':
 				return b.nonSpecialToken(129);
 			case 'trait':
-				return b.nonSpecialToken(43);
+				return b.nonSpecialToken(46);
 			case 'type':
-				return b.nonSpecialToken(39);
+				return b.nonSpecialToken(42);
 			case 'union':
 				return b.nonSpecialToken(34);
 			case 'unsafe':
 				return b.nonSpecialToken(31);
 			case 'use':
-				return b.nonSpecialToken(48);
+				return b.nonSpecialToken(51);
 			case 'where':
-				return b.nonSpecialToken(41);
+				return b.nonSpecialToken(44);
 			case 'while':
 				return b.nonSpecialToken(107);
 			case '|':
@@ -143640,33 +143640,33 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 					if (value === 'super') return b.nonSpecialToken(129);
 					if (value === 'crate') return b.nonSpecialToken(130);
 					if (value === '_') return b.nonSpecialToken(136);
-					if (value === 'as') return b.nonSpecialToken(50);
+					if (value === 'as') return b.nonSpecialToken(53);
 					if (value === 'async') return b.nonSpecialToken(114);
 					if (value === 'await') return b.nonSpecialToken(113);
 					if (value === 'break') return b.nonSpecialToken(110);
 					if (value === 'const') return b.nonSpecialToken(37);
 					if (value === 'continue') return b.nonSpecialToken(111);
-					if (value === 'default') return b.nonSpecialToken(54);
+					if (value === 'default') return b.nonSpecialToken(38);
 					if (value === 'enum') return b.nonSpecialToken(35);
 					if (value === 'fn') return b.nonSpecialToken(139);
-					if (value === 'for') return b.nonSpecialToken(44);
-					if (value === 'gen') return b.nonSpecialToken(55);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
 					if (value === 'if') return b.nonSpecialToken(104);
-					if (value === 'impl') return b.nonSpecialToken(42);
-					if (value === 'let') return b.nonSpecialToken(47);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
 					if (value === 'loop') return b.nonSpecialToken(108);
 					if (value === 'match') return b.nonSpecialToken(106);
 					if (value === 'mod') return b.nonSpecialToken(140);
 					if (value === 'pub') return b.nonSpecialToken(141);
 					if (value === 'return') return b.nonSpecialToken(101);
-					if (value === 'static') return b.nonSpecialToken(53);
+					if (value === 'static') return b.nonSpecialToken(56);
 					if (value === 'struct') return b.nonSpecialToken(142);
-					if (value === 'trait') return b.nonSpecialToken(43);
-					if (value === 'type') return b.nonSpecialToken(39);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
 					if (value === 'union') return b.nonSpecialToken(34);
 					if (value === 'unsafe') return b.nonSpecialToken(31);
-					if (value === 'use') return b.nonSpecialToken(48);
-					if (value === 'where') return b.nonSpecialToken(41);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
 					if (value === 'while') return b.nonSpecialToken(107);
 					return b.nonSpecialToken(b.identifier(value));
 				}
@@ -143675,33 +143675,33 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 				if (value === 'super') return b.nonSpecialToken(129);
 				if (value === 'crate') return b.nonSpecialToken(130);
 				if (value === '_') return b.nonSpecialToken(136);
-				if (value === 'as') return b.nonSpecialToken(50);
+				if (value === 'as') return b.nonSpecialToken(53);
 				if (value === 'async') return b.nonSpecialToken(114);
 				if (value === 'await') return b.nonSpecialToken(113);
 				if (value === 'break') return b.nonSpecialToken(110);
 				if (value === 'const') return b.nonSpecialToken(37);
 				if (value === 'continue') return b.nonSpecialToken(111);
-				if (value === 'default') return b.nonSpecialToken(54);
+				if (value === 'default') return b.nonSpecialToken(38);
 				if (value === 'enum') return b.nonSpecialToken(35);
 				if (value === 'fn') return b.nonSpecialToken(139);
-				if (value === 'for') return b.nonSpecialToken(44);
-				if (value === 'gen') return b.nonSpecialToken(55);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
 				if (value === 'if') return b.nonSpecialToken(104);
-				if (value === 'impl') return b.nonSpecialToken(42);
-				if (value === 'let') return b.nonSpecialToken(47);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
 				if (value === 'loop') return b.nonSpecialToken(108);
 				if (value === 'match') return b.nonSpecialToken(106);
 				if (value === 'mod') return b.nonSpecialToken(140);
 				if (value === 'pub') return b.nonSpecialToken(141);
 				if (value === 'return') return b.nonSpecialToken(101);
-				if (value === 'static') return b.nonSpecialToken(53);
+				if (value === 'static') return b.nonSpecialToken(56);
 				if (value === 'struct') return b.nonSpecialToken(142);
-				if (value === 'trait') return b.nonSpecialToken(43);
-				if (value === 'type') return b.nonSpecialToken(39);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
 				if (value === 'union') return b.nonSpecialToken(34);
 				if (value === 'unsafe') return b.nonSpecialToken(31);
-				if (value === 'use') return b.nonSpecialToken(48);
-				if (value === 'where') return b.nonSpecialToken(41);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
 				if (value === 'while') return b.nonSpecialToken(107);
 				return b.nonSpecialToken(b.identifier(value));
 		}
@@ -143724,8 +143724,8 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54,
-					55, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
 					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
 					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
 					379
@@ -143752,7 +143752,7 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 								: statesOnly(value, '_')
 									? 136
 									: statesOnly(value, 'as')
-										? 50
+										? 53
 										: statesOnly(value, 'async')
 											? 114
 											: statesOnly(value, 'await')
@@ -143764,21 +143764,21 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 														: statesOnly(value, 'continue')
 															? 111
 															: statesOnly(value, 'default')
-																? 54
+																? 38
 																: statesOnly(value, 'enum')
 																	? 35
 																	: statesOnly(value, 'fn')
 																		? 139
 																		: statesOnly(value, 'for')
-																			? 44
+																			? 47
 																			: statesOnly(value, 'gen')
-																				? 55
+																				? 39
 																				: statesOnly(value, 'if')
 																					? 104
 																					: statesOnly(value, 'impl')
-																						? 42
+																						? 45
 																						: statesOnly(value, 'let')
-																							? 47
+																							? 50
 																							: statesOnly(value, 'loop')
 																								? 108
 																								: statesOnly(value, 'match')
@@ -143790,21 +143790,21 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 																											: statesOnly(value, 'return')
 																												? 101
 																												: statesOnly(value, 'static')
-																													? 53
+																													? 56
 																													: statesOnly(value, 'struct')
 																														? 142
 																														: statesOnly(value, 'trait')
-																															? 43
+																															? 46
 																															: statesOnly(value, 'type')
-																																? 39
+																																? 42
 																																: statesOnly(value, 'union')
 																																	? 34
 																																	: statesOnly(value, 'unsafe')
 																																		? 31
 																																		: statesOnly(value, 'use')
-																																			? 48
+																																			? 51
 																																			: statesOnly(value, 'where')
-																																				? 41
+																																				? 44
 																																				: statesOnly(value, 'while')
 																																					? 107
 																																					: identifier$1(value)
@@ -175841,7 +175841,7 @@ const expression_binary_comparison_greater$270 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.greater.right')
 				: expression_binary_comparison_greater$270_right(input.right),
-		operator: 46
+		operator: 49
 	});
 };
 const expression_binary_comparison_greater_equal$270 = (
@@ -175879,7 +175879,7 @@ const expression_binary_comparison_less$270 = (
 			input.right === undefined
 				? missing('expression.binary.comparison.less.right')
 				: expression_binary_comparison_less$270_right(input.right),
-		operator: 45
+		operator: 48
 	});
 };
 const expression_binary_comparison_less_equal$270 = (
@@ -176507,7 +176507,7 @@ const expression_range_inclusive_legacy$401 = (
 			input.end === undefined
 				? missing('expression.range.inclusive.legacy.end')
 				: expression_range_inclusive_legacy$401_end(input.end),
-		operator: 51
+		operator: 54
 	});
 };
 const expression_reference$383 = (
@@ -177445,7 +177445,7 @@ const pattern_expression_range_inclusive_legacy$429 = (
 			input.end === undefined
 				? missing('pattern.expression.range.inclusive.legacy.end')
 				: pattern_expression_range_inclusive_legacy$429_end(input.end),
-		operator: 51
+		operator: 54
 	});
 };
 const pattern_expression_reference$326 = (

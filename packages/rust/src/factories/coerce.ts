@@ -287,6 +287,8 @@ function _resolve_token_tree_pattern(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -302,8 +304,6 @@ function _resolve_token_tree_pattern(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:
@@ -410,6 +410,8 @@ function _resolve_token_tree(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -425,8 +427,6 @@ function _resolve_token_tree(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:
@@ -568,6 +568,8 @@ function _resolve1(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -583,8 +585,6 @@ function _resolve1(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:
@@ -732,6 +732,8 @@ function _resolve3(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -747,8 +749,6 @@ function _resolve3(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:
@@ -855,6 +855,8 @@ function _resolve4(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -870,8 +872,6 @@ function _resolve4(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:
@@ -2991,6 +2991,8 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -3006,8 +3008,6 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:
@@ -4996,6 +4996,8 @@ function _resolve52(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -5011,8 +5013,6 @@ function _resolve52(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:
@@ -5605,6 +5605,8 @@ function _resolve62(v: unknown, where: string): any {
 				case TSKindId.UnionKeyword:
 				case TSKindId.EnumKeyword:
 				case TSKindId.ConstKeyword:
+				case TSKindId.DefaultKeyword:
+				case TSKindId.GenKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
 				case TSKindId.WhereKeyword:
@@ -5620,8 +5622,6 @@ function _resolve62(v: unknown, where: string): any {
 				case TSKindId.DotDotDot:
 				case TSKindId.Squote:
 				case TSKindId.StaticKeyword:
-				case TSKindId.DefaultKeyword:
-				case TSKindId.GenKeyword:
 				case TSKindId.Amp:
 				case TSKindId.MutableSpecifier:
 				case TSKindId.Dash:

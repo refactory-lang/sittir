@@ -400,7 +400,6 @@
 			"declaration.module.private",
 			"declaration.module.public.parent",
 			"declaration.module.public.restricted",
-			"declaration.type.enum",
 			"declaration.type.enum.private",
 			"declaration.type.enum.public.internal",
 			"declaration.type.enum.public.parent",

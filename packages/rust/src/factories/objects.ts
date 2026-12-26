@@ -348,6 +348,8 @@ export function placeTokenTreePattern<T>(value: T): T {
 		case TSKindId.UnionKeyword:
 		case TSKindId.EnumKeyword:
 		case TSKindId.ConstKeyword:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.GenKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
 		case TSKindId.WhereKeyword:
@@ -363,8 +365,6 @@ export function placeTokenTreePattern<T>(value: T): T {
 		case TSKindId.DotDotDot:
 		case TSKindId.Squote:
 		case TSKindId.StaticKeyword:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.GenKeyword:
 		case TSKindId.Amp:
 		case TSKindId.MutableSpecifier:
 		case TSKindId.Dash:
@@ -461,6 +461,8 @@ export function placeTokenTree<T>(value: T): T {
 		case TSKindId.UnionKeyword:
 		case TSKindId.EnumKeyword:
 		case TSKindId.ConstKeyword:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.GenKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
 		case TSKindId.WhereKeyword:
@@ -476,8 +478,6 @@ export function placeTokenTree<T>(value: T): T {
 		case TSKindId.DotDotDot:
 		case TSKindId.Squote:
 		case TSKindId.StaticKeyword:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.GenKeyword:
 		case TSKindId.Amp:
 		case TSKindId.MutableSpecifier:
 		case TSKindId.Dash:
@@ -577,6 +577,8 @@ export function place1<T>(value: T): T {
 		case TSKindId.UnionKeyword:
 		case TSKindId.EnumKeyword:
 		case TSKindId.ConstKeyword:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.GenKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
 		case TSKindId.WhereKeyword:
@@ -592,8 +594,6 @@ export function place1<T>(value: T): T {
 		case TSKindId.DotDotDot:
 		case TSKindId.Squote:
 		case TSKindId.StaticKeyword:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.GenKeyword:
 		case TSKindId.Amp:
 		case TSKindId.MutableSpecifier:
 		case TSKindId.Dash:
@@ -689,6 +689,8 @@ export function place2<T>(value: T): T {
 		case TSKindId.UnionKeyword:
 		case TSKindId.EnumKeyword:
 		case TSKindId.ConstKeyword:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.GenKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
 		case TSKindId.WhereKeyword:
@@ -704,8 +706,6 @@ export function place2<T>(value: T): T {
 		case TSKindId.DotDotDot:
 		case TSKindId.Squote:
 		case TSKindId.StaticKeyword:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.GenKeyword:
 		case TSKindId.Amp:
 		case TSKindId.MutableSpecifier:
 		case TSKindId.Dash:
@@ -1873,6 +1873,8 @@ export function placeDelimTokenTree<T>(value: T): T {
 		case TSKindId.UnionKeyword:
 		case TSKindId.EnumKeyword:
 		case TSKindId.ConstKeyword:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.GenKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
 		case TSKindId.WhereKeyword:
@@ -1888,8 +1890,6 @@ export function placeDelimTokenTree<T>(value: T): T {
 		case TSKindId.DotDotDot:
 		case TSKindId.Squote:
 		case TSKindId.StaticKeyword:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.GenKeyword:
 		case TSKindId.Amp:
 		case TSKindId.MutableSpecifier:
 		case TSKindId.Dash:
@@ -3279,6 +3279,8 @@ export function place66<T>(value: T): T {
 		case TSKindId.UnionKeyword:
 		case TSKindId.EnumKeyword:
 		case TSKindId.ConstKeyword:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.GenKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
 		case TSKindId.WhereKeyword:
@@ -3294,8 +3296,6 @@ export function place66<T>(value: T): T {
 		case TSKindId.DotDotDot:
 		case TSKindId.Squote:
 		case TSKindId.StaticKeyword:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.GenKeyword:
 		case TSKindId.Amp:
 		case TSKindId.MutableSpecifier:
 		case TSKindId.Dash:
@@ -3763,6 +3763,8 @@ export function place79<T>(value: T): T {
 		case TSKindId.UnionKeyword:
 		case TSKindId.EnumKeyword:
 		case TSKindId.ConstKeyword:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.GenKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
 		case TSKindId.WhereKeyword:
@@ -3778,8 +3780,6 @@ export function place79<T>(value: T): T {
 		case TSKindId.DotDotDot:
 		case TSKindId.Squote:
 		case TSKindId.StaticKeyword:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.GenKeyword:
 		case TSKindId.Amp:
 		case TSKindId.MutableSpecifier:
 		case TSKindId.Dash:

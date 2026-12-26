@@ -73,43 +73,43 @@ export const fixedText = (kind: number): any => {
 		case 37:
 			return 'const';
 		case 38:
-			return 'safe';
-		case 39:
-			return 'type';
-		case 40:
-			return '=';
-		case 41:
-			return 'where';
-		case 42:
-			return 'impl';
-		case 43:
-			return 'trait';
-		case 44:
-			return 'for';
-		case 45:
-			return '<';
-		case 46:
-			return '>';
-		case 47:
-			return 'let';
-		case 48:
-			return 'use';
-		case 49:
-			return '::';
-		case 50:
-			return 'as';
-		case 51:
-			return '...';
-		case 52:
-			return "'";
-		case 53:
-			return 'static';
-		case 54:
 			return 'default';
-		case 55:
+		case 39:
 			return 'gen';
-		case 56:
+		case 40:
 			return 'raw';
+		case 41:
+			return 'safe';
+		case 42:
+			return 'type';
+		case 43:
+			return '=';
+		case 44:
+			return 'where';
+		case 45:
+			return 'impl';
+		case 46:
+			return 'trait';
+		case 47:
+			return 'for';
+		case 48:
+			return '<';
+		case 49:
+			return '>';
+		case 50:
+			return 'let';
+		case 51:
+			return 'use';
+		case 52:
+			return '::';
+		case 53:
+			return 'as';
+		case 54:
+			return '...';
+		case 55:
+			return "'";
+		case 56:
+			return 'static';
 		case 58:
 			return '&';
 		case 59:

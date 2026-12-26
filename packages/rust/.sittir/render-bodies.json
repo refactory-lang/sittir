@@ -810,7 +810,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "."
+				"ends": "&.<|"
 			}
 		},
 		{
@@ -2771,7 +2771,11 @@
 		},
 		{
 			"kind": "text",
-			"text": ":"
+			"text": ":",
+			"join": {
+				"previous": false,
+				"next": true
+			}
 		},
 		{
 			"kind": "seam",
@@ -2781,7 +2785,7 @@
 			"kind": "slot",
 			"name": "value",
 			"join": {
-				"previous": false,
+				"previous": true,
 				"next": true,
 				"ends": "."
 			}
@@ -2812,7 +2816,12 @@
 						},
 						{
 							"kind": "slot",
-							"name": "initializers"
+							"name": "initializers",
+							"join": {
+								"previous": false,
+								"next": true,
+								"ends": "."
+							}
 						},
 						{
 							"kind": "seam",
