@@ -28,6 +28,7 @@ import {
 	spelledText,
 	spelledToken,
 	storedRead,
+	tokenIn,
 	unclaimed,
 	unfit,
 	unreadIn,
@@ -374,6 +375,79 @@ const kinds8 = (kind: number): any => {
 };
 const kinds9 = (kind: number): any => {
 	switch (kind) {
+		case 75:
+		case 86:
+		case 100:
+		case 114:
+		case 122:
+		case 123:
+		case 124:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds10 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 123:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds11 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 122:
+		case 123:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds12 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 123:
+		case 124:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds13 = (kind: number): any => {
+	switch (kind) {
 		case 203:
 		case 205:
 		case 206:
@@ -408,7 +482,649 @@ const kinds9 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds10 = (kind: number): any => {
+const kinds14 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 86:
+		case 100:
+		case 114:
+		case 119:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds15 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 86:
+		case 100:
+		case 114:
+		case 119:
+		case 122:
+		case 123:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds16 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 86:
+		case 100:
+		case 114:
+		case 119:
+		case 122:
+		case 124:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds17 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 86:
+		case 100:
+		case 114:
+		case 119:
+		case 123:
+		case 124:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds18 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 86:
+		case 100:
+		case 114:
+		case 119:
+		case 122:
+		case 123:
+		case 124:
+		case 125:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds19 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 125:
+		case 126:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds20 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 122:
+		case 123:
+		case 125:
+		case 126:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds21 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 122:
+		case 124:
+		case 125:
+		case 126:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds22 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 123:
+		case 124:
+		case 125:
+		case 126:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds23 = (kind: number): any => {
+	switch (kind) {
+		case 86:
+		case 114:
+		case 122:
+		case 123:
+		case 124:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds24 = (kind: number): any => {
+	switch (kind) {
+		case 114:
+		case 122:
+		case 123:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds25 = (kind: number): any => {
+	switch (kind) {
+		case 114:
+		case 122:
+		case 124:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds26 = (kind: number): any => {
+	switch (kind) {
+		case 114:
+		case 123:
+		case 124:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds27 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 86:
+		case 100:
+		case 114:
+		case 119:
+		case 123:
+		case 124:
+		case 126:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds28 = (kind: number): any => {
+	switch (kind) {
+		case 114:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds29 = (kind: number): any => {
+	switch (kind) {
+		case 86:
+		case 114:
+		case 124:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds30 = (kind: number): any => {
+	switch (kind) {
+		case 86:
+		case 114:
+		case 122:
+		case 124:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds31 = (kind: number): any => {
+	switch (kind) {
+		case 86:
+		case 114:
+		case 123:
+		case 124:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds32 = (kind: number): any => {
+	switch (kind) {
+		case 114:
+		case 122:
+		case 124:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds33 = (kind: number): any => {
+	switch (kind) {
+		case 114:
+		case 123:
+		case 124:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds34 = (kind: number): any => {
+	switch (kind) {
+		case 114:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds35 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds36 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 122:
+		case 123:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds37 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 122:
+		case 124:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds38 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 123:
+		case 124:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds39 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds40 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 122:
+		case 123:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds41 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 122:
+		case 124:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds42 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 123:
+		case 124:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds43 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds44 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 122:
+		case 123:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds45 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 122:
+		case 124:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds46 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 123:
+		case 124:
+		case 125:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds47 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 119:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds48 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds49 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 122:
+		case 123:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds50 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 122:
+		case 124:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds51 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 114:
+		case 119:
+		case 123:
+		case 124:
+		case 127:
+		case 128:
+		case 129:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds52 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 119:
+		case 122:
+		case 123:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds53 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 119:
+		case 122:
+		case 124:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds54 = (kind: number): any => {
+	switch (kind) {
+		case 75:
+		case 100:
+		case 119:
+		case 123:
+		case 124:
+		case 127:
+		case 128:
+		case 130:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds55 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 2:
@@ -456,7 +1172,7 @@ const kinds10 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds11 = (kind: number): any => {
+const kinds56 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 2:
@@ -493,7 +1209,7 @@ const kinds11 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds12 = (kind: number): any => {
+const kinds57 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 2:
@@ -536,7 +1252,7 @@ const kinds12 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds13 = (kind: number): any => {
+const kinds58 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 2:
@@ -584,7 +1300,7 @@ const kinds13 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds14 = (kind: number): any => {
+const kinds59 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 2:
@@ -623,7 +1339,7 @@ const kinds14 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds15 = (kind: number): any => {
+const kinds60 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 2:
@@ -674,7 +1390,7 @@ const kinds15 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds16 = (kind: number): any => {
+const kinds61 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 2:
@@ -712,7 +1428,7 @@ const kinds16 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds17 = (kind: number): any => {
+const kinds62 = (kind: number): any => {
 	switch (kind) {
 		case 203:
 		case 205:
@@ -747,7 +1463,7 @@ const kinds17 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds18 = (kind: number): any => {
+const kinds63 = (kind: number): any => {
 	switch (kind) {
 		case 204:
 		case 205:
@@ -2276,7 +2992,7 @@ const route176 = (node: any): any => {
 	const statements1_0 = node_consequence;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
-		asList(statements1_0).filter((at: any) => kinds18(valueKind(at)) || kinds18(valueKind(seat190(at))))
+		asList(statements1_0).filter((at: any) => kinds63(valueKind(at)) || kinds63(valueKind(seat190(at))))
 	);
 	const statements_f0 = statements_c0 !== undefined && (Array.isArray(statements_c0) || open7(statements_c0) !== unfit);
 	const statements_f1 = statements_c1 !== undefined && (Array.isArray(statements_c1) || open7(statements_c1) !== unfit);
@@ -2311,7 +3027,7 @@ const route177 = (node: any): any => {
 	const alternative_c0 =
 		Array.isArray(alternative0_1) && alternative0_1.length === 0 ? [] : presentValue(alternative0_1);
 	const alternative_c1 = presentValue(
-		asList(alternative1_0).filter((at: any) => kinds18(valueKind(at)) || kinds18(valueKind(seat191(at))))
+		asList(alternative1_0).filter((at: any) => kinds63(valueKind(at)) || kinds63(valueKind(seat191(at))))
 	);
 	const alternative_f0 =
 		alternative_c0 !== undefined && (Array.isArray(alternative_c0) || open7(alternative_c0) !== unfit);
@@ -2442,7 +3158,7 @@ const route186 = (node: any): any => {
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
-		asList(statements1_0).filter((at: any) => kinds18(valueKind(at)) || kinds18(valueKind(seat199(at))))
+		asList(statements1_0).filter((at: any) => kinds63(valueKind(at)) || kinds63(valueKind(seat199(at))))
 	);
 	const statements_f0 = statements_c0 !== undefined && (Array.isArray(statements_c0) || open7(statements_c0) !== unfit);
 	const statements_f1 = statements_c1 !== undefined && (Array.isArray(statements_c1) || open7(statements_c1) !== unfit);
@@ -2484,7 +3200,7 @@ const route188 = (node: any): any => {
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
-		asList(statements1_0).filter((at: any) => kinds18(valueKind(at)) || kinds18(valueKind(seat201(at))))
+		asList(statements1_0).filter((at: any) => kinds63(valueKind(at)) || kinds63(valueKind(seat201(at))))
 	);
 	const statements_f0 = statements_c0 !== undefined && (Array.isArray(statements_c0) || open7(statements_c0) !== unfit);
 	const statements_f1 = statements_c1 !== undefined && (Array.isArray(statements_c1) || open7(statements_c1) !== unfit);
@@ -2533,7 +3249,7 @@ const route191 = (node: any): any => {
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
-		asList(statements1_0).filter((at: any) => kinds18(valueKind(at)) || kinds18(valueKind(seat204(at))))
+		asList(statements1_0).filter((at: any) => kinds63(valueKind(at)) || kinds63(valueKind(seat204(at))))
 	);
 	const statements_f0 = statements_c0 !== undefined && (Array.isArray(statements_c0) || open7(statements_c0) !== unfit);
 	const statements_f1 = statements_c1 !== undefined && (Array.isArray(statements_c1) || open7(statements_c1) !== unfit);
@@ -2575,7 +3291,7 @@ const route193 = (node: any): any => {
 	const statements1_0 = node_body;
 	const statements_c0 = presentValue(statements0_1);
 	const statements_c1 = presentValue(
-		asList(statements1_0).filter((at: any) => kinds18(valueKind(at)) || kinds18(valueKind(seat206(at))))
+		asList(statements1_0).filter((at: any) => kinds63(valueKind(at)) || kinds63(valueKind(seat206(at))))
 	);
 	const statements_f0 = statements_c0 !== undefined && (Array.isArray(statements_c0) || open7(statements_c0) !== unfit);
 	const statements_f1 = statements_c1 !== undefined && (Array.isArray(statements_c1) || open7(statements_c1) !== unfit);
@@ -3410,7 +4126,7 @@ const open12 = (item: any): any => {
 const open13 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds9(item.$type)) return item;
+	if (kinds13(item.$type)) return item;
 	switch (item.$type) {
 		case 204:
 			return openedIn(item.expression(), open6, false);
@@ -3529,7 +4245,7 @@ const open25 = (item: any): any => {
 const open26 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds10(item.$type)) return item;
+	if (kinds55(item.$type)) return item;
 	switch (item.$type) {
 		case 182:
 			return openedIn(item.content(), open0, false);
@@ -3562,7 +4278,7 @@ const open28 = (item: any): any => {
 const open29 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds11(item.$type)) return item;
+	if (kinds56(item.$type)) return item;
 	switch (item.$type) {
 		case 182:
 			return openedIn(item.content(), open0, false);
@@ -3573,7 +4289,7 @@ const open29 = (item: any): any => {
 const open30 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds12(item.$type)) return item;
+	if (kinds57(item.$type)) return item;
 	switch (item.$type) {
 		case 182:
 			return openedIn(item.content(), open0, false);
@@ -3595,7 +4311,7 @@ const open32 = (item: any) => (typeof item === 'number' || (isNode(item) && item
 const open33 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds13(item.$type)) return item;
+	if (kinds58(item.$type)) return item;
 	switch (item.$type) {
 		case 182:
 			return openedIn(item.content(), open0, false);
@@ -3606,7 +4322,7 @@ const open33 = (item: any): any => {
 const open34 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds14(item.$type)) return item;
+	if (kinds59(item.$type)) return item;
 	switch (item.$type) {
 		case 182:
 			return openedIn(item.content(), open0, false);
@@ -3617,7 +4333,7 @@ const open34 = (item: any): any => {
 const open35 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds15(item.$type)) return item;
+	if (kinds60(item.$type)) return item;
 	switch (item.$type) {
 		case 182:
 			return openedIn(item.content(), open0, false);
@@ -3638,7 +4354,7 @@ const open36 = (item: any): any => {
 const open37 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds16(item.$type)) return item;
+	if (kinds61(item.$type)) return item;
 	switch (item.$type) {
 		case 182:
 			return openedIn(item.content(), open0, false);
@@ -3649,7 +4365,7 @@ const open37 = (item: any): any => {
 const open38 = (item: any): any => {
 	if (typeof item === 'number') return item;
 	if (!isNode(item)) return unfit;
-	if (kinds17(item.$type)) return item;
+	if (kinds62(item.$type)) return item;
 	switch (item.$type) {
 		case 204:
 			return openedIn(item.expression(), open6, false);
@@ -5189,29 +5905,392 @@ const seat230 = (item: any) =>
 			[1]
 		)
 	);
-const unread0 = (item: any): any => {
-	switch (item.$type) {
-		case 216:
-			return lostIn(storedRead(item, nativeSlots[216]!.dimensions!, 'dimensions', '_dimensions'), false)
-				? 'dimensions'
-				: undefined;
-		default:
-			return undefined;
-	}
-};
 const unread1 = (item: any): any => {
 	switch (item.$type) {
 		case 251:
-			return severalIn(item.elements(), (kind: number) => kind === 130) ? 'elements' : undefined;
+			return tokenIn(item.elements(), (kind: number) => kinds9(kind)) ? 'elements' : undefined;
 		default:
 			return undefined;
 	}
 };
-const unread3 = (item: any) => (item.$type === 346 && lostIn(item, false) ? 'elements' : undefined);
+const unread0 = (item: any): any => {
+	switch (item.$type) {
+		case 216:
+			return (
+				unreadIn(item.modifiers(), unread1) ??
+				(lostIn(storedRead(item, nativeSlots[216]!.dimensions!, 'dimensions', '_dimensions'), false)
+					? 'dimensions'
+					: undefined)
+			);
+		default:
+			return undefined;
+	}
+};
 const unread2 = (item: any): any => {
 	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds10(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread3 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds11(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread4 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds12(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread5 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds14(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread6 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds15(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread7 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds16(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread8 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds17(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread9 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds18(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread10 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds19(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread11 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds20(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread12 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds21(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread13 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds22(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread14 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds23(kind))
+				? 'elements'
+				: severalIn(item.elements(), (kind: number) => kind === 130)
+					? 'elements'
+					: undefined;
+		default:
+			return undefined;
+	}
+};
+const unread15 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds24(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread16 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds25(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread17 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds26(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread18 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds27(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread19 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds28(kind))
+				? 'elements'
+				: severalIn(item.elements(), (kind: number) => kind === 130)
+					? 'elements'
+					: undefined;
+		default:
+			return undefined;
+	}
+};
+const unread20 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds29(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread21 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds30(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread22 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds31(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread23 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds32(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread24 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds33(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread25 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds34(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread26 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds35(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread27 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds36(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread28 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds37(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread29 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds38(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread30 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds39(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread32 = (item: any) => (item.$type === 346 && lostIn(item, false) ? 'elements' : undefined);
+const unread31 = (item: any): any => {
+	switch (item.$type) {
 		case 290:
-			return unreadIn(item.elements(), unread3);
+			return unreadIn(item.elements(), unread32);
+		default:
+			return undefined;
+	}
+};
+const unread33 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds40(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread34 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds41(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread35 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds42(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread36 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds43(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread37 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds44(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread38 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds45(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread39 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds46(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread40 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds47(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread41 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds48(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread42 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds49(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread43 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds50(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread44 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds51(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread45 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds52(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread46 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds53(kind)) ? 'elements' : undefined;
+		default:
+			return undefined;
+	}
+};
+const unread47 = (item: any): any => {
+	switch (item.$type) {
+		case 251:
+			return tokenIn(item.elements(), (kind: number) => kinds54(kind)) ? 'elements' : undefined;
 		default:
 			return undefined;
 	}
@@ -5963,6 +7042,9 @@ const declaration_constant$275 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread2);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_constant_private$275 = (
@@ -5989,6 +7071,8 @@ const declaration_constant_private$275 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread3);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_constant_public$275 = (
@@ -6015,6 +7099,8 @@ const declaration_constant_public$275 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread4);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor$261 = (
@@ -6044,6 +7130,9 @@ const declaration_member_constructor$261 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread5);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor_compact$297 = (
@@ -6065,6 +7154,9 @@ const declaration_member_constructor_compact$297 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread5);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor_compact_private$297 = (
@@ -6092,6 +7184,8 @@ const declaration_member_constructor_compact_private$297 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread6);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor_compact_protected$297 = (
@@ -6119,6 +7213,8 @@ const declaration_member_constructor_compact_protected$297 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread7);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor_compact_public$297 = (
@@ -6146,6 +7242,8 @@ const declaration_member_constructor_compact_public$297 = (
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread8);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor_private$261 = (
@@ -6180,6 +7278,8 @@ const declaration_member_constructor_private$261 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread6);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor_protected$261 = (
@@ -6215,6 +7315,8 @@ const declaration_member_constructor_protected$261 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread7);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_constructor_public$261 = (
@@ -6249,6 +7351,8 @@ const declaration_member_constructor_public$261 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread8);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_enum_member$249 = (
@@ -6272,6 +7376,9 @@ const declaration_member_enum_member$249 = (
 		...(members_seated === undefined ? {} : { members: read(members_seated, carried, 1) }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread9);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_field$266 = (
@@ -6335,6 +7442,8 @@ const declaration_member_field$266 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread10);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_field_private$266 = (
@@ -6402,6 +7511,8 @@ const declaration_member_field_private$266 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread11);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_field_protected$266 = (
@@ -6469,6 +7580,8 @@ const declaration_member_field_protected$266 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread12);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_field_public$266 = (
@@ -6536,6 +7649,8 @@ const declaration_member_field_public$266 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread13);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method$296 = (
@@ -6750,7 +7865,7 @@ const declaration_member_method$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
-	const unread = unreadIn(node_modifiers, unread1);
+	const unread = unreadIn(node_modifiers, unread14);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -6970,6 +8085,8 @@ const declaration_member_method_private$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread15);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_protected$296 = (
@@ -7188,6 +8305,8 @@ const declaration_member_method_protected$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread16);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_public$296 = (
@@ -7406,6 +8525,8 @@ const declaration_member_method_public$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread17);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature$270 = (
@@ -7431,6 +8552,9 @@ const declaration_member_method_signature$270 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread18);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature$296 = (
@@ -7633,7 +8757,7 @@ const declaration_member_method_signature$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
-	const unread = unreadIn(node_modifiers, unread1);
+	const unread = unreadIn(node_modifiers, unread19);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -7666,6 +8790,8 @@ const declaration_member_method_signature_abstract$270 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread18);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_abstract$296 = (
@@ -7873,6 +8999,8 @@ const declaration_member_method_signature_abstract$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread20);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_abstract_protected$296 = (
@@ -8084,6 +9212,8 @@ const declaration_member_method_signature_abstract_protected$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread21);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_abstract_public$270 = (
@@ -8119,6 +9249,8 @@ const declaration_member_method_signature_abstract_public$270 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread18);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_abstract_public$296 = (
@@ -8330,6 +9462,8 @@ const declaration_member_method_signature_abstract_public$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread22);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_private$296 = (
@@ -8537,6 +9671,8 @@ const declaration_member_method_signature_private$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread15);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_protected$296 = (
@@ -8744,6 +9880,8 @@ const declaration_member_method_signature_protected$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread23);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_public$270 = (
@@ -8775,6 +9913,8 @@ const declaration_member_method_signature_public$270 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread18);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_public$296 = (
@@ -8982,6 +10122,8 @@ const declaration_member_method_signature_public$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread24);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_static$296 = (
@@ -9189,6 +10331,8 @@ const declaration_member_method_signature_static$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread25);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_static_private$296 = (
@@ -9400,6 +10544,8 @@ const declaration_member_method_signature_static_private$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread15);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_static_protected$296 = (
@@ -9611,6 +10757,8 @@ const declaration_member_method_signature_static_protected$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread16);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_signature_static_public$296 = (
@@ -9822,6 +10970,8 @@ const declaration_member_method_signature_static_public$296 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread17);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_static$296 = (
@@ -10040,6 +11190,8 @@ const declaration_member_method_static$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread25);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_static_private$296 = (
@@ -10263,6 +11415,8 @@ const declaration_member_method_static_private$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread15);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_static_protected$296 = (
@@ -10486,6 +11640,8 @@ const declaration_member_method_static_protected$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread16);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_method_static_public$296 = (
@@ -10708,6 +11864,8 @@ const declaration_member_method_static_public$296 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) }),
 		...(extern_seated === undefined ? {} : { extern: read(extern_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread17);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_member_static_block$260 = (
@@ -10778,6 +11936,9 @@ const declaration_parameter$291 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_parameter_constant$291 = (
@@ -10806,6 +11967,8 @@ const declaration_parameter_constant$291 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_parameter_receiver$292 = (
@@ -10914,6 +12077,8 @@ const declaration_parameter_variadic$293 = (
 		})(),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_parameter_variadic_constant$293 = (
@@ -11005,6 +12170,8 @@ const declaration_parameter_variadic_constant$293 = (
 		})(),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) })
 	};
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_class$250 = (
@@ -11094,6 +12261,8 @@ const declaration_type_class$250 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread26);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_class_private$250 = (
@@ -11187,6 +12356,8 @@ const declaration_type_class_private$250 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread27);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_class_protected$250 = (
@@ -11280,6 +12451,8 @@ const declaration_type_class_protected$250 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread28);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_class_public$250 = (
@@ -11373,6 +12546,8 @@ const declaration_type_class_public$250 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread29);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_class_record$267 = (
@@ -11414,7 +12589,7 @@ const declaration_type_class_record$267 = (
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
 	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread2);
+	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread30);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -11461,7 +12636,7 @@ const declaration_type_class_record_private$267 = (
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
 	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread2);
+	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread33);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -11508,7 +12683,7 @@ const declaration_type_class_record_protected$267 = (
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
 	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread2);
+	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread34);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -11555,7 +12730,7 @@ const declaration_type_class_record_public$267 = (
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
 	const node_parameters = storedRead(node, nativeSlots[267]!.parameters!, 'parameters', '_parameters');
-	const unread = unreadIn(node_parameters, unread2);
+	const unread = unreadIn(node_parameters, unread31) ?? unreadIn(node_modifiers, unread35);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -11672,6 +12847,8 @@ const declaration_type_enum$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread36);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_enum_private$246 = (
@@ -11791,6 +12968,8 @@ const declaration_type_enum_private$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread37);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_enum_protected$246 = (
@@ -11910,6 +13089,8 @@ const declaration_type_enum_protected$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread38);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_enum_public$246 = (
@@ -12029,6 +13210,8 @@ const declaration_type_enum_public$246 = (
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread39);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface$272 = (
@@ -12089,6 +13272,8 @@ const declaration_type_interface$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread40);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface_annotation$268 = (
@@ -12123,6 +13308,8 @@ const declaration_type_interface_annotation$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread41);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface_annotation_private$268 = (
@@ -12162,6 +13349,8 @@ const declaration_type_interface_annotation_private$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread42);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface_annotation_protected$268 = (
@@ -12201,6 +13390,8 @@ const declaration_type_interface_annotation_protected$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread43);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface_annotation_public$268 = (
@@ -12240,6 +13431,8 @@ const declaration_type_interface_annotation_public$268 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread44);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface_private$272 = (
@@ -12304,6 +13497,8 @@ const declaration_type_interface_private$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread45);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface_protected$272 = (
@@ -12368,6 +13563,8 @@ const declaration_type_interface_protected$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread46);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_interface_public$272 = (
@@ -12432,6 +13629,8 @@ const declaration_type_interface_public$272 = (
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread47);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_type_parameter$253 = (
@@ -12474,6 +13673,9 @@ const declaration_variable$295 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_variable$277 = (
@@ -12518,6 +13720,9 @@ const declaration_variable$316 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_variable$332 = (
@@ -12543,6 +13748,9 @@ const declaration_variable$332 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const node_modifiers = node.modifiers();
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_variable_constant$295 = (
@@ -12569,6 +13777,8 @@ const declaration_variable_constant$295 = (
 		declarators: declarators_seated === undefined ? [] : read(declarators_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_variable_constant$316 = (
@@ -12597,6 +13807,8 @@ const declaration_variable_constant$316 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const declaration_variable_constant$332 = (
@@ -12627,6 +13839,8 @@ const declaration_variable_constant$332 = (
 		dimensions: dimensions_seated === undefined ? [] : read(dimensions_seated, carried, 1),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
+	const unread = unreadIn(node_modifiers, unread1);
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const expression_assignment$169 = (
@@ -13678,7 +14892,7 @@ const expression_lambda$172 = (
 		...(statements_seated === undefined ? {} : { statements: read(statements_seated, carried, 1) })
 	};
 	const node_parameters = node.parameters();
-	const unread = unreadIn(node_parameters, unread2);
+	const unread = unreadIn(node_parameters, unread31);
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };

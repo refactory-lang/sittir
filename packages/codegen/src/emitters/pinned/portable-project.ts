@@ -149,8 +149,8 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				const found = call(value('unreadIn'), anchored(at, check.anchor), id(unreadOf(check.within, check.accessor)));
 				return { found: otherwise === undefined ? found : binary(found, '??', otherwise.chosen ? paren(otherwise.found) : otherwise.found), chosen: false };
 			}
-			const test = 'lost' in check ? call(value('lostIn'), at, t.false, ...meaningWithout([])) : call(value('severalIn'), at, ...(check.several === true ? [] : [lambda(kindIn(id('kind'), check.several), 'kind')]));
-			return { found: ternary(test, str('lost' in check ? check.accessor : check.slot), otherwise?.found ?? id('undefined')), chosen: true };
+			const test = 'lost' in check ? call(value('lostIn'), at, t.false, ...meaningWithout([])) : 'tokens' in check ? call(value('tokenIn'), at, lambda(kindIn(id('kind'), check.tokens), 'kind')) : call(value('severalIn'), at, ...(check.several === true ? [] : [lambda(kindIn(id('kind'), check.several), 'kind')]));
+			return { found: ternary(test, str('slot' in check ? check.slot : check.accessor), otherwise?.found ?? id('undefined')), chosen: true };
 		}, undefined)?.found;
 
 	const setsFunctions = new Map<string, string>();

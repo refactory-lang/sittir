@@ -1,4 +1,4 @@
-import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, valueTokensOf, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
+import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
 import { byCodepoint, compositionOf, declaredModifiers, textKind } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
@@ -104,7 +104,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		});
 		return isSlotBearingCompound(node) && readable.length > 0 ? [[surfaceNodeOf(node).typeName, readable] as const] : [];
 	});
-	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
+	const build = portableBuildTable({ routes, model: input.model, nodeMap, kindEntries, modifierPlans: plansByKind, unreadTokens: unreadTokens(input, routes), features: [...input.vocabulary.featuresOf(compositionOf(input.grammar))].sort(byCodepoint), factOf, readTest, modifiersOf: (path) => declaredModifiers(input.vocabulary, path), valueScalarOf: (path) => (input.vocabulary.kinds.has(path) ? input.vocabulary.slots(path).get('$value')?.scalar : undefined), readsText: (path) => textKind(input.vocabulary, path), declares: (path, slot) => input.vocabulary.kinds.has(path) && input.vocabulary.slots(path).has(slot), bodies });
 	const namedKinds = [...routes.readEntries.keys(), ...nodeMap.nodes.keys()];
 	const kindNames = new Map(namedKinds.toReversed().flatMap((kind) => { const id = typeOf(kind); return id === undefined ? [] : [[id, kind] as const]; }));
 	const fixedTexts = new Map(fixedTextKinds(nodeMap, kindEntries).flatMap(([kind, text]) => { const id = typeOf(kind); return id === undefined ? [] : [[id, text] as const]; }));

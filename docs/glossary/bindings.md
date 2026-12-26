@@ -1284,11 +1284,19 @@ Why a claim of `unreadClaims` is refused, with its line and the two ways out.
 
 ### `packages/codegen/src/bindings/routes.ts::uncapturedKinds`
 
-The kinds a read would leave out without a word: for each read entry, every grammar slot one of its routes enters or ends in, with the kinds that slot can hold and nothing accounts for. A kind is accounted for where a route lands on it or goes on through it, a `@dropped` capture names it, the claim bars it with `#not-kind-eq?`, the claim's own test says the slot holds another, every text it can have is captured as a token, it holds layout alone, or a route that ends further up takes the whole node. A capture below the claimed node reads only the kinds it names (`(names name: (identifier) @names)`), so where the slot holds more, the others vanish from the list with nothing left to show it: Go's `iota, x := 0, 1` read as `x := 0, 1`. A slot of the claimed node that no capture names keeps its own name for the rest, so nothing is lost there. Both the generation (`portable-kind-uncaptured`) and the bindings check refuse it, naming the claim's line (`uncapturedKindsText`).
+The kinds a read would leave out without a word: for each read entry, every grammar slot one of its routes enters or ends in, with the kinds that slot can hold and nothing accounts for. A kind is accounted for where a route lands on it or goes on through it, a `@dropped` capture names it (a dropped token names its own text alone, not the other kinds of its slot), the claim bars it with `#not-kind-eq?`, the claim's own test says the slot holds another, every text it can have is captured as a token, it holds layout alone, or a route that ends further up takes the whole node. A capture below the claimed node reads only the kinds it names (`(names name: (identifier) @names)`), so where the slot holds more, the others vanish from the list with nothing left to show it: Go's `iota, x := 0, 1` read as `x := 0, 1`. A slot of the claimed node that no capture names keeps its own name for the rest, so nothing is lost there. Both the generation (`portable-kind-uncaptured`) and the bindings check refuse it, naming the claim's line (`uncapturedKindsText`). A kind with a fixed text, in a slot that also holds bare keywords, is left to `unreadTokens`: the read tests for it, so the claim stands.
 
 ### `packages/codegen/src/bindings/routes.ts::UncapturedKinds`
 
 One slot of `uncapturedKinds`: the read entry, the slot's holder and name, the names its routes read it as, and the kinds none of them takes.
+
+### `packages/codegen/src/bindings/routes.ts::unreadTokens`
+
+The keywords a read would leave out without a word: for each kind and path, every slot that holds keywords beside other content, with the keywords no route, flag, test or `@dropped` capture of that path accounts for. A keyword's value in a node is its kind id, a number, which the read can't tell from an option's unless it is told which slots hold what. A slot that holds nothing but tokens is an option or a flag and is not listed: another claim's test of it is what makes it matter (`lostIn`). A claim that adds only a test of the keyword accounts for it at the path it refines, and so does a test of the slot's kind where the slot holds one value. The claim is not refused, since most of these keywords are ones the language itself refuses there, such as java's `private` on an interface's constant: the build table stamps them on the arm (`PortableBuildArm::unreadTokens`) and the read keeps the node when it meets one.
+
+### `packages/codegen/src/bindings/routes.ts::UnreadTokens`
+
+One slot of `unreadTokens`: the kind and the path it reads as, the steps from the kind to the slot, the texts of the keywords, and whether a route of the claimed node's own slot takes it whole (`routed`). The build table may leave such a route off an arm, so there the arm decides whether the keywords are read.
 
 ### `packages/codegen/src/bindings/routes.ts::uncapturedKindsText`
 

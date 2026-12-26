@@ -147,6 +147,11 @@ export interface PortableReadTexts {
 	readonly others: readonly (readonly PortableSlotText[])[];
 }
 
+export interface PortableUnreadTokens {
+	readonly steps: readonly PortableSlotStep[];
+	readonly kinds: readonly number[];
+}
+
 export interface PortableBuildArm {
 	readonly kind: number;
 	readonly builder?: string;
@@ -165,6 +170,7 @@ export interface PortableBuildArm {
 	readonly holders?: readonly (readonly [holder: number, key: string])[];
 	readonly slots: readonly PortableSlotRoute[];
 	readonly readOnly?: readonly PortableSlotRoute[];
+	readonly unreadTokens?: readonly PortableUnreadTokens[];
 	readonly owners?: readonly (readonly number[])[];
 	readonly presets: readonly PortablePreset[];
 	readonly modifiers: Readonly<Record<string, PortableModifierStep>>;
@@ -269,7 +275,7 @@ export const builtModifiers = (arm: PortableBuildArm): readonly string[] => [
 ];
 
 export const writtenModifiers = (arm: PortableBuildArm): readonly string[] => [
-	...new Set([...Object.keys(arm.modifiers), ...arm.when.flatMap((test) => ('modifier' in test && test.set ? [test.modifier] : [])), ...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])])
+	...new Set(builtModifiers({ ...arm, when: arm.when.filter((test) => !('modifier' in test) || test.set) }))
 ];
 
 export const readableModifiers = (arm: PortableBuildArm): readonly string[] => builtModifiers(arm).filter((flag) => arm.modifiers[flag]?.carriesNode !== true);

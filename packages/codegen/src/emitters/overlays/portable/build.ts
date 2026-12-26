@@ -2,7 +2,7 @@ import { type HoledSeat, type PortableBranch, type PortableBuildArm, type Portab
 import { asciiJson } from '../../../util/generated-source.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
-import { type SlotClaim, slotClaimsOf } from '@sittir/model/portable-unread';
+import { armReadsSlots, type SlotClaim, slotClaimsOf } from '@sittir/model/portable-unread';
 import type { PortableCondition } from '@sittir/model/portable-read-table';
 import type { QueryPlan, QuerySubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
@@ -12,7 +12,7 @@ import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
 import { holds } from '../../../bindings/plan-holds.ts';
 import { portablePathHasFacts, readableEntries } from '../../../bindings/read-entries.ts';
-import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
+import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, UnreadTokens } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';
 import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, mountHoldersOf, namedKindsOf, partsOf, guardedOf, portableClaims, seatedKindsOf, shownSlots, spelledMemberText, VALUE, valueTokensOf, type Guaranteed, type MountHolder } from '../../../bindings/routes.ts';
 import { testedFormsOf, type TestedForm } from './tested-forms.ts';
@@ -76,6 +76,7 @@ export interface PortableBuildInput {
 	readonly nodeMap: NodeMap;
 	readonly kindEntries: readonly KindEnumEntry[];
 	readonly modifierPlans: ReadonlyMap<string, ReadonlyMap<string, QueryPlan | null>>;
+	readonly unreadTokens: readonly UnreadTokens[];
 	readonly features: readonly string[];
 	readonly factOf: (entry: ReadEntry) => PortableFactRecord | undefined;
 	readonly readTest: (entry: ReadEntry) => readonly PortableCondition[];
@@ -351,7 +352,7 @@ const sortedIds = (ids: Iterable<number>): readonly number[] => [...new Set(ids)
 const disjoint = (sets: readonly ReadonlySet<number>[]): boolean =>
 	sets.every((a, i) => sets.every((b, j) => i === j || [...a].every((id) => !b.has(id))));
 
-export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, declares, bodies }: PortableBuildInput): PortableBuildOutput {
+export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifierPlans: flagPlans, unreadTokens, features, factOf, readTest, modifiersOf: flagsOf, valueScalarOf, readsText, declares, bodies }: PortableBuildInput): PortableBuildOutput {
 	const typeOf = (kind: string): number | undefined => findKindEntry(kindEntries, kind)?.id;
 	const subjectOf = slotSubjectOf(nodeMap);
 	const tableEntries = tableReadEntries(routes.readEntries, factOf, typeOf);
@@ -2181,10 +2182,24 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		unstamped.values?.[path] !== undefined ||
 		declares(path, VALUE) ||
 		arm.when.some((test) => 'text' in test || 'literal' in test || ('spelled' in test && test.spelled === '$value'));
+	const fixedTextOf = new Map([...fixedText].flatMap(([kind, text]) => (typeOf(kind) === undefined ? [] : [[typeOf(kind)!, text] as const])));
+	const unreadAt = Map.groupBy(unreadTokens, ({ kind, path }) => `${typeOf(kind)} ${path}`);
+	const withUnread = (path: string, arm: PortableBuildArm): PortableBuildArm => {
+		const reads = armReadsSlots(arm);
+		const unread = (unreadAt.get(`${arm.kind} ${path}`) ?? []).flatMap(({ kind, at, tokens, routed }) => {
+			const keys = at.map((step) => slotOf(step.owner, step.slot)?.propertyName);
+			const held = slots[typeOf(at.at(-1)!.owner)!]?.[keys.at(-1)!]?.kinds ?? [];
+			const kinds = held.filter((id) => tokens.includes(fixedTextOf.get(id)!));
+			if (keys.includes(undefined) || kinds.length === 0) throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${kind} as ${path}: no slot of the tree holds the tokens ${tokens.join(', ')} the claims leave unread` });
+			if (routed && reads.has(keys[0]!)) return [];
+			return [{ steps: keys.map((key, i) => ({ key: key!, ...(at[i + 1] === undefined ? {} : { kinds: [typeOf(at[i + 1]!.owner)!] }) })), kinds }];
+		});
+		return unread.length === 0 ? arm : { ...arm, unreadTokens: unread };
+	};
 	const table: PortableBuildTable = {
 		...unstamped,
 		paths: Object.fromEntries(
-			Object.entries(unstamped.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => (takesValue(path, arm) ? arm : { ...arm, valueless: true as const })) }])
+			Object.entries(unstamped.paths).map(([path, row]) => [path, { ...row, arms: row.arms.map((arm) => withUnread(path, takesValue(path, arm) ? arm : { ...arm, valueless: true as const })) }])
 		)
 	};
 	const structuralKinds = new Map<number, string>();

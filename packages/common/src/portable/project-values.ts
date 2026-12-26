@@ -45,6 +45,8 @@ export const unreadIn = (items: unknown, unreadOf: (item: ReadNode) => string | 
 	return undefined;
 };
 
+export const tokenIn = (items: unknown, among: (kind: number) => boolean): boolean => asList(items).some((item) => typeof item === 'number' && among(item));
+
 export const severalIn = (items: unknown, admits: (kind: number) => boolean = () => true): boolean => asList(items).filter((item) => {
 		const kind = valueKind(item);
 		return kind !== NO_KIND && admits(kind);

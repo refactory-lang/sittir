@@ -47,6 +47,7 @@ export interface PendingSeat {
 
 export type UnreadCheck = { readonly accessor: string } & (
 	| { readonly lost: true }
+	| { readonly tokens: readonly number[] }
 	| { readonly several: readonly number[] | true; readonly slot: string }
 	| { readonly within: readonly UnreadCase[]; readonly anchor?: StepAnchor }
 );
@@ -63,6 +64,7 @@ interface Taking {
 	readonly contents?: Readonly<Record<number, string>>;
 	readonly reads?: readonly number[];
 	readonly one?: string;
+	readonly tokens?: readonly number[];
 }
 
 interface Known {
@@ -107,6 +109,8 @@ const numberSlots = ({ numeric }: Pick<PortableBuildArm, 'numeric'>): readonly s
 const armRoutes = (arm: PortableBuildArm): readonly PortableSlotRoute[] => [...arm.slots, ...(arm.readOnly ?? [])];
 
 export const armReadsSlots = (arm: PortableBuildArm): ReadonlySet<string> => new Set([...[...armRoutes(arm), ...arm.presets].flatMap(({ steps }) => steps.slice(0, 1).map(({ key }) => key)), ...numberSlots(arm)]);
+
+const endsInTokens = ({ steps, tokens }: Taking): boolean => tokens !== undefined && steps.length === 1;
 
 export interface SeatReads {
 	readonly heldIn: (pending: readonly PendingSeat[], kind: number) => 'always' | 'claimed' | undefined;
@@ -226,7 +230,12 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 			return only.length === 0 ? [] : [{ accessor, several: only.length === kinds.length || only, slot: taking.one }];
 		});
 	};
-	const slotChecks = (kind: number, accessor: string, takings: readonly Taking[], known: Known): readonly UnreadCheck[] => {
+	const slotChecks = (kind: number, accessor: string, reached: readonly Taking[], known: Known): readonly UnreadCheck[] => {
+		const [ending, takings] = [reached.filter(endsInTokens), reached.filter((taking) => !endsInTokens(taking))];
+		const tokens = [...new Set(ending.flatMap((taking) => taking.tokens ?? []))].sort((a, b) => a - b);
+		return [...(tokens.length === 0 ? [] : [{ accessor, tokens }]), ...(takings.length === 0 ? [] : contentChecks(kind, accessor, takings, known))];
+	};
+	const contentChecks = (kind: number, accessor: string, takings: readonly Taking[], known: Known): readonly UnreadCheck[] => {
 		const anchors = new Set(takings.map(({ steps }) => steps[0]!.anchor));
 		if (anchors.has('last')) throw new Error(`portable: a route takes the last item of ${accessor}, whose others the reader doesn't check yet`);
 		const places: readonly (StepAnchor | undefined)[] = anchors.has('first') || anchors.has('rest') ? ['first', 'rest'] : [undefined];
@@ -271,7 +280,7 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 		kindsReached,
 		unreadInArm: (path, arm, others = []) => {
 			if (arm.content !== undefined || arm.literal !== undefined || arm.carriesNode === true) return [];
-			const takings: readonly Taking[] = [...[...armRoutes(arm), ...others].map(takingOf), ...toldPresets(arm).map(({ steps }) => ({ steps })), ...numberSlots(arm).map((key) => ({ steps: [{ key }] }))];
+			const takings: readonly Taking[] = [...[...armRoutes(arm), ...others].map(takingOf), ...toldPresets(arm).map(({ steps }) => ({ steps })), ...(arm.unreadTokens ?? []).map(({ steps, kinds }) => ({ steps, tokens: kinds })), ...numberSlots(arm).map((key) => ({ steps: [{ key }] }))];
 			const known = knownOf(path, arm.kind);
 			return [...Map.groupBy(takings, ({ steps }) => steps[0]!.key)].flatMap(([accessor, own]) => slotChecks(arm.kind, accessor, own, known));
 		},
