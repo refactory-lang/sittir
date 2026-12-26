@@ -684,7 +684,9 @@ export default grammar(enrich(base), wire({
 			choice(...original.members.map((arm: any) => (arm.value in BITWISE_RANKS ? prec.left(BITWISE_RANKS[arm.value]!, arm.content) : arm)))
 		),
 		await: reauthored('misreads-valid-syntax', AWAIT_OPERAND_MISREAD, ($) => prec.right(UPSTREAM_CALL, seq('await', field('expression', $.primary_expression)))),
-		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) => choice($.expression, $.expression_list, $.pattern_list, $.yield)),
+		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) =>
+			choice($.expression, $.expression_list, prec.dynamic(-1, $.pattern_list), $.yield)
+		),
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
 			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment)) })
 		),

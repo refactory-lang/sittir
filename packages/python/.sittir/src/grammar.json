@@ -4752,18 +4752,22 @@
           }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -1,
           "content": {
-            "type": "SYMBOL",
-            "name": "pattern_list",
-            "annotations": {
-              "variant": "pattern_list",
-              "variantOf": "_right_hand_side",
-              "definedBy": "enrich"
-            }
-          },
-          "named": true,
-          "value": "bare_tuple_pattern"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "pattern_list",
+              "annotations": {
+                "variant": "pattern_list",
+                "variantOf": "_right_hand_side",
+                "definedBy": "enrich"
+              }
+            },
+            "named": true,
+            "value": "bare_tuple_pattern"
+          }
         },
         {
           "type": "SYMBOL",
@@ -6222,8 +6226,50 @@
       ]
     },
     "_f_expression": {
-      "type": "SYMBOL",
-      "name": "_right_hand_side"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "expression",
+          "annotations": {
+            "variant": "expression",
+            "variantOf": "_f_expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression_list",
+          "annotations": {
+            "variant": "list",
+            "variantOf": "_f_expression",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "pattern_list",
+            "annotations": {
+              "variant": "pattern_list",
+              "variantOf": "_f_expression",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "bare_tuple_pattern"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "yield",
+          "annotations": {
+            "variant": "yield",
+            "variantOf": "_f_expression",
+            "definedBy": "enrich"
+          }
+        }
+      ]
     },
     "escape_sequence": {
       "type": "CHOICE",
