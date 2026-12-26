@@ -94,3 +94,17 @@ describe('the attributes of a field pattern', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('the tokens of a macro', () => {
+	it.each([
+		['tilde as a matcher', 'macro_rules! m { (~) => {}; }\n'],
+		['tildes in a call', 'm!(~a ~ b~);\nm![~];\n'],
+		['tilde between two fragments', 'macro_rules! m { ($a:ident ~ $b:ident) => { stringify!(~); }; }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([['tilde as an operator', 'fn f() { let _ = ~1; }\n']])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

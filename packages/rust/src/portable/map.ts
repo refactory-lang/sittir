@@ -30713,6 +30713,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -30822,6 +30823,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -30931,6 +30933,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31040,6 +31043,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31231,6 +31235,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31346,6 +31351,7 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
+							| '~'
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -31478,6 +31484,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31593,6 +31600,7 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
+							| '~'
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -31725,6 +31733,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -31840,6 +31849,7 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
+							| '~'
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -31971,6 +31981,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32098,6 +32109,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32213,6 +32225,7 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
+							| '~'
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32344,6 +32357,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32459,6 +32473,7 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
+							| '~'
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed
@@ -32590,6 +32605,7 @@ export interface RustMap extends V.GrammarMap {
 				| '|'
 				| '|='
 				| '||'
+				| '~'
 				| T.FloatLiteral.Parsed
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
@@ -32705,6 +32721,7 @@ export interface RustMap extends V.GrammarMap {
 							| '|'
 							| '|='
 							| '||'
+							| '~'
 							| T.FloatLiteral.Parsed
 							| T.IntegerLiteralBinary.Parsed
 							| T.IntegerLiteralHex.Parsed

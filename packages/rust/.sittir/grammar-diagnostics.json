@@ -1232,7 +1232,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -1240,7 +1240,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -1248,7 +1248,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -1256,6 +1256,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 283's seats don't place, though another arm of element.struct.field does"
   }
 ]

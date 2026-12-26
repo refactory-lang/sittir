@@ -21866,6 +21866,7 @@ function viewNonSpecialToken$content(this: RecordHandle) {
 		| TSKindId.EqGt
 		| TSKindId.Pound
 		| TSKindId.Qmark
+		| TSKindId.Tilde
 		| TSKindId.Squote
 		| TSKindId.AsKeyword
 		| TSKindId.AsyncKeyword

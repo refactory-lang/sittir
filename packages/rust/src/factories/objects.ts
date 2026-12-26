@@ -410,6 +410,7 @@ export function placeTokenTreePattern<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.Tilde:
 		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
@@ -522,6 +523,7 @@ export function placeTokenTree<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.Tilde:
 		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
@@ -636,6 +638,7 @@ export function place1<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.Tilde:
 		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
@@ -747,6 +750,7 @@ export function place2<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.Tilde:
 		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
@@ -1930,6 +1934,7 @@ export function placeDelimTokenTree<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.Tilde:
 		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
@@ -3264,6 +3269,7 @@ export function place64<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.Tilde:
 		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
@@ -3757,6 +3763,7 @@ export function place78<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.Tilde:
 		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
@@ -4394,6 +4401,7 @@ export function buildNonSpecialToken<
 		| TSKindId.EqGt
 		| TSKindId.Pound
 		| TSKindId.Qmark
+		| TSKindId.Tilde
 		| TSKindId.Squote
 		| TSKindId.AsKeyword
 		| TSKindId.AsyncKeyword
@@ -4477,6 +4485,7 @@ export function buildNonSpecialToken(
 		| TSKindId.EqGt
 		| TSKindId.Pound
 		| TSKindId.Qmark
+		| TSKindId.Tilde
 		| TSKindId.Squote
 		| TSKindId.AsKeyword
 		| TSKindId.AsyncKeyword
@@ -4592,6 +4601,7 @@ function buildNonSpecialToken$with(node: Held, setter: string, args: readonly un
 							| TSKindId.EqGt
 							| TSKindId.Pound
 							| TSKindId.Qmark
+							| TSKindId.Tilde
 							| TSKindId.Squote
 							| TSKindId.AsKeyword
 							| TSKindId.AsyncKeyword
@@ -20747,8 +20757,8 @@ function _buildClosureParametersElements(
 		[
 			[
 				[
-					330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 261, 313, 314, 316, 317,
-					322, 315, 323, 324, 319, 320, 490, 493, 437, 438, 425, 426, 424
+					331, 332, 149, 150, 151, 152, 147, 148, 118, 119, 143, 144, 145, 146, 164, 329, 1, 262, 314, 315, 317, 318,
+					323, 316, 324, 325, 320, 321, 491, 494, 438, 439, 426, 427, 425
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]

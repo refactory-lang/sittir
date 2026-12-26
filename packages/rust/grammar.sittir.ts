@@ -1259,7 +1259,8 @@ export default grammar(enrich(base), wire({
 				'->',
 				'=>',
 				'#',
-				'?'
+				'?',
+				'~'
 			)
 		),
 

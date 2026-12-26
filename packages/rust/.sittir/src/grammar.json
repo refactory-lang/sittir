@@ -11207,6 +11207,14 @@
             "variantOf": "_token_tree_punctuation",
             "definedBy": "enrich"
           }
+        },
+        {
+          "type": "STRING",
+          "value": "~",
+          "annotations": {
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
+          }
         }
       ]
     },

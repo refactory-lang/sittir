@@ -514,3 +514,69 @@ fn f() { let S { #[cfg(all())] #[allow(unused)] ref mut x } = s; }
               (mutable_specifier)
               (identifier))))
         (identifier)))))
+
+================================================================================
+Tildes in token trees
+================================================================================
+
+macro_rules! m { (~) => {}; }
+m!(~a ~ b~);
+m![~];
+macro_rules! m { ($a:ident ~ $b:ident) => { stringify!(~); }; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (macro_definition_brace
+    (identifier)
+    (macro_rules
+      (macro_rule
+        (paren_token_tree_macro
+          (non_special_token
+            (token_tree_punctuation)))
+        (brace_token_tree_macro))))
+  (expression_statement
+    (expression_statement_terminated
+      (macro_invocation
+        (identifier)
+        (delim_token_tree_paren
+          (non_special_token
+            (token_tree_punctuation))
+          (non_special_token
+            (identifier))
+          (non_special_token
+            (token_tree_punctuation))
+          (non_special_token
+            (identifier))
+          (non_special_token
+            (token_tree_punctuation))))))
+  (expression_statement
+    (expression_statement_terminated
+      (macro_invocation
+        (identifier)
+        (delim_token_tree_bracket
+          (non_special_token
+            (token_tree_punctuation))))))
+  (macro_definition_brace
+    (identifier)
+    (macro_rules
+      (macro_rule
+        (paren_token_tree_macro
+          (token_binding_pattern
+            (metavariable)
+            (fragment_specifier))
+          (non_special_token
+            (token_tree_punctuation))
+          (token_binding_pattern
+            (metavariable)
+            (fragment_specifier)))
+        (brace_token_tree_macro
+          (non_special_token
+            (identifier))
+          (non_special_token
+            (token_tree_punctuation))
+          (paren_token_tree_macro
+            (non_special_token
+              (token_tree_punctuation)))
+          (non_special_token
+            (token_tree_punctuation)))))))

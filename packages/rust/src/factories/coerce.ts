@@ -347,6 +347,7 @@ function _resolve_token_tree_pattern(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -469,6 +470,7 @@ function _resolve_token_tree(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -626,6 +628,7 @@ function _resolve1(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -789,6 +792,7 @@ function _resolve3(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -911,6 +915,7 @@ function _resolve4(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -1076,6 +1081,8 @@ function _resolve4(v: unknown, where: string): any {
 					return _member(where, '#', 'Pound');
 				case '?':
 					return _member(where, '?', 'Qmark');
+				case '~':
+					return _member(where, '~', 'Tilde');
 				case "'":
 					return _member(where, "'", 'Squote');
 			}
@@ -3049,6 +3056,7 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -4964,6 +4972,7 @@ function _resolve51(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -5601,6 +5610,7 @@ function _resolve61(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.Tilde:
 				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
@@ -7959,7 +7969,7 @@ function _tagged69(
 	switch (v.$type) {
 		case TSKindId.LetChain:
 			return coerceToLetChain(v as never);
-		case 492:
+		case 493:
 			return coerceToLetChain(v as never);
 		default:
 			return _tagged71(v, where);
