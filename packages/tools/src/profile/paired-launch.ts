@@ -127,7 +127,7 @@ export function pinnedCpus(named: string | undefined, host: Host = thisHost): st
 	return named;
 }
 
-export function workerCommand(node: string, args: readonly string[], launch: Launch): Command {
+export function workerCommand(node: string, args: readonly string[], launch: Pick<Launch, 'cpus'> & Partial<Launch>): Command {
 	const pinned: Command = launch.cpus === null ? { command: node, args } : { command: 'taskset', args: ['-c', launch.cpus, node, ...args] };
 	if (launch.perfOutput === undefined) return pinned;
 	return { command: 'perf', args: [...PERF_STAT, '-o', launch.perfOutput, '--', pinned.command, ...pinned.args] };
