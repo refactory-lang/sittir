@@ -11,6 +11,7 @@ import type {
 	NonEmptyArgs,
 	TwoOrMoreArgs,
 	NonEmptyArray,
+	NumberBeside,
 	NumericConfig,
 	NumericLiteral,
 	RefuseUndeclared,
@@ -16613,12 +16614,12 @@ export function objectComprehensionClauses$with$contents(this: WithMembers, ...a
 	return callSetter(this, 'contents', args);
 }
 
-export function buildIntegerHexLong<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerHexLong<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerHexLong.Options
 ): T.IntegerHexLong.Bound;
 export function buildIntegerHexLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerHexLong.Options
 ): T.IntegerHexLong.Bound {
 	const _radix_prefix = options?.radixPrefix ?? '0x';
@@ -16674,7 +16675,7 @@ export function buildIntegerHexLong(
 
 function buildIntegerHexLong$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerHexLong.Options;
 	switch (setter) {
 		case 'radixPrefix':
@@ -16682,7 +16683,7 @@ function buildIntegerHexLong$with(node: Held, setter: string, args: readonly unk
 				rebuilt(node, handle, () => buildIntegerHexLong(value, { ...options, radixPrefix: spelling }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerHexLong(value, options))
 			);
 		case 'marker':
@@ -16711,12 +16712,12 @@ export function objectIntegerHexLong$with$marker(this: WithMembers, ...args: unk
 	return callSetter(this, 'marker', args);
 }
 
-export function buildIntegerHexPlain<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerHexPlain<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerHexPlain.Options
 ): T.IntegerHexPlain.Bound;
 export function buildIntegerHexPlain(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerHexPlain.Options
 ): T.IntegerHexPlain.Bound {
 	const _radix_prefix = options?.radixPrefix ?? '0x';
@@ -16764,7 +16765,7 @@ export function buildIntegerHexPlain(
 
 function buildIntegerHexPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerHexPlain.Options;
 	switch (setter) {
 		case 'radixPrefix':
@@ -16772,7 +16773,7 @@ function buildIntegerHexPlain$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildIntegerHexPlain(value, { ...options, radixPrefix: spelling }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerHexPlain(value, options))
 			);
 	}
@@ -16791,12 +16792,12 @@ export function objectIntegerHexPlain$with$content(this: WithMembers, ...args: u
 	return callSetter(this, 'content', args);
 }
 
-export function buildIntegerOctalLong<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerOctalLong<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerOctalLong.Options
 ): T.IntegerOctalLong.Bound;
 export function buildIntegerOctalLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerOctalLong.Options
 ): T.IntegerOctalLong.Bound {
 	const _radix_prefix = options?.radixPrefix ?? '0o';
@@ -16852,7 +16853,7 @@ export function buildIntegerOctalLong(
 
 function buildIntegerOctalLong$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerOctalLong.Options;
 	switch (setter) {
 		case 'radixPrefix':
@@ -16860,7 +16861,7 @@ function buildIntegerOctalLong$with(node: Held, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildIntegerOctalLong(value, { ...options, radixPrefix: spelling }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerOctalLong(value, options))
 			);
 		case 'marker':
@@ -16889,12 +16890,12 @@ export function objectIntegerOctalLong$with$marker(this: WithMembers, ...args: u
 	return callSetter(this, 'marker', args);
 }
 
-export function buildIntegerOctalPlain<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerOctalPlain<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerOctalPlain.Options
 ): T.IntegerOctalPlain.Bound;
 export function buildIntegerOctalPlain(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerOctalPlain.Options
 ): T.IntegerOctalPlain.Bound {
 	const _radix_prefix = options?.radixPrefix ?? '0o';
@@ -16942,7 +16943,7 @@ export function buildIntegerOctalPlain(
 
 function buildIntegerOctalPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerOctalPlain.Options;
 	switch (setter) {
 		case 'radixPrefix':
@@ -16950,7 +16951,7 @@ function buildIntegerOctalPlain$with(node: Held, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildIntegerOctalPlain(value, { ...options, radixPrefix: spelling }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerOctalPlain(value, options))
 			);
 	}
@@ -16969,12 +16970,12 @@ export function objectIntegerOctalPlain$with$content(this: WithMembers, ...args:
 	return callSetter(this, 'content', args);
 }
 
-export function buildIntegerBinaryLong<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerBinaryLong<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerBinaryLong.Options
 ): T.IntegerBinaryLong.Bound;
 export function buildIntegerBinaryLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerBinaryLong.Options
 ): T.IntegerBinaryLong.Bound {
 	const _radix_prefix = options?.radixPrefix ?? '0b';
@@ -17030,7 +17031,7 @@ export function buildIntegerBinaryLong(
 
 function buildIntegerBinaryLong$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerBinaryLong.Options;
 	switch (setter) {
 		case 'radixPrefix':
@@ -17038,7 +17039,7 @@ function buildIntegerBinaryLong$with(node: Held, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildIntegerBinaryLong(value, { ...options, radixPrefix: spelling }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerBinaryLong(value, options))
 			);
 		case 'marker':
@@ -17067,12 +17068,12 @@ export function objectIntegerBinaryLong$with$marker(this: WithMembers, ...args: 
 	return callSetter(this, 'marker', args);
 }
 
-export function buildIntegerBinaryPlain<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerBinaryPlain<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerBinaryPlain.Options
 ): T.IntegerBinaryPlain.Bound;
 export function buildIntegerBinaryPlain(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerBinaryPlain.Options
 ): T.IntegerBinaryPlain.Bound {
 	const _radix_prefix = options?.radixPrefix ?? '0b';
@@ -17120,7 +17121,7 @@ export function buildIntegerBinaryPlain(
 
 function buildIntegerBinaryPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerBinaryPlain.Options;
 	switch (setter) {
 		case 'radixPrefix':
@@ -17128,7 +17129,7 @@ function buildIntegerBinaryPlain$with(node: Held, setter: string, args: readonly
 				rebuilt(node, handle, () => buildIntegerBinaryPlain(value, { ...options, radixPrefix: spelling }))
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerBinaryPlain(value, options))
 			);
 	}
@@ -17147,12 +17148,12 @@ export function objectIntegerBinaryPlain$with$content(this: WithMembers, ...args
 	return callSetter(this, 'content', args);
 }
 
-export function buildIntegerLegacyOctalLong<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerLegacyOctalLong<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerLegacyOctalLong.Options
 ): T.IntegerLegacyOctalLong.Bound;
 export function buildIntegerLegacyOctalLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerLegacyOctalLong.Options
 ): T.IntegerLegacyOctalLong.Bound {
 	const _content = numberText(8, '', value);
@@ -17199,11 +17200,11 @@ export function buildIntegerLegacyOctalLong(
 
 function buildIntegerLegacyOctalLong$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerLegacyOctalLong.Options;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerLegacyOctalLong(value, options))
 			);
 		case 'marker':
@@ -17226,13 +17227,13 @@ export function objectIntegerLegacyOctalLong$with$marker(this: WithMembers, ...a
 	return callSetter(this, 'marker', args);
 }
 
-export function buildIntegerLegacyOctalPlain<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildIntegerLegacyOctalPlain<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.IntegerLegacyOctalPlain.Bound;
 export function buildIntegerLegacyOctalPlain(text: `0${string}`, affix: false): T.IntegerLegacyOctalPlain.Bound;
 export function buildIntegerLegacyOctalPlain(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.IntegerLegacyOctalPlain.Bound {
 	let value = input;
@@ -17274,7 +17275,7 @@ function buildIntegerLegacyOctalPlain$with(node: Held, setter: string, args: rea
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerLegacyOctalPlain(value))
 			);
 	}
@@ -17287,12 +17288,12 @@ export function objectIntegerLegacyOctalPlain$with$content(this: WithMembers, ..
 	return callSetter(this, 'content', args);
 }
 
-export function buildIntegerDecimalLong<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerDecimalLong<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerDecimalLong.Options
 ): T.IntegerDecimalLong.Bound;
 export function buildIntegerDecimalLong(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerDecimalLong.Options
 ): T.IntegerDecimalLong.Bound {
 	const _content = numberText(10, '', value);
@@ -17339,11 +17340,11 @@ export function buildIntegerDecimalLong(
 
 function buildIntegerDecimalLong$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerDecimalLong.Options;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerDecimalLong(value, options))
 			);
 		case 'marker':
@@ -17366,12 +17367,12 @@ export function objectIntegerDecimalLong$with$marker(this: WithMembers, ...args:
 	return callSetter(this, 'marker', args);
 }
 
-export function buildIntegerDecimalImaginary<const N extends string | number | bigint>(
-	value: Admit<string | (N & NumericLiteral<N, true>)>,
+export function buildIntegerDecimalImaginary<const N extends string | NumberBeside<TSKindId> | bigint>(
+	value: Admit<string | (N & NumericLiteral<N, true, TSKindId>)>,
 	options?: T.IntegerDecimalImaginary.Options
 ): T.IntegerDecimalImaginary.Bound;
 export function buildIntegerDecimalImaginary(
-	value: Admit<string | number | bigint>,
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
 	options?: T.IntegerDecimalImaginary.Options
 ): T.IntegerDecimalImaginary.Bound {
 	const _content = numberText(10, '', value);
@@ -17418,11 +17419,11 @@ export function buildIntegerDecimalImaginary(
 
 function buildIntegerDecimalImaginary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<string | number | bigint>;
+	const value = node[INPUT] as Admit<string | NumberBeside<TSKindId> | bigint>;
 	const options = node[OPTIONS] as T.IntegerDecimalImaginary.Options;
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildIntegerDecimalImaginary(value, options))
 			);
 		case 'marker':
@@ -17445,11 +17446,11 @@ export function objectIntegerDecimalImaginary$with$marker(this: WithMembers, ...
 	return callSetter(this, 'marker', args);
 }
 
-export function buildIntegerDecimalPlain<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntegerDecimalPlain<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntegerDecimalPlain.Bound['$type']>;
 export function buildIntegerDecimalPlain(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerDecimalPlain.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`integer_decimal_plain: text must be a string: ${describeValue(text)}`);
@@ -17488,7 +17489,11 @@ export function objectIntegerDecimalPlain$view(literal: Held, holder: Held): T.I
 export function buildFloatPoint<
 	const C extends WidenSlots<
 		T.FloatPoint.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	IntegerSlot extends T.FloatPoint.Config['integer'],
 	FractionSlot extends T.FloatPoint.Config['fraction'],
@@ -17502,13 +17507,21 @@ export function buildFloatPoint<
 			C,
 			WidenSlots<
 				T.FloatPoint.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>
 		> &
 		RefusingConfig<
 			WidenSlots<
 				T.FloatPoint.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>,
 			{
 				integer: IntegerSlot;
@@ -17523,7 +17536,11 @@ export function buildFloatPoint<
 export function buildFloatPoint(
 	config: WidenSlots<
 		T.FloatPoint.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	options?: T.FloatPoint.Options
 ): T.FloatPoint.Bound {
@@ -17618,11 +17635,11 @@ function buildFloatPoint$with(node: Held, setter: string, args: readonly unknown
 	const options = node[OPTIONS] as T.FloatPoint.Options;
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatPoint({ ...config, integer: value }, options))
 			);
 		case 'fraction':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatPoint({ ...config, fraction: value }, options))
 			);
 		case 'marker':
@@ -17634,7 +17651,7 @@ function buildFloatPoint$with(node: Held, setter: string, args: readonly unknown
 				rebuilt(node, handle, () => buildFloatPoint({ ...config, exponentSign: value }, options))
 			);
 		case 'exponent':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () =>
 					value === undefined
 						? buildFloatPoint(
@@ -17691,7 +17708,11 @@ export function objectFloatPoint$with$imaginary(this: WithMembers, ...args: unkn
 export function buildFloatLeadingPoint<
 	const C extends WidenSlots<
 		T.FloatLeadingPoint.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	IntegerSlot extends T.FloatLeadingPoint.Config['integer'],
 	FractionSlot extends T.FloatLeadingPoint.Config['fraction'],
@@ -17705,13 +17726,21 @@ export function buildFloatLeadingPoint<
 			C,
 			WidenSlots<
 				T.FloatLeadingPoint.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>
 		> &
 		RefusingConfig<
 			WidenSlots<
 				T.FloatLeadingPoint.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>,
 			{
 				integer: IntegerSlot;
@@ -17726,7 +17755,11 @@ export function buildFloatLeadingPoint<
 export function buildFloatLeadingPoint(
 	config: WidenSlots<
 		T.FloatLeadingPoint.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	options?: T.FloatLeadingPoint.Options
 ): T.FloatLeadingPoint.Bound {
@@ -17821,11 +17854,11 @@ function buildFloatLeadingPoint$with(node: Held, setter: string, args: readonly 
 	const options = node[OPTIONS] as T.FloatLeadingPoint.Options;
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatLeadingPoint({ ...config, integer: value }, options))
 			);
 		case 'fraction':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatLeadingPoint({ ...config, fraction: value }, options))
 			);
 		case 'marker':
@@ -17837,7 +17870,7 @@ function buildFloatLeadingPoint$with(node: Held, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildFloatLeadingPoint({ ...config, exponentSign: value }, options))
 			);
 		case 'exponent':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () =>
 					value === undefined
 						? buildFloatLeadingPoint(
@@ -17892,7 +17925,10 @@ export function objectFloatLeadingPoint$with$imaginary(this: WithMembers, ...arg
 }
 
 export function buildFloatScientific<
-	const C extends WidenSlots<T.FloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+	const C extends WidenSlots<
+		T.FloatScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	IntegerSlot extends T.FloatScientific.Config['integer'],
 	ExponentSignSlot extends T.FloatScientific.Config['exponentSign'],
 	ExponentSlot extends T.FloatScientific.Config['exponent'],
@@ -17900,15 +17936,27 @@ export function buildFloatScientific<
 >(
 	config: C &
 		NumericConfig<C, { integer: true; exponent: true }> &
-		RefuseUndeclared<C, WidenSlots<T.FloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.FloatScientific.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
+		> &
 		RefusingConfig<
-			WidenSlots<T.FloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+			WidenSlots<
+				T.FloatScientific.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>,
 			{ integer: IntegerSlot; exponentSign: ExponentSignSlot; exponent: ExponentSlot; imaginary: ImaginarySlot }
 		>,
 	options?: T.FloatScientific.Options
 ): T.FloatScientific.Bound;
 export function buildFloatScientific(
-	config: WidenSlots<T.FloatScientific.Config, { integer: number | bigint; exponent: number | bigint }>,
+	config: WidenSlots<
+		T.FloatScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	options?: T.FloatScientific.Options
 ): T.FloatScientific.Bound {
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [config]);
@@ -17991,7 +18039,7 @@ function buildFloatScientific$with(node: Held, setter: string, args: readonly un
 	const options = node[OPTIONS] as T.FloatScientific.Options;
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatScientific({ ...config, integer: value }, options))
 			);
 		case 'marker':
@@ -18003,7 +18051,7 @@ function buildFloatScientific$with(node: Held, setter: string, args: readonly un
 				rebuilt(node, handle, () => buildFloatScientific({ ...config, exponentSign: value }, options))
 			);
 		case 'exponent':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildFloatScientific({ ...config, exponent: value }, options))
 			);
 		case 'imaginary':
@@ -18213,13 +18261,13 @@ export function objectEscapeSequenceHex$with$content(this: WithMembers, ...args:
 	return callSetter(this, 'content', args);
 }
 
-export function buildEscapeSequenceOctal<const N extends string | number | bigint>(
-	content: N & NumericLiteral<N, true>,
+export function buildEscapeSequenceOctal<const N extends string | NumberBeside<TSKindId> | bigint>(
+	content: N & NumericLiteral<N, true, TSKindId>,
 	affix?: true
 ): T.EscapeSequenceOctal.Bound;
 export function buildEscapeSequenceOctal(text: `\\${string}`, affix: false): T.EscapeSequenceOctal.Bound;
 export function buildEscapeSequenceOctal(
-	input: string | number | bigint,
+	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean = true
 ): T.EscapeSequenceOctal.Bound {
 	let value = input;
@@ -18261,7 +18309,7 @@ function buildEscapeSequenceOctal$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildEscapeSequenceOctal(value))
 			);
 	}

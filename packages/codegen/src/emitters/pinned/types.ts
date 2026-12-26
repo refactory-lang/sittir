@@ -14,7 +14,32 @@ import { ANY_BUILDERS_TYPE, BUILDERS_ACCESS, BUILDERS_PARAM, BUILDERS_TYPE, LOOS
 type Statements = NonNullable<Parameters<B['program']>[0]>['statements'];
 
 export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds: PinnedKinds, read: PinnedRead): EmitBuilt {
+	return emitItems<never>(builders, input.items, pin, kinds, read, () => []);
+}
+
+const TYPES_ITEM_KINDS: { readonly [K in TypesItem['kind']]: true } = {
+	import: true,
+	namespaceImport: true,
+	exportStar: true,
+	exportTypes: true,
+	exportFrom: true,
+	text: true,
+	typeAlias: true,
+	interface: true,
+	enum: true,
+	namespace: true,
+	lookupTable: true,
+	kindNameReader: true,
+	builderNamespace: true,
+	constant: true,
+	function: true
+};
+
+export const isTypesItem = (item: { readonly kind: string }): item is TypesItem => Object.hasOwn(TYPES_ITEM_KINDS, item.kind);
+
+export function emitItems<E extends { readonly kind: string }>(builders: B, items: readonly (TypesItem | E)[], pin: string, kinds: PinnedKinds, read: PinnedRead, other: (item: E) => readonly unknown[]): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
+	const input = { items: items.filter(isTypesItem) };
 	const pending = new Map<string, unknown[]>();
 	const interfacesOf = (item: TypesItem | NamespaceMember): readonly InterfaceItem[] => (item.kind === 'interface' ? [item] : item.kind === 'namespace' ? item.members.flatMap(interfacesOf) : []);
 	const surfaces = new Map<InterfaceItem, readonly unknown[]>();
@@ -176,9 +201,10 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 		};
 	};
 	const functionOf = (item: FunctionItem, preface: readonly ReturnType<B['comment']['line']>[]) => {
-		const overloads = item.overloads.map((signature) => t.exportStatementDefaultDeclaration({ content: t.functionSignature({ ...signatureSlots(item.name, signature), terminator: ';' }) as never }));
+		const visible = <N>(declaration: N) => exportedWhen(item.exported !== false, declaration);
+		const overloads = item.overloads.map((signature) => visible(t.functionSignature({ ...signatureSlots(item.name, signature), terminator: ';' })));
 		const [declared] = read(`function _() {\n${item.body.join('\n')}\n}`) as readonly { body(): unknown }[];
-		const implementation = t.exportStatementDefaultDeclaration({ content: t.functionDeclaration({ ...signatureSlots(item.name, item.implementation), body: declared!.body() as never }) });
+		const implementation = visible(t.functionDeclaration({ ...signatureSlots(item.name, item.implementation), body: declared!.body() as never }));
 		const [first, ...rest] = [...overloads, implementation];
 		return [leading(first as never, item.comment, undefined, preface), ...rest];
 	};
@@ -218,6 +244,6 @@ export function emitTypes(builders: B, input: TypesEmitInput, pin: string, kinds
 				return [leading(namespaceFunction(item) as never, item.comment, undefined, preface)];
 		}
 	};
-	const statements = input.items.flatMap((item, index) => statementsOf(item, index === 0 ? [header()] : []));
+	const statements = items.flatMap((item, index) => (isTypesItem(item) ? statementsOf(item, index === 0 ? [header()] : []) : other(item)));
 	return { root: t.program({ statements: statements as Statements }), diagnostics: [] };
 }

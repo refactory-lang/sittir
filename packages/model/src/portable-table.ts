@@ -300,3 +300,12 @@ export const refusedWordsOf = ({ slotWords = [] }: Pick<PortableBuildTable, 'slo
 		return named.get(key) ?? named.set(key, { name: `refusedWords${named.size}`, words }).get(key)!;
 	});
 };
+
+export const nameRefusedWords = (lists: readonly RefusedWords['words'][], known: readonly RefusedWords[]): { readonly named: readonly RefusedWords[]; readonly lists: readonly RefusedWords[] } => {
+	const byWords = new Map(known.map((list) => [JSON.stringify(list.words), list]));
+	const named = lists.map((words) => {
+		const key = JSON.stringify(words);
+		return byWords.get(key) ?? byWords.set(key, { name: `refusedWords${byWords.size}`, words }).get(key)!;
+	});
+	return { named, lists: [...byWords.values()] };
+};

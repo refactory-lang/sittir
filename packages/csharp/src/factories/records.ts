@@ -12,6 +12,7 @@ import type {
 	TwoOrMoreArgs,
 	ConfigOf,
 	NonEmptyArray,
+	NumberBeside,
 	NumericConfig,
 	NumericLiteral,
 	RefuseUndeclared,
@@ -26345,11 +26346,11 @@ function withShebangDirective(node: object, setter: string, args: readonly unkno
 	throw new Error(`shebang_directive has no $with.${setter}`);
 }
 
-export function buildIntegerLiteralArm1<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntegerLiteralArm1<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']>;
 export function buildIntegerLiteralArm1(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm1: text must be a string: ${describeValue(text)}`);
@@ -26391,11 +26392,11 @@ function leafIntegerLiteralArm1(
 	return node;
 }
 
-export function buildIntegerLiteralArm2<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntegerLiteralArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']>;
 export function buildIntegerLiteralArm2(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']> {
 	text = numberText(16, '0x', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm2: text must be a string: ${describeValue(text)}`);
@@ -26437,11 +26438,11 @@ function leafIntegerLiteralArm2(
 	return node;
 }
 
-export function buildIntegerLiteralArm3<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildIntegerLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']>;
 export function buildIntegerLiteralArm3(
-	text: string | number | bigint
+	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']> {
 	text = numberText(2, '0b', text);
 	if (typeof text !== 'string') throw new Error(`integer_literal_arm3: text must be a string: ${describeValue(text)}`);
@@ -26486,7 +26487,11 @@ function leafIntegerLiteralArm3(
 export function buildRealLiteralArm1<
 	const C extends WidenSlots<
 		T.RealLiteralArm1.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>,
 	IntegerSlot extends T.RealLiteralArm1.Config['integer'],
 	FractionSlot extends T.RealLiteralArm1.Config['fraction'],
@@ -26501,13 +26506,21 @@ export function buildRealLiteralArm1<
 			C,
 			WidenSlots<
 				T.RealLiteralArm1.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>
 		> &
 		RefusingConfig<
 			WidenSlots<
 				T.RealLiteralArm1.Config,
-				{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
 			>,
 			{
 				integer: IntegerSlot;
@@ -26522,7 +26535,11 @@ export function buildRealLiteralArm1<
 export function buildRealLiteralArm1(
 	config: WidenSlots<
 		T.RealLiteralArm1.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>
 ): T.RealLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [config]);
@@ -26592,7 +26609,11 @@ function buildRealLiteralArm1$patch(
 	source: object,
 	config: WidenSlots<
 		T.RealLiteralArm1.Config,
-		{ integer: number | bigint; fraction: number | bigint; exponent: number | bigint }
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
 	>
 ): T.RealLiteralArm1.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [config]);
@@ -26784,11 +26805,11 @@ function withRealLiteralArm1(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'integer', { integer: value }))
 			);
 		case 'fraction':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'fraction', { fraction: value }))
 			);
 		case 'marker':
@@ -26800,7 +26821,7 @@ function withRealLiteralArm1(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'exponentSign', { exponentSign: value }))
 			);
 		case 'exponent':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'exponent', { exponent: value }))
 			);
 		case 'content':
@@ -26812,7 +26833,10 @@ function withRealLiteralArm1(node: object, setter: string, args: readonly unknow
 }
 
 export function buildRealLiteralArm2<
-	const C extends WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>,
+	const C extends WidenSlots<
+		T.RealLiteralArm2.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	FractionSlot extends T.RealLiteralArm2.Config['fraction'],
 	MarkerSlot extends T.RealLiteralArm2.Config['marker'],
 	ExponentSignSlot extends T.RealLiteralArm2.Config['exponentSign'],
@@ -26823,10 +26847,16 @@ export function buildRealLiteralArm2<
 		NumericConfig<C, { fraction: true; exponent: true }> &
 		RefuseUndeclared<
 			C,
-			WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>
+			WidenSlots<
+				T.RealLiteralArm2.Config,
+				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
 		> &
 		RefusingConfig<
-			WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>,
+			WidenSlots<
+				T.RealLiteralArm2.Config,
+				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>,
 			{
 				fraction: FractionSlot;
 				marker: MarkerSlot;
@@ -26837,7 +26867,10 @@ export function buildRealLiteralArm2<
 		>
 ): T.RealLiteralArm2.Bound;
 export function buildRealLiteralArm2(
-	config: WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm2.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm2.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [config]);
 	const _fraction = numberText(10, '', config.fraction);
@@ -26896,7 +26929,10 @@ export function buildRealLiteralArm2(
 
 function buildRealLiteralArm2$patch(
 	source: object,
-	config: WidenSlots<T.RealLiteralArm2.Config, { fraction: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm2.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm2.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [config]);
 	const _fraction = numberText(10, '', config.fraction);
@@ -27061,7 +27097,7 @@ function withRealLiteralArm2(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'fraction':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'fraction', { fraction: value }))
 			);
 		case 'marker':
@@ -27073,7 +27109,7 @@ function withRealLiteralArm2(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'exponentSign', { exponentSign: value }))
 			);
 		case 'exponent':
-			return applySetter(args, (value?: Admit<string | number | bigint>) =>
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'exponent', { exponent: value }))
 			);
 		case 'content':
@@ -27085,7 +27121,10 @@ function withRealLiteralArm2(node: object, setter: string, args: readonly unknow
 }
 
 export function buildRealLiteralArm3<
-	const C extends WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>,
+	const C extends WidenSlots<
+		T.RealLiteralArm3.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
 	IntegerSlot extends T.RealLiteralArm3.Config['integer'],
 	MarkerSlot extends T.RealLiteralArm3.Config['marker'],
 	ExponentSignSlot extends T.RealLiteralArm3.Config['exponentSign'],
@@ -27094,9 +27133,18 @@ export function buildRealLiteralArm3<
 >(
 	config: C &
 		NumericConfig<C, { integer: true; exponent: true }> &
-		RefuseUndeclared<C, WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.RealLiteralArm3.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
+		> &
 		RefusingConfig<
-			WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>,
+			WidenSlots<
+				T.RealLiteralArm3.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>,
 			{
 				integer: IntegerSlot;
 				marker: MarkerSlot;
@@ -27107,7 +27155,10 @@ export function buildRealLiteralArm3<
 		>
 ): T.RealLiteralArm3.Bound;
 export function buildRealLiteralArm3(
-	config: WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm3.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm3.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [config]);
 	const _integer = numberText(10, '', config.integer);
@@ -27160,7 +27211,10 @@ export function buildRealLiteralArm3(
 
 function buildRealLiteralArm3$patch(
 	source: object,
-	config: WidenSlots<T.RealLiteralArm3.Config, { integer: number | bigint; exponent: number | bigint }>
+	config: WidenSlots<
+		T.RealLiteralArm3.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
 ): T.RealLiteralArm3.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [config]);
 	const _integer = numberText(10, '', config.integer);
@@ -27319,7 +27373,7 @@ function withRealLiteralArm3(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm3$set(node, 'integer', { integer: value }))
 			);
 		case 'marker':
@@ -27331,7 +27385,7 @@ function withRealLiteralArm3(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildRealLiteralArm3$set(node, 'exponentSign', { exponentSign: value }))
 			);
 		case 'exponent':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm3$set(node, 'exponent', { exponent: value }))
 			);
 		case 'content':
@@ -27343,20 +27397,20 @@ function withRealLiteralArm3(node: object, setter: string, args: readonly unknow
 }
 
 export function buildRealLiteralArm4<
-	const C extends WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>,
+	const C extends WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>,
 	IntegerSlot extends T.RealLiteralArm4.Config['integer'],
 	ContentSlot extends T.RealLiteralArm4.Config['content']
 >(
 	config: C &
 		NumericConfig<C, { integer: true }> &
-		RefuseUndeclared<C, WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>> &
+		RefuseUndeclared<C, WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>> &
 		RefusingConfig<
-			WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>,
+			WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>,
 			{ integer: IntegerSlot; content: ContentSlot }
 		>
 ): T.RealLiteralArm4.Bound;
 export function buildRealLiteralArm4(
-	config: WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>
+	config: WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>
 ): T.RealLiteralArm4.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm4, [config]);
 	const _integer = numberText(10, '', config.integer);
@@ -27384,7 +27438,7 @@ export function buildRealLiteralArm4(
 
 function buildRealLiteralArm4$patch(
 	source: object,
-	config: WidenSlots<T.RealLiteralArm4.Config, { integer: number | bigint }>
+	config: WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>
 ): T.RealLiteralArm4.Bound {
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm4, [config]);
 	const _integer = numberText(10, '', config.integer);
@@ -27460,7 +27514,7 @@ function withRealLiteralArm4(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'integer':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm4$set(node, 'integer', { integer: value }))
 			);
 		case 'content':

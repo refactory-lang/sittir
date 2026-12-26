@@ -253,3 +253,154 @@ export const refusedWords5 = (text: string): string | undefined => {
 			return undefined;
 	}
 };
+
+export const refusedWords6 = (text: string): string | undefined => {
+	switch (text) {
+		case 'default':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords7 = (text: string): string | undefined => {
+	switch (text) {
+		case 'break':
+		case 'case':
+		case 'catch':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'debugger':
+		case 'default':
+		case 'delete':
+		case 'do':
+		case 'else':
+		case 'enum':
+		case 'extends':
+		case 'false':
+		case 'finally':
+		case 'for':
+		case 'function':
+		case 'if':
+		case 'import':
+		case 'in':
+		case 'instanceof':
+		case 'null':
+		case 'return':
+		case 'super':
+		case 'switch':
+		case 'this':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'var':
+		case 'void':
+		case 'while':
+		case 'with':
+			return 'is a reserved word';
+		case 'undefined':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords8 = (text: string): string | undefined => {
+	switch (text) {
+		case 'break':
+		case 'case':
+		case 'catch':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'debugger':
+		case 'default':
+		case 'delete':
+		case 'do':
+		case 'else':
+		case 'enum':
+		case 'export':
+		case 'extends':
+		case 'false':
+		case 'finally':
+		case 'for':
+		case 'function':
+		case 'if':
+		case 'import':
+		case 'in':
+		case 'instanceof':
+		case 'new':
+		case 'null':
+		case 'return':
+		case 'super':
+		case 'switch':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'var':
+		case 'void':
+		case 'while':
+		case 'with':
+			return 'is a reserved word';
+		case 'this':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords9 = (text: string): string | undefined => {
+	switch (text) {
+		case 'any':
+		case 'boolean':
+		case 'never':
+		case 'number':
+		case 'object':
+		case 'string':
+		case 'symbol':
+		case 'this':
+		case 'unknown':
+		case 'void':
+			return "is this slot's keyword";
+		case 'break':
+		case 'case':
+		case 'catch':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'debugger':
+		case 'default':
+		case 'delete':
+		case 'do':
+		case 'else':
+		case 'enum':
+		case 'export':
+		case 'extends':
+		case 'false':
+		case 'finally':
+		case 'for':
+		case 'function':
+		case 'if':
+		case 'import':
+		case 'in':
+		case 'instanceof':
+		case 'new':
+		case 'null':
+		case 'return':
+		case 'super':
+		case 'switch':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'var':
+		case 'while':
+		case 'with':
+			return 'is a reserved word';
+		default:
+			return undefined;
+	}
+};

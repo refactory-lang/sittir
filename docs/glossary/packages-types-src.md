@@ -22,7 +22,7 @@ Walks a polymorph's sibling leads in the runtime's order and, for the first lead
 
 ### `packages/types/src/full-form.ts::SiblingLeadRefusal`
 
-The compile-time form of `refuseSiblingLead`: a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
+The compile-time form of a loose builder's sibling-lead check (`SlotFunctions.leads`): a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
 
 ### `packages/types/src/full-form.ts::AllOf`
 
@@ -211,6 +211,10 @@ The item type of a slot's read when the slot is a list, else the read itself. A 
 ### `packages/types/src/type-utils.ts::IsExactly`
 
 Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
+
+### `packages/types/src/type-utils.ts::IsKindConstant`
+
+Whether a number's type is a member of a grammar's kind enum and not a plain number. An enum member's text form reads back as a plain literal, which is another type than the member; for a plain literal both are the same. The types ask it to refuse a kind constant where a slot takes a number, because at run time the two are one value.
 
 ### `packages/types/src/engine-api.ts::EngineOptions`
 
@@ -3660,7 +3664,7 @@ The kinds a slot holds only in a narrower form than the kind's own. They are the
 
 ### `packages/types/src/index.ts::ExceptBagsAndArrays`
 
-The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: `_resolveOne` reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
+The bare forms of a slot that holds several kinds, without the configs that have no tag and without the arrays. A bare slot of one of the kinds may hold a single kind, whose config needs no tag there. Reached through the outer slot it has no kind to go to: the slot's function reads a config among several kinds by its tag alone, and throws. An array goes to the slot's default kind alone, so the arrays of the other kinds go too, and those of the default come back through `WidenBareArrays`. Text, numbers and nodes stay, because the resolver places those by what they are.
 
 ### `packages/types/src/index.ts::BareNodesAt`
 
@@ -3673,6 +3677,10 @@ The generated types carry the ids per slot (`__placedIds__`), from the same deri
 ### `packages/types/src/index.ts::HeldPlacedIds`
 
 The placed ids of the slot that a value given bare for a kind goes to. `BareArms` takes them out at a slot of several kinds unless the slot's own placements name them: the coercer places a word by the slot's placement function, which doesn't look into a kind for a word it doesn't list, so typescript's `arrowFunction({ content: kinds.Undefined })` would find no kind to go to.
+
+### `packages/types/src/index.ts::NumberBeside`
+
+`LeafScalarMap` types the numeric leaves with it. A kind id is a number, so a slot that takes any number would also take the id of a kind it doesn't hold and write it as a number. `KindRefusals` reads `Ids` back from the slot's type and refuses exactly those constants. An enum of the caller's own isn't among them, so its members pass as the numbers they are. The brand is optional and no value has it, so a plain number fits.
 
 ### `packages/types/src/index.ts::BareArray`
 

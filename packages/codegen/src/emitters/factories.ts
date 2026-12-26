@@ -21,7 +21,7 @@ import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
-import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
+import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs } from './interior.ts';
 import { numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
@@ -656,22 +656,6 @@ export function kindEnumTextMapExpr(
 	return textMapExpr(kindEnumSpelledEntries(f, nodeMap, kindEntries));
 }
 
-export function kindEnumMemberDiscriminants(
-	f: AssembledNonterminal,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string[] {
-	return kindEnumTextEntries(f, nodeMap, kindEntries).map(({ discriminant }) => discriminant);
-}
-
-export function keywordArmTextMapExpr(
-	f: AssembledNonterminal,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string {
-	return textMapExpr(takenKeywordEntries(f, nodeMap, kindEntries));
-}
-
 export function takenKeywordEntries(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
@@ -745,15 +729,6 @@ export function splicedEnvelopeAdmission(
 	const entry = findKindEntry(kindEntries, envelope.kind);
 	const spec = `[${kindDiscriminantExpr(envelope.kind, nodeMap, kindEntries)}, ${asciiJson(storageNodeOf(envelope).slots[0]!.propertyName)}, ${asciiJson(entry?.parseName ?? envelope.kind)}]`;
 	return `admitSplicedEnvelope<${storedSlotType(f, typeName)}>(${expr}, ${spec}, '${typeName}.${f.propertyName}')`;
-}
-
-export function splicedEnvelopeKindExprs(
-	f: AssembledNonterminal,
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): readonly string[] {
-	const envelope = splicedDisplayOf(f, nodeMap);
-	return envelope === undefined ? [] : [kindDiscriminantExpr(envelope.kind, nodeMap, kindEntries)];
 }
 
 export function splicedEnvelopeTypeExpression(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression | undefined {
@@ -1740,7 +1715,7 @@ function resolveConfigFactorySurface(
 						...valueParam,
 						generic: {
 							typeParams: [{ name: 'N', const: true, constraint: verbatimType(`string | ${numberInputType(singleShape)}`) }],
-							params: [parameterOf(valueParam, admitNodes(`${baseType} | (N & NumericLiteral<N, ${singleShape.base === 'float' ? 'false' : 'true'}>)`))]
+							params: [parameterOf(valueParam, admitNodes(`${baseType} | (${numericLiteralArgument(singleShape)})`))]
 						}
 					};
 		return {
@@ -4158,4 +4133,4 @@ function objectLeafViewOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

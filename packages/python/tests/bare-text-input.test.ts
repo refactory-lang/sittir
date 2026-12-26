@@ -16,7 +16,7 @@ describe('a text leaf slot takes a built node strictly and its text loosely', ()
 	});
 
 	it('throws when no text kind accepts the text', () => {
-		expect(() => py.build.stringContent('')).toThrow(/matches none of \[.*string_fragment/);
+		expect(() => py.build.stringContent('')).toThrow(/^StringContent\.elements: takes .*\bstring_fragment, not ""$/);
 	});
 
 	it.each([['a"b'], ['.*\\.txt$'], ['a\nb'], ['a{b}']])(

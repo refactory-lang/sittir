@@ -484,6 +484,7 @@ export interface LoadedNodeModel {
 	readonly slotAccessors: Record<string, Record<string, string>>;
 	readonly derivedSlots: Record<string, ReadonlySet<string>>;
 	readonly factoryShapes: Record<string, FactoryShape>;
+	readonly coercers: Record<string, string>;
 	readonly factoryFields: Record<string, readonly string[]>;
 	readonly factorySlots: Record<string, Record<string, FactorySlotMeta>>;
 	readonly fieldAliasMap: Record<string, Record<string, string>>;
@@ -547,6 +548,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	slotAccessors: {},
 	derivedSlots: {},
 	factoryShapes: {},
+	coercers: {},
 	factoryFields: {},
 	factorySlots: {},
 	fieldAliasMap: {},
@@ -647,6 +649,18 @@ export async function loadNodeModel(grammar: string): Promise<LoadedNodeModel> {
 	return raw === undefined ? EMPTY_NODE_MODEL : parseNodeModel(raw);
 }
 
+export async function loadCoercers(grammar: string): Promise<Readonly<Record<string, (...args: any[]) => unknown>>> {
+	const module = await requireGrammarModule(grammar, 'factories/coerce.ts');
+	const { coercers } = await loadNodeModel(grammar);
+	return Object.fromEntries(
+		Object.entries(coercers).map(([kind, name]) => {
+			const coercer = module[name];
+			if (typeof coercer !== 'function') throw new Error(`grammar '${grammar}' src/factories/coerce.ts has no export '${name}', the loose builder of '${kind}'`);
+			return [kind, coercer as (...args: any[]) => unknown];
+		})
+	);
+}
+
 export async function loadBoundNameOf(grammar: string): Promise<(name: string) => string> {
 	return invoke('bind', 'boundNameOf', (await loadNodeModel(grammar)).renamedFrom);
 }
@@ -678,6 +692,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const slotAccessors: Record<string, Record<string, string>> = {};
 	const derivedSlots: Record<string, ReadonlySet<string>> = {};
 	const factoryShapes: Record<string, FactoryShape> = {};
+	const coercers: Record<string, string> = {};
 	const factoryFields: Record<string, readonly string[]> = {};
 	const subtypes: Record<string, readonly string[]> = {};
 	const slotRequired: Record<string, Record<string, boolean>> = {};
@@ -743,6 +758,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 			slotStorage[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.storageInfo === undefined ? [] : [[slot.propertyName, slot.storageInfo]])));
 		}
 		if (node.factoryShape !== undefined) factoryShapes[node.kind] = node.factoryShape;
+		if (node.coercer !== undefined) coercers[node.kind] = node.coercer;
 		if (node.factoryFields !== undefined) factoryFields[node.kind] = node.factoryFields;
 		if ('subtypes' in node) subtypes[node.kind] = node.subtypes;
 		if (node.bareAccepts !== undefined) bareAccepts[node.kind] = node.bareAccepts;
@@ -781,6 +797,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		slotAccessors,
 		derivedSlots,
 		factoryShapes,
+		coercers,
 		factoryFields,
 		factorySlots,
 		fieldAliasMap: model.fieldAliasMap,

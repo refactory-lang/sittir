@@ -6637,6 +6637,14 @@ A row's member is named from its model kind (`modelKindOfEntry`, so a renamed ro
 	   `_is_not` ← `"is not"`) is reachable only when steps 1-3 all miss. */
 ```
 
+### `packages/codegen/src/compiler/model/kind-discriminant.ts::aliasIdsOf`
+
+The second id of each kind a parse may report under another id than its own (`parseId`). An id that is some kind's own is left out.
+
+### `packages/codegen/src/compiler/model/kind-discriminant.ts::kindNamesById`
+
+Every kind id with the model's name for it, the second ids included.
+
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::hasCatalogEntry`
 
 ```text
@@ -7928,8 +7936,7 @@ The catalog id of a kind. A kind with no entry or no id fails, naming the site t
  *
  * @remarks
  * Anonymous tokens have no factory binding and are skipped. Unknown kinds
- * (not in the node map) are treated as branch kinds so they go through
- * `_resolveByKind`.
+ * (not in the node map) are treated as branch kinds, which go to a builder.
  *
  * @param expanded - Concrete kind strings (already deduplicated / supertype-expanded).
  * @param nodeMap - The assembled node map.
@@ -7940,7 +7947,7 @@ The catalog id of a kind. A kind with no entry or no id fails, naming the site t
 #### body
 
 ```text
-// Unknown kind — treat as branch so it goes through _resolveByKind
+// Unknown kind — treat as branch so it goes to a builder
 ```
 
 #### body
@@ -8224,7 +8231,7 @@ A list's admitted kinds are its content slot's kinds plus, when that slot holds 
 
 ### `packages/codegen/src/compiler/model/from.ts::slotResolverKinds`
 
-A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `resolveFieldCall` emits the `_resolveOne` call from it, and the overlap tool reads a slot's text candidates from it.
+A slot's resolver kinds: its kind names expanded through supertypes (`expandAndDedupeContentTypes`) and split into leaf, branch and token kinds (`classifyKindsForResolver`). `SlotFunctions` works out a slot's function from it, and the overlap tool reads a slot's text candidates from it.
 
 ### `packages/codegen/src/compiler/model/from.ts::transparentEnvelopeTextLeaves`
 
@@ -8361,7 +8368,7 @@ The display names a node of this kind is shown as besides its own, sorted, undef
  * They agree today, and each is a one-line delegation because of that.
  * The names exist so they can stop agreeing: widening the shared
  * classifier for one consumer used to re-shape the other three silently —
- * narrowing it once emptied `_wrapKindIds` and broke array auto-wrap at
+ * narrowing it once left no kind an array builds and broke array auto-wrap at
  * runtime, and re-broadening it moved named kinds into the child coercer
  * and cost them their dual-surface tolerance. A consumer whose question
  * changes now edits its own predicate.

@@ -16,14 +16,14 @@ describe.each(['object', 'arena'] as const)('a bare array as an item of a loose 
 
 	it('is refused where the list holds no list kind', async () => {
 		using rs = await createEngine(rust, { nodeStorage });
-		expect(() => rs.build.typeParameters(rs.build.typeParameter({ name: 'T' }), ['U'] as never)).toThrow('cannot resolve value');
+		expect(() => rs.build.typeParameters(rs.build.typeParameter({ name: 'T' }), ['U'] as never)).toThrow('TypeParametersElements.items: takes type_parameter, lifetime_parameter, const_parameter, not ["U"]');
 	});
 
 	it('stays one item when it is the only one', async () => {
 		using rs = await createEngine(rust, { nodeStorage });
 		expect(String(rs.build.useList([['b', 'c']]))).toBe('{{b, c}}');
 		expect(String(rs.build.useList(['b', 'c']))).toBe('{b, c}');
-		expect(() => rs.build.arguments([['a', 'b']] as never)).toThrow('cannot resolve value');
+		expect(() => rs.build.arguments([['a', 'b']] as never)).toThrow('ArgumentsElements.items: takes _expression, not ["a","b"]');
 	});
 
 	it('leaves the list out when it is empty and an item is needed', async () => {

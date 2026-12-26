@@ -8,6 +8,7 @@ import type {
 	ListItems,
 	NonEmptyArgs,
 	TwoOrMoreArgs,
+	NumberBeside,
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig
@@ -2046,10 +2047,12 @@ export function objectGroupName$view(literal: Held, holder: Held): T.GroupName.B
 	return node as unknown as T.GroupName.Bound;
 }
 
-export function buildDecimalDigits<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
+export function buildDecimalDigits<const N extends string | NumberBeside<TSKindId> | bigint>(
+	text: N & NumericLiteral<N, true, TSKindId>
 ): LeafLiteral<T.DecimalDigits.Bound['$type']>;
-export function buildDecimalDigits(text: string | number | bigint): LeafLiteral<T.DecimalDigits.Bound['$type']> {
+export function buildDecimalDigits(
+	text: string | NumberBeside<TSKindId> | bigint
+): LeafLiteral<T.DecimalDigits.Bound['$type']> {
 	text = numberText(10, '', text);
 	if (typeof text !== 'string') throw new Error(`decimal_digits: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`decimal_digits: text must be non-empty`);

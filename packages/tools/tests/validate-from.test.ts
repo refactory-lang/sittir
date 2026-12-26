@@ -41,19 +41,19 @@ describe('validateFrom — module load failure sentinel', () => {
 	}, 60000);
 });
 
-describe('validateFrom — a coercion module without its map', () => {
-	it('reports the run failed when factories/coerce.ts exports no _fromMap', async () => {
+describe('validateFrom — a loose module without a builder the node model names', () => {
+	it('reports the run failed, naming the missing export', async () => {
 		const path = grammarModulePath('regex', 'factories/coerce.ts');
 		if (path === undefined) throw new Error('regex has no factories/coerce.ts');
 		vi.doMock(path, async (importOriginal) => {
-			return { ...(await importOriginal<Record<string, unknown>>()), _fromMap: undefined };
+			return { ...(await importOriginal<Record<string, unknown>>()), coerceToTerm: undefined };
 		});
 		vi.resetModules();
 		try {
 			const result = await (await loadValidateFrom())('regex');
 			expect(result.fail).toBe(1);
 			expect(result.errors[0]).toMatchObject({ kind: '(from-module-load)', severity: 'error' });
-			expect(result.errors[0]!.message).toContain("no export '_fromMap'");
+			expect(result.errors[0]!.message).toContain("no export 'coerceToTerm', the loose builder of 'term'");
 		} finally {
 			vi.doUnmock(path);
 			vi.resetModules();

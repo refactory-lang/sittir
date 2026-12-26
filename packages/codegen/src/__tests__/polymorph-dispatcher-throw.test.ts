@@ -30,14 +30,8 @@ beforeAll(async () => {
 describe('generated from() resolver — silent-failure gaps', () => {
 	it('throws a clear error when a slot receives an unresolvable object (Gap B)', () => {
 		expect(() => assignment({ name: { totally: 'garbage' }, content: { also: 'garbage' } })).toThrow(
-			/cannot resolve value/
+			'AssignmentUntyped.name: takes pattern, bare_tuple_pattern, not {"totally":"garbage"}'
 		);
-	});
-
-	it('names the expected kind(s) tried in the Gap B error message', () => {
-		// `name` resolves through _K3/_K4 — "identifier" is always one of the
-		// tried leaf candidates for python's LeftHandSide.
-		expect(() => assignment({ name: { totally: 'garbage' } })).toThrow(/identifier/);
 	});
 
 	it('embeds the offending value in the Gap B error message', () => {

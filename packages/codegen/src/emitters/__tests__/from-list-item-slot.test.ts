@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
-import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
+import { looseModule, type LooseModule } from '../../__tests__/helpers/loose-module.ts';
 import { AssembledList, canonicalSeparatedListField, storageNodeOf, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 
 const grammarOf = (item: string): { extras: string; supertypes: string; rules: string } => ({
@@ -23,61 +23,64 @@ const grammarOf = (item: string): { extras: string; supertypes: string; rules: s
 	].join(', ')
 });
 
-const emittedFor = async (item: string, stamp: (slot: AssembledNonterminal) => void = () => {}): Promise<string> => {
-	const raw = await evaluateTempGrammar(grammarOf(item), '');
+const looseOf = async (item: string, { word, stamp = () => {} }: { readonly word?: string; readonly stamp?: (slot: AssembledNonterminal) => void } = {}): Promise<LooseModule> => {
+	const raw = await evaluateTempGrammar({ ...grammarOf(item), ...(word === undefined ? {} : { word }) }, '');
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const list = storageNodeOf(nodeMap.nodes.get('items')!);
 	if (!(list instanceof AssembledList)) throw new Error(`items assembles as ${list.modelType}, not as a list`);
 	stamp(canonicalSeparatedListField(list));
-	return emitFrom({ grammar: 'demo', nodeMap, generatedIdTables });
+	return looseModule({ grammar: 'demo', nodeMap, generatedIdTables });
 };
-
-const callIn = (emitted: string, builder: string, resolver: string): string => {
-	const start = emitted.indexOf(`export function ${builder}(`);
-	const at = emitted.indexOf(resolver, start);
-	if (start < 0 || at < 0) throw new Error(`the fixture emits no ${resolver} in ${builder}`);
-	return emitted.slice(at, emitted.indexOf('\n', at));
-};
-
-const itemResolverOf = async (item: string, stamp?: (slot: AssembledNonterminal) => void): Promise<string> => callIn(await emittedFor(item, stamp), 'coerceToItems', '_resolveMany<');
 
 const DEFAULT_GROUP = '{ ...$.group, annotations: { default: true } }';
+const word = (text: string) => ({ builder: 'buildWord', args: [text] });
+const groupOf = (...items: readonly unknown[]) => ({ builder: 'buildGroup', args: [{ builder: 'buildItems', args: [{}, ...items] }] });
 
-describe('a loose list item resolves as a value of the list slot', () => {
-	it('a bare array builds the list kind the grammar names the default', async () => {
-		expect(await itemResolverOf(`choice($.word, ${DEFAULT_GROUP}, $.bag)`)).toMatch(/\(els, _K\d+, _K\d+, "group"[,)]/);
+describe('an array given as one item of a list', () => {
+	it('builds the list kind the grammar names the default', async () => {
+		const { loose } = await looseOf(`choice($.word, ${DEFAULT_GROUP}, $.bag)`);
+		expect(loose.coerceToItems!('a', ['b', 'c'])).toMatchObject({ builder: 'buildItems', args: [{}, word('a'), groupOf(word('b'), word('c'))] });
 	}, 120_000);
 
-	it('a bare array builds no list kind the grammar does not name the default, not even the only one', async () => {
-		expect(await itemResolverOf('choice($.word, $.group)')).toMatch(/\(els, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?(?:, "group")?\)/);
-		expect(await itemResolverOf('choice($.word, $.group, $.bag)')).toMatch(/\(els, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?\)/);
-		expect(await itemResolverOf('choice($.word, $._grouped)')).toMatch(/\(els, _K\d+, \w+(?:, undefined)*(?:, RawBuilders\.place\w+)?\)/);
+	it('builds the only compound kind of the slot, whether or not it is named the default', async () => {
+		const { loose } = await looseOf('choice($.word, $.group)');
+		expect(loose.coerceToItems!('a', ['b'])).toMatchObject({ args: [{}, word('a'), groupOf(word('b'))] });
 	}, 120_000);
 
-	it('a list whose items are words or a fixed token reads the token by its text and any other text as a word', async () => {
-		const emitted = await emittedFor("choice($.word, '_', $.group)");
-		const items = emitted.slice(emitted.indexOf('export function coerceToItems('), emitted.indexOf('\n}', emitted.indexOf('export function coerceToItems(')));
-		expect(items).toMatch(/_keywordOf\(_e, \[\["_", TSKindId\.Underscore\] as const\]\) \?\? .*_resolveOne<T\.Word \| /);
-	}, 120_000);
+	it('is refused where several compound kinds stand and none is the default', async () => {
+		for (const item of ['choice($.word, $.group, $.bag)', 'choice($.word, $._grouped)']) {
+			const { loose } = await looseOf(item);
+			expect(() => loose.coerceToItems!('a', ['b', 'c']), item).toThrow(/Items\.items: takes /);
+		}
+	}, 240_000);
 
-	it('a bare array builds nothing where the slot admits no list kind', async () => {
-		expect(await itemResolverOf('choice($.word, $.pair)')).toMatch(/\(els, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?\)/);
-	}, 120_000);
-
-	it('a word is checked against the words the slot refuses, and the refusal names the slot', async () => {
-		const call = await itemResolverOf('choice($.word, $.pair)', (slot) => void (slot.reservedWords = ['if']));
-		expect(call).toMatch(/\(els, _K\d+, _K\d+, undefined, _S\d+, "Items\.items"\)/);
+	it('is refused where no kind of the slot takes a list', async () => {
+		const { loose } = await looseOf('choice($.word, $.pair)');
+		expect(() => loose.coerceToItems!('a', ['b', 'c'])).toThrow(/Items\.items: takes /);
 	}, 120_000);
 });
 
-describe('a compound slot that ends a wrapper chain', () => {
-	const contentResolverOf = async (item: string): Promise<string> => callIn(await emittedFor(item), 'resolveBox_content', '_resolveOne<');
-
-	it('a bare array builds the list kind the grammar names the default', async () => {
-		expect(await contentResolverOf(`choice($.word, ${DEFAULT_GROUP})`)).toMatch(/\(value, _K\d+, _K\d+, "group"[,)]/);
+describe('a text given as one item of a list', () => {
+	it('is a fixed token where it spells one, and a word otherwise', async () => {
+		const { loose, kinds } = await looseOf("choice($.word, '_', $.group)");
+		expect(loose.coerceToItems!('_', 'a')).toMatchObject({ args: [{}, kinds.Underscore, word('a')] });
 	}, 120_000);
 
-	it('a bare array builds no list kind the grammar does not name the default', async () => {
-		expect(await contentResolverOf('choice($.word, $.group)')).toMatch(/\(value, _K\d+, _K\d+(?:, undefined)*(?:, RawBuilders\.place\w+)?(?:, "group")?\)/);
+	it('is checked against the words the slot refuses, and the refusal names the slot', async () => {
+		const { loose } = await looseOf('choice($.word, $.pair)', { word: 'word', stamp: (slot) => void (slot.reservedWords = ['if']) });
+		expect(loose.coerceToItems!('a')).toMatchObject({ args: [{}, word('a')] });
+		expect(() => loose.coerceToItems!('if')).toThrow(/Items\.items: 'if' is a reserved word/);
+	}, 120_000);
+});
+
+describe('an array given for a compound slot that ends a wrapper chain', () => {
+	it('builds the list kind the grammar names the default', async () => {
+		const { loose } = await looseOf(`choice($.word, ${DEFAULT_GROUP})`);
+		expect(loose.coerceToBox!(['a', 'b'])).toMatchObject({ builder: 'buildBox', args: [groupOf(word('a'), word('b'))] });
+	}, 120_000);
+
+	it('is refused where several compound kinds stand and none is the default', async () => {
+		const { loose } = await looseOf('choice($.word, $.group, $.bag)');
+		expect(() => loose.coerceToBox!(['a', 'b'])).toThrow(/Box\.content: takes /);
 	}, 120_000);
 });

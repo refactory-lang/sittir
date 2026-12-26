@@ -33,7 +33,7 @@ describe.each(engines)("an item's own config among a list's items ($nodeStorage 
 
 	it('asks for a tag when its keys are not those of the kind', () => {
 		// @ts-expect-error a string's config is not an export specifier's
-		expect(() => build.exportSpecifiers({ content: 'a' })).toThrow(/a bag in this list needs a \$type tag naming one of \[export_specifier, string_double, string_single\]/);
+		expect(() => build.exportSpecifiers({ content: 'a' })).toThrow('ExportSpecifiers.items: takes a $type tag, or a config with the key name, not {"content":"a"}');
 		expect(String(build.exportSpecifiers({ $type: kinds.ExportSpecifier, name: 'a' }))).toBe('a');
 	});
 });
@@ -79,7 +79,7 @@ describe.each(engines)('an array where one of several forms goes ($nodeStorage s
 
 	it('is refused where a class takes what it extends or what it implements', () => {
 		// @ts-expect-error the array says neither
-		expect(() => build.classDeclaration({ name: 'A', heritage: ['B'], body: [] })).toThrow('cannot resolve value');
+		expect(() => build.classDeclaration({ name: 'A', heritage: ['B'], body: [] })).toThrow('ClassHeritage.content: takes class_heritage_extends_clause, implements_clause, not ["B"]');
 		expect(String(build.classDeclaration({ name: 'A', heritage: build.implementsClause('B'), body: [] }))).toContain('class A implements B');
 	});
 
