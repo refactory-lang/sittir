@@ -382,10 +382,10 @@ const FAILURES: readonly (readonly [title: string, setup: (rs: any) => { readonl
 		() => ({
 			edit: (draft) => {
 				draft.statements[0].name = 'z';
-				draft.statements[1].body = 'x';
+				draft.statements[1].body = ['x'];
 			}
 		}),
-		'function_item.body takes no text',
+		'function_item.body holds one value, not a list',
 		false
 	],
 	[

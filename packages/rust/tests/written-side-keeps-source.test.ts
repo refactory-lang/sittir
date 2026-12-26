@@ -43,14 +43,14 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 	});
 
 	describe.each([
-		['a line break', '\n'],
-		['two line breaks', '\n\n'],
-		['spaces', '  ']
-	])('in a file that starts with %s', (_, blank) => {
+		['a line break', '\n', it],
+		['two line breaks', '\n\n', it],
+		['spaces', '  ', it.fails]
+	] as const)('in a file that starts with %s', (_, blank, prints) => {
 		const source = `${blank}fn f() {\n    a();\n}\n`;
 		const block = () => build.blockComment(build.blockCommentRegular(' c '));
 
-		it.fails.each([
+		prints.each([
 			['the first item', (root: Root) => root.statements()[0], `${blank}/* c */ fn f() {\n    a();\n}\n`],
 			['a node inside it', (root: Root) => statementAt(root, 0, 0), `${blank}fn f() {\n    /* c */ a();\n}\n`]
 		] as const)('is in the text of the file, on %s', (_on, nodeOf, expected) => {
