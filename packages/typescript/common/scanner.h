@@ -29,6 +29,14 @@
  * 4. rejects-valid-syntax, a NUL character in a template's text (a
  *    template_string): upstream ends the text at any character 0. Here only
  *    the end of the file does.
+ *
+ * 5. rejects-valid-syntax, `type T = {\n<A>(): A\n<B>(): B\n}` (an
+ *    object_type), and misreads-valid-syntax, `type T = {\nm\n(): A\n}` (a
+ *    method_signature): upstream never inserts a semicolon before a `<` on the
+ *    next line, and always does before a `(` in a type. The grammar places the
+ *    never-emitted external `_after_member_name` where a member may end after
+ *    its name; only there do `<` and `(` continue the member. Elsewhere in a
+ *    type both start the next one.
  */
 #include "tree_sitter/parser.h"
 
@@ -60,6 +68,8 @@ enum TokenType {
     AFTER_LET,
     // The separator after an object type's last member, before its `}`.
     TYPE_MEMBER_AUTOMATIC_SEMICOLON,
+    // Never emitted: valid only where the parser has just read a member's name.
+    AFTER_MEMBER_NAME,
 };
 
 static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
@@ -277,7 +287,6 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         case '*':
         case '%':
         case '>':
-        case '<':
         case '=':
         case '?':
         case '^':
@@ -293,10 +302,16 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             }
             break;
 
-            // Don't insert a semicolon before a '[' or '(', unless we're parsing
+            // Don't insert a semicolon before a '[', '(' or '<', unless we're parsing
             // a type. Detect whether we're parsing a type or an expression using
-            // the validity of a binary operator token.
+            // the validity of a binary operator token. After a member's name, '('
+            // and '<' start the signature of a method of that name.
         case '(':
+        case '<':
+            if (valid_symbols[AFTER_MEMBER_NAME]) {
+                return false;
+            }
+            // fall through
         case '[':
             if (valid_symbols[LOGICAL_OR]) {
                 return false;

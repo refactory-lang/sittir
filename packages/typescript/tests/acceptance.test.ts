@@ -230,3 +230,22 @@ describe('members of an object type and an interface body', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('members on their own lines', () => {
+	it.each([
+		['type arguments after a line break in a member', 'type T = {\n  x: Array\n  <number>\n};\n'],
+		['type arguments after a line break in a type alias', 'type A = Array\n<number>;\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['generic call signatures', 'interface I {\n  <T>(x: T): T\n  <U>(y: U): U\n}\n'],
+		['generic call signature after a property', 'type T = {\n  x: number\n  <B>(y: B): B\n};\n'],
+		['generic call signature after a construct signature', 'type T = {\n  new (): Date\n  <B>(y: B): B\n};\n'],
+		['method whose parameters start a line', 'class C {\n  m\n  (x: number) {}\n}\n'],
+		['comparison across lines', 'x = a\n<b;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

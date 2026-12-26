@@ -713,7 +713,6 @@
 			"declaration.member.property.protected",
 			"declaration.member.property.public",
 			"declaration.member.property.signature.abstract",
-			"declaration.member.signature.construct",
 			"declaration.variable.pattern",
 			"element.spread",
 			"expression.assignment.compound.and",

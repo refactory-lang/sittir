@@ -11,6 +11,7 @@ import type {
 	NonNullExpression,
 	RequiredParameter,
 	OptionalParameter,
+	TypeAnnotation,
 	TupleParameter,
 	OptionalTupleParameter,
 	OptionalType,
@@ -57,6 +58,8 @@ export type UnionTypeMember = IntersectionType | PrimaryType | ReadonlyType | In
 
 export type IntersectionTypeMember = PrimaryType | ReadonlyType | InferType;
 
+export type MemberTypeAnnotation = TypeAnnotation;
+
 export type ForBindingName = Identifier | ObjectPattern | ArrayPattern;
 
 export namespace ModuleExportName {
@@ -89,6 +92,10 @@ export namespace UnionTypeMember {
 
 export namespace IntersectionTypeMember {
 	export type Kind = '_intersection_type_member';
+}
+
+export namespace MemberTypeAnnotation {
+	export type Kind = '_member_type_annotation';
 }
 
 export namespace ForBindingName {

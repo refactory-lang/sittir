@@ -1064,3 +1064,136 @@ class C extends D<`${-1}`> {}
                         (number_decimal)))))))))))
     (class_body)
     (automatic_semicolon)))
+
+================================================================================
+Type members on their own lines
+================================================================================
+
+interface I {
+  <T>(x: T): T
+  <U>(y: U): U
+}
+type T = {
+  x: number
+  <B>(y: B): B
+};
+type T = {
+  new (): Date
+  <B>(y: B): B
+};
+class C {
+  m
+  (x: number) {}
+}
+x = a
+<b;
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon)
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (type_alias_declaration
+    (identifier)
+    (object_type
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (type_alias_declaration
+    (identifier)
+    (object_type
+      (object_type_content
+        (construct_signature
+          (formal_parameters)
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon)
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type)))))
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (identifier)))))

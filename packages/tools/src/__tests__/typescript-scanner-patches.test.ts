@@ -72,3 +72,29 @@ describe('a NUL character is template text like any other', () => {
 		expect(read(ours, text).hasError).toBe(true);
 	});
 });
+
+describe('a line break in a type ends a member, except after its name', () => {
+	it.each([
+		['type T = {\n  <A>(x: A): A\n  <B>(y: B): B\n};', '(call_signature'],
+		['type T = {\n  x: A\n  <B>(y: B): B\n};', '(property_signature'],
+		['type T = {\n  x: A\n  (y: B): B\n};', '(property_signature']
+	])('starts a member at the `<` or `(` of %j', (text, first) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain(first);
+		expect(branch.tree).toContain('(call_signature');
+	});
+
+	it.each(['type T = {\n  m\n  (x: A): B\n};', 'type T = {\n  m\n  <B>(x: B): B\n};', 'type T = {\n  m?\n  (x: A): B\n};'])('reads %j as one method signature', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(method_signature');
+		expect(branch.tree).not.toContain('(call_signature');
+	});
+
+	it.each(['x = a\n<b;', 'x = a\n<b>(c);', 'x = a\n(b);'])('leaves the expression of %j as upstream reads it', (text) => {
+		expect(read(upstream, text).hasError).toBe(false);
+		expect(read(ours, text).hasError).toBe(false);
+		expect(read(ours, text).tree.match(/\(expression_statement/g)).toHaveLength(1);
+	});
+});

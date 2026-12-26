@@ -238,6 +238,8 @@ const EXPORTED_DEFAULT_DECLARATION_WITNESSES = [
 	exportedDefault('export default import A = B;\n', 'import_alias'),
 	exportedDefault('export default declare const y: number;\n', 'ambient_declaration')
 ] as const;
+const typeAfterMemberName = ($: Readonly<Record<string, SymbolRule<string>>>) => ({ 'type:': optional($._member_type_annotation) });
+
 const singleStatement = ($: Readonly<Record<string, SymbolRule<string>>>, name: string, ...refused: ReturnType<typeof match>[]) =>
 	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
 const LET_LINE_BREAK_WITNESSES = [{ text: 'let\nx = 1;\n', form: ['let', { symbol: 'variable_declarator' }], kind: 'lexical_declaration', read: 'expression_statement' }] as const;
@@ -303,6 +305,17 @@ const EXPORT_MEMBER_WITNESSES = [
 	{ text: 'type T = { export const x = 1 };\n', form: ['{', { symbol: 'export_statement' }, '}'], kind: 'object_type', production: TYPE_MEMBER },
 	{ text: 'type T = { export * from "m"; };\n', form: ['{', { symbol: 'export_statement' }, '}'], kind: 'object_type', production: TYPE_MEMBER },
 	{ text: 'type T = { export default 1; };\n', form: ['{', { symbol: 'export_statement' }, '}'], kind: 'object_type', production: TYPE_MEMBER }
+] as const;
+const MEMBER_LINE_BREAK_WITNESSES = [
+	{ text: 'type T = {\n  <A>(x: A): A\n  <B>(y: B): B\n};\n', form: ['{', { symbol: 'call_signature' }, '\n', { symbol: 'call_signature' }, '}'], kind: 'object_type' },
+	{ text: 'type T = {\n  x: A\n  <B>(y: B): B\n};\n', form: ['{', { symbol: 'property_signature' }, '\n', { symbol: 'call_signature' }, '}'], kind: 'object_type' }
+] as const;
+const SIGNATURE_LINE_BREAK_WITNESSES = [
+	{ text: 'type T = {\n  m\n  (x: A): B\n};\n', form: [{ symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'type_annotation' }], kind: 'method_signature', read: 'property_signature' },
+	{ text: 'type T = {\n  new\n  (x: A): B\n};\n', form: ['new', { symbol: 'formal_parameters' }, { symbol: 'type_annotation' }], kind: 'construct_signature', read: 'property_signature' }
+] as const;
+const METHOD_LINE_BREAK_WITNESSES = [
+	{ text: 'class C {\n  m\n  (x) {}\n}\n', form: [{ symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }], kind: 'method_definition' }
 ] as const;
 const FLOW_EXACT_OBJECT_TYPE = "TypeScript ObjectType: an object type and an interface body stand between `{` and `}`; `{| … |}` is Flow's exact object type (tsc TS1131)";
 const FLOW_EXACT_OBJECT_TYPE_WITNESSES = [
@@ -527,7 +540,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
 	layout: { newline: 'lists' },
-	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon]),
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel')]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -1281,7 +1294,7 @@ export default grammar(enrich(base), wire({
 		),
 		public_field_definition: reauthored(
 			[
-				['rejects-valid-syntax', PUBLIC_FIELD_DEFINITION_ACCEPTED],
+				['rejects-valid-syntax', [...PUBLIC_FIELD_DEFINITION_ACCEPTED, ...METHOD_LINE_BREAK_WITNESSES]],
 				['ruled-narrowing', PUBLIC_FIELD_DEFINITION_NARROWED]
 			],
 			($, original) =>
@@ -1292,7 +1305,7 @@ export default grammar(enrich(base), wire({
 						'plain',
 						edit(
 							original,
-							{ '1/0/0/1/0': field('accessibility_modifier'), '1/0/1/0': field('accessibility_modifier'), '2/0/1/0': field('override') },
+							{ '1/0/0/1/0': field('accessibility_modifier'), '1/0/1/0': field('accessibility_modifier'), '2/0/1/0': field('override'), ...typeAfterMemberName($) },
 							{
 								2: (_$: unknown, member: ChoiceRule) => {
 									const [staticArm, abstractArm, readonlyFirst] = member.members as [SeqRule, SeqRule, GrammarRule, ...GrammarRule[]];
@@ -1449,9 +1462,15 @@ export default grammar(enrich(base), wire({
 				)
 		),
 
-		object_type: reauthored('accepts-invalid-syntax', [...EXPORT_MEMBER_WITNESSES, ...FLOW_EXACT_OBJECT_TYPE_WITNESSES], ($) =>
-			seq('{', field('members', optional($.object_type_content)), '}')
+		object_type: reauthored(
+			[
+				['accepts-invalid-syntax', [...EXPORT_MEMBER_WITNESSES, ...FLOW_EXACT_OBJECT_TYPE_WITNESSES]],
+				['rejects-valid-syntax', MEMBER_LINE_BREAK_WITNESSES]
+			],
+			($) => seq('{', field('members', optional($.object_type_content)), '}')
 		),
+		property_signature: reauthored('misreads-valid-syntax', SIGNATURE_LINE_BREAK_WITNESSES, ($, original) => edit(original, typeAfterMemberName($))),
+		_member_type_annotation: vocabulary(($) => choice($.type_annotation, $._after_member_name)),
 
 		_for_header: reauthored('accepts-invalid-syntax', FOR_BINDING_INITIALIZER_WITNESSES, ($, original) =>
 			edit(original, { 1: choice(original.members[1].members[0], field('left', $.for_declaration)) })
