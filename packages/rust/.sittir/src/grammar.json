@@ -5844,8 +5844,15 @@
                       "value": "<"
                     },
                     {
-                      "type": "STRING",
-                      "value": "<="
+                      "type": "TOKEN",
+                      "content": {
+                        "type": "PREC",
+                        "value": 1,
+                        "content": {
+                          "type": "STRING",
+                          "value": "<="
+                        }
+                      }
                     },
                     {
                       "type": "STRING",
@@ -11372,8 +11379,15 @@
           }
         },
         {
-          "type": "STRING",
-          "value": "<=",
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "STRING",
+              "value": "<="
+            }
+          },
           "annotations": {
             "variantOf": "_token_tree_punctuation",
             "definedBy": "enrich"

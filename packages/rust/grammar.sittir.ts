@@ -497,6 +497,10 @@ const YIELD_OPERAND_MISREAD = [
 	{ text: 'fn f() { yield a += b; }\n', form: [{ symbol: 'identifier' }, '+=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'a += b' }
 ] as const;
 
+const CAST_COMPARISON_WITNESSES = [{ text: 'fn f() { a as T <= b; }\n', form: [{ symbol: 'type_cast_expression' }, '<=', { symbol: 'identifier' }], kind: 'binary_expression' }] as const;
+
+const atMost = () => token(prec(1, '<='));
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -1322,7 +1326,7 @@ export default grammar(enrich(base), wire({
 				'>',
 				'<',
 				'>=',
-				'<=',
+				atMost(),
 				'@',
 				'_',
 				'.',
@@ -1411,6 +1415,9 @@ export default grammar(enrich(base), wire({
 		),
 		label_block_expression: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
 
+		// The `<` that opens type arguments outranks a longer token, so `<=`
+		// after a type needs the same rank to be read whole.
+		binary_expression: reauthored('rejects-valid-syntax', CAST_COMPARISON_WITNESSES, ($, original) => edit(original, { '5/operator:/3': atMost() })),
 		// An assignment groups to the right, and what `return` and `yield` give
 		// back takes one whole.
 		assignment_expression: reauthored('misreads-valid-syntax', ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),

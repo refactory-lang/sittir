@@ -192288,5 +192288,3328 @@
     "sourceIn": "_ => yield,",
     "wrappedOffset": 28,
     "wrappedText": "fn _f() { let _ = match x { _ => yield, }; }"
+  },
+  {
+    "expectedOutput": "\nfn f() {\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}\n\nfn f() {\n    a as T <= b;\n}\n\nfn f() {\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}\n\nfn f() {\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$text": "T",
+                        "$type": 1
+                      }
+                    },
+                    "_operator": 85,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$type": 263,
+                        "_name": {
+                          "$text": "T",
+                          "$type": 1
+                        },
+                        "_qualifier": {
+                          "$text": "m",
+                          "$type": 1
+                        }
+                      }
+                    },
+                    "_operator": 85,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$type": 246,
+                        "_type": {
+                          "$text": "Foo",
+                          "$type": 1
+                        },
+                        "_type_arguments": {
+                          "$type": 250,
+                          "_elements": {
+                            "$type": 351,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$type": 435,
+                                "_content": 61
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "_operator": 85,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": 72
+                    },
+                    "_operator": 85,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$text": "T",
+                        "$type": 1
+                      }
+                    },
+                    "_operator": 85,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$text": "T",
+                        "$type": 1
+                      }
+                    },
+                    "_operator": 86,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$text": "T",
+                        "$type": 1
+                      }
+                    },
+                    "_operator": 49,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$text": "T",
+                        "$type": 1
+                      }
+                    },
+                    "_operator": 83,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$type": 273,
+                      "_expression": {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      "_type": {
+                        "$text": "T",
+                        "$type": 1
+                      }
+                    },
+                    "_operator": 84,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$text": "a",
+                      "$type": 1
+                    },
+                    "_operator": 85,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 270,
+                    "_left": {
+                      "$text": "a",
+                      "$type": 1
+                    },
+                    "_operator": 48,
+                    "_right": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": {
+                  "$text": "x",
+                  "$type": 1
+                },
+                "_type": {
+                  "$type": 246,
+                  "_type": {
+                    "$text": "A",
+                    "$type": 1
+                  },
+                  "_type_arguments": {
+                    "$type": 250,
+                    "_elements": {
+                      "$type": 351,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$type": 435,
+                          "_content": {
+                            "$text": "B",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "_value": {
+                  "$text": "c",
+                  "$type": 1
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (qualified_identifier qualifier: (identifier) name: (identifier))) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type)))))) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (primitive_type)) right: (identifier)))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))) statements: (let_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) value: (identifier)))))",
+    "expectedSourceOut": "\nfn f() {\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}\n\nfn f() {\n    a as T <= b;\n}\n\nfn f() {\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}\n\nfn f() {\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}\n",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "source_file",
+    "sourceIn": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nfn f() {\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}\n\nfn f() {\n    a as T <= b;\n}\n\nfn f() {\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}\n\nfn f() {\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}\n"
+  },
+  {
+    "expectedOutput": "fn f() {\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
+                "_operator": 85,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$type": 263,
+                    "_name": {
+                      "$text": "T",
+                      "$type": 1
+                    },
+                    "_qualifier": {
+                      "$text": "m",
+                      "$type": 1
+                    }
+                  }
+                },
+                "_operator": 85,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$type": 246,
+                    "_type": {
+                      "$text": "Foo",
+                      "$type": 1
+                    },
+                    "_type_arguments": {
+                      "$type": 250,
+                      "_elements": {
+                        "$type": 351,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$type": 435,
+                            "_content": 61
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "_operator": 85,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": 72
+                },
+                "_operator": 85,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (qualified_identifier qualifier: (identifier) name: (identifier))) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type)))))) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (primitive_type)) right: (identifier))))))",
+    "expectedSourceOut": "fn f() {\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}"
+  },
+  {
+    "expectedOutput": "fn f() {\n    a as T <= b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
+                "_operator": 85,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))))",
+    "expectedSourceOut": "fn f() {\n    a as T <= b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { a as T<=b; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    a as T <= b;\n}"
+  },
+  {
+    "expectedOutput": "fn f() {\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
+                "_operator": 86,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
+                "_operator": 49,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
+                "_operator": 83,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$type": 273,
+                  "_expression": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
+                "_operator": 84,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))))",
+    "expectedSourceOut": "fn f() {\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}"
+  },
+  {
+    "expectedOutput": "fn f() {\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_operator": 85,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 270,
+                "_left": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_operator": 48,
+                "_right": {
+                  "$text": "b",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 225,
+            "_mutable": false,
+            "_name": {
+              "$text": "x",
+              "$type": 1
+            },
+            "_type": {
+              "$type": 246,
+              "_type": {
+                "$text": "A",
+                "$type": 1
+              },
+              "_type_arguments": {
+                "$type": 250,
+                "_elements": {
+                  "$type": 351,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 435,
+                      "_content": {
+                        "$text": "B",
+                        "$type": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "_value": {
+              "$text": "c",
+              "$type": 1
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))) statements: (let_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) value: (identifier))))",
+    "expectedSourceOut": "fn f() {\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "function_item",
+    "sourceIn": "fn f() { a <= b; a < b; let x: A<B>= c; }",
+    "wrappedOffset": 0,
+    "wrappedText": "fn f() {\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "rust",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 5,
+    "wrappedText": "fn _f() {}"
+  },
+  {
+    "expectedOutput": "{\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
+              "_operator": 85,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$type": 263,
+                  "_name": {
+                    "$text": "T",
+                    "$type": 1
+                  },
+                  "_qualifier": {
+                    "$text": "m",
+                    "$type": 1
+                  }
+                }
+              },
+              "_operator": 85,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$type": 246,
+                  "_type": {
+                    "$text": "Foo",
+                    "$type": 1
+                  },
+                  "_type_arguments": {
+                    "$type": 250,
+                    "_elements": {
+                      "$type": 351,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$type": 435,
+                          "_content": 61
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "_operator": 85,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": 72
+              },
+              "_operator": 85,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (qualified_identifier qualifier: (identifier) name: (identifier))) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type)))))) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (primitive_type)) right: (identifier)))))",
+    "expectedSourceOut": "{\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    a as T <= b;\n    a as m::T <= b;\n    a as Foo<u8> <= b;\n    a as usize <= b;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    a as T <= b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
+              "_operator": 85,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))))",
+    "expectedSourceOut": "{\n    a as T <= b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ a as T<=b; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    a as T <= b;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
+              "_operator": 86,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
+              "_operator": 49,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
+              "_operator": 83,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$type": 273,
+                "_expression": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
+              "_operator": 84,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))))",
+    "expectedSourceOut": "{\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ a as T >= b; a as T > b; a as T == b; a as T != b; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    a as T >= b;\n    a as T > b;\n    a as T == b;\n    a as T != b;\n}; }"
+  },
+  {
+    "expectedOutput": "{\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_operator": 85,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 270,
+              "_left": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_operator": 48,
+              "_right": {
+                "$text": "b",
+                "$type": 1
+              }
+            }
+          }
+        },
+        {
+          "$type": 225,
+          "_mutable": false,
+          "_name": {
+            "$text": "x",
+            "$type": 1
+          },
+          "_type": {
+            "$type": 246,
+            "_type": {
+              "$text": "A",
+              "$type": 1
+            },
+            "_type_arguments": {
+              "$type": 250,
+              "_elements": {
+                "$type": 351,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 435,
+                    "_content": {
+                      "$text": "B",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "_value": {
+            "$text": "c",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))) statements: (let_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) value: (identifier)))",
+    "expectedSourceOut": "{\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{ a <= b; a < b; let x: A<B>= c; }",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = {\n    a <= b;\n    a < b;\n    let x: A<B> = c;\n}; }"
+  },
+  {
+    "expectedOutput": "a as T <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
+          "_operator": 85,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))",
+    "expectedSourceOut": "a as T <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as T <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T <= b;\n"
+  },
+  {
+    "expectedOutput": "a as m::T <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$type": 263,
+              "_name": {
+                "$text": "T",
+                "$type": 1
+              },
+              "_qualifier": {
+                "$text": "m",
+                "$type": 1
+              }
+            }
+          },
+          "_operator": 85,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (qualified_identifier qualifier: (identifier) name: (identifier))) right: (identifier))))",
+    "expectedSourceOut": "a as m::T <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as m::T <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as m::T <= b;\n"
+  },
+  {
+    "expectedOutput": "a as Foo<u8> <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$type": 246,
+              "_type": {
+                "$text": "Foo",
+                "$type": 1
+              },
+              "_type_arguments": {
+                "$type": 250,
+                "_elements": {
+                  "$type": 351,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 435,
+                      "_content": 61
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "_operator": 85,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type)))))) right: (identifier))))",
+    "expectedSourceOut": "a as Foo<u8> <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as Foo<u8> <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as Foo<u8> <= b;\n"
+  },
+  {
+    "expectedOutput": "a as usize <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": 72
+          },
+          "_operator": 85,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (primitive_type)) right: (identifier))))",
+    "expectedSourceOut": "a as usize <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as usize <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as usize <= b;\n"
+  },
+  {
+    "expectedOutput": "a as T <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
+          "_operator": 85,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))",
+    "expectedSourceOut": "a as T <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as T<=b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T <= b;\n"
+  },
+  {
+    "expectedOutput": "a as T >= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
+          "_operator": 86,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))",
+    "expectedSourceOut": "a as T >= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as T >= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T >= b;\n"
+  },
+  {
+    "expectedOutput": "a as T > b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
+          "_operator": 49,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))",
+    "expectedSourceOut": "a as T > b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as T > b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T > b;\n"
+  },
+  {
+    "expectedOutput": "a as T == b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
+          "_operator": 83,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))",
+    "expectedSourceOut": "a as T == b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as T == b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T == b;\n"
+  },
+  {
+    "expectedOutput": "a as T != b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$type": 273,
+            "_expression": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
+          "_operator": 84,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))))",
+    "expectedSourceOut": "a as T != b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a as T != b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T != b;\n"
+  },
+  {
+    "expectedOutput": "a <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_operator": 85,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "a <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a <= b;\n"
+  },
+  {
+    "expectedOutput": "a < b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 270,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_operator": 48,
+          "_right": {
+            "$text": "b",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier))))",
+    "expectedSourceOut": "a < b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "a < b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a < b;\n"
+  },
+  {
+    "expectedOutput": "a as T <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        },
+        "_operator": 85,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))",
+    "expectedSourceOut": "a as T <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as T <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T <= b;\n"
+  },
+  {
+    "expectedOutput": "a as m::T <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$type": 263,
+            "_name": {
+              "$text": "T",
+              "$type": 1
+            },
+            "_qualifier": {
+              "$text": "m",
+              "$type": 1
+            }
+          }
+        },
+        "_operator": 85,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (qualified_identifier qualifier: (identifier) name: (identifier))) right: (identifier)))",
+    "expectedSourceOut": "a as m::T <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as m::T <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as m::T <= b;\n"
+  },
+  {
+    "expectedOutput": "a as Foo<u8> <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$type": 246,
+            "_type": {
+              "$text": "Foo",
+              "$type": 1
+            },
+            "_type_arguments": {
+              "$type": 250,
+              "_elements": {
+                "$type": 351,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 435,
+                    "_content": 61
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "_operator": 85,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type)))))) right: (identifier)))",
+    "expectedSourceOut": "a as Foo<u8> <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as Foo<u8> <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as Foo<u8> <= b;\n"
+  },
+  {
+    "expectedOutput": "a as usize <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": 72
+        },
+        "_operator": 85,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (primitive_type)) right: (identifier)))",
+    "expectedSourceOut": "a as usize <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as usize <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as usize <= b;\n"
+  },
+  {
+    "expectedOutput": "a as T <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        },
+        "_operator": 85,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))",
+    "expectedSourceOut": "a as T <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as T<=b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T <= b;\n"
+  },
+  {
+    "expectedOutput": "a as T >= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        },
+        "_operator": 86,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))",
+    "expectedSourceOut": "a as T >= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as T >= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T >= b;\n"
+  },
+  {
+    "expectedOutput": "a as T > b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        },
+        "_operator": 49,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))",
+    "expectedSourceOut": "a as T > b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as T > b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T > b;\n"
+  },
+  {
+    "expectedOutput": "a as T == b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        },
+        "_operator": 83,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))",
+    "expectedSourceOut": "a as T == b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as T == b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T == b;\n"
+  },
+  {
+    "expectedOutput": "a as T != b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$type": 273,
+          "_expression": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        },
+        "_operator": 84,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier)))",
+    "expectedSourceOut": "a as T != b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a as T != b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a as T != b;\n"
+  },
+  {
+    "expectedOutput": "a <= b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_operator": 85,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "a <= b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a <= b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a <= b;\n"
+  },
+  {
+    "expectedOutput": "a < b;",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 270,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_operator": 48,
+        "_right": {
+          "$text": "b",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement_terminated expression: (binary_expression left: (identifier) right: (identifier)))",
+    "expectedSourceOut": "a < b;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "expression_statement_terminated",
+    "sourceIn": "a < b;",
+    "wrappedOffset": 0,
+    "wrappedText": "a < b;\n"
+  },
+  {
+    "expectedOutput": "a as T <= b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
+      "_operator": 85,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))",
+    "expectedSourceOut": "a as T <= b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as T <= b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T <= b; }"
+  },
+  {
+    "expectedOutput": "a as m::T <= b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$type": 263,
+          "_name": {
+            "$text": "T",
+            "$type": 1
+          },
+          "_qualifier": {
+            "$text": "m",
+            "$type": 1
+          }
+        }
+      },
+      "_operator": 85,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (qualified_identifier qualifier: (identifier) name: (identifier))) right: (identifier))",
+    "expectedSourceOut": "a as m::T <= b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as m::T <= b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as m::T <= b; }"
+  },
+  {
+    "expectedOutput": "a as Foo<u8> <= b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$type": 246,
+          "_type": {
+            "$text": "Foo",
+            "$type": 1
+          },
+          "_type_arguments": {
+            "$type": 250,
+            "_elements": {
+              "$type": 351,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 435,
+                  "_content": 61
+                }
+              ]
+            }
+          }
+        }
+      },
+      "_operator": 85,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type)))))) right: (identifier))",
+    "expectedSourceOut": "a as Foo<u8> <= b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as Foo<u8> <= b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as Foo<u8> <= b; }"
+  },
+  {
+    "expectedOutput": "a as usize <= b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": 72
+      },
+      "_operator": 85,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (primitive_type)) right: (identifier))",
+    "expectedSourceOut": "a as usize <= b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as usize <= b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as usize <= b; }"
+  },
+  {
+    "expectedOutput": "a as T <= b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
+      "_operator": 85,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))",
+    "expectedSourceOut": "a as T <= b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as T<=b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T <= b; }"
+  },
+  {
+    "expectedOutput": "a as T >= b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
+      "_operator": 86,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))",
+    "expectedSourceOut": "a as T >= b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as T >= b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T >= b; }"
+  },
+  {
+    "expectedOutput": "a as T > b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
+      "_operator": 49,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))",
+    "expectedSourceOut": "a as T > b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as T > b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T > b; }"
+  },
+  {
+    "expectedOutput": "a as T == b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
+      "_operator": 83,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))",
+    "expectedSourceOut": "a as T == b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as T == b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T == b; }"
+  },
+  {
+    "expectedOutput": "a as T != b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$type": 273,
+        "_expression": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
+      "_operator": 84,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (type_cast_expression expression: (identifier) type: (identifier)) right: (identifier))",
+    "expectedSourceOut": "a as T != b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a as T != b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T != b; }"
+  },
+  {
+    "expectedOutput": "a <= b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_operator": 85,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (identifier) right: (identifier))",
+    "expectedSourceOut": "a <= b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a <= b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a <= b; }"
+  },
+  {
+    "expectedOutput": "a < b",
+    "grammar": "rust",
+    "input": {
+      "$type": 270,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_operator": 48,
+      "_right": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "binary_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(binary_expression left: (identifier) right: (identifier))",
+    "expectedSourceOut": "a < b",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "binary_expression",
+    "sourceIn": "a < b",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a < b; }"
+  },
+  {
+    "expectedOutput": "a as T",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (identifier))",
+    "expectedSourceOut": "a as T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as T",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T; }"
+  },
+  {
+    "expectedOutput": "a as m::T",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$type": 263,
+        "_name": {
+          "$text": "T",
+          "$type": 1
+        },
+        "_qualifier": {
+          "$text": "m",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (qualified_identifier qualifier: (identifier) name: (identifier)))",
+    "expectedSourceOut": "a as m::T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as m::T",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as m::T; }"
+  },
+  {
+    "expectedOutput": "a as Foo<u8>",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$type": 246,
+        "_type": {
+          "$text": "Foo",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 250,
+          "_elements": {
+            "$type": 351,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 435,
+                "_content": 61
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type))))))",
+    "expectedSourceOut": "a as Foo<u8>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as Foo<u8>",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as Foo<u8>; }"
+  },
+  {
+    "expectedOutput": "a as usize",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": 72
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (primitive_type))",
+    "expectedSourceOut": "a as usize",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as usize",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as usize; }"
+  },
+  {
+    "expectedOutput": "a as T",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (identifier))",
+    "expectedSourceOut": "a as T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as T",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T; }"
+  },
+  {
+    "expectedOutput": "a as T",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (identifier))",
+    "expectedSourceOut": "a as T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as T",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T; }"
+  },
+  {
+    "expectedOutput": "a as T",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (identifier))",
+    "expectedSourceOut": "a as T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as T",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T; }"
+  },
+  {
+    "expectedOutput": "a as T",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (identifier))",
+    "expectedSourceOut": "a as T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as T",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T; }"
+  },
+  {
+    "expectedOutput": "a as T",
+    "grammar": "rust",
+    "input": {
+      "$type": 273,
+      "_expression": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_cast_expression",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_cast_expression expression: (identifier) type: (identifier))",
+    "expectedSourceOut": "a as T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_cast_expression",
+    "sourceIn": "a as T",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = a as T; }"
+  },
+  {
+    "expectedOutput": "m::T",
+    "grammar": "rust",
+    "input": {
+      "$type": 263,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      },
+      "_qualifier": {
+        "$text": "m",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "qualified_identifier",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(qualified_identifier qualifier: (identifier) name: (identifier))",
+    "expectedSourceOut": "m::T",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "qualified_identifier",
+    "sourceIn": "m::T",
+    "wrappedOffset": 10,
+    "wrappedText": "type _X = m::T<K>;"
+  },
+  {
+    "expectedOutput": "Foo<u8>",
+    "grammar": "rust",
+    "input": {
+      "$type": 246,
+      "_type": {
+        "$text": "Foo",
+        "$type": 1
+      },
+      "_type_arguments": {
+        "$type": 250,
+        "_elements": {
+          "$type": 351,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 435,
+              "_content": 61
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "generic_type",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type)))))",
+    "expectedSourceOut": "Foo<u8>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "generic_type",
+    "sourceIn": "Foo<u8>",
+    "wrappedOffset": 10,
+    "wrappedText": "type _X = Foo<u8>;"
+  },
+  {
+    "expectedOutput": "A<B>",
+    "grammar": "rust",
+    "input": {
+      "$type": 246,
+      "_type": {
+        "$text": "A",
+        "$type": 1
+      },
+      "_type_arguments": {
+        "$type": 250,
+        "_elements": {
+          "$type": 351,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 435,
+              "_content": {
+                "$text": "B",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "generic_type",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier)))))",
+    "expectedSourceOut": "A<B>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "generic_type",
+    "sourceIn": "A<B>",
+    "wrappedOffset": 10,
+    "wrappedText": "type _X = A<B>;"
+  },
+  {
+    "expectedOutput": "<u8>",
+    "grammar": "rust",
+    "input": {
+      "$type": 250,
+      "_elements": {
+        "$type": 351,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 435,
+            "_content": 61
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_arguments",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments elements: (type_arguments_elements item: (type_argument (primitive_type))))",
+    "expectedSourceOut": "<u8>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments",
+    "sourceIn": "<u8>",
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = B<u8>;"
+  },
+  {
+    "expectedOutput": "<B>",
+    "grammar": "rust",
+    "input": {
+      "$type": 250,
+      "_elements": {
+        "$type": 351,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 435,
+            "_content": {
+              "$text": "B",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_arguments",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))",
+    "expectedSourceOut": "<B>",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments",
+    "sourceIn": "<B>",
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = B<B>;"
+  },
+  {
+    "expectedOutput": "u8",
+    "grammar": "rust",
+    "input": {
+      "$type": 351,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 435,
+          "_content": 61
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_arguments_elements",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments_elements item: (type_argument (primitive_type)))",
+    "expectedSourceOut": "u8",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments_elements",
+    "sourceIn": "u8",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<u8>;"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "rust",
+    "input": {
+      "$type": 351,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 435,
+          "_content": {
+            "$text": "B",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_arguments_elements",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_arguments_elements item: (type_argument (identifier)))",
+    "expectedSourceOut": "B",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_arguments_elements",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<B>;"
+  },
+  {
+    "expectedOutput": "u8",
+    "grammar": "rust",
+    "input": {
+      "$type": 435,
+      "_content": 61
+    },
+    "kind": "render",
+    "pattern": "type_argument",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_argument (primitive_type))",
+    "expectedSourceOut": "u8",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_argument",
+    "sourceIn": "u8",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<u8>;"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "rust",
+    "input": {
+      "$type": 435,
+      "_content": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_argument",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_argument (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "type_argument",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "type _X = B<B>;"
+  },
+  {
+    "expectedOutput": "let x: A<B> = c;",
+    "grammar": "rust",
+    "input": {
+      "$type": 225,
+      "_mutable": false,
+      "_name": {
+        "$text": "x",
+        "$type": 1
+      },
+      "_type": {
+        "$type": 246,
+        "_type": {
+          "$text": "A",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 250,
+          "_elements": {
+            "$type": 351,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 435,
+                "_content": {
+                  "$text": "B",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        }
+      },
+      "_value": {
+        "$text": "c",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "let_declaration",
+    "source": "\nfn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\nfn f() { a as T<=b; }\nfn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\nfn f() { a <= b; a < b; let x: A<B>= c; }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(let_declaration name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments elements: (type_arguments_elements item: (type_argument (identifier))))) value: (identifier))",
+    "expectedSourceOut": "let x: A<B> = c;",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "let_declaration",
+    "sourceIn": "let x: A<B>= c;",
+    "wrappedOffset": 0,
+    "wrappedText": "let x: A<B> = c;"
   }
 ]

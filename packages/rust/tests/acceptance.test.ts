@@ -248,3 +248,18 @@ describe('assignments', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('a comparison after a cast', () => {
+	it.each([
+		['at most', 'fn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }\n'],
+		['without spaces', 'fn f() { a as T<=b; }\n'],
+		['the other comparisons', 'fn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }\n'],
+		['no cast', 'fn f() { a <= b; a < b; let x: A<B>= c; }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([['type arguments without an end', 'fn f() { a as T < b; }\n']])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

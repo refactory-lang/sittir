@@ -1253,3 +1253,121 @@ fn g() { match x { 1 => return, _ => yield, } }
                 (match_pattern
                   (wildcard_pattern))
                 (yield_expression)))))))))
+
+================================================================================
+A comparison after a cast
+================================================================================
+
+fn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }
+fn f() { a as T<=b; }
+fn f() { a as T >= b; a as T > b; a as T == b; a as T != b; }
+fn f() { a <= b; a < b; let x: A<B>= c; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (identifier))
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (qualified_identifier
+                (identifier)
+                (identifier)))
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (generic_type
+                (identifier)
+                (type_arguments
+                  (type_arguments_elements
+                    (type_argument
+                      (primitive_type))))))
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (primitive_type))
+            (identifier))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (identifier))
+            (identifier))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (identifier))
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (identifier))
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (identifier))
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (type_cast_expression
+              (identifier)
+              (identifier))
+            (identifier))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (identifier)
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (binary_expression
+            (identifier)
+            (identifier))))
+      (let_declaration
+        (identifier)
+        (generic_type
+          (identifier)
+          (type_arguments
+            (type_arguments_elements
+              (type_argument
+                (identifier)))))
+        (identifier)))))

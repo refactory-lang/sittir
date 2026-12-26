@@ -51,7 +51,7 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['( T ) + a', 'cast_expression · unary_expression', 4, PARENTHESIZED_NAME]
 	],
 	rust: [
-		['a as T < b', 'type_cast_expression · binary_expression', 3, TYPE],
+		['a as T < b', 'type_cast_expression · binary_expression', 2, TYPE],
 		['a as T <<= b', 'type_cast_expression · compound_assignment_expr', 1, TYPE],
 		['a as T ( )', 'type_cast_expression · call_expression', 1, TYPE],
 		['a as T :: T', 'type_cast_expression · scoped_identifier', 6, TYPE],
