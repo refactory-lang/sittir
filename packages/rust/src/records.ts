@@ -57,8 +57,10 @@ export const records = {
 	StaticItemNode: {
 		words: 7,
 		visibility_modifier: { word: 3 },
-		by_reference: { word: 2, bit: 0 },
-		mutable: { word: 2, bit: 1 },
+		unsafe_: { word: 2, bit: 0 },
+		safe: { word: 2, bit: 1 },
+		by_reference: { word: 2, bit: 2 },
+		mutable: { word: 2, bit: 3 },
 		name: { word: 4 },
 		type_: { word: 5 },
 		value: { word: 6 }
@@ -94,6 +96,7 @@ export const records = {
 		const_: { word: 2, bit: 1 },
 		async_: { word: 2, bit: 2 },
 		unsafe_: { word: 2, bit: 3 },
+		safe: { word: 2, bit: 4 },
 		extern_: { word: 4 },
 		name: { word: 5 },
 		type_parameters: { word: 6 },

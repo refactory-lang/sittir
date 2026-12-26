@@ -39016,12 +39016,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.function.public.internal': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.public.parent': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.function.public.restricted': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.function.signature': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.function.signature.private': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.function.signature.public': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.function.signature.public.internal': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.function.signature.public.parent': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.function.signature.public.restricted': 'async' | 'const' | 'default' | 'unsafe';
+		readonly 'declaration.function.signature': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.function.signature.private': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.function.signature.public': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.function.signature.public.internal': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.function.signature.public.parent': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.function.signature.public.restricted': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
 		readonly 'declaration.import.package': never;
 		readonly 'declaration.import.package.private': never;
 		readonly 'declaration.import.package.public': never;
@@ -39063,18 +39063,33 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.member.method.public.internal': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.member.method.public.parent': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.member.method.public.restricted': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.private': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.public': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.public.internal': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.public.parent': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.public.restricted': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.static': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.static.private': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.static.public': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.static.public.internal': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.static.public.parent': 'async' | 'const' | 'default' | 'unsafe';
-		readonly 'declaration.member.method.signature.static.public.restricted': 'async' | 'const' | 'default' | 'unsafe';
+		readonly 'declaration.member.method.signature': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.private': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.public': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.public.internal': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.public.parent': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.public.restricted': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.static': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.static.private': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.static.public': 'async' | 'const' | 'default' | 'safe' | 'unsafe';
+		readonly 'declaration.member.method.signature.static.public.internal':
+			| 'async'
+			| 'const'
+			| 'default'
+			| 'safe'
+			| 'unsafe';
+		readonly 'declaration.member.method.signature.static.public.parent':
+			| 'async'
+			| 'const'
+			| 'default'
+			| 'safe'
+			| 'unsafe';
+		readonly 'declaration.member.method.signature.static.public.restricted':
+			| 'async'
+			| 'const'
+			| 'default'
+			| 'safe'
+			| 'unsafe';
 		readonly 'declaration.member.method.static': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.member.method.static.private': 'async' | 'const' | 'default' | 'unsafe';
 		readonly 'declaration.member.method.static.public': 'async' | 'const' | 'default' | 'unsafe';
@@ -39137,12 +39152,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type_parameter': never;
 		readonly 'declaration.type_parameter.lifetime': never;
 		readonly 'declaration.type_parameter.value': never;
-		readonly 'declaration.variable': 'byReference' | 'mutable' | 'static';
-		readonly 'declaration.variable.private': 'byReference' | 'mutable' | 'static';
-		readonly 'declaration.variable.public': 'byReference' | 'mutable' | 'static';
-		readonly 'declaration.variable.public.internal': 'byReference' | 'mutable' | 'static';
-		readonly 'declaration.variable.public.parent': 'byReference' | 'mutable' | 'static';
-		readonly 'declaration.variable.public.restricted': 'byReference' | 'mutable' | 'static';
+		readonly 'declaration.variable': 'byReference' | 'mutable' | 'safe' | 'static' | 'unsafe';
+		readonly 'declaration.variable.private': 'byReference' | 'mutable' | 'safe' | 'static' | 'unsafe';
+		readonly 'declaration.variable.public': 'byReference' | 'mutable' | 'safe' | 'static' | 'unsafe';
+		readonly 'declaration.variable.public.internal': 'byReference' | 'mutable' | 'safe' | 'static' | 'unsafe';
+		readonly 'declaration.variable.public.parent': 'byReference' | 'mutable' | 'safe' | 'static' | 'unsafe';
+		readonly 'declaration.variable.public.restricted': 'byReference' | 'mutable' | 'safe' | 'static' | 'unsafe';
 		readonly 'element.attributed': never;
 		readonly 'element.predicate': never;
 		readonly 'element.predicate.lifetime': never;

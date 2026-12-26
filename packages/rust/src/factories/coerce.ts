@@ -286,7 +286,6 @@ function _resolve_token_tree_pattern(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -348,6 +347,7 @@ function _resolve_token_tree_pattern(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -408,7 +408,6 @@ function _resolve_token_tree(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -470,6 +469,7 @@ function _resolve_token_tree(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -565,7 +565,6 @@ function _resolve1(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -627,6 +626,7 @@ function _resolve1(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -728,7 +728,6 @@ function _resolve3(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -790,6 +789,7 @@ function _resolve3(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -850,7 +850,6 @@ function _resolve4(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -912,6 +911,7 @@ function _resolve4(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -2988,7 +2988,6 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -3050,6 +3049,7 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -4873,7 +4873,6 @@ function _resolve51(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -4935,6 +4934,7 @@ function _resolve51(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -5510,7 +5510,6 @@ function _resolve61(v: unknown, where: string): any {
 				case TSKindId.ConstKeyword:
 				case TSKindId.TypeKeyword:
 				case TSKindId.Eq:
-				case TSKindId.FnKeyword:
 				case TSKindId.WhereKeyword:
 				case TSKindId.ImplKeyword:
 				case TSKindId.TraitKeyword:
@@ -5572,6 +5571,7 @@ function _resolve61(v: unknown, where: string): any {
 				case TSKindId.DashGt:
 				case TSKindId.Underscore:
 				case TSKindId.DotDotEq:
+				case TSKindId.FnKeyword:
 				case TSKindId.ModKeyword:
 				case TSKindId.PubKeyword:
 				case TSKindId.StructKeyword:
@@ -7929,7 +7929,7 @@ function _tagged69(
 	switch (v.$type) {
 		case TSKindId.LetChain:
 			return coerceToLetChain(v as never);
-		case 489:
+		case 491:
 			return coerceToLetChain(v as never);
 		default:
 			return _tagged71(v, where);
@@ -10003,6 +10003,8 @@ export function coerceToStaticItem(input: T.StaticItem.Loose): ReturnType<typeof
 	currentHandle()?.admit?.(TSKindId.StaticItem, [input], undefined, true);
 	return F.buildStaticItem({
 		visibilityModifier: _resolve_visibility_modifier(input.visibilityModifier, 'StaticItem.visibilityModifier'),
+		unsafe: typeof input.unsafe === 'string' ? true : input.unsafe,
+		safe: typeof input.safe === 'string' ? true : input.safe,
 		byReference: typeof input.byReference === 'string' ? true : input.byReference,
 		mutable: typeof input.mutable === 'string' ? true : input.mutable,
 		name: _resolve_identifier(input.name, 'StaticItem.name'),
@@ -10099,6 +10101,7 @@ export function coerceToFunctionSignatureItem(
 		const: typeof input.const === 'string' ? true : input.const,
 		async: typeof input.async === 'string' ? true : input.async,
 		unsafe: typeof input.unsafe === 'string' ? true : input.unsafe,
+		safe: typeof input.safe === 'string' ? true : input.safe,
 		extern: _resolve_extern_modifier1(input.extern, 'FunctionSignatureItem.extern'),
 		name: _resolve_identifier(input.name, 'FunctionSignatureItem.name'),
 		typeParameters:
@@ -15305,6 +15308,7 @@ export function coerceToSignatureMethodDeclaration(
 		const: typeof input.const === 'string' ? true : input.const,
 		async: typeof input.async === 'string' ? true : input.async,
 		unsafe: typeof input.unsafe === 'string' ? true : input.unsafe,
+		safe: typeof input.safe === 'string' ? true : input.safe,
 		extern: _resolve_extern_modifier1(input.extern, 'SignatureMethodDeclaration.extern'),
 		name: _resolve_identifier(input.name, 'SignatureMethodDeclaration.name'),
 		typeParameters:

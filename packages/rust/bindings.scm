@@ -23,6 +23,7 @@
 (function_signature_item "async" @async)
 (function_signature_item "const" @const)
 (function_signature_item "unsafe" @unsafe)
+(function_signature_item "safe" @safe)
 (function_signature_item "default" @default)
 (function_signature_item (extern_modifier) @extern)
 (function_signature_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.function.signature.private
@@ -173,6 +174,8 @@
 (let_declaration pattern: (_) @name) @declaration.variable
 (static_item) @declaration.variable
 (static_item "static" @static)
+(static_item "unsafe" @unsafe)
+(static_item "safe" @safe)
 (static_item ref: _ @byReference)
 (static_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.variable.private
 (static_item (visibility_modifier (visibility_modifier_public))) @declaration.variable.public

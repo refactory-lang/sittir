@@ -607,6 +607,7 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'statement.import',
 	'statement.import.from',
 	'statement.import.future',
+	'statement.import.module',
 	'statement.import.private',
 	'statement.import.public',
 	'statement.import.public.internal',

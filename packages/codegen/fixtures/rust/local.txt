@@ -93,3 +93,190 @@ impl<K: Debug + Ord> Display for OccupiedError<K> {}
           (type_argument
             (identifier)))))
     (extension_declaration_body)))
+
+================================================================================
+Unsafe extern blocks
+================================================================================
+
+unsafe extern "C" {
+  safe fn f();
+  pub safe fn g(x: u8) -> u8;
+  unsafe fn h();
+  fn i();
+  safe static X: i32;
+  pub unsafe static mut Y: i32;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (foreign_mod_item
+    (extern_modifier
+      (string_literal
+        (string_open)
+        (string_content)))
+    (declaration_list
+      (function_signature_item
+        (identifier)
+        (parameters))
+      (function_signature_item
+        (visibility_modifier
+          (visibility_modifier_public))
+        (identifier)
+        (parameters
+          (parameters_elements
+            (attributed_parameter
+              (parameter
+                (identifier)
+                (primitive_type)))))
+        (primitive_type))
+      (function_signature_item
+        (identifier)
+        (parameters))
+      (function_signature_item
+        (identifier)
+        (parameters))
+      (static_item
+        (identifier)
+        (primitive_type))
+      (static_item
+        (visibility_modifier
+          (visibility_modifier_public))
+        (mutable_specifier)
+        (identifier)
+        (primitive_type)))))
+
+================================================================================
+The word safe as a name
+================================================================================
+
+const safe: u8 = 1;
+mod safe { pub struct safe; }
+fn safe<T>(safe: safe::safe) -> safe {
+  let safe = 1;
+  safe();
+  safe::<u8>();
+  safe::g();
+  safe!();
+  if safe { E::safe } else { safe + 1 }
+}
+fn f() {
+  match x {
+    safe @ 0..=1 => {}
+    safe(a) => {}
+    safe { a } => {}
+    E::safe => {}
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_item
+    (identifier)
+    (primitive_type)
+    (integer_literal_decimal))
+  (mod_item_inline
+    (identifier)
+    (declaration_list
+      (struct_item_unit
+        (visibility_modifier
+          (visibility_modifier_public))
+        (identifier))))
+  (function_item
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (attributed_type_parameter
+          (type_parameter
+            (identifier)))))
+    (parameters
+      (parameters_elements
+        (attributed_parameter
+          (parameter
+            (identifier)
+            (qualified_identifier
+              (identifier)
+              (identifier))))))
+    (identifier)
+    (block
+      (let_declaration
+        (identifier)
+        (integer_literal_decimal))
+      (expression_statement
+        (expression_statement_terminated
+          (call_expression
+            (identifier)
+            (arguments))))
+      (expression_statement
+        (expression_statement_terminated
+          (call_expression
+            (generic_function
+              (identifier)
+              (type_arguments
+                (type_arguments_elements
+                  (type_argument
+                    (primitive_type)))))
+            (arguments))))
+      (expression_statement
+        (expression_statement_terminated
+          (call_expression
+            (qualified_identifier
+              (identifier)
+              (identifier))
+            (arguments))))
+      (expression_statement
+        (expression_statement_terminated
+          (macro_invocation
+            (identifier)
+            (delim_token_tree_paren))))
+      (expression_statement
+        (if_expression
+          (identifier)
+          (block
+            (qualified_identifier
+              (identifier)
+              (identifier)))
+          (else_clause
+            (block
+              (binary_expression
+                (identifier)
+                (integer_literal_decimal))))))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (match_expression
+          (identifier)
+          (match_block
+            (match_block_arms
+              (match_arm_block
+                (match_pattern
+                  (captured_pattern
+                    (identifier)
+                    (range_pattern_bounded
+                      (integer_literal_decimal)
+                      (integer_literal_decimal))))
+                (block))
+              (match_arm_block
+                (match_pattern
+                  (tuple_struct_pattern
+                    (identifier)
+                    (patterns
+                      (identifier))))
+                (block))
+              (match_arm_block
+                (match_pattern
+                  (struct_pattern
+                    (identifier)
+                    (struct_pattern_elements
+                      (field_pattern_shorthand
+                        (identifier)))))
+                (block))
+              (last_match_arm
+                (match_pattern
+                  (qualified_identifier
+                    (identifier)
+                    (identifier)))
+                (block)))))))))

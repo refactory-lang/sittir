@@ -403,19 +403,33 @@ const IMPL_BODY_WITNESSES = [
 	{ text: 'impl<T> X where T: Copy;\n', form: ['impl', { symbol: 'type_parameters' }, { symbol: '_type' }, { symbol: 'where_clause' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION }
 ] as const;
 
-const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
-	[optional(field('unsafe', 'unsafe')), optional(field('extern', $.extern_modifier))] as const;
+const SAFE_FUNCTION_WITNESSES = [
+	{ text: 'unsafe extern "C" { safe fn f(); }\n', form: ['safe', 'fn', { symbol: 'identifier' }, { symbol: 'parameters' }, ';'], kind: 'function_signature_item' },
+	{ text: 'unsafe extern "C" { pub safe fn f(); }\n', form: [{ symbol: 'visibility_modifier' }, 'safe', 'fn', { symbol: 'identifier' }, { symbol: 'parameters' }, ';'], kind: 'function_signature_item' }
+] as const;
 
-const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
-	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($)] as const;
+const STATIC_SAFETY_WITNESSES = [
+	{ text: 'unsafe extern "C" { safe static X: i32; }\n', form: ['safe', 'static', { symbol: 'identifier' }, ':', { symbol: '_type' }, ';'], kind: 'static_item' },
+	{ text: 'unsafe extern "C" { unsafe static X: i32; }\n', form: ['unsafe', 'static', { symbol: 'identifier' }, ':', { symbol: '_type' }, ';'], kind: 'static_item' }
+] as const;
+
+const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
+
+const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
+	[safety, optional(field('extern', $.extern_modifier))] as const;
+
+const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety?: AuthoringRule) =>
+	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($, safety)] as const;
 
 const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
 	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait)] as const;
 
-const orKeyword =
-	(word: (typeof STRICT_KEYWORDS)[number]) =>
+const orArm =
+	(arm: ($: Readonly<Record<string, SymbolRule<string>>>) => AuthoringRule) =>
 	($: Readonly<Record<string, SymbolRule<string>>>, member: any): any =>
-		choice(member, alias(word, $.identifier));
+		choice(...(member.type === 'CHOICE' ? member.members : [member]), arm($));
+
+const orKeyword = (word: (typeof STRICT_KEYWORDS)[number] | 'safe') => orArm(($) => alias(word, $.identifier));
 
 const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: (rule: AuthoringRule) => AuthoringRule = repeat) => {
 	const item = field('item', $._trait_object_bound);
@@ -627,7 +641,7 @@ export default grammar(enrich(base), wire({
 	edits: {
 		comment: { 0: arm.default },
 		else_clause: { 1: field('body') },
-		generic_pattern: { 0: field('name') },
+		generic_pattern: [{ 0: orKeyword('safe') }, { 0: field('name') }],
 		integer_literal: {
 			0: variant('decimal', { default: true }),
 			1: variant('hex'),
@@ -785,6 +799,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		macro_invocation: {
+			'macro:': orKeyword('safe'),
 			2: field('arguments')
 		},
 
@@ -850,7 +865,7 @@ export default grammar(enrich(base), wire({
 			'2/0': field('mutable')
 		},
 		variadic_parameter: { '0/0': field('mutable') },
-		static_item: { '3/0': field('mutable') },
+		static_item: { '4/0': field('mutable') },
 		let_declaration: { '1/0': field('mutable') },
 		reference_type: { '2/0': field('mutable') },
 		reference_pattern: { '1/0': field('mutable') },
@@ -877,7 +892,7 @@ export default grammar(enrich(base), wire({
 		extern_modifier: { '1/0': field('abi') },
 		lifetime: [{ 1: field('name') }, { 'name:': orKeyword('static') }],
 		label: { 1: field('name') },
-		captured_pattern: { 0: field('name') },
+		captured_pattern: [{ 0: orKeyword('safe') }, { 0: field('name') }],
 		base_field_initializer: { 1: field('value') },
 		unsafe_block: { 1: field('body') },
 		try_block: { 1: field('body') },
@@ -945,9 +960,19 @@ export default grammar(enrich(base), wire({
 
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
-		_path: { '0': alias('self_module') },
+		_path: [{ '0': alias('self_module') }, { '.': orKeyword('safe') }],
 
-		_type: { '(macro_invocation)': alias('macro_type') }
+		_type: { '(macro_invocation)': alias('macro_type') },
+
+		// `safe` is a word of its own where an item can start, and a name
+		// everywhere else: each place that takes a path, a type or a pattern
+		// takes it as an identifier.
+		_type_identifier: { '.': orKeyword('safe') },
+		_expression_except_range: { '.': orArm(($) => prec.left(alias('safe', $.identifier))) },
+		generic_function: { 'function:': orKeyword('safe') },
+		tuple_struct_pattern: { 'type:': orKeyword('safe') },
+		scoped_identifier: { 'name:': orKeyword('safe') },
+		const_item: { 'name:': orKeyword('safe') }
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['_let_chain'],
@@ -1088,7 +1113,7 @@ export default grammar(enrich(base), wire({
 				},
 				{
 					'.': ($, member) =>
-						choice(member, alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern_without_rest) }), $.parenthesized_pattern))
+						choice(member, alias('safe', $.identifier), alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern_without_rest) }), $.parenthesized_pattern))
 				}
 			)
 		),
@@ -1330,12 +1355,20 @@ export default grammar(enrich(base), wire({
 		),
 		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		_function_signature: vocabulary(() =>
+			edit(copy.base('function_signature_item', { name: '_function_signature' }), { 0: blank(), 1: blank(), '-1': blank(), 'name:': narrow.except(match('metavariable')) })
+		),
 		function_item: reauthored('accepts-invalid-syntax', [...FUNCTION_QUALIFIER_WITNESSES, ...FUNCTION_NAME_METAVARIABLE_WITNESSES], ($, original) =>
-			edit(seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2)), { 'name:': narrow.except(match('metavariable')) })
+			seq(original.members[0], ...functionQualifiers($), $._function_signature, original.members.at(-1)!)
 		),
-		function_signature_item: reauthored('accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES], ($, original) =>
-			edit(seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2)), { 'name:': narrow.except(match('metavariable')) })
+		function_signature_item: reauthored(
+			[
+				['accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES]],
+				['rejects-valid-syntax', SAFE_FUNCTION_WITNESSES]
+			],
+			($, original) => seq(original.members[0], ...functionQualifiers($, itemSafety()), $._function_signature, ';')
 		),
+		static_item: reauthored('rejects-valid-syntax', STATIC_SAFETY_WITNESSES, ($, original) => seq(original.members[0], itemSafety(), ...original.members.slice(1))),
 		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) =>
 			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
 		),

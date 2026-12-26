@@ -103,6 +103,7 @@ function seatsInlinedLabel(slot: AssembledNonterminal, value: LabelledValue, nod
 }
 
 function armValuesOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly LabelledValue[] {
+	if (slot.storageInfo?.kind === 'boolean') return [];
 	const out: LabelledValue[] = [];
 	for (const value of slot.values) {
 		const source = isNodeRef(value) ? storageNodeOf(nodeMap.nodes.get(sourceKindOfRef(value))) : undefined;

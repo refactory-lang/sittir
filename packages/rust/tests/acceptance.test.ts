@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
+import rust from '../src/index.ts';
+
+const rs = await sharedEngine(() => createEngine(rust));
+
+const errorsOf = (source: string): readonly unknown[] => rs.parse(source).$errors;
+
+describe('the safety of an item in an extern block', () => {
+	it.each([
+		['safe function', 'unsafe extern "C" { safe fn f(); }\n'],
+		['public safe function', 'unsafe extern "C" { pub safe fn f(); }\n'],
+		['unsafe function', 'unsafe extern "C" { pub unsafe fn f(); }\n'],
+		['function without a word for its safety', 'unsafe extern "C" { fn f(); }\n'],
+		['safe static', 'unsafe extern "C" { safe static X: i32; }\n'],
+		['mutable safe static', 'unsafe extern "C" { pub safe static mut X: i32; }\n'],
+		['unsafe static', 'unsafe extern "C" { unsafe static X: i32; }\n'],
+		['function, parameter and variable named safe', 'fn safe(safe: u8) -> u8 { let safe = safe; safe + 1 }\n'],
+		['call, generic call and macro named safe', 'fn f() { safe(1); safe::<u8>(); safe!(); }\n'],
+		['paths through safe', 'fn f(a: safe::safe) -> safe { safe::g(); E::safe }\n'],
+		['patterns named safe', 'fn f() { match x { safe @ 0..=1 => {} safe(a) => {} safe::<u8> => {} E::safe => {} } }\n'],
+		[
+			'items named safe',
+			'const safe: u8 = 1;\nstatic safe: u8 = 1;\nstruct safe;\nmod safe {}\nmacro_rules! safe { () => {}; }\n'
+		],
+		['condition on a variable named safe', 'fn f() { if safe { g() } while safe {} }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['two words for one safety', 'unsafe extern "C" { safe unsafe fn f(); }\n'],
+		['safe constant', 'unsafe extern "C" { safe const X: i32; }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

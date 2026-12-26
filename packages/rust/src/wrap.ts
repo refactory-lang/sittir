@@ -2245,6 +2245,8 @@ export function wrapStaticItem(data: T.StaticItem, tree: TreeHandle): T.StaticIt
 		$type: TSKindId.StaticItem as const,
 		$with: undefined as unknown as object,
 		visibilityModifier: O.objectStaticItem$visibilityModifier,
+		unsafe: O.objectStaticItem$unsafe,
+		safe: O.objectStaticItem$safe,
 		byReference: O.objectStaticItem$byReference,
 		mutable: O.objectStaticItem$mutable,
 		name: O.objectStaticItem$name,
@@ -2268,6 +2270,8 @@ export function wrapStaticItem(data: T.StaticItem, tree: TreeHandle): T.StaticIt
 	};
 	node.$with = {
 		visibilityModifier: O.objectStaticItem$with$visibilityModifier,
+		unsafe: O.objectStaticItem$with$unsafe,
+		safe: O.objectStaticItem$with$safe,
 		byReference: O.objectStaticItem$with$byReference,
 		mutable: O.objectStaticItem$with$mutable,
 		name: O.objectStaticItem$with$name,
@@ -2313,6 +2317,18 @@ function wrapStaticItem$with(node: Held, setter: string, args: readonly unknown[
 					),
 				[TSKindId.VisibilityModifier],
 				[]
+			);
+		case 'unsafe':
+			return applySetter(args, (v: NonNullable<T.StaticItem['_unsafe']>) =>
+				rebuilt(node, handle, () =>
+					wrapStaticItem({ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.StaticItem, 'unsafe', v) }, tree)
+				)
+			);
+		case 'safe':
+			return applySetter(args, (v: NonNullable<T.StaticItem['_safe']>) =>
+				rebuilt(node, handle, () =>
+					wrapStaticItem({ ...$edited(data), _safe: admitSlot(handle, TSKindId.StaticItem, 'safe', v) }, tree)
+				)
 			);
 		case 'byReference':
 			return applySetter(args, (v: NonNullable<T.StaticItem['_by_reference']>) =>
@@ -2896,6 +2912,7 @@ export function wrapFunctionSignatureItem(
 		const: O.objectFunctionSignatureItem$const,
 		async: O.objectFunctionSignatureItem$async,
 		unsafe: O.objectFunctionSignatureItem$unsafe,
+		safe: O.objectFunctionSignatureItem$safe,
 		extern: O.objectFunctionSignatureItem$extern,
 		name: O.objectFunctionSignatureItem$name,
 		typeParameters: O.objectFunctionSignatureItem$typeParameters,
@@ -2924,6 +2941,7 @@ export function wrapFunctionSignatureItem(
 		const: O.objectFunctionSignatureItem$with$const,
 		async: O.objectFunctionSignatureItem$with$async,
 		unsafe: O.objectFunctionSignatureItem$with$unsafe,
+		safe: O.objectFunctionSignatureItem$with$safe,
 		extern: O.objectFunctionSignatureItem$with$extern,
 		name: O.objectFunctionSignatureItem$with$name,
 		typeParameters: O.objectFunctionSignatureItem$with$typeParameters,
@@ -3003,6 +3021,15 @@ function wrapFunctionSignatureItem$with(node: Held, setter: string, args: readon
 				rebuilt(node, handle, () =>
 					wrapFunctionSignatureItem(
 						{ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.FunctionSignatureItem, 'unsafe', v) },
+						tree
+					)
+				)
+			);
+		case 'safe':
+			return applySetter(args, (v: NonNullable<T.FunctionSignatureItem['_safe']>) =>
+				rebuilt(node, handle, () =>
+					wrapFunctionSignatureItem(
+						{ ...$edited(data), _safe: admitSlot(handle, TSKindId.FunctionSignatureItem, 'safe', v) },
 						tree
 					)
 				)
@@ -20935,6 +20962,7 @@ export function wrapSignatureMethodDeclaration(
 		const: O.objectSignatureMethodDeclaration$const,
 		async: O.objectSignatureMethodDeclaration$async,
 		unsafe: O.objectSignatureMethodDeclaration$unsafe,
+		safe: O.objectSignatureMethodDeclaration$safe,
 		extern: O.objectSignatureMethodDeclaration$extern,
 		name: O.objectSignatureMethodDeclaration$name,
 		typeParameters: O.objectSignatureMethodDeclaration$typeParameters,
@@ -20963,6 +20991,7 @@ export function wrapSignatureMethodDeclaration(
 		const: O.objectSignatureMethodDeclaration$with$const,
 		async: O.objectSignatureMethodDeclaration$with$async,
 		unsafe: O.objectSignatureMethodDeclaration$with$unsafe,
+		safe: O.objectSignatureMethodDeclaration$with$safe,
 		extern: O.objectSignatureMethodDeclaration$with$extern,
 		name: O.objectSignatureMethodDeclaration$with$name,
 		typeParameters: O.objectSignatureMethodDeclaration$with$typeParameters,
@@ -21045,6 +21074,15 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 				rebuilt(node, handle, () =>
 					wrapSignatureMethodDeclaration(
 						{ ...$edited(data), _unsafe: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'unsafe', v) },
+						tree
+					)
+				)
+			);
+		case 'safe':
+			return applySetter(args, (v: NonNullable<T.SignatureMethodDeclaration['_safe']>) =>
+				rebuilt(node, handle, () =>
+					wrapSignatureMethodDeclaration(
+						{ ...$edited(data), _safe: admitSlot(handle, TSKindId.SignatureMethodDeclaration, 'safe', v) },
 						tree
 					)
 				)
@@ -22350,11 +22388,17 @@ function viewStaticItem$visibilityModifier(this: RecordHandle) {
 		false
 	);
 }
-function viewStaticItem$byReference(this: RecordHandle) {
+function viewStaticItem$unsafe(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewStaticItem$mutable(this: RecordHandle) {
+function viewStaticItem$safe(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
+}
+function viewStaticItem$byReference(this: RecordHandle) {
+	return recordFlag(this, 2, 2);
+}
+function viewStaticItem$mutable(this: RecordHandle) {
+	return recordFlag(this, 2, 3);
 }
 function viewStaticItem$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 4);
@@ -22377,6 +22421,8 @@ function viewStaticItem(data: RecordPosition, tree: TreeHandle): T.StaticItem.Pa
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		visibilityModifier: viewStaticItem$visibilityModifier,
+		unsafe: viewStaticItem$unsafe,
+		safe: viewStaticItem$safe,
 		byReference: viewStaticItem$byReference,
 		mutable: viewStaticItem$mutable,
 		name: viewStaticItem$name,
@@ -22395,6 +22441,8 @@ function viewStaticItem(data: RecordPosition, tree: TreeHandle): T.StaticItem.Pa
 	};
 	node.$with = {
 		visibilityModifier: $with$visibilityModifier,
+		unsafe: $with$unsafe,
+		safe: $with$safe,
 		byReference: $with$byReference,
 		mutable: $with$mutable,
 		name: $with$name,
@@ -22610,6 +22658,9 @@ function viewFunctionSignatureItem$async(this: RecordHandle) {
 function viewFunctionSignatureItem$unsafe(this: RecordHandle) {
 	return recordFlag(this, 2, 3);
 }
+function viewFunctionSignatureItem$safe(this: RecordHandle) {
+	return recordFlag(this, 2, 4);
+}
 function viewFunctionSignatureItem$extern(this: RecordHandle) {
 	return viewSlot<T.ExternModifier | undefined>(this, 4);
 }
@@ -22658,6 +22709,7 @@ function viewFunctionSignatureItem(data: RecordPosition, tree: TreeHandle): T.Fu
 		const: viewFunctionSignatureItem$const,
 		async: viewFunctionSignatureItem$async,
 		unsafe: viewFunctionSignatureItem$unsafe,
+		safe: viewFunctionSignatureItem$safe,
 		extern: viewFunctionSignatureItem$extern,
 		name: viewFunctionSignatureItem$name,
 		typeParameters: viewFunctionSignatureItem$typeParameters,
@@ -22681,6 +22733,7 @@ function viewFunctionSignatureItem(data: RecordPosition, tree: TreeHandle): T.Fu
 		const: $with$const,
 		async: $with$async,
 		unsafe: $with$unsafe,
+		safe: $with$safe,
 		extern: $with$extern,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
@@ -31715,6 +31768,9 @@ function viewSignatureMethodDeclaration$async(this: RecordHandle) {
 function viewSignatureMethodDeclaration$unsafe(this: RecordHandle) {
 	return recordFlag(this, 2, 3);
 }
+function viewSignatureMethodDeclaration$safe(this: RecordHandle) {
+	return recordFlag(this, 2, 4);
+}
 function viewSignatureMethodDeclaration$extern(this: RecordHandle) {
 	return viewSlot<T.ExternModifier | undefined>(this, 4);
 }
@@ -31763,6 +31819,7 @@ function viewSignatureMethodDeclaration(data: RecordPosition, tree: TreeHandle):
 		const: viewSignatureMethodDeclaration$const,
 		async: viewSignatureMethodDeclaration$async,
 		unsafe: viewSignatureMethodDeclaration$unsafe,
+		safe: viewSignatureMethodDeclaration$safe,
 		extern: viewSignatureMethodDeclaration$extern,
 		name: viewSignatureMethodDeclaration$name,
 		typeParameters: viewSignatureMethodDeclaration$typeParameters,
@@ -31786,6 +31843,7 @@ function viewSignatureMethodDeclaration(data: RecordPosition, tree: TreeHandle):
 		const: $with$const,
 		async: $with$async,
 		unsafe: $with$unsafe,
+		safe: $with$safe,
 		extern: $with$extern,
 		name: $with$name,
 		typeParameters: $with$typeParameters,
@@ -32039,6 +32097,9 @@ function $with$right(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$rights(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.rights'), _wrap, 'rights', args);
+}
+function $with$safe(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.safe'), _wrap, 'safe', args);
 }
 function $with$separator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.separator'), _wrap, 'separator', args);

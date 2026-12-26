@@ -348,7 +348,6 @@ export function placeTokenTreePattern<T>(value: T): T {
 		case TSKindId.ConstKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
-		case TSKindId.FnKeyword:
 		case TSKindId.WhereKeyword:
 		case TSKindId.ImplKeyword:
 		case TSKindId.TraitKeyword:
@@ -411,6 +410,7 @@ export function placeTokenTreePattern<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
 		case TSKindId.StructKeyword:
@@ -460,7 +460,6 @@ export function placeTokenTree<T>(value: T): T {
 		case TSKindId.ConstKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
-		case TSKindId.FnKeyword:
 		case TSKindId.WhereKeyword:
 		case TSKindId.ImplKeyword:
 		case TSKindId.TraitKeyword:
@@ -523,6 +522,7 @@ export function placeTokenTree<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
 		case TSKindId.StructKeyword:
@@ -575,7 +575,6 @@ export function place1<T>(value: T): T {
 		case TSKindId.ConstKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
-		case TSKindId.FnKeyword:
 		case TSKindId.WhereKeyword:
 		case TSKindId.ImplKeyword:
 		case TSKindId.TraitKeyword:
@@ -637,6 +636,7 @@ export function place1<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
 		case TSKindId.StructKeyword:
@@ -686,7 +686,6 @@ export function place2<T>(value: T): T {
 		case TSKindId.ConstKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
-		case TSKindId.FnKeyword:
 		case TSKindId.WhereKeyword:
 		case TSKindId.ImplKeyword:
 		case TSKindId.TraitKeyword:
@@ -748,6 +747,7 @@ export function place2<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
 		case TSKindId.StructKeyword:
@@ -1869,7 +1869,6 @@ export function placeDelimTokenTree<T>(value: T): T {
 		case TSKindId.ConstKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
-		case TSKindId.FnKeyword:
 		case TSKindId.WhereKeyword:
 		case TSKindId.ImplKeyword:
 		case TSKindId.TraitKeyword:
@@ -1931,6 +1930,7 @@ export function placeDelimTokenTree<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
 		case TSKindId.StructKeyword:
@@ -3158,7 +3158,6 @@ export function place63<T>(value: T): T {
 		case TSKindId.ConstKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
-		case TSKindId.FnKeyword:
 		case TSKindId.WhereKeyword:
 		case TSKindId.ImplKeyword:
 		case TSKindId.TraitKeyword:
@@ -3220,6 +3219,7 @@ export function place63<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
 		case TSKindId.StructKeyword:
@@ -3651,7 +3651,6 @@ export function place77<T>(value: T): T {
 		case TSKindId.ConstKeyword:
 		case TSKindId.TypeKeyword:
 		case TSKindId.Eq:
-		case TSKindId.FnKeyword:
 		case TSKindId.WhereKeyword:
 		case TSKindId.ImplKeyword:
 		case TSKindId.TraitKeyword:
@@ -3713,6 +3712,7 @@ export function place77<T>(value: T): T {
 		case TSKindId.DashGt:
 		case TSKindId.Underscore:
 		case TSKindId.DotDotEq:
+		case TSKindId.FnKeyword:
 		case TSKindId.ModKeyword:
 		case TSKindId.PubKeyword:
 		case TSKindId.StructKeyword:
@@ -6659,6 +6659,8 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _safe = strictBooleanStorage(config.safe);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = config.name;
@@ -6668,6 +6670,8 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 	if (handle !== undefined)
 		admitChildren(handle, 'static_item', {
 			visibilityModifier: _visibility_modifier,
+			unsafe: _unsafe,
+			safe: _safe,
 			byReference: _by_reference,
 			mutable: _mutable,
 			name: _name,
@@ -6677,6 +6681,8 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 	const node = {
 		$type: TSKindId.StaticItem as const,
 		_visibility_modifier,
+		_unsafe,
+		_safe,
 		_by_reference,
 		_mutable,
 		_name,
@@ -6685,6 +6691,8 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		visibilityModifier: objectStaticItem$visibilityModifier,
+		unsafe: objectStaticItem$unsafe,
+		safe: objectStaticItem$safe,
 		byReference: objectStaticItem$byReference,
 		mutable: objectStaticItem$mutable,
 		name: objectStaticItem$name,
@@ -6704,6 +6712,8 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 	};
 	node.$with = {
 		visibilityModifier: objectStaticItem$with$visibilityModifier,
+		unsafe: objectStaticItem$with$unsafe,
+		safe: objectStaticItem$with$safe,
 		byReference: objectStaticItem$with$byReference,
 		mutable: objectStaticItem$with$mutable,
 		name: objectStaticItem$with$name,
@@ -6742,6 +6752,14 @@ function buildStaticItem$with(node: Held, setter: string, args: readonly unknown
 				[TSKindId.VisibilityModifier],
 				[]
 			);
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.StaticItem.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildStaticItem({ ...config, unsafe: value }))
+			);
+		case 'safe':
+			return applySetter(args, (value?: Admit<NonNullable<T.StaticItem.Config>['safe']>) =>
+				rebuilt(node, handle, () => buildStaticItem({ ...config, safe: value }))
+			);
 		case 'byReference':
 			return applySetter(args, (value?: Admit<NonNullable<T.StaticItem.Config>['byReference']>) =>
 				rebuilt(node, handle, () => buildStaticItem({ ...config, byReference: value }))
@@ -6769,6 +6787,12 @@ const objectStaticItem$visibilityModifier$hops: readonly HoistHop[] = [objectHop
 export function objectStaticItem$visibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_visibility_modifier'), objectStaticItem$visibilityModifier$hops, false);
 }
+export function objectStaticItem$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._unsafe;
+}
+export function objectStaticItem$safe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._safe;
+}
 export function objectStaticItem$byReference(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._by_reference;
 }
@@ -6786,6 +6810,12 @@ export function objectStaticItem$value(this: Held & Readonly<Record<string, unkn
 }
 export function objectStaticItem$with$visibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'visibilityModifier', args);
+}
+export function objectStaticItem$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unsafe', args);
+}
+export function objectStaticItem$with$safe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'safe', args);
 }
 export function objectStaticItem$with$byReference(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'byReference', args);
@@ -7486,6 +7516,7 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 	const _const = strictBooleanStorage(config.const);
 	const _async = strictBooleanStorage(config.async);
 	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _safe = strictBooleanStorage(config.safe);
 	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -7514,6 +7545,7 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 			const: _const,
 			async: _async,
 			unsafe: _unsafe,
+			safe: _safe,
 			extern: _extern,
 			name: _name,
 			typeParameters: _type_parameters,
@@ -7528,6 +7560,7 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 		_const,
 		_async,
 		_unsafe,
+		_safe,
 		_extern,
 		_name,
 		_type_parameters,
@@ -7541,6 +7574,7 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 		const: objectFunctionSignatureItem$const,
 		async: objectFunctionSignatureItem$async,
 		unsafe: objectFunctionSignatureItem$unsafe,
+		safe: objectFunctionSignatureItem$safe,
 		extern: objectFunctionSignatureItem$extern,
 		name: objectFunctionSignatureItem$name,
 		typeParameters: objectFunctionSignatureItem$typeParameters,
@@ -7565,6 +7599,7 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 		const: objectFunctionSignatureItem$with$const,
 		async: objectFunctionSignatureItem$with$async,
 		unsafe: objectFunctionSignatureItem$with$unsafe,
+		safe: objectFunctionSignatureItem$with$safe,
 		extern: objectFunctionSignatureItem$with$extern,
 		name: objectFunctionSignatureItem$with$name,
 		typeParameters: objectFunctionSignatureItem$with$typeParameters,
@@ -7619,6 +7654,10 @@ function buildFunctionSignatureItem$with(node: Held, setter: string, args: reado
 		case 'unsafe':
 			return applySetter(args, (value?: Admit<NonNullable<T.FunctionSignatureItem.Config>['unsafe']>) =>
 				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, unsafe: value }))
+			);
+		case 'safe':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionSignatureItem.Config>['safe']>) =>
+				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, safe: value }))
 			);
 		case 'extern':
 			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
@@ -7776,6 +7815,9 @@ export function objectFunctionSignatureItem$async(this: Held & Readonly<Record<s
 export function objectFunctionSignatureItem$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._unsafe;
 }
+export function objectFunctionSignatureItem$safe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._safe;
+}
 export function objectFunctionSignatureItem$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_extern');
 }
@@ -7810,6 +7852,9 @@ export function objectFunctionSignatureItem$with$async(this: WithMembers, ...arg
 }
 export function objectFunctionSignatureItem$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'unsafe', args);
+}
+export function objectFunctionSignatureItem$with$safe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'safe', args);
 }
 export function objectFunctionSignatureItem$with$extern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'extern', args);
@@ -15289,8 +15334,8 @@ export function buildClosureParameters(...args: unknown[]): T.ClosureParameters.
 		[
 			[
 				[
-					329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 487, 490, 438, 439, 423, 424, 422, 441, 442
+					330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 261, 313, 314, 316, 317,
+					322, 315, 323, 324, 319, 320, 489, 492, 439, 440, 424, 425, 423, 443, 444
 				],
 				(v: unknown) => buildClosureParameter(v as never)
 			]
@@ -30084,6 +30129,7 @@ export function buildSignatureMethodDeclaration(
 	const _const = strictBooleanStorage(config.const);
 	const _async = strictBooleanStorage(config.async);
 	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _safe = strictBooleanStorage(config.safe);
 	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -30112,6 +30158,7 @@ export function buildSignatureMethodDeclaration(
 			const: _const,
 			async: _async,
 			unsafe: _unsafe,
+			safe: _safe,
 			extern: _extern,
 			name: _name,
 			typeParameters: _type_parameters,
@@ -30126,6 +30173,7 @@ export function buildSignatureMethodDeclaration(
 		_const,
 		_async,
 		_unsafe,
+		_safe,
 		_extern,
 		_name,
 		_type_parameters,
@@ -30139,6 +30187,7 @@ export function buildSignatureMethodDeclaration(
 		const: objectSignatureMethodDeclaration$const,
 		async: objectSignatureMethodDeclaration$async,
 		unsafe: objectSignatureMethodDeclaration$unsafe,
+		safe: objectSignatureMethodDeclaration$safe,
 		extern: objectSignatureMethodDeclaration$extern,
 		name: objectSignatureMethodDeclaration$name,
 		typeParameters: objectSignatureMethodDeclaration$typeParameters,
@@ -30163,6 +30212,7 @@ export function buildSignatureMethodDeclaration(
 		const: objectSignatureMethodDeclaration$with$const,
 		async: objectSignatureMethodDeclaration$with$async,
 		unsafe: objectSignatureMethodDeclaration$with$unsafe,
+		safe: objectSignatureMethodDeclaration$with$safe,
 		extern: objectSignatureMethodDeclaration$with$extern,
 		name: objectSignatureMethodDeclaration$with$name,
 		typeParameters: objectSignatureMethodDeclaration$with$typeParameters,
@@ -30217,6 +30267,10 @@ function buildSignatureMethodDeclaration$with(node: Held, setter: string, args: 
 		case 'unsafe':
 			return applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['unsafe']>) =>
 				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, unsafe: value }))
+			);
+		case 'safe':
+			return applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['safe']>) =>
+				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, safe: value }))
 			);
 		case 'extern':
 			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
@@ -30374,6 +30428,9 @@ export function objectSignatureMethodDeclaration$async(this: Held & Readonly<Rec
 export function objectSignatureMethodDeclaration$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._unsafe;
 }
+export function objectSignatureMethodDeclaration$safe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._safe;
+}
 export function objectSignatureMethodDeclaration$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_extern');
 }
@@ -30417,6 +30474,9 @@ export function objectSignatureMethodDeclaration$with$async(this: WithMembers, .
 }
 export function objectSignatureMethodDeclaration$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'unsafe', args);
+}
+export function objectSignatureMethodDeclaration$with$safe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'safe', args);
 }
 export function objectSignatureMethodDeclaration$with$extern(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'extern', args);

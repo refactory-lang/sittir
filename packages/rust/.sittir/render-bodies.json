@@ -3371,6 +3371,28 @@
 			"kind": "if",
 			"arms": [
 				{
+					"test": "safe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "safe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "safe"
+						},
+						{
+							"kind": "seam",
+							"field": "safe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
 					"test": "extern",
 					"body": [
 						{
@@ -7167,6 +7189,28 @@
 			"kind": "if",
 			"arms": [
 				{
+					"test": "safe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "safe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "safe"
+						},
+						{
+							"kind": "seam",
+							"field": "safe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
 					"test": "extern",
 					"body": [
 						{
@@ -7390,6 +7434,50 @@
 						{
 							"kind": "slot",
 							"name": "visibility_modifier"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "unsafe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "unsafe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "unsafe"
+						},
+						{
+							"kind": "seam",
+							"field": "unsafe_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "safe",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "safe_before"
+						},
+						{
+							"kind": "slot",
+							"name": "safe"
+						},
+						{
+							"kind": "seam",
+							"field": "safe_after"
 						}
 					]
 				}

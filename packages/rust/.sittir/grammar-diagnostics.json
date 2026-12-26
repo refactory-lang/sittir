@@ -109,10 +109,10 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
-          "identifier",
+          "'safe'",
           "'('",
           "'_'"
         ],
@@ -228,8 +228,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
           "'u8'"
@@ -272,8 +272,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
           "'u8'"
@@ -359,11 +359,11 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
-          "identifier"
+          "'safe'"
         ],
         "lookahead": "')'",
         "interpretations": [
@@ -404,7 +404,7 @@
         "symbolSequence": [
           "'impl'",
           "'('",
-          "identifier"
+          "'safe'"
         ],
         "lookahead": "')'",
         "interpretations": [
@@ -441,11 +441,11 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
-          "identifier"
+          "'safe'"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -484,8 +484,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
           "macro_invocation"
@@ -529,8 +529,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
           "'&'",
@@ -650,7 +650,7 @@
       "conflict": {
         "symbolSequence": [
           "'union'",
-          "identifier",
+          "'safe'",
           "'where'",
           "_function_type_pointer_optional1",
           "'fn'",
@@ -691,7 +691,7 @@
       "conflict": {
         "symbolSequence": [
           "'union'",
-          "identifier",
+          "'safe'",
           "'where'",
           "'for'",
           "type_parameters"
@@ -732,11 +732,11 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
-          "identifier",
+          "'safe'",
           "'('",
           "')'"
         ],
@@ -774,11 +774,11 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'::'",
-          "identifier"
+          "'safe'"
         ],
         "lookahead": "'('",
         "interpretations": [
@@ -814,8 +814,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'safe'",
           "'('",
           "'('",
           "'('",
@@ -860,13 +860,14 @@
       "conflict": {
         "symbolSequence": [
           "'struct'",
-          "identifier",
+          "'safe'",
           "'('",
           "crate"
         ],
         "lookahead": "'::'",
         "interpretations": [
           "visibility_modifier",
+          "scoped_identifier",
           "scoped_identifier",
           "scoped_identifier",
           "scoped_type_identifier"
@@ -898,7 +899,7 @@
       "conflict": {
         "symbolSequence": [
           "'struct'",
-          "identifier",
+          "'safe'",
           "'('",
           "'pub'"
         ],
@@ -1231,7 +1232,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -1239,7 +1240,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -1247,7 +1248,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   },
   {
     "scope": "grammar",
@@ -1255,6 +1256,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
+    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 282's seats don't place, though another arm of element.struct.field does"
   }
 ]

@@ -5688,7 +5688,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
 	}
 	interface FunctionSignatureItem {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe' | 'safe';
 	}
 	interface FunctionTypePointer {
 		readonly __modifiers__?: 'unsafe';
@@ -5739,10 +5739,10 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'reference' | 'mutable';
 	}
 	interface SignatureMethodDeclaration {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe' | 'safe';
 	}
 	interface StaticItem {
-		readonly __modifiers__?: 'mutable' | 'byReference' | 'static';
+		readonly __modifiers__?: 'unsafe' | 'safe' | 'mutable' | 'byReference' | 'static';
 	}
 	interface TraitItem {
 		readonly __modifiers__?: 'unsafe';
@@ -5752,7 +5752,16 @@ declare module '../types.js' {
 	}
 	interface SourceFile {
 		readonly __slotModifiers__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly statements:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'default'
+				| 'mutable'
+				| 'negative'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface ExpressionStatement {
@@ -5770,6 +5779,7 @@ declare module '../types.js' {
 				| 'default'
 				| 'mutable'
 				| 'negative'
+				| 'safe'
 				| 'static'
 				| 'unsafe';
 		};
@@ -5989,7 +5999,16 @@ declare module '../types.js' {
 	}
 	interface Block {
 		readonly __slotModifiers__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly statements:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'default'
+				| 'mutable'
+				| 'negative'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 			readonly trailingExpression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
@@ -6165,6 +6184,7 @@ declare module '../types.js' {
 				| 'default'
 				| 'mutable'
 				| 'negative'
+				| 'safe'
 				| 'static'
 				| 'unsafe';
 		};
@@ -6178,6 +6198,7 @@ declare module '../types.js' {
 				| 'default'
 				| 'mutable'
 				| 'negative'
+				| 'safe'
 				| 'static'
 				| 'unsafe';
 		};

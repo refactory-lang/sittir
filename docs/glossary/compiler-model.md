@@ -6993,7 +6993,10 @@ Whether a mounted child can be a node arm. A supertype qualifies when it is vari
 
 ### `packages/codegen/src/compiler/model/sub-factories.ts::armValuesOf`
 
-The values `derive` walks for one slot. A value mounts one of two ways: a
+The values `derive` walks for one slot. A flag slot (`storageInfo` of kind
+`boolean`) has none: a flag is a modifier of the node, not a form of it, even
+where it is one of several words a choice names (rust's `safe` and `unsafe`
+before a `static`). In any other slot a value mounts one of two ways: a
 labelled value (`isLabelled`) mounts unless it is a node-backed member of the
 supertype its label names (`isInlinedMember` — an inlined supertype member
 is that supertype's own arm, not a second arm of the slot holding the

@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'fc2fb4216fe1610c3736ac36b89e94cb3e7bb53f8289ff016f35212a839d1543';
+export const hash = '9e3f6692e4e5968216c6aa39d22df571545e20443a97b394d56bc84cf4eb268d';
 
 export const renames = {
 	source_file: 'file',
@@ -158,7 +158,7 @@ export default grammar(
 			scoped_type_identifier: { '0': field('qualifier') },
 			scoped_type_identifier_in_expression_position: { '0': field('qualifier') },
 			slice_pattern: { '1/0': field('elements') },
-			static_item: { '1': field('static'), '2/0': field('by_reference') },
+			static_item: { '2': field('static'), '3/0': field('by_reference') },
 			struct_expression: { '0': field('type') },
 			token_repetition_pattern: { '2': field('tokens') },
 			token_tree_pattern_brace: { '1': field('tokens') },

@@ -227,6 +227,7 @@
 					"declaration.variable.name builds no integer number"
 				],
 				"declaration.variable.type, left out": [
+					"declaration.variable builds no modifier safe",
 					"declaration.variable builds no modifier static"
 				],
 				"pattern.declaration.variable.$modifiers, left out": [
@@ -344,7 +345,6 @@
 			"declaration.constant.public",
 			"declaration.constant.public.parent",
 			"declaration.constant.public.restricted",
-			"declaration.function.signature",
 			"declaration.function.signature.private",
 			"declaration.function.signature.public.internal",
 			"declaration.function.signature.public.parent",
@@ -412,7 +412,6 @@
 			"declaration.type.struct.tuple.public.parent",
 			"declaration.type.struct.tuple.public.restricted",
 			"declaration.type.struct.unit.private",
-			"declaration.type.struct.unit.public",
 			"declaration.type.struct.unit.public.internal",
 			"declaration.type.struct.unit.public.parent",
 			"declaration.type.struct.unit.public.restricted",
@@ -427,7 +426,6 @@
 			"declaration.type.union.public.parent",
 			"declaration.type.union.public.restricted",
 			"declaration.variable.private",
-			"declaration.variable.public",
 			"declaration.variable.public.internal",
 			"declaration.variable.public.parent",
 			"declaration.variable.public.restricted",

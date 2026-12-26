@@ -2136,6 +2136,10 @@ The alias associated-types adds beneath `declaration.member`: an associated type
 
 The union a python annotation takes: a type, or, where the map composes python type forms, an expression, since a python annotation is an expression. Elsewhere the expression arm is `Missing`, so the other languages' annotations stay types. A type parameter's bounds and a generic's type arguments take it too.
 
+### `packages/types/src/vocabulary/features/unsafe-code/declaration.ts::Declaration`
+
+The marks unsafe-code sets on declarations. `unsafe`: its use, or for a trait or an `extern` block its implementation or its items, needs an unsafe block. `safe`: an item of an `unsafe extern` block that code may use without one. Only a function or method without a body and a variable take `safe`, since only those stand in such a block.
+
 ### `packages/types/src/vocabulary/features/unsafe-code/statement.ts::Statement`
 
 The unsafe-code statement of the vocabulary.

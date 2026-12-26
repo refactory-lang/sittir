@@ -760,6 +760,7 @@ declare module './declaration.ts' {
 					features.StaticTypes,
 					staticTypes.Declaration.Function.Signature<G, K>['returnType']
 				>;
+				readonly safe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Function.Signature<G, K>['safe']>;
 				readonly typeParameters?: gate.In<
 					G,
 					features.GenericSignatures,
@@ -1923,6 +1924,7 @@ declare module './declaration.ts' {
 						features.StaticTypes,
 						staticTypes.Declaration.Member.Method.Signature<G, K>['returnType']
 					>;
+					readonly safe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Member.Method.Signature<G, K>['safe']>;
 					readonly typeParameters?: gate.In<
 						G,
 						features.GenericSignatures,
@@ -3410,8 +3412,10 @@ declare module './declaration.ts' {
 			>;
 			readonly mutable?: gate.In<G, features.RustDeclarations, rustDeclarations.Declaration.Variable<G, K>['mutable']>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Variable<G, K>['names']>;
+			readonly safe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Variable<G, K>['safe']>;
 			readonly static?: gate.In<G, features.StaticStorage, staticStorage.Declaration.Variable<G, K>['static']>;
 			readonly type?: gate.In<G, features.TypeAnnotations, typeAnnotations.Declaration.Variable<G, K>['type']>;
+			readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Variable<G, K>['unsafe']>;
 			readonly values?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Variable<G, K>['values']>;
 		}
 		namespace Variable {
@@ -8793,6 +8797,7 @@ declare module './utils.ts' {
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.private': {
@@ -8801,6 +8806,7 @@ declare module './utils.ts' {
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.public': {
@@ -8809,6 +8815,7 @@ declare module './utils.ts' {
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.public.internal': {
@@ -8817,6 +8824,7 @@ declare module './utils.ts' {
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.public.parent': {
@@ -8825,6 +8833,7 @@ declare module './utils.ts' {
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.public.restricted': {
@@ -8833,6 +8842,7 @@ declare module './utils.ts' {
 			readonly const: features.CompileTimeEvaluation;
 			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.import.alias': {
@@ -9336,6 +9346,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9351,6 +9362,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9366,6 +9378,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9381,6 +9394,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9396,6 +9410,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9411,6 +9426,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9426,6 +9442,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9441,6 +9458,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9456,6 +9474,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9471,6 +9490,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9486,6 +9506,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9501,6 +9522,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9516,6 +9538,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9531,6 +9554,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9546,6 +9570,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9561,6 +9586,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9576,6 +9602,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9591,6 +9618,7 @@ declare module './utils.ts' {
 			readonly override: features.MemberOverrides;
 			readonly privateName: features.Encapsulation;
 			readonly readonly: features.ReadonlyMembers;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -10075,7 +10103,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.constant': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10084,7 +10114,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.pattern': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10093,7 +10125,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.private': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10102,7 +10136,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.public': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10111,7 +10147,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.public.internal': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10120,7 +10158,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.public.parent': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10129,7 +10169,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.public.restricted': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10138,7 +10180,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.reassignable': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10147,7 +10191,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.reassignable.function_scoped': {
 			readonly ambient: features.AmbientDeclarations;
@@ -10156,7 +10202,9 @@ declare module './utils.ts' {
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'element.pair': { readonly computed: features.ComputedKeys };
 		readonly 'expression.call': { readonly optionalChain: features.OptionalChaining };
