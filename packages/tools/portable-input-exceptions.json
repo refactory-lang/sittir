@@ -539,7 +539,7 @@
 					"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters, returnType)"
 				],
 				"statement.export.module, left out": [
-					"portable build: no typescript form of statement.export builds this structure (slots exportClause, modifiers typeOnly)"
+					"statement.export.exportClause takes no declaration.export.namespace"
 				]
 			}
 		},
@@ -848,12 +848,12 @@
 			"statement.loop.for_each",
 			"statement.loop.while",
 			"statement.scope",
+			"type.expression.comprehension.map.mutable.optional",
+			"type.expression.comprehension.map.mutable.required",
+			"type.expression.comprehension.map.readonly",
+			"type.expression.comprehension.map.readonly.optional",
+			"type.expression.comprehension.map.readonly.required",
 			"type.expression.unary.unique",
-			"type.mapped.mutable.optional",
-			"type.mapped.mutable.required",
-			"type.mapped.readonly",
-			"type.mapped.readonly.optional",
-			"type.mapped.readonly.required",
 			"type.primitive",
 			"type.primitive.boolean",
 			"type.primitive.floating.float64",
