@@ -43,6 +43,12 @@ pub struct NodeLayout<T> {
     /// copy and each list its items were set on, never by a list put in its
     /// place. None for a list that has made none.
     pub trailing: Option<bool>,
+    /// The node's text as its read found it (`$_layout.text`), for a kind
+    /// whose slots don't spell all of it (`options::KindFlags::KEEPS_TEXT`):
+    /// what it prints in place of its slots. A copy carries it, a change of a
+    /// slot drops it. A node still in its tree prints from its source and has
+    /// none here.
+    pub text: Option<Box<str>>,
     /// The edges whose neighbour a built holder changed (`$_layout.changed`):
     /// at prepare the node's sides there drop their layout runs and balance
     /// the depth of the runs they keep (`trivia::on_changed_edge`).
@@ -74,12 +80,13 @@ pub struct NodeLayout<T> {
 
 impl<T: HeapBytes> HeapBytes for NodeLayout<T> {
     fn heap_bytes(&self) -> usize {
-        let Self { trivia, edges, at, span, flanks, trailing: _, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows } = self;
+        let Self { trivia, edges, at, span, flanks, trailing: _, text, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows } = self;
         trivia.heap_bytes()
             + edges.heap_bytes()
             + at.heap_bytes()
             + span.heap_bytes()
             + flanks.heap_bytes()
+            + text.heap_bytes()
             + units.heap_bytes()
             + slots.heap_bytes()
             + captures.heap_bytes()
@@ -348,6 +355,7 @@ impl<T> Default for NodeLayout<T> {
             span: None,
             flanks: crate::layout_kinds::Flanks::default(),
             trailing: None,
+            text: None,
             changed: crate::slot::ChangedEdges { leading: false, trailing: false },
             units: Vec::new(),
             slots: Vec::new(),
@@ -455,7 +463,8 @@ impl<L: Layout + ?Sized> Layout for &mut L {
 
 impl<T: Render + TriviaSeam> NodeLayout<T> {
     /// Writes a node of `kind` between its layout: `render_framed` over its
-    /// trivia and base edges.
+    /// trivia and base edges, its body the text it keeps (`NodeLayout::text`)
+    /// or else `body`.
     pub fn render(
         layout: Option<&Self>,
         kind: Option<KindId>,
@@ -466,8 +475,27 @@ impl<T: Render + TriviaSeam> NodeLayout<T> {
         let trivia = layout.and_then(|layout| layout.trivia.as_ref());
         let edges = layout.and_then(|layout| layout.edges).unwrap_or_default();
         let origin = layout.and_then(|layout| layout.at.as_ref()).map(crate::slot::NodeIdOrCoordinate::from);
-        crate::stack::grown(|| render_framed(trivia, edges, kind, origin, role, w, body))
+        crate::stack::grown(|| match (kind, layout.and_then(|layout| layout.text.as_deref())) {
+            (Some(kind), Some(text)) => render_framed(trivia, edges, Some(kind), origin, role, w, |w| write_kept_text(kind, edges, text.as_bytes(), w)),
+            _ => render_framed(trivia, edges, kind, origin, role, w, body),
+        })
     }
+}
+
+/// Writes `text`, the whole of a comment or directive of `kind`, between the
+/// kind's edges, `edges` those the node stamps: what a text in a side writes,
+/// and what a node that keeps its text writes in place of its slots
+/// (`options::KindFlags::KEEPS_TEXT`). Such a text ends its line, so the line
+/// breaks that end it are layout (`RenderSink::layout_text_bytes`).
+///
+/// # Errors
+///
+/// What `w` refuses.
+pub(crate) fn write_kept_text(kind: KindId, edges: Edges, text: &[u8], w: &mut dyn RenderSink) -> RenderResult {
+    w.edge(kind, Side::Before, edges.before);
+    w.layout_text(text)?;
+    w.edge(kind, Side::After, edges.after);
+    Ok(())
 }
 
 /// Writes a node of `kind` between its trivia and base edges. An owner first
@@ -589,6 +617,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
                 },
                 changed: property(env, napi_val, c"changed")?.unwrap_or_default(),
                 trailing: property(env, napi_val, c"trailing")?,
+                text: property::<String>(env, napi_val, c"text")?.map(String::into_boxed_str),
                 units: property(env, napi_val, c"units")?.unwrap_or_default(),
                 slots: property(env, napi_val, c"slots")?.unwrap_or_default(),
                 captures: Vec::new(),
@@ -682,7 +711,7 @@ impl ::napi::bindgen_prelude::ToNapiValue for StoredLayout {
 
 #[cfg(feature = "napi-bindings")]
 impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLayout<T> {
-    /// `{ trivia?, at?, span?, flanks?, trailing?, units?, slots? }`, each only when present: what a read writes.
+    /// `{ trivia?, at?, span?, flanks?, trailing?, text?, units?, slots? }`, each only when present: what a read writes.
     /// The edges never cross back.
     unsafe fn to_napi_value(env: ::napi::sys::napi_env, val: Self) -> ::napi::Result<::napi::sys::napi_value> {
         use crate::boundary::{object_with_present, present, present_with};
@@ -694,6 +723,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLay
                 present(env, c"span", val.span)?,
                 present(env, c"flanks", (!val.flanks.is_none()).then(|| val.flanks.word()))?,
                 present(env, c"trailing", val.trailing)?,
+                present(env, c"text", val.text.map(String::from))?,
                 present(env, c"units", (!val.units.is_empty()).then_some(val.units))?,
                 present(env, c"slots", (!val.slots.is_empty()).then_some(val.slots))?,
             ])

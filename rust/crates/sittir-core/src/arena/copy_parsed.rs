@@ -281,8 +281,10 @@ impl ParsedCopier<'_> {
     }
 
     /// The copy of the side record `side` of `record`, for its copy at
-    /// `copy`. Its rows are left to `copy_sides`: until then the copy names
-    /// the side record under them.
+    /// `copy`, with the position of one whose own side record names no span
+    /// of the source, also when it names a text that it keeps
+    /// (`side::kept_text`). Its rows are left to `copy_sides`: until then the
+    /// copy names the side record under them.
     fn copy_side(&mut self, record: Address, side: Address, copy: Address) -> Result<Address, ArenaError> {
         if side == Address::NONE {
             return Err(malformed("copied record with no side record", record));
@@ -293,9 +295,12 @@ impl ParsedCopier<'_> {
             Some(rows) => rows.next.ok_or(malformed("copied rows over no side record", side))?,
         };
         let (mut words, mut entries) = (std::mem::take(&mut self.fields), std::mem::take(&mut self.entries));
-        match copied_fields(&self.writer, under, self.from, self.to, &mut words, &mut entries)? {
-            Some(span) => self.writer.holds_text(span.entry())?,
-            None => self.keep_position(record, copy)?,
+        let text = copied_fields(&self.writer, under, self.from, self.to, &mut words, &mut entries)?;
+        if let Some((text, _)) = text {
+            self.writer.holds_text(text.entry())?;
+        }
+        if text.is_none_or(|(_, kept)| kept) {
+            self.keep_position(record, copy)?;
         }
         let len = narrow(words.len());
         let fields = self.writer.alloc(len)?;

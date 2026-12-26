@@ -127,7 +127,7 @@ pub enum SeatPath {
 
 /// A kind's flags in the kind flag table, as a set.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub struct KindFlags(pub u8);
+pub struct KindFlags(pub u16);
 
 impl KindFlags {
     pub const NONE: Self = Self(0);
@@ -173,6 +173,12 @@ impl KindFlags {
     /// directive argument). A token that takes either there, an escape, keeps
     /// its `\r`: the token after it holds the `\n`.
     pub const SWALLOWS_CR: Self = Self(1 << 7);
+    /// A comment or directive, or a part of one, whose slots don't spell all
+    /// of its text, as C#'s directives don't: the blanks between their tokens
+    /// and a comment behind them are in no slot. A node of the kind keeps its text beside
+    /// its slots (`NodeLayout::text`, a parsed record's `SideRecord::at`),
+    /// which is what it prints until a slot of it changes.
+    pub const KEEPS_TEXT: Self = Self(1 << 8);
 
     /// Whether the set holds any flag of `other`.
     #[must_use]

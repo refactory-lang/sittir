@@ -38,7 +38,7 @@ import {
 import { distinctNamer, toScreamingSnakeCase } from '../compiler/model/casing.ts';
 import type { KindBoundary } from './boundary-arms.ts';
 import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, type ChildIndex } from './options.ts';
-import { carriageReturnKinds, isLineBreakText, layoutBreakKinds, lineBreakTerminatedKinds, lineTerminatedKinds } from '../compiler/model/trivia.ts';
+import { carriageReturnKinds, isLineBreakText, layoutBreakKinds, lineBreakTerminatedKinds, lineTerminatedKinds, triviaWithoutFullForm } from '../compiler/model/trivia.ts';
 import { PREFERRED_NEWLINE, indentChars, indentUnitOf, newlineArms } from '../compiler/model/layout-kinds.ts';
 import type { JoinFacts } from '@sittir/model/join-seams';
 import { armIdOf, idOf, type IdEntry } from '../compiler/model/render-options-rs.ts';
@@ -144,6 +144,7 @@ const KIND_JOINS_NEXT = 16;
 const KIND_TERMINATOR_ONLY = 32;
 const KIND_LAYOUT_BREAKS = 64;
 const KIND_SWALLOWS_CR = 128;
+const KIND_KEEPS_TEXT = 256;
 
 const DELIMITER_BITS: Readonly<Record<string, number>> = Object.fromEntries(
 	Object.entries(Delimiter).map(([member, bits]) => [`Delimiter.${member}`, bits])
@@ -180,7 +181,11 @@ function kindFlagsOf(
 			(carriageReturnKinds(nodeMap).has(model) ? KIND_SWALLOWS_CR : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
 	}
-	for (const id of ownTextIdsOf(kindEntries, nodeMap)) flags.set(id, (flags.get(id) ?? 0) | KIND_OWN_TEXT);
+	const add = (ids: Iterable<number>, flag: number): void => {
+		for (const id of ids) flags.set(id, (flags.get(id) ?? 0) | flag);
+	};
+	add(ownTextIdsOf(kindEntries, nodeMap), KIND_OWN_TEXT);
+	add(triviaWithoutFullForm(nodeMap), KIND_KEEPS_TEXT);
 	return [...flags].map(([id, bits]) => ({ id, flags: bits })).sort((a, b) => a.id - b.id);
 }
 

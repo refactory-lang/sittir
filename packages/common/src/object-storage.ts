@@ -49,13 +49,14 @@ import {
 	type CarriedLayout,
 	type NodeDataLayout
 } from './node-data.ts';
+import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksLeft } from './flanks.ts';
 import { isCoordinate, type TriviaSideName } from './read.ts';
 import { memberIn } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
 import { linked } from './stored-slot.ts';
 import { isCopyToken, TREE, treeTokenOf } from './tree-token.ts';
-import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 export interface NodeData {
 	$type: number;
@@ -582,7 +583,7 @@ export class ObjectStorage {
 		return isObject(value) ? this.copyOf(value, tokens) : value;
 	}
 
-	#carriedLayout({ trivia, units, slots, flanks, trailing }: CarriedLayout, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
+	#carriedLayout({ trivia, units, slots, flanks, trailing, text }: CarriedLayout, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
 		const own = tokens === undefined ? (entry: unknown): unknown => entry : (entry: unknown): unknown => this.#ownCopy(entry, tokens);
 		const carried: NodeDataLayout = {};
 		if (trivia != null) carried.trivia = mapSideEntries(trivia as TriviaSides<unknown>, own);
@@ -593,6 +594,7 @@ export class ObjectStorage {
 		if (slots !== undefined && slots.length > 0) carried.slots = slots;
 		if (flanks !== undefined) carried.flanks = flanks;
 		if (trailing !== undefined) carried.trailing = trailing;
+		if (text !== undefined && changes.length === 0) carried.text = text;
 		return Object.keys(carried).length === 0 ? undefined : carried;
 	}
 
@@ -633,7 +635,7 @@ export class ObjectStorage {
 	#ownEntry(entry: object, placed: unknown): unknown {
 		if (!isObject(placed)) return placed;
 		if (isBuilt(placed)) return !isRouted(entry) && placed === dataOf(entry) ? this.copyOf(placed) : placed;
-		return this.#handle !== undefined && keepsSource(this.#handle.current.trivia, (placed as NodeData).$type) ? placed : ownData(entry);
+		return (placed as NodeData).$type === ERROR_KIND_ID ? placed : ownData(entry);
 	}
 
 	#writing(node: Held, write: (holder: ObjectLink | null, stays: Stays) => void): void {

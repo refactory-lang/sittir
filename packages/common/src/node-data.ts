@@ -860,9 +860,10 @@ export interface PointSpanData {
  * crosses with it, its list slots' stored layout (`slots`, as a read gives
  * it), a snapshot node's span, the flanks of a snapshot's root as its read
  * stamped them or those an edited root carries (`flanks`), a list's own
- * trailing choice (`trailing`), and the edges whose neighbour changed
- * (`changed`), where its sides drop their layout runs. Absent when the node
- * has none of these.
+ * trailing choice (`trailing`), the text a directive prints in place of its
+ * slots until one of them changes (`text`), and the edges whose neighbour
+ * changed (`changed`), where its sides drop their layout runs. Absent when
+ * the node has none of these.
  */
 export interface NodeDataLayout {
 	trivia?: unknown;
@@ -871,10 +872,11 @@ export interface NodeDataLayout {
 	span?: PointSpanData;
 	flanks?: number;
 	trailing?: boolean;
+	text?: string;
 	changed?: ChangedEdges;
 }
 
-export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks' | 'trailing'>;
+export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks' | 'trailing' | 'text'>;
 
 const DECIDED_LAYOUT_KEYS: ReadonlySet<string> = new Set(['at', 'trivia', 'units', 'slots', 'sides', 'changed']);
 
@@ -1037,7 +1039,8 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 	for (const [key, held] of Object.entries(given ?? {})) {
 		if (!DECIDED_LAYOUT_KEYS.has(key)) ((out.$_layout ??= {}) as Record<string, unknown>)[key] = held;
 	}
-	const { slots, trivia, units }: NodeDataLayout = fold ? { slots: given?.slots, trivia: triviaOf(value), units: unitSidesOf(value) } : layoutOf(value);
+	const { slots, trivia, units, text }: NodeDataLayout = fold ? { slots: given?.slots, trivia: triviaOf(value), units: unitSidesOf(value) } : layoutOf(value);
+	if (text !== undefined) setLayout(out, 'text', text);
 	if (slots !== undefined && slots.length > 0) setLayout(out, 'slots', slots);
 	if (trivia != null) {
 		if (fold) forEachTriviaList(trivia as TriviaSides<unknown>, assertTriviaHoldsTree);

@@ -1,6 +1,6 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
-import { keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, PLAIN_KINDS, plainCoordinate, refuseErrorEntry, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
@@ -349,7 +349,7 @@ function entryWire(node: object, side: TriviaSideName, unit?: UnitSidesWire): (e
 		const named = sideEntryOf(entry, arena, holder);
 		if (named === undefined) return toNodeData(snapshotOf(entry) as AnyUntypedNode, PLAIN_KINDS);
 		if (arena !== undefined) return named;
-		if (isOwn(entry) || (holder !== undefined && keepsSource(holder.trivia, entry.$type as number))) return plainCoordinate(named as NodeCoordinate) as unknown as WireNode;
+		if (isOwn(entry) || entry.$type === ERROR_KIND_ID) return plainCoordinate(named as NodeCoordinate) as unknown as WireNode;
 		return toDetachedNodeData(entry as AnyUntypedNode, PLAIN_KINDS);
 	};
 }

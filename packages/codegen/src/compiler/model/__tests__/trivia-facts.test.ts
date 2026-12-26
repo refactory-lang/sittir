@@ -92,12 +92,12 @@ describe('trivia model facts', () => {
 		]);
 	});
 
-	it('names the extras whose slots do not hold all of their text: the directives of C#, and no comment', async () => {
+	it('names the extras whose slots do not hold all of their text, and the parts of theirs that do not: the directives of C#, and no comment', async () => {
 		const named = async (grammar: string): Promise<(string | undefined)[]> => {
 			const { nodes } = await nodeMapOf(grammar);
 			return triviaWithoutFullForm(await nodeMapOf(grammar)).map((id) => [...nodes.values()].find((node) => node.kindId === id)?.kind);
 		};
-		expect(await named('csharp')).toEqual(['region', 'endregion', 'line', 'pragma', 'nullable', 'error', 'warning', 'define', 'undef'].map((name) => `preproc_${name}`));
+		expect(await named('csharp')).toEqual(['region', 'endregion', 'line', 'pragma', 'nullable', 'error', 'warning', 'define', 'undef', 'line_arm1', 'line_arm2', 'pragma_arm1', 'pragma_arm2'].map((name) => `preproc_${name}`));
 		expect(await Promise.all(['rust', 'python', 'typescript', 'scm'].map(named))).toEqual([[], [], [], []]);
 	});
 

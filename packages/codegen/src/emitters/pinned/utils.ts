@@ -62,7 +62,6 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 		['layout', setOf(kinds.NumberKeyword, numbers(trivia.layout))],
 		['innerRegions', innerRegions],
 		['namedUnits', setOf(kinds.NumberKeyword, numbers(trivia.namedUnits))],
-		...(trivia.noFullForm.length === 0 ? [] : [['noFullForm', setOf(kinds.NumberKeyword, numbers(trivia.noFullForm))] as const]),
 		...whitespace
 	]);
 	const root = t.program({

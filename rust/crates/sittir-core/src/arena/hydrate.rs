@@ -152,6 +152,9 @@ pub struct Hydration<'a> {
     /// Where each value with a text of its own stood in the source
     /// (`SideRecord::positions`), in the order the walk wrote them.
     positions: Vec<(Address, Span)>,
+    /// The options the read resolves by, whose kind flags say which comments
+    /// keep their text (`options::KindFlags::KEEPS_TEXT`).
+    options: Option<&'a crate::options::ResolvedOptions>,
     /// The source's tokens as the walk meets them, which its end reads the
     /// facts of the source's bytes from.
     tokens: Option<crate::byte_facts::Tokens<'a>>,
@@ -253,6 +256,14 @@ pub trait HydrateInto: RecordSpace {
     /// What interning the text and writing the `TextRef` refuse.
     fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError>;
 
+    /// The text `text` a comment's record keeps beside its cells, which its
+    /// side record holds.
+    ///
+    /// # Errors
+    ///
+    /// What interning the text refuses.
+    fn kept_text(&mut self, text: &[u8]) -> Result<TextRef, ArenaError>;
+
     /// The layout of a record of `kind`, none for a kind with no record
     /// shape.
     fn shape(&self, kind: KindId) -> Option<super::RecordShape>;
@@ -294,6 +305,10 @@ impl HydrateInto for super::ParsedWriter<'_> {
 
     fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError> {
         super::ParsedWriter::own_text_ref(self, kind, text)
+    }
+
+    fn kept_text(&mut self, text: &[u8]) -> Result<TextRef, ArenaError> {
+        super::ParsedWriter::kept_text(self, text)
     }
 
     fn shape(&self, kind: KindId) -> Option<super::RecordShape> {
@@ -968,7 +983,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, positions: Vec::new(), tokens: None, slot: None }
+        Self { tree, extras: None, runs: Vec::new(), open: 0, opened: 0, met: None, entering: None, met_at: None, read: None, kinds: None, stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, positions: Vec::new(), options: None, tokens: None, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -1109,8 +1124,13 @@ impl<'a> Hydration<'a> {
         if !draft.in_comment {
             return self.tree.text_ref(kind, span);
         }
-        let text = self.text.get(span.range()).ok_or(ArenaError::Malformed { what: "a comment's text", word: span.start })?;
+        let text = self.own_text(span)?;
         self.tree.own_text_ref(kind, text)
+    }
+
+    /// The bytes `span` of the source, which a comment is to hold as its own.
+    fn own_text(&self, span: Span) -> Result<&'a [u8], ArenaError> {
+        self.text.get(span.range()).ok_or(ArenaError::Malformed { what: "a comment's text", word: span.start })
     }
 
     /// Records that the cell at `site` of `draft` describes the node met at
@@ -1390,7 +1410,10 @@ impl<'a> Hydration<'a> {
     }
 
     /// Ends the walk of the record `draft` of `kind`: writes its side record
-    /// `side`, and answers what its holder holds, the record.
+    /// `side`, and answers what its holder holds, the record. The side record
+    /// names the bytes `span` of the source. That of a comment's record, or
+    /// of one inside a comment, names none, and `span` is its position
+    /// (`SideRecord::positions`); a directive's names the text it keeps.
     ///
     /// # Errors
     ///
@@ -1401,12 +1424,15 @@ impl<'a> Hydration<'a> {
         if shape.is_none() && kind != KindId::ERROR {
             return Err(ArenaError::Malformed { what: "a parsed record of a kind with no shape", word: u32::from(kind.0) }.into());
         }
+        let mut keeps_text = false;
         let at = if draft.in_comment && shape.is_some_and(|shape| !shape.cells.is_empty()) {
             self.positions.push((draft.at, span));
-            None
+            keeps_text = self.options.is_some_and(|options| options.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT));
+            keeps_text.then(|| self.own_text(span).and_then(|text| self.tree.kept_text(text))).transpose()?
         } else {
             Some(self.tree.span(span)?)
         };
+        let side = SideRecord { keeps_text, ..side };
         let found = opened(&self.runs[..self.open], draft.at);
         let names_read = if found.is_some() { self.read.is_some() } else { side.read.is_some() };
         let side = match found {
@@ -1693,7 +1719,7 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), runs: std::mem::take(&mut room.runs), ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, options: ctx.read_options, tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), runs: std::mem::take(&mut room.runs), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;

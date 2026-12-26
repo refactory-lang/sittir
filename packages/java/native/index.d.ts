@@ -510,12 +510,13 @@ export type NodeIndex = number
 /**
  * What `triviaSide`, `unitSides` and `slotLayouts` answer for the
  * node at `index` of the live tree `treeId`, a root's flanks
- * (`Flanks::word`) and a list's trailing choice
- * (`NodeLayout::trailing`), in one call: `{ trivia?, units?,
- * slots?, flanks?, trailing? }`, each field and each side only
- * when it holds something. Refuses as `triviaSide` does.
+ * (`Flanks::word`), a list's trailing choice
+ * (`NodeLayout::trailing`) and the text a directive keeps
+ * (`NodeLayout::text`), in one call: `{ trivia?, units?, slots?,
+ * flanks?, trailing?, text? }`, each field and each side only when
+ * it holds something. Refuses as `triviaSide` does.
  */
-export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean }
+export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string }
 
 /**
  * r" Parse `source` with `engine` and keep no tree: the read
@@ -694,6 +695,13 @@ export declare const SIDE_FIELD_EDGES: number
 export declare const SIDE_FIELD_FLANKS: number
 
 export declare const SIDE_FIELD_INNER: number
+
+/**
+ * r" Whether a side record's `AT` is the text its record keeps, a
+ * r" bit of the mask that takes no words
+ * r" (`arena::side::field::KEEPS_TEXT`).
+ */
+export declare const SIDE_FIELD_KEEPS_TEXT: number
 
 export declare const SIDE_FIELD_LEADING: number
 

@@ -491,11 +491,12 @@ macro_rules! napi_engine {
 
         /// What `triviaSide`, `unitSides` and `slotLayouts` answer for the
         /// node at `index` of the live tree `treeId`, a root's flanks
-        /// (`Flanks::word`) and a list's trailing choice
-        /// (`NodeLayout::trailing`), in one call: `{ trivia?, units?,
-        /// slots?, flanks?, trailing? }`, each field and each side only
-        /// when it holds something. Refuses as `triviaSide` does.
-        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean }")]
+        /// (`Flanks::word`), a list's trailing choice
+        /// (`NodeLayout::trailing`) and the text a directive keeps
+        /// (`NodeLayout::text`), in one call: `{ trivia?, units?, slots?,
+        /// flanks?, trailing?, text? }`, each field and each side only when
+        /// it holds something. Refuses as `triviaSide` does.
+        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string }")]
         pub fn node_layout(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>> {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.node_layout(index)))
         }
@@ -936,6 +937,11 @@ macro_rules! napi_engine {
             pub const SIDE_FIELD_TRAILING_CHOICE: u32 = $crate::arena::side::field::TRAILING_CHOICE;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_TRAILING_CHOICE_VALUE: u32 = $crate::arena::side::field::TRAILING_CHOICE_VALUE;
+            /// Whether a side record's `AT` is the text its record keeps, a
+            /// bit of the mask that takes no words
+            /// (`arena::side::field::KEEPS_TEXT`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_KEEPS_TEXT: u32 = $crate::arena::side::field::KEEPS_TEXT;
             /// A side record of rows' fields, each one's mask bit, and the
             /// words a site takes in its table (`arena::side::RowFields`).
             #[::napi_derive::napi]

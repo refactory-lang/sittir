@@ -42,6 +42,9 @@ pub mod field {
     /// holds one, and whether that is for a separator after its last item
     /// (`SideRecord::trailing_choice`).
     pub const TRAILING_CHOICE: u32 = super::mask::TRAILING_CHOICE;
+    /// Whether `AT` is the text the record keeps (`SideRecord::keeps_text`),
+    /// a bit that takes no words.
+    pub const KEEPS_TEXT: u32 = super::mask::KEEPS_TEXT;
     pub const TRAILING_CHOICE_VALUE: u32 = super::mask::TRAILING_CHOICE_VALUE;
     pub const LEADING: u32 = super::mask::LEADING;
     pub const TRAILING: u32 = super::mask::TRAILING;
@@ -129,14 +132,16 @@ pub(crate) mod mask {
     pub const REPLACED: u32 = 1 << 24;
     pub const SPANS_AND_POSITIONS: u32 = 1 << 25;
     pub const TRAILING_CHOICE: u32 = 1 << 26;
+    /// Set only beside `AT` (`super::read_mask`).
+    pub const KEEPS_TEXT: u32 = 1 << 27;
     pub const AT_SITE: u32 = 1 << 28;
     /// Set only beside `TRAILING_CHOICE` (`super::read_mask`).
     pub const TRAILING_CHOICE_VALUE: u32 = 1 << 29;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    /// Every field a side record holds; bits 3 and 27 name none.
-    pub const ALL: u32 = ((1 << 30) - 1) & !(1 << 3 | 1 << 27);
+    /// Every field a side record holds; bit 3 names none.
+    pub const ALL: u32 = ((1 << 30) - 1) & !(1 << 3);
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -807,13 +812,14 @@ pub(super) fn fill_replaced(space: &mut dyn RecordSpace, source: Address, list: 
 /// is 0 there, and in `named` with the word that is to name its copy. The
 /// parent stays the original's: it only says that the record is not its
 /// source's root. Answers the span the copy holds, whose entry's hold is
-/// the copy's to take.
+/// the copy's to take, with whether it is the text the record keeps
+/// (`SideRecord::keeps_text`).
 ///
 /// # Errors
 ///
 /// `ArenaError::Malformed` for a side record of rows, and for one that names
 /// no source side record or another; and what reading it refuses.
-pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, to: Address, words: &mut Vec<u32>, named: &mut Vec<(u32, Address)>) -> Result<Option<TextRef>, ArenaError> {
+pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, to: Address, words: &mut Vec<u32>, named: &mut Vec<(u32, Address)>) -> Result<Option<(TextRef, bool)>, ArenaError> {
     words.clear();
     named.clear();
     let mut fields = Fields::of(arena, at);
@@ -853,7 +859,7 @@ pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, t
             }
         }
     }
-    Ok(span)
+    Ok(span.map(|span| (span, flags & mask::KEEPS_TEXT != 0)))
 }
 
 /// The mask of a read's own side record (`SideRecord::of_read`).
@@ -868,8 +874,16 @@ const READ_SIDE_WORDS: u32 = 4;
 pub struct SideRecord {
     /// A parsed record's span: a slice `TextRef` of the blank kind naming
     /// its read's source entry, extended from 65,534 bytes. Its kind is its
-    /// record header's.
+    /// record header's. A comment's record and one inside a comment have no
+    /// span: their cells hold texts of their own, and the read says where
+    /// they stood (`positions`).
     pub at: Option<TextRef>,
+    /// Whether `at` is the text the record keeps, and no span of its read's
+    /// source: a directive's, a slice over the whole of an entry of its own,
+    /// which it prints until a slot of it changes
+    /// (`options::KindFlags::KEEPS_TEXT`). A copy of it that a builder makes
+    /// has it too.
+    pub keeps_text: bool,
     pub edges: Option<Edges>,
     pub span: Option<PointSpan>,
     pub changed: ChangedEdges,
@@ -1113,6 +1127,9 @@ impl SideRecord {
         if self.held_by_error {
             flags |= mask::HELD_BY_ERROR;
         }
+        if self.keeps_text {
+            flags |= mask::KEEPS_TEXT;
+        }
         if let Some(delimiter) = self.delimiter {
             flags |= mask::DELIMITER;
             words(&[u32::from(delimiter.0)]);
@@ -1319,6 +1336,7 @@ impl SideRecord {
         let has = |bit: u32| flags & bit != 0;
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
         record.held_by_error = has(mask::HELD_BY_ERROR);
+        record.keeps_text = has(mask::KEEPS_TEXT);
         record.trailing_choice = has(mask::TRAILING_CHOICE).then_some(has(mask::TRAILING_CHOICE_VALUE));
         let mut found = ListsAt::default();
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
@@ -1377,6 +1395,7 @@ impl SideRecord {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(super) struct SideFacts {
     pub at: Option<TextRef>,
+    pub keeps_text: bool,
     pub source: Option<u32>,
     pub read: Option<Address>,
     pub delimiter: Option<Delimiter>,
@@ -1441,21 +1460,22 @@ impl SideFacts {
         Ok(Self::read_fields(&mut fields, at, flags)?.at_site)
     }
 
-    /// The span of the side record at `at`, read from its words alone; none
-    /// when it holds none.
+    /// The span of the side record at `at`, read from its words alone, with
+    /// whether it is the text its record keeps (`SideRecord::keeps_text`);
+    /// none when it holds none.
     ///
     /// # Errors
     ///
     /// What `SideFacts::read` refuses of its mask and its span, and what
     /// reading its words refuses.
-    pub(super) fn span_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<TextRef>, ArenaError> {
+    pub(super) fn text_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<(TextRef, bool)>, ArenaError> {
         let Some((mut fields, _, flags)) = Self::fields_at(arena, at)? else { return Ok(None) };
         if flags & mask::AT == 0 {
             return Ok(None);
         }
         pass_fields_before(&mut fields, flags, mask::AT)?;
         let head = fields.head()?;
-        read_span(fields.take(TextRef::words_of(head))?).map(Some)
+        Ok(Some((read_span(fields.take(TextRef::words_of(head))?)?, flags & mask::KEEPS_TEXT != 0)))
     }
 
     /// The entry of this side record's run that starts at word `word` of
@@ -1537,7 +1557,7 @@ impl SideFacts {
     }
 
     fn read_fields(fields: &mut Fields<'_>, at: Address, flags: u32) -> Result<SideFacts, ArenaError> {
-        let mut facts = SideFacts { held_by_error: flags & mask::HELD_BY_ERROR != 0, ..SideFacts::default() };
+        let mut facts = SideFacts { held_by_error: flags & mask::HELD_BY_ERROR != 0, keeps_text: flags & mask::KEEPS_TEXT != 0, ..SideFacts::default() };
         each_field(fields, at, flags, #[inline(always)] |field| {
             match field {
                 Field::At(words) => facts.at = Some(read_span(words)?),
@@ -1652,7 +1672,8 @@ impl<'a> HolderRows<'a> {
 fn read_mask(fields: &mut Fields<'_>) -> Result<u32, ArenaError> {
     let [flags] = fields.array()?;
     let value_alone = flags & mask::TRAILING_CHOICE_VALUE != 0 && flags & mask::TRAILING_CHOICE == 0;
-    if flags & !mask::ALL != 0 || flags == 0 || value_alone {
+    let kept_alone = flags & mask::KEEPS_TEXT != 0 && flags & mask::AT == 0;
+    if flags & !mask::ALL != 0 || flags == 0 || value_alone || kept_alone {
         return Err(malformed("side record mask", flags));
     }
     Ok(flags)
@@ -1980,7 +2001,8 @@ pub(super) fn position_of(arena: &dyn ArenaRead, read: Address, at: Address) -> 
 
 /// The bytes the parsed record at `at` took in its source: its side record's
 /// span, or, for a comment's and one inside a comment, whose cells hold texts
-/// of their own, its position (`position_of`).
+/// of their own, its position (`position_of`), a directive that keeps its
+/// text (`kept_text`) included.
 ///
 /// # Errors
 ///
@@ -1988,10 +2010,22 @@ pub(super) fn position_of(arena: &dyn ArenaRead, read: Address, at: Address) -> 
 /// `ArenaError::Malformed` for a record that no read wrote.
 pub fn record_span(arena: &dyn ArenaRead, at: Address) -> Result<Span, ArenaError> {
     let side = super::side_of(arena, at)?;
-    match SideFacts::span_at(arena, side)? {
-        Some(span) => super::text_span(span).ok_or(malformed("parsed record span", at.0)),
-        None => position_of(arena, SideFacts::read_at(arena, side)?.ok_or(malformed("parsed record span", at.0))?, at),
+    match SideFacts::text_at(arena, side)? {
+        Some((span, false)) => super::text_span(span).ok_or(malformed("parsed record span", at.0)),
+        Some((_, true)) | None => position_of(arena, SideFacts::read_at(arena, side)?.ok_or(malformed("parsed record span", at.0))?, at),
     }
+}
+
+/// The text the record at `at` of a kind that keeps one
+/// (`options::KindFlags::KEEPS_TEXT`) holds beside its cells
+/// (`SideRecord::keeps_text`): a parsed one, and a copy of it until a slot
+/// changes. None for any other record.
+///
+/// # Errors
+///
+/// What reading its side record refuses.
+pub(super) fn kept_text(arena: &dyn ArenaRead, at: Address) -> Result<Option<TextRef>, ArenaError> {
+    Ok(SideFacts::text_at(arena, super::side_of(arena, at)?)?.and_then(|(text, kept)| kept.then_some(text)))
 }
 
 /// The bytes the leaf whose `TextRef` is at `text`, named by a cell of the
@@ -2168,6 +2202,7 @@ mod tests {
                 SideSlot { word: 9, space_before: Some(KindId::BLANK), ..SideSlot::default() },
             ],
             parent: Some(Address(77)),
+            keeps_text: true,
             held_by_error: true,
             node: Some(NodeFacts { kind: KindId(39), field: Some(FieldId(9)), alias: Some(KindId(40)), named: true, extra: false, missing: false, holds_error: true }),
             source: Some(3),
@@ -2237,7 +2272,7 @@ mod tests {
             assert_eq!(arena.words(at, 1 + words).expect("its words")[1..], expected[..], "a span of {len} bytes is the TextRef after the mask");
             assert_eq!(SideRecord::read(&arena, at), Ok(record.clone()));
             assert_eq!(SideFacts::read_at(&arena, at), Ok(Some(Address(55))), "the field after a span of {words} words");
-            assert_eq!(SideFacts::span_at(&arena, at), Ok(Some(span)));
+            assert_eq!(SideFacts::text_at(&arena, at), Ok(Some((span, false))));
         }
     }
 
@@ -2355,7 +2390,7 @@ mod tests {
     }
 
     fn facts_of(record: &SideRecord, run: Option<RunAt>) -> SideFacts {
-        SideFacts { at: record.at, source: record.source, read: record.read, delimiter: record.delimiter, parent: record.parent, node: record.node, held_by_error: record.held_by_error, depth: record.depth, run, at_site: record.at_site }
+        SideFacts { at: record.at, keeps_text: record.keeps_text, source: record.source, read: record.read, delimiter: record.delimiter, parent: record.parent, node: record.node, held_by_error: record.held_by_error, depth: record.depth, run, at_site: record.at_site }
     }
 
     #[test]
@@ -2397,10 +2432,10 @@ mod tests {
         for at in [under, over] {
             assert_eq!(SideFacts::source_at(&arena, at), Ok(whole.source));
             assert_eq!(SideFacts::read_at(&arena, at), Ok(whole.read));
-            assert_eq!(SideFacts::span_at(&arena, at), Ok(whole.at));
+            assert_eq!(SideFacts::text_at(&arena, at), Ok(whole.at.map(|span| (span, whole.keeps_text))));
         }
         let bare = SideRecord { source: Some(9), depth: 4, ..SideRecord::default() }.write(&mut |words| arena.push(words)).expect("room");
-        assert_eq!((SideFacts::source_at(&arena, bare), SideFacts::span_at(&arena, bare)), (Ok(Some(9)), Ok(None)), "a field the mask does not hold reads as none");
+        assert_eq!((SideFacts::source_at(&arena, bare), SideFacts::text_at(&arena, bare)), (Ok(Some(9)), Ok(None)), "a field the mask does not hold reads as none");
         let alone = arena.push(&RowFields { trailing: Some(CellWord(0)), ..RowFields::default() }.words().expect("its words")).expect("room");
         assert_eq!(SideFacts::read(&arena, alone), Ok(SideFacts::default()), "a side record of rows naming none holds no facts");
         assert_eq!(SideFacts::read(&arena, Address::NONE), Ok(SideFacts::default()));
@@ -2596,6 +2631,8 @@ mod tests {
             vec![mask::DELIMITER, 8],
             vec![mask::DELIMITER],
             vec![mask::TRAILING_CHOICE_VALUE],
+            vec![mask::KEEPS_TEXT],
+            vec![mask::KEEPS_TEXT | mask::DELIMITER, 1],
             vec![mask::TRAILING_CHOICE_VALUE | mask::SEPARATOR_KIND, 7],
             vec![mask::LEADING | mask::TRAILING_CHOICE, 0],
             vec![mask::SEPARATOR_KIND, 70_000],

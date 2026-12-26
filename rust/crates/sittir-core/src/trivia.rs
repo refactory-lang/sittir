@@ -8,7 +8,6 @@
 
 use crate::heap::HeapBytes;
 use crate::layout_kinds::LayoutKinds;
-use crate::options::Side;
 use crate::render::{Render, RenderResult, RenderSink};
 use crate::types::KindId;
 use crate::slot::SlotValue;
@@ -334,9 +333,7 @@ impl TriviaText {
             }
             return Ok(());
         }
-        w.edge(kind, Side::Before, None);
-        w.layout_text(text)?;
-        w.edge(kind, Side::After, None);
+        crate::layout::write_kept_text(kind, crate::options::Edges::NONE, text, w)?;
         w.end_line_after(kind);
         Ok(())
     }

@@ -1,7 +1,7 @@
 import type { StructureRow } from '@sittir/types';
 import type { QuerySlotInput, UtilsEmitInput } from './inputs/utils.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { innerRegions, triviaWithoutFullForm, whitespaceTrivia, type InnerSideCtx } from '../compiler/model/trivia.ts';
+import { innerRegions, whitespaceTrivia, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
 import { AssembledSupertype, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
@@ -31,7 +31,6 @@ export function utilsEmitInput(config: EmitClientUtilsConfig): UtilsEmitInput {
 			layout: layoutTriviaKindIds(config.nodeMap),
 			innerRegions: [...innerRegions(config)],
 			namedUnits: namedUnitKindIds(config.nodeMap),
-			noFullForm: triviaWithoutFullForm(config.nodeMap),
 			...(whitespace === undefined ? {} : { whitespace: { run: { source: whitespace.run.source, flags: whitespace.run.flags }, kindIdByText: [...whitespace.kindIdByText] } })
 		},
 		querySlots: [...querySlotRows(config.nodeMap)],

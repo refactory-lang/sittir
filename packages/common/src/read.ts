@@ -20,6 +20,8 @@ export interface NodeLayoutWire<Node extends object = object> {
 	readonly flanks?: number;
 	/** A list's own choice for or against a separator after its last item, as its read stamped its delimiters. */
 	readonly trailing?: boolean;
+	/** A directive's text, for a kind whose slots don't spell all of it: a node that takes this layout over prints it until a slot changes. */
+	readonly text?: string;
 }
 
 /** A parsed tree: the read of any node in it, and the text of any span of the source it was read from, which stays native. */
@@ -45,7 +47,7 @@ export interface TreeHandle {
 	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[], holder?: object): void;
 	/** The stored layout of each list slot of the node at descendant `index`, reached through `read`, that stores any (`NodeLayout.slots`). */
 	slotLayouts?(index: number, read: ReadIdentity | undefined): SlotLayoutWire[];
-	/** What `triviaSide`, `unitSides` and `slotLayouts` give for the node at descendant `index`, and its flanks when it is the root, in one call. Only a tree in object storage has it. */
+	/** What `triviaSide`, `unitSides` and `slotLayouts` give for the node at descendant `index`, its flanks when it is the root, and the text of a directive that keeps it, in one call. Only a tree in object storage has it. */
 	nodeLayout?(index: number): NodeLayoutWire;
 	/** The separator the list at descendant `index`, reached through `read`, writes between its items: its slot's stored one, else the read-time options'. */
 	slotSeparator?(index: number, read: ReadIdentity | undefined): number | undefined;

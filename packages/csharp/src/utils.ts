@@ -61,7 +61,6 @@ export const triviaFacts = Object.freeze({
 		[556, ['_comma']]
 	]),
 	namedUnits: new Set<number>([113, 163, 291, 331, 349, 351, 353, 543, 548, 549, 550, 555]),
-	noFullForm: new Set<number>([505, 506, 507, 508, 509, 510, 511, 512, 513]),
 	whitespace: Object.freeze({
 		run: /^(?:[\x09-\x0D\x20\u00A0\uFEFF\u3000]+)$/u,
 		kindIdByText: Object.freeze({ '': 245, ' ': 246, '\t': 247, '\n': 248, '\n\n': 249, '\n\n\n': 250 })

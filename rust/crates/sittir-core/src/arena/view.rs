@@ -401,11 +401,20 @@ impl<'a, T> RecordLayout<'a, T> {
     fn trivia(self) -> Option<&'a NodeTrivia<T>> {
         self.node?.trivia.as_ref()
     }
+
+    /// The text the record keeps beside its cells (`side::kept_text`); none
+    /// for a node with no record of its own.
+    fn kept_text(self) -> Result<Option<&'a [u8]>, ArenaError> {
+        let PrepPlace::Stored(crate::trivia_store::Place::Node(id)) = self.place else { return Ok(None) };
+        let Some(record) = id.as_record() else { return Ok(None) };
+        super::side::kept_text(self.ctx.arena, Address(record))?.map(|text| self.ctx.arena.text_of(text)).transpose()
+    }
 }
 
 impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
     /// Writes a node of `kind` between its layout, as `NodeLayout::render`
-    /// writes a native node.
+    /// writes a native node, its body the text its record keeps beside its
+    /// cells (`side::kept_text`) or else `body`.
     ///
     /// # Errors
     ///
@@ -413,6 +422,11 @@ impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
     pub fn render(self, kind: Option<KindId>, role: TriviaRole, w: &mut dyn RenderSink, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let origin = self.origin();
         let origin = origin.as_ref().map(NodeIdOrOwnedCoordinate::at);
+        if let Some(kind) = kind.filter(|&kind| w.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT)) {
+            if let Some(text) = self.kept_text().map_err(crate::render::RenderError::Record)? {
+                return render_framed(self.trivia(), self.edges, Some(kind), origin, role, w, |w| crate::layout::write_kept_text(kind, self.edges, text, w));
+            }
+        }
         crate::stack::grown(|| match self.trivia() {
             Some(trivia) if self.changed.leading || self.changed.trailing => {
                 let mut trimmed = trivia.clone();

@@ -40,14 +40,6 @@ export interface TriviaFacts<Kind extends number = number> {
 	 * Inside an inner gap such a unit owns sides; an anonymous token does not.
 	 */
 	readonly namedUnits: ReadonlySet<number>;
-	/**
-	 * Engine plumbing, not for callers: the kind ids of the trivia whose slots
-	 * leave part of its text out, such as a C# directive, whose blanks and
-	 * whose own comment are in none of them. An entry of such a kind keeps the
-	 * source it was read from wherever it is placed. Absent when the grammar
-	 * has none.
-	 */
-	readonly noFullForm?: ReadonlySet<number>;
 	readonly whitespace?: { readonly run: RegExp; readonly kindIdByText: { readonly [text: string]: number } };
 	readonly comment?: ((text: string) => AnyUntypedNode) | undefined;
 	readonly spelled?: readonly SpelledTrivia[];

@@ -10,8 +10,16 @@ const KIND_LINE_BREAK_TERMINATED = 1 << 2;
 const KIND_TERMINATOR_ONLY = 1 << 5;
 const KIND_LAYOUT_BREAKS = 1 << 6;
 const KIND_SWALLOWS_CR = 1 << 7;
+const KIND_KEEPS_TEXT = 1 << 8;
 const BREAK_MEMBERS = ['_newline', '_blankline', '_double_blankline'];
 const LAYOUT_MEMBERS = ['_tight', '_space', '_tab', ...BREAK_MEMBERS, '_indent', '_dedent'];
+
+type KindFlagsPlan = Pick<ReturnType<typeof planRenderOptions>, 'kindFlags'>;
+
+const flagged = (plan: KindFlagsPlan, kindEntries: ReturnType<typeof collectKindEntries>, flag: number): string[] => {
+	const ids = plan.kindFlags.filter((row) => (row.flags & flag) !== 0).map((row) => row.id);
+	return [...new Set(kindEntries.filter((entry) => entry.id !== undefined && ids.includes(entry.id)).map((entry) => entry.kind))].sort();
+};
 
 describe('a kind entry named apart from its model kind takes its model kind’s flags', () => {
 	it.each([
@@ -50,11 +58,24 @@ describe('the line breaks that end a text are layout for a layout trivia kind, a
 			const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage(grammar) });
 			const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 			const plan = planRenderOptions([], kindEntries, nodeMap, NO_JOINS, new Map(), indent, grammar);
-			const flagged = (flag: number): string[] => {
-				const ids = plan.kindFlags.filter((row) => (row.flags & flag) !== 0).map((row) => row.id);
-				return [...new Set(kindEntries.filter((entry) => entry.id !== undefined && ids.includes(entry.id)).map((entry) => entry.kind))].sort();
-			};
-			expect([flagged(KIND_LAYOUT_BREAKS), flagged(KIND_SWALLOWS_CR)]).toEqual([[...endingInLayout].sort(), [...swallowing].sort()]);
+			expect([KIND_LAYOUT_BREAKS, KIND_SWALLOWS_CR].map((flag) => flagged(plan, kindEntries, flag))).toEqual([[...endingInLayout].sort(), [...swallowing].sort()]);
+		},
+		COMPILE_TIMEOUT
+	);
+});
+
+describe('a directive, or a part of one, whose slots do not hold all of its text keeps it', () => {
+	it.each([
+		['csharp', '    ', ['define', 'endregion', 'error', 'line', 'line_arm1', 'line_arm2', 'nullable', 'pragma', 'pragma_arm1', 'pragma_arm2', 'region', 'undef', 'warning'].map((name) => `preproc_${name}`)],
+		['rust', '    ', []],
+		['typescript', '  ', []]
+	] as const)(
+		'%s',
+		async (grammar, indent, keeping) => {
+			const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage(grammar) });
+			const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+			const plan = planRenderOptions([], kindEntries, nodeMap, NO_JOINS, new Map(), indent, grammar);
+			expect(flagged(plan, kindEntries, KIND_KEEPS_TEXT)).toEqual(keeping);
 		},
 		COMPILE_TIMEOUT
 	);

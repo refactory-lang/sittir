@@ -52,11 +52,12 @@ export function triviaKinds(nodeMap: NodeMap): ReadonlySet<string> {
 }
 
 export function triviaWithoutFullForm(nodeMap: NodeMap): number[] {
-	return [...triviaKinds(nodeMap)]
-		.flatMap((kind) => {
-			const node = nodeMap.nodes.get(kind);
+	const trivia = triviaKinds(nodeMap);
+	return [...nodeMap.nodes]
+		.flatMap(([kind, node]) => {
 			const nodeStorage = storageNodeOf(node);
-			return node?.kindId !== undefined && nodeStorage instanceof AbstractAssembledCompound && nodeStorage.fullForm === undefined ? [node.kindId] : [];
+			const leavesTextOut = nodeStorage instanceof AbstractAssembledCompound && nodeStorage.fullForm === undefined;
+			return node.kindId !== undefined && leavesTextOut && (node.triviaInterior || trivia.has(kind)) ? [node.kindId] : [];
 		})
 		.sort((a, b) => a - b);
 }

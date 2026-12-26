@@ -160,6 +160,20 @@ impl<'a> ParsedWriter<'a> {
         self.text_ref(&super::TextRef::Whole { kind, entry })
     }
 
+    /// The text `text` that a parsed record keeps beside its cells
+    /// (`side::kept_text`), which its side record holds: a slice of the blank
+    /// kind over the whole of its pool entry, that entry held once more
+    /// (`holds_text`).
+    ///
+    /// # Errors
+    ///
+    /// What writing the entry and `holds_text` refuse.
+    pub fn kept_text(&mut self, text: &[u8]) -> Result<super::TextRef, ArenaError> {
+        let entry = self.chunks.pool_entry(text)?;
+        self.holds_text(entry)?;
+        Ok(super::TextRef::Slice { kind: KindId::BLANK, entry, offset: 0, len: u32::try_from(text.len()).map_err(|_| ArenaError::Full)? })
+    }
+
     /// The `TextRef` of `kind` naming the bytes `span` of the parsed source
     /// (`slice`), written into a `TextRef` chunk (`text_ref`).
     ///

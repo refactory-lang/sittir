@@ -777,6 +777,7 @@ module.exports.SIDE_FIELD_DEPTH = nativeBinding.SIDE_FIELD_DEPTH
 module.exports.SIDE_FIELD_EDGES = nativeBinding.SIDE_FIELD_EDGES
 module.exports.SIDE_FIELD_FLANKS = nativeBinding.SIDE_FIELD_FLANKS
 module.exports.SIDE_FIELD_INNER = nativeBinding.SIDE_FIELD_INNER
+module.exports.SIDE_FIELD_KEEPS_TEXT = nativeBinding.SIDE_FIELD_KEEPS_TEXT
 module.exports.SIDE_FIELD_LEADING = nativeBinding.SIDE_FIELD_LEADING
 module.exports.SIDE_FIELD_NEXT = nativeBinding.SIDE_FIELD_NEXT
 module.exports.SIDE_FIELD_NODE = nativeBinding.SIDE_FIELD_NODE

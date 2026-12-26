@@ -1993,18 +1993,20 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// The layout of the node at `index` that a node rebuilt from it takes
     /// over: each side with entries (`trivia_side`), its units' sides
     /// (`unit_sides`), its list slots' stored layouts (`slot_layouts`), a
-    /// list's trailing choice (`NodeLayout::trailing`) and, for the source's
-    /// root, its flanks (`Backing::flanks`), found through one set of
-    /// lookups.
+    /// list's trailing choice (`NodeLayout::trailing`), the text a directive
+    /// keeps (`NodeLayout::text`) and, for the source's root, its flanks
+    /// (`Backing::flanks`), found through one set of lookups.
     #[must_use]
     pub fn node_layout(&self, index: crate::types::NodeIndex) -> crate::layout::NodeLayout<G::Trivia> {
         let seating = self.seating();
         let side = |side| seating.lookups.borrow_mut().side_entries(index, side, false);
         let inner = side(TriviaSide::Inner);
         let trailing = seating.lookups.borrow_mut().trailing_choice(index);
+        let text = seating.lookups.borrow_mut().kept_text(index);
         crate::layout::NodeLayout {
             flanks: if index == NodeIndex::ROOT { crate::read::SideLookup::flanks(&seating) } else { crate::layout_kinds::Flanks::default() },
             trailing,
+            text,
             trivia: trivia_of([side(TriviaSide::Leading), side(TriviaSide::Trailing), inner]),
             units: seating.unit_sides(index),
             slots: crate::read::SideLookup::slots(&seating, index),
@@ -2710,6 +2712,14 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     fn trailing_choice(&mut self, index: NodeIndex) -> Option<bool> {
         let list = self.kid(index)?;
         self.tree.grammar().delimiter(&mut self.nodes, &list).map(crate::types::Delimiter::trailing_choice)
+    }
+
+    /// The text of the node at `index`, for a kind whose slots don't spell
+    /// all of it (`options::KindFlags::KEEPS_TEXT`).
+    fn kept_text(&mut self, index: NodeIndex) -> Option<Box<str>> {
+        let kid = self.kid(index)?;
+        let keeps = self.tree.options().kind_has(kid.grammar, crate::options::KindFlags::KEEPS_TEXT);
+        keeps.then(|| self.tree.source().slice(kid.start as usize..kid.end as usize).owned().into_boxed_str())
     }
 
     /// Visits the levels at the edge on `side` of `at`

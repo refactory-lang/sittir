@@ -947,7 +947,7 @@ impl<'a> Walk<'a> {
     /// from its holder (`Met::step`).
     fn record(&mut self, at: Address, parent: Parent, mut cell: Option<(CellShape, u32)>) -> Result<NodeIndex, ArenaError> {
         let side = self.side(at)?;
-        let (stored, held) = (side.node, side.at.and_then(super::text_span));
+        let (stored, held) = (side.node, side.at.filter(|_| !side.keeps_text).and_then(super::text_span));
         let span = held.map_or_else(|| record_span(self.arena, at), Ok)?;
         let (facts, listed) = if let Some(facts) = stored {
             (facts, false)

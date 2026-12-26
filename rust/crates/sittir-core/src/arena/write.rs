@@ -502,9 +502,13 @@ impl SideRecord {
     /// # Errors
     ///
     /// `ArenaError::UnknownSlot` for a layout entry whose slot has no stamped
-    /// cell in the node's record.
+    /// cell in the node's record, and `ArenaError::Unwritable` for a node that
+    /// keeps its text (`NodeLayout::text`).
     pub fn of<T>(layout: Option<&NodeLayout<T>>, slot_site: impl Fn(&str, u32) -> Option<(u32, u32)>) -> Result<SideRecord, ArenaError> {
         let Some(layout) = layout else { return Ok(SideRecord::default()) };
+        if layout.text.is_some() {
+            return Err(ArenaError::Unwritable("a node's text beside its slots, which only a read and a copy of its record keep"));
+        }
         let slots = layout
             .slots
             .iter()
@@ -554,6 +558,7 @@ mod tests {
             span: None,
             flanks: crate::layout_kinds::Flanks::default(),
             trailing: Some(false),
+            text: None,
             changed: ChangedEdges { leading: false, trailing: true },
             units: Vec::new(),
             slots: vec![SlotLayout { slot: "_items".to_owned(), before: Some(KindId(7)), after: None, separator: Some(KindId(8)) }],

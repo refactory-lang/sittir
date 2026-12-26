@@ -4368,7 +4368,7 @@ The depth members (`depthTriviaKinds`) are trivia kinds too: a layout run read f
 
 ### `packages/codegen/src/compiler/model/trivia.ts::triviaWithoutFullForm`
 
-The kind ids of the trivia kinds with slots that have no full form (`fullForm`), so whose slots do not hold all of their text. A comment is one token, its content between the fixed texts it opens and closes with, so its parts spell it. C#'s preprocessor directives are several tokens, and the blanks between those and a comment behind them are in no slot. Emitted as `noFullForm` of the record builders' `builtViews`, and left out of a grammar that has none: the arena holds a parsed one where it copies any other entry of a side (`Arena::writeSide`).
+The kind ids of the trivia kinds with slots, and of the kinds with slots that only trivia is made of (`triviaInterior`), that have no full form (`fullForm`), so whose slots do not hold all of their text. A comment is one token, its content between the fixed texts it opens and closes with, so its parts spell it. C#'s preprocessor directives are several tokens, and the blanks between those and a comment behind them are in no slot; two of them have parts of several tokens, as `#line`'s `(1, 2) - (3, 4)` is. The kind flag table marks them `KindFlags::KEEPS_TEXT` (`kindFlagsOf`), so a parsed one keeps its text beside its slots and prints that until one of them changes.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::namedExtras`
 

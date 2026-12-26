@@ -623,30 +623,50 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_positions_until_its_ow
     assert_eq!(engine.written().built().allocated_bytes(), before, "the positions go with the last record of the read");
 }
 
-/// A comment has texts of its own from its read on, in every leaf below it
-/// too, so one kept past the rest of its tree holds nothing of the input:
-/// the one hold left of that is its read's own side record's.
-#[test]
-fn a_comment_kept_past_its_tree_holds_nothing_of_its_input() {
+/// The texts `engine` still holds of what the read of `source` left in its
+/// comment `comment` and inside it, the leaves' by their place and then those
+/// the records keep beside their cells, once that comment alone is held: the
+/// one hold left of the input by then is its read's own side record's.
+fn kept_of_a_comment<G: EngineGrammar + Copy, N: HydrateNode>(engine: &mut Engine<G>, source: &str, comment: &str) -> Vec<String> {
     use sittir_core::arena::count::Held;
-    use sittir_core::arena::{read_positions, record_span, ArenaRead, ChunkKind};
-    let source = format!("fn f() {{\n    /// docs\n    g(1);\n}}\nconst A: &str = \"{}\";\n", "x".repeat(4 << 20));
-    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let parse = engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse");
-    let (comment, texts) = {
+    use sittir_core::arena::{read_positions, record_span, Address, ArenaRead, ChunkKind, SideRecord};
+    let parse = engine.parse_records::<N>(source).expect("a parse");
+    let (record, texts, sides) = {
         let built = engine.written().built();
         let at = read_positions(&*built, parse.read).expect("the read's positions").into_iter().map(|(at, _)| at);
         let (texts, records): (Vec<_>, Vec<_>) = at.partition(|at| built.chunk_kind(at.chunk()) == Some(ChunkKind::TextRefs));
-        let comment = records.into_iter().find(|&at| &source[record_span(&*built, at).expect("its bytes").range()] == "/// docs\n");
-        (comment.expect("the comment's record"), texts)
+        let record = records.iter().copied().find(|&at| &source[record_span(&*built, at).expect("its bytes").range()] == comment);
+        let sides: Vec<_> = records.iter().map(|&at| Address(built.words(at, 2).expect("its header")[1])).collect();
+        (record.expect("the comment's record"), texts, sides)
     };
-    engine.written().built_mut().hold(comment).expect("a count of the comment's record");
+    engine.written().built_mut().hold(record).expect("a count of the comment's record");
     engine.written().release(Held::Record(parse.root.expect("a root")), true).expect("the root's release");
     engine.written().release(Held::Text(parse.source), false).expect("the side record's hold of the input");
     let built = engine.written().built();
     assert!(source::text(&*built, parse.source).is_err(), "no other hold of the input is left");
-    let kept: Vec<_> = texts.iter().map(|&at| std::str::from_utf8(built.resolve_text(at).expect("a text")).expect("UTF-8")).collect();
-    assert_eq!(kept, [" docs\n"]);
+    let beside = sides.iter().filter_map(|&side| SideRecord::read(&*built, side).expect("a side record").at).map(|text| built.text_of(text).expect("a kept text"));
+    let own = texts.iter().map(|&at| built.resolve_text(at).expect("a text"));
+    own.chain(beside).map(|text| String::from_utf8(text.to_vec()).expect("UTF-8")).collect()
+}
+
+/// A comment has texts of its own from its read on, in every leaf below it
+/// too, so one kept past the rest of its tree holds nothing of the input.
+#[test]
+fn a_comment_kept_past_its_tree_holds_nothing_of_its_input() {
+    let source = format!("fn f() {{\n    /// docs\n    g(1);\n}}\nconst A: &str = \"{}\";\n", "x".repeat(4 << 20));
+    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    assert_eq!(kept_of_a_comment::<_, sittir_rust::render::AnyNode>(&mut engine, &source, "/// docs\n"), [" docs\n"]);
+}
+
+/// A directive, whose slots hold neither the blanks between its tokens nor
+/// the comment behind them, keeps its whole text beside them, as an entry of
+/// its own.
+#[test]
+fn a_directive_kept_past_its_tree_keeps_its_whole_text_and_nothing_else_of_its_input() {
+    let source = format!("#line  1   // c\nclass C {{ string a = \"{}\"; }}\n", "x".repeat(4 << 20));
+    let mut engine = Engine::new(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults()).expect("an engine");
+    let kept = kept_of_a_comment::<_, sittir_csharp::render::AnyNode>(&mut engine, &source, "#line  1   // c\n");
+    assert_eq!(kept, ["1", "\n", "#line  1   // c\n", "1"], "its line number and its line's end, then its own text and that of the part that holds the number");
 }
 
 /// A plan call reads the nodes of one read: a name of another read is

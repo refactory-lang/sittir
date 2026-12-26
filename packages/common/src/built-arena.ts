@@ -18,7 +18,7 @@ import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './rea
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodePosition, decodeSideRead, decodeSideRows, decodeSideSource, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, type BuiltSide, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodePosition, decodeSideRead, decodeSideRows, decodeSideSource, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, type BuiltSide, type HeldSpan, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
@@ -29,7 +29,7 @@ import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './r
 import { memberIn } from './spelled.ts';
 import { CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_READ_ROUTES, NO_STEP, noteChange, OTHER_READ, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type NoReadRoute, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
-import { forEachTriviaList, keepsSource, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 /** A built leaf's text as its arena holds it: the packed address of its whole TextRef, 0 before its leaf is first placed, its text, and the words of the TextRef chunk it lies in. */
 export interface BuiltText {
@@ -1536,7 +1536,8 @@ export class Arena {
 		const survives = rewrites && !this.#repeated && this.#isGiven(node);
 		const over = survives && !this.parsed(at) ? node : undefined;
 		const record = this.#copyOf(at, kind, cacheOf(node), over);
-		record.data[record.base + 1] = over === undefined ? this.#sideOf(this.#builtSideOf(at)) : sideUnderRows(this, this.#sideWordOf(at));
+		const under = over === undefined ? 0 : this.#sideUnder(at);
+		record.data[record.base + 1] = over === undefined || this.#spanIn(under)?.kept === true ? this.#sideOf(this.#builtSideOf(at)) : under;
 		const moves = rewrites && !survives && this.#movable(node) !== undefined;
 		if (moves || (rewrites && !survives && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
 		if (moves) this.#sharedAt.push(record.at);
@@ -2104,13 +2105,9 @@ export class Arena {
 		if (held.form === 'child') {
 			const { kind, at } = held;
 			if (kind === ERROR_KIND_ID || this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.readText(at, this.recordSpan(at))) + edges;
-			const read = this.parsed(at);
-			if (!read || keepsSource(this.engine().trivia, kind)) {
-				if (keeps) {
-					this.hold(at);
-					return cell;
-				}
-				if (read) return this.#ownCell(cell, false);
+			if (keeps && !this.parsed(at)) {
+				this.hold(at);
+				return cell;
 			}
 			const record = this.#place(this.#widthOf(kind), 1);
 			record.data[record.base] = this.header(kind);
@@ -2138,8 +2135,10 @@ export class Arena {
 		for (let copy = copies.pop(); copy !== undefined; copy = copies.pop()) {
 			const { record, from, kind } = copy;
 			this.#copyCells(record, from, kind, (cell, run) => (run ? this.#rowCopy(this.#rowCells(cell), copies) : this.#cellCopy(cell, copies)));
-			const side = this.#builtSideOf(from);
-			record.data[record.base + 1] = this.#sideOf({ ...side, flanks: undefined });
+			const held = this.#spanIn(this.#sideUnder(from));
+			const text = held?.kept === true ? held : undefined;
+			if (text !== undefined) this.holdText(text.entry);
+			record.data[record.base + 1] = this.#sideOf({ ...this.#builtSideOf(from), flanks: undefined, text });
 			const { layout, rows } = this.#sidesAt(from);
 			this.#copyRows(rows, copies);
 			this.#placeSides(record, layout, rows);
@@ -3334,11 +3333,15 @@ export class Arena {
 		return source;
 	}
 
-	/** The bytes the read's record at `at` took in its source: its side record's span, or, for a comment's and one inside a comment, whose cells hold texts of their own, its position. */
+	/** The bytes the read's record at `at` took in its source: its side record's span, or, for a comment's and one inside a comment, whose cells hold texts of their own, its position. A directive's side record holds the text it keeps in place of its span (`SideSpan.kept`), so it has a position too. */
 	recordSpan(at: number): ByteSpan {
 		const side = this.#sideUnder(at);
-		const held = side === 0 ? undefined : decodeSideSpan(this.words(side, 1), wordOf(side, this.format), this.format);
-		return held?.span ?? this.#positionOf(this.#readUnder(at, side), at);
+		const held = this.#spanIn(side);
+		return held === undefined || held.kept ? this.#positionOf(this.#readUnder(at, side), at) : held.span;
+	}
+
+	#spanIn(side: number): HeldSpan | undefined {
+		return side === 0 ? undefined : decodeSideSpan(this.words(side, 1), wordOf(side, this.format), this.format);
 	}
 
 	#positionOf(read: number, at: number): ByteSpan {
