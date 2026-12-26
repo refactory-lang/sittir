@@ -904,22 +904,48 @@
       ]
     },
     "import_specifier": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "import_specifier_name",
-          "annotations": {
-            "variant": "name",
-            "variantOf": "import_specifier"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_only",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_type_keyword"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
-          "type": "SYMBOL",
-          "name": "import_specifier_renamed",
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_renamed_export"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_import_identifier"
+          },
           "annotations": {
-            "variant": "renamed",
-            "variantOf": "import_specifier"
+            "fieldSource": "override"
           }
         }
       ]
@@ -16216,106 +16242,6 @@
       "type": "STRING",
       "value": "?."
     },
-    "import_specifier_name": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "type_only",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_kw_type_keyword"
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "name",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_import_identifier"
-          },
-          "annotations": {
-            "variantOf": "import_specifier",
-            "definedBy": "enrich"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "import_specifier_renamed": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "type_only",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_kw_type_keyword"
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "export",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_module_export_name"
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
-            },
-            {
-              "type": "STRING",
-              "value": "as"
-            },
-            {
-              "type": "FIELD",
-              "name": "name",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_import_identifier"
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
-            }
-          ],
-          "annotations": {
-            "hoisted": true
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "export_statement_namespace_export": {
       "type": "SEQ",
       "members": [
@@ -23496,8 +23422,7 @@
     ],
     [
       "_module_export_name",
-      "import_specifier_name",
-      "import_specifier_renamed"
+      "import_specifier"
     ],
     [
       "_module_export_name",
@@ -25150,7 +25075,6 @@
     "method_signature",
     "call_expression",
     "import_alias",
-    "import_specifier",
     "abstract_method_signature",
     "public_field_definition",
     "export_declaration",

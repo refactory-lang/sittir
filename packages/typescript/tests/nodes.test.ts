@@ -183,7 +183,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('namedImports builds the parent', () => {
 			const node = ir.importClause.namedImports(
 				ir.importSpecifiers({
-					$type: TSKindId.ImportSpecifierName,
+					$type: TSKindId.ImportSpecifier,
 					name: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never) as never
 			);
@@ -223,7 +223,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
 				importClauseGroup: [
 					ir.importSpecifiers({
-						$type: TSKindId.ImportSpecifierName,
+						$type: TSKindId.ImportSpecifier,
 						name: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never) as never
 				]
@@ -257,6 +257,29 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render does not throw on minimal config', () => {
 			const node = ir.namedImports();
 			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('import_specifier', () => {
+		it('factory produces correct type', () => {
+			const node = ir.importSpecifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.ImportSpecifier);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.importSpecifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('import_specifier sub-factories', () => {
+		it('default builds the parent', () => {
+			const node = ir.importSpecifier.default({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.ImportSpecifier);
+			const seated = (node as any).export();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -3111,18 +3134,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('import_specifiers', () => {
 		it('factory produces correct type', () => {
 			const node = ir.importSpecifiers(
-				...[
-					{ $type: TSKindId.ImportSpecifierName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-				]
+				...[{ $type: TSKindId.ImportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
 			);
 			expect(node.$type).toBe(TSKindId.ImportSpecifiers);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.importSpecifiers(
-				...[
-					{ $type: TSKindId.ImportSpecifierName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-				]
+				...[{ $type: TSKindId.ImportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
 			);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
@@ -3942,48 +3961,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('optional_chain_marker', () => {
 		it('is the kind id', () => {
 			expect(ir.optionalChainMarker).toBe(TSKindId.OptionalChainMarker);
-		});
-	});
-
-	describe('import_specifier_name', () => {
-		it('factory produces correct type', () => {
-			const node = ir.importSpecifierName({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.ImportSpecifierName);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.importSpecifierName({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('import_specifier_renamed', () => {
-		it('factory produces correct type', () => {
-			const node = ir.importSpecifierRenamed({
-				export: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImportSpecifierRenamed);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.importSpecifierRenamed({
-				export: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('import_specifier_renamed sub-factories', () => {
-		it('default builds the parent', () => {
-			const node = ir.importSpecifierRenamed.default({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.ImportSpecifierRenamed);
-			const seated = (node as any).export();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 

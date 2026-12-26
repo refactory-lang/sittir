@@ -329,10 +329,7 @@
 (import_clause (import_clause_default_import (import_clause_group (_) @specifiers)))
 (namespace_import) @declaration.import.namespace
 (import_specifier) @declaration.import.specifier
-(import_specifier_renamed name: (_) @export)
-(import_specifier_renamed alias: (_) @name)
-(import_specifier_name type_keyword: "type" @typeOnly)
-(import_specifier_renamed type_keyword: "type" @typeOnly)
+(import_specifier type_keyword: "type" @typeOnly)
 (import_attribute "with") @clause.import.attributes
 (import_attribute "assert") @clause.import.attributes.legacy
 (import_attribute (import_attribute_elements item: (_) @elements))

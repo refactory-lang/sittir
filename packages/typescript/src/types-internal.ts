@@ -358,8 +358,6 @@ export interface SubBuilderRowKind {
 	'forInitializer.functionScoped': TSKindId.ForInitializerFunctionScoped;
 	'importAlias.entityName': TSKindId.ImportAliasEntityName;
 	'importAlias.externalModuleReference': TSKindId.ImportAliasExternalModuleReference;
-	'importSpecifier.name': TSKindId.ImportSpecifierName;
-	'importSpecifier.renamed': TSKindId.ImportSpecifierRenamed;
 	'metaProperty.importMeta': TSKindId.MetaPropertyImportMeta;
 	'metaProperty.newTarget': TSKindId.MetaPropertyNewTarget;
 	'methodDefinition.getter': TSKindId.MethodDefinitionGetter;

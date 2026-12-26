@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "47015b5da37bf57d6cff797ee062de2f20273422ed1b2cabe239caf07a2308c3",
-		"wasm": "d7b00715870f816e8faa216da0fb6543968b1ce51a3c578ab593477775c66ffb"
+		"source": "8ed450642698d8d723af7a8aa9ffdb4ab53373ca92faf010aae3f1bf09445230",
+		"wasm": "8e888712bd5db38aaeacc5e533faed25699525368314e53dde0f4c45964d4168"
 	},
-	"inputs": "3b38c8036a733d73f60b3fda03b6a114e8dfb182bf447374ef5a4da761093f95",
+	"inputs": "008bd389c02580a29990f5891b4803a63ef2e112644cbb8076d52b1c7a69ad6a",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven","ends":"+-"},
 		{"seam":"_expressions:members.1","next":"proven","ends":"+-"},
@@ -259,7 +259,7 @@
 	],
 	"blocked": [],
 	"tight": [
-		{"seam":"regex:members.1","previous":"/","next":"x","witness":"corpus","reason":"the space lexes into the next token"},
+		{"seam":"regex:members.1","previous":"/","next":"=","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"regex:members.2","previous":"x","next":"/","witness":"corpus","reason":"the space lexes into the previous token"},
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"string_double:members.1","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

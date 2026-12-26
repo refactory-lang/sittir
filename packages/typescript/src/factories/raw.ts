@@ -25,6 +25,9 @@ export const buildNamespaceImport = /* @__PURE__ */ dispatched(
 	() => records()?.buildNamespaceImport ?? O.buildNamespaceImport
 );
 export const buildNamedImports = /* @__PURE__ */ dispatched(() => records()?.buildNamedImports ?? O.buildNamedImports);
+export const buildImportSpecifier = /* @__PURE__ */ dispatched(
+	() => records()?.buildImportSpecifier ?? O.buildImportSpecifier
+);
 export const buildImportAttribute = /* @__PURE__ */ dispatched(
 	() => records()?.buildImportAttribute ?? O.buildImportAttribute
 );
@@ -475,12 +478,6 @@ export const buildYieldExpressionDelegate = /* @__PURE__ */ dispatched(
 	() => records()?.buildYieldExpressionDelegate ?? O.buildYieldExpressionDelegate
 );
 export const buildOptionalChainMarker = O.buildOptionalChainMarker;
-export const buildImportSpecifierName = /* @__PURE__ */ dispatched(
-	() => records()?.buildImportSpecifierName ?? O.buildImportSpecifierName
-);
-export const buildImportSpecifierRenamed = /* @__PURE__ */ dispatched(
-	() => records()?.buildImportSpecifierRenamed ?? O.buildImportSpecifierRenamed
-);
 export const buildExportStatementNamespaceExport = /* @__PURE__ */ dispatched(
 	() => records()?.buildExportStatementNamespaceExport ?? O.buildExportStatementNamespaceExport
 );
@@ -668,6 +665,7 @@ export const _factoryMap = {
 	import_clause: buildImportClause,
 	namespace_import: buildNamespaceImport,
 	named_imports: buildNamedImports,
+	import_specifier: buildImportSpecifier,
 	import_attribute: buildImportAttribute,
 	expression_statement: buildExpressionStatement,
 	variable_declaration: buildVariableDeclaration,
@@ -860,8 +858,6 @@ export const _factoryMap = {
 	import_statement_clause: buildImportStatementClause,
 	yield_expression_delegate: buildYieldExpressionDelegate,
 	optional_chain_marker: buildOptionalChainMarker,
-	import_specifier_name: buildImportSpecifierName,
-	import_specifier_renamed: buildImportSpecifierRenamed,
 	export_statement_namespace_export: buildExportStatementNamespaceExport,
 	call_expression_call: buildCallExpressionCall,
 	call_expression_template_call: buildCallExpressionTemplateCall,

@@ -331,6 +331,7 @@ const FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES = [
 ] as const;
 const DECLARED_NAME = 'A specifier declares its `name`, in the file or among the exports (tsc ImportSpecifier.name, ExportSpecifier.name); what stands before `as` names the other side, where upstream calls it the name and the declared one an alias.';
 const RENAMED_EXPORT_WITNESSES = [{ text: 'export { a as b };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier', meaning: DECLARED_NAME }] as const;
+const RENAMED_IMPORT_WITNESSES = [{ text: 'import { a as b } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier', meaning: DECLARED_NAME }] as const;
 const IMPORT_ATTRIBUTE = 'TypeScript ImportAttributes (parseImportAttribute): each element is an ImportAttribute, a name, `:` and an expression; tsc refuses a shorthand, a spread, a method and a computed or numeric name ("\':\' expected", TS1005; "Identifier or string literal expected", TS1478)';
 const IMPORT_ATTRIBUTE_WITNESSES = [
 	{ text: 'import j from "a" with { type };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
@@ -1008,8 +1009,6 @@ export default grammar(enrich(base), wire({
 		},
 
 
-		import_specifier: [{ '0/0': field('type_keyword') }, { '1/0': variant('name'), '1/1': variant('renamed') }],
-
 		_parameter_name: { '2/0': field('override') },
 
 		export_statement: { 3: variant('namespace_export') },
@@ -1274,7 +1273,13 @@ export default grammar(enrich(base), wire({
 		import_attribute: reauthored('accepts-invalid-syntax', IMPORT_ATTRIBUTE_WITNESSES, ($, original) =>
 			edit(original, { 1: seq('{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}') })
 		),
-		import_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type', '1/1/name:': $._module_export_name })),
+		import_specifier: reauthored(
+			[
+				['accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES],
+				['semantic-gap', RENAMED_IMPORT_WITNESSES]
+			],
+			($) => specifier($._renamed_export, $._import_identifier)
+		),
 		export_specifier: reauthored(
 			[
 				['accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES],

@@ -639,11 +639,11 @@ describe('portable is: typescript', async () => {
 
 	it('reads a type-only specifier as a specifier', () => {
 		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
-		for (const form of ['import_specifier_name', 'import_specifier_renamed']) {
-			const type = find(SOURCE, form);
-			const plain = find(SOURCE, form, undefined, 1);
-			expect(at('declaration.import.specifier')(type), form).toBe(true);
-			expect(at('declaration.import.specifier')(plain), form).toBe(true);
+		for (const first of [0, 2]) {
+			const type = find(SOURCE, 'import_specifier', undefined, first);
+			const plain = find(SOURCE, 'import_specifier', undefined, first + 1);
+			expect(at('declaration.import.specifier')(type), `specifier ${first}`).toBe(true);
+			expect(at('declaration.import.specifier')(plain), `specifier ${first + 1}`).toBe(true);
 		}
 		const typeExport = find(SOURCE, 'reexport_specifier');
 		const plainExport = find(SOURCE, 'reexport_specifier', undefined, 1);
@@ -653,11 +653,11 @@ describe('portable is: typescript', async () => {
 
 	it.skip('reads a type-only specifier by its keyword (pending: `typeOnly` is a flag of the specifiers, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
 		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
-		for (const form of ['import_specifier_name', 'import_specifier_renamed']) {
-			const type = find(SOURCE, form);
-			const plain = find(SOURCE, form, undefined, 1);
-			expect(at('declaration.import.specifier.typeOnly')(type), form).toBe(true);
-			expect(at('declaration.import.specifier.typeOnly')(plain), form).toBe(false);
+		for (const first of [0, 2]) {
+			const type = find(SOURCE, 'import_specifier', undefined, first);
+			const plain = find(SOURCE, 'import_specifier', undefined, first + 1);
+			expect(at('declaration.import.specifier.typeOnly')(type), `specifier ${first}`).toBe(true);
+			expect(at('declaration.import.specifier.typeOnly')(plain), `specifier ${first + 1}`).toBe(false);
 		}
 		const typeExport = find(SOURCE, 'reexport_specifier');
 		const plainExport = find(SOURCE, 'reexport_specifier', undefined, 1);

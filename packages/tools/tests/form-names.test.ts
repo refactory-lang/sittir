@@ -22,7 +22,6 @@ const FORMS = {
 	],
 	typescript: [
 		['import a from "m";\n', 'import_statement_clause', 'importStatement.clause'],
-		['import { a as b } from "m";\n', 'import_specifier_renamed', 'importSpecifier.renamed'],
 		['export = x;\n', 'export_assignment_equals', 'exportAssignment.equals'],
 		['export default x;\n', 'export_assignment_default', 'exportAssignment.default'],
 		['export class C {}\n', 'exported_declaration_plain', 'exportedDeclaration.plain'],

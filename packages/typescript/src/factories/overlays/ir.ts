@@ -14,6 +14,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly importClause: Overlay.Routes<Builders>['importClause'];
 	readonly namespaceImport: Builders['buildNamespaceImport'];
 	readonly namedImports: Builders['buildNamedImports'];
+	readonly importSpecifier: Overlay.Routes<Builders>['importSpecifier'];
 	readonly importAttribute: Overlay.Routes<Builders>['importAttribute'];
 	readonly expressionStatement: Builders['buildExpressionStatement'];
 	readonly variableDeclaration: Builders['buildVariableDeclaration'];
@@ -173,8 +174,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly classBodyMemberMethod: Overlay.Routes<Builders>['classBodyMemberMethod'];
 	readonly classBodyMemberMethodSig: Overlay.Routes<Builders>['classBodyMemberMethodSig'];
 	readonly classBodyMemberDeclaration: Builders['buildClassBodyMemberDeclaration'];
-	readonly importSpecifierName: Builders['buildImportSpecifierName'];
-	readonly importSpecifierRenamed: Overlay.Routes<Builders>['importSpecifierRenamed'];
 	readonly exportStatementNamespaceExport: Builders['buildExportStatementNamespaceExport'];
 	readonly callExpressionCall: Builders['buildCallExpressionCall'];
 	readonly callExpressionTemplateCall: Builders['buildCallExpressionTemplateCall'];
@@ -223,7 +222,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly interfaceBody: Builders['buildInterfaceBody'];
 	readonly orTypeExpression: Builders['buildOrTypeExpression'];
 	readonly andTypeExpression: Builders['buildAndTypeExpression'];
-	readonly importSpecifier: Overlay.Routes<Builders>['importSpecifier'];
 	readonly variableDeclarator: Overlay.Routes<Builders>['variableDeclarator'];
 	readonly callExpression: Overlay.Routes<Builders>['callExpression'];
 	readonly binaryExpression: Overlay.Routes<Builders>['binaryExpression'];
@@ -374,6 +372,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				} as const)
 			)
 		} as const)
+	);
+	const importSpecifier$default: Overlay.Routes<Builders>['importSpecifier$default'] = K.importSpecifier$default(
+		$at('buildImportSpecifier'),
+		TSKindId.ImportSpecifier,
+		{ export: TSKindId.DefaultKeyword }
+	);
+	const importSpecifier: Overlay.Routes<Builders>['importSpecifier'] = Object.freeze(
+		Object.assign(delegate($at('buildImportSpecifier')), { default: importSpecifier$default } as const)
 	);
 	const importAttribute$with: Overlay.Routes<Builders>['importAttribute$with'] = K.importAttribute$with(
 		$at('buildImportAttribute'),
@@ -553,13 +559,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			setter: classBodyMemberMethodSig$setter
 		} as const)
 	);
-	const importSpecifierRenamed$default: Overlay.Routes<Builders>['importSpecifierRenamed$default'] =
-		K.importSpecifierRenamed$default($at('buildImportSpecifierRenamed'), TSKindId.ImportSpecifierRenamed, {
-			export: TSKindId.DefaultKeyword
-		});
-	const importSpecifierRenamed: Overlay.Routes<Builders>['importSpecifierRenamed'] = Object.freeze(
-		Object.assign(delegate($at('buildImportSpecifierRenamed')), { default: importSpecifierRenamed$default } as const)
-	);
 	const publicFieldDefinitionPlain$qmark: Overlay.Routes<Builders>['publicFieldDefinitionPlain$qmark'] =
 		K.publicFieldDefinitionPlain$qmark($at('buildPublicFieldDefinitionPlain'), TSKindId.PublicFieldDefinitionPlain, {
 			operator: TSKindId.Qmark
@@ -577,10 +576,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'] = $at(
 		'formalParametersElementsReceiver$seated'
 	);
-	const importSpecifier: Overlay.Routes<Builders>['importSpecifier'] = Object.freeze({
-		name: $at('buildImportSpecifierName'),
-		renamed: importSpecifierRenamed
-	} as const);
 	const variableDeclarator: Overlay.Routes<Builders>['variableDeclarator'] = Object.freeze({
 		plain: $at('buildVariableDeclaratorPlain'),
 		definite: $at('buildVariableDeclaratorDefinite')
@@ -1189,6 +1184,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		importClause: importClause,
 		namespaceImport: $at('buildNamespaceImport'),
 		namedImports: $at('buildNamedImports'),
+		importSpecifier: importSpecifier,
 		importAttribute: importAttribute,
 		expressionStatement: $at('buildExpressionStatement'),
 		variableDeclaration: $at('buildVariableDeclaration'),
@@ -1348,8 +1344,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		classBodyMemberMethod: classBodyMemberMethod,
 		classBodyMemberMethodSig: classBodyMemberMethodSig,
 		classBodyMemberDeclaration: $at('buildClassBodyMemberDeclaration'),
-		importSpecifierName: $at('buildImportSpecifierName'),
-		importSpecifierRenamed: importSpecifierRenamed,
 		exportStatementNamespaceExport: $at('buildExportStatementNamespaceExport'),
 		callExpressionCall: $at('buildCallExpressionCall'),
 		callExpressionTemplateCall: $at('buildCallExpressionTemplateCall'),
@@ -1398,7 +1392,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		interfaceBody: $at('buildInterfaceBody'),
 		orTypeExpression: $at('buildOrTypeExpression'),
 		andTypeExpression: $at('buildAndTypeExpression'),
-		importSpecifier: importSpecifier,
 		variableDeclarator: variableDeclarator,
 		callExpression: callExpression,
 		binaryExpression: binaryExpression,

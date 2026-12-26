@@ -8,8 +8,8 @@ export function rebuildFormatGenerated() {
 				typeOnly: true,
 				importClause: ts.build.importClause(
 					ts.build.namedImports(
-						ts.build.importSpecifierName({ name: ts.build.identifier('FormatRecord') }),
-						ts.build.importSpecifierName({ name: ts.build.identifier('FormatTrivia') })
+						ts.build.importSpecifier({ name: ts.build.identifier('FormatRecord') }),
+						ts.build.importSpecifier({ name: ts.build.identifier('FormatTrivia') })
 					)
 				),
 				source: ts.build.stringSingle(ts.build.unescapedSingleStringFragment('@sittir/types'))

@@ -289,15 +289,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _module_export_name, import_specifier_name, import_specifier_renamed on 'as' resolved by AddConflict (default)",
+    "message": "conflict between _module_export_name, import_specifier on 'as' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "_module_export_name",
-          "import_specifier_name",
-          "import_specifier_renamed"
+          "import_specifier"
         ]
       },
       "step": "default",
@@ -306,11 +305,6 @@
           "_module_export_name"
         ],
         [
-          "import_specifier_name",
-          "import_specifier"
-        ],
-        [
-          "import_specifier_renamed",
           "import_specifier"
         ]
       ],
@@ -323,8 +317,8 @@
         "lookahead": "'as'",
         "interpretations": [
           "_module_export_name",
-          "import_specifier_name",
-          "import_specifier_renamed"
+          "import_specifier",
+          "import_specifier"
         ]
       }
     }
@@ -3691,6 +3685,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export.exportClause: declaration.export.namespace is a path the slot's type admits that arm 502's seats don't place, though another arm of statement.export does"
+    "message": "statement.export.exportClause: declaration.export.namespace is a path the slot's type admits that arm 500's seats don't place, though another arm of statement.export does"
   }
 ]

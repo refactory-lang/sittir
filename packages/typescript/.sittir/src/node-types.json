@@ -898,20 +898,6 @@
     ]
   },
   {
-    "type": "import_specifier",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "import_specifier_name",
-        "named": true
-      },
-      {
-        "type": "import_specifier_renamed",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "intersection_type",
     "named": true,
     "subtypes": [
@@ -5313,38 +5299,12 @@
     }
   },
   {
-    "type": "import_specifier_name",
-    "named": true,
-    "fields": {
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "type_only": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "type",
-            "named": false
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "import_specifier_renamed",
+    "type": "import_specifier",
     "named": true,
     "fields": {
       "export": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "default",

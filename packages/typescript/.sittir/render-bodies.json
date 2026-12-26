@@ -4502,10 +4502,10 @@
 			"field": "import_clause_group_after"
 		}
 	],
-	"import_specifier_name": [
+	"import_specifier": [
 		{
 			"kind": "seam",
-			"field": "import_specifier_name_before"
+			"field": "import_specifier_before"
 		},
 		{
 			"kind": "if",
@@ -4526,32 +4526,36 @@
 			]
 		},
 		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "import_specifier_name_after"
-		}
-	],
-	"import_specifier_renamed": [
-		{
-			"kind": "seam",
-			"field": "import_specifier_renamed_before"
-		},
-		{
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_only",
+					"test": "export",
 					"body": [
 						{
-							"kind": "slot",
-							"name": "type_only"
+							"kind": "if",
+							"arms": [
+								{
+									"test": "export",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "export"
+										}
+									]
+								}
+							]
 						},
 						{
 							"kind": "seam",
-							"field": "type_only_after"
+							"field": "as_keyword_before"
+						},
+						{
+							"kind": "text",
+							"text": "as"
+						},
+						{
+							"kind": "seam",
+							"field": "as_keyword_after"
 						}
 					]
 				}
@@ -4559,27 +4563,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "export"
-		},
-		{
-			"kind": "seam",
-			"field": "as_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "as"
-		},
-		{
-			"kind": "seam",
-			"field": "as_keyword_after"
-		},
-		{
-			"kind": "slot",
 			"name": "name"
 		},
 		{
 			"kind": "seam",
-			"field": "import_specifier_renamed_after"
+			"field": "import_specifier_after"
 		}
 	],
 	"import_specifiers": [

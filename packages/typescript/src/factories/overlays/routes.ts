@@ -138,6 +138,15 @@ export interface Routes<Builders extends AnyBuilders> {
 			};
 		};
 	};
+	readonly importSpecifier$default: <
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildImportSpecifier']>[0]>, 'export'>
+	>(
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildImportSpecifier']>[0]>, 'export'>>,
+		options?: OptionsArg<Builders['buildImportSpecifier']>
+	) => ReturnType<Builders['buildImportSpecifier']>;
+	readonly importSpecifier: Builders['buildImportSpecifier'] & {
+		readonly default: Overlay.Routes<Builders>['importSpecifier$default'];
+	};
 	readonly importAttribute$with: Seat<
 		FormArgs<
 			OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>,
@@ -368,16 +377,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly getter: Overlay.Routes<Builders>['classBodyMemberMethodSig$getter'];
 		readonly setter: Overlay.Routes<Builders>['classBodyMemberMethodSig$setter'];
 	};
-	readonly importSpecifierRenamed$default: <
-		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildImportSpecifierRenamed']>[0]>, 'export'>
-	>(
-		config: V &
-			RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildImportSpecifierRenamed']>[0]>, 'export'>>,
-		options?: OptionsArg<Builders['buildImportSpecifierRenamed']>
-	) => ReturnType<Builders['buildImportSpecifierRenamed']>;
-	readonly importSpecifierRenamed: Builders['buildImportSpecifierRenamed'] & {
-		readonly default: Overlay.Routes<Builders>['importSpecifierRenamed$default'];
-	};
 	readonly publicFieldDefinitionPlain$qmark: <
 		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildPublicFieldDefinitionPlain']>[0]>, 'operator'>
 	>(
@@ -397,10 +396,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly bang: Overlay.Routes<Builders>['publicFieldDefinitionPlain$bang'];
 	};
 	readonly formalParametersElementsReceiver: Builders['formalParametersElementsReceiver$seated'];
-	readonly importSpecifier: {
-		readonly name: Builders['buildImportSpecifierName'];
-		readonly renamed: Overlay.Routes<Builders>['importSpecifierRenamed'];
-	};
 	readonly variableDeclarator: {
 		readonly plain: Builders['buildVariableDeclaratorPlain'];
 		readonly definite: Builders['buildVariableDeclaratorDefinite'];
@@ -1044,6 +1039,11 @@ export const importClause$defaultImport$importClauseGroup$namedImports =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
+export const importSpecifier$default =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options);
+
 export const importAttribute$with =
 	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 		parent: PF,
@@ -1329,11 +1329,6 @@ export const classBodyMemberMethodSig$setter =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const importSpecifierRenamed$default =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options);
 
 export const publicFieldDefinitionPlain$qmark =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>

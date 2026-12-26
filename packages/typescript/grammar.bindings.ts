@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '33025339b963fe353ae4de1b2b3b9a085b7f55b54de088f2cbcbcd26efdbe9b9';
+export const hash = '6a3503a53f96640b2ec677c7a955b385c1106efdfda266e6df6a6c53267a78b1';
 
 export const renames = {
 	program: 'file',
@@ -165,8 +165,7 @@ export default grammar(
 			generic_type: { '0': field('type') },
 			import_alias_entity_name: { '3': field('path') },
 			import_alias_external_module_reference: { '1/0': field('type_only'), '6': field('module') },
-			import_specifier_name: { '0/0': field('type_only') },
-			import_specifier_renamed: { '0/0': field('type_only'), '1/0': field('export'), '1/2': field('name') },
+			import_specifier: { '0/0': field('type_only') },
 			import_statement: { '1': field('type_only'), '3/0': field('attributes') },
 			infer_type: { '2/0/1': field('bounds') },
 			instantiation_expression: { '0': field('function') },

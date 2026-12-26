@@ -648,15 +648,7 @@ The names between the braces of `export { a as b } from "m"`. They have rules ap
 
 A specifier's rule: an optional `type`, an optional name with `as`, and the name it declares. The declared name is always the last one, as in tsc, where `propertyName` is absent from `{ a }`; upstream puts the name of `{ a as b }` first and calls the declared one `alias`, so the same slot meant the declared name in one specifier and the original in another.
 
-### `import_specifier` (`packages/typescript/grammar.sittir.ts:951`)
-
-```text
-				// import_specifier: seq(
-				//   optional(choice('type', 'typeof')),  // pos 0  →  '0/0'  (import_kind)
-				//   choice(...))
-				// Choice-of-strings: tree-sitter strips FIELD wrappers around bare
-				// STRING but retains FIELD around CHOICE.
-```
+The three specifiers share it: `import_specifier`, whose declared name is a binding, so a reserved word is refused there, `export_specifier` and `reexport_specifier`. An import's has no forms for `{ a }` and `{ a as b }` for the same reason: with the declared name in one place, they differ by an optional part alone.
 
 ### `public_field_definition` (`packages/typescript/grammar.sittir.ts:959`)
 

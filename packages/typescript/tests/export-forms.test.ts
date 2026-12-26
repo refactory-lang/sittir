@@ -47,6 +47,19 @@ describe('the low-level export builders', async () => {
 		expect(String(build.exportDeclaration.all({ typeOnly: true, source: module }))).toBe('export type * from "m";');
 	});
 
+	it.each([
+		['import', 'export', build.importSpecifier],
+		['local export', 'local', build.exportSpecifier],
+		['re-export', 'export', build.reexportSpecifier]
+	] as const)('a specifier of an %s declares its name, and %s is the one before as', (_statement, referenced, specifier) => {
+		const build = specifier as unknown as (config: Readonly<Record<string, unknown>>) => unknown;
+		expect(String(build({ name: 'a' }))).toBe('a');
+		expect(String(build({ [referenced]: 'a', name: 'b' }))).toBe('a as b');
+		expect(String(build({ [referenced]: 'default', name: 'b' }))).toBe('default as b');
+		expect(String(build({ typeOnly: true, [referenced]: 'a', name: 'b' }))).toBe('type a as b');
+		expect(() => String(build({ [referenced]: 'a' }))).toThrow('Missing field `_name`');
+	});
+
 	it('an assignment exports a value, as the default unless it says equals', () => {
 		expect(String(build.exportAssignment({ value: 'x' }))).toBe('export default x;');
 		expect(String(build.exportAssignment.equals('x'))).toBe('export = x;');

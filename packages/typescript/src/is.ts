@@ -35,7 +35,6 @@ export interface KindMembers {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.AmbientDeclaration;
-	[TSKindId.ImportSpecifier]: TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierRenamed;
 	[TSKindId.Statement]:
 		| TSKindId.ExportDeclarationNamed
 		| TSKindId.ExportDeclarationFrom
@@ -306,7 +305,7 @@ export interface KindMembers {
 		| TSKindId.NumberBigintBinary
 		| TSKindId.NumberBigintOctal
 		| TSKindId.NumberBigintDecimal;
-	[465]:
+	[463]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -337,7 +336,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[466]:
+	[464]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -351,7 +350,7 @@ export interface KindMembers {
 		| TSKindId.EnumDeclaration
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.AmbientDeclaration;
-	[467]:
+	[465]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -367,7 +366,7 @@ export interface KindMembers {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.AmbientDeclaration;
-	[468]:
+	[466]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -382,14 +381,14 @@ export interface KindMembers {
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference;
-	[469]:
+	[467]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.InterfaceDeclaration;
-	[470]:
+	[468]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -414,7 +413,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[471]:
+	[469]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -438,7 +437,7 @@ export interface KindMembers {
 		| TSKindId.ReturnStatement
 		| TSKindId.ThrowStatement
 		| TSKindId.LabeledStatement;
-	[472]:
+	[470]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -446,7 +445,7 @@ export interface KindMembers {
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.EnumDeclaration;
-	[473]:
+	[471]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.StatementBlock
@@ -695,6 +694,22 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.NamedImports;
+	};
+	importSpecifier<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ImportSpecifier;
 	};
 	importAttribute<
 		T extends
@@ -3663,38 +3678,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.YieldExpressionDelegate;
 	};
-	importSpecifierName<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImportSpecifierName;
-	};
-	importSpecifierRenamed<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.ImportSpecifierRenamed;
-	};
 	exportStatementNamespaceExport<
 		T extends
 			| {
@@ -4842,49 +4825,6 @@ export interface IsGuards {
 			): v is T & {
 				readonly $type: TSKindId.AmbientDeclaration;
 			};
-		};
-	};
-	readonly importSpecifier: {
-		<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is NarrowTo<T, KindMembers[TSKindId.ImportSpecifier]>;
-		name<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ImportSpecifierName;
-		};
-		renamed<
-			T extends
-				| {
-						readonly $type: number;
-				  }
-				| number
-		>(
-			v: T
-		): v is Extract<
-			T,
-			{
-				readonly $type: number;
-			}
-		> & {
-			readonly $type: TSKindId.ImportSpecifierRenamed;
 		};
 	};
 	readonly statement: {
@@ -6907,79 +6847,77 @@ export interface IsGuards {
 	): v is NarrowTo<T, TSKindId.ThisType>;
 }
 
-const _supertype_exportStatement_ids = new Set<number>([502, 503, 504, 505, 506, 507, 508, 509, 434]);
+const _supertype_exportStatement_ids = new Set<number>([500, 501, 502, 503, 504, 505, 506, 507, 432]);
 const _supertype_declaration_ids = new Set<number>([
-	251, 253, 248, 210, 209, 211, 304, 313, 314, 315, 324, 321, 319, 492, 493, 312
+	251, 253, 248, 210, 209, 211, 304, 313, 314, 315, 324, 321, 319, 490, 491, 312
 ]);
-const _supertype_importSpecifier_ids = new Set<number>([432, 433]);
 const _supertype_statement_ids = new Set<number>([
-	502, 503, 504, 505, 506, 507, 508, 509, 434, 200, 226, 208, 251, 253, 248, 210, 209, 211, 304, 313, 314, 315, 324,
-	321, 319, 492, 493, 312, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230
+	500, 501, 502, 503, 504, 505, 506, 507, 432, 200, 226, 208, 251, 253, 248, 210, 209, 211, 304, 313, 314, 315, 324,
+	321, 319, 490, 491, 312, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230
 ]);
-const _supertype_variableDeclarator_ids = new Set<number>([445, 446]);
+const _supertype_variableDeclarator_ids = new Set<number>([443, 444]);
 const _supertype_expression_ids = new Set<number>([
-	306, 307, 308, 305, 262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 438,
-	439, 276, 278, 283, 284, 285, 240, 244, 250, 252, 247, 447, 448, 435, 436, 437, 301, 264, 266, 260, 272, 423, 422,
-	270, 440, 441, 259, 239, 254
+	306, 307, 308, 305, 262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 436,
+	437, 276, 278, 283, 284, 285, 240, 244, 250, 252, 247, 445, 446, 433, 434, 435, 301, 264, 266, 260, 272, 423, 422,
+	270, 438, 439, 259, 239, 254
 ]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 438, 439, 276, 278, 283,
-	284, 285, 240, 244, 250, 252, 247, 447, 448, 435, 436, 437, 301
+	262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 436, 437, 276, 278, 283,
+	284, 285, 240, 244, 250, 252, 247, 445, 446, 433, 434, 435, 301
 ]);
-const _supertype_callExpression_ids = new Set<number>([435, 436, 437]);
+const _supertype_callExpression_ids = new Set<number>([433, 434, 435]);
 const _supertype_binaryExpression_ids = new Set<number>([423, 422]);
-const _supertype_updateExpression_ids = new Set<number>([440, 441]);
-const _supertype_string_ids = new Set<number>([438, 439]);
+const _supertype_updateExpression_ids = new Set<number>([438, 439]);
+const _supertype_string_ids = new Set<number>([436, 437]);
 const _supertype_comment_ids = new Set<number>([132, 133]);
 const _supertype_number_ids = new Set<number>([134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145]);
-const _supertype_metaProperty_ids = new Set<number>([447, 448]);
+const _supertype_metaProperty_ids = new Set<number>([445, 446]);
 const _supertype_pattern_ids = new Set<number>([263, 293]);
-const _supertype_methodDefinition_ids = new Set<number>([485, 486, 487]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([497, 498, 499]);
-const _supertype_methodSignature_ids = new Set<number>([488, 489, 490]);
-const _supertype_abstractMethodSignature_ids = new Set<number>([494, 495, 496]);
-const _supertype_importAlias_ids = new Set<number>([492, 493]);
+const _supertype_methodDefinition_ids = new Set<number>([483, 484, 485]);
+const _supertype_publicFieldDefinition_ids = new Set<number>([495, 496, 497]);
+const _supertype_methodSignature_ids = new Set<number>([486, 487, 488]);
+const _supertype_abstractMethodSignature_ids = new Set<number>([492, 493, 494]);
+const _supertype_importAlias_ids = new Set<number>([490, 491]);
 const _supertype_type_ids = new Set<number>([
-	455, 457, 246, 553, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353,
+	453, 455, 246, 551, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353,
 	342, 12, 407, 402, 370, 343, 344, 373, 339
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	246, 553, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353, 342, 12, 407,
+	246, 551, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353, 342, 12, 407,
 	402
 ]);
-const _supertype_unionType_ids = new Set<number>([455]);
-const _supertype_intersectionType_ids = new Set<number>([457]);
+const _supertype_unionType_ids = new Set<number>([453]);
+const _supertype_intersectionType_ids = new Set<number>([455]);
 const _supertype_classBodyMember_ids = new Set<number>([426, 427, 291, 408, 409, 428, 425]);
 const _supertype_enumBodyElement_ids = new Set<number>([378, 323]);
-const _supertype_forInitializer_ids = new Set<number>([452, 453, 454]);
-const _supertype_exportDeclaration_ids = new Set<number>([502, 503, 504, 505]);
-const _supertype_exportAssignment_ids = new Set<number>([506, 507]);
-const _supertype_exportedDeclaration_ids = new Set<number>([508, 509]);
-const _supertype_forDeclaration_ids = new Set<number>([449, 450, 451]);
+const _supertype_forInitializer_ids = new Set<number>([450, 451, 452]);
+const _supertype_exportDeclaration_ids = new Set<number>([500, 501, 502, 503]);
+const _supertype_exportAssignment_ids = new Set<number>([504, 505]);
+const _supertype_exportedDeclaration_ids = new Set<number>([506, 507]);
+const _supertype_forDeclaration_ids = new Set<number>([447, 448, 449]);
 const _supertype_numberBigint_ids = new Set<number>([142, 143, 144, 145]);
-const _supertype_465_ids = new Set<number>([
+const _supertype_463_ids = new Set<number>([
 	226, 208, 251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 312, 213, 215, 216, 217, 218, 220, 221, 222,
 	223, 224, 225, 227, 228, 229, 230
 ]);
-const _supertype_466_ids = new Set<number>([251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 312]);
-const _supertype_467_ids = new Set<number>([251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 492, 493, 312]);
-const _supertype_468_ids = new Set<number>([251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 492, 493]);
-const _supertype_469_ids = new Set<number>([251, 253, 248, 304, 313, 319]);
-const _supertype_470_ids = new Set<number>([
+const _supertype_464_ids = new Set<number>([251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 312]);
+const _supertype_465_ids = new Set<number>([251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 490, 491, 312]);
+const _supertype_466_ids = new Set<number>([251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 490, 491]);
+const _supertype_467_ids = new Set<number>([251, 253, 248, 304, 313, 319]);
+const _supertype_468_ids = new Set<number>([
 	226, 208, 251, 253, 248, 209, 304, 313, 321, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230
 ]);
-const _supertype_471_ids = new Set<number>([
+const _supertype_469_ids = new Set<number>([
 	226, 208, 251, 253, 248, 209, 304, 313, 321, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228, 230
 ]);
-const _supertype_472_ids = new Set<number>([251, 253, 248, 209, 304, 313, 321]);
-const _supertype_473_ids = new Set<number>([
+const _supertype_470_ids = new Set<number>([251, 253, 248, 209, 304, 313, 321]);
+const _supertype_471_ids = new Set<number>([
 	226, 208, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230
 ]);
 const _supertype_layout_ids = new Set<number>([177, 178, 179, 180, 181, 182, 183, 184]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
 	[TSKindId.Declaration, _supertype_declaration_ids],
-	[TSKindId.ImportSpecifier, _supertype_importSpecifier_ids],
 	[TSKindId.Statement, _supertype_statement_ids],
 	[TSKindId.VariableDeclarator, _supertype_variableDeclarator_ids],
 	[TSKindId.Expression, _supertype_expression_ids],
@@ -7008,6 +6946,8 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportedDeclaration, _supertype_exportedDeclaration_ids],
 	[TSKindId.ForDeclaration, _supertype_forDeclaration_ids],
 	[TSKindId.NumberBigint, _supertype_numberBigint_ids],
+	[463, _supertype_463_ids],
+	[464, _supertype_464_ids],
 	[465, _supertype_465_ids],
 	[466, _supertype_466_ids],
 	[467, _supertype_467_ids],
@@ -7015,8 +6955,6 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[469, _supertype_469_ids],
 	[470, _supertype_470_ids],
 	[471, _supertype_471_ids],
-	[472, _supertype_472_ids],
-	[473, _supertype_473_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([52, 53, 54])],
 	[TSKindId.PredefinedType, new Set<number>([58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72])]
 ]);
@@ -7092,8 +7030,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_InterfaceDeclaration_guard = _g(TSKindId.InterfaceDeclaration);
 	const _kind_GlobalModuleDeclaration_guard = _g(TSKindId.GlobalModuleDeclaration);
 	const _kind_AmbientDeclaration_guard = _g(TSKindId.AmbientDeclaration);
-	const _kind_ImportSpecifierName_guard = _g(TSKindId.ImportSpecifierName);
-	const _kind_ImportSpecifierRenamed_guard = _g(TSKindId.ImportSpecifierRenamed);
 	const _kind_ImportStatementClause_guard = _g(TSKindId.ImportStatementClause);
 	const _kind_ImportStatement_guard = _g(TSKindId.ImportStatement);
 	const _kind_DebuggerStatement_guard = _g(TSKindId.DebuggerStatement);
@@ -7191,6 +7127,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_NamedImports_guard = _g(TSKindId.NamedImports);
 	const _kind_ImportClauseGroup_guard = _g(TSKindId.ImportClauseGroup);
 	const _kind_ImportClauseDefaultImport_guard = _g(TSKindId.ImportClauseDefaultImport);
+	const _kind_ImportSpecifier_guard = _g(TSKindId.ImportSpecifier);
 	const _kind_ImportAttribute_guard = _g(TSKindId.ImportAttribute);
 	const _kind_ElseClause_guard = _g(TSKindId.ElseClause);
 	const _kind_SwitchBody_guard = _g(TSKindId.SwitchBody);
@@ -7403,10 +7340,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		null: _at(_kind_LiteralType_guard, 'content', _kind_Null_guard),
 		undefined: _at(_kind_LiteralType_guard, 'content', _kind_Undefined_guard)
 	});
-	const _supertype_importSpecifier_guard = _vg(_mg(205), {
-		name: _kind_ImportSpecifierName_guard,
-		renamed: _kind_ImportSpecifierRenamed_guard
-	});
 	const _supertype_variableDeclarator_guard = _vg(_mg(212), {
 		plain: _kind_VariableDeclaratorPlain_guard,
 		definite: _kind_VariableDeclaratorDefinite_guard
@@ -7564,6 +7497,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		importClause: _form_ImportClause_guard,
 		namespaceImport: _kind_NamespaceImport_guard,
 		namedImports: _kind_NamedImports_guard,
+		importSpecifier: _kind_ImportSpecifier_guard,
 		importAttribute: _kind_ImportAttribute_guard,
 		expressionStatement: _kind_ExpressionStatement_guard,
 		variableDeclaration: _kind_VariableDeclaration_guard,
@@ -7739,8 +7673,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		classBodyMemberDeclaration: _kind_ClassBodyMemberDeclaration_guard,
 		importStatementClause: _kind_ImportStatementClause_guard,
 		yieldExpressionDelegate: _kind_YieldExpressionDelegate_guard,
-		importSpecifierName: _kind_ImportSpecifierName_guard,
-		importSpecifierRenamed: _kind_ImportSpecifierRenamed_guard,
 		exportStatementNamespaceExport: _kind_ExportStatementNamespaceExport_guard,
 		callExpressionCall: _kind_CallExpressionCall_guard,
 		callExpressionTemplateCall: _kind_CallExpressionTemplateCall_guard,
@@ -7803,7 +7735,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		exportStatement: _supertype_exportStatement_guard,
 		declaration: _supertype_declaration_guard,
-		importSpecifier: _supertype_importSpecifier_guard,
 		statement: _supertype_statement_guard,
 		variableDeclarator: _supertype_variableDeclarator_guard,
 		expression: _mg(237),

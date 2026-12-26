@@ -71,7 +71,7 @@ describe.each(engines)('an array where one of several forms goes ($nodeStorage s
 	const { build, kinds } = engine;
 
 	it('is the names in braces after an import', () => {
-		const names = [build.importSpecifier.name({ name: 'a' }), build.importSpecifier.name({ name: 'b' })];
+		const names = [build.importSpecifier({ name: 'a' }), build.importSpecifier({ name: 'b' })];
 		const clause = build.importClause({ content: names });
 		expect(clause.content()).toMatchObject({ $type: kinds.NamedImports });
 		expect(String(clause)).toBe('{ a, b }');
