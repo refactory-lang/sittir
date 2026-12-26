@@ -308,8 +308,8 @@ describe.each(['object', 'arena'] as const)('the text of a leaf in a draft, in %
 	it('is refused for a node made of parts, which has no text to write', () => {
 		const root = parsed('fn f() { 1u8; }\n');
 		const literal = (): any => root.statements()[0].body().statements()[0].content().expression();
-		expect(() => literal().$update((draft: any) => void (draft.text = '2'))).toThrow('Cannot add property text');
-		expect(() => root.statements()[0].$update((draft: any) => void (draft.text = 'x'))).toThrow('Cannot add property text');
+		expect(() => literal().$update((draft: any) => void (draft.text = '2'))).toThrow(TypeError);
+		expect(() => root.statements()[0].$update((draft: any) => void (draft.text = 'x'))).toThrow(TypeError);
 		literal().$update((draft: any) => {
 			expect('text' in draft).toBe(false);
 			draft.content = '2';

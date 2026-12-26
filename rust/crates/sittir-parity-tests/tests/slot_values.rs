@@ -3,19 +3,10 @@
 //! every record on every fixture of the eight grammars, in arena storage and
 //! in object storage, the same values in the same order, each a node of the
 //! same kind or a text with no node, spelling the same bytes, and a slot is
-//! available to both or to neither. A node's bytes are those its span holds
-//! in the source, a unit's its kind's text. Five kinds of difference are
-//! known: a slot number past a kind's slots, which the decoder holds
-//! unavailable and a query of a routed kind available and empty; regex's
-//! `-` in a class, which the query sees as its token and the decoder as the
-//! kind its flag shows, `class_character`; and three where the decoder is
-//! right, a unit's value being its kind's text whether or not the source
-//! spells it, and the query answers the span of the unit's node: a unit that
-//! is or holds a `MISSING` token, in both storages; a zero-width unit, in
-//! object storage; and a unit in an error whose span is not its kind's text,
-//! in object storage. Each of the last four is counted by grammar, and a
-//! count that moves fails; the last three go when the queries read through
-//! the decoder.
+//! available to both or to neither, a slot number past a kind's slots to
+//! neither. A node's bytes are those its span holds in the source, a unit's
+//! its kind's text, whether or not the source spells it. A flag's and a
+//! count's kind is its token's, as a query and an accessor's word read it.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::SideRecord;
@@ -59,11 +50,13 @@ fn opaque(arena: &dyn ArenaRead, at: Address, shape: RecordShape) -> bool {
 /// a text by its bytes; none where the slot is unavailable.
 fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRead, at: Address, number: usize, slot: Option<BodySlot>, opaque: bool, backing: &B, source: &[u8]) -> Option<Vec<Value>> {
     let mut hits = Vec::new();
-    slot_values_into(arena, G::read_shape(), at, SlotId(u16::try_from(number).expect("a slot number")), opaque, &mut |hit| {
+    let read = slot_values_into(arena, G::read_shape(), at, SlotId(u16::try_from(number).expect("a slot number")), &mut |hit| {
         hits.push(hit);
         Ok(true)
     })
-    .expect("a slot read")?;
+    .expect("a slot read");
+    assert!(!opaque || read.is_none(), "an opaque token's slot {number} is unavailable to the decoder");
+    read?;
     let token = match slot {
         Some(BodySlot::Flag { tokens, .. } | BodySlot::Count { tokens, .. }) => tokens.first().copied(),
         _ => None,
@@ -86,7 +79,11 @@ fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRea
                         NodeSite::Flag { .. } | NodeSite::Count { .. } => token.and_then(|token| backing.unit_text(token)),
                         NodeSite::Row { .. } => panic!("the decoder visits no row"),
                     };
-                    (Some(node.kind), bytes)
+                    let kind = match node.site {
+                        NodeSite::Flag { .. } | NodeSite::Count { .. } => token,
+                        _ => Some(node.kind),
+                    };
+                    (kind, bytes)
                 }
             })
             .collect(),
@@ -199,76 +196,17 @@ fn shown<G: EngineGrammar>(values: Option<&[Value]>) -> String {
     )
 }
 
-/// A known difference between a value of the decoder and the query's. In
-/// each but the first the decoder is right: a unit's value is its kind's
-/// text, whether or not the source spells it, where the query answers the
-/// span of the unit's node.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
-enum Known {
-    /// Regex's `-` in a class, which the decoder sees as `class_character`
-    /// and the query as its token, spelling the same bytes.
-    ClassDash,
-    /// A unit that is or holds a `MISSING` token, in both storages: the read
-    /// keeps its row, whose span is empty. A node of an empty span that
-    /// holds an error holds a `MISSING` token, an error holding the text it
-    /// skips.
-    DecoderRightOnAMissingToken,
-    /// A zero-width unit that is no `MISSING` token, in object storage: the
-    /// router over the tree answers its empty span.
-    DecoderRightOnAZeroWidthUnit,
-    /// A unit in an error whose span is not its kind's text, in object
-    /// storage: the router over the tree answers its span; a query of the
-    /// records answers its kind's text.
-    DecoderRightOnAUnitInAnError,
-}
-
-/// Each value of `decoder` that differs from `query`'s, as the known
-/// difference it is, with the decoder's kind, `spellings` telling what the
-/// node of each value of `query` is; none where one is no known difference,
-/// or none differs.
-fn known<G: EngineGrammar>(name: &str, decoder: &[Value], query: &[Value], spellings: &[Spelling]) -> Option<Vec<(Known, KindId)>> {
-    if decoder.len() != query.len() || query.len() != spellings.len() {
-        return None;
-    }
-    let known: Option<Vec<(Known, KindId)>> = decoder
-        .iter()
-        .zip(query.iter().zip(spellings))
-        .filter(|(ours, (theirs, _))| ours != theirs)
-        .map(|(ours, (theirs, spelling))| {
-            let ((Some(kind), Some(text)), (Some(spelled_by), Some(spelled))) = (ours, theirs) else { return None };
-            let difference = if name == "regex" && (G::kind_name(*kind), G::kind_name(*spelled_by)) == ("class_character", "-") && text == spelled {
-                Known::ClassDash
-            } else if kind != spelled_by || text.is_empty() {
-                return None;
-            } else if spelled.is_empty() && spelling.empty && (spelling.missing || spelling.error) {
-                Known::DecoderRightOnAMissingToken
-            } else if spelled.is_empty() && spelling.empty {
-                Known::DecoderRightOnAZeroWidthUnit
-            } else if spelling.error {
-                Known::DecoderRightOnAUnitInAnError
-            } else {
-                return None;
-            };
-            Some((difference, *kind))
-        })
-        .collect();
-    known.filter(|known| !known.is_empty())
-}
-
 /// What a comparison over one grammar's sources found: each difference by
 /// its line, with how many slots answered so and a source that has one; in
 /// arena storage and in object storage, how many slots past their kind's
-/// slots the decoder holds unavailable and the query available and empty,
-/// and how many values are each known difference, also by the decoder's
-/// kind; how many records and slots it compared; and the records the object
-/// tree holds no node for, by kind, whose slots it compared in arena
-/// storage alone.
+/// slots the decoder holds unavailable and the query available and empty;
+/// how many records and slots it compared; and the records the object tree
+/// holds no node for, by kind, whose slots it compared in arena storage
+/// alone.
 #[derive(Default)]
 struct Compared {
     differing: BTreeMap<String, (usize, String)>,
     past_slots: [usize; 2],
-    known: BTreeMap<Known, [usize; 2]>,
-    known_kinds: BTreeMap<(Known, &'static str), [usize; 2]>,
     records: usize,
     slots: usize,
     not_in_tree: BTreeMap<&'static str, usize>,
@@ -293,14 +231,6 @@ fn values_against_queries<G: RecordGrammar + Copy, N: HydrateNode + RecordCells,
                     }
                     if read.slot.is_none() && read.decoder.is_none() && query.as_ref().is_some_and(Vec::is_empty) {
                         compared.past_slots[which] += 1;
-                        continue;
-                    }
-                    if let Some(known) = read.decoder.as_deref().zip(query.as_deref()).and_then(|(decoder, query)| known::<G>(name, decoder, query, &spellings)) {
-                        for (difference, kind) in known {
-                            compared.known.entry(difference).or_default()[which] += 1;
-                            compared.known_kinds.entry((difference, G::kind_name(kind))).or_default()[which] += 1;
-                        }
-                        continue;
                     }
                     let described = match read.slot {
                         Some(BodySlot::Cell(cell)) => format!("cell {}", shape.cells[usize::from(cell)].key),
@@ -322,14 +252,13 @@ fn values_against_queries<G: RecordGrammar + Copy, N: HydrateNode + RecordCells,
 
 /// The decoder answers every slot of every record as a query does, in both
 /// storages, on every fixture of the eight grammars, malformed sources
-/// included where a grammar has them, and Java's creations; but for the
-/// five known kinds of difference, the last four counted by grammar.
+/// included where a grammar has them, and Java's creations, a slot number
+/// past a kind's slots unavailable to both.
 #[test]
 fn the_decoder_s_values_are_the_query_s() {
     let mut java = fixture_sources("java");
     java.extend(JAVA_CREATIONS.iter().map(|source| (*source).to_owned()));
     let mut found = Vec::new();
-    let mut moved = Vec::new();
     let mut counts = Vec::new();
     for (name, compared) in [
         ("rust", values_against_queries::<_, sittir_rust::render::AnyNode, _>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge_and_malformed_sources("rust"))),
@@ -343,37 +272,12 @@ fn the_decoder_s_values_are_the_query_s() {
     ] {
         found.extend(compared.differing.iter().map(|(line, (count, source))| format!("{line}: {count}, as in {source:?}")));
         println!("{name}: records the object tree holds no node for, by kind: {:?}", compared.not_in_tree);
-        println!("{name}: known differences by the decoder's kind, in arena and in object storage: {:?}", compared.known_kinds);
-        let expected: BTreeMap<Known, [usize; 2]> = KNOWN.iter().filter(|&&(of, ..)| of == name).map(|&(_, difference, values)| (difference, values)).collect();
-        if compared.known != expected {
-            moved.push(format!("{name}: {:?}, where {expected:?} are known", compared.known));
-        }
         counts.push((name, compared.records, compared.slots, compared.past_slots));
     }
     println!("records and slots compared, and in arena and in object storage the slots past their kind's slots the decoder holds unavailable and the query available and empty, by grammar: {counts:?}");
-    assert!(counts.iter().all(|&(_, records, slots, _)| records > 0 && slots > 0), "compared: {counts:?}");
-    assert!(found.is_empty() && moved.is_empty(), "{} kinds of slot value differ, and the known differences moved in {moved:?}, of {counts:?}:\n  {}", found.len(), found.join("\n  "));
+    assert!(counts.iter().all(|&(_, records, slots, past)| records > 0 && slots > 0 && past == [0, 0]), "compared: {counts:?}");
+    assert!(found.is_empty(), "{} kinds of slot value differ, of {counts:?}:\n  {}", found.len(), found.join("\n  "));
 }
-
-/// How many values of each counted known difference each grammar's fixtures
-/// hold, in arena storage and in object storage. Regex's `-` in a class:
-/// the slot's flag shows it as `class_character`, which the decoder
-/// answers, where a query answers the token it is. A unit that is or holds
-/// a `MISSING` token: typescript's `;`, regex's `start_assertion`, scm's
-/// `_`, C#'s `empty_statement`. A zero-width unit: typescript's automatic
-/// semicolon, python's `newline`, go's `\0` terminator. A unit in an error:
-/// rust's `unit_expression`.
-const KNOWN: [(&str, Known, [usize; 2]); 9] = [
-    ("regex", Known::ClassDash, [9, 9]),
-    ("typescript", Known::DecoderRightOnAMissingToken, [25, 25]),
-    ("regex", Known::DecoderRightOnAMissingToken, [1, 1]),
-    ("scm", Known::DecoderRightOnAMissingToken, [1, 1]),
-    ("csharp", Known::DecoderRightOnAMissingToken, [12, 12]),
-    ("typescript", Known::DecoderRightOnAZeroWidthUnit, [0, 1513]),
-    ("python", Known::DecoderRightOnAZeroWidthUnit, [0, 8]),
-    ("go", Known::DecoderRightOnAZeroWidthUnit, [0, 201]),
-    ("rust", Known::DecoderRightOnAUnitInAnError, [0, 8]),
-];
 
 /// Each record of `kind` in `source` read by `grammar`, with each of its
 /// slots read.
@@ -447,15 +351,43 @@ fn an_envelope_holds_its_content_once() {
     assert_slots("|x|", &reads[0].1, &[Some(vec![(Some(sittir_rust::render::kind_ids::IDENTIFIER), Some(b"x".to_vec()))])]);
 }
 
-/// A slot number past a kind's slots is unavailable to the decoder, where a
-/// query of a routed kind holds it available and empty: Rust's
-/// `function_item`.
+/// A slot number past a kind's slots is unavailable, to the decoder and to
+/// a query in both storages: Rust's `function_item`.
 #[test]
 fn a_slot_number_a_kind_does_not_have_is_unavailable() {
     let reads = reads_of::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "fn f() {}\n", sittir_rust::render::kind_ids::FUNCTION_ITEM);
     let past = reads[0].1.last().expect("the slot past the last");
     assert_eq!((past.slot, &past.decoder), (None, &None));
-    assert_eq!((&past.records.values, past.object.as_ref().map(|object| &object.values)), (&Some(vec![]), Some(&Some(vec![]))));
+    assert_eq!((&past.records.values, past.object.as_ref().map(|object| &object.values)), (&None, Some(&None)));
+}
+
+/// Asserts that the slot numbered `number` of the `nth` record of `kind` in
+/// `source` holds one unit of the text `expected`, by the decoder and by a
+/// query in both storages.
+fn assert_spelled<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, kind: KindId, nth: usize, number: usize, expected: &str) {
+    let reads = reads_of::<G, N>(grammar, options, source, kind);
+    let read = &reads[nth].1[number];
+    let texts: Option<Vec<Option<&[u8]>>> = read.decoder.as_ref().map(|values| values.iter().map(|(_, bytes)| bytes.as_deref()).collect());
+    assert_eq!(texts, Some(vec![Some(expected.as_bytes())]), "{source:?}: slot {number} by the decoder");
+    assert_eq!(read.records.values, read.decoder, "{source:?}: slot {number} by a query of the records");
+    assert_eq!(read.object.as_ref().map(|object| &object.values), Some(&read.decoder), "{source:?}: slot {number} by a query of the object tree");
+}
+
+/// A word the source doesn't spell out has its kind's own text: the
+/// automatic semicolon after typescript's `foo()`, the newline of python's
+/// empty suite, the end of a go file.
+#[test]
+fn a_word_the_source_does_not_spell_out_has_its_kind_s_text() {
+    assert_spelled::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, "foo()\nbar();\n", sittir_typescript::render::kind_ids::EXPRESSION_STATEMENT, 0, 1, "\n");
+    assert_spelled::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "while f():\n", sittir_python::render::kind_ids::SUITE_EMPTY, 0, 0, "\n");
+    assert_spelled::<_, sittir_go::render::AnyNode>(sittir_go::GoGrammar, sittir_go::render::options::defaults, "package main\nvar x = 0", sittir_go::render::kind_ids::SOURCE_FILE_ARM1, 0, 1, "\0");
+}
+
+/// A word the parser adds to repair broken code has its kind's own text:
+/// the `;` that ends typescript's `from` in `{type} from "./a"`.
+#[test]
+fn a_word_the_parser_adds_has_its_kind_s_text() {
+    assert_spelled::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, "{type} from \"./a\"", sittir_typescript::render::kind_ids::EXPRESSION_STATEMENT, 1, 1, ";");
 }
 
 /// A visit that answers false stops the walk at once, and the decoder
@@ -471,13 +403,13 @@ fn a_visit_that_stops_ends_the_walk() {
     assert_eq!(arena.header_kind(root), Ok(sittir_rust::render::kind_ids::SOURCE_FILE));
     let statements = SlotId(1);
     let mut visits = 0;
-    let walked = slot_values_into(arena, sittir_rust::RustGrammar::read_shape(), root, statements, false, &mut |_| {
+    let walked = slot_values_into(arena, sittir_rust::RustGrammar::read_shape(), root, statements, &mut |_| {
         visits += 1;
         Ok(false)
     });
     assert_eq!((walked, visits), (Ok(Some(false)), 1));
     let mut all = 0;
-    let walked = slot_values_into(arena, sittir_rust::RustGrammar::read_shape(), root, statements, false, &mut |_| {
+    let walked = slot_values_into(arena, sittir_rust::RustGrammar::read_shape(), root, statements, &mut |_| {
         all += 1;
         Ok(true)
     });

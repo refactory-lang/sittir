@@ -33,13 +33,18 @@ function commentOf(engine: Engine): object {
 	return comment as object;
 }
 
+// A frame of its own: a collector that scans the stack (Bun's) would keep a comment left in the frame that waits.
+function write(item: Target['item'], engine: Engine): void {
+	item.$update((draft) => {
+		draft.$trivia.with({ leading: [commentOf(engine) as never] });
+	});
+}
+
 async function rendered(engine: Engine, make: (engine: Engine) => Target): Promise<object> {
 	await settle();
 	const base = native.liveTreeCount();
 	const { root, item } = make(engine);
-	item.$update((draft) => {
-		draft.$trivia.with({ leading: [commentOf(engine) as never] });
-	});
+	write(item, engine);
 	const before = root.$render();
 	await settle();
 	let after: unknown;

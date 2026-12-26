@@ -71,6 +71,16 @@ pub trait EngineGrammar: Copy {
         let _ = kind;
         false
     }
+    /// A unit of `kind` rendered on its own under `ctx`, `built` and `store`
+    /// standing for the arena and the written sides a render reads: the
+    /// kind's own text. None for a kind that has none, and for a grammar with
+    /// no records.
+    #[cfg(feature = "arena")]
+    #[must_use]
+    fn render_unit(self, kind: KindId, built: &dyn crate::arena::ArenaRead, store: &TriviaStore<Self::Trivia>, ctx: &crate::prepare::RenderContext<'_>) -> Option<Vec<u8>> {
+        let _ = (kind, built, store, ctx);
+        None
+    }
     /// What navigation over this grammar's records reads of it.
     #[cfg(feature = "arena")]
     #[must_use]
@@ -330,6 +340,32 @@ pub fn error_regions(nodes: &mut dyn Nodes<'_>) -> Vec<ErrorRegion> {
 }
 
 // ─── ParsedTree ────────────────────────────────────────────────────────────────────────────
+
+/// The own text of `kind`: a unit of it rendered on its own
+/// (`EngineGrammar::render_unit`), its line breaks `\n` whatever newline
+/// `options` write.
+#[cfg(feature = "arena")]
+fn kind_text<G: EngineGrammar>(grammar: G, kind: KindId, built: &dyn crate::arena::ArenaRead, store: &TriviaStore<G::Trivia>, options: &ResolvedOptions) -> Option<Vec<u8>> {
+    struct NoSources;
+    impl SourceTable for NoSources {
+        fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+            None
+        }
+    }
+    let text = grammar.render_unit(kind, built, store, &crate::prepare::RenderContext::new(options, &NoSources))?;
+    Some(crate::line_endings::to_internal(&text).into_owned())
+}
+
+/// The own text of each kind a query asked its backer about
+/// (`Backing::unit_text`), each rendered once.
+#[derive(Default)]
+struct KindTexts(PerCall<HashMap<KindId, Option<Vec<u8>>, crate::heap::IndexState>>);
+
+impl KindTexts {
+    fn of<G: EngineGrammar, B: Backing<G>>(&self, tree: &B, kind: KindId) -> Option<Vec<u8>> {
+        self.0.with(|texts| texts.entry(kind).or_insert_with(|| tree.unit_text(kind)).clone())
+    }
+}
 
 /// Owned parse result — tree + source + format.
 ///
@@ -633,8 +669,9 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// nodes are named by its id and their indexes.
     fn node_names(&self) -> Option<&dyn crate::read::NodeNames>;
 
-    /// The text a unit of `kind` writes, for a backer whose units hold no
-    /// bytes of the source; none for any other.
+    /// The own text of `kind`: what a unit of it writes, its line breaks
+    /// `\n`. None for a kind that has none, and without the arena, whose
+    /// render writes a unit.
     fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
         let _ = kind;
         None
@@ -846,7 +883,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let stamp = |at: &Kid| ctx.stamped_kind(at.grammar, at.display);
         let router = |at: &Kid| self.grammar().router(at.grammar, at.display);
         let delimiter = |nodes: &mut dyn Nodes<'_>, at: &Kid| self.grammar().delimiter(nodes, at);
-        let unit_text = |kind: KindId| self.unit_text(kind);
+        let kind_texts = KindTexts::default();
+        let unit_text = |kind: KindId| kind_texts.of(self, kind);
         let query = crate::query::QueryCtx { source: self.source().as_bytes(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text };
         let mut nodes = self.nodes();
         addresses
@@ -923,7 +961,8 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let stamp = |at: &Kid| ctx.stamped_kind(at.grammar, at.display);
         let router = |at: &Kid| self.grammar().router(at.grammar, at.display);
         let delimiter = |nodes: &mut dyn Nodes<'_>, at: &Kid| self.grammar().delimiter(nodes, at);
-        let unit_text = |kind: KindId| self.unit_text(kind);
+        let kind_texts = KindTexts::default();
+        let unit_text = |kind: KindId| kind_texts.of(self, kind);
         let query = crate::query::QueryCtx { source: self.source().as_bytes(), stamp: &stamp, router: &router, delimiter: &delimiter, unit_text: &unit_text };
         let surface = self.grammar().surface_kinds();
         let options = self.options();
@@ -1216,6 +1255,11 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     }
 
     #[cfg(feature = "arena")]
+    fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
+        kind_text(self.parsed.grammar, kind, &crate::arena::ArenaChunks::new(G::shape), &self.store, &self.parsed.options)
+    }
+
+    #[cfg(feature = "arena")]
     fn reads(&self) -> Option<&dyn crate::arena::ArenaRead> {
         None
     }
@@ -1311,13 +1355,9 @@ pub struct Records<'a, G: EngineGrammar> {
     options: &'a ResolvedOptions,
     store: TriviaStore<G::Trivia>,
     work: crate::layout::LayoutWorkCounter,
-    /// Renders a unit of a kind on its own.
-    render_unit: fn(&Self, KindId) -> Option<Vec<u8>>,
     /// The wire key and item of the slot a record of a kind holds a site of
     /// (`RecordGrammar::slot_key`).
     slot_key: fn(KindId, u32, u32) -> Option<(&'static str, u32)>,
-    /// The text of each unit kind the call asked about.
-    unit_texts: PerCall<HashMap<KindId, Option<Vec<u8>>, crate::heap::IndexState>>,
     /// The read's list of replaced ranges, read on the call's first ask
     /// (`Backing::replaced_list`).
     replaced: std::cell::OnceCell<crate::arena::CellWord>,
@@ -1559,7 +1599,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
-        self.unit_texts.with(|texts| texts.entry(kind).or_insert_with(|| (self.render_unit)(self, kind)).clone())
+        kind_text(self.grammar, kind, self.built, &self.store, self.options)
     }
 
     /// The starts the parse of the source's read kept in the side record its
@@ -1654,25 +1694,9 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             options: &engine.options,
             store: engine.written.clone(),
             work: crate::layout::LayoutWorkCounter::default(),
-            render_unit: Self::rendered_unit,
             slot_key: G::slot_key,
-            unit_texts: PerCall::default(),
             replaced: std::cell::OnceCell::new(),
         })
-    }
-
-    /// A unit of `kind` rendered on its own: its kind's text, its line
-    /// breaks `\n` whatever newline the options write.
-    fn rendered_unit(&self, kind: KindId) -> Option<Vec<u8>> {
-        struct NoSources;
-        impl SourceTable for NoSources {
-            fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
-                None
-            }
-        }
-        let root = crate::arena::CellAt { cell: crate::arena::Cell::Unit { kind }, node: None, site: None };
-        let text = G::render_record(self.grammar, root, None, self.built, &self.store, &crate::prepare::RenderContext::new(self.options, &NoSources)).ok()?;
-        Some(crate::line_endings::to_internal(&text).into_owned())
     }
 
     /// The index the call gives the node `address` names.

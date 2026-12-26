@@ -313,24 +313,57 @@ pub fn slot_into(arena: &dyn ArenaRead, shape: super::ReadShape, at: Address, sl
 
 /// Visits each value the slot numbered `number` of the record at `at`
 /// holds, in order: each node as [`slot_into`] reads it, and each text a
-/// text cell or a set text flag holds; `opaque` says whether the record is
-/// a token whose spelling alone stands for it. `None` when the slot is
-/// unavailable: the record is opaque, or its kind has no record shape or no
-/// slot numbered `number`. Else whether the walk completed, `false` when a
-/// visit stopped it.
+/// text cell or a set text flag holds. `None` when the slot is unavailable:
+/// the record is an opaque token, its spelling alone standing for it
+/// (`HeldSlots::opaque`), or its kind has no record shape or no slot
+/// numbered `number`. Else whether the walk completed, `false` when a visit
+/// stopped it.
 ///
 /// # Errors
 ///
 /// What [`slot_into`] refuses, and what reading a text cell's `TextRef`
 /// refuses.
 #[cfg(any(test, feature = "read-counts"))]
-pub fn slot_values_into<'a>(arena: &'a dyn ArenaRead, shape: super::ReadShape, at: Address, number: crate::types::SlotId, opaque: bool, visit: &mut dyn FnMut(SlotHit<'a>) -> Result<bool, ArenaError>) -> Result<Option<bool>, ArenaError> {
-    if opaque {
-        return Ok(None);
-    }
+pub fn slot_values_into<'a>(arena: &'a dyn ArenaRead, shape: super::ReadShape, at: Address, number: crate::types::SlotId, visit: &mut dyn FnMut(SlotHit<'a>) -> Result<bool, ArenaError>) -> Result<Option<bool>, ArenaError> {
     let Some(held) = HeldSlots::of(arena, shape, at)? else { return Ok(None) };
-    let Some(&slot) = held.record.slots.get(number.index()) else { return Ok(None) };
-    held.values(slot, true, visit).map(Some)
+    let Some(slot) = held.available(number)? else { return Ok(None) };
+    held.values(slot, true, &mut |value| visit(value.hit())).map(Some)
+}
+
+/// One value of a slot as the walk over it reads it (`HeldSlots::values`):
+/// a node the record's cell names, with that cell, its item there and, for
+/// a leaf, the address of its `TextRef`; a set flag's or a count's node,
+/// with the token its keyword is; or a text that is no node.
+#[derive(Clone, Copy)]
+enum Held<'a> {
+    Cell { node: SlotNode, cell: CellShape, item: u32, text: Option<Address> },
+    Keyword { node: SlotNode, token: KindId },
+    Text(&'a [u8]),
+}
+
+impl<'a> Held<'a> {
+    /// The value as the decoder's test entry visits it (`slot_values_into`).
+    #[cfg(any(test, feature = "read-counts"))]
+    fn hit(self) -> SlotHit<'a> {
+        match self {
+            Held::Cell { node, .. } | Held::Keyword { node, .. } => SlotHit::Node(node),
+            Held::Text(text) => SlotHit::Text(text),
+        }
+    }
+
+    /// The child as its holder's listing names it (`Listed`): a record by
+    /// the cell that names it, a leaf by its site and its `TextRef`'s span,
+    /// a unit by its site, and a flag's or count's keyword as its token
+    /// shown as the slot's kind; none for a text.
+    fn listed(self, arena: &dyn ArenaRead) -> Result<Option<Listed>, ArenaError> {
+        Ok(Some(match self {
+            Held::Cell { node: SlotNode { site: NodeSite::Record(at), .. }, cell, item, .. } => Listed::Record { at, cell: Some((cell, item)) },
+            Held::Cell { node: SlotNode { site: NodeSite::Leaf(site), kind, field, .. }, text: Some(text), .. } => Listed::Leaf { site, kind, span: Walk::leaf_span(arena, text)?, field },
+            Held::Cell { node: SlotNode { site, kind, field, named }, .. } => Listed::Unit { site, kind, alias: None, field, listed: named },
+            Held::Keyword { node: SlotNode { site, kind, field, .. }, token } => Listed::Unit { site, kind: token, alias: (token != kind).then_some(kind), field, listed: false },
+            Held::Text(_) => return Ok(None),
+        }))
+    }
 }
 
 /// A record as its slots are read: its shape, its own node's site and its
@@ -352,34 +385,55 @@ impl<'a> HeldSlots<'a> {
         Ok(Some(Self { arena, at, record, named, own, words }))
     }
 
+    /// The slot numbered `number`, when it is available: the record's kind
+    /// has a slot at that number and the record is no opaque token.
+    fn available(&self, number: crate::types::SlotId) -> Result<Option<BodySlot>, ArenaError> {
+        let Some(&slot) = self.record.slots.get(number.index()) else { return Ok(None) };
+        Ok((!self.opaque()?).then_some(slot))
+    }
+
+    /// Whether the record is a token whose spelling alone stands for it:
+    /// its kind's verbatim cell (`RecordShape::verbatim`) holds a text.
+    fn opaque(&self) -> Result<bool, ArenaError> {
+        let Some(verbatim) = self.record.verbatim else { return Ok(false) };
+        let cell = self.record.cells.get(usize::from(verbatim)).ok_or(malformed("verbatim cell", self.at))?;
+        let held = *self.words.get(cell.word as usize).ok_or(malformed("verbatim cell word", self.at))?;
+        Ok(held != 0)
+    }
+
     fn visit(&self, slot: BodySlot, visit: &mut dyn FnMut(SlotNode) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
-        self.values(slot, false, &mut |hit| match hit {
-            SlotHit::Node(node) => visit(node),
-            SlotHit::Text(_) => Ok(true),
+        self.values(slot, false, &mut |value| match value {
+            Held::Cell { node, .. } | Held::Keyword { node, .. } => visit(node),
+            Held::Text(_) => Ok(true),
         })
     }
 
     /// Visits each value `slot` holds: each node, and where `texts` asks for
     /// them each text a text cell or a set text flag holds, whose `TextRef`
     /// is read only then.
-    fn values<V: FnMut(SlotHit<'a>) -> Result<bool, ArenaError> + ?Sized>(&self, slot: BodySlot, texts: bool, visit: &mut V) -> Result<bool, ArenaError> {
+    fn values<V: FnMut(Held<'a>) -> Result<bool, ArenaError> + ?Sized>(&self, slot: BodySlot, texts: bool, visit: &mut V) -> Result<bool, ArenaError> {
         let (arena, at) = (self.arena, self.at);
         let word = |word: u32, what: &'static str| self.words.get(word as usize).copied().ok_or(malformed(what, at));
+        let token = |tokens: &[KindId]| tokens.first().copied().ok_or(malformed("flag keyword", at));
         match slot {
             BodySlot::TextFlag { word: flag, bit, spelling } => {
                 if texts && word(flag, "flag word")? >> bit & 1 == 1 {
-                    return visit(SlotHit::Text(spelling.as_bytes()));
+                    return visit(Held::Text(spelling.as_bytes()));
                 }
             }
-            BodySlot::Flag { word: flag, bit, kind, field, .. } => {
+            BodySlot::Flag { word: flag, bit, kind, tokens, field } => {
                 if word(flag, "flag word")? >> bit & 1 == 1 {
-                    return visit(SlotHit::Node(SlotNode { site: NodeSite::Flag { holder: at, word: flag, bit }, kind, field, named: (self.named)(kind) }));
+                    return visit(Held::Keyword { node: SlotNode { site: NodeSite::Flag { holder: at, word: flag, bit }, kind, field, named: (self.named)(kind) }, token: token(tokens)? });
                 }
             }
-            BodySlot::Count { word: count, kind, field, .. } => {
-                for item in 0..word(count, "count word")? {
-                    if !visit(SlotHit::Node(SlotNode { site: NodeSite::Count { holder: at, word: count, item }, kind, field, named: (self.named)(kind) }))? {
-                        return Ok(false);
+            BodySlot::Count { word: count, kind, tokens, field } => {
+                let held = word(count, "count word")?;
+                if held > 0 {
+                    let token = token(tokens)?;
+                    for item in 0..held {
+                        if !visit(Held::Keyword { node: SlotNode { site: NodeSite::Count { holder: at, word: count, item }, kind, field, named: (self.named)(kind) }, token })? {
+                            return Ok(false);
+                        }
                     }
                 }
             }
@@ -404,18 +458,19 @@ impl<'a> HeldSlots<'a> {
         Ok(true)
     }
 
-    fn held_by(&self, cell: CellShape, item: usize, held: Cell, texts: bool) -> Result<Option<SlotHit<'a>>, ArenaError> {
+    fn held_by(&self, cell: CellShape, item: usize, held: Cell, texts: bool) -> Result<Option<Held<'a>>, ArenaError> {
         let item = crate::types::narrow(item);
         let site = crate::trivia_store::Site { holder: self.at, word: cell.word, item: crate::types::ItemIndex(item) };
-        let (site, kind, named) = match held {
-            Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind, cell.shows_named(kind, self.named)),
-            Cell::Leaf { kind, .. } if self.own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind, true),
-            Cell::Child { at: child, .. } => (NodeSite::Record(child), self.arena.header_kind(child)?, true),
-            Cell::Text { text } if texts => return Ok(Some(SlotHit::Text(self.arena.resolve_text(text)?))),
+        let (site, kind, named, text) = match held {
+            Cell::Unit { kind } if kind != KindId::BLANK => (NodeSite::Unit(site), kind, cell.shows_named(kind, self.named), None),
+            Cell::Leaf { kind, text, .. } if self.own != Some(CellSite { word: cell.word, item }) => (NodeSite::Leaf(site), kind, true, Some(text)),
+            Cell::Child { at: child, .. } => (NodeSite::Record(child), self.arena.header_kind(child)?, true, None),
+            Cell::Text { text } if texts => return Ok(Some(Held::Text(self.arena.resolve_text(text)?))),
             _ => return Ok(None),
         };
-        Ok(Some(SlotHit::Node(SlotNode { site, kind, field: cell.field, named })))
+        Ok(Some(Held::Cell { node: SlotNode { site, kind, field: cell.field, named }, cell, item, text }))
     }
+
 }
 
 impl<'t> RunNodes<'t> {
@@ -1235,6 +1290,40 @@ impl<'a> Walk<'a> {
         Ok(kids.into())
     }
 
+    /// Tells `visit` each value the slot numbered `number` of the node at
+    /// `index` holds (`HeldSlots::values`), each node as the listing of the
+    /// node's children meets it (`kids`), one the listing names by another
+    /// site placed where the node before it in the slot ends; whether the
+    /// slot is available: an opaque token's record and a record of a kind
+    /// with no slot at `number` hold none. None for a node with no record of
+    /// its own and a record of a kind with no shape, whose slots no record
+    /// holds.
+    fn slot_values<'t>(&mut self, arena: &'t dyn ArenaRead, index: NodeIndex, number: crate::types::SlotId, visit: &mut dyn FnMut(crate::nodes::SlotContent<'t>)) -> Result<Option<bool>, ArenaError> {
+        use crate::nodes::SlotContent;
+        let Some(NodeSite::Record(at)) = self.site(index) else { return Ok(None) };
+        let Some(held) = HeldSlots::of(arena, self.shape, at)? else { return Ok(None) };
+        let Some(slot) = held.available(number)? else { return Ok(Some(false)) };
+        self.kids(index);
+        let mut end = self.table.met[index.0 as usize].kid.start;
+        held.values(slot, true, &mut |value| {
+            let (kind, unit) = match value {
+                Held::Text(text) => {
+                    visit(SlotContent::Text(text));
+                    return Ok(true);
+                }
+                Held::Cell { node: SlotNode { site: NodeSite::Unit(_), kind, .. }, .. } => (kind, true),
+                Held::Cell { node, .. } => (node.kind, false),
+                Held::Keyword { token, .. } => (token, true),
+            };
+            let Some(one) = value.listed(arena)? else { return Ok(true) };
+            let kid = self.listed_kid(index, one, end)?;
+            end = kid.end;
+            visit(SlotContent::Node { kid, kind, unit });
+            Ok(true)
+        })
+        .map(Some)
+    }
+
     /// The child of the node at `index` after (`Side::After`) or before
     /// (`Side::Before`) the node at `index`, read without listing its
     /// parent's children.
@@ -1696,6 +1785,16 @@ impl<'t> Nodes<'t> for RunNodes<'t> {
 
     fn is_unit(&mut self, index: NodeIndex) -> bool {
         self.answering(|walk| matches!(walk.site(index), Some(NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. })))
+    }
+
+    /// The slot decoder's values (`Walk::slot_values`); a refusal, which
+    /// `refused` then holds, reads as an unavailable slot.
+    fn slot_values(&mut self, at: &Kid, number: crate::types::SlotId, visit: &mut dyn FnMut(crate::nodes::SlotContent<'t>)) -> Option<bool> {
+        let arena = self.arena;
+        self.answering(|walk| {
+            let available = walk.slot_values(arena, at.index, number, visit);
+            walk.answer(available, Some(false))
+        })
     }
 
     fn has_children(&mut self, index: NodeIndex) -> bool {

@@ -541,10 +541,9 @@ struct SlotRead {
 /// there, are asked only of a record or leaf: a child step tests its node's
 /// own stamp, which for a unit, flag or count is its grammar kind, not the
 /// unit kind its slot stores, so those ends are counted. A number past a
-/// kind's slots is not asked: no generated plan names one, and there the
-/// query answers a routed kind's slot as available, with nothing in it,
-/// where its record shape has no entry. Text predicates (`eq`, `match`) are
-/// not asked.
+/// kind's slots is not asked: no generated plan names one, and the slot
+/// decoder's comparison (`slot_values`) holds it unavailable. Text predicates
+/// (`eq`, `match`) are not asked.
 fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: AsRef<str>>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: &[S]) -> (Vec<String>, [usize; 8]) {
     let mut differing: BTreeMap<String, (usize, String)> = BTreeMap::new();
     let mut counts = [0; 8];

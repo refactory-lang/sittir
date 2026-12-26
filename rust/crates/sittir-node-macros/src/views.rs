@@ -475,13 +475,19 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         None => (Vec::new(), Vec::new()),
     };
     let own_text = attrs.text.is_some() || attrs.interior.is_some();
+    let verbatim = if let Some(at) = attrs.interior.as_ref().and_then(|_| celled.iter().position(|(field, _)| field.ident == "verbatim")) {
+        let at = u8::try_from(at).map_err(|_| syn::Error::new_spanned(ident, format!("`{ident}` has more cells than a `u8` indexes")))?;
+        quote!(::core::option::Option::Some(#at))
+    } else {
+        quote!(::core::option::Option::None)
+    };
     let shape = if let (true, Some(content)) = (attrs.content_list, &attrs.content) {
         let field = fields.iter().find(|field| field.ident == content).ok_or_else(|| syn::Error::new_spanned(content, "`content` names one of the envelope's fields"))?;
         let (node, _) = held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content holds a `SlotValue<…>`"))?;
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
         quote!(#accepts.then_some({
-            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
+            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, verbatim: #verbatim, ranks: &[] };
             const RANKS: [u32; #words as usize] = {
                 let mut ranks = [0; #words as usize];
                 UNRANKED.rank_words(&mut ranks);

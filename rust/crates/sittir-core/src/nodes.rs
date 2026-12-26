@@ -159,6 +159,17 @@ pub fn shown_as_error(display: KindId) -> bool {
     display == KindId::ERROR
 }
 
+/// One value a slot of a node holds, as the node's record holds it
+/// (`Nodes::slot_values`): a node the navigation met, with the kind its slot
+/// holds it as, a set flag's or a count's being its token's, and whether it
+/// is a unit, whose text is its kind's own where a record's or leaf's is its
+/// bytes; or a text that is no node, a text cell's or a set text flag's.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SlotContent<'t> {
+    Node { kid: Kid, kind: KindId, unit: bool },
+    Text(&'t [u8]),
+}
+
 /// How navigation finds the nodes of one parse: each node by its descendant
 /// index, the root's being `NodeIndex::ROOT`, and the text their bytes index.
 /// `kid`, `kids` and `parent` answer every question of the tree's shape, and
@@ -282,6 +293,15 @@ pub trait Nodes<'t> {
     fn is_unit(&mut self, index: NodeIndex) -> bool {
         let _ = index;
         false
+    }
+
+    /// Tells `visit` each value the slot numbered `number` of the node `at`
+    /// holds, in order, as the node's record holds them (`SlotContent`), and
+    /// answers whether the slot is available. `None` for a backer that keeps
+    /// no record of the node, whose slots are found from its children.
+    fn slot_values(&mut self, at: &Kid, number: crate::types::SlotId, visit: &mut dyn FnMut(SlotContent<'t>)) -> Option<bool> {
+        let _ = (at, number, visit);
+        None
     }
     /// Whether the node at `index` has a child: a node under it its listing
     /// gives (`kids`). A tree reads it from the node's count; a backer that
@@ -618,6 +638,10 @@ impl<'t> Nodes<'t> for Navigation<'t> {
 
     fn is_unit(&mut self, index: NodeIndex) -> bool {
         self.nodes().is_unit(index)
+    }
+
+    fn slot_values(&mut self, at: &Kid, number: crate::types::SlotId, visit: &mut dyn FnMut(SlotContent<'t>)) -> Option<bool> {
+        self.nodes().slot_values(at, number, visit)
     }
 
     fn has_children(&mut self, index: NodeIndex) -> bool {

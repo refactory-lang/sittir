@@ -33,6 +33,10 @@ pub struct RecordShape {
     /// Whether a node of this kind is one token, its own text: with no child
     /// its span is that token, where another kind's span holds fixed tokens.
     pub own_text: bool,
+    /// For a token interior, the index in `cells` of the cell that holds the
+    /// token's whole spelling where its interior does not read it: the
+    /// record of such a token, an opaque token, has no slot available.
+    pub verbatim: Option<u8>,
     /// For each word of the record, the place in `order` of the cell at that
     /// word (`RecordShape::rank_words`); none past the words a kind ranks.
     pub ranks: &'static [u32],
@@ -40,7 +44,7 @@ pub struct RecordShape {
 
 impl RecordShape {
     /// No cells and no render-body facts, for a struct update to fill.
-    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], slots: &[], edges: [&[], &[]], own_text: false, ranks: &[] };
+    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], slots: &[], edges: [&[], &[]], own_text: false, verbatim: None, ranks: &[] };
 
     /// The rank `rank_words` gives a word no cell of `order` is at, and one
     /// two of its cells are at.

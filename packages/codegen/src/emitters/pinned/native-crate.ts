@@ -689,6 +689,23 @@ export function emitLibRs(
 		...modulePath('sittir_core', 'prepare', 'RenderContext'),
 		...anyLifetime()
 	];
+	const builtTokens = () => [
+		t.identifier('built'),
+		kinds.Colon,
+		kinds.Amp,
+		t.identifier('dyn'),
+		...modulePath('sittir_core', 'arena', 'ArenaRead'),
+		kinds.Comma,
+		t.identifier('store'),
+		kinds.Colon,
+		kinds.Amp,
+		...modulePath('sittir_core', 'trivia_store', 'TriviaStore'),
+		kinds.Lt,
+		...modulePath('Self', 'Trivia'),
+		kinds.Gt,
+		kinds.Comma,
+		...ctxTokens()
+	];
 	const recordTokens = () => [
 		kinds.Self,
 		kinds.Comma,
@@ -705,21 +722,7 @@ export function emitLibRs(
 		...modulePath('sittir_core', 'arena', 'ArenaRead'),
 		kinds.Gt,
 		kinds.Comma,
-		t.identifier('built'),
-		kinds.Colon,
-		kinds.Amp,
-		t.identifier('dyn'),
-		...modulePath('sittir_core', 'arena', 'ArenaRead'),
-		kinds.Comma,
-		t.identifier('store'),
-		kinds.Colon,
-		kinds.Amp,
-		...modulePath('sittir_core', 'trivia_store', 'TriviaStore'),
-		kinds.Lt,
-		...modulePath('Self', 'Trivia'),
-		kinds.Gt,
-		kinds.Comma,
-		...ctxTokens()
+		...builtTokens()
 	];
 	const bytesResult = () => [
 		kinds.DashGt,
@@ -1229,6 +1232,52 @@ export function emitLibRs(
 											kinds.Comma,
 											t.identifier('kind')
 										)
+									),
+									kinds.FnKeyword,
+									t.identifier('render_unit'),
+									t.delimTokenTree.paren(
+										kinds.Self,
+										kinds.Comma,
+										t.identifier('kind'),
+										kinds.Colon,
+										...modulePath('sittir_core', 'types', 'KindId'),
+										kinds.Comma,
+										...builtTokens()
+									),
+									kinds.DashGt,
+									t.identifier('Option'),
+									kinds.Lt,
+									t.identifier('Vec'),
+									kinds.Lt,
+									t.identifier('u8'),
+									kinds.Gt,
+									kinds.Gt,
+									t.delimTokenTree.brace(
+										...modulePath('render', 'node', 'render_record'),
+										t.delimTokenTree.paren(
+											...modulePath('sittir_core', 'arena', 'CellAt'),
+											t.delimTokenTree.brace(
+												t.identifier('cell'),
+												kinds.Colon,
+												...modulePath('sittir_core', 'arena', 'Cell', 'Unit'),
+												t.delimTokenTree.brace(t.identifier('kind')),
+												kinds.Comma,
+												t.identifier('node'),
+												kinds.Colon,
+												t.identifier('None'),
+												kinds.Comma,
+												t.identifier('site'),
+												kinds.Colon,
+												t.identifier('None')
+											),
+											kinds.Comma,
+											t.identifier('None'),
+											kinds.Comma,
+											...commaSeparated('built', 'store', 'ctx')
+										),
+										kinds.Dot,
+										t.identifier('ok'),
+										t.delimTokenTree.paren()
 									)
 								)
 							})
