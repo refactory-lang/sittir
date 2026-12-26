@@ -5,8 +5,8 @@ import { disposeNativeEngines } from '../src/validate/common.ts';
 afterAll(disposeNativeEngines);
 
 describe('a render fixture reproduces its expected output', () => {
-	it('python: no fixture is left out', async () => {
-		const { leftOutByKind } = await extractParityFixtures('python');
+	it.each(['python', 'rust', 'typescript'])('%s: no fixture is left out', async (grammar) => {
+		const { leftOutByKind } = await extractParityFixtures(grammar);
 		expect(leftOutByKind).toEqual({});
 	}, 600_000);
 });

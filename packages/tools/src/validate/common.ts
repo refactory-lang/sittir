@@ -952,7 +952,7 @@ function materializeValue(
 		return value.map((entry) => materializeValue(entry, accessorOf, onAccessorThrow, slotValue, token, detached));
 	}
 	if (!hasNumericType(value)) return value;
-	const { accessors } = accessorOf(value.$type);
+	const { accessors, slots } = accessorOf(value.$type);
 	const materialized: Record<string, unknown> = {};
 	for (const key of Object.keys(value)) {
 		if (!isDataKey(key)) continue;
@@ -984,7 +984,7 @@ function materializeValue(
 	carryPlace(value, materialized);
 	const source = sourceOf(value);
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
-	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
+	if (detached && (holdsSlots(materialized) || (slots.length > 0 && materialized.$text === undefined))) detachCoordinate(materialized);
 	if (token !== undefined) holdTreeOn(materialized, token);
 	return carryParsed(value, materialized);
 }
