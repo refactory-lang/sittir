@@ -30,9 +30,9 @@ import type {
 export type * from './types.js';
 export type ExpressionWithinForInClause = Expression | LambdaExpression;
 
-export type RightHandSide = Expression | ExpressionList | PatternList | Yield;
+export type RightHandSide = Expression | ExpressionList | BareTuplePatternInTarget | Yield;
 
-export type FExpression = Expression | ExpressionList | PatternList | Yield;
+export type FExpression = Expression | ExpressionList | BareTuplePatternInTarget | Yield;
 
 export namespace ExpressionWithinForInClause {
 	export type Kind = '_expression_within_for_in_clause';
@@ -46,32 +46,32 @@ export namespace FExpression {
 	export type Kind = '_f_expression';
 }
 
-export type ListSplatPattern = {
+export type SpreadPatternInTarget = {
 	readonly $type: TSKindId.SpreadPattern;
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
-export type Lambda = {
+export type LambdaExpressionInExpression = {
 	readonly $type: TSKindId.LambdaExpression;
 	readonly body: () => Expression;
 };
 
-export type PatternList = {
+export type BareTuplePatternInTarget = {
 	readonly $type: TSKindId.BareTuplePattern;
 	readonly elements: () => NonEmptyArray<Pattern>;
 };
 
-export type CasePatternList = {
+export type BareTuplePatternInCase = {
 	readonly $type: TSKindId.BareTuplePattern;
-	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList>;
+	readonly elements: () => NonEmptyArray<CasePattern | SpreadPatternInCase>;
 };
 
-export type SplatPatternList = {
+export type SpreadPatternInCase = {
 	readonly $type: TSKindId.SpreadPattern;
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
 
-export type SplatPatternDictionary = {
+export type MapSpreadPatternInCase = {
 	readonly $type: TSKindId.MapSpreadPattern;
 	readonly pattern: () => Identifier;
 };

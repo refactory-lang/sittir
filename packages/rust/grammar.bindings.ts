@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'f1f1464ca7e1632d99a688fa0a2247d1391038f0322daf190f63fd65b2e1d0e7';
+export const hash = 'c96e889a4d1a4c67be16f4cf2e7ea941a8c1aa6413f575219d6f7d94ae0f6254';
 
 export const renames = {
 	source_file: 'file',
@@ -148,11 +148,15 @@ export default grammar(
 			scoped_identifier: [
 				{ '0': field('qualifier') },
 				{
-					'.': merge('qualified_identifier', [
-						'scoped_identifier',
-						'scoped_type_identifier',
-						'scoped_type_identifier_in_expression_position'
-					])
+					'.': merge(
+						'qualified_identifier',
+						['scoped_identifier', 'scoped_type_identifier', 'scoped_type_identifier_in_expression_position'],
+						{
+							scoped_identifier: 'expression',
+							scoped_type_identifier: 'type',
+							scoped_type_identifier_in_expression_position: 'struct'
+						}
+					)
 				}
 			],
 			scoped_type_identifier: { '0': field('qualifier') },
@@ -174,11 +178,24 @@ export default grammar(
 			use_as_clause: { '2': field('name') },
 			where_predicate_lifetime: { '0': field('bounded') },
 			where_predicate_type_bound: { '1': field('bounded') },
-			token_tree_paren: { '.': merge('paren_token_tree_macro', ['token_tree_paren', 'token_tree_pattern_paren']) },
-			token_tree_bracket: {
-				'.': merge('bracket_token_tree_macro', ['token_tree_bracket', 'token_tree_pattern_bracket'])
+			token_tree_paren: {
+				'.': merge('paren_token_tree_macro', ['token_tree_paren', 'token_tree_pattern_paren'], {
+					token_tree_paren: 'transcriber',
+					token_tree_pattern_paren: 'matcher'
+				})
 			},
-			token_tree_brace: { '.': merge('brace_token_tree_macro', ['token_tree_brace', 'token_tree_pattern_brace']) },
+			token_tree_bracket: {
+				'.': merge('bracket_token_tree_macro', ['token_tree_bracket', 'token_tree_pattern_bracket'], {
+					token_tree_bracket: 'transcriber',
+					token_tree_pattern_bracket: 'matcher'
+				})
+			},
+			token_tree_brace: {
+				'.': merge('brace_token_tree_macro', ['token_tree_brace', 'token_tree_pattern_brace'], {
+					token_tree_brace: 'transcriber',
+					token_tree_pattern_brace: 'matcher'
+				})
+			},
 			parameters_elements: {
 				'.': lead(
 					'attributed_parameter',

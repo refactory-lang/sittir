@@ -107,7 +107,7 @@ function relaxSets(splits: readonly Split[]): Map<string, BindingsEditSetInput> 
 function editSets(bindings: GrammarBindings): GrammarBindingsEmitInput['edits'] {
 	const sets = new Map<string, readonly BindingsEditSetInput[]>([...bindings.patches].map(([kind, patches]) => [kind, patches.map(patchSet)]));
 	const append = (kind: string, set: BindingsEditSetInput) => sets.set(kind, [...(sets.get(kind) ?? []), set]);
-	for (const { name, kinds } of bindings.merges) append(kinds[0]!, [['.', { form: 'merge', name, kinds }]]);
+	for (const entry of bindings.merges) append(entry.kinds[0]!, [['.', { form: 'merge', ...entry }]]);
 	for (const { list, item, field, admits } of bindings.leads) append(list, [['.', { form: 'lead', item, field, admits }]]);
 	for (const owner of new Set(bindings.splits.map((s) => s.owner))) append(owner, splitSet(bindings.splits.filter((s) => s.owner === owner)));
 	for (const [kind, set] of relaxSets(bindings.splits)) sets.set(kind, [set, ...(sets.get(kind) ?? [])]);
