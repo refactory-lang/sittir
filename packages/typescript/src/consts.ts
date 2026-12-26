@@ -115,6 +115,7 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'object_pattern',
 	'object_type',
 	'program',
+	'reexport_clause',
 	'statement_block',
 	'switch_body',
 	'tuple_type'

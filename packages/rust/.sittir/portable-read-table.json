@@ -18740,12 +18740,6 @@
 			}
 		},
 		"211": {
-			"default": {
-				"op": "present",
-				"slots": {
-					"211": 1
-				}
-			},
 			"const": {
 				"op": "present",
 				"slots": {
@@ -18766,12 +18760,6 @@
 			}
 		},
 		"212": {
-			"default": {
-				"op": "present",
-				"slots": {
-					"212": 1
-				}
-			},
 			"const": {
 				"op": "present",
 				"slots": {
@@ -19041,12 +19029,6 @@
 			}
 		},
 		"502": {
-			"default": {
-				"op": "present",
-				"slots": {
-					"502": 1
-				}
-			},
 			"const": {
 				"op": "present",
 				"slots": {
@@ -19064,15 +19046,15 @@
 				"slots": {
 					"502": 4
 				}
-			}
-		},
-		"504": {
+			},
 			"default": {
 				"op": "present",
 				"slots": {
-					"504": 1
+					"502": 1
 				}
-			},
+			}
+		},
+		"504": {
 			"const": {
 				"op": "present",
 				"slots": {
@@ -19096,6 +19078,12 @@
 				"slots": {
 					"504": 5
 				}
+			},
+			"default": {
+				"op": "present",
+				"slots": {
+					"504": 1
+				}
 			}
 		}
 	},
@@ -19116,13 +19104,6 @@
 					]
 				},
 				"const": {
-					"types": [],
-					"kinds": [
-						211,
-						212
-					]
-				},
-				"default": {
 					"types": [],
 					"kinds": [
 						211,
@@ -19209,13 +19190,6 @@
 					]
 				},
 				"const": {
-					"types": [],
-					"kinds": [
-						211,
-						212
-					]
-				},
-				"default": {
 					"types": [],
 					"kinds": [
 						211,
@@ -21974,13 +21948,6 @@
 						212
 					]
 				},
-				"default": {
-					"types": [],
-					"kinds": [
-						211,
-						212
-					]
-				},
 				"mutable": {
 					"types": [],
 					"kinds": [
@@ -24047,7 +24014,6 @@
 				"default": {
 					"types": [],
 					"kinds": [
-						212,
 						502
 					]
 				},

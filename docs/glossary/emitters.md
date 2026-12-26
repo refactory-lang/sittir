@@ -5067,7 +5067,7 @@ The compiled render bodies by kind. `rendersText` reads them to decide whether a
 
 A key of the form `<kind>.<arm path>` skips one sub-factory test instead of
 the kind: the arm path is the arm's spelled ir path under the kind
-(`export_statement_default_declaration.default.value`), the same spelling
+(`visibility_modifier.public.scope`), the same spelling
 the test calls.
 
 ### `packages/codegen/src/emitters/test.ts::childBareCallArgs`

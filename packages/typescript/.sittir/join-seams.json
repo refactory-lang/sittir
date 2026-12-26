@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "ff1bbd74af9f4c2ec50fe11256257f9519467dc01da5ced1ebe54fb3c6c65577",
-		"wasm": "849913bcbd8cc22700b6b3ef9a9bb261e800a74d187e90fcbce8c447dacd721d"
+		"source": "47015b5da37bf57d6cff797ee062de2f20273422ed1b2cabe239caf07a2308c3",
+		"wasm": "d7b00715870f816e8faa216da0fb6543968b1ce51a3c578ab593477775c66ffb"
 	},
-	"inputs": "6d217470fc09a95d5cc381e644555c179ec71ad3e400a51cf5e2213fcdf0e4de",
+	"inputs": "3b38c8036a733d73f60b3fda03b6a114e8dfb182bf447374ef5a4da761093f95",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven","ends":"+-"},
 		{"seam":"_expressions:members.1","next":"proven","ends":"+-"},
@@ -86,9 +86,8 @@
 		{"seam":"conditional_type:members.4","previous":"proven"},
 		{"seam":"do_statement:members.1","next":"proven","ends":"+-"},
 		{"seam":"else_clause:members.1","next":"proven","ends":"+-"},
-		{"seam":"export_statement_assignment:members.2","next":"proven","ends":"+-"},
-		{"seam":"export_statement_default_declaration_default:members.1","next":"proven","ends":"+-"},
-		{"seam":"export_statement_default_declaration_default:members.1/members.1","next":"proven","ends":"+-"},
+		{"seam":"export_assignment_default:members.3","next":"proven","ends":"+-"},
+		{"seam":"export_assignment_equals:members.2","next":"proven","ends":"+-"},
 		{"seam":"extends_clause:members.1","next":"proven","ends":"+-"},
 		{"seam":"extends_clause:members.1/members.0","next":"proven","ends":"+-"},
 		{"seam":"extends_clause:members.1/members.1/content/members.1","next":"proven","ends":"+-"},

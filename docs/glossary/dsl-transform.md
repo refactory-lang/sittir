@@ -1383,14 +1383,13 @@ A replacing function (`ReplacingFn`) is called with the callback's `$` (`replaci
 // Deposit under the NESTED polymorph's own hidden name (not the
 // original enrich group-lift name) and repoint the alias's
 // `content` there too — a nested `variant()` patch entry keyed on
-// this exact deposit name (e.g. typescript's cascaded
-// `_export_statement_default_from_arm: {...}`) further splits the
+// this exact deposit name (one patch entry per level
+// of a cascade) further splits the
 // deposited body IN PLACE under that name. Leaving `content`
 // pointing at the original group-lift symbol would strand this
 // alias on the pre-split raw mint while the real, fully-split
 // content lives — unreferenced by this alias — under the deposit
-// name (`_export_statement_group2` vs. the properly split
-// `_export_statement_default_from_arm`, two kinds that would then
+// name (the raw mint and the split body, two kinds that would then
 // collide on one storage name).
 ```
 

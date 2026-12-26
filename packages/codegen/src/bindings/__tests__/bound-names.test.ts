@@ -116,7 +116,7 @@ describe('a name beneath a sub-grammar ends in the sub-grammar and the sub-names
 		expect(boundKindName('type.expression.collection.list', false, vocabulary)).toBe('list_type_expression');
 		expect(boundKindName('type.expression.reference.raw', false, vocabulary)).toBe('raw_reference_type_expression');
 		expect(boundKindName('type.literal', false, vocabulary)).toBe('literal_type');
-		expect(boundKindName('type.mapped.optional', false, vocabulary)).toBe('optional_mapped_type');
+		expect(boundKindName('type.expression.comprehension.map.optional', false, vocabulary)).toBe('optional_map_comprehension_type_expression');
 		expect(boundKindName('pattern.element.spread.map', false, vocabulary)).toBe('map_spread_pattern');
 	});
 });

@@ -25,7 +25,7 @@ describe.each(engines)("an item's own config among a list's items ($nodeStorage 
 	const { build, kinds } = engine;
 
 	it('needs no tag where the list holds one kind, though it takes the text of that kind too', () => {
-		expect(String(build.exportClause({ name: 'a', alias: 'b' }))).toBe('{ a as b }');
+		expect(String(build.exportClause({ local: 'a', name: 'b' }))).toBe('{ a as b }');
 		expect(String(build.exportClause(['a', { name: 'b' }]))).toBe('{ a, b }');
 		expect(String(build.exportSpecifiers('a', { name: 'b' }))).toBe('a, b');
 		expect(String(build.exportClause({ exportSpecifiers: [{ name: 'a' }] }))).toBe('{ a }');

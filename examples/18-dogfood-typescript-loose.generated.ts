@@ -13,8 +13,8 @@ export function rebuildFormatLoose() {
 				source: ts.build.stringSingle('@sittir/types')
 			}),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: 'applyFormat',
 							parameters: ts.build.formalParametersElements(
@@ -260,8 +260,8 @@ export function rebuildFormatLoose() {
 					)
 				),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: 'rebaseTrivia',
 							parameters: ts.build.formalParametersElements(

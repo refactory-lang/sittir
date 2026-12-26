@@ -73,18 +73,18 @@ describe('the portable build through the strict table', () => {
 
 	it('takes the export form whose slot seats the clause given: a namespace export through the namespace form', () => {
 		const module = { $path: 'literal.string', elements: ['m'] };
-		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'clause.export.namespace', name: 'ns' }, module }))).toBe('export * as ns from "m";');
+		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'declaration.export.namespace', name: 'ns' }, module }))).toBe('export * as ns from "m";');
 	});
 
-	it('builds an export from a module through the form that takes the clause and the module together, in either order, and refuses the module alone', () => {
+	it('builds an export from a module through the form that takes the clause and the module together, in either order, and everything where the module stands alone', () => {
 		const module = { $path: 'literal.string', elements: ['m'] };
-		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'clause.export.specifier', name: 'a' }] };
+		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'declaration.export.specifier', name: 'a' }] };
 		for (const structure of [{ $path: 'statement.export', module, exportClause }, { $path: 'statement.export', exportClause, module }]) {
 			const built = runtime.build(structure);
 			expect(render(built)).toBe('export { a } from "m";');
 			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', exportClause, module });
 		}
-		expect(() => runtime.build({ $path: 'statement.export', module })).toThrow('no typescript form of statement.export builds this structure (slots module)');
+		expect(render(runtime.build({ $path: 'statement.export', module }))).toBe('export * from "m";');
 	});
 
 	it('builds an exported declaration in the plain form at statement.export and through the default keyword at statement.export.default, each reading back as its path', () => {
@@ -131,8 +131,8 @@ describe('the portable build through the strict table', () => {
 			expect(render(runtime.build(runtime.read(runtime.engine.parse(`x = ${source};\n`)) as never))).toBe(`x = ${source === '.5e-3' ? '.0005' : source};\n`);
 	});
 
-	it('builds a default export of a value through the nested mount, and of a declaration through the default form', () => {
-		expect(render(runtime.build({ $path: 'statement.export.default', value: 'x' }))).toBe('export default x;');
+	it('builds a default export of a value as an assignment, and of a declaration through the default form', () => {
+		expect(render(runtime.build({ $path: 'statement.export.assignment', value: 'x' }))).toBe('export default x;');
 		const declaration = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };
 		expect(render(runtime.build({ $path: 'statement.export.default', declaration }))).toBe('export default function f() {}');
 	});

@@ -13352,14 +13352,10 @@ const declaration_function$211 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13385,6 +13381,7 @@ const declaration_function$211 = (
 			: { trailingExpression: read(trailingExpression_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
+	const node_defaultness = node.defaultness();
 	const node_visibilityModifier = storedRead(
 		node,
 		nativeSlots[211]!.visibilityModifier!,
@@ -13393,7 +13390,7 @@ const declaration_function$211 = (
 	);
 	const unread = lostIn(node_visibilityModifier, true, meaning0)
 		? 'visibilityModifier'
-		: lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
+		: lostIn(node_defaultness, false, meaning0)
 			? 'defaultness'
 			: lostIn(node_const, false, meaning0) && !flags.includes('const')
 				? 'const'
@@ -13444,14 +13441,10 @@ const declaration_function_private$211 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13477,16 +13470,16 @@ const declaration_function_private$211 = (
 			: { trailingExpression: read(trailingExpression_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13509,14 +13502,10 @@ const declaration_function_public$211 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13542,16 +13531,16 @@ const declaration_function_public$211 = (
 			: { trailingExpression: read(trailingExpression_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13594,14 +13583,10 @@ const declaration_function_public_internal$211 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13627,16 +13612,16 @@ const declaration_function_public_internal$211 = (
 			: { trailingExpression: read(trailingExpression_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13679,14 +13664,10 @@ const declaration_function_public_parent$211 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13712,16 +13693,16 @@ const declaration_function_public_parent$211 = (
 			: { trailingExpression: read(trailingExpression_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13745,14 +13726,10 @@ const declaration_function_public_restricted$211 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13779,16 +13756,16 @@ const declaration_function_public_restricted$211 = (
 			: { trailingExpression: read(trailingExpression_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13809,15 +13786,11 @@ const declaration_function_signature$212 = (
 	const parameters_seated = route47(node);
 	const receiver_seated = route48(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13842,6 +13815,7 @@ const declaration_function_signature$212 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
+	const node_defaultness = node.defaultness();
 	const node_visibilityModifier = storedRead(
 		node,
 		nativeSlots[212]!.visibilityModifier!,
@@ -13850,7 +13824,7 @@ const declaration_function_signature$212 = (
 	);
 	const unread = lostIn(node_visibilityModifier, true, meaning0)
 		? 'visibilityModifier'
-		: lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
+		: lostIn(node_defaultness, false, meaning0)
 			? 'defaultness'
 			: lostIn(node_const, false, meaning0) && !flags.includes('const')
 				? 'const'
@@ -13901,15 +13875,11 @@ const declaration_function_signature_private$212 = (
 	const parameters_seated = route47(node);
 	const receiver_seated = route48(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13934,18 +13904,18 @@ const declaration_function_signature_private$212 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
-							? 'safe'
-							: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
+						? 'safe'
+						: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -13966,15 +13936,11 @@ const declaration_function_signature_public$212 = (
 	const parameters_seated = route47(node);
 	const receiver_seated = route48(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -13999,18 +13965,18 @@ const declaration_function_signature_public$212 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
-							? 'safe'
-							: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
+						? 'safe'
+						: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -14052,15 +14018,11 @@ const declaration_function_signature_public_internal$212 = (
 	const parameters_seated = route47(node);
 	const receiver_seated = route48(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -14085,18 +14047,18 @@ const declaration_function_signature_public_internal$212 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
-							? 'safe'
-							: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
+						? 'safe'
+						: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -14138,15 +14100,11 @@ const declaration_function_signature_public_parent$212 = (
 	const parameters_seated = route47(node);
 	const receiver_seated = route48(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -14171,18 +14129,18 @@ const declaration_function_signature_public_parent$212 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
-							? 'safe'
-							: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
+						? 'safe'
+						: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -14205,15 +14163,11 @@ const declaration_function_signature_public_restricted$212 = (
 	const parameters_seated = route47(node);
 	const receiver_seated = route48(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -14239,18 +14193,18 @@ const declaration_function_signature_public_restricted$212 = (
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		bounds: bounds_seated === undefined ? [] : read(bounds_seated, carried, 1)
 	};
-	const unread =
-		lostIn(node_defaultness, false, meaning0) && !flags.includes('default')
-			? 'defaultness'
-			: lostIn(node_const, false, meaning0) && !flags.includes('const')
-				? 'const'
-				: lostIn(node_async, false, meaning0) && !flags.includes('async')
-					? 'async'
-					: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
-						? 'unsafe'
-						: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
-							? 'safe'
-							: undefined;
+	const node_defaultness = node.defaultness();
+	const unread = lostIn(node_defaultness, false, meaning0)
+		? 'defaultness'
+		: lostIn(node_const, false, meaning0) && !flags.includes('const')
+			? 'const'
+			: lostIn(node_async, false, meaning0) && !flags.includes('async')
+				? 'async'
+				: lostIn(node_unsafe, false, meaning0) && !flags.includes('unsafe')
+					? 'unsafe'
+					: lostIn(node_safe, false, meaning0) && !flags.includes('safe')
+						? 'safe'
+						: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
@@ -15577,14 +15531,11 @@ const declaration_member_method$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -15593,6 +15544,9 @@ const declaration_member_method$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -15669,14 +15623,11 @@ const declaration_member_method_private$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -15685,6 +15636,9 @@ const declaration_member_method_private$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -15734,14 +15688,11 @@ const declaration_member_method_public$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -15750,6 +15701,9 @@ const declaration_member_method_public$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -15820,14 +15774,11 @@ const declaration_member_method_public_internal$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -15836,6 +15787,9 @@ const declaration_member_method_public_internal$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -15905,14 +15859,11 @@ const declaration_member_method_public_parent$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -15921,6 +15872,9 @@ const declaration_member_method_public_parent$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -15972,14 +15926,11 @@ const declaration_member_method_public_restricted$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -15988,6 +15939,9 @@ const declaration_member_method_public_restricted$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16036,15 +15990,12 @@ const declaration_member_method_signature$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16056,6 +16007,9 @@ const declaration_member_method_signature$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16129,15 +16083,12 @@ const declaration_member_method_signature_private$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16149,6 +16100,9 @@ const declaration_member_method_signature_private$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16195,15 +16149,12 @@ const declaration_member_method_signature_public$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16215,6 +16166,9 @@ const declaration_member_method_signature_public$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16281,15 +16235,12 @@ const declaration_member_method_signature_public_internal$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16301,6 +16252,9 @@ const declaration_member_method_signature_public_internal$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16367,15 +16321,12 @@ const declaration_member_method_signature_public_parent$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16387,6 +16338,9 @@ const declaration_member_method_signature_public_parent$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16434,15 +16388,12 @@ const declaration_member_method_signature_public_restricted$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16454,6 +16405,9 @@ const declaration_member_method_signature_public_restricted$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16501,15 +16455,12 @@ const declaration_member_method_signature_static$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16521,6 +16472,9 @@ const declaration_member_method_signature_static$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16594,15 +16548,12 @@ const declaration_member_method_signature_static_private$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16614,6 +16565,9 @@ const declaration_member_method_signature_static_private$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16660,15 +16614,12 @@ const declaration_member_method_signature_static_public$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16680,6 +16631,9 @@ const declaration_member_method_signature_static_public$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16746,15 +16700,12 @@ const declaration_member_method_signature_static_public_internal$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16766,6 +16717,9 @@ const declaration_member_method_signature_static_public_internal$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16832,15 +16786,12 @@ const declaration_member_method_signature_static_public_parent$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16852,6 +16803,9 @@ const declaration_member_method_signature_static_public_parent$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16899,15 +16853,12 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 	const parameters_seated = route85(node);
 	const receiver_seated = route86(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
 	const node_safe = node.safe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16919,6 +16870,9 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 			: []),
 		...(keywordItems(node_safe, 'safe', 41).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['safe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -16967,14 +16921,11 @@ const declaration_member_method_static$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -16983,6 +16934,9 @@ const declaration_member_method_static$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -17060,14 +17014,11 @@ const declaration_member_method_static_private$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -17076,6 +17027,9 @@ const declaration_member_method_static_private$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -17125,14 +17079,11 @@ const declaration_member_method_static_public$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -17141,6 +17092,9 @@ const declaration_member_method_static_public$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -17211,14 +17165,11 @@ const declaration_member_method_static_public_internal$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -17227,6 +17178,9 @@ const declaration_member_method_static_public_internal$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -17297,14 +17251,11 @@ const declaration_member_method_static_public_parent$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -17313,6 +17264,9 @@ const declaration_member_method_static_public_parent$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {
@@ -17364,14 +17318,11 @@ const declaration_member_method_static_public_restricted$502 = (
 	const statements_seated = route40(node);
 	const trailingExpression_seated = route41(node);
 	const bounds_seated = route33(node);
-	const node_defaultness = node.defaultness();
 	const node_const = node.const();
 	const node_async = node.async();
 	const node_unsafe = node.unsafe();
+	const node_defaultness = node.defaultness();
 	const flags = [
-		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
-			? ['default']
-			: []),
 		...(keywordItems(node_const, 'const', 37).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['const']
 			: []),
@@ -17380,6 +17331,9 @@ const declaration_member_method_static_public_restricted$502 = (
 			: []),
 		...(keywordItems(node_unsafe, 'unsafe', 31).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['unsafe']
+			: []),
+		...(keywordItems(node_defaultness, 'default', 38).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['default']
 			: [])
 	];
 	const structure0 = {

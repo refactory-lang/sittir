@@ -166614,7 +166614,7 @@ const declaration_function$211 = (
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -166674,7 +166674,6 @@ const declaration_function$211 = (
 							...bounds$rest.map(declaration_function$211_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -166739,7 +166738,6 @@ const declaration_function$211 = (
 							...bounds$rest.map(declaration_function$211_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -166766,7 +166764,7 @@ const declaration_function_private$211 = (
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -166828,7 +166826,6 @@ const declaration_function_private$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -166895,7 +166892,6 @@ const declaration_function_private$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -166922,7 +166918,7 @@ const declaration_function_public$211 = (
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -166984,7 +166980,6 @@ const declaration_function_public$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167051,7 +167046,6 @@ const declaration_function_public$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167078,7 +167072,7 @@ const declaration_function_public_internal$211 = (
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.internal.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -167146,7 +167140,6 @@ const declaration_function_public_internal$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167219,7 +167212,6 @@ const declaration_function_public_internal$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167246,7 +167238,7 @@ const declaration_function_public_parent$211 = (
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.parent.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -167310,7 +167302,6 @@ const declaration_function_public_parent$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167379,7 +167370,6 @@ const declaration_function_public_parent$211 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167407,7 +167397,7 @@ const declaration_function_public_restricted$211 = (
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.restricted.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
@@ -167477,7 +167467,6 @@ const declaration_function_public_restricted$211 = (
 							...bounds$rest.map(declaration_function_public_restricted$211_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167552,7 +167541,6 @@ const declaration_function_public_restricted$211 = (
 							...bounds$rest.map(declaration_function_public_restricted$211_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe')
@@ -167569,7 +167557,7 @@ const declaration_function_signature$212 = (
 		'declaration.function.signature',
 		input,
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['async', 'const', 'safe', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -167612,7 +167600,6 @@ const declaration_function_signature$212 = (
 							...bounds$rest.map(declaration_function_signature$212_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -167663,7 +167650,6 @@ const declaration_function_signature$212 = (
 							...bounds$rest.map(declaration_function_signature$212_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -167681,7 +167667,7 @@ const declaration_function_signature_private$212 = (
 		'declaration.function.signature.private',
 		input,
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['async', 'const', 'safe', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -167727,7 +167713,6 @@ const declaration_function_signature_private$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -167781,7 +167766,6 @@ const declaration_function_signature_private$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -167799,7 +167783,7 @@ const declaration_function_signature_public$212 = (
 		'declaration.function.signature.public',
 		input,
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['async', 'const', 'safe', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -167845,7 +167829,6 @@ const declaration_function_signature_public$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -167899,7 +167882,6 @@ const declaration_function_signature_public$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -167917,7 +167899,7 @@ const declaration_function_signature_public_internal$212 = (
 		'declaration.function.signature.public.internal',
 		input,
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['async', 'const', 'safe', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -167966,7 +167948,6 @@ const declaration_function_signature_public_internal$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -168023,7 +168004,6 @@ const declaration_function_signature_public_internal$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -168041,7 +168021,7 @@ const declaration_function_signature_public_parent$212 = (
 		'declaration.function.signature.public.parent',
 		input,
 		['bounds', 'extern', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['async', 'const', 'safe', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.parent.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -168088,7 +168068,6 @@ const declaration_function_signature_public_parent$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -168143,7 +168122,6 @@ const declaration_function_signature_public_parent$212 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -168161,7 +168139,7 @@ const declaration_function_signature_public_restricted$212 = (
 		'declaration.function.signature.public.restricted',
 		input,
 		['bounds', 'extern', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['async', 'const', 'safe', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -168220,7 +168198,6 @@ const declaration_function_signature_public_restricted$212 = (
 							...bounds$rest.map(declaration_function_signature_public_restricted$212_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -168283,7 +168260,6 @@ const declaration_function_signature_public_restricted$212 = (
 							...bounds$rest.map(declaration_function_signature_public_restricted$212_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
@@ -169144,10 +169120,10 @@ const declaration_member_method$502 = (
 						...bounds$rest.map(declaration_member_method$502_bounds)
 					)
 				),
-		defaultness: (input.$modifiers ?? []).includes('default'),
 		const: (input.$modifiers ?? []).includes('const'),
 		async: (input.$modifiers ?? []).includes('async'),
-		unsafe: (input.$modifiers ?? []).includes('unsafe')
+		unsafe: (input.$modifiers ?? []).includes('unsafe'),
+		defaultness: (input.$modifiers ?? []).includes('default')
 	});
 };
 const declaration_member_method_private$502 = (
@@ -169243,10 +169219,10 @@ const declaration_member_method_private$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -169299,10 +169275,10 @@ const declaration_member_method_private$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.private', input, []);
 };
@@ -169399,10 +169375,10 @@ const declaration_member_method_public$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -169455,10 +169431,10 @@ const declaration_member_method_public$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.public', input, []);
 };
@@ -169562,10 +169538,10 @@ const declaration_member_method_public_internal$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -169625,10 +169601,10 @@ const declaration_member_method_public_internal$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.public.internal', input, []);
 };
@@ -169731,10 +169707,10 @@ const declaration_member_method_public_parent$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -169793,10 +169769,10 @@ const declaration_member_method_public_parent$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.public.parent', input, []);
 };
@@ -169903,10 +169879,10 @@ const declaration_member_method_public_restricted$502 = (
 							...bounds$rest.map(declaration_member_method_public_restricted$502_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -169968,10 +169944,10 @@ const declaration_member_method_public_restricted$502 = (
 							...bounds$rest.map(declaration_member_method_public_restricted$502_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.public.restricted', input, []);
 };
@@ -170030,11 +170006,11 @@ const declaration_member_method_signature$504 = (
 							...bounds$rest.map(declaration_member_method_signature$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170083,11 +170059,11 @@ const declaration_member_method_signature$504 = (
 							...bounds$rest.map(declaration_member_method_signature$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature', input, []);
 };
@@ -170148,11 +170124,11 @@ const declaration_member_method_signature_private$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170203,11 +170179,11 @@ const declaration_member_method_signature_private$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.private', input, []);
 };
@@ -170268,11 +170244,11 @@ const declaration_member_method_signature_public$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170323,11 +170299,11 @@ const declaration_member_method_signature_public$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.public', input, []);
 };
@@ -170398,11 +170374,11 @@ const declaration_member_method_signature_public_internal$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170459,11 +170435,11 @@ const declaration_member_method_signature_public_internal$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.internal', input, []);
 };
@@ -170534,11 +170510,11 @@ const declaration_member_method_signature_public_parent$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170595,11 +170571,11 @@ const declaration_member_method_signature_public_parent$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.parent', input, []);
 };
@@ -170673,11 +170649,11 @@ const declaration_member_method_signature_public_restricted$504 = (
 							...bounds$rest.map(declaration_member_method_signature_public_restricted$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170736,11 +170712,11 @@ const declaration_member_method_signature_public_restricted$504 = (
 							...bounds$rest.map(declaration_member_method_signature_public_restricted$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.public.restricted', input, []);
 };
@@ -170800,11 +170776,11 @@ const declaration_member_method_signature_static$504 = (
 							...bounds$rest.map(declaration_member_method_signature_static$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170854,11 +170830,11 @@ const declaration_member_method_signature_static$504 = (
 							...bounds$rest.map(declaration_member_method_signature_static$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static', input, []);
 };
@@ -170929,11 +170905,11 @@ const declaration_member_method_signature_static_private$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -170990,11 +170966,11 @@ const declaration_member_method_signature_static_private$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.private', input, []);
 };
@@ -171065,11 +171041,11 @@ const declaration_member_method_signature_static_public$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -171126,11 +171102,11 @@ const declaration_member_method_signature_static_public$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public', input, []);
 };
@@ -171208,11 +171184,11 @@ const declaration_member_method_signature_static_public_internal$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -171273,11 +171249,11 @@ const declaration_member_method_signature_static_public_internal$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.internal', input, []);
 };
@@ -171351,11 +171327,11 @@ const declaration_member_method_signature_static_public_parent$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -171414,11 +171390,11 @@ const declaration_member_method_signature_static_public_parent$504 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.parent', input, []);
 };
@@ -171500,11 +171476,11 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 							...bounds$rest.map(declaration_member_method_signature_static_public_restricted$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.signatureMethodDeclaration({
@@ -171569,11 +171545,11 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 							...bounds$rest.map(declaration_member_method_signature_static_public_restricted$504_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
 			unsafe: (input.$modifiers ?? []).includes('unsafe'),
-			safe: (input.$modifiers ?? []).includes('safe')
+			safe: (input.$modifiers ?? []).includes('safe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.signature.static.public.restricted', input, []);
 };
@@ -171669,10 +171645,10 @@ const declaration_member_method_static$502 = (
 							...bounds$rest.map(declaration_member_method_static$502_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -171724,10 +171700,10 @@ const declaration_member_method_static$502 = (
 							...bounds$rest.map(declaration_member_method_static$502_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static', input, []);
 };
@@ -171831,10 +171807,10 @@ const declaration_member_method_static_private$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -171894,10 +171870,10 @@ const declaration_member_method_static_private$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(503),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.private', input, []);
 };
@@ -172000,10 +171976,10 @@ const declaration_member_method_static_public$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -172062,10 +172038,10 @@ const declaration_member_method_static_public$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public(),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.public', input, []);
 };
@@ -172179,10 +172155,10 @@ const declaration_member_method_static_public_internal$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -172252,10 +172228,10 @@ const declaration_member_method_static_public_internal$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(130),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.public.internal', input, []);
 };
@@ -172365,10 +172341,10 @@ const declaration_member_method_static_public_parent$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -172430,10 +172406,10 @@ const declaration_member_method_static_public_parent$502 = (
 						)
 					),
 			visibilityModifier: b.visibilityModifier.public.scope(129),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.public.parent', input, []);
 };
@@ -172550,10 +172526,10 @@ const declaration_member_method_static_public_restricted$502 = (
 							...bounds$rest.map(declaration_member_method_static_public_restricted$502_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
@@ -172625,10 +172601,10 @@ const declaration_member_method_static_public_restricted$502 = (
 							...bounds$rest.map(declaration_member_method_static_public_restricted$502_bounds)
 						)
 					),
-			defaultness: (input.$modifiers ?? []).includes('default'),
 			const: (input.$modifiers ?? []).includes('const'),
 			async: (input.$modifiers ?? []).includes('async'),
-			unsafe: (input.$modifiers ?? []).includes('unsafe')
+			unsafe: (input.$modifiers ?? []).includes('unsafe'),
+			defaultness: (input.$modifiers ?? []).includes('default')
 		});
 	throw noFormBuildsError('rust', 'declaration.member.method.static.public.restricted', input, []);
 };

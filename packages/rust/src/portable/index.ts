@@ -5695,10 +5695,10 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'unsafe';
 	}
 	interface FunctionItem {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe';
 	}
 	interface FunctionSignatureItem {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe' | 'safe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'safe';
 	}
 	interface FunctionTypePointer {
 		readonly __modifiers__?: 'unsafe';
@@ -5713,7 +5713,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'mutable';
 	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'default';
 	}
 	interface MutPattern {
 		readonly __modifiers__?: 'mutable';
@@ -5749,7 +5749,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'reference' | 'mutable';
 	}
 	interface SignatureMethodDeclaration {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe' | 'safe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'safe' | 'default';
 	}
 	interface StaticItem {
 		readonly __modifiers__?: 'unsafe' | 'safe' | 'mutable' | 'byReference' | 'static';
@@ -5762,16 +5762,7 @@ declare module '../types.js' {
 	}
 	interface SourceFile {
 		readonly __slotModifiers__?: {
-			readonly statements:
-				| 'async'
-				| 'byReference'
-				| 'const'
-				| 'default'
-				| 'mutable'
-				| 'negative'
-				| 'safe'
-				| 'static'
-				| 'unsafe';
+			readonly statements: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 		};
 	}
 	interface ExpressionStatement {
@@ -5782,16 +5773,7 @@ declare module '../types.js' {
 	}
 	interface DeclarationList {
 		readonly __slotModifiers__?: {
-			readonly declarations:
-				| 'async'
-				| 'byReference'
-				| 'const'
-				| 'default'
-				| 'mutable'
-				| 'negative'
-				| 'safe'
-				| 'static'
-				| 'unsafe';
+			readonly declarations: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 		};
 	}
 	interface EnumVariant {
@@ -6006,16 +5988,7 @@ declare module '../types.js' {
 	}
 	interface Block {
 		readonly __slotModifiers__?: {
-			readonly statements:
-				| 'async'
-				| 'byReference'
-				| 'const'
-				| 'default'
-				| 'mutable'
-				| 'negative'
-				| 'safe'
-				| 'static'
-				| 'unsafe';
+			readonly statements: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 			readonly trailingExpression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}

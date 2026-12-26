@@ -191,7 +191,7 @@ describe('exactSetsOf, typescript', () => {
 	it('gives no preset reason to a keyword its read entry pins: let or const, export default', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);
 		expect(kinds).not.toContain('lexical_declaration');
-		expect(kinds).not.toContain('export_statement_default_declaration');
+		expect(kinds).not.toContain('exported_declaration_default');
 	});
 
 	it('never makes an arrow function raw, since its parameters hold no receiver, though a function takes the same kind of list with one', () => {

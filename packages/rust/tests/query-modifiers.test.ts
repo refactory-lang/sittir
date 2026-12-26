@@ -16,8 +16,13 @@ const slotOf = slotSubjects(hooks.querySlots);
 describe('the query modifier table', () => {
 	it("tests a function's keyword modifier by the presence of the function's own slot for it, default by the slot rustc names defaultness", () => {
 		for (const [flag, slot] of [['default', 'defaultness'], ['const', 'const'], ['async', 'async'], ['unsafe', 'unsafe']] as const)
-			expect(queryModifiers.planOf(TSKindId.FunctionItem, flag)).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionItem, slot) });
+			expect(queryModifiers.planOf(TSKindId.MethodDeclaration, flag)).toEqual({ op: 'present', ...slotOf(TSKindId.MethodDeclaration, slot) });
+		expect(queryModifiers.planOf(TSKindId.FunctionItem, 'const')).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionItem, 'const') });
 		expect(queryModifiers.planOf(TSKindId.FunctionTypePointer, 'unsafe')).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionTypePointer, 'unsafe') });
+	});
+
+	it('declares default on methods alone, since rustc takes it on an item of an impl only', () => {
+		for (const kind of [TSKindId.FunctionItem, TSKindId.FunctionSignatureItem]) expect(queryModifiers.planOf(kind, 'default')).toBeUndefined();
 	});
 
 	it('declares no static on a function, a method or a method signature: a method\'s receiver is kept in its path', () => {

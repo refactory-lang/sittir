@@ -11,7 +11,8 @@
 (function_item "async" @async)
 (function_item "const" @const)
 (function_item "unsafe" @unsafe)
-(function_item "default" @default)
+((function_item "default" @dropped) (#set! reason "rustc takes default on an item of an impl only, which reads as a method"))
+(method_declaration "default" @default)
 (function_item (extern_modifier) @extern)
 (function_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.function.private
 (function_item (visibility_modifier (visibility_modifier_public))) @declaration.function.public
@@ -24,7 +25,8 @@
 (function_signature_item "const" @const)
 (function_signature_item "unsafe" @unsafe)
 (function_signature_item "safe" @safe)
-(function_signature_item "default" @default)
+((function_signature_item "default" @dropped) (#set! reason "rustc takes default on an item of an impl only, which reads as a method"))
+(signature_method_declaration "default" @default)
 (function_signature_item (extern_modifier) @extern)
 (function_signature_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.function.signature.private
 (function_signature_item (visibility_modifier (visibility_modifier_public))) @declaration.function.signature.public

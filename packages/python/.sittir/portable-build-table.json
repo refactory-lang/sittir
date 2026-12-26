@@ -8953,7 +8953,6 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"async",
 				"privateName",
 				"override"
@@ -9793,7 +9792,6 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"async",
 				"privateName",
 				"override"
@@ -11433,7 +11431,6 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"async",
 				"privateName",
 				"override"
@@ -12260,7 +12257,6 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"async",
 				"privateName",
 				"override"

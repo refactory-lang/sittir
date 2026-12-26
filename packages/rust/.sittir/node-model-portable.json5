@@ -9051,19 +9051,6 @@
       ],
       "slots": [
         {
-          "name": "default",
-          "route": "presence",
-          "via": [],
-          "token": "default",
-          "path": [
-            {
-              "owner": "function_item",
-              "slot": "defaultness"
-            }
-          ],
-          "modifier": true
-        },
-        {
           "name": "const",
           "route": "presence",
           "via": [],
@@ -9877,19 +9864,6 @@
         }
       ],
       "slots": [
-        {
-          "name": "default",
-          "route": "presence",
-          "via": [],
-          "token": "default",
-          "path": [
-            {
-              "owner": "function_signature_item",
-              "slot": "defaultness"
-            }
-          ],
-          "modifier": true
-        },
         {
           "name": "const",
           "route": "presence",
@@ -13416,19 +13390,6 @@
       ],
       "slots": [
         {
-          "name": "default",
-          "route": "presence",
-          "via": [],
-          "token": "default",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "defaultness"
-            }
-          ],
-          "modifier": true
-        },
-        {
           "name": "const",
           "route": "presence",
           "via": [],
@@ -13510,6 +13471,19 @@
               "slot": "return_type"
             }
           ]
+        },
+        {
+          "name": "default",
+          "route": "presence",
+          "via": [],
+          "token": "default",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "defaultness"
+            }
+          ],
+          "modifier": true
         },
         {
           "name": "receiver",
@@ -17679,19 +17653,6 @@
       ],
       "slots": [
         {
-          "name": "default",
-          "route": "presence",
-          "via": [],
-          "token": "default",
-          "path": [
-            {
-              "owner": "signature_method_declaration",
-              "slot": "defaultness"
-            }
-          ],
-          "modifier": true
-        },
-        {
           "name": "const",
           "route": "presence",
           "via": [],
@@ -17786,6 +17747,19 @@
               "slot": "return_type"
             }
           ]
+        },
+        {
+          "name": "default",
+          "route": "presence",
+          "via": [],
+          "token": "default",
+          "path": [
+            {
+              "owner": "signature_method_declaration",
+              "slot": "defaultness"
+            }
+          ],
+          "modifier": true
         },
         {
           "name": "path",

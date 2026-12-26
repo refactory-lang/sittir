@@ -1,7 +1,7 @@
 {
   "ambient_declaration": 1,
-  "export_statement_default_declaration": 3,
-  "export_statement_default_declaration_default": 1,
+  "exported_declaration_default": 1,
+  "exported_declaration_plain": 2,
   "interface_body": 3,
   "interface_declaration": 3,
   "internal_module": 1,

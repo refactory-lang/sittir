@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '2d82defa25805a98fce478a3716a55d72dca2e0e8855ebfcad7a6b856d82deb7';
+export const hash = '33025339b963fe353ae4de1b2b3b9a085b7f55b54de088f2cbcbcd26efdbe9b9';
 
 export const renames = {
 	program: 'file',
@@ -36,6 +36,8 @@ export const renames = {
 	for_in_statement: 'for_each_loop_statement',
 	while_statement: 'while_loop_statement',
 	do_statement: 'do_while_loop_statement',
+	exported_declaration_default: 'default_export_statement',
+	export_assignment: 'assignment_export_statement',
 	with_statement: 'scope_statement',
 	switch_case: 'switch_case_clause',
 	extends_type_clause: 'type_extends_clause',
@@ -43,11 +45,11 @@ export const renames = {
 	namespace_import: 'namespace_import_declaration',
 	import_specifier: 'specifier_import_declaration',
 	import_alias: 'alias_import_declaration',
-	namespace_export: 'namespace_export_clause',
-	export_specifier: 'specifier_export_clause',
+	namespace_export: 'namespace_export_declaration',
+	export_specifier: 'specifier_export_declaration',
 	pair: 'pair_element',
-	tuple_parameter: 'member_tuple_element',
-	optional_tuple_parameter: 'optional_member_tuple_element',
+	tuple_parameter: 'member_tuple_type',
+	optional_tuple_parameter: 'optional_member_tuple_type',
 	template_type: 'substitution_template_element',
 	call_expression_template_call: 'template_call_expression',
 	new_expression: 'construct_call_expression',
@@ -147,10 +149,15 @@ export default grammar(
 			class: { '0/0': field('attributes') },
 			class_declaration: { '0/0': field('attributes') },
 			conditional_type: { '0': field('check_type'), '2': field('extends_type') },
+			export_assignment_default: { '0/0': field('attributes') },
+			export_assignment_equals: { '1': field('equals') },
+			export_declaration_all: { '1/0': field('type_only') },
+			export_declaration_from: { '1/0': field('type_only'), '2/0': field('export_clause') },
+			export_declaration_named: { '1/0': field('type_only'), '2': field('export_clause') },
+			export_declaration_namespace: { '1/0': field('type_only'), '2/0': field('export_clause') },
 			export_specifier: { '0/0': field('type_only') },
-			export_statement_assignment: { '2': field('value') },
-			export_statement_default_declaration: { '0/0': field('attributes') },
-			export_statement_default_from: { '1': field('type_only') },
+			exported_declaration_default: { '0/0': field('attributes') },
+			exported_declaration_plain: { '0/0': field('attributes') },
 			for_in_statement: { '1/0': field('async') },
 			for_initializer_disposable: { '0/0': field('async'), '1': field('disposable') },
 			generator_function: { '2': field('generator') },
@@ -187,6 +194,7 @@ export default grammar(
 				'1/0/0/0': field('ambient'),
 				'1/0/1/1/0': field('ambient')
 			},
+			reexport_specifier: { '0/0': field('type_only') },
 			satisfies_expression: { '2': field('type') },
 			switch_case: { '1': field('labels'), '3': field('statements') },
 			switch_default: { '2': field('statements') },

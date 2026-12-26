@@ -8707,10 +8707,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -9426,10 +9426,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -10145,10 +10145,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -10864,10 +10864,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -11829,10 +11829,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.abstract": {
@@ -12825,10 +12825,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.abstract.protected": {
@@ -13448,10 +13448,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.abstract.public": {
@@ -14475,10 +14475,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.private": {
@@ -15083,10 +15083,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.protected": {
@@ -15690,10 +15690,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.public": {
@@ -16686,10 +16686,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.static": {
@@ -17292,10 +17292,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.static.private": {
@@ -17915,10 +17915,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.static.protected": {
@@ -18538,10 +18538,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.signature.static.public": {
@@ -19161,10 +19161,10 @@
 			],
 			"modifiers": [
 				"readonly",
-				"default",
 				"strictfp",
 				"synchronized",
-				"final"
+				"final",
+				"default"
 			]
 		},
 		"declaration.member.method.static": {
@@ -19877,10 +19877,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -20611,10 +20611,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -21345,10 +21345,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -22079,10 +22079,10 @@
 				}
 			],
 			"modifiers": [
-				"default",
 				"strictfp",
 				"synchronized",
 				"final",
+				"default",
 				"readonly"
 			]
 		},
@@ -53832,6 +53832,7 @@
 		"ResourceManagement",
 		"ResourceStatements",
 		"SingleInheritance",
+		"Specialization",
 		"StaticImports",
 		"StaticTypes",
 		"StringInterpolation",

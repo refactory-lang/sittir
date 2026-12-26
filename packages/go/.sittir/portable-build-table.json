@@ -6790,9 +6790,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"default"
 			]
 		},
 		"declaration.member.method.private": {
@@ -7335,9 +7332,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"default"
 			]
 		},
 		"declaration.member.method.public": {
@@ -7873,9 +7867,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"default"
 			]
 		},
 		"declaration.member.method.signature": {
@@ -8321,9 +8312,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"default"
 			]
 		},
 		"declaration.member.method.signature.private": {
@@ -8784,9 +8772,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"default"
 			]
 		},
 		"declaration.member.method.signature.public": {
@@ -9233,9 +9218,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"default"
 			]
 		},
 		"declaration.parameter": {

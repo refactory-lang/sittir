@@ -382,23 +382,6 @@ declare module './clause.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'clause.export'> = 'clause.export'
 		> extends javascriptModules.Clause.Export<G, K> {}
-		namespace Export {
-			interface Namespace<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.export.namespace'> = 'clause.export.namespace'
-			> extends javascriptModules.Clause.Export.Namespace<G, K> {}
-			interface Specifier<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.export.specifier'> = 'clause.export.specifier'
-			> extends javascriptModules.Clause.Export.Specifier<G, K> {
-				readonly typeOnly?: gate.In<
-					G,
-					features.TypeOnlyImports,
-					typeOnlyImports.Clause.Export.Specifier<G, K>['typeOnly']
-				>;
-			}
-			type Any<G extends GrammarMap> = V.Clause.Export<G> | V.Clause.Export.Namespace<G> | V.Clause.Export.Specifier<G>;
-		}
 		interface Extends<
 			G extends GrammarMap,
 			K extends gate.Under<'clause.extends'> = 'clause.extends'
@@ -514,8 +497,6 @@ declare module './clause.ts' {
 			| V.Clause.Comprehension.For<G>
 			| V.Clause.Comprehension.If<G>
 			| V.Clause.Export<G>
-			| V.Clause.Export.Namespace<G>
-			| V.Clause.Export.Specifier<G>
 			| V.Clause.Extends<G>
 			| V.Clause.Extends.Type<G>
 			| V.Clause.Implements<G>
@@ -644,6 +625,30 @@ declare module './declaration.ts' {
 				| V.Declaration.Constant.Public.Parent<G>
 				| V.Declaration.Constant.Public.Restricted<G>;
 		}
+		interface Export<
+			G extends GrammarMap,
+			K extends gate.Under<'declaration.export'> = 'declaration.export'
+		> extends javascriptModules.Declaration.Export<G, K> {}
+		namespace Export {
+			interface Namespace<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.export.namespace'> = 'declaration.export.namespace'
+			> extends javascriptModules.Declaration.Export.Namespace<G, K> {}
+			interface Specifier<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.export.specifier'> = 'declaration.export.specifier'
+			> extends javascriptModules.Declaration.Export.Specifier<G, K> {
+				readonly typeOnly?: gate.In<
+					G,
+					features.TypeOnlyImports,
+					typeOnlyImports.Declaration.Export.Specifier<G, K>['typeOnly']
+				>;
+			}
+			type Any<G extends GrammarMap> =
+				| V.Declaration.Export<G>
+				| V.Declaration.Export.Namespace<G>
+				| V.Declaration.Export.Specifier<G>;
+		}
 		interface Extension<
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.extension'> = 'declaration.extension'
@@ -675,7 +680,6 @@ declare module './declaration.ts' {
 				features.CompileTimeEvaluation,
 				compileTimeEvaluation.Declaration.Function<G, K>['const']
 			>;
-			readonly default?: gate.In<G, features.Specialization, specialization.Declaration.Function<G, K>['default']>;
 			readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Function<G, K>['doc']>;
 			readonly extern?: gate.In<
 				G,
@@ -1770,6 +1774,11 @@ declare module './declaration.ts' {
 					G,
 					features.CompileTimeEvaluation,
 					compileTimeEvaluation.Declaration.Member.Method<G, K>['const']
+				>;
+				readonly default?: gate.In<
+					G,
+					features.Specialization,
+					specialization.Declaration.Member.Method<G, K>['default']
 				>;
 				readonly dimensions?: gate.In<
 					G,
@@ -3518,6 +3527,9 @@ declare module './declaration.ts' {
 			| V.Declaration.Constant.Public.Internal<G>
 			| V.Declaration.Constant.Public.Parent<G>
 			| V.Declaration.Constant.Public.Restricted<G>
+			| V.Declaration.Export<G>
+			| V.Declaration.Export.Namespace<G>
+			| V.Declaration.Export.Specifier<G>
 			| V.Declaration.Extension<G>
 			| V.Declaration.Function<G>
 			| V.Declaration.Function.Private<G>
@@ -3937,25 +3949,6 @@ declare module './element.ts' {
 			> extends typeAlgebra.Element.Template.Substitution<G, K> {}
 			type Any<G extends GrammarMap> = V.Element.Template<G> | V.Element.Template.Substitution<G>;
 		}
-		interface Tuple<G extends GrammarMap, K extends gate.Under<'element.tuple'> = 'element.tuple'> extends typeAlgebra
-			.Element.Tuple<G, K> {}
-		namespace Tuple {
-			interface Member<
-				G extends GrammarMap,
-				K extends gate.Under<'element.tuple.member'> = 'element.tuple.member'
-			> extends typeAlgebra.Element.Tuple.Member<G, K> {}
-			namespace Member {
-				interface Optional<
-					G extends GrammarMap,
-					K extends gate.Under<'element.tuple.member.optional'> = 'element.tuple.member.optional'
-				> extends typeAlgebra.Element.Tuple.Member.Optional<G, K> {}
-				type Any<G extends GrammarMap> = V.Element.Tuple.Member<G> | V.Element.Tuple.Member.Optional<G>;
-			}
-			type Any<G extends GrammarMap> =
-				| V.Element.Tuple<G>
-				| V.Element.Tuple.Member<G>
-				| V.Element.Tuple.Member.Optional<G>;
-		}
 		interface TypeArgument<
 			G extends GrammarMap,
 			K extends gate.Under<'element.type_argument'> = 'element.type_argument'
@@ -3993,9 +3986,6 @@ declare module './element.ts' {
 			| V.Element.Struct.Field<G>
 			| V.Element.Template<G>
 			| V.Element.Template.Substitution<G>
-			| V.Element.Tuple<G>
-			| V.Element.Tuple.Member<G>
-			| V.Element.Tuple.Member.Optional<G>
 			| V.Element.TypeArgument<G>
 			| V.Element.TypeBinding<G>;
 	}
@@ -5973,17 +5963,17 @@ declare module './statement.ts' {
 			readonly typeOnly?: gate.In<G, features.TypeOnlyImports, typeOnlyImports.Statement.Export<G, K>['typeOnly']>;
 		}
 		namespace Export {
-			interface All<
+			interface Assignment<
 				G extends GrammarMap,
-				K extends gate.Under<'statement.export.all'> = 'statement.export.all'
-			> extends javascriptModules.Statement.Export.All<G, K> {}
+				K extends gate.Under<'statement.export.assignment'> = 'statement.export.assignment'
+			> extends javascriptModules.Statement.Export.Assignment<G, K> {}
 			interface Default<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.export.default'> = 'statement.export.default'
 			> extends javascriptModules.Statement.Export.Default<G, K> {}
 			type Any<G extends GrammarMap> =
 				| V.Statement.Export<G>
-				| V.Statement.Export.All<G>
+				| V.Statement.Export.Assignment<G>
 				| V.Statement.Export.Default<G>;
 		}
 		type Fallthrough<G extends GrammarMap> = explicitFallthrough.Statement.Fallthrough<G>;
@@ -6232,7 +6222,7 @@ declare module './statement.ts' {
 			| V.Statement.Empty<G>
 			| V.Statement.Exec<G>
 			| V.Statement.Export<G>
-			| V.Statement.Export.All<G>
+			| V.Statement.Export.Assignment<G>
 			| V.Statement.Export.Default<G>
 			| V.Statement.Expression<G>
 			| V.Statement.Fallthrough<G>
@@ -6339,10 +6329,34 @@ declare module './type.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'type.element.spread'> = 'type.element.spread'
 			> extends unionTypes.Type.Element.Spread<G, K> {}
+			interface Tuple<
+				G extends GrammarMap,
+				K extends gate.Under<'type.element.tuple'> = 'type.element.tuple'
+			> extends typeAlgebra.Type.Element.Tuple<G, K> {}
+			namespace Tuple {
+				interface Member<
+					G extends GrammarMap,
+					K extends gate.Under<'type.element.tuple.member'> = 'type.element.tuple.member'
+				> extends typeAlgebra.Type.Element.Tuple.Member<G, K> {}
+				namespace Member {
+					interface Optional<
+						G extends GrammarMap,
+						K extends gate.Under<'type.element.tuple.member.optional'> = 'type.element.tuple.member.optional'
+					> extends typeAlgebra.Type.Element.Tuple.Member.Optional<G, K> {}
+					type Any<G extends GrammarMap> = V.Type.Element.Tuple.Member<G> | V.Type.Element.Tuple.Member.Optional<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Type.Element.Tuple<G>
+					| V.Type.Element.Tuple.Member<G>
+					| V.Type.Element.Tuple.Member.Optional<G>;
+			}
 			type Any<G extends GrammarMap> =
 				| V.Type.Element.Attributed<G>
 				| V.Type.Element.Dimension<G>
-				| V.Type.Element.Spread<G>;
+				| V.Type.Element.Spread<G>
+				| V.Type.Element.Tuple<G>
+				| V.Type.Element.Tuple.Member<G>
+				| V.Type.Element.Tuple.Member.Optional<G>;
 		}
 		namespace Expression {
 			namespace Binary {
@@ -6412,6 +6426,91 @@ declare module './type.ts' {
 					| V.Type.Expression.Collection.Map<G>
 					| V.Type.Expression.Collection.Object<G>
 					| V.Type.Expression.Collection.Tuple<G>;
+			}
+			interface Comprehension<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.comprehension'> = 'type.expression.comprehension'
+			> extends typeAlgebra.Type.Expression.Comprehension<G, K> {}
+			namespace Comprehension {
+				interface Map<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.comprehension.map'> = 'type.expression.comprehension.map'
+				> extends typeAlgebra.Type.Expression.Comprehension.Map<G, K> {}
+				namespace Map {
+					interface Mutable<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.mutable'> =
+							'type.expression.comprehension.map.mutable'
+					> extends typeAlgebra.Type.Expression.Comprehension.Map.Mutable<G, K> {}
+					namespace Mutable {
+						interface Optional<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.mutable.optional'> =
+								'type.expression.comprehension.map.mutable.optional'
+						> extends typeAlgebra.Type.Expression.Comprehension.Map.Mutable.Optional<G, K> {}
+						interface Required<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.mutable.required'> =
+								'type.expression.comprehension.map.mutable.required'
+						> extends typeAlgebra.Type.Expression.Comprehension.Map.Mutable.Required<G, K> {}
+						type Any<G extends GrammarMap> =
+							| V.Type.Expression.Comprehension.Map.Mutable<G>
+							| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+							| V.Type.Expression.Comprehension.Map.Mutable.Required<G>;
+					}
+					interface Optional<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.optional'> =
+							'type.expression.comprehension.map.optional'
+					> extends typeAlgebra.Type.Expression.Comprehension.Map.Optional<G, K> {}
+					interface Readonly<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.readonly'> =
+							'type.expression.comprehension.map.readonly'
+					> extends typeAlgebra.Type.Expression.Comprehension.Map.Readonly<G, K> {}
+					namespace Readonly {
+						interface Optional<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.readonly.optional'> =
+								'type.expression.comprehension.map.readonly.optional'
+						> extends typeAlgebra.Type.Expression.Comprehension.Map.Readonly.Optional<G, K> {}
+						interface Required<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.readonly.required'> =
+								'type.expression.comprehension.map.readonly.required'
+						> extends typeAlgebra.Type.Expression.Comprehension.Map.Readonly.Required<G, K> {}
+						type Any<G extends GrammarMap> =
+							| V.Type.Expression.Comprehension.Map.Readonly<G>
+							| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+							| V.Type.Expression.Comprehension.Map.Readonly.Required<G>;
+					}
+					interface Required<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.required'> =
+							'type.expression.comprehension.map.required'
+					> extends typeAlgebra.Type.Expression.Comprehension.Map.Required<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Type.Expression.Comprehension.Map<G>
+						| V.Type.Expression.Comprehension.Map.Mutable<G>
+						| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+						| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+						| V.Type.Expression.Comprehension.Map.Optional<G>
+						| V.Type.Expression.Comprehension.Map.Readonly<G>
+						| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+						| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+						| V.Type.Expression.Comprehension.Map.Required<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Type.Expression.Comprehension<G>
+					| V.Type.Expression.Comprehension.Map<G>
+					| V.Type.Expression.Comprehension.Map.Mutable<G>
+					| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+					| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+					| V.Type.Expression.Comprehension.Map.Optional<G>
+					| V.Type.Expression.Comprehension.Map.Readonly<G>
+					| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+					| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+					| V.Type.Expression.Comprehension.Map.Required<G>;
 			}
 			interface Conditional<
 				G extends GrammarMap,
@@ -6554,6 +6653,16 @@ declare module './type.ts' {
 				| V.Type.Expression.Collection.Map<G>
 				| V.Type.Expression.Collection.Object<G>
 				| V.Type.Expression.Collection.Tuple<G>
+				| V.Type.Expression.Comprehension<G>
+				| V.Type.Expression.Comprehension.Map<G>
+				| V.Type.Expression.Comprehension.Map.Mutable<G>
+				| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+				| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+				| V.Type.Expression.Comprehension.Map.Optional<G>
+				| V.Type.Expression.Comprehension.Map.Readonly<G>
+				| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+				| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+				| V.Type.Expression.Comprehension.Map.Required<G>
 				| V.Type.Expression.Conditional<G>
 				| V.Type.Expression.Function<G>
 				| V.Type.Expression.Function.Constructor<G>
@@ -6574,68 +6683,7 @@ declare module './type.ts' {
 				| V.Type.Expression.Unit<G>;
 		}
 		type Intersection<G extends GrammarMap> = gate.In<G, features.TypeAlgebra, V.Type.Expression.Binary.Logical.And<G>>;
-		interface Mapped<G extends GrammarMap, K extends gate.Under<'type.mapped'> = 'type.mapped'> extends typeAlgebra.Type
-			.Mapped<G, K> {}
-		namespace Mapped {
-			interface Mutable<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.mutable'> = 'type.mapped.mutable'
-			> extends typeAlgebra.Type.Mapped.Mutable<G, K> {}
-			namespace Mutable {
-				interface Optional<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.mutable.optional'> = 'type.mapped.mutable.optional'
-				> extends typeAlgebra.Type.Mapped.Mutable.Optional<G, K> {}
-				interface Required<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.mutable.required'> = 'type.mapped.mutable.required'
-				> extends typeAlgebra.Type.Mapped.Mutable.Required<G, K> {}
-				type Any<G extends GrammarMap> =
-					| V.Type.Mapped.Mutable<G>
-					| V.Type.Mapped.Mutable.Optional<G>
-					| V.Type.Mapped.Mutable.Required<G>;
-			}
-			interface Optional<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.optional'> = 'type.mapped.optional'
-			> extends typeAlgebra.Type.Mapped.Optional<G, K> {}
-			interface Readonly<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.readonly'> = 'type.mapped.readonly'
-			> extends typeAlgebra.Type.Mapped.Readonly<G, K> {}
-			namespace Readonly {
-				interface Optional<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.readonly.optional'> = 'type.mapped.readonly.optional'
-				> extends typeAlgebra.Type.Mapped.Readonly.Optional<G, K> {}
-				interface Required<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.readonly.required'> = 'type.mapped.readonly.required'
-				> extends typeAlgebra.Type.Mapped.Readonly.Required<G, K> {}
-				type Any<G extends GrammarMap> =
-					| V.Type.Mapped.Readonly<G>
-					| V.Type.Mapped.Readonly.Optional<G>
-					| V.Type.Mapped.Readonly.Required<G>;
-			}
-			interface Required<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.required'> = 'type.mapped.required'
-			> extends typeAlgebra.Type.Mapped.Required<G, K> {}
-			type Any<G extends GrammarMap> =
-				| V.Type.Mapped<G>
-				| V.Type.Mapped.Mutable<G>
-				| V.Type.Mapped.Mutable.Optional<G>
-				| V.Type.Mapped.Mutable.Required<G>
-				| V.Type.Mapped.Optional<G>
-				| V.Type.Mapped.Readonly<G>
-				| V.Type.Mapped.Readonly.Optional<G>
-				| V.Type.Mapped.Readonly.Required<G>
-				| V.Type.Mapped.Required<G>;
-		}
-		interface Optional<
-			G extends GrammarMap,
-			K extends gate.Under<'type.optional'> = 'type.optional'
-		> extends typeAlgebra.Type.Optional<G, K> {}
+		type Mapped<G extends GrammarMap> = gate.In<G, features.TypeAlgebra, V.Type.Expression.Comprehension.Map.Any<G>>;
 		interface Predicate<
 			G extends GrammarMap,
 			K extends gate.Under<'type.predicate'> = 'type.predicate'
@@ -6726,6 +6774,9 @@ declare module './type.ts' {
 			| V.Type.Element.Attributed<G>
 			| V.Type.Element.Dimension<G>
 			| V.Type.Element.Spread<G>
+			| V.Type.Element.Tuple<G>
+			| V.Type.Element.Tuple.Member<G>
+			| V.Type.Element.Tuple.Member.Optional<G>
 			| V.Type.Expression<G>
 			| V.Type.Expression.Binary.Logical.And<G>
 			| V.Type.Expression.Binary.Logical.Or<G>
@@ -6736,6 +6787,16 @@ declare module './type.ts' {
 			| V.Type.Expression.Collection.Map<G>
 			| V.Type.Expression.Collection.Object<G>
 			| V.Type.Expression.Collection.Tuple<G>
+			| V.Type.Expression.Comprehension<G>
+			| V.Type.Expression.Comprehension.Map<G>
+			| V.Type.Expression.Comprehension.Map.Mutable<G>
+			| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+			| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+			| V.Type.Expression.Comprehension.Map.Optional<G>
+			| V.Type.Expression.Comprehension.Map.Readonly<G>
+			| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+			| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+			| V.Type.Expression.Comprehension.Map.Required<G>
 			| V.Type.Expression.Conditional<G>
 			| V.Type.Expression.Function<G>
 			| V.Type.Expression.Function.Constructor<G>
@@ -6758,15 +6819,6 @@ declare module './type.ts' {
 			| V.Type.Intersection<G>
 			| V.Type.Literal<G>
 			| V.Type.Mapped<G>
-			| V.Type.Mapped.Mutable<G>
-			| V.Type.Mapped.Mutable.Optional<G>
-			| V.Type.Mapped.Mutable.Required<G>
-			| V.Type.Mapped.Optional<G>
-			| V.Type.Mapped.Readonly<G>
-			| V.Type.Mapped.Readonly.Optional<G>
-			| V.Type.Mapped.Readonly.Required<G>
-			| V.Type.Mapped.Required<G>
-			| V.Type.Optional<G>
 			| V.Type.Predicate<G>
 			| V.Type.Primitive<G>
 			| V.Type.Primitive.Boolean<G>
@@ -6821,8 +6873,6 @@ declare module './map.ts' {
 		readonly 'clause.comprehension.for': gate.In<G, features.Comprehensions, V.Clause.Comprehension.For<G>>;
 		readonly 'clause.comprehension.if': gate.In<G, features.Comprehensions, V.Clause.Comprehension.If<G>>;
 		readonly 'clause.export': gate.In<G, features.JavaScriptModules, V.Clause.Export<G>>;
-		readonly 'clause.export.namespace': gate.In<G, features.JavaScriptModules, V.Clause.Export.Namespace<G>>;
-		readonly 'clause.export.specifier': gate.In<G, features.JavaScriptModules, V.Clause.Export.Specifier<G>>;
 		readonly 'clause.extends': gate.In<G, features.SingleInheritance, V.Clause.Extends<G>>;
 		readonly 'clause.extends.type': gate.In<G, features.InterfaceExtends, V.Clause.Extends.Type<G>>;
 		readonly 'clause.implements': gate.In<G, features.InterfaceConformance, V.Clause.Implements<G>>;
@@ -6872,6 +6922,9 @@ declare module './map.ts' {
 			features.ScopedVisibility,
 			V.Declaration.Constant.Public.Restricted<G>
 		>;
+		readonly 'declaration.export': gate.In<G, features.JavaScriptModules, V.Declaration.Export<G>>;
+		readonly 'declaration.export.namespace': gate.In<G, features.JavaScriptModules, V.Declaration.Export.Namespace<G>>;
+		readonly 'declaration.export.specifier': gate.In<G, features.JavaScriptModules, V.Declaration.Export.Specifier<G>>;
 		readonly 'declaration.extension': gate.In<G, features.OpenTypeExtension, V.Declaration.Extension<G>>;
 		readonly 'declaration.function': V.Declaration.Function<G>;
 		readonly 'declaration.function.private': gate.In<G, features.ModuleVisibility, V.Declaration.Function.Private<G>>;
@@ -7960,9 +8013,6 @@ declare module './map.ts' {
 		readonly 'element.struct.field': gate.In<G, features.StructLiterals, V.Element.Struct.Field<G>>;
 		readonly 'element.template': gate.In<G, features.TypeAlgebra, V.Element.Template<G>>;
 		readonly 'element.template.substitution': gate.In<G, features.TypeAlgebra, V.Element.Template.Substitution<G>>;
-		readonly 'element.tuple': gate.In<G, features.TypeAlgebra, V.Element.Tuple<G>>;
-		readonly 'element.tuple.member': gate.In<G, features.TypeAlgebra, V.Element.Tuple.Member<G>>;
-		readonly 'element.tuple.member.optional': gate.In<G, features.TypeAlgebra, V.Element.Tuple.Member.Optional<G>>;
 		readonly 'element.type_argument': gate.In<G, features.GenericItems, V.Element.TypeArgument<G>>;
 		readonly 'element.type_binding': gate.In<G, features.AssociatedTypes, V.Element.TypeBinding<G>>;
 		readonly expression: V.Expression<G>;
@@ -8602,7 +8652,7 @@ declare module './map.ts' {
 		readonly 'statement.empty': V.Statement.Empty<G>;
 		readonly 'statement.exec': gate.In<G, features.ExecStatements, V.Statement.Exec<G>>;
 		readonly 'statement.export': gate.In<G, features.JavaScriptModules, V.Statement.Export<G>>;
-		readonly 'statement.export.all': gate.In<G, features.JavaScriptModules, V.Statement.Export.All<G>>;
+		readonly 'statement.export.assignment': gate.In<G, features.JavaScriptModules, V.Statement.Export.Assignment<G>>;
 		readonly 'statement.export.default': gate.In<G, features.JavaScriptModules, V.Statement.Export.Default<G>>;
 		readonly 'statement.fallthrough': gate.In<G, features.ExplicitFallthrough, V.Statement.Fallthrough<G>>;
 		readonly 'statement.global': gate.In<G, features.ScopeDeclarations, V.Statement.Global<G>>;
@@ -8667,6 +8717,13 @@ declare module './map.ts' {
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
 		readonly 'type.element.dimension': gate.In<G, features.ArrayDimensions, V.Type.Element.Dimension<G>>;
 		readonly 'type.element.spread': gate.In<G, features.UnionTypes, V.Type.Element.Spread<G>>;
+		readonly 'type.element.tuple': gate.In<G, features.TypeAlgebra, V.Type.Element.Tuple<G>>;
+		readonly 'type.element.tuple.member': gate.In<G, features.TypeAlgebra, V.Type.Element.Tuple.Member<G>>;
+		readonly 'type.element.tuple.member.optional': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Element.Tuple.Member.Optional<G>
+		>;
 		readonly 'type.expression': V.Type.Expression<G>;
 		readonly 'type.expression.binary.logical.and': gate.In<
 			G,
@@ -8701,6 +8758,52 @@ declare module './map.ts' {
 			features.StaticTypes,
 			V.Type.Expression.Collection.Tuple<G>
 		>;
+		readonly 'type.expression.comprehension': gate.In<G, features.TypeAlgebra, V.Type.Expression.Comprehension<G>>;
+		readonly 'type.expression.comprehension.map': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map<G>
+		>;
+		readonly 'type.expression.comprehension.map.mutable': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Mutable<G>
+		>;
+		readonly 'type.expression.comprehension.map.mutable.optional': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+		>;
+		readonly 'type.expression.comprehension.map.mutable.required': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+		>;
+		readonly 'type.expression.comprehension.map.optional': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Optional<G>
+		>;
+		readonly 'type.expression.comprehension.map.readonly': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Readonly<G>
+		>;
+		readonly 'type.expression.comprehension.map.readonly.optional': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+		>;
+		readonly 'type.expression.comprehension.map.readonly.required': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+		>;
+		readonly 'type.expression.comprehension.map.required': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Expression.Comprehension.Map.Required<G>
+		>;
 		readonly 'type.expression.conditional': gate.In<G, features.TypeAlgebra, V.Type.Expression.Conditional<G>>;
 		readonly 'type.expression.function': gate.In<G, features.StaticTypes, V.Type.Expression.Function<G>>;
 		readonly 'type.expression.function.constructor': gate.In<
@@ -8731,16 +8834,6 @@ declare module './map.ts' {
 		readonly 'type.expression.unary.underlying': gate.In<G, features.GoTypes, V.Type.Expression.Unary.Underlying<G>>;
 		readonly 'type.expression.unary.unique': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Unique<G>>;
 		readonly 'type.expression.unit': gate.In<G, features.SystemsTypes, V.Type.Expression.Unit<G>>;
-		readonly 'type.mapped': gate.In<G, features.TypeAlgebra, V.Type.Mapped<G>>;
-		readonly 'type.mapped.mutable': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable<G>>;
-		readonly 'type.mapped.mutable.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Optional<G>>;
-		readonly 'type.mapped.mutable.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Required<G>>;
-		readonly 'type.mapped.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Optional<G>>;
-		readonly 'type.mapped.readonly': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly<G>>;
-		readonly 'type.mapped.readonly.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Optional<G>>;
-		readonly 'type.mapped.readonly.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Required<G>>;
-		readonly 'type.mapped.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Required<G>>;
-		readonly 'type.optional': gate.In<G, features.TypeAlgebra, V.Type.Optional<G>>;
 		readonly 'type.predicate': gate.In<G, features.TypeAlgebra, V.Type.Predicate<G>>;
 		readonly 'type.primitive': gate.In<G, features.StaticTypes, V.Type.Primitive<G>>;
 		readonly 'type.primitive.boolean': gate.In<G, features.PrimitiveTypes, V.Type.Primitive.Boolean<G>>;
@@ -8810,14 +8903,13 @@ declare module './utils.ts' {
 		readonly attribute: { readonly inner: features.RustDeclarations };
 		readonly 'clause.catch': { readonly final: features.JavaStatements; readonly group: object };
 		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts };
-		readonly 'clause.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'clause.module.requires': { readonly static: object; readonly transitive: object };
+		readonly 'declaration.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'declaration.extension': { readonly negative: features.Typeclasses; readonly unsafe: features.UnsafeCode };
 		readonly 'declaration.function': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8825,7 +8917,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8833,7 +8924,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8841,7 +8931,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8849,7 +8938,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8857,7 +8945,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8865,7 +8952,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
@@ -8874,7 +8960,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
@@ -8883,7 +8968,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
@@ -8892,7 +8976,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
@@ -8901,7 +8984,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
@@ -8910,7 +8992,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
@@ -9293,7 +9374,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9308,7 +9389,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9323,7 +9404,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9338,7 +9419,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9353,7 +9434,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9368,7 +9449,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9383,7 +9464,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9398,7 +9479,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9413,7 +9494,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9429,7 +9510,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9445,7 +9526,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9461,7 +9542,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9477,7 +9558,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9493,7 +9574,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9509,7 +9590,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9525,7 +9606,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9541,7 +9622,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9557,7 +9638,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9573,7 +9654,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9589,7 +9670,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9605,7 +9686,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9621,7 +9702,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9637,7 +9718,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9653,7 +9734,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9669,7 +9750,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9685,7 +9766,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9701,7 +9782,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9716,7 +9797,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9731,7 +9812,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9746,7 +9827,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9761,7 +9842,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9776,7 +9857,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9791,7 +9872,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -9806,7 +9887,7 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
@@ -10359,7 +10440,7 @@ declare module './utils.ts' {
 		readonly 'statement.block.async': { readonly move: object };
 		readonly 'statement.block.generator': { readonly move: object };
 		readonly 'statement.export': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.export.all': { readonly typeOnly: features.TypeOnlyImports };
+		readonly 'statement.export.assignment': { readonly equals: object };
 		readonly 'statement.export.default': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.import': {
 			readonly lazy: features.LazyImports;

@@ -51,18 +51,29 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "export_statement_default",
+          "name": "export_declaration",
           "annotations": {
-            "variant": "default",
-            "variantOf": "export_statement"
+            "variant": "declaration",
+            "variantOf": "export_statement",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "export_statement_assignment",
+          "name": "export_assignment",
           "annotations": {
             "variant": "assignment",
-            "variantOf": "export_statement"
+            "variantOf": "export_statement",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "exported_declaration",
+          "annotations": {
+            "variant": "exported",
+            "variantOf": "export_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -143,32 +154,27 @@
           ]
         },
         {
-          "type": "SEQ",
+          "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
-              "name": "name",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_module_export_name"
-              }
+              "type": "SYMBOL",
+              "name": "_renamed_local"
             },
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_export_specifier_optional1",
-                  "annotations": {
-                    "symbolSource": "group-lift"
-                  }
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
+              "type": "BLANK"
             }
           ]
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_module_export_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         }
       ]
     },
@@ -11915,26 +11921,6 @@
         "hoisted": true
       }
     },
-    "_export_specifier_optional1": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "as"
-        },
-        {
-          "type": "FIELD",
-          "name": "alias",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_module_export_name"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "import_specifiers": {
       "type": "SEQ",
       "members": [
@@ -12727,6 +12713,176 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "reexport_specifier": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_only",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_type_keyword"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_renamed_export"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_module_export_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ]
+    },
+    "_renamed_export": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "export",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_module_export_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "as"
+        }
+      ]
+    },
+    "_renamed_local": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "local",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_module_export_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "as"
+        }
+      ]
+    },
+    "reexport_specifiers": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "item",
+          "content": {
+            "type": "SYMBOL",
+            "name": "reexport_specifier"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "FIELD",
+                "name": "item",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "reexport_specifier"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
+    },
+    "reexport_clause": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "specifiers",
+              "content": {
+                "type": "SYMBOL",
+                "name": "reexport_specifiers"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": "}"
         }
       ]
     },
@@ -13781,6 +13937,87 @@
         ]
       },
       "context_name": "properties"
+    },
+    "export_declaration": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "export_declaration_named",
+          "annotations": {
+            "variant": "named",
+            "variantOf": "export_declaration"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "export_declaration_from",
+          "annotations": {
+            "variant": "from",
+            "variantOf": "export_declaration"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "export_declaration_namespace",
+          "annotations": {
+            "variant": "namespace",
+            "variantOf": "export_declaration"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "export_declaration_all",
+          "annotations": {
+            "variant": "all",
+            "variantOf": "export_declaration"
+          }
+        }
+      ]
+    },
+    "export_assignment": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "export_assignment_default",
+          "annotations": {
+            "variant": "default",
+            "variantOf": "export_assignment",
+            "default": true
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "export_assignment_equals",
+          "annotations": {
+            "variant": "equals",
+            "variantOf": "export_assignment"
+          }
+        }
+      ]
+    },
+    "exported_declaration": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "exported_declaration_plain",
+          "annotations": {
+            "variant": "plain",
+            "variantOf": "exported_declaration",
+            "default": true
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "exported_declaration_default",
+          "annotations": {
+            "variant": "default",
+            "variantOf": "exported_declaration"
+          }
+        }
+      ]
     },
     "_member_type_annotation": {
       "type": "CHOICE",
@@ -16079,68 +16316,6 @@
         "hoisted": true
       }
     },
-    "export_statement_default": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "export_statement_default_from",
-          "annotations": {
-            "variant": "from",
-            "variantOf": "export_statement_default"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "export_statement_default_declaration",
-          "annotations": {
-            "variant": "declaration",
-            "variantOf": "export_statement_default"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "export_statement_assignment": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "export"
-        },
-        {
-          "type": "STRING",
-          "value": "="
-        },
-        {
-          "type": "FIELD",
-          "name": "value",
-          "content": {
-            "type": "SYMBOL",
-            "name": "expression"
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "terminator",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_semicolon"
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "export_statement_namespace_export": {
       "type": "SEQ",
       "members": [
@@ -16824,242 +16999,6 @@
               "type": "BLANK"
             }
           ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "export_statement_default_from": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "export"
-        },
-        {
-          "type": "FIELD",
-          "name": "type_only",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_kw_type"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "export_statement_default_from_all",
-              "annotations": {
-                "variant": "all",
-                "variantOf": "export_statement_default_from"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "export_statement_default_from_namespace",
-              "annotations": {
-                "variant": "namespace",
-                "variantOf": "export_statement_default_from"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "export_statement_default_from_named",
-              "annotations": {
-                "variant": "named",
-                "variantOf": "export_statement_default_from"
-              }
-            }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "terminator",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_semicolon"
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "export_statement_default_declaration": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "FIELD",
-            "name": "attributes",
-            "content": {
-              "type": "SYMBOL",
-              "name": "decorator"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "export"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_declaration_without_using",
-              "annotations": {
-                "variant": "declaration_without_using",
-                "variantOf": "export_statement_default_declaration",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "export_statement_default_declaration_default",
-              "annotations": {
-                "variant": "default",
-                "variantOf": "export_statement_default_declaration"
-              }
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "_kw_type": {
-      "type": "STRING",
-      "value": "type"
-    },
-    "export_statement_default_from_all": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "*"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_from_clause"
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "export_statement_default_from_namespace": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "namespace_export"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_from_clause"
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "export_statement_default_from_named": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "export_clause"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_from_clause"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "export_statement_default_declaration_default": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "default"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_declaration_after_default",
-              "annotations": {
-                "variant": "declaration_after_default",
-                "variantOf": "export_statement_default_declaration_default",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "export_statement_default_declaration_default_value",
-              "annotations": {
-                "variant": "value",
-                "variantOf": "export_statement_default_declaration_default"
-              }
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
-    "export_statement_default_declaration_default_value": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "value",
-          "content": {
-            "type": "SYMBOL",
-            "name": "expression"
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_semicolon"
         }
       ],
       "annotations": {
@@ -22621,6 +22560,417 @@
         }
       ]
     },
+    "_kw_type": {
+      "type": "STRING",
+      "value": "type"
+    },
+    "export_declaration_named": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_only",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_type"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "export_clause",
+          "content": {
+            "type": "SYMBOL",
+            "name": "export_clause"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "export_declaration_from": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_only",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_type"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "export_clause",
+              "content": {
+                "type": "SYMBOL",
+                "name": "reexport_clause"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_from_clause"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "export_declaration_namespace": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_only",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_type"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "export_clause",
+              "content": {
+                "type": "SYMBOL",
+                "name": "namespace_export"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_from_clause"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "export_declaration_all": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "type_only",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_type"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "*"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_from_clause"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "export_assignment_default": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "attributes",
+            "content": {
+              "type": "SYMBOL",
+              "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "STRING",
+          "value": "default"
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "export_assignment_equals": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "FIELD",
+          "name": "equals",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_kw_equals"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "value",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "terminator",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_semicolon"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "exported_declaration_plain": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "attributes",
+            "content": {
+              "type": "SYMBOL",
+              "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "FIELD",
+          "name": "declaration",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_declaration_without_using"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "exported_declaration_default": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "attributes",
+            "content": {
+              "type": "SYMBOL",
+              "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "export"
+        },
+        {
+          "type": "STRING",
+          "value": "default"
+        },
+        {
+          "type": "FIELD",
+          "name": "declaration",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_declaration_after_default"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
     "_for_header_arm1_for_declaration": {
       "type": "SEQ",
       "members": [
@@ -22901,6 +23251,10 @@
       "type": "STRING",
       "value": "asserts"
     },
+    "_kw_equals": {
+      "type": "STRING",
+      "value": "="
+    },
     "_kw_definite": {
       "type": "STRING",
       "value": "!"
@@ -23146,6 +23500,10 @@
       "import_specifier_renamed"
     ],
     [
+      "_module_export_name",
+      "reexport_specifier"
+    ],
+    [
       "_parameter_name",
       "_parameter_name_without_receiver"
     ],
@@ -23153,6 +23511,10 @@
       "_property_name",
       "object_properties",
       "object_pattern_properties"
+    ],
+    [
+      "_renamed_export",
+      "_renamed_local"
     ],
     [
       "array",
@@ -23195,7 +23557,16 @@
     ],
     [
       "export_specifier",
+      "_module_export_name",
+      "reexport_specifier"
+    ],
+    [
+      "export_specifier",
       "_module_export_name"
+    ],
+    [
+      "export_specifier",
+      "reexport_specifier"
     ],
     [
       "expression",
@@ -24027,96 +24398,6 @@
     [
       {
         "type": "SYMBOL",
-        "name": "export_statement_assignment"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default_declaration"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default_declaration_default"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default_declaration_default_value"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default_from"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default_from_all"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default_from_named"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
-        "name": "export_statement_default_from_namespace"
-      },
-      {
-        "type": "SYMBOL",
-        "name": "primary_expression"
-      }
-    ],
-    [
-      {
-        "type": "SYMBOL",
         "name": "export_statement_namespace_export"
       },
       {
@@ -24822,7 +25103,6 @@
     "_jsx_identifier",
     "_type_identifier",
     "_jsx_start_opening_element",
-    "_export_specifier_optional1",
     "_infer_type_optional1",
     "_kw_await",
     "_kw_async",
@@ -24844,6 +25124,7 @@
     "_kw_disposable",
     "_kw_asserts",
     "_kw_optional_chain",
+    "_kw_equals",
     "_kw_generator",
     "_kw_definite"
   ],
@@ -24861,6 +25142,7 @@
     "_layout",
     "_class_body_member",
     "_enum_body_element",
+    "export_statement",
     "_for_initializer",
     "union_type",
     "intersection_type",
@@ -24871,14 +25153,15 @@
     "import_specifier",
     "abstract_method_signature",
     "public_field_definition",
-    "export_statement",
+    "export_declaration",
+    "export_assignment",
+    "exported_declaration",
     "for_declaration",
     "binary_expression",
     "string",
     "update_expression",
     "variable_declarator",
     "meta_property",
-    "export_statement_default",
     "_case_clause_statement",
     "_case_clause_declaration",
     "_declaration_without_using",

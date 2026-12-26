@@ -180,8 +180,8 @@ describe('the portable read', () => {
 
 	it('reads the `default` keyword as an identifier where a specifier names it, and builds it back as the keyword', () => {
 		const exported = (source: string) => ((firstOf(source) as Read).exportClause as Read).specifiers;
-		expect(exported('export { x as default };')).toEqual([{ $path: 'clause.export.specifier', name: 'x', alias: 'default' }]);
-		expect(exported('export { default } from "y";')).toEqual([{ $path: 'clause.export.specifier', name: 'default' }]);
+		expect(exported('export { x as default };')).toEqual([{ $path: 'declaration.export.specifier', local: 'x', name: 'default' }]);
+		expect(exported('export { default } from "y";')).toEqual([{ $path: 'declaration.export.specifier', name: 'default' }]);
 		expect(((firstOf('import { default as z } from "y";') as Read).importClause as Read).specifiers).toEqual([{ $path: 'declaration.import.specifier', export: 'default', name: 'z' }]);
 		for (const source of ['export { x as default };', 'export { default } from "y";', 'import { default as z } from "y";']) expect(roundTrip(source)).toBe(`${source}\n`);
 		expect(typescript.is.portable.identifier('default')).toBe(true);

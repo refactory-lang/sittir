@@ -48,8 +48,8 @@ nothing here imports it, so layer 1 evaluates without the grammar bindings.
 			// survives inlining so the parse tree still surfaces the named
 			// variant kind.
 			//
-			// Experimentally tried moving _for_header and _export_statement_default
-			// variants here too — tree-sitter accepted the build, but 1 corpus
+			// Experimentally tried moving the variants of _for_header
+			// here too — tree-sitter accepted the build, but 1 corpus
 			// round-trip dropped to 92 and the typescript factory round-trip
 			// started failing. The difference: those variants are referenced
 			// through multi-level paths (cascaded polymorph adoption) where
@@ -67,51 +67,6 @@ warning for each, and they should be dropped on the next overrides sweep.
 `_kw_readonly` and `_kw_async` are NOT listed: `wire()`
 auto-inlines them whenever field promotion synthesizes them, so only the
 polymorph helpers need to appear explicitly.
-
-### `_export_statement_default` (`packages/typescript/grammar.sittir.ts:305`)
-
-```text
-				// PR 3 (2026-07-21 union-slot design): `_export_statement_default`
-				// used to be split via 3 SEPARATE, CASCADED variant() entries
-				// (itself, then `_export_statement_default_from_arm`, then
-				// `_export_statement_default_decl_arm`/`..._default_kw`) — each a
-				// distinct resolvePatch call materializing its own name. Enrich's
-				// widened clause-hoist mint gate raw-mints EVERY one of those
-				// intermediate positions (from the RAW base grammar, before any
-				// override runs) under its own `_export_statement_group<N>` name;
-				// once a NESTED cascade level's config replaces that raw mint's
-				// alias content with the properly-split polymorph body (transform.ts's
-				// ALIAS-rename deposit + repoint), the ORIGINAL raw mint becomes a
-				// provably-unreachable orphan. the layer pass's dead-mint pass
-				// (`dsl/layer.ts::completeLayer`) blanks every enrich mint the final
-				// grammar does not reach, so the orphan is pruned before codegen.
-				// Folding the ENTIRE `_export_statement_default`
-				// cascade into ONE patches entry with deep, multi-level string
-				// paths — same idiom `class_body`'s
-				// `'1/0/0'`/`'1/0/1'`/`'1/0/3'` entry above already uses — means
-				// `_export_statement_default` is fully materialized in ONE
-				// resolvePatch call, instead of
-				// leaving a nested raw mint behind for a LATER, separate
-				// resolvePatch call to orphan. Produces the exact same final kind
-				// names as the 3 cascaded entries did.
-				//
-				// Body (unchanged from the 3-entry cascade this replaces):
-				//   `choice(
-				//     seq('export', choice(         // path 0 — from_arm
-				//       seq('*', _from_clause),                    // 0/1/0 — all
-				//       seq(namespace_export, _from_clause),       // 0/1/1 — namespace
-				//       seq(export_clause, _from_clause),          // 0/1/2 — named
-				//       export_clause,                             // 0/1/3 — left unlabeled
-				//     ), _semicolon),
-				//     seq(repeat(field('decorator',…)), 'export', choice(  // path 1 — decl_arm
-				//       field('declaration', declaration),
-				//       seq('default', choice(                     // 1/2/1 — default
-				//         field('declaration', declaration),
-				//         seq(field('value', expression), _semicolon),  // 1/2/1/1/1 — value
-				//       )),
-				//     )),
-				//   )`
-```
 
 ### `class_body` (`packages/typescript/grammar.sittir.ts:363`)
 
@@ -675,19 +630,23 @@ The same rule governs the other standalone optional-punct markers
 				//   field('left', ...), '=', field('right', ...)))
 ```
 
-### `export_specifier` (`packages/typescript/grammar.sittir.ts:938`)
+### `export_statement` and its three rules (`packages/typescript/grammar.sittir.ts`, `rules`)
 
-```text
-				// export_specifier: seq(
-				//   optional(choice('type', 'typeof')),  // pos 0  →  '0/0'  (export_kind)
-				//   previous)
-				// Choice-of-strings: tree-sitter strips FIELD wrappers around bare
-				// STRING but retains FIELD around CHOICE. The synthesized
-				// `_kw_<name>` indirection in maybeKeywordSymbol only targets bare
-				// STRING / OPTIONAL(STRING) shapes — falls through here unchanged
-				// (CHOICE without BLANK is not handled). Risk: tree-sitter may
-				// strip the FIELD around the bare-STRING choice arms.
-```
+An export is one of tsc's three nodes, so the grammar has a rule for each, and `export_statement` is their supertype, with `export as namespace M;` as its fourth form:
+
+- `export_declaration`, tsc's `ExportDeclaration`: `export { a };`, `export { a } from "m";`, `export * as ns from "m";`, `export * from "m";`, each a form, each with `type` before the clause.
+- `export_assignment`, tsc's `ExportAssignment`: `export default x;` and `export = x;`. Its slots are the ones the value and its decorators take; `export =` is a form of its own because it takes no decorators.
+- `exported_declaration`: a declaration behind `export` or `export default`. In tsc it is the declaration with the modifier; here the modifier's words stand before a declaration that keeps its own kind.
+
+`export_statement` is listed under `supertypes`. A visible rule that only chooses between other rules would be a node around each of them otherwise, and every reader of a statement would have to look through it.
+
+### `reexport_clause`, `reexport_specifiers`, `reexport_specifier` (`packages/typescript/grammar.sittir.ts`, `rules`)
+
+The names between the braces of `export { a as b } from "m"`. They have rules apart from `export_clause`'s because the name before `as` belongs to a different module: in `export { a as b }` it is a binding of this module, in `export { a as b } from "m"` it is what `m` exports. The parser tells them apart by the `from` behind the clause, so both readings run side by side until it is reached.
+
+### `packages/typescript/grammar.sittir.ts::specifier`
+
+A specifier's rule: an optional `type`, an optional name with `as`, and the name it declares. The declared name is always the last one, as in tsc, where `propertyName` is absent from `{ a }`; upstream puts the name of `{ a as b }` first and calls the declared one `alias`, so the same slot meant the declared name in one specifier and the original in another.
 
 ### `import_specifier` (`packages/typescript/grammar.sittir.ts:951`)
 
@@ -695,7 +654,8 @@ The same rule governs the other standalone optional-punct markers
 				// import_specifier: seq(
 				//   optional(choice('type', 'typeof')),  // pos 0  →  '0/0'  (import_kind)
 				//   choice(...))
-				// Same caveat as export_specifier above re: choice-of-strings.
+				// Choice-of-strings: tree-sitter strips FIELD wrappers around bare
+				// STRING but retains FIELD around CHOICE.
 ```
 
 ### `public_field_definition` (`packages/typescript/grammar.sittir.ts:959`)
@@ -745,50 +705,6 @@ takes one patch per set.
 				// that own the surrounding `(` / `)` scaffold via Link's
 				// push-down; the parent template collapses to $$$CHILDREN.
 				// Path 1/N targets choice alt N inside the seq's member 1.
-```
-
-### `export_statement` (`packages/typescript/grammar.sittir.ts:1012`)
-
-```text
-				// export_statement: variant() adoption on all four branches.
-				// Path 0 is the JS-inherited `previous` (export default,
-				// export function, export from, …); paths 1/2/3 are
-				// `export type`, `export =`, `export as namespace`. Without
-				// labeling path 0, its base-JS branches render without the
-				// `export` prefix (parent template is just `$$$CHILDREN`,
-				// which filters to named children) — the wrapper becomes
-				// invisible at render time.
-				//
-				// `_export_statement_default`'s body is a top-level choice of
-				// TWO structurally distinct shapes:
-				//   arm 0 — `seq('export', choice(4 from-clause forms), _semicolon)`
-				//   arm 1 — `seq(decorator, 'export', choice(declaration | default value))`
-				// Splitting it further (e.g. `0/0` / `0/1` for these sub-arms)
-				// just moves the non-canonical flag one level deeper — each
-				// split arm STILL has inner choice-with-fields shapes
-				// (specifiers, from-clause forms, default value). Adoption on
-				// kinds synthesized by a parent polymorph adoption isn't
-				// supported end-to-end, so deferred for future work. The
-				// walker handles the shape via its per-branch + downgrade
-				// logic correctly; the audit flag surfaces real adoption
-				// opportunity but not a blocking bug.
-```
-
-### `export_statement_default` unfielded declaration arms (`packages/typescript/grammar.sittir.ts`)
-
-```text
-				// export_statement_default: paths `1/2/0` and `1/2/1/1/0` replace
-				// the `field('declaration', $.declaration)` arm of the two
-				// declaration-or-value choices with the bare `$.declaration`
-				// symbol (a literal rule object). Each choice is one union slot:
-				// its other arm is a lifted group (`default`, then `value`), so
-				// the slot spans two kinds and is stored as `content`. With the
-				// field in place the parser reported the declaration under the
-				// label `declaration` while storage held it in `content`, and the
-				// reader needed a field-label route into the slot; unfielded, the
-				// arm is routed by kind like its sibling and the parser and storage
-				// agree. Both paths are needed: removing one leaves that kind's
-				// label route.
 ```
 
 ### `call_expression` (`packages/typescript/grammar.sittir.ts:1041`)

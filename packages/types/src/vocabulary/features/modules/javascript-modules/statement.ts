@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
-import type { SubKindOf, Under } from '../../../utils.ts';
+import type { Flag, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Statement {
 	export interface Import<G extends GrammarMap, K extends Under<'statement.import'> = 'statement.import'> {
@@ -11,15 +11,17 @@ export namespace Statement {
 		readonly $path: K;
 		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
 		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Declaration.Import.Alias<G>>;
-		readonly exportClause?: Slot<G, K, 'exportClause', V.Clause.Export<G> | V.Clause.Export.Namespace<G>>;
+		readonly exportClause?: Slot<G, K, 'exportClause', V.Clause.Export<G> | V.Declaration.Export.Namespace<G>>;
 		readonly module?: Slot<G, K, 'module', V.Literal.String<G>>;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
 	}
 	export namespace Export {
-		export interface All<G extends GrammarMap, K extends Under<'statement.export.all'> = 'statement.export.all'> extends SubKindOf<V.Statement.Export<G, K>> {
+		export interface Assignment<G extends GrammarMap, K extends Under<'statement.export.assignment'> = 'statement.export.assignment'> extends SubKindOf<V.Statement<G, K>> {
 			// claimed by t
 			readonly $path: K;
+			readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
+			readonly equals?: Flag;
+			readonly value: Slot<G, K, 'value', V.Expression.Any<G>>;
 		}
 		export interface Default<G extends GrammarMap, K extends Under<'statement.export.default'> = 'statement.export.default'> extends SubKindOf<V.Statement.Export<G, K>> {
 			// claimed by t

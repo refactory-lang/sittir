@@ -82,6 +82,8 @@ const MODULE_EXPORT_NAME_WITNESSES = [
 	{ text: 'import { type as as x } from "m";\n', form: ['type', { symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' }
 ] as const;
 
+const specifier = (referenced: any, declared: any) => seq(optional(field('type_keyword', 'type')), optional(referenced), field('name', declared));
+
 const IMPORTED_NAME_WITNESSES = [
 	{ text: 'import { type as } from "m";\n', form: ['type', { symbol: 'identifier' }], kind: 'import_specifier' },
 	{ text: 'import { type as as as } from "m";\n', form: ['type', { symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' },
@@ -327,6 +329,8 @@ const FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES = [
 const FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES = [
 	{ text: 'export { typeof X };\n', form: ['typeof', { symbol: '_module_export_name' }], kind: 'export_specifier', production: FLOW_TYPEOF_MODIFIER }
 ] as const;
+const DECLARED_NAME = 'A specifier declares its `name`, in the file or among the exports (tsc ImportSpecifier.name, ExportSpecifier.name); what stands before `as` names the other side, where upstream calls it the name and the declared one an alias.';
+const RENAMED_EXPORT_WITNESSES = [{ text: 'export { a as b };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier', meaning: DECLARED_NAME }] as const;
 const IMPORT_ATTRIBUTE = 'TypeScript ImportAttributes (parseImportAttribute): each element is an ImportAttribute, a name, `:` and an expression; tsc refuses a shorthand, a spread, a method and a computed or numeric name ("\':\' expected", TS1005; "Identifier or string literal expected", TS1478)';
 const IMPORT_ATTRIBUTE_WITNESSES = [
 	{ text: 'import j from "a" with { type };\n', form: ['with', { symbol: 'object' }], kind: 'import_attribute', production: IMPORT_ATTRIBUTE },
@@ -645,7 +649,7 @@ export default grammar(enrich(base), wire({
 			'statements:/(abstract_class_declaration)/after': preference('blankline'),
 			'statements:/(interface_declaration)/after': preference('blankline'),
 			'statements:/(enum_declaration)/after': preference('blankline'),
-			'statements:/(export_statement_default_declaration)/after': preference('blankline')
+			'statements:/(exported_declaration)/after': preference('blankline')
 		},
 		property_signature: { 'optional:/before': preference('tight') },
 		method_signature_plain: { 'optional:/before': preference('tight') },
@@ -707,7 +711,9 @@ export default grammar(enrich(base), wire({
 		abstract_class_declaration: decoratorsOnLines(),
 		class: decoratorsOnLines(),
 		class_declaration: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
-		export_statement_default_declaration: decoratorsOnLines(),
+		exported_declaration_plain: decoratorsOnLines(),
+		exported_declaration_default: decoratorsOnLines(),
+		export_assignment_default: decoratorsOnLines(),
 		public_field_definition_accessor: decoratorsOnLines(),
 		public_field_definition_accessor_definite: { ...decoratorsOnLines(), '"!"/before': preference('tight') },
 		function_declaration: { 'terminator:': preference('blank') },
@@ -724,6 +730,8 @@ export default grammar(enrich(base), wire({
 		import_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		export_clause: { before: preference('space'), after: preference('space') },
 		export_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
+		reexport_clause: { before: preference('space'), after: preference('space') },
+		reexport_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		import_attribute_elements: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		object_properties: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		object_pattern_properties: { 'item:/start': preference('space'), 'item:/end': preference('space') },
@@ -752,7 +760,6 @@ export default grammar(enrich(base), wire({
 
 		_labels: {
 			'_/terminator:': 'statements/terminator',
-			'_/automatic_semicolon:': 'statements/terminator',
 			'string/variant': 'quotes/style',
 			'class_body/"{"/after': 'body/before',
 			'class_body/"}"/before': 'body/after',
@@ -1000,42 +1007,12 @@ export default grammar(enrich(base), wire({
 			4: field('terminator')
 		},
 
-		export_specifier: {
-			'0/0': field('type_keyword')
-		},
 
 		import_specifier: [{ '0/0': field('type_keyword') }, { '1/0': variant('name'), '1/1': variant('renamed') }],
 
 		_parameter_name: { '2/0': field('override') },
 
-		// export_statement: variant() adoption on all three branches.
-		// Path 0 is the JS-inherited `previous` (export default,
-		// export function, export from, …) with TypeScript's optional
-		// `type` before the from-forms; paths 1/2 are
-		// `export =`, `export as namespace`. Without
-		// labeling path 0, its base-JS branches render without the
-		// `export` prefix (parent template is just `$$$CHILDREN`,
-		// which filters to named children) — the wrapper becomes
-		// invisible at render time.
-		//
-		// `export_statement_default`'s body is a top-level choice of
-		// TWO structurally distinct shapes:
-		//   arm 0 — `seq('export', choice(4 from-clause forms), _semicolon)`
-		//   arm 1 — `seq(decorator, 'export', choice(declaration | default value))`
-		// Splitting it further (e.g. `0/0` / `0/1` for these sub-arms)
-		// just moves the non-canonical flag one level deeper — each
-		// split arm STILL has inner choice-with-fields shapes
-		// (specifiers, from-clause forms, default value). Adoption on
-		// kinds synthesized by a parent polymorph adoption isn't
-		// supported end-to-end, so deferred for future work. The
-		// walker handles the shape via its per-branch + downgrade
-		// logic correctly; the audit flag surfaces real adoption
-		// opportunity but not a blocking bug.
-		export_statement: {
-			0: variant('default'),
-			1: variant('assignment'),
-			2: variant('namespace_export')
-		},
+		export_statement: { 3: variant('namespace_export') },
 
 		call_expression: {
 			0: variant('call'),
@@ -1068,21 +1045,6 @@ export default grammar(enrich(base), wire({
 			{ '2': variant('default_import') }
 		],
 
-		// See docs/typescript-grammar-sittir-glossary.md::export_statement_default unfielded declaration arms
-		export_statement_default: {
-			0: variant('from'),
-			'0/1': field('type'),
-			'0/2/0': variant('all'),
-			'0/2/1': variant('namespace'),
-			'0/2/2': variant('named'),
-			'0/3': field('terminator'),
-			1: variant('declaration'),
-			'1/2/0': { type: 'SYMBOL', name: '_declaration_without_using' },
-			'1/2/1': variant('default'),
-			'1/2/1/1/0': { type: 'SYMBOL', name: '_declaration_after_default' },
-			'1/2/1/1/1': variant('value')
-		},
-
 		variable_declarator: { 0: variant('plain'), 1: variant('definite') },
 		meta_property: { 0: variant('new_target'), 1: variant('import_meta') },
 
@@ -1093,7 +1055,6 @@ export default grammar(enrich(base), wire({
 		array_type: { 0: field('element') },
 		type_parameter: { 3: field('default') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
-		export_statement_assignment: { 3: field('terminator') },
 
 
 		for_declaration: { 0: variant('function_scoped'), 1: variant('block_scoped'), 2: variant('disposable') },
@@ -1117,6 +1078,7 @@ export default grammar(enrich(base), wire({
 		[$.for_initializer_block_scoped, $.primary_expression]
 	],
 	extras: ($, previous) => [...(previous ?? [])],
+	supertypes: ($, previous) => [...(previous ?? []), $.export_statement],
 	reserved: {
 		global: reauthored('accepts-invalid-syntax', ENUM_AS_IDENTIFIER_WITNESSES, ($, previous) => [...(previous ?? []), 'enum']),
 		properties: ($, previous) => previous ?? []
@@ -1313,7 +1275,18 @@ export default grammar(enrich(base), wire({
 			edit(original, { 1: seq('{', optional(field('elements', alias($._import_attribute_elements, $.import_attribute_elements))), '}') })
 		),
 		import_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type', '1/1/name:': $._module_export_name })),
-		export_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
+		export_specifier: reauthored(
+			[
+				['accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES],
+				['semantic-gap', RENAMED_EXPORT_WITNESSES]
+			],
+			($) => specifier($._renamed_local, $._module_export_name)
+		),
+		reexport_specifier: vocabulary(($) => specifier($._renamed_export, $._module_export_name)),
+		_renamed_export: vocabulary(($) => seq(field('export', $._module_export_name), 'as')),
+		_renamed_local: vocabulary(($) => seq(field('local', $._module_export_name), 'as')),
+		reexport_specifiers: vocabulary(($) => seq(field('item', $.reexport_specifier), repeat(seq(',', field('item', $.reexport_specifier))), optional(','))),
+		reexport_clause: vocabulary(($) => seq('{', optional(field('specifiers', $.reexport_specifiers)), '}')),
 		primary_type: reauthored(
 			[
 				['accepts-invalid-syntax', [...FLOW_TYPE_WITNESSES, ...TYPE_OPERAND_WITNESSES]],
@@ -1576,34 +1549,32 @@ export default grammar(enrich(base), wire({
 				],
 				['accepts-invalid-syntax', [...EXPORTED_USING_WITNESSES, ...EXPORTED_DEFAULT_DECLARATION_WITNESSES]]
 			],
-			($) =>
+			($) => choice($.export_declaration, $.export_assignment, $.exported_declaration, seq('export', 'as', 'namespace', $.identifier, $._semicolon))
+		),
+		export_declaration: vocabulary(($) =>
+			seq(
+				'export',
+				optional(field('type', 'type')),
 				choice(
-					choice(
-						seq(
-							'export',
-							optional('type'),
-							choice(
-								seq('*', $._from_clause),
-								seq($.namespace_export, $._from_clause),
-								seq($.export_clause, optional($._from_clause))
-							),
-							$._semicolon
-						),
-						seq(
-							repeat(field('decorator', $.decorator)),
-							'export',
-							choice(
-								field('declaration', $._declaration_without_using),
-								seq(
-									'default',
-									choice(field('declaration', $._declaration_after_default), seq(field('value', $.expression), $._semicolon))
-								)
-							)
-						)
-					),
-					seq('export', '=', field('expression', $.expression), $._semicolon),
-					seq('export', 'as', 'namespace', $.identifier, $._semicolon)
-				)
+					variant('named', $.export_clause),
+					variant('from', seq($.reexport_clause, $._from_clause)),
+					variant('namespace', seq($.namespace_export, $._from_clause)),
+					variant('all', seq('*', $._from_clause))
+				),
+				field('terminator', $._semicolon)
+			)
+		),
+		export_assignment: vocabulary(($) =>
+			choice(
+				variant('default', seq(repeat(field('decorator', $.decorator)), 'export', 'default', field('value', $.expression), field('terminator', $._semicolon)), { default: true }),
+				variant('equals', seq('export', '=', field('value', $.expression), field('terminator', $._semicolon)))
+			)
+		),
+		exported_declaration: vocabulary(($) =>
+			choice(
+				variant('plain', seq(repeat(field('decorator', $.decorator)), 'export', field('declaration', $._declaration_without_using)), { default: true }),
+				variant('default', seq(repeat(field('decorator', $.decorator)), 'export', 'default', field('declaration', $._declaration_after_default)))
+			)
 		),
 
 		object_type: reauthored(

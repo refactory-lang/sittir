@@ -192,12 +192,17 @@ export function placeStatement<T>(value: T): T {
 		case TSKindId.InterfaceDeclaration:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.TypeAliasDeclaration:
-		case TSKindId.ExportStatementAssignment:
 		case TSKindId.ExportStatementNamespaceExport:
-		case TSKindId.ExportStatementDefaultFrom:
-		case TSKindId.ExportStatementDefaultDeclaration:
 		case TSKindId.ImportAliasEntityName:
 		case TSKindId.ImportAliasExternalModuleReference:
+		case TSKindId.ExportDeclarationNamed:
+		case TSKindId.ExportDeclarationFrom:
+		case TSKindId.ExportDeclarationNamespace:
+		case TSKindId.ExportDeclarationAll:
+		case TSKindId.ExportAssignmentDefault:
+		case TSKindId.ExportAssignmentEquals:
+		case TSKindId.ExportedDeclarationPlain:
+		case TSKindId.ExportedDeclarationDefault:
 			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Undefined:
@@ -843,7 +848,6 @@ export function place12<T>(value: T): T {
 		case TSKindId.GlobalModuleDeclaration:
 		case TSKindId.BinaryExpressionIn:
 		case TSKindId.BinaryExpressionDefault:
-		case TSKindId.ExportStatementAssignment:
 		case TSKindId.ExportStatementNamespaceExport:
 		case TSKindId.CallExpressionCall:
 		case TSKindId.CallExpressionTemplateCall:
@@ -852,12 +856,18 @@ export function place12<T>(value: T): T {
 		case TSKindId.StringSingle:
 		case TSKindId.UpdateExpressionPostfix:
 		case TSKindId.UpdateExpressionPrefix:
-		case TSKindId.ExportStatementDefaultFrom:
-		case TSKindId.ExportStatementDefaultDeclaration:
 		case TSKindId.MetaPropertyNewTarget:
 		case TSKindId.MetaPropertyImportMeta:
 		case TSKindId.ImportAliasEntityName:
 		case TSKindId.ImportAliasExternalModuleReference:
+		case TSKindId.ExportDeclarationNamed:
+		case TSKindId.ExportDeclarationFrom:
+		case TSKindId.ExportDeclarationNamespace:
+		case TSKindId.ExportDeclarationAll:
+		case TSKindId.ExportAssignmentDefault:
+		case TSKindId.ExportAssignmentEquals:
+		case TSKindId.ExportedDeclarationPlain:
+		case TSKindId.ExportedDeclarationDefault:
 			return (
 				recordBuilders<{ readonly buildStatementBlock: typeof buildStatementBlock }>()?.buildStatementBlock ??
 				buildStatementBlock
@@ -949,7 +959,6 @@ export function place13<T>(value: T): T {
 		case TSKindId.GlobalModuleDeclaration:
 		case TSKindId.BinaryExpressionIn:
 		case TSKindId.BinaryExpressionDefault:
-		case TSKindId.ExportStatementAssignment:
 		case TSKindId.ExportStatementNamespaceExport:
 		case TSKindId.CallExpressionCall:
 		case TSKindId.CallExpressionTemplateCall:
@@ -958,12 +967,18 @@ export function place13<T>(value: T): T {
 		case TSKindId.StringSingle:
 		case TSKindId.UpdateExpressionPostfix:
 		case TSKindId.UpdateExpressionPrefix:
-		case TSKindId.ExportStatementDefaultFrom:
-		case TSKindId.ExportStatementDefaultDeclaration:
 		case TSKindId.MetaPropertyNewTarget:
 		case TSKindId.MetaPropertyImportMeta:
 		case TSKindId.ImportAliasEntityName:
 		case TSKindId.ImportAliasExternalModuleReference:
+		case TSKindId.ExportDeclarationNamed:
+		case TSKindId.ExportDeclarationFrom:
+		case TSKindId.ExportDeclarationNamespace:
+		case TSKindId.ExportDeclarationAll:
+		case TSKindId.ExportAssignmentDefault:
+		case TSKindId.ExportAssignmentEquals:
+		case TSKindId.ExportedDeclarationPlain:
+		case TSKindId.ExportedDeclarationDefault:
 			return (
 				recordBuilders<{ readonly buildFinallyClause: typeof buildFinallyClause }>()?.buildFinallyClause ??
 				buildFinallyClause
@@ -1224,7 +1239,7 @@ export function place16<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildObjectProperties: typeof buildObjectProperties }>()?.buildObjectProperties ??
 				buildObjectProperties
-			)(place85(value) as never) as T;
+			)(place82(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1247,7 +1262,7 @@ export function place17<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildObjectPatternProperties: typeof buildObjectPatternProperties }>()
 					?.buildObjectPatternProperties ?? buildObjectPatternProperties
-			)(place86(value) as never) as T;
+			)(place83(value) as never) as T;
 		default:
 			return value;
 	}
@@ -2241,7 +2256,6 @@ export function place39<T>(value: T): T {
 		case TSKindId.GlobalModuleDeclaration:
 		case TSKindId.BinaryExpressionIn:
 		case TSKindId.BinaryExpressionDefault:
-		case TSKindId.ExportStatementAssignment:
 		case TSKindId.ExportStatementNamespaceExport:
 		case TSKindId.CallExpressionCall:
 		case TSKindId.CallExpressionTemplateCall:
@@ -2250,12 +2264,18 @@ export function place39<T>(value: T): T {
 		case TSKindId.StringSingle:
 		case TSKindId.UpdateExpressionPostfix:
 		case TSKindId.UpdateExpressionPrefix:
-		case TSKindId.ExportStatementDefaultFrom:
-		case TSKindId.ExportStatementDefaultDeclaration:
 		case TSKindId.MetaPropertyNewTarget:
 		case TSKindId.MetaPropertyImportMeta:
 		case TSKindId.ImportAliasEntityName:
 		case TSKindId.ImportAliasExternalModuleReference:
+		case TSKindId.ExportDeclarationNamed:
+		case TSKindId.ExportDeclarationFrom:
+		case TSKindId.ExportDeclarationNamespace:
+		case TSKindId.ExportDeclarationAll:
+		case TSKindId.ExportAssignmentDefault:
+		case TSKindId.ExportAssignmentEquals:
+		case TSKindId.ExportedDeclarationPlain:
+		case TSKindId.ExportedDeclarationDefault:
 			return (
 				recordBuilders<{ readonly buildModuleBlock: typeof buildModuleBlock }>()?.buildModuleBlock ?? buildModuleBlock
 			)(place64(value) as never) as T;
@@ -2585,7 +2605,7 @@ export function place47<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildFormalParameters: typeof buildFormalParameters }>()?.buildFormalParameters ??
 				buildFormalParameters
-			)(place83(value) as never) as T;
+			)(place80(value) as never) as T;
 		default:
 			return value;
 	}
@@ -2840,7 +2860,7 @@ export function place53<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildObjectTypeContent: typeof buildObjectTypeContent }>()?.buildObjectTypeContent ??
 				buildObjectTypeContent
-			)(place67(value) as never) as T;
+			)(place69(value) as never) as T;
 		default:
 			return value;
 	}
@@ -3317,12 +3337,17 @@ export function place64<T>(value: T): T {
 		case TSKindId.EnumDeclaration:
 		case TSKindId.TypeAliasDeclaration:
 		case TSKindId.GlobalModuleDeclaration:
-		case TSKindId.ExportStatementAssignment:
 		case TSKindId.ExportStatementNamespaceExport:
-		case TSKindId.ExportStatementDefaultFrom:
-		case TSKindId.ExportStatementDefaultDeclaration:
 		case TSKindId.ImportAliasEntityName:
 		case TSKindId.ImportAliasExternalModuleReference:
+		case TSKindId.ExportDeclarationNamed:
+		case TSKindId.ExportDeclarationFrom:
+		case TSKindId.ExportDeclarationNamespace:
+		case TSKindId.ExportDeclarationAll:
+		case TSKindId.ExportAssignmentDefault:
+		case TSKindId.ExportAssignmentEquals:
+		case TSKindId.ExportedDeclarationPlain:
+		case TSKindId.ExportedDeclarationDefault:
 			return value;
 		case TSKindId.Identifier:
 		case TSKindId.Undefined:
@@ -3387,6 +3412,45 @@ export function place64<T>(value: T): T {
 	}
 }
 
+export function place65<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ReexportSpecifier:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return (
+				recordBuilders<{ readonly buildReexportSpecifier: typeof buildReexportSpecifier }>()?.buildReexportSpecifier ??
+				buildReexportSpecifier
+			)({ name: place0(value) } as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place66<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ReexportSpecifiers:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.ReexportSpecifier:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return (
+				recordBuilders<{ readonly buildReexportSpecifiers: typeof buildReexportSpecifiers }>()
+					?.buildReexportSpecifiers ?? buildReexportSpecifiers
+			)(place65(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
 export function placeString<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.UnescapedDoubleStringFragment:
@@ -3400,7 +3464,7 @@ export function placeString<T>(value: T): T {
 	}
 }
 
-export function place65<T>(value: T): T {
+export function place67<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ImportTypeAttributes:
 			return value;
@@ -3415,7 +3479,7 @@ export function place65<T>(value: T): T {
 	}
 }
 
-export function place66<T>(value: T): T {
+export function place68<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.MappedTypeQuestionToken:
 			return value;
@@ -3430,7 +3494,7 @@ export function place66<T>(value: T): T {
 	}
 }
 
-export function place67<T>(value: T): T {
+export function place69<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.CallSignature:
 		case TSKindId.PropertySignature:
@@ -3471,7 +3535,7 @@ export function place67<T>(value: T): T {
 	}
 }
 
-export function place68<T>(value: T): T {
+export function place70<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.IndexSignature:
 		case TSKindId.MethodSignaturePlain:
@@ -3510,7 +3574,7 @@ export function place68<T>(value: T): T {
 	}
 }
 
-export function place69<T>(value: T): T {
+export function place71<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ImportClause:
 			return value;
@@ -3530,7 +3594,7 @@ export function place69<T>(value: T): T {
 	}
 }
 
-export function place70<T>(value: T): T {
+export function place72<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TemplateString:
 			return value;
@@ -3599,7 +3663,7 @@ export function place70<T>(value: T): T {
 	}
 }
 
-export function place71<T>(value: T): T {
+export function place73<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ExtendsClause:
 			return value;
@@ -3666,7 +3730,7 @@ export function place71<T>(value: T): T {
 	}
 }
 
-export function place72<T>(value: T): T {
+export function place74<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ImplementsClause:
 			return value;
@@ -3732,7 +3796,7 @@ export function place72<T>(value: T): T {
 	}
 }
 
-export function place73<T>(value: T): T {
+export function place75<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ImportClauseGroup:
 			return value;
@@ -3751,227 +3815,7 @@ export function place73<T>(value: T): T {
 	}
 }
 
-export function place74<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.StringDouble:
-		case TSKindId.StringSingle:
-			return (
-				recordBuilders<{ readonly buildExportStatementDefaultFromAll: typeof buildExportStatementDefaultFromAll }>()
-					?.buildExportStatementDefaultFromAll ?? buildExportStatementDefaultFromAll
-			)(value as never) as T;
-		case TSKindId.ExportClause:
-			return (
-				recordBuilders<{ readonly buildExportStatementDefaultFromNamed: typeof buildExportStatementDefaultFromNamed }>()
-					?.buildExportStatementDefaultFromNamed ?? buildExportStatementDefaultFromNamed
-			)({ exportClause: value } as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place75<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.VariableDeclaration:
-		case TSKindId.LexicalDeclaration:
-		case TSKindId.ClassDeclaration:
-		case TSKindId.FunctionDeclaration:
-		case TSKindId.GeneratorFunctionDeclaration:
-		case TSKindId.FunctionSignature:
-		case TSKindId.AmbientDeclaration:
-		case TSKindId.AbstractClassDeclaration:
-		case TSKindId.Module:
-		case TSKindId.InternalModule:
-		case TSKindId.InterfaceDeclaration:
-		case TSKindId.EnumDeclaration:
-		case TSKindId.TypeAliasDeclaration:
-		case TSKindId.ExportStatementDefaultDeclarationDefault:
-		case TSKindId.ImportAliasEntityName:
-		case TSKindId.ImportAliasExternalModuleReference:
-			return value;
-		case TSKindId.StatementBlock:
-		case TSKindId.GlobalModuleDeclaration:
-			return (
-				recordBuilders<{ readonly buildAmbientDeclaration: typeof buildAmbientDeclaration }>()
-					?.buildAmbientDeclaration ?? buildAmbientDeclaration
-			)(place37(value) as never) as T;
-		case TSKindId.Identifier:
-		case TSKindId.Undefined:
-		case TSKindId.NumberHex:
-		case TSKindId.NumberFloatPoint:
-		case TSKindId.NumberFloatLeadingPoint:
-		case TSKindId.NumberFloatScientific:
-		case TSKindId.NumberLegacyOctal:
-		case TSKindId.NumberDecimal:
-		case TSKindId.NumberBinary:
-		case TSKindId.NumberOctal:
-		case TSKindId.NumberBigintHex:
-		case TSKindId.NumberBigintBinary:
-		case TSKindId.NumberBigintOctal:
-		case TSKindId.NumberBigintDecimal:
-		case TSKindId.ParenthesizedExpression:
-		case TSKindId.YieldExpression:
-		case TSKindId.Object:
-		case TSKindId.Array:
-		case TSKindId.Class:
-		case TSKindId.FunctionExpression:
-		case TSKindId.GeneratorFunction:
-		case TSKindId.ArrowFunction:
-		case TSKindId.NewExpression:
-		case TSKindId.AwaitExpression:
-		case TSKindId.MemberExpression:
-		case TSKindId.SubscriptExpression:
-		case TSKindId.AssignmentExpression:
-		case TSKindId.AugmentedAssignmentExpression:
-		case TSKindId.TernaryExpression:
-		case TSKindId.UnaryExpression:
-		case TSKindId.TemplateString:
-		case TSKindId.Regex:
-		case TSKindId.This:
-		case TSKindId.Super:
-		case TSKindId.True:
-		case TSKindId.False:
-		case TSKindId.Null:
-		case TSKindId.NonNullExpression:
-		case TSKindId.TypeAssertion:
-		case TSKindId.AsExpression:
-		case TSKindId.SatisfiesExpression:
-		case TSKindId.InstantiationExpression:
-		case TSKindId.BinaryExpressionIn:
-		case TSKindId.BinaryExpressionDefault:
-		case TSKindId.CallExpressionCall:
-		case TSKindId.CallExpressionTemplateCall:
-		case TSKindId.CallExpressionMember:
-		case TSKindId.StringDouble:
-		case TSKindId.StringSingle:
-		case TSKindId.UpdateExpressionPostfix:
-		case TSKindId.UpdateExpressionPrefix:
-		case TSKindId.ExportStatementDefaultDeclarationDefaultValue:
-		case TSKindId.MetaPropertyNewTarget:
-		case TSKindId.MetaPropertyImportMeta:
-			return (
-				recordBuilders<{
-					readonly buildExportStatementDefaultDeclarationDefault: typeof buildExportStatementDefaultDeclarationDefault;
-				}>()?.buildExportStatementDefaultDeclarationDefault ?? buildExportStatementDefaultDeclarationDefault
-			)(place78(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
 export function place76<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.NamespaceExport:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.UnescapedDoubleStringFragment:
-		case TSKindId.EscapeSequence:
-		case TSKindId.StringDouble:
-		case TSKindId.StringSingle:
-			return (
-				recordBuilders<{ readonly buildNamespaceExport: typeof buildNamespaceExport }>()?.buildNamespaceExport ??
-				buildNamespaceExport
-			)(place0(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place77<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ExportClause:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.DefaultKeyword:
-		case TSKindId.UnescapedDoubleStringFragment:
-		case TSKindId.EscapeSequence:
-		case TSKindId.ExportSpecifier:
-		case TSKindId.ExportSpecifiers:
-		case TSKindId.StringDouble:
-		case TSKindId.StringSingle:
-			return (
-				recordBuilders<{ readonly buildExportClause: typeof buildExportClause }>()?.buildExportClause ??
-				buildExportClause
-			)(place1(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place78<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ClassDeclaration:
-		case TSKindId.FunctionDeclaration:
-		case TSKindId.GeneratorFunctionDeclaration:
-		case TSKindId.FunctionSignature:
-		case TSKindId.AbstractClassDeclaration:
-		case TSKindId.InterfaceDeclaration:
-		case TSKindId.ExportStatementDefaultDeclarationDefaultValue:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.Undefined:
-		case TSKindId.NumberHex:
-		case TSKindId.NumberFloatPoint:
-		case TSKindId.NumberFloatLeadingPoint:
-		case TSKindId.NumberFloatScientific:
-		case TSKindId.NumberLegacyOctal:
-		case TSKindId.NumberDecimal:
-		case TSKindId.NumberBinary:
-		case TSKindId.NumberOctal:
-		case TSKindId.NumberBigintHex:
-		case TSKindId.NumberBigintBinary:
-		case TSKindId.NumberBigintOctal:
-		case TSKindId.NumberBigintDecimal:
-		case TSKindId.ParenthesizedExpression:
-		case TSKindId.YieldExpression:
-		case TSKindId.Object:
-		case TSKindId.Array:
-		case TSKindId.Class:
-		case TSKindId.FunctionExpression:
-		case TSKindId.GeneratorFunction:
-		case TSKindId.ArrowFunction:
-		case TSKindId.NewExpression:
-		case TSKindId.AwaitExpression:
-		case TSKindId.MemberExpression:
-		case TSKindId.SubscriptExpression:
-		case TSKindId.AssignmentExpression:
-		case TSKindId.AugmentedAssignmentExpression:
-		case TSKindId.TernaryExpression:
-		case TSKindId.UnaryExpression:
-		case TSKindId.TemplateString:
-		case TSKindId.Regex:
-		case TSKindId.This:
-		case TSKindId.Super:
-		case TSKindId.True:
-		case TSKindId.False:
-		case TSKindId.Null:
-		case TSKindId.NonNullExpression:
-		case TSKindId.TypeAssertion:
-		case TSKindId.AsExpression:
-		case TSKindId.SatisfiesExpression:
-		case TSKindId.InstantiationExpression:
-		case TSKindId.BinaryExpressionIn:
-		case TSKindId.BinaryExpressionDefault:
-		case TSKindId.CallExpressionCall:
-		case TSKindId.CallExpressionTemplateCall:
-		case TSKindId.CallExpressionMember:
-		case TSKindId.StringDouble:
-		case TSKindId.StringSingle:
-		case TSKindId.UpdateExpressionPostfix:
-		case TSKindId.UpdateExpressionPrefix:
-		case TSKindId.MetaPropertyNewTarget:
-		case TSKindId.MetaPropertyImportMeta:
-			return (
-				recordBuilders<{
-					readonly buildExportStatementDefaultDeclarationDefaultValue: typeof buildExportStatementDefaultDeclarationDefaultValue;
-				}>()?.buildExportStatementDefaultDeclarationDefaultValue ?? buildExportStatementDefaultDeclarationDefaultValue
-			)(value as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place79<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ForBinding:
 			return value;
@@ -3994,7 +3838,7 @@ export function place79<T>(value: T): T {
 	}
 }
 
-export function place80<T>(value: T): T {
+export function place77<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Undefined:
 		case TSKindId.NumberHex:
@@ -4023,7 +3867,7 @@ export function place80<T>(value: T): T {
 	}
 }
 
-export function place81<T>(value: T): T {
+export function place78<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.SetterParameter:
 			return value;
@@ -4043,13 +3887,13 @@ export function place81<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildSetterParameter: typeof buildSetterParameter }>()?.buildSetterParameter ??
 				buildSetterParameter
-			)({ pattern: place82(value) } as never) as T;
+			)({ pattern: place79(value) } as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place82<T>(value: T): T {
+export function place79<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.LhsExpression:
 		case TSKindId.This:
@@ -4074,7 +3918,7 @@ export function place82<T>(value: T): T {
 	}
 }
 
-export function place83<T>(value: T): T {
+export function place80<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElements:
 			return value;
@@ -4098,7 +3942,7 @@ export function place83<T>(value: T): T {
 	}
 }
 
-export function place84<T>(value: T): T {
+export function place81<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.SetterParameters:
 			return value;
@@ -4119,13 +3963,13 @@ export function place84<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildSetterParameters: typeof buildSetterParameters }>()?.buildSetterParameters ??
 				buildSetterParameters
-			)(place81(value) as never) as T;
+			)(place78(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place85<T>(value: T): T {
+export function place82<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 		case TSKindId.SpreadElement:
@@ -4195,7 +4039,7 @@ export function place85<T>(value: T): T {
 	}
 }
 
-export function place86<T>(value: T): T {
+export function place83<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 		case TSKindId.ObjectAssignmentPattern:
@@ -4217,7 +4061,81 @@ export function place86<T>(value: T): T {
 	}
 }
 
+export function place84<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ExportClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.ExportSpecifier:
+		case TSKindId.ExportSpecifiers:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return (
+				recordBuilders<{ readonly buildExportClause: typeof buildExportClause }>()?.buildExportClause ??
+				buildExportClause
+			)(place1(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place85<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ReexportClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.ReexportSpecifier:
+		case TSKindId.ReexportSpecifiers:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return (
+				recordBuilders<{ readonly buildReexportClause: typeof buildReexportClause }>()?.buildReexportClause ??
+				buildReexportClause
+			)(place66(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place86<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.NamespaceExport:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.DefaultKeyword:
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return (
+				recordBuilders<{ readonly buildNamespaceExport: typeof buildNamespaceExport }>()?.buildNamespaceExport ??
+				buildNamespaceExport
+			)(place0(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
 export function place87<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.StatementBlock:
+		case TSKindId.GlobalModuleDeclaration:
+			return (
+				recordBuilders<{ readonly buildAmbientDeclaration: typeof buildAmbientDeclaration }>()
+					?.buildAmbientDeclaration ?? buildAmbientDeclaration
+			)(place37(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place88<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElementsReceiverGroup:
 			return value;
@@ -4237,7 +4155,7 @@ export function place87<T>(value: T): T {
 				recordBuilders<{
 					readonly buildFormalParametersElementsReceiverGroup: typeof buildFormalParametersElementsReceiverGroup;
 				}>()?.buildFormalParametersElementsReceiverGroup ?? buildFormalParametersElementsReceiverGroup
-			)(place83(value) as never) as T;
+			)(place80(value) as never) as T;
 		default:
 			return value;
 	}
@@ -4604,29 +4522,29 @@ export function objectExportClause$with$exportSpecifiers(this: WithMembers, ...a
 }
 
 export function buildExportSpecifier<
-	NameSlot extends T.ExportSpecifier.Config['name'],
-	AliasSlot extends T.ExportSpecifier.Config['alias']
+	LocalSlot extends T.ExportSpecifier.Config['local'],
+	NameSlot extends T.ExportSpecifier.Config['name']
 >(
-	config: RefusingConfig<T.ExportSpecifier.Config, { name: NameSlot; alias: AliasSlot }, T.ExportSpecifier>
+	config: RefusingConfig<T.ExportSpecifier.Config, { local: LocalSlot; name: NameSlot }, T.ExportSpecifier>
 ): T.ExportSpecifier.Bound;
 export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.ExportSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifier, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _local = kindIdStorage<NonNullable<T.ExportSpecifier['_local']>>(config.local);
 	const _name = kindIdStorage<NonNullable<T.ExportSpecifier['_name']>>(config.name);
-	const _alias = kindIdStorage<NonNullable<T.ExportSpecifier['_alias']>>(config.alias);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_specifier', { typeOnly: _type_only, name: _name, alias: _alias });
+		admitChildren(handle, 'export_specifier', { typeOnly: _type_only, local: _local, name: _name });
 	const node = {
 		$type: TSKindId.ExportSpecifier as const,
 		_type_only,
+		_local,
 		_name,
-		_alias,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		typeOnly: objectExportSpecifier$typeOnly,
+		local: objectExportSpecifier$local,
 		name: objectExportSpecifier$name,
-		alias: objectExportSpecifier$alias,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4641,8 +4559,8 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 	};
 	node.$with = {
 		typeOnly: objectExportSpecifier$with$typeOnly,
+		local: objectExportSpecifier$with$local,
 		name: objectExportSpecifier$with$name,
-		alias: objectExportSpecifier$with$alias,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -4656,6 +4574,27 @@ function buildExportSpecifier$with(node: Held, setter: string, args: readonly un
 		case 'typeOnly':
 			return applySetter(args, (value?: Admit<NonNullable<T.ExportSpecifier.Config>['typeOnly']>) =>
 				rebuilt(node, handle, () => buildExportSpecifier({ ...config, typeOnly: value }))
+			);
+		case 'local':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'local',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildStringDouble(),
+							make: buildStringDouble,
+							arrays: true,
+							alone: [TSKindId.StringDouble]
+						},
+						(value?: Admit<NonNullable<T.ExportSpecifier.Config>['local']>) =>
+							buildExportSpecifier({ ...config, local: place0(value) })
+					)
+				)
 			);
 		case 'name':
 			return applySetter(args, (...args: unknown[]) =>
@@ -4677,47 +4616,26 @@ function buildExportSpecifier$with(node: Held, setter: string, args: readonly un
 					)
 				)
 			);
-		case 'alias':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'alias',
-							kind: TSKindId.StringDouble as const,
-							items: 'elements',
-							optional: true,
-							empty: () => buildStringDouble(),
-							make: buildStringDouble,
-							arrays: true,
-							alone: [TSKindId.StringDouble]
-						},
-						(value?: Admit<NonNullable<T.ExportSpecifier.Config>['alias']>) =>
-							buildExportSpecifier({ ...config, alias: place0(value) })
-					)
-				)
-			);
 	}
 	throw new Error(`export_specifier has no $with.${setter}`);
 }
 export function objectExportSpecifier$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._type_only;
 }
+export function objectExportSpecifier$local(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_local');
+}
 export function objectExportSpecifier$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
-}
-export function objectExportSpecifier$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_alias');
 }
 export function objectExportSpecifier$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeOnly', args);
 }
+export function objectExportSpecifier$with$local(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'local', args);
+}
 export function objectExportSpecifier$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
-}
-export function objectExportSpecifier$with$alias(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alias', args);
 }
 
 export const buildImport: TSKindId.Import = TSKindId.Import;
@@ -7884,7 +7802,7 @@ function buildObject$with(node: Held, setter: string, args: readonly unknown[]):
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildObjectProperties as unknown as (...items: never[]) => never)(...placeEach(items, place85))
+										(buildObjectProperties as unknown as (...items: never[]) => never)(...placeEach(items, place82))
 								},
 								(value?: Admit<NonNullable<T.ObjectProperties>>) => _buildObject(value)
 							)
@@ -7896,7 +7814,7 @@ function buildObject$with(node: Held, setter: string, args: readonly unknown[]):
 						v.length === 0
 							? undefined
 							: (buildObjectProperties as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place85) as never[])
+									...(placeEach(v, place82) as never[])
 								))(args)
 				],
 				[TSKindId.ObjectProperties],
@@ -8055,7 +7973,7 @@ function buildObjectPattern$with(node: Held, setter: string, args: readonly unkn
 									optional: true,
 									make: (...items: never[]) =>
 										(buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-											...placeEach(items, place86)
+											...placeEach(items, place83)
 										)
 								},
 								(value?: Admit<NonNullable<T.ObjectPatternProperties>>) => _buildObjectPattern(value)
@@ -8068,7 +7986,7 @@ function buildObjectPattern$with(node: Held, setter: string, args: readonly unkn
 						v.length === 0
 							? undefined
 							: (buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place86) as never[])
+									...(placeEach(v, place83) as never[])
 								))(args)
 				],
 				[TSKindId.ObjectPatternProperties],
@@ -13922,7 +13840,7 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 					optional: false,
 					empty: () => buildInterfaceBody(),
 					make: (...items: never[]) =>
-						(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place67))
+						(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place69))
 				},
 				handle,
 				args,
@@ -15590,7 +15508,7 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.ConstructorType.Config>['parameters']>) =>
 										buildConstructorType({ ...config, parameters: value }))(
-										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
+										(list === undefined ? undefined : buildFormalParameters(place80(list))) as never
 									)
 								)
 							),
@@ -17159,7 +17077,7 @@ function buildObjectType$with(node: Held, setter: string, args: readonly unknown
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place67))
+										(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place69))
 								},
 								(value?: Admit<NonNullable<T.ObjectTypeContent>>) => _buildObjectType(value)
 							)
@@ -17171,7 +17089,7 @@ function buildObjectType$with(node: Held, setter: string, args: readonly unknown
 						v.length === 0
 							? undefined
 							: (buildObjectTypeContent as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place67) as never[])
+									...(placeEach(v, place69) as never[])
 								))(args)
 				],
 				[TSKindId.ObjectTypeContent],
@@ -18162,7 +18080,7 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.ConstructSignature.Config>['parameters']>) =>
 										buildConstructSignature({ ...config, parameters: value }))(
-										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
+										(list === undefined ? undefined : buildFormalParameters(place80(list))) as never
 									)
 								)
 							),
@@ -18804,7 +18722,7 @@ const buildExportSpecifiers$wrapper = {
 	content: 'name',
 	decorations: [
 		{ accessor: 'typeOnly', storage: '_type_only', many: false },
-		{ accessor: 'alias', storage: '_alias', many: false }
+		{ accessor: 'local', storage: '_local', many: false }
 	]
 };
 export function buildExportSpecifiers<
@@ -20491,6 +20409,464 @@ export function objectImportAttributeElements$with$delimiter(this: WithMembers, 
 	return callSetter(this, 'delimiter', args);
 }
 
+export function buildReexportSpecifier<
+	ExportSlot extends T.ReexportSpecifier.Config['export'],
+	NameSlot extends T.ReexportSpecifier.Config['name']
+>(
+	config: RefusingConfig<T.ReexportSpecifier.Config, { export: ExportSlot; name: NameSlot }, T.ReexportSpecifier>
+): T.ReexportSpecifier.Bound;
+export function buildReexportSpecifier(config: T.ReexportSpecifier.Config): T.ReexportSpecifier.Bound {
+	currentHandle()?.admit?.(TSKindId.ReexportSpecifier, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export = kindIdStorage<NonNullable<T.ReexportSpecifier['_export']>>(config.export);
+	const _name = kindIdStorage<NonNullable<T.ReexportSpecifier['_name']>>(config.name);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'reexport_specifier', { typeOnly: _type_only, export: _export, name: _name });
+	const node = {
+		$type: TSKindId.ReexportSpecifier as const,
+		_type_only,
+		_export,
+		_name,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		typeOnly: objectReexportSpecifier$typeOnly,
+		export: objectReexportSpecifier$export,
+		name: objectReexportSpecifier$name,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildReexportSpecifier$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeOnly: objectReexportSpecifier$with$typeOnly,
+		export: objectReexportSpecifier$with$export,
+		name: objectReexportSpecifier$with$name,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ReexportSpecifier.Bound;
+}
+
+function buildReexportSpecifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ReexportSpecifier.Config;
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ReexportSpecifier.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildReexportSpecifier({ ...config, typeOnly: value }))
+			);
+		case 'export':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'export',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildStringDouble(),
+							make: buildStringDouble,
+							arrays: true,
+							alone: [TSKindId.StringDouble]
+						},
+						(value?: Admit<NonNullable<T.ReexportSpecifier.Config>['export']>) =>
+							buildReexportSpecifier({ ...config, export: place0(value) })
+					)
+				)
+			);
+		case 'name':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'name',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true,
+							alone: [TSKindId.StringDouble]
+						},
+						(value: Admit<NonNullable<T.ReexportSpecifier.Config>['name']>) =>
+							buildReexportSpecifier({ ...config, name: place0(value) })
+					)
+				)
+			);
+	}
+	throw new Error(`reexport_specifier has no $with.${setter}`);
+}
+export function objectReexportSpecifier$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
+}
+export function objectReexportSpecifier$export(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_export');
+}
+export function objectReexportSpecifier$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectReexportSpecifier$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
+}
+export function objectReexportSpecifier$with$export(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'export', args);
+}
+export function objectReexportSpecifier$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+
+const buildReexportSpecifiers$wrapper = {
+	kind: TSKindId.ReexportSpecifier,
+	content: 'name',
+	decorations: [
+		{ accessor: 'typeOnly', storage: '_type_only', many: false },
+		{ accessor: 'export', storage: '_export', many: false }
+	]
+};
+export function buildReexportSpecifiers<
+	A extends NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildReexportSpecifiers>;
+export function buildReexportSpecifiers<
+	V extends ListItems<NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildReexportSpecifiers>;
+export function buildReexportSpecifiers<
+	A extends NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildReexportSpecifiers>;
+export function buildReexportSpecifiers<
+	V extends ListItems<NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildReexportSpecifiers>;
+export function buildReexportSpecifiers(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>
+	>;
+	return _buildReexportSpecifiers(elements, options);
+}
+function _buildReexportSpecifiers(
+	elements: NonEmptyArray<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ReexportSpecifiers.Bound {
+	currentHandle()?.admit?.(TSKindId.ReexportSpecifiers, elements);
+	const _mapped = elements.map(
+		(e): T.ReexportSpecifier =>
+			toElement(e, {
+				make: buildReexportSpecifier,
+				wrapper: { kind: TSKindId.ReexportSpecifier, content: 'name' }
+			}) as T.ReexportSpecifier
+	);
+	const _item = _mapped;
+	const _delimiter = options.delimiter;
+	const listedLength = storedElements(_item).length;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'reexport_specifiers', { items: _item });
+	const node = {
+		$type: TSKindId.ReexportSpecifiers as const,
+		_item,
+		_delimiter,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		items: objectReexportSpecifiers$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: _delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: elements,
+		[OPTIONS]: options,
+		[WITH]: buildReexportSpecifiers$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: objectReexportSpecifiers$with$items,
+		delimiter: objectReexportSpecifiers$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdBuiltItems(node, '_item', buildReexportSpecifiers$wrapper);
+	return node as unknown as T.ReexportSpecifiers.Bound;
+}
+
+function buildReexportSpecifiers$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const elements = node[INPUT] as NonEmptyArray<
+		Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>
+	>;
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					elementsWith(
+						node,
+						args,
+						{
+							slot: 'items',
+							make: buildReexportSpecifier,
+							wrapper: { kind: TSKindId.ReexportSpecifier, content: 'name', place: place0 }
+						},
+						(...vs: NonEmptyArray<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>) =>
+							typeof vs[0] === 'object' &&
+							vs[0] !== null &&
+							!Array.isArray(vs[0]) &&
+							!('$type' in (vs[0] as object)) &&
+							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+								? withOptions(
+										buildReexportSpecifiers(
+											options,
+											...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place65)
+										),
+										vs[0] as object
+									)
+								: buildReexportSpecifiers(options, ...placeEach(restItems(vs), place65))
+					)
+				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => buildReexportSpecifiers({ ...options, delimiter: v }, ...elements))
+			);
+	}
+	throw new Error(`reexport_specifiers has no $with.${setter}`);
+}
+export function objectReexportSpecifiers$items(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_item');
+}
+export function objectReexportSpecifiers$with$items(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'items', args);
+}
+export function objectReexportSpecifiers$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'delimiter', args);
+}
+
+export function buildReexportClause(): T.EmptyReexportClause;
+export function buildReexportClause<V extends Admit<T.ReexportSpecifiers>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildReexportClause>;
+export function buildReexportClause<
+	A extends NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildReexportClause>;
+export function buildReexportClause<
+	A extends NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildReexportClause>;
+export function buildReexportClause<
+	V extends ListItems<NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildReexportClause>;
+export function buildReexportClause<
+	V extends ListItems<NonEmptyArgs<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildReexportClause>;
+export function buildReexportClause(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildReexportClause(args[0] as Parameters<typeof _buildReexportClause>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ReexportSpecifiers as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ReexportClause as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('ReexportClause: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildReexportClause(args[0] as Parameters<typeof _buildReexportClause>[0])
+		: _buildReexportClause(
+				(buildReexportSpecifiers as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildReexportClause>[0]
+			);
+}
+function _buildReexportClause(value?: Admit<T.ReexportSpecifiers>): T.ReexportClause.Bound {
+	const _specifiers = hydrateStored(value);
+	const listView = ownerView(_specifiers, '_item');
+	if (listView.length === undefined) refuseParsedStub('_specifiers');
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'reexport_clause', { specifiers: _specifiers });
+	const node = {
+		$type: TSKindId.ReexportClause as const,
+		_specifiers,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		specifiers: objectReexportClause$specifiers,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildReexportClause$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { specifiers: objectReexportClause$with$specifiers, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdListItems(node, heldItems(listView.list));
+	return node as unknown as T.ReexportClause.Bound;
+}
+
+function buildReexportClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'specifiers':
+			return hoistedWith(
+				node,
+				'specifiers',
+				'_specifiers',
+				'items',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'specifiers',
+									kind: TSKindId.ReexportSpecifiers as const,
+									items: 'items',
+									optional: true,
+									make: (...items: never[]) =>
+										(buildReexportSpecifiers as unknown as (...items: never[]) => never)(...placeEach(items, place65)),
+									element: {
+										make: buildReexportSpecifier,
+										wrapper: { kind: TSKindId.ReexportSpecifier, content: 'name', place: place0 }
+									}
+								},
+								(value?: Admit<NonNullable<T.ReexportSpecifiers>>) => _buildReexportClause(value)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildReexportSpecifiers as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place65) as never[])
+								))(args)
+				],
+				[TSKindId.ReexportSpecifiers],
+				[TSKindId.ReexportSpecifiers]
+			);
+	}
+	throw new Error(`reexport_clause has no $with.${setter}`);
+}
+const objectReexportClause$specifiers$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
+export function objectReexportClause$specifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_specifiers'), objectReexportClause$specifiers$hops, true);
+}
+export function objectReexportClause$with$specifiers(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'specifiers', args);
+}
+
 export function buildImportTypeAttributes(): T.EmptyImportTypeAttributes;
 export function buildImportTypeAttributes<V extends Admit<T.ImportAttributeElements>>(
 	...value: [value?: V, options?: T.ImportTypeAttributes.Options] & RefuseUndeclared<V>
@@ -20777,7 +21153,7 @@ function buildImportType$with(node: Held, setter: string, args: readonly unknown
 							arrays: true,
 							alone: [TSKindId.ImportAttributeElements]
 						},
-						(value?: Admit<T.ImportTypeAttributes>) => buildImportType({ ...config, attributes: place65(value) })
+						(value?: Admit<T.ImportTypeAttributes>) => buildImportType({ ...config, attributes: place67(value) })
 					)
 				)
 			);
@@ -21146,7 +21522,7 @@ function buildMappedType$with(node: Held, setter: string, args: readonly unknown
 			);
 		case 'questionToken':
 			return applySetter(args, (value?: Admit<T.MappedTypeQuestionToken>) =>
-				rebuilt(node, handle, () => buildMappedType({ ...config, questionToken: place66(value) }, options))
+				rebuilt(node, handle, () => buildMappedType({ ...config, questionToken: place68(value) }, options))
 			);
 		case 'type':
 			return hoistedWith(
@@ -21196,7 +21572,7 @@ function buildMappedType$with(node: Held, setter: string, args: readonly unknown
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place67))
+										(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place69))
 								},
 								(value?: Admit<NonNullable<T.MappedType.Config>['members']>) =>
 									buildMappedType({ ...config, members: value }, options)
@@ -21209,7 +21585,7 @@ function buildMappedType$with(node: Held, setter: string, args: readonly unknown
 						v.length === 0
 							? undefined
 							: (buildObjectTypeContent as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place67) as never[])
+									...(placeEach(v, place69) as never[])
 								))(args)
 				],
 				[TSKindId.ObjectTypeContent],
@@ -21356,7 +21732,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
 										buildConstructorDeclaration({ ...config, parameters: value }))(
-										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
+										(list === undefined ? undefined : buildFormalParameters(place80(list))) as never
 									)
 								)
 							),
@@ -21513,7 +21889,7 @@ function buildConstructorSignature$with(node: Held, setter: string, args: readon
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.ConstructorSignature.Config>['parameters']>) =>
 										buildConstructorSignature({ ...config, parameters: value }, options))(
-										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
+										(list === undefined ? undefined : buildFormalParameters(place80(list))) as never
 									)
 								)
 							),
@@ -21767,11 +22143,11 @@ function buildObjectTypeContent$with(node: Held, setter: string, args: readonly 
 							? withOptions(
 									buildObjectTypeContent(
 										options,
-										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place67)
+										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place69)
 									),
 									vs[0] as object
 								)
-							: buildObjectTypeContent(options, ...placeEach(restItems(vs), place67))
+							: buildObjectTypeContent(options, ...placeEach(restItems(vs), place69))
 					)
 			);
 		case 'separator':
@@ -23468,7 +23844,7 @@ function buildClassBodyMemberDeclaration$with(node: Held, setter: string, args: 
 			return applySetter(
 				args,
 				(value: Admit<T.AbstractMethodSignature | T.IndexSignature | T.MethodSignature | T.PublicFieldDefinition>) =>
-					rebuilt(node, handle, () => buildClassBodyMemberDeclaration(place68(value), options))
+					rebuilt(node, handle, () => buildClassBodyMemberDeclaration(place70(value), options))
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.Comma) =>
@@ -23829,81 +24205,6 @@ export function objectImportSpecifierRenamed$with$export(this: WithMembers, ...a
 }
 export function objectImportSpecifierRenamed$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
-}
-
-export function buildExportStatementAssignment<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportStatementAssignment, 'value'>>,
-	options?: T.ExportStatementAssignment.Options
-): T.ExportStatementAssignment.Bound;
-export function buildExportStatementAssignment(
-	value: Admit<T.Expression>,
-	options?: T.ExportStatementAssignment.Options
-): T.ExportStatementAssignment.Bound {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementAssignment['_value']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementAssignment['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_assignment', { value: _value, terminator: _terminator });
-	const node = {
-		$type: TSKindId.ExportStatementAssignment as const,
-		_value,
-		_terminator,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		value: objectExportStatementAssignment$value,
-		terminator: objectExportStatementAssignment$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: value,
-		[OPTIONS]: options,
-		[WITH]: buildExportStatementAssignment$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		value: objectExportStatementAssignment$with$value,
-		terminator: objectExportStatementAssignment$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementAssignment.Bound;
-}
-
-function buildExportStatementAssignment$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<NonNullable<T.Expression>>;
-	const options = node[OPTIONS] as T.ExportStatementAssignment.Options;
-	switch (setter) {
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExportStatementAssignment(value, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildExportStatementAssignment(value, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`export_statement_assignment has no $with.${setter}`);
-}
-export function objectExportStatementAssignment$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
-}
-export function objectExportStatementAssignment$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._terminator;
-}
-export function objectExportStatementAssignment$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
-}
-export function objectExportStatementAssignment$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'terminator', args);
 }
 
 export function buildExportStatementNamespaceExport<V extends Admit<T.Identifier>>(
@@ -25078,758 +25379,6 @@ export function objectImportClauseDefaultImport$with$importClauseGroup(this: Wit
 	return callSetter(this, 'importClauseGroup', args);
 }
 
-export function buildExportStatementDefaultFrom<ContentSlot extends T.ExportStatementDefaultFrom.Config['content']>(
-	config: RefusingConfig<T.ExportStatementDefaultFrom.Config, { content: ContentSlot }>,
-	options?: T.ExportStatementDefaultFrom.Options
-): T.ExportStatementDefaultFrom.Bound;
-export function buildExportStatementDefaultFrom(
-	config: T.ExportStatementDefaultFrom.Config,
-	options?: T.ExportStatementDefaultFrom.Options
-): T.ExportStatementDefaultFrom.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFrom, [config]);
-	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _content = config.content;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementDefaultFrom['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_from', {
-			typeOnly: _type_only,
-			content: _content,
-			terminator: _terminator
-		});
-	const node = {
-		$type: TSKindId.ExportStatementDefaultFrom as const,
-		_type_only,
-		_content,
-		_terminator,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		typeOnly: objectExportStatementDefaultFrom$typeOnly,
-		content: objectExportStatementDefaultFrom$content,
-		terminator: objectExportStatementDefaultFrom$terminator,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildExportStatementDefaultFrom$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		typeOnly: objectExportStatementDefaultFrom$with$typeOnly,
-		content: objectExportStatementDefaultFrom$with$content,
-		terminator: objectExportStatementDefaultFrom$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFrom.Bound;
-}
-
-function buildExportStatementDefaultFrom$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ExportStatementDefaultFrom.Config;
-	const options = node[OPTIONS] as T.ExportStatementDefaultFrom.Options;
-	switch (setter) {
-		case 'typeOnly':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExportStatementDefaultFrom.Config>['typeOnly']>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFrom({ ...config, typeOnly: value }, options))
-			);
-		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						T.ExportStatementDefaultFromAll | T.ExportStatementDefaultFromNamespace | T.ExportStatementDefaultFromNamed
-					>
-				) =>
-					rebuilt(node, handle, () => buildExportStatementDefaultFrom({ ...config, content: place74(value) }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultFrom(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`export_statement_default_from has no $with.${setter}`);
-}
-export function objectExportStatementDefaultFrom$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._type_only;
-}
-export function objectExportStatementDefaultFrom$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectExportStatementDefaultFrom$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._terminator;
-}
-export function objectExportStatementDefaultFrom$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeOnly', args);
-}
-export function objectExportStatementDefaultFrom$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-export function objectExportStatementDefaultFrom$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'terminator', args);
-}
-
-export function buildExportStatementDefaultDeclaration<
-	AttributesSlot extends T.ExportStatementDefaultDeclaration.Config['attributes'],
-	ContentSlot extends T.ExportStatementDefaultDeclaration.Config['content']
->(
-	config: RefusingConfig<
-		T.ExportStatementDefaultDeclaration.Config,
-		{ attributes: AttributesSlot; content: ContentSlot }
-	>
-): T.ExportStatementDefaultDeclaration.Bound;
-export function buildExportStatementDefaultDeclaration(
-	config: T.ExportStatementDefaultDeclaration.Config
-): T.ExportStatementDefaultDeclaration.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclaration, [config]);
-	const _attributes = listStorage<NonNullable<T.ExportStatementDefaultDeclaration['_attributes']>>(
-		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
-	);
-	const _content = config.content;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration', { attributes: _attributes, content: _content });
-	const node = {
-		$type: TSKindId.ExportStatementDefaultDeclaration as const,
-		_attributes,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		attributes: objectExportStatementDefaultDeclaration$attributes,
-		content: objectExportStatementDefaultDeclaration$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildExportStatementDefaultDeclaration$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		attributes: objectExportStatementDefaultDeclaration$with$attributes,
-		content: objectExportStatementDefaultDeclaration$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultDeclaration.Bound;
-}
-
-function buildExportStatementDefaultDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ExportStatementDefaultDeclaration.Config;
-	switch (setter) {
-		case 'attributes':
-			return hoistedWith(
-				node,
-				'attributes',
-				'_attributes',
-				'expression',
-				true,
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(
-						args,
-						(
-							...values: Admit<
-								Extract<
-									NonNullable<NonNullable<T.ExportStatementDefaultDeclaration.Config>['attributes']>,
-									readonly unknown[]
-								>[number][]
-							>
-						) =>
-							rebuilt(node, handle, () =>
-								buildExportStatementDefaultDeclaration({ ...config, attributes: restItems(values) })
-							)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
-			);
-		case 'content':
-			return applySetter(
-				args,
-				(value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefault>) =>
-					rebuilt(node, handle, () => buildExportStatementDefaultDeclaration({ ...config, content: place75(value) }))
-			);
-	}
-	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
-}
-const objectExportStatementDefaultDeclaration$attributes$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
-export function objectExportStatementDefaultDeclaration$attributes(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectExportStatementDefaultDeclaration$attributes$hops, true);
-}
-export function objectExportStatementDefaultDeclaration$content(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectExportStatementDefaultDeclaration$with$attributes(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'attributes', args);
-}
-export function objectExportStatementDefaultDeclaration$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildExportStatementDefaultFromAll<V extends Admit<T.String>>(
-	value: V & RefuseUndeclared<V>
-): T.ExportStatementDefaultFromAll.Bound;
-export function buildExportStatementDefaultFromAll(value: Admit<T.String>): T.ExportStatementDefaultFromAll.Bound {
-	const _source = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'export_statement_default_from_all', { source: _source });
-	const node = {
-		$type: TSKindId.ExportStatementDefaultFromAll as const,
-		_source,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		source: objectExportStatementDefaultFromAll$source,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildExportStatementDefaultFromAll$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { source: objectExportStatementDefaultFromAll$with$source, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromAll.Bound;
-}
-
-function buildExportStatementDefaultFromAll$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'source':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'source',
-							kind: TSKindId.StringDouble as const,
-							items: 'elements',
-							optional: false,
-							make: buildStringDouble,
-							arrays: true,
-							alone: [TSKindId.StringDouble]
-						},
-						(value: Admit<T.String>) => buildExportStatementDefaultFromAll(placeString(value))
-					)
-				)
-			);
-	}
-	throw new Error(`export_statement_default_from_all has no $with.${setter}`);
-}
-export function objectExportStatementDefaultFromAll$source(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_source');
-}
-export function objectExportStatementDefaultFromAll$with$source(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'source', args);
-}
-
-export function buildExportStatementDefaultFromNamespace<
-	NamespaceExportSlot extends T.ExportStatementDefaultFromNamespace.Config['namespaceExport'],
-	SourceSlot extends T.ExportStatementDefaultFromNamespace.Config['source']
->(
-	config: RefusingConfig<
-		T.ExportStatementDefaultFromNamespace.Config,
-		{ namespaceExport: NamespaceExportSlot; source: SourceSlot }
-	>
-): T.ExportStatementDefaultFromNamespace.Bound;
-export function buildExportStatementDefaultFromNamespace(
-	config: T.ExportStatementDefaultFromNamespace.Config
-): T.ExportStatementDefaultFromNamespace.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamespace, [config]);
-	const _namespace_export = config.namespaceExport;
-	const _source = config.source;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_from_namespace', {
-			namespaceExport: _namespace_export,
-			source: _source
-		});
-	const node = {
-		$type: TSKindId.ExportStatementDefaultFromNamespace as const,
-		_namespace_export,
-		_source,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		namespaceExport: objectExportStatementDefaultFromNamespace$namespaceExport,
-		source: objectExportStatementDefaultFromNamespace$source,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildExportStatementDefaultFromNamespace$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		namespaceExport: objectExportStatementDefaultFromNamespace$with$namespaceExport,
-		source: objectExportStatementDefaultFromNamespace$with$source,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromNamespace.Bound;
-}
-
-function buildExportStatementDefaultFromNamespace$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ExportStatementDefaultFromNamespace.Config;
-	switch (setter) {
-		case 'namespaceExport':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'namespaceExport',
-							kind: TSKindId.NamespaceExport as const,
-							items: 'moduleExportName',
-							optional: false,
-							make: (...items: never[]) =>
-								buildNamespaceExport((buildStringDouble as unknown as (...items: never[]) => never)(...items)),
-							arrays: true,
-							alone: [TSKindId.StringDouble]
-						},
-						(value: Admit<T.NamespaceExport>) =>
-							buildExportStatementDefaultFromNamespace({ ...config, namespaceExport: place76(value) })
-					)
-				)
-			);
-		case 'source':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'source',
-							kind: TSKindId.StringDouble as const,
-							items: 'elements',
-							optional: false,
-							make: buildStringDouble,
-							arrays: true,
-							alone: [TSKindId.StringDouble]
-						},
-						(value: Admit<T.String>) =>
-							buildExportStatementDefaultFromNamespace({ ...config, source: placeString(value) })
-					)
-				)
-			);
-	}
-	throw new Error(`export_statement_default_from_namespace has no $with.${setter}`);
-}
-export function objectExportStatementDefaultFromNamespace$namespaceExport(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_namespace_export');
-}
-export function objectExportStatementDefaultFromNamespace$source(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_source');
-}
-export function objectExportStatementDefaultFromNamespace$with$namespaceExport(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'namespaceExport', args);
-}
-export function objectExportStatementDefaultFromNamespace$with$source(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'source', args);
-}
-
-export function buildExportStatementDefaultFromNamed<
-	ExportClauseSlot extends T.ExportStatementDefaultFromNamed.Config['exportClause'],
-	SourceSlot extends T.ExportStatementDefaultFromNamed.Config['source']
->(
-	config?: RefusingConfig<
-		Partial<T.ExportStatementDefaultFromNamed.Config>,
-		{ exportClause: ExportClauseSlot; source: SourceSlot }
-	>
-): T.ExportStatementDefaultFromNamed.Bound;
-export function buildExportStatementDefaultFromNamed(
-	config: Partial<T.ExportStatementDefaultFromNamed.Config> = {}
-): T.ExportStatementDefaultFromNamed.Bound {
-	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFromNamed, [config]);
-	const _export_clause = orDefault(
-		wrapHoisted(
-			config.exportClause,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildExportClause()
-					: buildExportClause(
-							isNodeOfKind(v, TSKindId.ExportSpecifiers)
-								? (v as never)
-								: (buildExportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
-						),
-			TSKindId.ExportClause
-		),
-		() => buildExportClause()
-	);
-	const _source = config.source;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_from_named', { exportClause: _export_clause, source: _source });
-	const node = {
-		$type: TSKindId.ExportStatementDefaultFromNamed as const,
-		_export_clause,
-		_source,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		exportClause: objectExportStatementDefaultFromNamed$exportClause,
-		source: objectExportStatementDefaultFromNamed$source,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildExportStatementDefaultFromNamed$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		exportClause: objectExportStatementDefaultFromNamed$with$exportClause,
-		source: objectExportStatementDefaultFromNamed$with$source,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultFromNamed.Bound;
-}
-
-function buildExportStatementDefaultFromNamed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ExportStatementDefaultFromNamed.Config;
-	switch (setter) {
-		case 'exportClause':
-			return hoistedWith(
-				node,
-				'exportClause',
-				'_export_clause',
-				'exportSpecifiers',
-				false,
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'exportClause',
-									kind: TSKindId.ExportClause as const,
-									items: 'exportSpecifiers',
-									optional: false,
-									make: (...items: never[]) =>
-										(buildExportClause as unknown as (...items: never[]) => never)(...placeEach(items, place59)),
-									element: {
-										make: buildExportSpecifier,
-										wrapper: { kind: TSKindId.ExportSpecifier, content: 'name', place: place0 }
-									},
-									inner: TSKindId.ExportSpecifiers
-								},
-								(value: Admit<NonNullable<T.ExportStatementDefaultFromNamed.Config>['exportClause']>) =>
-									buildExportStatementDefaultFromNamed({ ...config, exportClause: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? buildExportClause()
-							: buildExportClause(
-									isNodeOfKind(v, TSKindId.ExportSpecifiers)
-										? (v as never)
-										: (buildExportSpecifiers as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place59) as never[])
-											)
-								))(wholeOr(args, [TSKindId.ExportSpecifiers]))
-				],
-				[TSKindId.ExportClause],
-				[TSKindId.ExportSpecifiers]
-			);
-		case 'source':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'source',
-							kind: TSKindId.StringDouble as const,
-							items: 'elements',
-							optional: true,
-							empty: () => buildStringDouble(),
-							make: buildStringDouble,
-							arrays: true,
-							alone: [TSKindId.StringDouble]
-						},
-						(value?: Admit<T.String>) => buildExportStatementDefaultFromNamed({ ...config, source: placeString(value) })
-					)
-				)
-			);
-	}
-	throw new Error(`export_statement_default_from_named has no $with.${setter}`);
-}
-const objectExportStatementDefaultFromNamed$exportClause$hops: readonly HoistHop[] = [
-	listElementsHop('exportSpecifiers', 'items')
-];
-export function objectExportStatementDefaultFromNamed$exportClause(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return hoistRead(objectSlot(this, '_export_clause'), objectExportStatementDefaultFromNamed$exportClause$hops, true);
-}
-export function objectExportStatementDefaultFromNamed$source(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_source');
-}
-export function objectExportStatementDefaultFromNamed$with$exportClause(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'exportClause', args);
-}
-export function objectExportStatementDefaultFromNamed$with$source(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'source', args);
-}
-
-export function buildExportStatementDefaultDeclarationDefault<
-	V extends Admit<
-		| Exclude<
-				T.Declaration,
-				| T.AmbientDeclaration
-				| T.EnumDeclaration
-				| T.ImportAlias
-				| T.InternalModule
-				| T.LexicalDeclaration
-				| T.Module
-				| T.TypeAliasDeclaration
-				| T.UsingDeclaration
-				| T.VariableDeclaration
-		  >
-		| T.ExportStatementDefaultDeclarationDefaultValue
-	>
->(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefault.Bound;
-export function buildExportStatementDefaultDeclarationDefault(
-	value: Admit<
-		| Exclude<
-				T.Declaration,
-				| T.AmbientDeclaration
-				| T.EnumDeclaration
-				| T.ImportAlias
-				| T.InternalModule
-				| T.LexicalDeclaration
-				| T.Module
-				| T.TypeAliasDeclaration
-				| T.UsingDeclaration
-				| T.VariableDeclaration
-		  >
-		| T.ExportStatementDefaultDeclarationDefaultValue
-	>
-): T.ExportStatementDefaultDeclarationDefault.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration_default', { content: _content });
-	const node = {
-		$type: TSKindId.ExportStatementDefaultDeclarationDefault as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectExportStatementDefaultDeclarationDefault$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildExportStatementDefaultDeclarationDefault$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectExportStatementDefaultDeclarationDefault$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultDeclarationDefault.Bound;
-}
-
-function buildExportStatementDefaultDeclarationDefault$with(
-	node: Held,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						| Exclude<
-								T.Declaration,
-								| T.AmbientDeclaration
-								| T.EnumDeclaration
-								| T.ImportAlias
-								| T.InternalModule
-								| T.LexicalDeclaration
-								| T.Module
-								| T.TypeAliasDeclaration
-								| T.UsingDeclaration
-								| T.VariableDeclaration
-						  >
-						| T.ExportStatementDefaultDeclarationDefaultValue
-					>
-				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefault(place78(value)))
-			);
-	}
-	throw new Error(`export_statement_default_declaration_default has no $with.${setter}`);
-}
-export function objectExportStatementDefaultDeclarationDefault$content(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectExportStatementDefaultDeclarationDefault$with$content(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildExportStatementDefaultDeclarationDefaultValue<V extends Admit<T.Expression>>(
-	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportStatementDefaultDeclarationDefaultValue, 'value'>>,
-	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
-): T.ExportStatementDefaultDeclarationDefaultValue.Bound;
-export function buildExportStatementDefaultDeclarationDefaultValue(
-	value: Admit<T.Expression>,
-	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
-): T.ExportStatementDefaultDeclarationDefaultValue.Bound {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>>(value);
-	const _automatic_semicolon = coerceKindEnumStorage<
-		NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>
-	>(options?.automaticSemicolon, [['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'export_statement_default_declaration_default_value', {
-			value: _value,
-			automaticSemicolon: _automatic_semicolon
-		});
-	const node = {
-		$type: TSKindId.ExportStatementDefaultDeclarationDefaultValue as const,
-		_value,
-		_automatic_semicolon,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		value: objectExportStatementDefaultDeclarationDefaultValue$value,
-		automaticSemicolon: objectExportStatementDefaultDeclarationDefaultValue$automaticSemicolon,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: value,
-		[OPTIONS]: options,
-		[WITH]: buildExportStatementDefaultDeclarationDefaultValue$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		value: objectExportStatementDefaultDeclarationDefaultValue$with$value,
-		automaticSemicolon: objectExportStatementDefaultDeclarationDefaultValue$with$automaticSemicolon,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Bound;
-}
-
-function buildExportStatementDefaultDeclarationDefaultValue$with(
-	node: Held,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
-	const handle = node[HANDLE];
-	const value = node[INPUT] as Admit<NonNullable<T.Expression>>;
-	const options = node[OPTIONS] as T.ExportStatementDefaultDeclarationDefaultValue.Options;
-	switch (setter) {
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultValue(value, options))
-			);
-		case 'automaticSemicolon':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () =>
-					buildExportStatementDefaultDeclarationDefaultValue(value, { ...options, automaticSemicolon: spelling })
-				)
-			);
-	}
-	throw new Error(`export_statement_default_declaration_default_value has no $with.${setter}`);
-}
-export function objectExportStatementDefaultDeclarationDefaultValue$value(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_value');
-}
-export function objectExportStatementDefaultDeclarationDefaultValue$automaticSemicolon(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return this._automatic_semicolon;
-}
-export function objectExportStatementDefaultDeclarationDefaultValue$with$value(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'value', args);
-}
-export function objectExportStatementDefaultDeclarationDefaultValue$with$automaticSemicolon(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'automaticSemicolon', args);
-}
-
 export function buildVariableDeclaratorPlain<
 	NameSlot extends T.VariableDeclaratorPlain.Config['name'],
 	TypeSlot extends T.VariableDeclaratorPlain.Config['type'],
@@ -26662,7 +26211,7 @@ function buildSetterParameters$with(node: Held, setter: string, args: readonly u
 	switch (setter) {
 		case 'parameter':
 			return applySetter(args, (value: Admit<T.SetterParameter>) =>
-				rebuilt(node, handle, () => _buildSetterParameters(place81(value), options))
+				rebuilt(node, handle, () => _buildSetterParameters(place78(value), options))
 			);
 		case 'trailingComma':
 			return applySetter(args, (spelling: TSKindId.Comma | null) =>
@@ -26798,7 +26347,7 @@ function buildSetterParameter$with(node: Held, setter: string, args: readonly un
 			);
 		case 'pattern':
 			return applySetter(args, (value: Admit<NonNullable<T.SetterParameter.Config>['pattern']>) =>
-				rebuilt(node, handle, () => buildSetterParameter({ ...config, pattern: place82(value) }))
+				rebuilt(node, handle, () => buildSetterParameter({ ...config, pattern: place79(value) }))
 			);
 		case 'type':
 			return hoistedWith(
@@ -27523,7 +27072,7 @@ function buildMethodDefinitionSetter$with(node: Held, setter: string, args: read
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place81(v)), TSKindId.SetterParameters)),
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place78(v)), TSKindId.SetterParameters)),
 				[TSKindId.SetterParameters],
 				[]
 			);
@@ -28175,7 +27724,7 @@ function buildMethodSignatureSetter$with(node: Held, setter: string, args: reado
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place81(v)), TSKindId.SetterParameters)),
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place78(v)), TSKindId.SetterParameters)),
 				[TSKindId.SetterParameters],
 				[]
 			);
@@ -28990,7 +28539,7 @@ function buildAbstractMethodSignatureSetter$with(node: Held, setter: string, arg
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place81(v)), TSKindId.SetterParameters)),
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place78(v)), TSKindId.SetterParameters)),
 				[TSKindId.SetterParameters],
 				[]
 			);
@@ -29917,10 +29466,10 @@ function buildObjectProperties$with(node: Held, setter: string, args: readonly u
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
-									buildObjectProperties(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place85)),
+									buildObjectProperties(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place82)),
 									vs[0] as object
 								)
-							: buildObjectProperties(options, ...placeEach(restItems(vs), place85))
+							: buildObjectProperties(options, ...placeEach(restItems(vs), place82))
 					)
 			);
 		case 'delimiter':
@@ -30070,11 +29619,11 @@ function buildObjectPatternProperties$with(node: Held, setter: string, args: rea
 							? withOptions(
 									buildObjectPatternProperties(
 										options,
-										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place86)
+										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place83)
 									),
 									vs[0] as object
 								)
-							: buildObjectPatternProperties(options, ...placeEach(restItems(vs), place86))
+							: buildObjectPatternProperties(options, ...placeEach(restItems(vs), place83))
 					)
 			);
 		case 'delimiter':
@@ -30092,6 +29641,1040 @@ export function objectObjectPatternProperties$with$items(this: WithMembers, ...a
 }
 export function objectObjectPatternProperties$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'delimiter', args);
+}
+
+export function buildExportDeclarationNamed<ExportClauseSlot extends T.ExportDeclarationNamed.Config['exportClause']>(
+	config?: RefusingConfig<Partial<T.ExportDeclarationNamed.Config>, { exportClause: ExportClauseSlot }>,
+	options?: T.ExportDeclarationNamed.Options
+): T.ExportDeclarationNamed.Bound;
+export function buildExportDeclarationNamed(
+	config: Partial<T.ExportDeclarationNamed.Config> = {},
+	options?: T.ExportDeclarationNamed.Options
+): T.ExportDeclarationNamed.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamed, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export_clause = orDefault(
+		wrapHoisted(
+			config.exportClause,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildExportClause()
+					: buildExportClause(
+							isNodeOfKind(v, TSKindId.ExportSpecifiers)
+								? (v as never)
+								: (buildExportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.ExportClause
+		),
+		() => buildExportClause()
+	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportDeclarationNamed['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'export_declaration_named', {
+			typeOnly: _type_only,
+			exportClause: _export_clause,
+			terminator: _terminator
+		});
+	const node = {
+		$type: TSKindId.ExportDeclarationNamed as const,
+		_type_only,
+		_export_clause,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		typeOnly: objectExportDeclarationNamed$typeOnly,
+		exportClause: objectExportDeclarationNamed$exportClause,
+		terminator: objectExportDeclarationNamed$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildExportDeclarationNamed$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeOnly: objectExportDeclarationNamed$with$typeOnly,
+		exportClause: objectExportDeclarationNamed$with$exportClause,
+		terminator: objectExportDeclarationNamed$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportDeclarationNamed.Bound;
+}
+
+function buildExportDeclarationNamed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExportDeclarationNamed.Config;
+	const options = node[OPTIONS] as T.ExportDeclarationNamed.Options;
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExportDeclarationNamed.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildExportDeclarationNamed({ ...config, typeOnly: value }, options))
+			);
+		case 'exportClause':
+			return hoistedWith(
+				node,
+				'exportClause',
+				'_export_clause',
+				'exportSpecifiers',
+				false,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'exportClause',
+									kind: TSKindId.ExportClause as const,
+									items: 'exportSpecifiers',
+									optional: false,
+									make: (...items: never[]) =>
+										(buildExportClause as unknown as (...items: never[]) => never)(...placeEach(items, place59)),
+									element: {
+										make: buildExportSpecifier,
+										wrapper: { kind: TSKindId.ExportSpecifier, content: 'name', place: place0 }
+									},
+									inner: TSKindId.ExportSpecifiers
+								},
+								(value: Admit<NonNullable<T.ExportDeclarationNamed.Config>['exportClause']>) =>
+									buildExportDeclarationNamed({ ...config, exportClause: value }, options)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? buildExportClause()
+							: buildExportClause(
+									isNodeOfKind(v, TSKindId.ExportSpecifiers)
+										? (v as never)
+										: (buildExportSpecifiers as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place59) as never[])
+											)
+								))(wholeOr(args, [TSKindId.ExportSpecifiers]))
+				],
+				[TSKindId.ExportClause],
+				[TSKindId.ExportSpecifiers]
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildExportDeclarationNamed(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`export_declaration_named has no $with.${setter}`);
+}
+export function objectExportDeclarationNamed$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
+}
+const objectExportDeclarationNamed$exportClause$hops: readonly HoistHop[] = [
+	listElementsHop('exportSpecifiers', 'items')
+];
+export function objectExportDeclarationNamed$exportClause(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_export_clause'), objectExportDeclarationNamed$exportClause$hops, true);
+}
+export function objectExportDeclarationNamed$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectExportDeclarationNamed$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
+}
+export function objectExportDeclarationNamed$with$exportClause(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exportClause', args);
+}
+export function objectExportDeclarationNamed$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildExportDeclarationFrom<
+	ExportClauseSlot extends T.ExportDeclarationFrom.Config['exportClause'],
+	SourceSlot extends T.ExportDeclarationFrom.Config['source']
+>(
+	config: RefusingConfig<T.ExportDeclarationFrom.Config, { exportClause: ExportClauseSlot; source: SourceSlot }>,
+	options?: T.ExportDeclarationFrom.Options
+): T.ExportDeclarationFrom.Bound;
+export function buildExportDeclarationFrom(
+	config: T.ExportDeclarationFrom.Config,
+	options?: T.ExportDeclarationFrom.Options
+): T.ExportDeclarationFrom.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportDeclarationFrom, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export_clause = orDefault(
+		wrapHoisted(
+			config.exportClause,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildReexportClause()
+					: buildReexportClause(
+							isNodeOfKind(v, TSKindId.ReexportSpecifiers)
+								? (v as never)
+								: (buildReexportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.ReexportClause
+		),
+		() => buildReexportClause()
+	);
+	const _source = config.source;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportDeclarationFrom['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'export_declaration_from', {
+			typeOnly: _type_only,
+			exportClause: _export_clause,
+			source: _source,
+			terminator: _terminator
+		});
+	const node = {
+		$type: TSKindId.ExportDeclarationFrom as const,
+		_type_only,
+		_export_clause,
+		_source,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		typeOnly: objectExportDeclarationFrom$typeOnly,
+		exportClause: objectExportDeclarationFrom$exportClause,
+		source: objectExportDeclarationFrom$source,
+		terminator: objectExportDeclarationFrom$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildExportDeclarationFrom$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeOnly: objectExportDeclarationFrom$with$typeOnly,
+		exportClause: objectExportDeclarationFrom$with$exportClause,
+		source: objectExportDeclarationFrom$with$source,
+		terminator: objectExportDeclarationFrom$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportDeclarationFrom.Bound;
+}
+
+function buildExportDeclarationFrom$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExportDeclarationFrom.Config;
+	const options = node[OPTIONS] as T.ExportDeclarationFrom.Options;
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExportDeclarationFrom.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildExportDeclarationFrom({ ...config, typeOnly: value }, options))
+			);
+		case 'exportClause':
+			return hoistedWith(
+				node,
+				'exportClause',
+				'_export_clause',
+				'specifiers',
+				false,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'exportClause',
+									kind: TSKindId.ReexportClause as const,
+									items: 'specifiers',
+									optional: false,
+									make: (...items: never[]) =>
+										(buildReexportClause as unknown as (...items: never[]) => never)(...placeEach(items, place65)),
+									element: {
+										make: buildReexportSpecifier,
+										wrapper: { kind: TSKindId.ReexportSpecifier, content: 'name', place: place0 }
+									},
+									inner: TSKindId.ReexportSpecifiers
+								},
+								(value: Admit<NonNullable<T.ExportDeclarationFrom.Config>['exportClause']>) =>
+									buildExportDeclarationFrom({ ...config, exportClause: value }, options)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? buildReexportClause()
+							: buildReexportClause(
+									isNodeOfKind(v, TSKindId.ReexportSpecifiers)
+										? (v as never)
+										: (buildReexportSpecifiers as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place65) as never[])
+											)
+								))(wholeOr(args, [TSKindId.ReexportSpecifiers]))
+				],
+				[TSKindId.ReexportClause],
+				[TSKindId.ReexportSpecifiers]
+			);
+		case 'source':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true,
+							alone: [TSKindId.StringDouble]
+						},
+						(value: Admit<T.String>) => buildExportDeclarationFrom({ ...config, source: placeString(value) }, options)
+					)
+				)
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildExportDeclarationFrom(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`export_declaration_from has no $with.${setter}`);
+}
+export function objectExportDeclarationFrom$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
+}
+const objectExportDeclarationFrom$exportClause$hops: readonly HoistHop[] = [listElementsHop('specifiers', 'items')];
+export function objectExportDeclarationFrom$exportClause(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_export_clause'), objectExportDeclarationFrom$exportClause$hops, true);
+}
+export function objectExportDeclarationFrom$source(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_source');
+}
+export function objectExportDeclarationFrom$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectExportDeclarationFrom$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
+}
+export function objectExportDeclarationFrom$with$exportClause(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exportClause', args);
+}
+export function objectExportDeclarationFrom$with$source(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'source', args);
+}
+export function objectExportDeclarationFrom$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildExportDeclarationNamespace<
+	ExportClauseSlot extends T.ExportDeclarationNamespace.Config['exportClause'],
+	SourceSlot extends T.ExportDeclarationNamespace.Config['source']
+>(
+	config: RefusingConfig<T.ExportDeclarationNamespace.Config, { exportClause: ExportClauseSlot; source: SourceSlot }>,
+	options?: T.ExportDeclarationNamespace.Options
+): T.ExportDeclarationNamespace.Bound;
+export function buildExportDeclarationNamespace(
+	config: T.ExportDeclarationNamespace.Config,
+	options?: T.ExportDeclarationNamespace.Options
+): T.ExportDeclarationNamespace.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export_clause = config.exportClause;
+	const _source = config.source;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportDeclarationNamespace['_terminator']>>(
+		options?.terminator,
+		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'export_declaration_namespace', {
+			typeOnly: _type_only,
+			exportClause: _export_clause,
+			source: _source,
+			terminator: _terminator
+		});
+	const node = {
+		$type: TSKindId.ExportDeclarationNamespace as const,
+		_type_only,
+		_export_clause,
+		_source,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		typeOnly: objectExportDeclarationNamespace$typeOnly,
+		exportClause: objectExportDeclarationNamespace$exportClause,
+		source: objectExportDeclarationNamespace$source,
+		terminator: objectExportDeclarationNamespace$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildExportDeclarationNamespace$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeOnly: objectExportDeclarationNamespace$with$typeOnly,
+		exportClause: objectExportDeclarationNamespace$with$exportClause,
+		source: objectExportDeclarationNamespace$with$source,
+		terminator: objectExportDeclarationNamespace$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportDeclarationNamespace.Bound;
+}
+
+function buildExportDeclarationNamespace$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExportDeclarationNamespace.Config;
+	const options = node[OPTIONS] as T.ExportDeclarationNamespace.Options;
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExportDeclarationNamespace.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildExportDeclarationNamespace({ ...config, typeOnly: value }, options))
+			);
+		case 'exportClause':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'exportClause',
+							kind: TSKindId.NamespaceExport as const,
+							items: 'moduleExportName',
+							optional: false,
+							make: (...items: never[]) =>
+								buildNamespaceExport((buildStringDouble as unknown as (...items: never[]) => never)(...items)),
+							arrays: true,
+							alone: [TSKindId.StringDouble]
+						},
+						(value: Admit<T.NamespaceExport>) =>
+							buildExportDeclarationNamespace({ ...config, exportClause: place86(value) }, options)
+					)
+				)
+			);
+		case 'source':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true,
+							alone: [TSKindId.StringDouble]
+						},
+						(value: Admit<T.String>) =>
+							buildExportDeclarationNamespace({ ...config, source: placeString(value) }, options)
+					)
+				)
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildExportDeclarationNamespace(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`export_declaration_namespace has no $with.${setter}`);
+}
+export function objectExportDeclarationNamespace$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
+}
+export function objectExportDeclarationNamespace$exportClause(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_export_clause');
+}
+export function objectExportDeclarationNamespace$source(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_source');
+}
+export function objectExportDeclarationNamespace$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectExportDeclarationNamespace$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
+}
+export function objectExportDeclarationNamespace$with$exportClause(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exportClause', args);
+}
+export function objectExportDeclarationNamespace$with$source(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'source', args);
+}
+export function objectExportDeclarationNamespace$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildExportDeclarationAll<SourceSlot extends T.ExportDeclarationAll.Config['source']>(
+	config: RefusingConfig<T.ExportDeclarationAll.Config, { source: SourceSlot }>,
+	options?: T.ExportDeclarationAll.Options
+): T.ExportDeclarationAll.Bound;
+export function buildExportDeclarationAll(
+	config: T.ExportDeclarationAll.Config,
+	options?: T.ExportDeclarationAll.Options
+): T.ExportDeclarationAll.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportDeclarationAll, [config]);
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _source = config.source;
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportDeclarationAll['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'export_declaration_all', { typeOnly: _type_only, source: _source, terminator: _terminator });
+	const node = {
+		$type: TSKindId.ExportDeclarationAll as const,
+		_type_only,
+		_source,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		typeOnly: objectExportDeclarationAll$typeOnly,
+		source: objectExportDeclarationAll$source,
+		terminator: objectExportDeclarationAll$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildExportDeclarationAll$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		typeOnly: objectExportDeclarationAll$with$typeOnly,
+		source: objectExportDeclarationAll$with$source,
+		terminator: objectExportDeclarationAll$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportDeclarationAll.Bound;
+}
+
+function buildExportDeclarationAll$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExportDeclarationAll.Config;
+	const options = node[OPTIONS] as T.ExportDeclarationAll.Options;
+	switch (setter) {
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExportDeclarationAll.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildExportDeclarationAll({ ...config, typeOnly: value }, options))
+			);
+		case 'source':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'source',
+							kind: TSKindId.StringDouble as const,
+							items: 'elements',
+							optional: false,
+							make: buildStringDouble,
+							arrays: true,
+							alone: [TSKindId.StringDouble]
+						},
+						(value: Admit<T.String>) => buildExportDeclarationAll({ ...config, source: placeString(value) }, options)
+					)
+				)
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildExportDeclarationAll(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`export_declaration_all has no $with.${setter}`);
+}
+export function objectExportDeclarationAll$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
+}
+export function objectExportDeclarationAll$source(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_source');
+}
+export function objectExportDeclarationAll$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectExportDeclarationAll$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
+}
+export function objectExportDeclarationAll$with$source(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'source', args);
+}
+export function objectExportDeclarationAll$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildExportAssignmentDefault<
+	AttributesSlot extends T.ExportAssignmentDefault.Config['attributes'],
+	ValueSlot extends T.ExportAssignmentDefault.Config['value']
+>(
+	config: RefusingConfig<
+		T.ExportAssignmentDefault.Config,
+		{ attributes: AttributesSlot; value: ValueSlot },
+		T.ExportAssignmentDefault
+	>,
+	options?: T.ExportAssignmentDefault.Options
+): T.ExportAssignmentDefault.Bound;
+export function buildExportAssignmentDefault(
+	config: T.ExportAssignmentDefault.Config,
+	options?: T.ExportAssignmentDefault.Options
+): T.ExportAssignmentDefault.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportAssignmentDefault, [config]);
+	const _attributes = listStorage<NonNullable<T.ExportAssignmentDefault['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _value = kindIdStorage<NonNullable<T.ExportAssignmentDefault['_value']>>(config.value);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportAssignmentDefault['_terminator']>>(
+		options?.terminator,
+		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
+	);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'export_assignment_default', {
+			attributes: _attributes,
+			value: _value,
+			terminator: _terminator
+		});
+	const node = {
+		$type: TSKindId.ExportAssignmentDefault as const,
+		_attributes,
+		_value,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		attributes: objectExportAssignmentDefault$attributes,
+		value: objectExportAssignmentDefault$value,
+		terminator: objectExportAssignmentDefault$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildExportAssignmentDefault$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		attributes: objectExportAssignmentDefault$with$attributes,
+		value: objectExportAssignmentDefault$with$value,
+		terminator: objectExportAssignmentDefault$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportAssignmentDefault.Bound;
+}
+
+function buildExportAssignmentDefault$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExportAssignmentDefault.Config;
+	const options = node[OPTIONS] as T.ExportAssignmentDefault.Options;
+	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.ExportAssignmentDefault.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildExportAssignmentDefault({ ...config, attributes: restItems(values) }, options)
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
+				[TSKindId.Decorator],
+				[]
+			);
+		case 'value':
+			return applySetter(args, (value: Admit<NonNullable<T.ExportAssignmentDefault.Config>['value']>) =>
+				rebuilt(node, handle, () => buildExportAssignmentDefault({ ...config, value: value }, options))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildExportAssignmentDefault(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`export_assignment_default has no $with.${setter}`);
+}
+const objectExportAssignmentDefault$attributes$hops: readonly HoistHop[] = [
+	objectHop('expression', '_expression', false)
+];
+export function objectExportAssignmentDefault$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectExportAssignmentDefault$attributes$hops, true);
+}
+export function objectExportAssignmentDefault$value(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_value');
+}
+export function objectExportAssignmentDefault$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectExportAssignmentDefault$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
+}
+export function objectExportAssignmentDefault$with$value(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'value', args);
+}
+export function objectExportAssignmentDefault$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildExportAssignmentEquals<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ExportAssignmentEquals, 'value'>>,
+	options?: T.ExportAssignmentEquals.Options
+): T.ExportAssignmentEquals.Bound;
+export function buildExportAssignmentEquals(
+	value: Admit<T.Expression>,
+	options?: T.ExportAssignmentEquals.Options
+): T.ExportAssignmentEquals.Bound {
+	const _value = kindIdStorage<NonNullable<T.ExportAssignmentEquals['_value']>>(value);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportAssignmentEquals['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'export_assignment_equals', { value: _value, terminator: _terminator });
+	const node = {
+		$type: TSKindId.ExportAssignmentEquals as const,
+		_value,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		value: objectExportAssignmentEquals$value,
+		terminator: objectExportAssignmentEquals$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: value,
+		[OPTIONS]: options,
+		[WITH]: buildExportAssignmentEquals$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		value: objectExportAssignmentEquals$with$value,
+		terminator: objectExportAssignmentEquals$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportAssignmentEquals.Bound;
+}
+
+function buildExportAssignmentEquals$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const value = node[INPUT] as Admit<NonNullable<T.Expression>>;
+	const options = node[OPTIONS] as T.ExportAssignmentEquals.Options;
+	switch (setter) {
+		case 'value':
+			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+				rebuilt(node, handle, () => buildExportAssignmentEquals(value, options))
+			);
+		case 'terminator':
+			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
+				rebuilt(node, handle, () => buildExportAssignmentEquals(value, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`export_assignment_equals has no $with.${setter}`);
+}
+export function objectExportAssignmentEquals$value(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_value');
+}
+export function objectExportAssignmentEquals$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectExportAssignmentEquals$with$value(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'value', args);
+}
+export function objectExportAssignmentEquals$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
+export function buildExportedDeclarationPlain<
+	AttributesSlot extends T.ExportedDeclarationPlain.Config['attributes'],
+	DeclarationSlot extends T.ExportedDeclarationPlain.Config['declaration']
+>(
+	config: RefusingConfig<
+		T.ExportedDeclarationPlain.Config,
+		{ attributes: AttributesSlot; declaration: DeclarationSlot }
+	>
+): T.ExportedDeclarationPlain.Bound;
+export function buildExportedDeclarationPlain(
+	config: T.ExportedDeclarationPlain.Config
+): T.ExportedDeclarationPlain.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportedDeclarationPlain, [config]);
+	const _attributes = listStorage<NonNullable<T.ExportedDeclarationPlain['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _declaration = config.declaration;
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'exported_declaration_plain', { attributes: _attributes, declaration: _declaration });
+	const node = {
+		$type: TSKindId.ExportedDeclarationPlain as const,
+		_attributes,
+		_declaration,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		attributes: objectExportedDeclarationPlain$attributes,
+		declaration: objectExportedDeclarationPlain$declaration,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildExportedDeclarationPlain$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		attributes: objectExportedDeclarationPlain$with$attributes,
+		declaration: objectExportedDeclarationPlain$with$declaration,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportedDeclarationPlain.Bound;
+}
+
+function buildExportedDeclarationPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExportedDeclarationPlain.Config;
+	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.ExportedDeclarationPlain.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () => buildExportedDeclarationPlain({ ...config, attributes: restItems(values) }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
+				[TSKindId.Decorator],
+				[]
+			);
+		case 'declaration':
+			return applySetter(args, (value: Admit<Exclude<T.Declaration, T.UsingDeclaration>>) =>
+				rebuilt(node, handle, () => buildExportedDeclarationPlain({ ...config, declaration: place87(value) }))
+			);
+	}
+	throw new Error(`exported_declaration_plain has no $with.${setter}`);
+}
+const objectExportedDeclarationPlain$attributes$hops: readonly HoistHop[] = [
+	objectHop('expression', '_expression', false)
+];
+export function objectExportedDeclarationPlain$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectExportedDeclarationPlain$attributes$hops, true);
+}
+export function objectExportedDeclarationPlain$declaration(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_declaration');
+}
+export function objectExportedDeclarationPlain$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
+}
+export function objectExportedDeclarationPlain$with$declaration(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'declaration', args);
+}
+
+export function buildExportedDeclarationDefault<
+	AttributesSlot extends T.ExportedDeclarationDefault.Config['attributes'],
+	DeclarationSlot extends T.ExportedDeclarationDefault.Config['declaration']
+>(
+	config: RefusingConfig<
+		T.ExportedDeclarationDefault.Config,
+		{ attributes: AttributesSlot; declaration: DeclarationSlot }
+	>
+): T.ExportedDeclarationDefault.Bound;
+export function buildExportedDeclarationDefault(
+	config: T.ExportedDeclarationDefault.Config
+): T.ExportedDeclarationDefault.Bound {
+	currentHandle()?.admit?.(TSKindId.ExportedDeclarationDefault, [config]);
+	const _attributes = listStorage<NonNullable<T.ExportedDeclarationDefault['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _declaration = config.declaration;
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'exported_declaration_default', { attributes: _attributes, declaration: _declaration });
+	const node = {
+		$type: TSKindId.ExportedDeclarationDefault as const,
+		_attributes,
+		_declaration,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		attributes: objectExportedDeclarationDefault$attributes,
+		declaration: objectExportedDeclarationDefault$declaration,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildExportedDeclarationDefault$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		attributes: objectExportedDeclarationDefault$with$attributes,
+		declaration: objectExportedDeclarationDefault$with$declaration,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExportedDeclarationDefault.Bound;
+}
+
+function buildExportedDeclarationDefault$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExportedDeclarationDefault.Config;
+	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.ExportedDeclarationDefault.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () => buildExportedDeclarationDefault({ ...config, attributes: restItems(values) }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
+				[TSKindId.Decorator],
+				[]
+			);
+		case 'declaration':
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						Exclude<
+							T.Declaration,
+							| T.AmbientDeclaration
+							| T.EnumDeclaration
+							| T.ImportAlias
+							| T.InternalModule
+							| T.LexicalDeclaration
+							| T.Module
+							| T.TypeAliasDeclaration
+							| T.UsingDeclaration
+							| T.VariableDeclaration
+						>
+					>
+				) => rebuilt(node, handle, () => buildExportedDeclarationDefault({ ...config, declaration: value }))
+			);
+	}
+	throw new Error(`exported_declaration_default has no $with.${setter}`);
+}
+const objectExportedDeclarationDefault$attributes$hops: readonly HoistHop[] = [
+	objectHop('expression', '_expression', false)
+];
+export function objectExportedDeclarationDefault$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlots(this, '_attributes'), objectExportedDeclarationDefault$attributes$hops, true);
+}
+export function objectExportedDeclarationDefault$declaration(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_declaration');
+}
+export function objectExportedDeclarationDefault$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
+}
+export function objectExportedDeclarationDefault$with$declaration(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'declaration', args);
 }
 
 export function buildHtmlComment(text: string): LeafLiteral<T.HtmlComment.Bound['$type']> {
@@ -30492,7 +31075,7 @@ function buildFormalParametersElementsReceiver$with(node: Held, setter: string, 
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver({
 								...config,
-								formalParametersElementsReceiverGroup: place87(value)
+								formalParametersElementsReceiverGroup: place88(value)
 							})
 					)
 				)
@@ -30958,7 +31541,7 @@ function buildInterfaceBody$with(node: Held, setter: string, args: readonly unkn
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place67))
+										(buildObjectTypeContent as unknown as (...items: never[]) => never)(...placeEach(items, place69))
 								},
 								(value?: Admit<NonNullable<T.ObjectTypeContent>>) => _buildInterfaceBody(value)
 							)
@@ -30970,7 +31553,7 @@ function buildInterfaceBody$with(node: Held, setter: string, args: readonly unkn
 						v.length === 0
 							? undefined
 							: (buildObjectTypeContent as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place67) as never[])
+									...(placeEach(v, place69) as never[])
 								))(args)
 				],
 				[TSKindId.ObjectTypeContent],
@@ -31125,7 +31708,7 @@ function buildOrTypeExpression$with(node: Held, setter: string, args: readonly u
 											options.delimiter === Delimiter.None
 											? { ...options, delimiter: undefined }
 											: options,
-										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place80)
+										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place77)
 									),
 									vs[0] as object
 								)
@@ -31133,7 +31716,7 @@ function buildOrTypeExpression$with(node: Held, setter: string, args: readonly u
 									restItems(vs).length === 1 && options.delimiter === Delimiter.None
 										? { ...options, delimiter: undefined }
 										: options,
-									...placeEach(restItems(vs), place80)
+									...placeEach(restItems(vs), place77)
 								)
 					)
 			);
@@ -31469,6 +32052,9 @@ export type FluentKindMap = {
 	global_module_declaration: T.GlobalModuleDeclaration.Bound;
 	module_block: T.ModuleBlock.Bound;
 	import_attribute_elements: T.ImportAttributeElements.Bound;
+	reexport_specifier: T.ReexportSpecifier.Bound;
+	reexport_specifiers: T.ReexportSpecifiers.Bound;
+	reexport_clause: T.ReexportClause.Bound;
 	import_type_attributes: T.ImportTypeAttributes.Bound;
 	import_type: T.ImportType.Bound;
 	mapped_type_type_parameter: T.MappedTypeTypeParameter.Bound;
@@ -31506,7 +32092,6 @@ export type FluentKindMap = {
 	optional_chain_marker: T.OptionalChainMarker;
 	import_specifier_name: T.ImportSpecifierName.Bound;
 	import_specifier_renamed: T.ImportSpecifierRenamed.Bound;
-	export_statement_assignment: T.ExportStatementAssignment.Bound;
 	export_statement_namespace_export: T.ExportStatementNamespaceExport.Bound;
 	call_expression_call: T.CallExpressionCall.Bound;
 	call_expression_template_call: T.CallExpressionTemplateCall.Bound;
@@ -31518,13 +32103,6 @@ export type FluentKindMap = {
 	arrow_function_parameter: T.ArrowFunctionParameter.Bound;
 	class_heritage_extends_clause: T.ClassHeritageExtendsClause.Bound;
 	import_clause_default_import: T.ImportClauseDefaultImport.Bound;
-	export_statement_default_from: T.ExportStatementDefaultFrom.Bound;
-	export_statement_default_declaration: T.ExportStatementDefaultDeclaration.Bound;
-	export_statement_default_from_all: T.ExportStatementDefaultFromAll.Bound;
-	export_statement_default_from_namespace: T.ExportStatementDefaultFromNamespace.Bound;
-	export_statement_default_from_named: T.ExportStatementDefaultFromNamed.Bound;
-	export_statement_default_declaration_default: T.ExportStatementDefaultDeclarationDefault.Bound;
-	export_statement_default_declaration_default_value: T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 	variable_declarator_plain: T.VariableDeclaratorPlain.Bound;
 	variable_declarator_definite: T.VariableDeclaratorDefinite.Bound;
 	meta_property_new_target: T.MetaPropertyNewTarget;
@@ -31553,6 +32131,14 @@ export type FluentKindMap = {
 	public_field_definition_accessor_definite: T.PublicFieldDefinitionAccessorDefinite.Bound;
 	object_properties: T.ObjectProperties.Bound;
 	object_pattern_properties: T.ObjectPatternProperties.Bound;
+	export_declaration_named: T.ExportDeclarationNamed.Bound;
+	export_declaration_from: T.ExportDeclarationFrom.Bound;
+	export_declaration_namespace: T.ExportDeclarationNamespace.Bound;
+	export_declaration_all: T.ExportDeclarationAll.Bound;
+	export_assignment_default: T.ExportAssignmentDefault.Bound;
+	export_assignment_equals: T.ExportAssignmentEquals.Bound;
+	exported_declaration_plain: T.ExportedDeclarationPlain.Bound;
+	exported_declaration_default: T.ExportedDeclarationDefault.Bound;
 	html_comment: T.HtmlComment;
 	jsx_text: T.JsxText;
 	_template_chars: T.TemplateChars;
@@ -31744,6 +32330,9 @@ export const _factoryMap = {
 	global_module_declaration: buildGlobalModuleDeclaration,
 	module_block: buildModuleBlock,
 	import_attribute_elements: buildImportAttributeElements,
+	reexport_specifier: buildReexportSpecifier,
+	reexport_specifiers: buildReexportSpecifiers,
+	reexport_clause: buildReexportClause,
 	import_type_attributes: buildImportTypeAttributes,
 	import_type: buildImportType,
 	mapped_type_type_parameter: buildMappedTypeTypeParameter,
@@ -31781,7 +32370,6 @@ export const _factoryMap = {
 	optional_chain_marker: buildOptionalChainMarker,
 	import_specifier_name: buildImportSpecifierName,
 	import_specifier_renamed: buildImportSpecifierRenamed,
-	export_statement_assignment: buildExportStatementAssignment,
 	export_statement_namespace_export: buildExportStatementNamespaceExport,
 	call_expression_call: buildCallExpressionCall,
 	call_expression_template_call: buildCallExpressionTemplateCall,
@@ -31793,13 +32381,6 @@ export const _factoryMap = {
 	arrow_function_parameter: buildArrowFunctionParameter,
 	class_heritage_extends_clause: buildClassHeritageExtendsClause,
 	import_clause_default_import: buildImportClauseDefaultImport,
-	export_statement_default_from: buildExportStatementDefaultFrom,
-	export_statement_default_declaration: buildExportStatementDefaultDeclaration,
-	export_statement_default_from_all: buildExportStatementDefaultFromAll,
-	export_statement_default_from_namespace: buildExportStatementDefaultFromNamespace,
-	export_statement_default_from_named: buildExportStatementDefaultFromNamed,
-	export_statement_default_declaration_default: buildExportStatementDefaultDeclarationDefault,
-	export_statement_default_declaration_default_value: buildExportStatementDefaultDeclarationDefaultValue,
 	variable_declarator_plain: buildVariableDeclaratorPlain,
 	variable_declarator_definite: buildVariableDeclaratorDefinite,
 	meta_property_new_target: buildMetaPropertyNewTarget,
@@ -31828,6 +32409,14 @@ export const _factoryMap = {
 	public_field_definition_accessor_definite: buildPublicFieldDefinitionAccessorDefinite,
 	object_properties: buildObjectProperties,
 	object_pattern_properties: buildObjectPatternProperties,
+	export_declaration_named: buildExportDeclarationNamed,
+	export_declaration_from: buildExportDeclarationFrom,
+	export_declaration_namespace: buildExportDeclarationNamespace,
+	export_declaration_all: buildExportDeclarationAll,
+	export_assignment_default: buildExportAssignmentDefault,
+	export_assignment_equals: buildExportAssignmentEquals,
+	exported_declaration_plain: buildExportedDeclarationPlain,
+	exported_declaration_default: buildExportedDeclarationDefault,
 	html_comment: buildHtmlComment,
 	jsx_text: buildJsxText,
 	_template_chars: buildTemplateChars,

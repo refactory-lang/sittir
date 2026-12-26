@@ -883,6 +883,7 @@ export interface JavaFeatures
 		Records,
 		ResourceStatements,
 		SingleInheritance,
+		Specialization,
 		StaticImports,
 		StaticTypes,
 		StringInterpolation,

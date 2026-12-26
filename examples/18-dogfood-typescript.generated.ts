@@ -15,8 +15,8 @@ export function rebuildFormatGenerated() {
 				source: ts.build.stringSingle(ts.build.unescapedSingleStringFragment('@sittir/types'))
 			}),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: ts.build.identifier('applyFormat'),
 							parameters: ts.build.formalParameters(
@@ -341,8 +341,8 @@ export function rebuildFormatGenerated() {
 					)
 				),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: ts.build.identifier('rebaseTrivia'),
 							parameters: ts.build.formalParameters(

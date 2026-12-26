@@ -52,7 +52,7 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 	});
 
 	it('builds text the slot admits', () => {
-		expect(ts.build.exportSpecifier({ name: 'class', alias: 'enum' }).$render!()).toBe('class as enum');
+		expect(ts.build.exportSpecifier({ local: 'class', name: 'enum' }).$render!()).toBe('class as enum');
 		expect(ts.build.exportSpecifiers('a', 'class').$render!()).toBe('a, class');
 		expect(ts.build.memberExpression({ object: 'a', operator: '.', property: 'class' } as never).$render!()).toBe('a.class');
 		expect(ts.build.qualifiedIdentifier({ qualifier: 'a', name: 'for' } as never).$render!()).toBe('a.for');
