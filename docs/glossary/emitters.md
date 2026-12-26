@@ -7579,7 +7579,10 @@ With a separator, the verdict is derivable when neither the separator's first no
 ### `packages/codegen/src/emitters/templates.ts::armSlotKinds`
 
 The kinds a choice arm admits into the slot it carries: the names of its
-symbol members, a supertype standing for its members. `undefined` when the
+symbol members, a supertype standing for its members. A fixed token beside
+them (`isFixedToken`) is the arm's text and admits none, while an arm with
+nothing but that token, whatever seams are around it, admits the token's kind
+(typescript's `empty_statement` as a `for` condition). `undefined` when the
 arm carries no symbol or more than one, since a literal cannot be gated on
 two slots at once.
 

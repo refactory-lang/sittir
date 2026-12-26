@@ -3653,6 +3653,10 @@ non-token body.
 		   runtime, transparent single-child wrapper like TOKEN. */
 ```
 
+### `packages/codegen/src/dsl/rule-patterns.ts::isFixedToken`
+
+Whether a render rule is one fixed token, whose text the template writes and no slot holds: a string, or a reference to a token's kind that `flatten.ts::stampTerminality` stamped as not a slot. A field around a literal gives the second form, since link refers to the token by its kind, so a reader that looks for strings alone misses every fielded token.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::collectFixedLiteral`
 
 ```text
