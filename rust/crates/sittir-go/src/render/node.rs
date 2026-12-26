@@ -9825,7 +9825,7 @@ fn prepare_function_declaration<N: FunctionDeclarationPrepare + ?Sized>(node: &m
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::METHOD_DECLARATION, layout = [kind::FUNC_KEYWORD], words = 7, order = [receiver, name, parameters, results, body], edges =([token(kind::FUNC_KEYWORD)], [slot(body), slot(results), slot(parameters)]), fields = MethodDeclarationFields, prepare = MethodDeclarationPrepare, view = MethodDeclarationNodeRecord, prepare_fn = prepare_method_declaration)]
+#[node(kind = kind::METHOD_DECLARATION, layout = [kind::FUNC_KEYWORD], words = 8, order = [receiver, name, type_parameters, parameters, results, body], edges =([token(kind::FUNC_KEYWORD)], [slot(body), slot(results), slot(parameters)]), fields = MethodDeclarationFields, prepare = MethodDeclarationPrepare, view = MethodDeclarationNodeRecord, prepare_fn = prepare_method_declaration)]
 pub struct MethodDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -9838,14 +9838,17 @@ pub struct MethodDeclarationNode {
     #[wire(key = "_name")]
     #[slot(field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
+    #[wire(key = "_type_parameters")]
+    #[slot(field = field::TYPE_PARAMETERS, word = 4)]
+    pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 4)]
+    #[slot(field = field::PARAMETERS, word = 5)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_results")]
-    #[slot(field = field::RESULTS, word = 5)]
+    #[slot(field = field::RESULTS, word = 6)]
     pub results: Option<::sittir_core::SlotValue<FunctionDeclarationResultsNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 6)]
+    #[slot(field = field::BODY, word = 7)]
     pub body: Option<::sittir_core::SlotValue<BlockNode>>,
 }
 
@@ -9914,6 +9917,7 @@ fn prepare_method_declaration<N: MethodDeclarationPrepare + ?Sized>(node: &mut N
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(158), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.receiver, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.results, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
@@ -22033,7 +22037,7 @@ fn prepare_rune_literal_escaped_unicode_wide<N: RuneLiteralEscapedUnicodeWidePre
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::RUNE_LITERAL_ESCAPED_SIMPLE, interior = "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|'|\")'$", words = 4, fields = RuneLiteralEscapedSimpleFields, prepare = RuneLiteralEscapedSimplePrepare, view = RuneLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_rune_literal_escaped_simple)]
+#[node(kind = kind::RUNE_LITERAL_ESCAPED_SIMPLE, interior = "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|')'$", words = 4, fields = RuneLiteralEscapedSimpleFields, prepare = RuneLiteralEscapedSimplePrepare, view = RuneLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_rune_literal_escaped_simple)]
 pub struct RuneLiteralEscapedSimpleNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -27972,11 +27976,13 @@ fn render_method_declaration<N: MethodDeclarationFields + ?Sized>(node: &N, w: &
     let parameters = node.parameters();
     let receiver = node.receiver();
     let results = View::new(node.results(), "{}");
+    let type_parameters = View::new(node.type_parameters(), "{}");
     w.edge(::sittir_core::types::KindId(158), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("func")?;
     w.site_at(options::SITE_METHOD_DECLARATION_FUNC_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_receiver", ::sittir_core::types::ItemIndex(0), w, |w| receiver.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_parameters", ::sittir_core::types::ItemIndex(0), w, |w| type_parameters.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_parameters", ::sittir_core::types::ItemIndex(0), w, |w| parameters.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_results", ::sittir_core::types::ItemIndex(0), w, |w| results.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
@@ -33179,7 +33185,7 @@ const _: () = assert!(::core::mem::size_of::<MapKeywordNode>() == 0, "MapKeyword
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MapTypeNode>() == 96, "MapTypeNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 336, "MethodDeclarationNode is not the 336 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<MethodDeclarationNode>() == 400, "MethodDeclarationNode is not the 400 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MethodElemNode>() == 208, "MethodElemNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

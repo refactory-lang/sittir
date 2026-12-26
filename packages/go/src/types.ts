@@ -2357,6 +2357,7 @@ export interface MethodDeclaration {
 		readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
 	};
 	readonly _name: Identifier;
+	readonly _type_parameters?: TypeParameterList;
 	readonly _parameters: ParameterList;
 	readonly _results?:
 		| {
@@ -2372,12 +2373,14 @@ export interface MethodDeclaration {
 	readonly __slotNames__?: {
 		readonly _receiver: 'receiver';
 		readonly _name: 'name';
+		readonly _type_parameters: 'typeParameters';
 		readonly _parameters: 'parameters';
 		readonly _results: 'results';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
 		readonly receiver: readonly ParameterDeclaration[];
+		readonly type_parameters?: readonly TypeParameterDeclaration[] | undefined;
 		readonly parameters:
 			| NonEmptyArray<ParameterDeclaration>
 			| readonly [...ParameterDeclaration[], ParameterDeclaration | VariadicParameterDeclaration]
@@ -2388,10 +2391,12 @@ export interface MethodDeclaration {
 			readonly $type: TSKindId.ParameterList;
 			readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
 		};
+		readonly type_parameters: TypeParameterList;
 		readonly parameters: ParameterList;
 	};
 	readonly __looseHints__?: {
 		readonly receiver: NonEmptyArray<ParameterDeclaration> | ParameterListElements;
+		readonly type_parameters?: NonEmptyArray<TypeParameterDeclaration> | TypeParameterDeclarations;
 		readonly parameters:
 			| NonEmptyArray<ParameterDeclaration>
 			| readonly [...ParameterDeclaration[], ParameterDeclaration | VariadicParameterDeclaration]
@@ -2447,6 +2452,11 @@ export interface MethodDeclaration {
 	readonly __slotHints__?: {
 		readonly receiver: SlotHint<NonNullable<T.MethodDeclaration.Config>['receiver']>;
 		readonly name: SlotHint<T.Identifier>;
+		readonly typeParameters: SlotHint<
+			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
+			| ReturnType<T.MethodDeclaration['typeParameters']>,
+			true
+		>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
 		readonly results: SlotHint<
 			| {
@@ -2463,6 +2473,7 @@ export interface MethodDeclaration {
 		readonly body: SlotHint<T.Block, true>;
 		readonly $placed: {
 			readonly receiver: PlacedHint<T.MethodDeclaration.LooseConfig['receiver'], _N11, _N11>;
+			readonly typeParameters: PlacedHint<T.MethodDeclaration.LooseConfig['typeParameters'], never, never>;
 			readonly parameters: PlacedHint<T.MethodDeclaration.LooseConfig['parameters'], _N11, _N11>;
 			readonly results: PlacedHint<T.MethodDeclaration.LooseConfig['results'], _N11, _N11>;
 			readonly body: PlacedHint<T.MethodDeclaration.LooseConfig['body'], _N1, _N12>;
@@ -2487,6 +2498,7 @@ export interface MethodDeclaration {
 				  ]
 				| [readonly []]
 			>;
+			readonly typeParameters: ListSlotHint<T.TypeParameterList.BuildArgs, true>;
 			readonly parameters: ListSlotHint<T.ParameterList.BuildArgs | [readonly []]>;
 			readonly results: ListSlotHint<
 				| ArrayArgs<
@@ -2514,6 +2526,7 @@ export interface MethodDeclaration {
 	};
 	readonly receiver: () => readonly ParameterDeclaration[];
 	readonly name: () => Identifier;
+	readonly typeParameters: () => NonEmptyArray<TypeParameterDeclaration> | undefined;
 	readonly parameters: () =>
 		| NonEmptyArray<ParameterDeclaration>
 		| readonly [...ParameterDeclaration[], ParameterDeclaration | VariadicParameterDeclaration]
@@ -8076,14 +8089,14 @@ export interface RuneLiteralEscapedUnicodeWide {
 
 export interface RuneLiteralEscapedSimple {
 	readonly $type: TSKindId.RuneLiteralEscapedSimple;
-	readonly _content: 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"';
+	readonly _content: 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'";
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>;
+		readonly content: SlotHint<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">;
 	};
-	readonly content: () => 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"';
+	readonly content: () => 'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'";
 }
 
 export interface SliceExpressionSimple {
@@ -20487,7 +20500,7 @@ export namespace RuneLiteralEscapedSimple {
 	}
 	export type Loose = LooseFor<TSKindId.RuneLiteralEscapedSimple> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.RuneLiteralEscapedSimple>;
-	export type BuildArgs = [value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>];
+	export type BuildArgs = [value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">];
 	export type LooseArgs = [value: T.RuneLiteralEscapedSimple.Loose];
 	export type Kind = TSKindId.RuneLiteralEscapedSimple;
 }

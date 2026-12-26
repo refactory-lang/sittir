@@ -219,7 +219,7 @@ function _lexed_int_literal_octal_prefixed(text: string, options?: object): any 
 			);
 }
 
-const _pattern_rune_literal_escaped_simple = /^'\\(?<content>a|b|f|n|r|t|v|\\|'|")'$/su;
+const _pattern_rune_literal_escaped_simple = /^'\\(?<content>a|b|f|n|r|t|v|\\|')'$/su;
 function _lexed_rune_literal_escaped_simple(text: string): any {
 	const groups = _pattern_rune_literal_escaped_simple.exec(text)?.groups;
 	return groups === undefined ? undefined : F.buildRuneLiteralEscapedSimple(groups.content as never);
@@ -5276,6 +5276,14 @@ export function coerceToMethodDeclaration(
 					)
 				: _resolve_parameter_list1(input.receiver, 'MethodDeclaration.receiver'),
 		name: _resolve_identifier(input.name, 'MethodDeclaration.name'),
+		typeParameters:
+			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
+				? F.buildTypeParameterList(
+						coerceToTypeParameterDeclarations(
+							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParameterDeclarations>)
+						)
+					)
+				: _resolve_type_parameter_list(input.typeParameters, 'MethodDeclaration.typeParameters'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
 				? F.buildParameterList(

@@ -2873,6 +2873,20 @@
 			"name": "name"
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "type_parameters",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "type_parameters"
+						}
+					]
+				}
+			]
+		},
+		{
 			"kind": "slot",
 			"name": "parameters"
 		},

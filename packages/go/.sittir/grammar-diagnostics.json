@@ -32,6 +32,43 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "go",
+    "message": "conflict between _expression, call_expression_allocation on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_expression",
+          "call_expression_allocation"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_expression"
+        ],
+        [
+          "call_expression_allocation",
+          "call_expression"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'new'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "_expression",
+          "call_expression_allocation"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "go",
     "message": "conflict between _expression, identifier_list, range_clause_define on ',' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -1168,6 +1205,25 @@
           "_expression"
         ]
       }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "go",
+    "ownerKind": "call_expression",
+    "message": "the authored 'call_expression' changes its dynamic precedence from [] upstream to [2]",
+    "canProceed": true,
+    "details": {
+      "rule": "call_expression",
+      "upstream": [],
+      "landed": [
+        2
+      ],
+      "landedIn": [
+        "call_expression"
+      ]
     }
   },
   {

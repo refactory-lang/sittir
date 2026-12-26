@@ -165,3 +165,87 @@ func g() *T {
           (source_file_text))))
     (source_file_text)))
 
+================================================================================
+Methods with type parameters, and allocations of values
+================================================================================
+
+package p
+
+func (r T) m[A any](a A) {
+	x := new(42)
+	y := new(f(x))
+	z := make(5)
+	new, err := g()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (identifier)
+    (line_break))
+  (source_file_statements
+    (method_declaration
+      (parameter_list
+        (parameter_list_elements
+          (parameter_declaration
+            (identifier)
+            (identifier))))
+      (identifier)
+      (type_parameter_list
+        (type_parameter_declarations
+          (type_parameter_declaration
+            (identifier)
+            (type_constraint
+              (identifier)))))
+      (parameter_list
+        (parameter_list_elements
+          (parameter_declaration
+            (identifier)
+            (identifier))))
+      (block
+        (statement_list
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list
+                  (argument_list_elements
+                    (int_literal_decimal))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list
+                  (argument_list_elements
+                    (call_expression_call
+                      (identifier)
+                      (argument_list
+                        (argument_list_elements
+                          (identifier)))))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list
+                  (argument_list_elements
+                    (int_literal_decimal))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier)
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list))))
+          (source_file_text))))
+    (source_file_text)))

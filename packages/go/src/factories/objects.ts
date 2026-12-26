@@ -182,7 +182,7 @@ export const _slotRe_buildRuneLiteralEscapedHex_content = _slotRe_buildEscapeSeq
 export const _slotRe_buildRuneLiteralEscapedOctal_content = _slotRe_buildEscapeSequenceOctal_content;
 export const _slotRe_buildRuneLiteralEscapedUnicodeFixed_content = _slotRe_buildEscapeSequenceUnicodeFixed_content;
 export const _slotRe_buildRuneLiteralEscapedUnicodeWide_content = _slotRe_buildEscapeSequenceUnicodeWide_content;
-export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
+export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|\\|')$/u;
 export const _delimited_buildCommentBlock: DelimitedSpec = {
 	kind: 'comment_block',
 	id: TSKindId.CommentBlock as const,
@@ -3671,13 +3671,21 @@ export function objectFunctionDeclaration$with$body(this: WithMembers, ...args: 
 export function buildMethodDeclaration<
 	ReceiverSlot extends T.MethodDeclaration.Config['receiver'],
 	NameSlot extends T.MethodDeclaration.Config['name'],
+	TypeParametersSlot extends T.MethodDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.MethodDeclaration.Config['parameters'],
 	ResultsSlot extends T.MethodDeclaration.Config['results'],
 	BodySlot extends T.MethodDeclaration.Config['body']
 >(
 	config: RefusingConfig<
 		T.MethodDeclaration.Config,
-		{ receiver: ReceiverSlot; name: NameSlot; parameters: ParametersSlot; results: ResultsSlot; body: BodySlot },
+		{
+			receiver: ReceiverSlot;
+			name: NameSlot;
+			typeParameters: TypeParametersSlot;
+			parameters: ParametersSlot;
+			results: ResultsSlot;
+			body: BodySlot;
+		},
 		T.MethodDeclaration
 	>
 ): T.MethodDeclaration.Bound;
@@ -3699,6 +3707,18 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		() => buildParameterList()
 	);
 	const _name = config.name;
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameterList(
+						isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+							? (v as never)
+							: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameterList
+	);
 	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
@@ -3721,6 +3741,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		admitChildren(handle, 'method_declaration', {
 			receiver: _receiver,
 			name: _name,
+			typeParameters: _type_parameters,
 			parameters: _parameters,
 			results: _results,
 			body: _body
@@ -3729,6 +3750,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		$type: TSKindId.MethodDeclaration as const,
 		_receiver,
 		_name,
+		_type_parameters,
 		_parameters,
 		_results,
 		_body,
@@ -3736,6 +3758,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		$with: undefined as unknown as object,
 		receiver: objectMethodDeclaration$receiver,
 		name: objectMethodDeclaration$name,
+		typeParameters: objectMethodDeclaration$typeParameters,
 		parameters: objectMethodDeclaration$parameters,
 		results: objectMethodDeclaration$results,
 		body: objectMethodDeclaration$body,
@@ -3754,6 +3777,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 	node.$with = {
 		receiver: objectMethodDeclaration$with$receiver,
 		name: objectMethodDeclaration$with$name,
+		typeParameters: objectMethodDeclaration$with$typeParameters,
 		parameters: objectMethodDeclaration$with$parameters,
 		results: objectMethodDeclaration$with$results,
 		body: objectMethodDeclaration$with$body,
@@ -3817,6 +3841,50 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, name: value }))
+			);
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'typeParameterDeclarations',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameterDeclarations',
+									optional: true,
+									make: buildTypeParameterList,
+									inner: TSKindId.TypeParameterDeclarations
+								},
+								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
+									buildMethodDeclaration({ ...config, typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeParameterList(
+									isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+										? (v as never)
+										: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, [TSKindId.TypeParameterDeclarations]))
+				],
+				[TSKindId.TypeParameterList],
+				[TSKindId.TypeParameterDeclarations]
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -3931,6 +3999,12 @@ export function objectMethodDeclaration$receiver(this: Held & Readonly<Record<st
 export function objectMethodDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
+const objectMethodDeclaration$typeParameters$hops: readonly HoistHop[] = [
+	listElementsHop('typeParameterDeclarations', 'items')
+];
+export function objectMethodDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_type_parameters'), objectMethodDeclaration$typeParameters$hops, true);
+}
 const objectMethodDeclaration$parameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectMethodDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_parameters'), objectMethodDeclaration$parameters$hops, true);
@@ -3946,6 +4020,9 @@ export function objectMethodDeclaration$with$receiver(this: WithMembers, ...args
 }
 export function objectMethodDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
+}
+export function objectMethodDeclaration$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
 }
 export function objectMethodDeclaration$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'parameters', args);
@@ -17736,11 +17813,11 @@ export function objectRuneLiteralEscapedUnicodeWide$with$content(this: WithMembe
 	return callSetter(this, 'content', args);
 }
 
-export function buildRuneLiteralEscapedSimple<
-	V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
->(value: V & RefuseUndeclared<V>): T.RuneLiteralEscapedSimple.Bound;
+export function buildRuneLiteralEscapedSimple<V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">>(
+	value: V & RefuseUndeclared<V>
+): T.RuneLiteralEscapedSimple.Bound;
 export function buildRuneLiteralEscapedSimple(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">
 ): T.RuneLiteralEscapedSimple.Bound {
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -17775,7 +17852,7 @@ function buildRuneLiteralEscapedSimple$with(node: Held, setter: string, args: re
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>) =>
+			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">) =>
 				rebuilt(node, handle, () => buildRuneLiteralEscapedSimple(value))
 			);
 	}

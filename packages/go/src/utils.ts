@@ -159,9 +159,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	158: [
 		['receiver', 0, undefined, '_receiver'],
 		['name', 1, undefined, '_name'],
-		['parameters', 2, undefined, '_parameters'],
-		['results', 3, undefined, '_results'],
-		['body', 4, undefined, '_body']
+		['typeParameters', 2, undefined, '_type_parameters'],
+		['parameters', 3, undefined, '_parameters'],
+		['results', 4, undefined, '_results'],
+		['body', 5, undefined, '_body']
 	],
 	159: [['typeParameterDeclarations', 0, undefined, '_type_parameter_declarations']],
 	160: [
@@ -720,7 +721,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'rune_literal_escaped_simple',
 		required: [['_content', 'content']],
 		single: [['_content', 'RuneLiteralEscapedSimple.content']],
-		texts: [['_content', 'RuneLiteralEscapedSimple.content', ['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'", '"']]],
+		texts: [['_content', 'RuneLiteralEscapedSimple.content', ['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'"]]],
 		config: ['content']
 	},
 	145: {
@@ -858,6 +859,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_receiver', 'MethodDeclaration.receiver'],
 			['_name', 'MethodDeclaration.name'],
+			['_type_parameters', 'MethodDeclaration.typeParameters'],
 			['_parameters', 'MethodDeclaration.parameters'],
 			['_results', 'MethodDeclaration.results'],
 			['_body', 'MethodDeclaration.body']
@@ -865,10 +867,12 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_receiver', 'MethodDeclaration.receiver', 'a built ParameterList', [161]],
 			['_name', 'MethodDeclaration.name', 'buildIdentifier(\u2026)', [1]],
+			['_type_parameters', 'MethodDeclaration.typeParameters', 'a built TypeParameterList', [159]],
 			['_parameters', 'MethodDeclaration.parameters', 'a built ParameterList', [161]],
 			['_results', 'MethodDeclaration.results', 'a built ParameterList / ParameterDeclaration', [161, 162]],
 			['_body', 'MethodDeclaration.body', 'a built Block', [186]]
 		],
+		hoisted: [['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParameterList', [159, 160, 251]]],
 		folds: [
 			[
 				'_receiver',
@@ -895,7 +899,7 @@ export const structure: StructureTable = Object.freeze({
 				]
 			]
 		],
-		config: ['receiver', 'name', 'parameters', 'results', 'body']
+		config: ['receiver', 'name', 'typeParameters', 'parameters', 'results', 'body']
 	},
 	159: {
 		kind: 'type_parameter_list',

@@ -5584,8 +5584,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "a int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (a int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (a int) M1()\n"
   },
   {
     "expectedOutput": "\npackage main\n\nfunc (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n",
@@ -6067,8 +6067,8 @@
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "func (self Person) Equals(other Person) bool {}",
-    "wrappedOffset": 48,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (self Person) Equals(other Person) bool {}\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 0,
+    "wrappedText": "func (self Person) Equals(other Person) bool {}\n"
   },
   {
     "expectedOutput": "func (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}",
@@ -6151,8 +6151,8 @@
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "func (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}",
-    "wrappedOffset": 48,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 0,
+    "wrappedText": "func (v *Value) ObjxMap(optionalDefault ...(Map)) Map {}\n"
   },
   {
     "expectedOutput": "func (p *T1) M1()",
@@ -6204,8 +6204,8 @@
     "kind": "roundtrip",
     "pattern": "method_declaration",
     "sourceIn": "func (p *T1) M1()",
-    "wrappedOffset": 48,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (p *T1) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 0,
+    "wrappedText": "func (p *T1) M1()\n"
   },
   {
     "expectedOutput": "(self Person)",
@@ -6244,8 +6244,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list",
     "sourceIn": "(self Person)",
-    "wrappedOffset": 53,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (self Person) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 5,
+    "wrappedText": "func (self Person) M1()\n"
   },
   {
     "expectedOutput": "(other Person)",
@@ -6327,8 +6327,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list",
     "sourceIn": "(v *Value)",
-    "wrappedOffset": 53,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (v *Value) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 5,
+    "wrappedText": "func (v *Value) M1()\n"
   },
   {
     "expectedOutput": "(optionalDefault ...(Map))",
@@ -6411,8 +6411,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list",
     "sourceIn": "(p *T1)",
-    "wrappedOffset": 53,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (p *T1) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 5,
+    "wrappedText": "func (p *T1) M1()\n"
   },
   {
     "expectedOutput": "()",
@@ -6469,8 +6469,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list_elements",
     "sourceIn": "self Person",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (self Person) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (self Person) M1()\n"
   },
   {
     "expectedOutput": "other Person",
@@ -6546,8 +6546,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list_elements",
     "sourceIn": "v *Value",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (v *Value) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (v *Value) M1()\n"
   },
   {
     "expectedOutput": "optionalDefault ...(Map)",
@@ -6624,8 +6624,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list_elements",
     "sourceIn": "p *T1",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (p *T1) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (p *T1) M1()\n"
   },
   {
     "expectedOutput": "self Person",
@@ -6655,8 +6655,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "self Person",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (self Person) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (self Person) M1()\n"
   },
   {
     "expectedOutput": "other Person",
@@ -6686,8 +6686,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "other Person",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (other Person) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (other Person) M1()\n"
   },
   {
     "expectedOutput": "bool",
@@ -6743,8 +6743,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "v *Value",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (v *Value) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (v *Value) M1()\n"
   },
   {
     "expectedOutput": "Map",
@@ -6803,8 +6803,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "p *T1",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (p *T1) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (p *T1) M1()\n"
   },
   {
     "expectedOutput": "{}",
@@ -14082,8 +14082,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "new func() int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (new func() int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (new func() int) M1()\n"
   },
   {
     "expectedOutput": "int",
@@ -35976,8 +35976,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list",
     "sourceIn": "(int, int)",
-    "wrappedOffset": 53,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int, int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 5,
+    "wrappedText": "func (int, int) M1()\n"
   },
   {
     "expectedOutput": "s string",
@@ -36044,8 +36044,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list_elements",
     "sourceIn": "int, int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int, int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int, int) M1()\n"
   },
   {
     "expectedOutput": "s string",
@@ -36072,8 +36072,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "s string",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (s string) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (s string) M1()\n"
   },
   {
     "expectedOutput": "int",
@@ -36095,8 +36095,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int) M1()\n"
   },
   {
     "expectedOutput": "int",
@@ -36118,8 +36118,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int) M1()\n"
   },
   {
     "expectedOutput": "{\n  return 1, 2\n}",
@@ -53975,8 +53975,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int) M1()\n"
   },
   {
     "expectedOutput": "float64",
@@ -65559,8 +65559,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "[T, U any, V interface{}, W Foo[Bar[T]]]",
-    "wrappedOffset": 7,
-    "wrappedText": "type g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "func (r T) m[T, U any, V interface{}, W Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "edits": [],
@@ -65570,8 +65570,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_declarations",
     "sourceIn": "T, U any, V interface{}, W Foo[Bar[T]]",
-    "wrappedOffset": 8,
-    "wrappedText": "type g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[T, U any, V interface{}, W Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "T, U any",
@@ -65608,8 +65608,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_declaration",
     "sourceIn": "T, U any",
-    "wrappedOffset": 15,
-    "wrappedText": "type g2[T any, T, U any] struct {}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[T, U any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "edits": [],
@@ -65619,8 +65619,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_declaration",
     "sourceIn": "V interface{}",
-    "wrappedOffset": 15,
-    "wrappedText": "type g2[T any, V interface{}] struct {}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[V interface{}](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "W Foo[Bar[T]]",
@@ -65691,8 +65691,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_declaration",
     "sourceIn": "W Foo[Bar[T]]",
-    "wrappedOffset": 15,
-    "wrappedText": "type g2[T any, W Foo[Bar[T]]] struct {}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[W Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "any",
@@ -65716,8 +65716,8 @@
     "kind": "roundtrip",
     "pattern": "type_constraint",
     "sourceIn": "any",
-    "wrappedOffset": 17,
-    "wrappedText": "type g2[T any, V any] struct {}\n"
+    "wrappedOffset": 15,
+    "wrappedText": "func (r T) m[V any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "edits": [],
@@ -65727,8 +65727,8 @@
     "kind": "roundtrip",
     "pattern": "type_constraint",
     "sourceIn": "interface{}",
-    "wrappedOffset": 17,
-    "wrappedText": "type g2[T any, V interface{}] struct {}\n"
+    "wrappedOffset": 15,
+    "wrappedText": "func (r T) m[V interface{}](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "Foo[Bar[T]]",
@@ -65790,8 +65790,8 @@
     "kind": "roundtrip",
     "pattern": "type_constraint",
     "sourceIn": "Foo[Bar[T]]",
-    "wrappedOffset": 17,
-    "wrappedText": "type g2[T any, V Foo[Bar[T]]] struct {}\n"
+    "wrappedOffset": 15,
+    "wrappedText": "func (r T) m[V Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "edits": [],
@@ -67296,8 +67296,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "s string",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (s string) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (s string) M1()\n"
   },
   {
     "expectedOutput": "error",
@@ -67345,8 +67345,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int) M1()\n"
   },
   {
     "expectedOutput": "bool",
@@ -70720,8 +70720,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list",
     "sourceIn": "(bool, error)",
-    "wrappedOffset": 53,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (bool, error) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 5,
+    "wrappedText": "func (bool, error) M1()\n"
   },
   {
     "expectedOutput": "(int, ...*string)",
@@ -70862,8 +70862,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_list_elements",
     "sourceIn": "bool, error",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (bool, error) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (bool, error) M1()\n"
   },
   {
     "expectedOutput": "int, ...*string",
@@ -70921,8 +70921,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int) M1()\n"
   },
   {
     "expectedOutput": "int",
@@ -70967,8 +70967,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int) M1()\n"
   },
   {
     "expectedOutput": "*string",
@@ -70993,8 +70993,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "*string",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (*string) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (*string) M1()\n"
   },
   {
     "expectedOutput": "bool",
@@ -71016,8 +71016,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "bool",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (bool) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (bool) M1()\n"
   },
   {
     "expectedOutput": "error",
@@ -71042,8 +71042,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "error",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (error) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (error) M1()\n"
   },
   {
     "expectedOutput": "int",
@@ -71065,8 +71065,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (int) M1()\n"
   },
   {
     "expectedOutput": "bool",
@@ -72714,8 +72714,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "[T any, C Constraint]",
-    "wrappedOffset": 7,
-    "wrappedText": "type g2[T any, C Constraint] struct {}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "func (r T) m[T any, C Constraint](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "T any, C Constraint",
@@ -72770,8 +72770,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_declarations",
     "sourceIn": "T any, C Constraint",
-    "wrappedOffset": 8,
-    "wrappedText": "type g2[T any, C Constraint] struct {}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[T any, C Constraint](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "T any",
@@ -72804,8 +72804,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_declaration",
     "sourceIn": "T any",
-    "wrappedOffset": 15,
-    "wrappedText": "type g2[T any, T any] struct {}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[T any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "C Constraint",
@@ -72838,8 +72838,8 @@
     "kind": "roundtrip",
     "pattern": "type_parameter_declaration",
     "sourceIn": "C Constraint",
-    "wrappedOffset": 15,
-    "wrappedText": "type g2[T any, C Constraint] struct {}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[C Constraint](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "any",
@@ -72863,8 +72863,8 @@
     "kind": "roundtrip",
     "pattern": "type_constraint",
     "sourceIn": "any",
-    "wrappedOffset": 17,
-    "wrappedText": "type g2[T any, V any] struct {}\n"
+    "wrappedOffset": 15,
+    "wrappedText": "func (r T) m[V any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "Constraint",
@@ -72888,8 +72888,8 @@
     "kind": "roundtrip",
     "pattern": "type_constraint",
     "sourceIn": "Constraint",
-    "wrappedOffset": 17,
-    "wrappedText": "type g2[T any, V Constraint] struct {}\n"
+    "wrappedOffset": 15,
+    "wrappedText": "func (r T) m[V Constraint](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "G4[T, string, C]",
@@ -73321,8 +73321,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "m map[string]int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (m map[string]int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (m map[string]int) M1()\n"
   },
   {
     "expectedOutput": "c chan int",
@@ -73352,8 +73352,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "c chan int",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (c chan int) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (c chan int) M1()\n"
   },
   {
     "expectedOutput": "x any",
@@ -73383,8 +73383,8 @@
     "kind": "roundtrip",
     "pattern": "parameter_declaration",
     "sourceIn": "x any",
-    "wrappedOffset": 54,
-    "wrappedText": "func (self Person) Equals(other Person) bool {}\nfunc (x any) M1()\nfunc (p *T1) M1()\n"
+    "wrappedOffset": 6,
+    "wrappedText": "func (x any) M1()\n"
   },
   {
     "expectedOutput": "map[string]int",
@@ -75566,5 +75566,2568 @@
     "sourceIn": "*T",
     "wrappedOffset": 9,
     "wrappedText": "func g() *T {\n\treturn new(T)\n}\n"
+  },
+  {
+    "expectedOutput": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n",
+    "grammar": "go",
+    "input": {
+      "$errors": [],
+      "$type": 145,
+      "_package": {
+        "$type": 146,
+        "_name": {
+          "$text": "p",
+          "$type": 1
+        },
+        "_terminator": 89
+      },
+      "_statements": {
+        "$type": 260,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 158,
+            "_body": {
+              "$type": 186,
+              "_statements": {
+                "$type": 187,
+                "_delimiter": 2,
+                "_item": [
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "x",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$type": 273,
+                          "_arguments": {
+                            "$type": 224,
+                            "_elements": {
+                              "$type": 256,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$text": "42",
+                                  "$type": 123
+                                }
+                              ]
+                            }
+                          },
+                          "_callee": {
+                            "$text": "new",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "y",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$type": 273,
+                          "_arguments": {
+                            "$type": 224,
+                            "_elements": {
+                              "$type": 256,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 273,
+                                  "_arguments": {
+                                    "$type": 224,
+                                    "_elements": {
+                                      "$type": 256,
+                                      "_delimiter": 0,
+                                      "_item": [
+                                        {
+                                          "$text": "x",
+                                          "$type": 1
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "_callee": {
+                                    "$text": "f",
+                                    "$type": 1
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "_callee": {
+                            "$text": "new",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "z",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$type": 273,
+                          "_arguments": {
+                            "$type": 224,
+                            "_elements": {
+                              "$type": 256,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$text": "5",
+                                  "$type": 123
+                                }
+                              ]
+                            }
+                          },
+                          "_callee": {
+                            "$text": "make",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "new",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "err",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$type": 273,
+                          "_arguments": {
+                            "$type": 224
+                          },
+                          "_callee": {
+                            "$text": "g",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "_name": {
+              "$text": "m",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$text": "A",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            "_receiver": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "r",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$text": "T",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            "_type_parameters": {
+              "$type": 159,
+              "_type_parameter_declarations": {
+                "$type": 251,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 160,
+                    "_bounds": {
+                      "$type": 331,
+                      "_content": {
+                        "$text": "any",
+                        "$type": 1
+                      }
+                    },
+                    "_name": [
+                      {
+                        "$text": "A",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list)))) (source_file_text)))) (source_file_text)))",
+    "expectedSourceOut": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "source_file",
+    "sourceIn": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "package p\n\n",
+    "grammar": "go",
+    "input": {
+      "$type": 146,
+      "_name": {
+        "$text": "p",
+        "$type": 1
+      },
+      "_terminator": 89
+    },
+    "kind": "render",
+    "pattern": "package_clause",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(package_clause name: (identifier) terminator: (line_break))",
+    "expectedSourceOut": "package p\n\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "package_clause",
+    "sourceIn": "package p\n\n",
+    "wrappedOffset": 0,
+    "wrappedText": "package p\n\n"
+  },
+  {
+    "expectedOutput": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n",
+    "grammar": "go",
+    "input": {
+      "$type": 260,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 158,
+          "_body": {
+            "$type": 186,
+            "_statements": {
+              "$type": 187,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "x",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$type": 273,
+                        "_arguments": {
+                          "$type": 224,
+                          "_elements": {
+                            "$type": 256,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$text": "42",
+                                "$type": 123
+                              }
+                            ]
+                          }
+                        },
+                        "_callee": {
+                          "$text": "new",
+                          "$type": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "y",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$type": 273,
+                        "_arguments": {
+                          "$type": 224,
+                          "_elements": {
+                            "$type": 256,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$type": 273,
+                                "_arguments": {
+                                  "$type": 224,
+                                  "_elements": {
+                                    "$type": 256,
+                                    "_delimiter": 0,
+                                    "_item": [
+                                      {
+                                        "$text": "x",
+                                        "$type": 1
+                                      }
+                                    ]
+                                  }
+                                },
+                                "_callee": {
+                                  "$text": "f",
+                                  "$type": 1
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "_callee": {
+                          "$text": "new",
+                          "$type": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "z",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$type": 273,
+                        "_arguments": {
+                          "$type": 224,
+                          "_elements": {
+                            "$type": 256,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$text": "5",
+                                "$type": 123
+                              }
+                            ]
+                          }
+                        },
+                        "_callee": {
+                          "$text": "make",
+                          "$type": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "new",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "err",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$type": 273,
+                        "_arguments": {
+                          "$type": 224
+                        },
+                        "_callee": {
+                          "$text": "g",
+                          "$type": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "m",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$text": "A",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          "_receiver": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "r",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          "_type_parameters": {
+            "$type": 159,
+            "_type_parameter_declarations": {
+              "$type": 251,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 160,
+                  "_bounds": {
+                    "$type": 331,
+                    "_content": {
+                      "$text": "any",
+                      "$type": 1
+                    }
+                  },
+                  "_name": [
+                    {
+                      "$text": "A",
+                      "$type": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file_statements",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(source_file_statements item: (method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list)))) (source_file_text)))) (source_file_text))",
+    "expectedSourceOut": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "source_file_statements",
+    "sourceIn": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 158,
+      "_body": {
+        "$type": 186,
+        "_statements": {
+          "$type": 187,
+          "_delimiter": 2,
+          "_item": [
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "x",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 273,
+                    "_arguments": {
+                      "$type": 224,
+                      "_elements": {
+                        "$type": 256,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$text": "42",
+                            "$type": 123
+                          }
+                        ]
+                      }
+                    },
+                    "_callee": {
+                      "$text": "new",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "y",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 273,
+                    "_arguments": {
+                      "$type": 224,
+                      "_elements": {
+                        "$type": 256,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$type": 273,
+                            "_arguments": {
+                              "$type": 224,
+                              "_elements": {
+                                "$type": 256,
+                                "_delimiter": 0,
+                                "_item": [
+                                  {
+                                    "$text": "x",
+                                    "$type": 1
+                                  }
+                                ]
+                              }
+                            },
+                            "_callee": {
+                              "$text": "f",
+                              "$type": 1
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "_callee": {
+                      "$text": "new",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "z",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 273,
+                    "_arguments": {
+                      "$type": 224,
+                      "_elements": {
+                        "$type": 256,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$text": "5",
+                            "$type": 123
+                          }
+                        ]
+                      }
+                    },
+                    "_callee": {
+                      "$text": "make",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "new",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "err",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 273,
+                    "_arguments": {
+                      "$type": 224
+                    },
+                    "_callee": {
+                      "$text": "g",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "m",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "a",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$text": "A",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      },
+      "_receiver": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "r",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$text": "T",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      },
+      "_type_parameters": {
+        "$type": 159,
+        "_type_parameter_declarations": {
+          "$type": 251,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 160,
+              "_bounds": {
+                "$type": 331,
+                "_content": {
+                  "$text": "any",
+                  "$type": 1
+                }
+              },
+              "_name": [
+                {
+                  "$text": "A",
+                  "$type": 1
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration receiver: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list)))) (source_file_text))))",
+    "expectedSourceOut": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "(r T)",
+    "grammar": "go",
+    "input": {
+      "$type": 161,
+      "_elements": {
+        "$type": 252,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 162,
+            "_name": [
+              {
+                "$text": "r",
+                "$type": 1
+              }
+            ],
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "parameter_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier))))",
+    "expectedSourceOut": "(r T)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "parameter_list",
+    "sourceIn": "(r T)",
+    "wrappedOffset": 5,
+    "wrappedText": "func (r T) M1()\n"
+  },
+  {
+    "expectedOutput": "(a A)",
+    "grammar": "go",
+    "input": {
+      "$type": 161,
+      "_elements": {
+        "$type": 252,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 162,
+            "_name": [
+              {
+                "$text": "a",
+                "$type": 1
+              }
+            ],
+            "_type": {
+              "$text": "A",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "parameter_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier))))",
+    "expectedSourceOut": "(a A)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "parameter_list",
+    "sourceIn": "(a A)",
+    "wrappedOffset": 7,
+    "wrappedText": "func f1(a A) {}\n"
+  },
+  {
+    "expectedOutput": "r T",
+    "grammar": "go",
+    "input": {
+      "$type": 252,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 162,
+          "_name": [
+            {
+              "$text": "r",
+              "$type": 1
+            }
+          ],
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "parameter_list_elements",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))",
+    "expectedSourceOut": "r T",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "parameter_list_elements",
+    "sourceIn": "r T",
+    "wrappedOffset": 6,
+    "wrappedText": "func (r T) M1()\n"
+  },
+  {
+    "expectedOutput": "a A",
+    "grammar": "go",
+    "input": {
+      "$type": 252,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 162,
+          "_name": [
+            {
+              "$text": "a",
+              "$type": 1
+            }
+          ],
+          "_type": {
+            "$text": "A",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "parameter_list_elements",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameter_list_elements item: (parameter_declaration name: (identifier) type: (identifier)))",
+    "expectedSourceOut": "a A",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "parameter_list_elements",
+    "sourceIn": "a A",
+    "wrappedOffset": 8,
+    "wrappedText": "func f1(a A) {}\n"
+  },
+  {
+    "expectedOutput": "r T",
+    "grammar": "go",
+    "input": {
+      "$type": 162,
+      "_name": [
+        {
+          "$text": "r",
+          "$type": 1
+        }
+      ],
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "parameter_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (identifier))",
+    "expectedSourceOut": "r T",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "parameter_declaration",
+    "sourceIn": "r T",
+    "wrappedOffset": 6,
+    "wrappedText": "func (r T) M1()\n"
+  },
+  {
+    "expectedOutput": "a A",
+    "grammar": "go",
+    "input": {
+      "$type": 162,
+      "_name": [
+        {
+          "$text": "a",
+          "$type": 1
+        }
+      ],
+      "_type": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "parameter_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameter_declaration name: (identifier) type: (identifier))",
+    "expectedSourceOut": "a A",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "parameter_declaration",
+    "sourceIn": "a A",
+    "wrappedOffset": 6,
+    "wrappedText": "func (a A) M1()\n"
+  },
+  {
+    "expectedOutput": "[A any]",
+    "grammar": "go",
+    "input": {
+      "$type": 159,
+      "_type_parameter_declarations": {
+        "$type": 251,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 160,
+            "_bounds": {
+              "$type": 331,
+              "_content": {
+                "$text": "any",
+                "$type": 1
+              }
+            },
+            "_name": [
+              {
+                "$text": "A",
+                "$type": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier)))))",
+    "expectedSourceOut": "[A any]",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "type_parameter_list",
+    "sourceIn": "[A any]",
+    "wrappedOffset": 12,
+    "wrappedText": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "A any",
+    "grammar": "go",
+    "input": {
+      "$type": 251,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 160,
+          "_bounds": {
+            "$type": 331,
+            "_content": {
+              "$text": "any",
+              "$type": 1
+            }
+          },
+          "_name": [
+            {
+              "$text": "A",
+              "$type": 1
+            }
+          ]
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_parameter_declarations",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier))))",
+    "expectedSourceOut": "A any",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "type_parameter_declarations",
+    "sourceIn": "A any",
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "A any",
+    "grammar": "go",
+    "input": {
+      "$type": 160,
+      "_bounds": {
+        "$type": 331,
+        "_content": {
+          "$text": "any",
+          "$type": 1
+        }
+      },
+      "_name": [
+        {
+          "$text": "A",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_parameter_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (identifier)))",
+    "expectedSourceOut": "A any",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "type_parameter_declaration",
+    "sourceIn": "A any",
+    "wrappedOffset": 13,
+    "wrappedText": "func (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "any",
+    "grammar": "go",
+    "input": {
+      "$type": 331,
+      "_content": {
+        "$text": "any",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_constraint",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_constraint type: (identifier))",
+    "expectedSourceOut": "any",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "type_constraint",
+    "sourceIn": "any",
+    "wrappedOffset": 15,
+    "wrappedText": "func (r T) m[V any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "{\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 186,
+      "_statements": {
+        "$type": 187,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "x",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$type": 273,
+                  "_arguments": {
+                    "$type": 224,
+                    "_elements": {
+                      "$type": 256,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$text": "42",
+                          "$type": 123
+                        }
+                      ]
+                    }
+                  },
+                  "_callee": {
+                    "$text": "new",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "y",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$type": 273,
+                  "_arguments": {
+                    "$type": 224,
+                    "_elements": {
+                      "$type": 256,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$type": 273,
+                          "_arguments": {
+                            "$type": 224,
+                            "_elements": {
+                              "$type": 256,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$text": "x",
+                                  "$type": 1
+                                }
+                              ]
+                            }
+                          },
+                          "_callee": {
+                            "$text": "f",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "_callee": {
+                    "$text": "new",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "z",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$type": 273,
+                  "_arguments": {
+                    "$type": 224,
+                    "_elements": {
+                      "$type": 256,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$text": "5",
+                          "$type": 123
+                        }
+                      ]
+                    }
+                  },
+                  "_callee": {
+                    "$text": "make",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "new",
+                  "$type": 1
+                },
+                {
+                  "$text": "err",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$type": 273,
+                  "_arguments": {
+                    "$type": 224
+                  },
+                  "_callee": {
+                    "$text": "g",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list)))) (source_file_text)))",
+    "expectedSourceOut": "{\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "{\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}",
+    "wrappedOffset": 10,
+    "wrappedText": "func f1() {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "x := new(42)\ny := new(f(x))\nz := make(5)\nnew, err := g()\n",
+    "grammar": "go",
+    "input": {
+      "$type": 187,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "x",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$type": 273,
+                "_arguments": {
+                  "$type": 224,
+                  "_elements": {
+                    "$type": 256,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$text": "42",
+                        "$type": 123
+                      }
+                    ]
+                  }
+                },
+                "_callee": {
+                  "$text": "new",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "y",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$type": 273,
+                "_arguments": {
+                  "$type": 224,
+                  "_elements": {
+                    "$type": 256,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 273,
+                        "_arguments": {
+                          "$type": 224,
+                          "_elements": {
+                            "$type": 256,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$text": "x",
+                                "$type": 1
+                              }
+                            ]
+                          }
+                        },
+                        "_callee": {
+                          "$text": "f",
+                          "$type": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                "_callee": {
+                  "$text": "new",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "z",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$type": 273,
+                "_arguments": {
+                  "$type": 224,
+                  "_elements": {
+                    "$type": 256,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$text": "5",
+                        "$type": 123
+                      }
+                    ]
+                  }
+                },
+                "_callee": {
+                  "$text": "make",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "new",
+                "$type": 1
+              },
+              {
+                "$text": "err",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$type": 273,
+                "_arguments": {
+                  "$type": 224
+                },
+                "_callee": {
+                  "$text": "g",
+                  "$type": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "statement_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list)))) (source_file_text))",
+    "expectedSourceOut": "x := new(42)\ny := new(f(x))\nz := make(5)\nnew, err := g()\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "statement_list",
+    "sourceIn": "x := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n",
+    "wrappedOffset": 12,
+    "wrappedText": "func f1() { x := new(42)\ny := new(f(x))\nz := make(5)\nnew, err := g()\n }\n"
+  },
+  {
+    "expectedOutput": "x := new(42)",
+    "grammar": "go",
+    "input": {
+      "$type": 197,
+      "_names": {
+        "$type": 266,
+        "_identifier": [
+          {
+            "$text": "x",
+            "$type": 1
+          }
+        ]
+      },
+      "_values": {
+        "$type": 167,
+        "_expression": [
+          {
+            "$type": 273,
+            "_arguments": {
+              "$type": 224,
+              "_elements": {
+                "$type": 256,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "42",
+                    "$type": 123
+                  }
+                ]
+              }
+            },
+            "_callee": {
+              "$text": "new",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "short_var_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal))))))",
+    "expectedSourceOut": "x := new(42)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "short_var_declaration",
+    "sourceIn": "x := new(42)",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\nx := new(42)\n"
+  },
+  {
+    "expectedOutput": "y := new(f(x))",
+    "grammar": "go",
+    "input": {
+      "$type": 197,
+      "_names": {
+        "$type": 266,
+        "_identifier": [
+          {
+            "$text": "y",
+            "$type": 1
+          }
+        ]
+      },
+      "_values": {
+        "$type": 167,
+        "_expression": [
+          {
+            "$type": 273,
+            "_arguments": {
+              "$type": 224,
+              "_elements": {
+                "$type": 256,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 273,
+                    "_arguments": {
+                      "$type": 224,
+                      "_elements": {
+                        "$type": 256,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$text": "x",
+                            "$type": 1
+                          }
+                        ]
+                      }
+                    },
+                    "_callee": {
+                      "$text": "f",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            },
+            "_callee": {
+              "$text": "new",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "short_var_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))))))",
+    "expectedSourceOut": "y := new(f(x))",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "short_var_declaration",
+    "sourceIn": "y := new(f(x))",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\ny := new(f(x))\n"
+  },
+  {
+    "expectedOutput": "z := make(5)",
+    "grammar": "go",
+    "input": {
+      "$type": 197,
+      "_names": {
+        "$type": 266,
+        "_identifier": [
+          {
+            "$text": "z",
+            "$type": 1
+          }
+        ]
+      },
+      "_values": {
+        "$type": 167,
+        "_expression": [
+          {
+            "$type": 273,
+            "_arguments": {
+              "$type": 224,
+              "_elements": {
+                "$type": 256,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "5",
+                    "$type": 123
+                  }
+                ]
+              }
+            },
+            "_callee": {
+              "$text": "make",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "short_var_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(short_var_declaration names: (identifier_list identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal))))))",
+    "expectedSourceOut": "z := make(5)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "short_var_declaration",
+    "sourceIn": "z := make(5)",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\nz := make(5)\n"
+  },
+  {
+    "expectedOutput": "new, err := g()",
+    "grammar": "go",
+    "input": {
+      "$type": 197,
+      "_names": {
+        "$type": 266,
+        "_identifier": [
+          {
+            "$text": "new",
+            "$type": 1
+          },
+          {
+            "$text": "err",
+            "$type": 1
+          }
+        ]
+      },
+      "_values": {
+        "$type": 167,
+        "_expression": [
+          {
+            "$type": 273,
+            "_arguments": {
+              "$type": 224
+            },
+            "_callee": {
+              "$text": "g",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "short_var_declaration",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list))))",
+    "expectedSourceOut": "new, err := g()",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "short_var_declaration",
+    "sourceIn": "new, err := g()",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\nnew, err := g()\n"
+  },
+  {
+    "expectedOutput": "x",
+    "grammar": "go",
+    "input": {
+      "$type": 266,
+      "_identifier": [
+        {
+          "$text": "x",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "identifier_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(identifier_list identifier: (identifier))",
+    "expectedSourceOut": "x",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "identifier_list",
+    "sourceIn": "x",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\nx := 0\n"
+  },
+  {
+    "expectedOutput": "y",
+    "grammar": "go",
+    "input": {
+      "$type": 266,
+      "_identifier": [
+        {
+          "$text": "y",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "identifier_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(identifier_list identifier: (identifier))",
+    "expectedSourceOut": "y",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "identifier_list",
+    "sourceIn": "y",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\ny := 0\n"
+  },
+  {
+    "expectedOutput": "z",
+    "grammar": "go",
+    "input": {
+      "$type": 266,
+      "_identifier": [
+        {
+          "$text": "z",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "identifier_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(identifier_list identifier: (identifier))",
+    "expectedSourceOut": "z",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "identifier_list",
+    "sourceIn": "z",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\nz := 0\n"
+  },
+  {
+    "expectedOutput": "new, err",
+    "grammar": "go",
+    "input": {
+      "$type": 266,
+      "_identifier": [
+        {
+          "$text": "new",
+          "$type": 1
+        },
+        {
+          "$text": "err",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "identifier_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(identifier_list identifier: (identifier) identifier: (identifier))",
+    "expectedSourceOut": "new, err",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "identifier_list",
+    "sourceIn": "new, err",
+    "wrappedOffset": 7,
+    "wrappedText": "foo(5)\nnew, err := 0\n"
+  },
+  {
+    "expectedOutput": "new(42)",
+    "grammar": "go",
+    "input": {
+      "$type": 167,
+      "_expression": [
+        {
+          "$type": 273,
+          "_arguments": {
+            "$type": 224,
+            "_elements": {
+              "$type": 256,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "42",
+                  "$type": 123
+                }
+              ]
+            }
+          },
+          "_callee": {
+            "$text": "new",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "expression_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))",
+    "expectedSourceOut": "new(42)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "expression_list",
+    "sourceIn": "new(42)",
+    "wrappedOffset": 12,
+    "wrappedText": "foo(5)\na := new(42)\n"
+  },
+  {
+    "expectedOutput": "new(f(x))",
+    "grammar": "go",
+    "input": {
+      "$type": 167,
+      "_expression": [
+        {
+          "$type": 273,
+          "_arguments": {
+            "$type": 224,
+            "_elements": {
+              "$type": 256,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 273,
+                  "_arguments": {
+                    "$type": 224,
+                    "_elements": {
+                      "$type": 256,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$text": "x",
+                          "$type": 1
+                        }
+                      ]
+                    }
+                  },
+                  "_callee": {
+                    "$text": "f",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          },
+          "_callee": {
+            "$text": "new",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "expression_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))))",
+    "expectedSourceOut": "new(f(x))",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "expression_list",
+    "sourceIn": "new(f(x))",
+    "wrappedOffset": 12,
+    "wrappedText": "foo(5)\na := new(f(x))\n"
+  },
+  {
+    "expectedOutput": "make(5)",
+    "grammar": "go",
+    "input": {
+      "$type": 167,
+      "_expression": [
+        {
+          "$type": 273,
+          "_arguments": {
+            "$type": 224,
+            "_elements": {
+              "$type": 256,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "5",
+                  "$type": 123
+                }
+              ]
+            }
+          },
+          "_callee": {
+            "$text": "make",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "expression_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal)))))",
+    "expectedSourceOut": "make(5)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "expression_list",
+    "sourceIn": "make(5)",
+    "wrappedOffset": 12,
+    "wrappedText": "foo(5)\na := make(5)\n"
+  },
+  {
+    "expectedOutput": "g()",
+    "grammar": "go",
+    "input": {
+      "$type": 167,
+      "_expression": [
+        {
+          "$type": 273,
+          "_arguments": {
+            "$type": 224
+          },
+          "_callee": {
+            "$text": "g",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "expression_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_list expression: (call_expression_call callee: (identifier) arguments: (argument_list)))",
+    "expectedSourceOut": "g()",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "expression_list",
+    "sourceIn": "g()",
+    "wrappedOffset": 12,
+    "wrappedText": "foo(5)\na := g()\n"
+  },
+  {
+    "expectedOutput": "new(42)",
+    "grammar": "go",
+    "input": {
+      "$type": 273,
+      "_arguments": {
+        "$type": 224,
+        "_elements": {
+          "$type": 256,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "42",
+              "$type": 123
+            }
+          ]
+        }
+      },
+      "_callee": {
+        "$text": "new",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "call_expression_call",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal))))",
+    "expectedSourceOut": "new(42)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "call_expression_call",
+    "sourceIn": "new(42)",
+    "wrappedOffset": 0,
+    "wrappedText": "new(42)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "new(f(x))",
+    "grammar": "go",
+    "input": {
+      "$type": 273,
+      "_arguments": {
+        "$type": 224,
+        "_elements": {
+          "$type": 256,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 273,
+              "_arguments": {
+                "$type": 224,
+                "_elements": {
+                  "$type": 256,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$text": "x",
+                      "$type": 1
+                    }
+                  ]
+                }
+              },
+              "_callee": {
+                "$text": "f",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      },
+      "_callee": {
+        "$text": "new",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "call_expression_call",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))))",
+    "expectedSourceOut": "new(f(x))",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "call_expression_call",
+    "sourceIn": "new(f(x))",
+    "wrappedOffset": 0,
+    "wrappedText": "new(f(x))\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "f(x)",
+    "grammar": "go",
+    "input": {
+      "$type": 273,
+      "_arguments": {
+        "$type": 224,
+        "_elements": {
+          "$type": 256,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "x",
+              "$type": 1
+            }
+          ]
+        }
+      },
+      "_callee": {
+        "$text": "f",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "call_expression_call",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))",
+    "expectedSourceOut": "f(x)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "call_expression_call",
+    "sourceIn": "f(x)",
+    "wrappedOffset": 0,
+    "wrappedText": "f(x)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "make(5)",
+    "grammar": "go",
+    "input": {
+      "$type": 273,
+      "_arguments": {
+        "$type": 224,
+        "_elements": {
+          "$type": 256,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "5",
+              "$type": 123
+            }
+          ]
+        }
+      },
+      "_callee": {
+        "$text": "make",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "call_expression_call",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (int_literal_decimal))))",
+    "expectedSourceOut": "make(5)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "call_expression_call",
+    "sourceIn": "make(5)",
+    "wrappedOffset": 0,
+    "wrappedText": "make(5)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "g()",
+    "grammar": "go",
+    "input": {
+      "$type": 273,
+      "_arguments": {
+        "$type": 224
+      },
+      "_callee": {
+        "$text": "g",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "call_expression_call",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (argument_list))",
+    "expectedSourceOut": "g()",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "call_expression_call",
+    "sourceIn": "g()",
+    "wrappedOffset": 0,
+    "wrappedText": "g()\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "(42)",
+    "grammar": "go",
+    "input": {
+      "$type": 224,
+      "_elements": {
+        "$type": 256,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "42",
+            "$type": 123
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "argument_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list elements: (argument_list_elements item: (int_literal_decimal)))",
+    "expectedSourceOut": "(42)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list",
+    "sourceIn": "(42)",
+    "wrappedOffset": 1,
+    "wrappedText": "a(42)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "(f(x))",
+    "grammar": "go",
+    "input": {
+      "$type": 224,
+      "_elements": {
+        "$type": 256,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 273,
+            "_arguments": {
+              "$type": 224,
+              "_elements": {
+                "$type": 256,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "x",
+                    "$type": 1
+                  }
+                ]
+              }
+            },
+            "_callee": {
+              "$text": "f",
+              "$type": 1
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "argument_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list elements: (argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier))))))",
+    "expectedSourceOut": "(f(x))",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list",
+    "sourceIn": "(f(x))",
+    "wrappedOffset": 1,
+    "wrappedText": "a(f(x))\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "(x)",
+    "grammar": "go",
+    "input": {
+      "$type": 224,
+      "_elements": {
+        "$type": 256,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "x",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "argument_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list elements: (argument_list_elements item: (identifier)))",
+    "expectedSourceOut": "(x)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list",
+    "sourceIn": "(x)",
+    "wrappedOffset": 1,
+    "wrappedText": "a(x)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "(5)",
+    "grammar": "go",
+    "input": {
+      "$type": 224,
+      "_elements": {
+        "$type": 256,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "5",
+            "$type": 123
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "argument_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list elements: (argument_list_elements item: (int_literal_decimal)))",
+    "expectedSourceOut": "(5)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list",
+    "sourceIn": "(5)",
+    "wrappedOffset": 1,
+    "wrappedText": "a(5)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "go",
+    "input": {
+      "$type": 224
+    },
+    "kind": "render",
+    "pattern": "argument_list",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list)",
+    "expectedSourceOut": "()",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list",
+    "sourceIn": "()",
+    "wrappedOffset": 1,
+    "wrappedText": "a()\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "42",
+    "grammar": "go",
+    "input": {
+      "$type": 256,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "42",
+          "$type": 123
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "argument_list_elements",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list_elements item: (int_literal_decimal))",
+    "expectedSourceOut": "42",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list_elements",
+    "sourceIn": "42",
+    "wrappedOffset": 2,
+    "wrappedText": "a(42)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "f(x)",
+    "grammar": "go",
+    "input": {
+      "$type": 256,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 273,
+          "_arguments": {
+            "$type": 224,
+            "_elements": {
+              "$type": 256,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "x",
+                  "$type": 1
+                }
+              ]
+            }
+          },
+          "_callee": {
+            "$text": "f",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "argument_list_elements",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list_elements item: (call_expression_call callee: (identifier) arguments: (argument_list elements: (argument_list_elements item: (identifier)))))",
+    "expectedSourceOut": "f(x)",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list_elements",
+    "sourceIn": "f(x)",
+    "wrappedOffset": 2,
+    "wrappedText": "a(f(x))\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "x",
+    "grammar": "go",
+    "input": {
+      "$type": 256,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "x",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "argument_list_elements",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list_elements item: (identifier))",
+    "expectedSourceOut": "x",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list_elements",
+    "sourceIn": "x",
+    "wrappedOffset": 2,
+    "wrappedText": "a(x)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "5",
+    "grammar": "go",
+    "input": {
+      "$type": 256,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "5",
+          "$type": 123
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "argument_list_elements",
+    "source": "\npackage p\n\nfunc (r T) m[A any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(argument_list_elements item: (int_literal_decimal))",
+    "expectedSourceOut": "5",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "argument_list_elements",
+    "sourceIn": "5",
+    "wrappedOffset": 2,
+    "wrappedText": "a(5)\nx := T { a: b }\n"
   }
 ]
