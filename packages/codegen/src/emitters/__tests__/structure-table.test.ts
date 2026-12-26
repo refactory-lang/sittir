@@ -8,7 +8,6 @@ import { utilsEmitInput } from '../client-utils.ts';
 import type { StructureRow } from '@sittir/types';
 import { compoundStructureRow, listStructureRow } from '../factories.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 
 describe('the structure table: what a built node of each kind must hold', () => {
 	let nodeMap: NodeMap;
@@ -46,26 +45,25 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		const ids = (...kinds: string[]) => kinds.map((k) => node(k).kindId!).sort((a, b) => a - b);
 		expect(compoundStructureRow(node('for_in_clause') as never, nodeMap, kindEntries)).toEqual({
 			kind: 'for_in_clause',
-			required: [['_target', 'target']],
+			required: [
+				['_target', 'target'],
+				['_iterable', 'iterable']
+			],
 			single: [
 				['_async', 'ForInClause.async'],
 				['_target', 'ForInClause.target'],
-				['_trailing_comma', 'ForInClause.trailingComma']
+				['_iterable', 'ForInClause.iterable']
 			],
-			nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 			nodeOnly: [
 				['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
-				['_iterables', 'ForInClause.iterables', 'a built Expression / LambdaExpression', ids('expression', 'lambda_expression')]
+				['_iterable', 'ForInClause.iterable', 'a built Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>', ids('_disjunction')]
 			],
 			booleans: [['_async', 'ForInClause.async']],
-			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],
 			folds: [
 				['_target', 'for_in_clause.target', node('spread_pattern').kindId!, ['list_splat_pattern']],
 				['_target', 'for_in_clause.target', node('bare_tuple_pattern').kindId!, ['pattern_list']]
 			],
-			config: ['async', 'target', 'iterables', 'trailingComma'],
-			lists: [['iterables', false, 'key']],
-			options: ['trailingComma']
+			config: ['async', 'target', 'iterable']
 		});
 		expect(compoundStructureRow(node('complex_pattern') as never, nodeMap, kindEntries)).toMatchObject({
 			booleans: [['_negative', 'ComplexPattern.negative']],
@@ -106,7 +104,6 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'expression_list',
 			nonEmpty: [['_elements', 'expression_list.elements']],
 			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression / ListSplat', [node('list_splat').kindId!, node('expression').kindId!]]],
-			folds: [['_elements', 'expression_list.elements', node('lambda_expression').kindId!, ['lambda']]],
 			lists: [['elements', false, 0]]
 		});
 	});

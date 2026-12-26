@@ -6470,7 +6470,7 @@ The nodes and their `RenderTable` together, which the delimiter, delimited-conte
 
 ### `packages/codegen/src/compiler/model/node-map.ts::taggedLiteralsOf`
 
-The literals a compound's render rule places directly under each field, keyed by field name: a `STRING` reached through `CHOICE`/`SEQ` inside `field(name, …)`, each with its text and its stamped kind id (the aliased id when the site aliases it). Tree-sitter tags such a token with the field (the `,` in python's `for_in_clause.right`, the `;` in typescript's `for_statement.condition`), so the reader puts it in the field's storage beside the field's real content. The token is punctuation the render template already emits, so `slotDropKindIds` adds these literals' kind ids to the slot's drop set, and the generated reader leaves them out of the field's storage, for singular slots as well as `many` ones. Lexed-interior compounds are skipped: their interior is one token, not fields.
+The literals a compound's render rule places directly under each field, keyed by field name: a `STRING` reached through `CHOICE`/`SEQ` inside `field(name, …)`, each with its text and its stamped kind id (the aliased id when the site aliases it). Tree-sitter tags such a token with the field (the `;` in typescript's `for_statement.condition`), so the reader puts it in the field's storage beside the field's real content. The token is punctuation the render template already emits, so `slotDropKindIds` adds these literals' kind ids to the slot's drop set, and the generated reader leaves them out of the field's storage, for singular slots as well as `many` ones. Lexed-interior compounds are skipped: their interior is one token, not fields.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::TaggedLiteral`
 

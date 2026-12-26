@@ -8728,7 +8728,7 @@ declare module './utils.ts' {
 	interface FlagFeatures {
 		readonly attribute: { readonly inner: features.RustDeclarations };
 		readonly 'clause.catch': { readonly final: features.JavaStatements; readonly group: object };
-		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts; readonly trailingComma: object };
+		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts };
 		readonly 'clause.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'clause.module.requires': { readonly static: object; readonly transitive: object };
 		readonly 'declaration.extension': { readonly negative: features.Typeclasses; readonly unsafe: features.UnsafeCode };

@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '7c3919598954758183da090b216dfbf0947aab323a0519f5b98f31dc13cf2cbd';
+export const hash = '4ea4d64b1b982d1853efe580de7553b10239e2498fbdfa4035bf9d1853e3591f';
 
 export const renames = {
 	module: 'file',
@@ -43,6 +43,7 @@ export const renames = {
 	attribute: 'member_expression',
 	subscript: 'subscript_expression',
 	slice: 'slice_expression',
+	lambda: 'lambda_expression',
 	await: 'await_expression',
 	yield: 'yield_expression',
 	interpolation: 'interpolation_expression',
@@ -134,7 +135,7 @@ export default grammar(
 			],
 			expression_list: { '0': field('elements'), '1/1/0/0/1': field('elements') },
 			expression_statement_tuple: { '0': field('elements'), '1/0/1': field('elements') },
-			for_in_clause: { '2': field('target'), '4': field('iterables') },
+			for_in_clause: { '2': field('target'), '4': field('iterable') },
 			for_statement: { '2': field('target'), '4': field('iterable') },
 			generic_type: { '0': field('type') },
 			import_from_statement: { '2': field('module') },
@@ -165,8 +166,7 @@ export default grammar(
 			typed_default_parameter: { '4': field('default') },
 			union_pattern: { '0': field('patterns'), '1/0/1': field('patterns') },
 			union_type: { '0': field('types'), '1/0/1': field('types') },
-			with_statement: { '2': field('resources') },
-			lambda_within_for_in_clause: { '.': merge('lambda_expression', ['lambda_within_for_in_clause', 'lambda']) }
+			with_statement: { '2': field('resources') }
 		}
 	})
 );

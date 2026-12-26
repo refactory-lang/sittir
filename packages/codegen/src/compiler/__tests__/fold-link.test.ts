@@ -996,17 +996,6 @@ describe('the copies the grammars show as their source', () => {
 	);
 
 	it(
-		"reads python's merged lambda body as holding a nested lambda only as lambda, the kind the merge shares with lambda_within_for_in_clause",
-		async () => {
-			const { nodeMap, kindEntries } = await emitReadyModel('python');
-			const fold = nodeMap.nodes.get('lambda_expression')!;
-			const body = compoundStructureRow(fold as never, nodeMap, kindEntries)?.narrowings?.find(([name]) => name === 'lambda')?.[1].find(([accessor]) => accessor === 'body');
-			expect(body?.[3]).toEqual([[fold.kindId, ['lambda']]]);
-		},
-		FULL_PIPELINE_TIMEOUT
-	);
-
-	it(
 		"folds typescript's type-member semicolon into the automatic semicolon its renderAs entry shows it as",
 		async () => {
 			const { nodeMap } = await emitReadyModel('typescript');

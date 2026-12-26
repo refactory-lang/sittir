@@ -75,6 +75,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly binaryOperator: Builders['buildBinaryOperator'];
 	readonly unaryOperator: Builders['buildUnaryOperator'];
 	readonly comparisonOperator: Overlay.Routes<Builders>['comparisonOperator'];
+	readonly lambda: Builders['buildLambda'];
 	readonly augmentedAssignment: Builders['buildAugmentedAssignment'];
 	readonly yield: Overlay.Routes<Builders>['yield_'];
 	readonly attribute: Builders['buildAttribute'];
@@ -165,7 +166,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly bareTuplePattern: Builders['buildBareTuplePattern'];
 	readonly spreadPattern: Builders['buildSpreadPattern'];
 	readonly mapSpreadPattern: Builders['buildMapSpreadPattern'];
-	readonly lambdaExpression: Builders['buildLambdaExpression'];
 	readonly formatExpression: Builders['buildFormatExpression'];
 	readonly methodDeclaration: Builders['buildMethodDeclaration'];
 	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
@@ -1257,7 +1257,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const yieldFromClause$lambda: Overlay.Routes<Builders>['yieldFromClause$lambda'] = K.yieldFromClause$lambda(
 		F.buildYieldFromClause,
-		$at('buildLambdaExpression')
+		$at('buildLambda')
 	);
 	const yieldFromClause$conditional: Overlay.Routes<Builders>['yieldFromClause$conditional'] =
 		K.yieldFromClause$conditional(F.buildYieldFromClause, $at('buildConditionalExpression'));
@@ -1355,10 +1355,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildYield,
 		$at('buildBooleanOperator')
 	);
-	const yield_$lambda: Overlay.Routes<Builders>['yield_$lambda'] = K.yield_$lambda(
-		F.buildYield,
-		$at('buildLambdaExpression')
-	);
+	const yield_$lambda: Overlay.Routes<Builders>['yield_$lambda'] = K.yield_$lambda(F.buildYield, $at('buildLambda'));
 	const yield_$conditional: Overlay.Routes<Builders>['yield_$conditional'] = K.yield_$conditional(
 		F.buildYield,
 		$at('buildConditionalExpression')
@@ -1583,7 +1580,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const expressionStatement$boolean: Overlay.Routes<Builders>['expressionStatement$boolean'] =
 		K.expressionStatement$boolean(F.buildExpressionStatement, $at('buildBooleanOperator'));
 	const expressionStatement$lambda: Overlay.Routes<Builders>['expressionStatement$lambda'] =
-		K.expressionStatement$lambda(F.buildExpressionStatement, $at('buildLambdaExpression'));
+		K.expressionStatement$lambda(F.buildExpressionStatement, $at('buildLambda'));
 	const expressionStatement$conditional: Overlay.Routes<Builders>['expressionStatement$conditional'] =
 		K.expressionStatement$conditional(F.buildExpressionStatement, $at('buildConditionalExpression'));
 	const expressionStatement$named: Overlay.Routes<Builders>['expressionStatement$named'] = K.expressionStatement$named(
@@ -1931,7 +1928,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const returnStatement$lambda: Overlay.Routes<Builders>['returnStatement$lambda'] = K.returnStatement$lambda(
 		F.buildReturnStatement,
-		$at('buildLambdaExpression')
+		$at('buildLambda')
 	);
 	const returnStatement$conditional: Overlay.Routes<Builders>['returnStatement$conditional'] =
 		K.returnStatement$conditional(F.buildReturnStatement, $at('buildConditionalExpression'));
@@ -2033,7 +2030,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const deleteStatement$lambda: Overlay.Routes<Builders>['deleteStatement$lambda'] = K.deleteStatement$lambda(
 		F.buildDeleteStatement,
-		$at('buildLambdaExpression')
+		$at('buildLambda')
 	);
 	const deleteStatement$conditional: Overlay.Routes<Builders>['deleteStatement$conditional'] =
 		K.deleteStatement$conditional(F.buildDeleteStatement, $at('buildConditionalExpression'));
@@ -2137,7 +2134,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const raiseStatement$lambda: Overlay.Routes<Builders>['raiseStatement$lambda'] = K.raiseStatement$lambda(
 		$at('buildRaiseStatement'),
-		$at('buildLambdaExpression')
+		$at('buildLambda')
 	);
 	const raiseStatement$conditional: Overlay.Routes<Builders>['raiseStatement$conditional'] =
 		K.raiseStatement$conditional($at('buildRaiseStatement'), $at('buildConditionalExpression'));
@@ -2236,7 +2233,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		F.buildType,
 		$at('buildBooleanOperator')
 	);
-	const type$lambda: Overlay.Routes<Builders>['type$lambda'] = K.type$lambda(F.buildType, $at('buildLambdaExpression'));
+	const type$lambda: Overlay.Routes<Builders>['type$lambda'] = K.type$lambda(F.buildType, $at('buildLambda'));
 	const type$conditional: Overlay.Routes<Builders>['type$conditional'] = K.type$conditional(
 		F.buildType,
 		$at('buildConditionalExpression')
@@ -2395,7 +2392,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		comparison: comparisonOperator,
 		not: $at('buildNotOperator'),
 		boolean: $at('buildBooleanOperator'),
-		lambda: $at('buildLambdaExpression'),
+		lambda: $at('buildLambda'),
 		primary: primaryExpression,
 		conditional: $at('buildConditionalExpression'),
 		named: namedExpression
@@ -2470,6 +2467,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		binaryOperator: $at('buildBinaryOperator'),
 		unaryOperator: $at('buildUnaryOperator'),
 		comparisonOperator: comparisonOperator,
+		lambda: $at('buildLambda'),
 		augmentedAssignment: $at('buildAugmentedAssignment'),
 		yield: yield_,
 		attribute: $at('buildAttribute'),
@@ -2560,7 +2558,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		bareTuplePattern: $at('buildBareTuplePattern'),
 		spreadPattern: $at('buildSpreadPattern'),
 		mapSpreadPattern: $at('buildMapSpreadPattern'),
-		lambdaExpression: $at('buildLambdaExpression'),
 		formatExpression: $at('buildFormatExpression'),
 		methodDeclaration: $at('buildMethodDeclaration'),
 		simpleStatement: simpleStatement,

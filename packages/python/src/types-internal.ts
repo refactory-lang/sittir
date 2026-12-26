@@ -18,7 +18,6 @@ import type {
 	FloatPoint,
 	FloatLeadingPoint,
 	FloatScientific,
-	LambdaExpression,
 	Identifier,
 	IntegerDecimalPlain,
 	Pattern,
@@ -28,15 +27,9 @@ import type {
 	TSKindId
 } from './types.js';
 export type * from './types.js';
-export type ExpressionWithinForInClause = Expression | LambdaExpression;
-
 export type RightHandSide = Expression | ExpressionList | PatternList | Yield;
 
 export type FExpression = Expression | ExpressionList | PatternList | Yield;
-
-export namespace ExpressionWithinForInClause {
-	export type Kind = '_expression_within_for_in_clause';
-}
 
 export namespace RightHandSide {
 	export type Kind = '_right_hand_side';
@@ -49,11 +42,6 @@ export namespace FExpression {
 export type ListSplatPattern = {
 	readonly $type: TSKindId.SpreadPattern;
 	readonly pattern: () => Identifier | Subscript | Attribute;
-};
-
-export type Lambda = {
-	readonly $type: TSKindId.LambdaExpression;
-	readonly body: () => Expression;
 };
 
 export type PatternList = {
@@ -134,40 +122,6 @@ export interface FoldFacts {
 				readonly leaf: Identifier;
 			};
 		};
-		readonly [TSKindId.LambdaExpression]: {
-			readonly parameters: {
-				readonly texts: {
-					readonly '*': TSKindId.KeywordSeparator;
-					readonly '/': TSKindId.PositionalSeparator;
-				};
-				readonly leaf: Identifier;
-				readonly through: {
-					readonly [TSKindId.LambdaParameters]: 'parametersElements';
-				};
-			};
-			readonly body: {
-				readonly texts: {
-					readonly True: TSKindId.True;
-					readonly False: TSKindId.False;
-					readonly None: TSKindId.None;
-					readonly '...': TSKindId.Ellipsis;
-				};
-				readonly leaf:
-					| Identifier
-					| IntegerDecimalPlain
-					| IntegerHexLong
-					| IntegerHexPlain
-					| IntegerOctalLong
-					| IntegerOctalPlain
-					| IntegerBinaryLong
-					| IntegerBinaryPlain
-					| IntegerDecimalLong
-					| IntegerDecimalImaginary
-					| FloatPoint
-					| FloatLeadingPoint
-					| FloatScientific;
-			};
-		};
 	};
 }
 
@@ -195,7 +149,7 @@ export interface SubBuilderRowKind {
 	'expression.boolean': TSKindId.BooleanOperator;
 	'expression.comparison': TSKindId.ComparisonOperator;
 	'expression.conditional': TSKindId.ConditionalExpression;
-	'expression.lambda': TSKindId.LambdaExpression;
+	'expression.lambda': TSKindId.Lambda;
 	'expression.named': TSKindId.NamedExpression;
 	'expression.not': TSKindId.NotOperator;
 	'expression.primary.attribute': TSKindId.Attribute;

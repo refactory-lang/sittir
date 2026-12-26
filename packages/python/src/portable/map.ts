@@ -2,7 +2,6 @@
 import type { SupertypeSurface } from '@sittir/types';
 import type {
 	CasePatternList,
-	Lambda,
 	ListSplatPattern,
 	PatternList,
 	SplatPatternDictionary,
@@ -14,7 +13,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type DottedName$321 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
+export type DottedName$320 = { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName };
 
 export interface PythonMap extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
@@ -699,8 +698,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'type', never, 'type'> | V.Form<never, 'name'>;
 		};
 		readonly 'clause.comprehension.for': {
-			readonly iterables:
-				| V.Read<PythonMap, 'expression.assignment'>
+			readonly iterable:
 				| V.Read<PythonMap, 'expression.await'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
@@ -739,8 +737,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.comprehension.list'>
 				| V.Read<PythonMap, 'expression.comprehension.map'>
 				| V.Read<PythonMap, 'expression.comprehension.set'>
-				| V.Read<PythonMap, 'expression.conditional'>
-				| V.Read<PythonMap, 'expression.lambda'>
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.parenthesized'>
 				| V.Read<PythonMap, 'expression.subscript'>
@@ -796,7 +792,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized', 'parenthesized_pattern'>;
-			readonly $forms: V.Form<'target', never, {}, 'iterables'>;
+			readonly $forms: V.Form<'iterable' | 'target'>;
 		};
 		readonly 'clause.comprehension.if': {
 			readonly condition:
@@ -14298,100 +14294,7 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
 				| '*'
 				| '/';
-			readonly $forms: V.Form<
-				never,
-				never,
-				{
-					readonly body:
-						| V.Read<PythonMap, 'expression.assignment'>
-						| V.Read<PythonMap, 'expression.await'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
-						| V.Read<PythonMap, 'expression.binary.bitwise.and'>
-						| V.Read<PythonMap, 'expression.binary.bitwise.or'>
-						| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
-						| V.Read<PythonMap, 'expression.binary.comparison.chain'>
-						| V.Read<PythonMap, 'expression.binary.comparison.equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.greater'>
-						| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.less'>
-						| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-						| V.Read<PythonMap, 'expression.binary.identity.is'>
-						| V.Read<PythonMap, 'expression.binary.identity.is_not'>
-						| V.Read<PythonMap, 'expression.binary.logical.and'>
-						| V.Read<PythonMap, 'expression.binary.logical.or'>
-						| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
-						| V.Read<PythonMap, 'expression.binary.membership.in'>
-						| V.Read<PythonMap, 'expression.binary.membership.not_in'>
-						| V.Read<PythonMap, 'expression.binary.shift.left'>
-						| V.Read<PythonMap, 'expression.binary.shift.right'>
-						| V.Read<PythonMap, 'expression.call'>
-						| V.Read<PythonMap, 'expression.call.member'>
-						| V.Read<PythonMap, 'expression.collection.list'>
-						| V.Read<PythonMap, 'expression.collection.map'>
-						| V.Read<PythonMap, 'expression.collection.set'>
-						| V.Read<PythonMap, 'expression.collection.tuple'>
-						| V.Read<PythonMap, 'expression.comprehension.generator'>
-						| V.Read<PythonMap, 'expression.comprehension.list'>
-						| V.Read<PythonMap, 'expression.comprehension.map'>
-						| V.Read<PythonMap, 'expression.comprehension.set'>
-						| V.Read<PythonMap, 'expression.conditional'>
-						| V.Read<PythonMap, 'expression.lambda'>
-						| V.Read<PythonMap, 'expression.member'>
-						| V.Read<PythonMap, 'expression.parenthesized'>
-						| V.Read<PythonMap, 'expression.subscript'>
-						| V.Read<PythonMap, 'expression.unary.bitwise_not'>
-						| V.Read<PythonMap, 'expression.unary.negation'>
-						| V.Read<PythonMap, 'expression.unary.not'>
-						| V.Read<PythonMap, 'expression.unary.plus'>
-						| V.Read<PythonMap, 'identifier'>
-						| V.Read<PythonMap, 'literal.boolean.false'>
-						| V.Read<PythonMap, 'literal.boolean.true'>
-						| V.Read<PythonMap, 'literal.ellipsis'>
-						| V.Read<PythonMap, 'literal.null'>
-						| V.Read<PythonMap, 'literal.number.float'>
-						| V.Read<PythonMap, 'literal.number.float.leading_point'>
-						| V.Read<PythonMap, 'literal.number.float.scientific'>
-						| V.Read<PythonMap, 'literal.number.integer'>
-						| V.Read<PythonMap, 'literal.number.integer.big'>
-						| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-						| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-						| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-						| V.Read<PythonMap, 'literal.number.integer.binary'>
-						| V.Read<PythonMap, 'literal.number.integer.hex'>
-						| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-						| V.Read<PythonMap, 'literal.number.integer.octal'>
-						| V.Read<PythonMap, 'literal.string'>
-						| V.Read<PythonMap, 'literal.string.bytes'>
-						| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-						| V.Read<PythonMap, 'literal.string.bytes.raw'>
-						| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.concatenated'>
-						| V.Read<PythonMap, 'literal.string.interpolated'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-						| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-						| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.multiline'>
-						| V.Read<PythonMap, 'literal.string.raw'>
-						| V.Read<PythonMap, 'literal.string.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.unicode'>
-						| T.FloatLeadingPoint.Parsed
-						| T.FloatPoint.Parsed
-						| T.FloatScientific.Parsed
-						| T.String.Parsed;
-				}
-			>;
+			readonly $forms: V.Form<'body'>;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -15710,7 +15613,7 @@ export interface PythonMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly dotted_name$321: V.Form<
+				readonly dotted_name$320: V.Form<
 					'name',
 					never,
 					{ readonly qualifier: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'> }
@@ -15970,7 +15873,7 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'pattern.element.pair': {
 			readonly key:
-				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$321'>
+				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name$320'>
 				| V.Read<PythonMap, 'literal.boolean.false'>
 				| V.Read<PythonMap, 'literal.boolean.true'>
 				| V.Read<PythonMap, 'literal.null'>
@@ -20708,7 +20611,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'expression.interpolation': TSKindId.FormatExpression | TSKindId.Interpolation;
 			readonly 'expression.interpolation.conversion': TSKindId.TypeConversion;
 			readonly 'expression.interpolation.format': TSKindId.FormatSpecifier;
-			readonly 'expression.lambda': TSKindId.LambdaExpression;
+			readonly 'expression.lambda': TSKindId.Lambda;
 			readonly 'expression.member': TSKindId.Attribute;
 			readonly 'expression.parenthesized': TSKindId.ParenthesizedExpression;
 			readonly 'expression.slice': TSKindId.Slice;
@@ -20824,7 +20727,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'argument.named': never;
 		readonly 'clause.case.match': never;
 		readonly 'clause.catch': 'group';
-		readonly 'clause.comprehension.for': 'async' | 'trailingComma';
+		readonly 'clause.comprehension.for': 'async';
 		readonly 'clause.comprehension.if': never;
 		readonly 'clause.import.relative': never;
 		readonly 'clause.import.wildcard': never;
@@ -21067,21 +20970,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'statement.try': { readonly handlers: 'clause.catch' };
 	};
 	readonly narrowings: {
-		readonly 'argument.named': {
-			readonly value: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
 		readonly 'clause.case.match': {
-			readonly guard: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly pattern: {
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
@@ -21090,32 +20979,6 @@ export interface PythonMap extends V.GrammarMap {
 					  >
 					| SupertypeSurface<CasePatternList, T.BoundByKindId>
 					| SupertypeSurface<CasePatternList, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'clause.catch': {
-			readonly name: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly type: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 		readonly 'clause.comprehension.for': {
@@ -21133,26 +20996,8 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 		};
-		readonly 'clause.comprehension.if': {
-			readonly condition: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
 		readonly 'declaration.constant': {
-			readonly type: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly value: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21163,283 +21008,67 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.function': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
-			readonly returnType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.member.accessor.getter': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly type: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 		};
 		readonly 'declaration.member.accessor.setter': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameter: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
-			readonly returnType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 		};
 		readonly 'declaration.member.constructor': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-			};
-			readonly returnType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-			};
-			readonly returnType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.class': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-			};
-			readonly returnType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.special': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-			};
-			readonly returnType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.member.method.static': {
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
-			readonly returnType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 		};
 		readonly 'declaration.parameter': {
-			readonly default: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly name: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-			};
-			readonly type: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.class': {
-			readonly bases: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly decorators: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly members: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.type_alias': {
-			readonly value: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type_parameter': {
-			readonly bounds: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly default: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type_parameter.parameters': {
-			readonly default: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type_parameter.variadic': {
-			readonly default: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.variable': {
@@ -21456,17 +21085,7 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.BoundByKindId>
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
-			readonly type: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly value: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21474,58 +21093,6 @@ export interface PythonMap extends V.GrammarMap {
 					  >
 					| SupertypeSurface<PatternList, T.BoundByKindId>
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
-			};
-		};
-		readonly 'element.pair': {
-			readonly key: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly value: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'element.resource': {
-			readonly target: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly value: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'element.spread': {
-			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'element.spread.map': {
-			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.assignment': {
-			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 		readonly 'expression.assignment.compound': {
@@ -21543,10 +21110,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21571,10 +21134,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21599,10 +21158,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21627,10 +21182,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21655,10 +21206,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21683,10 +21230,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21711,10 +21254,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21739,10 +21278,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21767,10 +21302,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21795,10 +21326,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21823,10 +21350,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21851,10 +21374,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21879,10 +21398,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21907,10 +21422,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -21920,146 +21431,8 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
 			};
 		};
-		readonly 'expression.binary.logical': {
-			readonly left: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.binary.logical.and': {
-			readonly left: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.binary.logical.or': {
-			readonly left: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly right: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.call': {
-			readonly arguments: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.call.member': {
-			readonly arguments: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.collection.list': {
-			readonly elements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.collection.set': {
-			readonly elements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.collection.tuple': {
-			readonly elements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.collection.tuple.bare': {
-			readonly elements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.comprehension.generator': {
-			readonly body: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.comprehension.list': {
-			readonly body: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.comprehension.set': {
-			readonly body: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.conditional': {
-			readonly alternative: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly condition: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly consequence: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
 		readonly 'expression.interpolation': {
 			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 				readonly 'pattern.expression.collection.tuple.bare':
 					| Exclude<
 							PythonMap['nodes']['pattern.expression.collection.tuple.bare'],
@@ -22070,12 +21443,6 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'expression.lambda': {
-			readonly body: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
@@ -22083,80 +21450,12 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
 		};
-		readonly 'expression.parenthesized': {
-			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.slice': {
-			readonly start: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly step: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly stop: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.subscript': {
-			readonly index: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.unary.not': {
-			readonly argument: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.yield': {
-			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'expression.yield.delegate': {
-			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly file: {
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
 		readonly 'pattern.element.pair': {
 			readonly key: {
 				readonly 'identifier.qualified':
-					| Exclude<PythonMap['nodes']['identifier.qualified'], { readonly $type: DottedName$321['$type'] }>
-					| SupertypeSurface<DottedName$321, T.BoundByKindId>
-					| SupertypeSurface<DottedName$321, T.ParsedByKindId>;
+					| Exclude<PythonMap['nodes']['identifier.qualified'], { readonly $type: DottedName$320['$type'] }>
+					| SupertypeSurface<DottedName$320, T.BoundByKindId>
+					| SupertypeSurface<DottedName$320, T.ParsedByKindId>;
 			};
 		};
 		readonly 'pattern.expression.collection.list': {
@@ -22248,89 +21547,7 @@ export interface PythonMap extends V.GrammarMap {
 					  >;
 			};
 		};
-		readonly 'statement.assert': {
-			readonly condition: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly message: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.block': {
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.delete': {
-			readonly targets: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.exec': {
-			readonly globals: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly locals: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.if': {
-			readonly alternative: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly condition: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
 		readonly 'statement.loop.for_each': {
-			readonly alternative: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly iterable: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
 			readonly target: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
@@ -22343,128 +21560,6 @@ export interface PythonMap extends V.GrammarMap {
 					  >
 					| SupertypeSurface<PatternList, T.BoundByKindId>
 					| SupertypeSurface<PatternList, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.loop.while': {
-			readonly alternative: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly condition: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.match': {
-			readonly subject: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.print': {
-			readonly arguments: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly destination: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.resource': {
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.return': {
-			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.throw': {
-			readonly cause: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly expression: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'statement.try': {
-			readonly alternative: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly finalizer: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly statements: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'type.constrained': {
-			readonly baseType: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-			readonly constraint: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'type.expression.instantiation': {
-			readonly typeArguments: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
-			};
-		};
-		readonly 'type.expression.instantiation.nullable': {
-			readonly type: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>;
 			};
 		};
 	};
@@ -23098,8 +22193,7 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'clause.comprehension.for': {
-			readonly iterables: {
-				readonly 'expression.assignment': 'assignment';
+			readonly iterable: {
 				readonly 'expression.await': 'await';
 				readonly 'expression.binary.arithmetic.add': 'add';
 				readonly 'expression.binary.arithmetic.divide': 'divide';
@@ -23138,8 +22232,6 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'expression.comprehension.list': 'comprehension.list';
 				readonly 'expression.comprehension.map': 'comprehension.map';
 				readonly 'expression.comprehension.set': 'comprehension.set';
-				readonly 'expression.conditional': 'conditional';
-				readonly 'expression.lambda': 'lambda';
 				readonly 'expression.parenthesized': 'parenthesized';
 				readonly 'expression.subscript': 'subscript';
 				readonly 'expression.unary.bitwise_not': 'bitwise_not';

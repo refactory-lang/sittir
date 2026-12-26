@@ -165,6 +165,7 @@ export const buildUnaryOperator = /* @__PURE__ */ dispatched(
 export const buildComparisonOperator = /* @__PURE__ */ dispatched(
 	() => records()?.buildComparisonOperator ?? O.buildComparisonOperator
 );
+export const buildLambda = /* @__PURE__ */ dispatched(() => records()?.buildLambda ?? O.buildLambda);
 export const buildAugmentedAssignment = /* @__PURE__ */ dispatched(
 	() => records()?.buildAugmentedAssignment ?? O.buildAugmentedAssignment
 );
@@ -471,9 +472,6 @@ export const buildMapSpreadPattern = /* @__PURE__ */ dispatched(
 export const buildAsPatternTarget = /* @__PURE__ */ dispatched(
 	() => records()?.buildAsPatternTarget ?? O.buildAsPatternTarget
 );
-export const buildLambdaExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildLambdaExpression ?? O.buildLambdaExpression
-);
 export const buildFormatExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildFormatExpression ?? O.buildFormatExpression
 );
@@ -556,6 +554,7 @@ export const _factoryMap = {
 	binary_operator: buildBinaryOperator,
 	unary_operator: buildUnaryOperator,
 	comparison_operator: buildComparisonOperator,
+	lambda: buildLambda,
 	augmented_assignment: buildAugmentedAssignment,
 	yield: buildYield,
 	attribute: buildAttribute,
@@ -689,7 +688,6 @@ export const _factoryMap = {
 	spread_pattern: buildSpreadPattern,
 	map_spread_pattern: buildMapSpreadPattern,
 	as_pattern_target: buildAsPatternTarget,
-	lambda_expression: buildLambdaExpression,
 	format_expression: buildFormatExpression,
 	method_declaration: buildMethodDeclaration
 } as const;

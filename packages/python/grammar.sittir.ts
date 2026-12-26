@@ -225,6 +225,17 @@ const TYPE_ALIAS_WITNESSES = [
 	}
 ] as const;
 
+const COMPREHENSION_FOR_PRODUCTION =
+	"CPython for_if_clause: 'for' star_targets 'in' ~ disjunction ('if' disjunction)*: one iterable, which is a disjunction, with no comma after it";
+const comprehensionForWitness = (iterable: string, ...form: readonly (string | { readonly symbol: string })[]) =>
+	({ text: `[x for x in ${iterable}]\n`, form: ['for', { symbol: 'identifier' }, 'in', ...form], kind: 'for_in_clause', production: COMPREHENSION_FOR_PRODUCTION }) as const;
+const COMPREHENSION_FOR_WITNESSES = [
+	comprehensionForWitness('a, b', { symbol: 'identifier' }, ',', { symbol: 'identifier' }),
+	comprehensionForWitness('a,', { symbol: 'identifier' }, ','),
+	comprehensionForWitness('a, b,', { symbol: 'identifier' }, ',', { symbol: 'identifier' }, ','),
+	comprehensionForWitness('lambda: 0', { symbol: 'lambda' }),
+	comprehensionForWitness('y := z', { symbol: 'named_expression' })
+] as const;
 const ASYNC_AWAIT_PRODUCTION = "CPython keywords: 'async' and 'await' are reserved, so neither is a NAME";
 
 const ASYNC_AWAIT_WITNESSES = [
@@ -351,7 +362,6 @@ export default grammar(enrich(base), wire({
 		float_point: { 'marker:': preference('e') },
 		float_leading_point: { 'marker:': preference('e') },
 		float_scientific: { 'marker:': preference('e') },
-		for_in_clause: { 'trailing_comma:': preference('blank') },
 		module: {
 			'statements:/separator': preference('tight'),
 			'statements:/(function_definition)/after': preference('double_blankline'),
@@ -561,10 +571,6 @@ export default grammar(enrich(base), wire({
 			{ 2: field('exception'), 4: field('body') }
 		],
 
-		for_in_clause: {
-			'5/0': field('trailing_comma')
-		},
-
 		finally_clause: {
 			2: field('body')
 		},
@@ -690,6 +696,14 @@ export default grammar(enrich(base), wire({
 		),
 		import_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.import, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
 		import_from_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.from, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
+		_disjunction: vocabulary(() =>
+			edit(
+				copy('expression', { name: '_disjunction' }),
+				{ '.': narrow.except(match('conditional_expression'), match('lambda'), match('named_expression'), match('as_pattern')) },
+				{ '.': (_$, disjunction) => prec(1, disjunction) }
+			)
+		),
+		for_in_clause: reauthored('accepts-invalid-syntax', COMPREHENSION_FOR_WITNESSES, ($, original) => edit(original, { 4: field('right', $._disjunction), 5: blank() })),
 		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', $._expressions) })),
 		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
 			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })

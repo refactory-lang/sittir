@@ -62,7 +62,6 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type {
 	ListSplatPattern,
-	Lambda,
 	PatternList,
 	CasePatternList,
 	SplatPatternList,
@@ -322,7 +321,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[134, 'module'],
 	[135, '_statement'],
 	[136, '_simple_statements'],
-	[377, '_simple_statements'],
+	[375, '_simple_statements'],
 	[137, 'import_statement'],
 	[138, 'import_prefix'],
 	[139, 'relative_import'],
@@ -377,7 +376,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[188, 'dotted_name'],
 	[189, 'case_pattern'],
 	[190, '_simple_pattern'],
-	[376, '_simple_pattern'],
+	[374, '_simple_pattern'],
 	[191, 'case_as_pattern'],
 	[192, 'union_pattern'],
 	[193, 'dict_pattern'],
@@ -396,165 +395,162 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[206, 'spread_pattern'],
 	[207, 'map_spread_pattern'],
 	[208, 'as_pattern'],
-	[209, '_expression_within_for_in_clause'],
-	[210, 'expression'],
-	[211, 'primary_expression'],
-	[212, 'not_operator'],
-	[213, 'boolean_operator'],
-	[214, 'binary_operator'],
-	[215, 'unary_operator'],
-	[216, '_not_in'],
-	[217, '_is_not'],
-	[218, 'comparison_operator'],
-	[219, 'lambda_expression'],
-	[220, 'lambda_within_for_in_clause'],
-	[221, 'assignment'],
-	[222, 'augmented_assignment'],
-	[223, 'bare_tuple_pattern'],
-	[224, '_right_hand_side'],
-	[225, 'yield'],
-	[226, 'attribute'],
-	[227, 'subscript'],
-	[228, 'slice'],
-	[229, 'call'],
-	[230, 'typed_parameter'],
-	[231, 'type'],
-	[232, 'splat_type'],
-	[233, 'generic_type'],
-	[234, 'union_type'],
-	[235, 'constrained_type'],
-	[236, 'member_type'],
-	[237, 'keyword_argument'],
-	[238, 'list'],
-	[239, 'set'],
-	[240, 'tuple'],
-	[241, 'dictionary'],
-	[242, 'pair'],
-	[243, 'list_comprehension'],
-	[244, 'dictionary_comprehension'],
-	[245, 'set_comprehension'],
-	[246, 'generator_expression'],
-	[247, 'parenthesized_expression'],
-	[248, 'collection_elements'],
-	[249, 'for_in_clause'],
-	[250, 'if_clause'],
-	[251, 'conditional_expression'],
-	[252, 'concatenated_string'],
-	[253, 'string'],
-	[254, 'string_content'],
-	[255, 'interpolation'],
-	[256, '_f_expression'],
-	[257, 'escape_sequence'],
-	[258, 'not_escape_sequence'],
-	[259, 'format_specifier'],
-	[260, 'integer'],
-	[261, 'float'],
-	[262, 'await'],
-	[263, 'positional_separator'],
-	[264, 'keyword_separator'],
-	[265, 'simple_statements_elements'],
-	[266, 'with_clause_with_items'],
-	[267, 'types'],
-	[268, 'argument_list_elements'],
-	[269, 'list_pattern_case_patterns'],
-	[270, 'dict_pattern_elements'],
-	[271, 'subscripts'],
-	[272, 'dictionary_elements'],
-	[273, 'slice_group'],
-	[274, '__exec_statement_optional1_optional1'],
-	[275, '_assert_statement_optional1'],
-	[276, 'type_param'],
-	[277, '_type_param_optional1'],
-	[278, '_type_param_default'],
-	[279, 'type_params'],
-	[280, 'type_params_items'],
-	[281, 'tuple_pattern_elements'],
-	[282, 'case_pattern_list'],
-	[283, 'tuple_elements'],
-	[284, 'case_tuple_pattern_elements'],
-	[285, 'print_arguments'],
-	[286, 'print_chevron_arguments'],
-	[287, 'print_statement_chevron'],
-	[288, 'print_statement_plain'],
-	[289, 'wildcard_pattern'],
-	[290, 'class_pattern_arguments'],
-	[291, 'comprehension_clauses'],
-	[292, 'integer_hex'],
-	[293, 'integer_octal'],
-	[294, 'integer_binary'],
-	[295, 'integer_legacy_octal'],
-	[296, 'integer_decimal'],
-	[297, 'simple_pattern_negative'],
-	[298, 'except_clause_exception_named'],
-	[299, 'except_clause_exception_list'],
-	[300, 'except_clause_exception'],
-	[301, 'parenthesized_import_list'],
-	[302, 'splat_pattern_list'],
-	[303, 'splat_pattern_dictionary'],
-	[304, 'assignment_untyped'],
-	[305, 'assignment_uninitialized'],
-	[306, 'assignment_typed'],
-	[307, 'expression_statement_tuple'],
-	[308, 'with_clause_bare'],
-	[309, 'with_clause_parenthesized'],
-	[310, 'suite_inline'],
-	[311, 'suite_block'],
-	[312, 'suite_empty'],
-	[313, 'namespace_import_declaration'],
-	[314, 'comparison_operator_comparator'],
-	[315, 'yield_from_clause'],
-	[317, 'case_list_pattern'],
-	[318, 'case_tuple_pattern'],
-	[319, 'case_parenthesized_pattern'],
-	[322, 'names'],
-	[324, 'type_param_type_var'],
-	[325, 'type_param_type_var_tuple'],
-	[326, 'type_param_param_spec'],
-	[328, 'parenthesized_pattern'],
-	[329, 'constructor_declaration'],
-	[331, 'block_class_declaration'],
-	[332, 'suite_block_class_declaration'],
-	[333, 'decorated_definition_class_declaration'],
-	[334, 'module_repeat1'],
-	[335, 'import_prefix_repeat1'],
-	[336, '_import_list_repeat1'],
-	[337, '_match_block_repeat1'],
-	[338, 'try_statement_repeat1'],
-	[339, 'global_statement_repeat1'],
-	[340, 'decorated_definition_repeat1'],
-	[341, 'expression_list_repeat1'],
-	[342, 'union_pattern_repeat1'],
-	[343, '_parameters_repeat1'],
-	[344, '_patterns_repeat1'],
-	[345, 'comparison_operator_repeat1'],
-	[346, 'pattern_list_repeat1'],
-	[347, 'union_type_repeat1'],
-	[348, '_collection_elements_repeat1'],
-	[349, 'for_in_clause_repeat1'],
-	[350, 'concatenated_string_repeat1'],
-	[351, 'string_repeat1'],
-	[352, 'string_content_repeat1'],
-	[353, 'format_specifier_repeat1'],
-	[354, 'simple_statements_elements_repeat1'],
-	[355, 'with_clause_with_items_repeat1'],
-	[356, 'types_repeat1'],
-	[357, 'argument_list_elements_repeat1'],
-	[358, 'list_pattern_case_patterns_repeat1'],
-	[359, 'dict_pattern_elements_repeat1'],
-	[360, 'subscripts_repeat1'],
-	[361, 'dictionary_elements_repeat1'],
-	[362, 'type_params_items_repeat1'],
-	[363, '_tuple_pattern_elements_repeat1'],
-	[364, 'case_pattern_list_repeat1'],
-	[365, '_tuple_elements_repeat1'],
-	[366, 'case_tuple_pattern_elements_repeat1'],
-	[367, '_print_arguments_repeat1'],
-	[368, 'class_pattern_arguments_repeat1'],
-	[369, 'comprehension_clauses_repeat1'],
-	[370, 'except_clause_exception_list_repeat1'],
-	[373, 'as_pattern_target'],
-	[374, 'format_expression'],
-	[375, 'method_declaration'],
+	[209, 'expression'],
+	[210, 'primary_expression'],
+	[211, 'not_operator'],
+	[212, 'boolean_operator'],
+	[213, 'binary_operator'],
+	[214, 'unary_operator'],
+	[215, '_not_in'],
+	[216, '_is_not'],
+	[217, 'comparison_operator'],
+	[218, 'lambda'],
+	[219, 'assignment'],
+	[220, 'augmented_assignment'],
+	[221, 'bare_tuple_pattern'],
+	[222, '_right_hand_side'],
+	[223, 'yield'],
+	[224, 'attribute'],
+	[225, 'subscript'],
+	[226, 'slice'],
+	[227, 'call'],
+	[228, 'typed_parameter'],
+	[229, 'type'],
+	[230, 'splat_type'],
+	[231, 'generic_type'],
+	[232, 'union_type'],
+	[233, 'constrained_type'],
+	[234, 'member_type'],
+	[235, 'keyword_argument'],
+	[236, 'list'],
+	[237, 'set'],
+	[238, 'tuple'],
+	[239, 'dictionary'],
+	[240, 'pair'],
+	[241, 'list_comprehension'],
+	[242, 'dictionary_comprehension'],
+	[243, 'set_comprehension'],
+	[244, 'generator_expression'],
+	[245, 'parenthesized_expression'],
+	[246, 'collection_elements'],
+	[247, 'for_in_clause'],
+	[248, 'if_clause'],
+	[249, 'conditional_expression'],
+	[250, 'concatenated_string'],
+	[251, 'string'],
+	[252, 'string_content'],
+	[253, 'interpolation'],
+	[254, '_f_expression'],
+	[255, 'escape_sequence'],
+	[256, 'not_escape_sequence'],
+	[257, 'format_specifier'],
+	[258, 'integer'],
+	[259, 'float'],
+	[260, 'await'],
+	[261, 'positional_separator'],
+	[262, 'keyword_separator'],
+	[263, 'simple_statements_elements'],
+	[264, 'with_clause_with_items'],
+	[265, 'types'],
+	[266, 'argument_list_elements'],
+	[267, 'list_pattern_case_patterns'],
+	[268, 'dict_pattern_elements'],
+	[269, 'subscripts'],
+	[270, 'dictionary_elements'],
+	[271, 'slice_group'],
+	[272, '__exec_statement_optional1_optional1'],
+	[273, '_assert_statement_optional1'],
+	[274, 'type_param'],
+	[275, '_type_param_optional1'],
+	[276, '_type_param_default'],
+	[277, 'type_params'],
+	[278, 'type_params_items'],
+	[279, 'tuple_pattern_elements'],
+	[280, 'case_pattern_list'],
+	[281, 'tuple_elements'],
+	[282, 'case_tuple_pattern_elements'],
+	[283, 'print_arguments'],
+	[284, 'print_chevron_arguments'],
+	[285, 'print_statement_chevron'],
+	[286, 'print_statement_plain'],
+	[287, 'wildcard_pattern'],
+	[288, 'class_pattern_arguments'],
+	[289, 'comprehension_clauses'],
+	[290, 'integer_hex'],
+	[291, 'integer_octal'],
+	[292, 'integer_binary'],
+	[293, 'integer_legacy_octal'],
+	[294, 'integer_decimal'],
+	[295, 'simple_pattern_negative'],
+	[296, 'except_clause_exception_named'],
+	[297, 'except_clause_exception_list'],
+	[298, 'except_clause_exception'],
+	[299, 'parenthesized_import_list'],
+	[300, 'splat_pattern_list'],
+	[301, 'splat_pattern_dictionary'],
+	[302, 'assignment_untyped'],
+	[303, 'assignment_uninitialized'],
+	[304, 'assignment_typed'],
+	[305, 'expression_statement_tuple'],
+	[306, 'with_clause_bare'],
+	[307, 'with_clause_parenthesized'],
+	[308, 'suite_inline'],
+	[309, 'suite_block'],
+	[310, 'suite_empty'],
+	[311, 'namespace_import_declaration'],
+	[312, 'comparison_operator_comparator'],
+	[313, 'yield_from_clause'],
+	[316, 'case_list_pattern'],
+	[317, 'case_tuple_pattern'],
+	[318, 'case_parenthesized_pattern'],
+	[321, 'names'],
+	[323, 'type_param_type_var'],
+	[324, 'type_param_type_var_tuple'],
+	[325, 'type_param_param_spec'],
+	[327, 'parenthesized_pattern'],
+	[328, 'constructor_declaration'],
+	[330, 'block_class_declaration'],
+	[331, 'suite_block_class_declaration'],
+	[332, 'decorated_definition_class_declaration'],
+	[333, 'module_repeat1'],
+	[334, 'import_prefix_repeat1'],
+	[335, '_import_list_repeat1'],
+	[336, '_match_block_repeat1'],
+	[337, 'try_statement_repeat1'],
+	[338, 'global_statement_repeat1'],
+	[339, 'decorated_definition_repeat1'],
+	[340, 'expression_list_repeat1'],
+	[341, 'union_pattern_repeat1'],
+	[342, '_parameters_repeat1'],
+	[343, '_patterns_repeat1'],
+	[344, 'comparison_operator_repeat1'],
+	[345, 'pattern_list_repeat1'],
+	[346, 'union_type_repeat1'],
+	[347, '_collection_elements_repeat1'],
+	[348, 'concatenated_string_repeat1'],
+	[349, 'string_repeat1'],
+	[350, 'string_content_repeat1'],
+	[351, 'format_specifier_repeat1'],
+	[352, 'simple_statements_elements_repeat1'],
+	[353, 'with_clause_with_items_repeat1'],
+	[354, 'types_repeat1'],
+	[355, 'argument_list_elements_repeat1'],
+	[356, 'list_pattern_case_patterns_repeat1'],
+	[357, 'dict_pattern_elements_repeat1'],
+	[358, 'subscripts_repeat1'],
+	[359, 'dictionary_elements_repeat1'],
+	[360, 'type_params_items_repeat1'],
+	[361, '_tuple_pattern_elements_repeat1'],
+	[362, 'case_pattern_list_repeat1'],
+	[363, '_tuple_elements_repeat1'],
+	[364, 'case_tuple_pattern_elements_repeat1'],
+	[365, '_print_arguments_repeat1'],
+	[366, 'class_pattern_arguments_repeat1'],
+	[367, 'comprehension_clauses_repeat1'],
+	[368, 'except_clause_exception_list_repeat1'],
+	[371, 'as_pattern_target'],
+	[372, 'format_expression'],
+	[373, 'method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -698,7 +694,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[134, 'module'],
 	[135, '_statement'],
 	[136, '_simple_statements'],
-	[377, 'simple_statements'],
+	[375, 'simple_statements'],
 	[137, 'import_statement'],
 	[138, 'import_prefix'],
 	[139, 'relative_import'],
@@ -753,7 +749,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[188, 'dotted_name'],
 	[189, 'case_pattern'],
 	[190, '_simple_pattern'],
-	[376, 'simple_pattern'],
+	[374, 'simple_pattern'],
 	[191, 'case_as_pattern'],
 	[192, 'union_pattern'],
 	[193, 'dict_pattern'],
@@ -772,165 +768,162 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[206, 'spread_pattern'],
 	[207, 'map_spread_pattern'],
 	[208, 'as_pattern'],
-	[209, '_expression_within_for_in_clause'],
-	[210, 'expression'],
-	[211, 'primary_expression'],
-	[212, 'not_operator'],
-	[213, 'boolean_operator'],
-	[214, 'binary_operator'],
-	[215, 'unary_operator'],
-	[216, 'not in'],
-	[217, 'is not'],
-	[218, 'comparison_operator'],
-	[219, 'lambda_expression'],
-	[220, 'lambda_expression'],
-	[221, 'assignment'],
-	[222, 'augmented_assignment'],
-	[223, 'bare_tuple_pattern'],
-	[224, '_right_hand_side'],
-	[225, 'yield'],
-	[226, 'attribute'],
-	[227, 'subscript'],
-	[228, 'slice'],
-	[229, 'call'],
-	[230, 'typed_parameter'],
-	[231, 'type'],
-	[232, 'splat_type'],
-	[233, 'generic_type'],
-	[234, 'union_type'],
-	[235, 'constrained_type'],
-	[236, 'member_type'],
-	[237, 'keyword_argument'],
-	[238, 'list'],
-	[239, 'set'],
-	[240, 'tuple'],
-	[241, 'dictionary'],
-	[242, 'pair'],
-	[243, 'list_comprehension'],
-	[244, 'dictionary_comprehension'],
-	[245, 'set_comprehension'],
-	[246, 'generator_expression'],
-	[247, 'parenthesized_expression'],
-	[248, 'collection_elements'],
-	[249, 'for_in_clause'],
-	[250, 'if_clause'],
-	[251, 'conditional_expression'],
-	[252, 'concatenated_string'],
-	[253, 'string'],
-	[254, 'string_content'],
-	[255, 'interpolation'],
-	[256, '_f_expression'],
-	[257, 'escape_sequence'],
-	[258, 'not_escape_sequence'],
-	[259, 'format_specifier'],
-	[260, 'integer'],
-	[261, 'float'],
-	[262, 'await'],
-	[263, 'positional_separator'],
-	[264, 'keyword_separator'],
-	[265, 'simple_statements_elements'],
-	[266, 'with_clause_with_items'],
-	[267, 'types'],
-	[268, 'argument_list_elements'],
-	[269, 'list_pattern_case_patterns'],
-	[270, 'dict_pattern_elements'],
-	[271, 'subscripts'],
-	[272, 'dictionary_elements'],
-	[273, 'slice_group'],
-	[274, '__exec_statement_optional1_optional1'],
-	[275, '_assert_statement_optional1'],
-	[276, 'type_param'],
-	[277, '_type_param_optional1'],
-	[278, '_type_param_default'],
-	[279, 'type_params'],
-	[280, 'type_params_items'],
-	[281, 'tuple_pattern_elements'],
-	[282, 'bare_tuple_pattern'],
-	[283, 'tuple_elements'],
-	[284, 'case_tuple_pattern_elements'],
-	[285, 'print_arguments'],
-	[286, 'print_chevron_arguments'],
-	[287, 'print_statement_chevron'],
-	[288, 'print_statement_plain'],
-	[289, 'wildcard_pattern'],
-	[290, 'class_pattern_arguments'],
-	[291, 'comprehension_clauses'],
-	[292, 'integer_hex'],
-	[293, 'integer_octal'],
-	[294, 'integer_binary'],
-	[295, 'integer_legacy_octal'],
-	[296, 'integer_decimal'],
-	[297, 'simple_pattern_negative'],
-	[298, 'except_clause_exception_named'],
-	[299, 'except_clause_exception_list'],
-	[300, 'except_clause_exception'],
-	[301, 'parenthesized_import_list'],
-	[302, 'spread_pattern'],
-	[303, 'map_spread_pattern'],
-	[304, 'assignment_untyped'],
-	[305, 'assignment_uninitialized'],
-	[306, 'assignment_typed'],
-	[307, 'expression_statement_tuple'],
-	[308, 'with_clause_bare'],
-	[309, 'with_clause_parenthesized'],
-	[310, 'suite_inline'],
-	[311, 'suite_block'],
-	[312, 'suite_empty'],
-	[313, 'namespace_import_declaration'],
-	[314, 'comparison_operator_comparator'],
-	[315, 'yield_from_clause'],
-	[317, 'case_list_pattern'],
-	[318, 'case_tuple_pattern'],
-	[319, 'case_parenthesized_pattern'],
-	[322, 'names'],
-	[324, 'type_param_type_var'],
-	[325, 'type_param_type_var_tuple'],
-	[326, 'type_param_param_spec'],
-	[328, 'parenthesized_pattern'],
-	[329, 'constructor_declaration'],
-	[331, 'block_class_declaration'],
-	[332, 'suite_block_class_declaration'],
-	[333, 'decorated_definition_class_declaration'],
-	[334, 'module_repeat1'],
-	[335, 'import_prefix_repeat1'],
-	[336, '_import_list_repeat1'],
-	[337, '_match_block_repeat1'],
-	[338, 'try_statement_repeat1'],
-	[339, 'global_statement_repeat1'],
-	[340, 'decorated_definition_repeat1'],
-	[341, 'expression_list_repeat1'],
-	[342, 'union_pattern_repeat1'],
-	[343, '_parameters_repeat1'],
-	[344, '_patterns_repeat1'],
-	[345, 'comparison_operator_repeat1'],
-	[346, 'pattern_list_repeat1'],
-	[347, 'union_type_repeat1'],
-	[348, '_collection_elements_repeat1'],
-	[349, 'for_in_clause_repeat1'],
-	[350, 'concatenated_string_repeat1'],
-	[351, 'string_repeat1'],
-	[352, 'string_content_repeat1'],
-	[353, 'format_specifier_repeat1'],
-	[354, 'simple_statements_elements_repeat1'],
-	[355, 'with_clause_with_items_repeat1'],
-	[356, 'types_repeat1'],
-	[357, 'argument_list_elements_repeat1'],
-	[358, 'list_pattern_case_patterns_repeat1'],
-	[359, 'dict_pattern_elements_repeat1'],
-	[360, 'subscripts_repeat1'],
-	[361, 'dictionary_elements_repeat1'],
-	[362, 'type_params_items_repeat1'],
-	[363, '_tuple_pattern_elements_repeat1'],
-	[364, 'case_pattern_list_repeat1'],
-	[365, '_tuple_elements_repeat1'],
-	[366, 'case_tuple_pattern_elements_repeat1'],
-	[367, '_print_arguments_repeat1'],
-	[368, 'class_pattern_arguments_repeat1'],
-	[369, 'comprehension_clauses_repeat1'],
-	[370, 'except_clause_exception_list_repeat1'],
-	[373, 'as_pattern_target'],
-	[374, 'format_expression'],
-	[375, 'method_declaration'],
+	[209, 'expression'],
+	[210, 'primary_expression'],
+	[211, 'not_operator'],
+	[212, 'boolean_operator'],
+	[213, 'binary_operator'],
+	[214, 'unary_operator'],
+	[215, 'not in'],
+	[216, 'is not'],
+	[217, 'comparison_operator'],
+	[218, 'lambda'],
+	[219, 'assignment'],
+	[220, 'augmented_assignment'],
+	[221, 'bare_tuple_pattern'],
+	[222, '_right_hand_side'],
+	[223, 'yield'],
+	[224, 'attribute'],
+	[225, 'subscript'],
+	[226, 'slice'],
+	[227, 'call'],
+	[228, 'typed_parameter'],
+	[229, 'type'],
+	[230, 'splat_type'],
+	[231, 'generic_type'],
+	[232, 'union_type'],
+	[233, 'constrained_type'],
+	[234, 'member_type'],
+	[235, 'keyword_argument'],
+	[236, 'list'],
+	[237, 'set'],
+	[238, 'tuple'],
+	[239, 'dictionary'],
+	[240, 'pair'],
+	[241, 'list_comprehension'],
+	[242, 'dictionary_comprehension'],
+	[243, 'set_comprehension'],
+	[244, 'generator_expression'],
+	[245, 'parenthesized_expression'],
+	[246, 'collection_elements'],
+	[247, 'for_in_clause'],
+	[248, 'if_clause'],
+	[249, 'conditional_expression'],
+	[250, 'concatenated_string'],
+	[251, 'string'],
+	[252, 'string_content'],
+	[253, 'interpolation'],
+	[254, '_f_expression'],
+	[255, 'escape_sequence'],
+	[256, 'not_escape_sequence'],
+	[257, 'format_specifier'],
+	[258, 'integer'],
+	[259, 'float'],
+	[260, 'await'],
+	[261, 'positional_separator'],
+	[262, 'keyword_separator'],
+	[263, 'simple_statements_elements'],
+	[264, 'with_clause_with_items'],
+	[265, 'types'],
+	[266, 'argument_list_elements'],
+	[267, 'list_pattern_case_patterns'],
+	[268, 'dict_pattern_elements'],
+	[269, 'subscripts'],
+	[270, 'dictionary_elements'],
+	[271, 'slice_group'],
+	[272, '__exec_statement_optional1_optional1'],
+	[273, '_assert_statement_optional1'],
+	[274, 'type_param'],
+	[275, '_type_param_optional1'],
+	[276, '_type_param_default'],
+	[277, 'type_params'],
+	[278, 'type_params_items'],
+	[279, 'tuple_pattern_elements'],
+	[280, 'bare_tuple_pattern'],
+	[281, 'tuple_elements'],
+	[282, 'case_tuple_pattern_elements'],
+	[283, 'print_arguments'],
+	[284, 'print_chevron_arguments'],
+	[285, 'print_statement_chevron'],
+	[286, 'print_statement_plain'],
+	[287, 'wildcard_pattern'],
+	[288, 'class_pattern_arguments'],
+	[289, 'comprehension_clauses'],
+	[290, 'integer_hex'],
+	[291, 'integer_octal'],
+	[292, 'integer_binary'],
+	[293, 'integer_legacy_octal'],
+	[294, 'integer_decimal'],
+	[295, 'simple_pattern_negative'],
+	[296, 'except_clause_exception_named'],
+	[297, 'except_clause_exception_list'],
+	[298, 'except_clause_exception'],
+	[299, 'parenthesized_import_list'],
+	[300, 'spread_pattern'],
+	[301, 'map_spread_pattern'],
+	[302, 'assignment_untyped'],
+	[303, 'assignment_uninitialized'],
+	[304, 'assignment_typed'],
+	[305, 'expression_statement_tuple'],
+	[306, 'with_clause_bare'],
+	[307, 'with_clause_parenthesized'],
+	[308, 'suite_inline'],
+	[309, 'suite_block'],
+	[310, 'suite_empty'],
+	[311, 'namespace_import_declaration'],
+	[312, 'comparison_operator_comparator'],
+	[313, 'yield_from_clause'],
+	[316, 'case_list_pattern'],
+	[317, 'case_tuple_pattern'],
+	[318, 'case_parenthesized_pattern'],
+	[321, 'names'],
+	[323, 'type_param_type_var'],
+	[324, 'type_param_type_var_tuple'],
+	[325, 'type_param_param_spec'],
+	[327, 'parenthesized_pattern'],
+	[328, 'constructor_declaration'],
+	[330, 'block_class_declaration'],
+	[331, 'suite_block_class_declaration'],
+	[332, 'decorated_definition_class_declaration'],
+	[333, 'module_repeat1'],
+	[334, 'import_prefix_repeat1'],
+	[335, '_import_list_repeat1'],
+	[336, '_match_block_repeat1'],
+	[337, 'try_statement_repeat1'],
+	[338, 'global_statement_repeat1'],
+	[339, 'decorated_definition_repeat1'],
+	[340, 'expression_list_repeat1'],
+	[341, 'union_pattern_repeat1'],
+	[342, '_parameters_repeat1'],
+	[343, '_patterns_repeat1'],
+	[344, 'comparison_operator_repeat1'],
+	[345, 'pattern_list_repeat1'],
+	[346, 'union_type_repeat1'],
+	[347, '_collection_elements_repeat1'],
+	[348, 'concatenated_string_repeat1'],
+	[349, 'string_repeat1'],
+	[350, 'string_content_repeat1'],
+	[351, 'format_specifier_repeat1'],
+	[352, 'simple_statements_elements_repeat1'],
+	[353, 'with_clause_with_items_repeat1'],
+	[354, 'types_repeat1'],
+	[355, 'argument_list_elements_repeat1'],
+	[356, 'list_pattern_case_patterns_repeat1'],
+	[357, 'dict_pattern_elements_repeat1'],
+	[358, 'subscripts_repeat1'],
+	[359, 'dictionary_elements_repeat1'],
+	[360, 'type_params_items_repeat1'],
+	[361, '_tuple_pattern_elements_repeat1'],
+	[362, 'case_pattern_list_repeat1'],
+	[363, '_tuple_elements_repeat1'],
+	[364, 'case_tuple_pattern_elements_repeat1'],
+	[365, '_print_arguments_repeat1'],
+	[366, 'class_pattern_arguments_repeat1'],
+	[367, 'comprehension_clauses_repeat1'],
+	[368, 'except_clause_exception_list_repeat1'],
+	[371, 'as_pattern_target'],
+	[372, 'format_expression'],
+	[373, 'method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -1357,8 +1350,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.MapSpreadPattern;
 		case 'as_pattern':
 			return TSKindId.AsPattern;
-		case '_expression_within_for_in_clause':
-			return TSKindId.ExpressionWithinForInClause;
 		case 'expression':
 			return TSKindId.Expression;
 		case 'primary_expression':
@@ -1377,10 +1368,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.IsNot;
 		case 'comparison_operator':
 			return TSKindId.ComparisonOperator;
-		case 'lambda_expression':
-			return TSKindId.LambdaExpression;
-		case 'lambda_within_for_in_clause':
-			return TSKindId.LambdaWithinForInClause;
+		case 'lambda':
+			return TSKindId.Lambda;
 		case 'assignment':
 			return TSKindId.Assignment;
 		case 'augmented_assignment':
@@ -1625,8 +1614,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.UnionTypeRepeat1;
 		case '_collection_elements_repeat1':
 			return TSKindId._CollectionElementsRepeat1;
-		case 'for_in_clause_repeat1':
-			return TSKindId.ForInClauseRepeat1;
 		case 'concatenated_string_repeat1':
 			return TSKindId.ConcatenatedStringRepeat1;
 		case 'string_repeat1':
@@ -1791,8 +1778,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Tilde;
 		case 'is':
 			return TSKindId.IsKeyword;
-		case 'lambda':
-			return TSKindId.LambdaKeyword;
 		case '\\':
 			return TSKindId.Bslash;
 		case 'print':
@@ -1966,16 +1951,11 @@ export enum PatternKind {
 	ParenthesizedPattern = 'parenthesized_pattern'
 }
 
-export enum ExpressionWithinForInClauseKind {
-	Expression = 'expression',
-	LambdaExpression = 'lambda_expression'
-}
-
 export enum ExpressionKind {
 	ComparisonOperator = 'comparison_operator',
 	NotOperator = 'not_operator',
 	BooleanOperator = 'boolean_operator',
-	LambdaExpression = 'lambda_expression',
+	Lambda = 'lambda',
 	PrimaryExpression = 'primary_expression',
 	ConditionalExpression = 'conditional_expression',
 	NamedExpression = 'named_expression'
@@ -4705,6 +4685,55 @@ export interface ComparisonOperator {
 	readonly comparators: () => NonEmptyArray<ComparisonOperatorComparator>;
 }
 
+export interface Lambda {
+	readonly $type: TSKindId.Lambda;
+	readonly _parameters?: LambdaParameters;
+	readonly _body: Expression;
+	readonly __slotNames__?: {
+		readonly _parameters: 'parameters';
+		readonly _body: 'body';
+	};
+	readonly __inputHints__?: {
+		readonly parameters?: readonly Parameter[] | undefined;
+		readonly body:
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
+			| Expression;
+	};
+	readonly __wrapperHints__?: {
+		readonly parameters: LambdaParameters;
+	};
+	readonly __looseHints__?: {
+		readonly parameters?:
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
+			| ParametersElements;
+	};
+	readonly __bareNodes__?: {
+		readonly parameters: _N19;
+		readonly body: never;
+	};
+	readonly __placedIds__?: {
+		readonly parameters: _N21;
+	};
+	readonly __refusedWords__?: {
+		readonly body: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly parameters: SlotHint<
+			Exclude<NonNullable<T.Lambda.Config>['parameters'], readonly unknown[]> | ReturnType<T.Lambda['parameters']>,
+			true
+		>;
+		readonly body: SlotHint<NonNullable<T.Lambda.Config>['body']>;
+		readonly $placed: {
+			readonly parameters: PlacedHint<T.Lambda.LooseConfig['parameters'], _N21, _N21>;
+		};
+		readonly $listSlots: {
+			readonly parameters: ListSlotHint<T.LambdaParameters.BuildArgs, true>;
+		};
+	};
+	readonly parameters: () => NonEmptyArray<Parameter> | undefined;
+	readonly body: () => Expression;
+}
+
 export interface AugmentedAssignment {
 	readonly $type: TSKindId.AugmentedAssignment;
 	readonly _left: Pattern | PatternList;
@@ -5692,48 +5721,34 @@ export interface ForInClause {
 	readonly $type: TSKindId.ForInClause;
 	readonly _async: boolean;
 	readonly _target: Pattern | PatternList;
-	readonly _iterables: NonEmptyArray<Expression | LambdaExpression>;
-	readonly _trailing_comma?: TSKindId.Comma | 0;
+	readonly _iterable: Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>;
 	readonly __slotNames__?: {
 		readonly _async: 'async';
 		readonly _target: 'target';
-		readonly _iterables: 'iterables';
-		readonly _trailing_comma: 'trailingComma';
+		readonly _iterable: 'iterable';
 	};
 	readonly __inputHints__?: {
 		readonly async?: BaseBooleanKeyword<'async'>;
-		readonly iterables: NonEmptyArray<
+		readonly iterable:
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
-			| Expression
-			| LambdaExpression
-		>;
-		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
-	};
-	readonly __looseHints__?: {
-		readonly trailing_comma?: TSKindId.Comma | 0 | null;
+			| Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>;
 	};
 	readonly __bareNodes__?: {
 		readonly target: never;
-		readonly iterables: never;
+		readonly iterable: never;
 	};
 	readonly __refusedWords__?: {
 		readonly target: _W0;
-		readonly iterables: _W0;
+		readonly iterable: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForInClause.Config>['async'], true>;
 		readonly target: SlotHint<T.Pattern | T.PatternList>;
-		readonly iterables: SlotHint<
-			NonEmptyArray<Extract<NonNullable<NonNullable<T.ForInClause.Config>['iterables']>, readonly unknown[]>[number]>,
-			false,
-			true
-		>;
-		readonly trailingComma: SlotHint<NonNullable<T.ForInClause.Options>['trailingComma'], true>;
+		readonly iterable: SlotHint<NonNullable<T.ForInClause.Config>['iterable']>;
 	};
 	readonly async: () => boolean;
 	readonly target: () => Pattern | PatternList;
-	readonly iterables: () => NonEmptyArray<Expression | LambdaExpression>;
-	readonly trailingComma: () => NonNullable<T.ForInClause.Options>['trailingComma'] | undefined;
+	readonly iterable: () => Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>;
 }
 
 export interface IfClause {
@@ -8203,57 +8218,6 @@ export interface AsPatternTarget {
 	readonly content: () => Expression;
 }
 
-export interface LambdaExpression {
-	readonly $type: TSKindId.LambdaExpression;
-	readonly _parameters?: LambdaParameters;
-	readonly _body: Expression | LambdaExpression;
-	readonly __slotNames__?: {
-		readonly _parameters: 'parameters';
-		readonly _body: 'body';
-	};
-	readonly __inputHints__?: {
-		readonly parameters?: readonly Parameter[] | undefined;
-		readonly body:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
-			| Expression
-			| LambdaExpression;
-	};
-	readonly __wrapperHints__?: {
-		readonly parameters: LambdaParameters;
-	};
-	readonly __looseHints__?: {
-		readonly parameters?:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
-			| ParametersElements;
-	};
-	readonly __bareNodes__?: {
-		readonly parameters: _N19;
-		readonly body: never;
-	};
-	readonly __placedIds__?: {
-		readonly parameters: _N21;
-	};
-	readonly __refusedWords__?: {
-		readonly body: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly parameters: SlotHint<
-			| Exclude<NonNullable<T.LambdaExpression.Config>['parameters'], readonly unknown[]>
-			| ReturnType<T.LambdaExpression['parameters']>,
-			true
-		>;
-		readonly body: SlotHint<NonNullable<T.LambdaExpression.Config>['body']>;
-		readonly $placed: {
-			readonly parameters: PlacedHint<T.LambdaExpression.LooseConfig['parameters'], _N21, _N21>;
-		};
-		readonly $listSlots: {
-			readonly parameters: ListSlotHint<T.LambdaParameters.BuildArgs, true>;
-		};
-	};
-	readonly parameters: () => NonEmptyArray<Parameter> | undefined;
-	readonly body: () => Expression | LambdaExpression;
-}
-
 export interface FormatExpression {
 	readonly $type: TSKindId.FormatExpression;
 	readonly _expression: Expression | ExpressionList | PatternList | Yield;
@@ -8472,7 +8436,7 @@ type _N0 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8538,7 +8502,7 @@ type _N2 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8597,7 +8561,7 @@ type _N8 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -8674,7 +8638,7 @@ type _N10 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8760,7 +8724,7 @@ type _N11 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8860,7 +8824,7 @@ type _N14 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -8904,7 +8868,7 @@ type _N16 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -8950,7 +8914,7 @@ type _N17 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9012,7 +8976,7 @@ type _N20 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9091,7 +9055,7 @@ type _N23 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9152,7 +9116,7 @@ type _N24 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9246,7 +9210,7 @@ type _N31 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Slice
@@ -9293,7 +9257,7 @@ type _N32 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9339,7 +9303,7 @@ type _N33 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Yield
 	| TSKindId.Attribute
 	| TSKindId.Subscript
@@ -9384,7 +9348,7 @@ type _N34 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9428,7 +9392,7 @@ type _N35 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9478,7 +9442,7 @@ type _N37 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9531,7 +9495,7 @@ type _N38 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9594,7 +9558,7 @@ type _N39 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9677,7 +9641,7 @@ type _N40 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9795,7 +9759,7 @@ type _N42 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -10249,6 +10213,7 @@ export interface OptionsHintMap {
 	binaryOperator: BinaryOperator.Hints;
 	unaryOperator: UnaryOperator.Hints;
 	comparisonOperator: ComparisonOperator.Hints;
+	lambda: Lambda.Hints;
 	augmentedAssignment: AugmentedAssignment.Hints;
 	yield: Yield.Hints;
 	attribute: Attribute.Hints;
@@ -10331,7 +10296,6 @@ export interface OptionsHintMap {
 	bareTuplePattern: BareTuplePattern.Hints;
 	spreadPattern: SpreadPattern.Hints;
 	mapSpreadPattern: MapSpreadPattern.Hints;
-	lambdaExpression: LambdaExpression.Hints;
 }
 
 export namespace Module {
@@ -11095,7 +11059,7 @@ export namespace ExpressionList {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -11528,6 +11492,22 @@ export namespace ComparisonOperator {
 	}
 }
 
+export namespace Lambda {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly lambdaKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
+		};
+	}
+}
+
 export namespace AugmentedAssignment {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -11953,7 +11933,7 @@ export namespace CollectionElements {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12023,9 +12003,6 @@ export namespace ForInClause {
 				readonly after?: WhitespaceKindId;
 			};
 			readonly before?: WhitespaceKindId;
-			readonly comma?: {
-				readonly before?: WhitespaceKindId;
-			};
 			readonly forKeyword?: {
 				readonly after?: WhitespaceKindId;
 				readonly before?: WhitespaceKindId;
@@ -12034,96 +12011,6 @@ export namespace ForInClause {
 				readonly after?: WhitespaceKindId;
 				readonly before?: WhitespaceKindId;
 			};
-			readonly iterables?: {
-				readonly attribute?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly await?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly binaryOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly booleanOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly call?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly comparisonOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly concatenatedString?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly conditionalExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly dictionary?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly dictionaryComprehension?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly ellipsis?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly false?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly generatorExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly lambdaExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly list?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly listComprehension?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly namedExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly none?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly notOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly parenthesizedExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly separator?: {
-					readonly comma?: {
-						readonly after?: WhitespaceKindId;
-						readonly before?: WhitespaceKindId;
-					};
-				};
-				readonly set?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly setComprehension?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly string?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly subscript?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly true?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly tuple?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly unaryOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-			};
-			readonly trailingComma?: TSKindId.Comma | null;
 		};
 	}
 }
@@ -12301,7 +12188,7 @@ export namespace SimpleStatementsElements {
 				readonly importStatement?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12444,7 +12331,7 @@ export namespace Types {
 				readonly genericType?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12553,7 +12440,7 @@ export namespace ArgumentListElements {
 				readonly keywordArgument?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12703,7 +12590,7 @@ export namespace Subscripts {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12914,7 +12801,7 @@ export namespace TupleElements {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13045,7 +12932,7 @@ export namespace PrintArguments {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13142,7 +13029,7 @@ export namespace PrintChevronArguments {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13327,7 +13214,7 @@ export namespace ExceptClauseExceptionList {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13482,7 +13369,7 @@ export namespace ExpressionStatementTuple {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13936,22 +13823,6 @@ export namespace MapSpreadPattern {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
 			readonly starStar?: {
-				readonly after?: WhitespaceKindId;
-			};
-		};
-	}
-}
-
-export namespace LambdaExpression {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly colon?: {
-				readonly after?: WhitespaceKindId;
-				readonly before?: WhitespaceKindId;
-			};
-			readonly lambdaKeyword?: {
 				readonly after?: WhitespaceKindId;
 			};
 		};
@@ -15009,6 +14880,21 @@ export interface ComparisonOperatorNs extends NodeNs<
 > {
 	readonly BuildArgs: ComparisonOperator.BuildArgs;
 	readonly LooseArgs: ComparisonOperator.LooseArgs;
+}
+
+export interface LambdaNs extends NodeNs<
+	Lambda,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	Lambda.Bound,
+	never,
+	TSKindId.Lambda,
+	Lambda.Parsed,
+	never
+> {
+	readonly BuildArgs: Lambda.BuildArgs;
+	readonly LooseArgs: Lambda.LooseArgs;
 }
 
 export interface AugmentedAssignmentNs extends NodeNs<
@@ -16673,21 +16559,6 @@ export interface AsPatternTargetNs extends NodeNs<
 	readonly LooseArgs: AsPatternTarget.LooseArgs;
 }
 
-export interface LambdaExpressionNs extends NodeNs<
-	LambdaExpression,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	LambdaExpression.Bound,
-	never,
-	TSKindId.LambdaExpression,
-	LambdaExpression.Parsed,
-	never
-> {
-	readonly BuildArgs: LambdaExpression.BuildArgs;
-	readonly LooseArgs: LambdaExpression.LooseArgs;
-}
-
 export interface FormatExpressionNs extends NodeNs<
 	FormatExpression,
 	LeafScalarMap,
@@ -16881,6 +16752,7 @@ export interface NamespaceMap {
 	[TSKindId.BinaryOperator]: BinaryOperatorNs;
 	[TSKindId.UnaryOperator]: UnaryOperatorNs;
 	[TSKindId.ComparisonOperator]: ComparisonOperatorNs;
+	[TSKindId.Lambda]: LambdaNs;
 	[TSKindId.AugmentedAssignment]: AugmentedAssignmentNs;
 	[TSKindId.Yield]: YieldNs;
 	[TSKindId.Attribute]: AttributeNs;
@@ -16991,7 +16863,6 @@ export interface NamespaceMap {
 	[TSKindId.SpreadPattern]: SpreadPatternNs;
 	[TSKindId.MapSpreadPattern]: MapSpreadPatternNs;
 	[TSKindId.AsPatternTarget]: AsPatternTargetNs;
-	[TSKindId.LambdaExpression]: LambdaExpressionNs;
 	[TSKindId.FormatExpression]: FormatExpressionNs;
 	[TSKindId.MethodDeclaration]: MethodDeclarationNs;
 	[TSKindId.WildcardImport]: WildcardImportNs;
@@ -17094,6 +16965,7 @@ export interface BoundByKindId {
 	[TSKindId.BinaryOperator]: BinaryOperator.Bound;
 	[TSKindId.UnaryOperator]: UnaryOperator.Bound;
 	[TSKindId.ComparisonOperator]: ComparisonOperator.Bound;
+	[TSKindId.Lambda]: Lambda.Bound;
 	[TSKindId.AugmentedAssignment]: AugmentedAssignment.Bound;
 	[TSKindId.Yield]: Yield.Bound;
 	[TSKindId.Attribute]: Attribute.Bound;
@@ -17204,7 +17076,6 @@ export interface BoundByKindId {
 	[TSKindId.SpreadPattern]: SpreadPattern.Bound;
 	[TSKindId.MapSpreadPattern]: MapSpreadPattern.Bound;
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Bound;
-	[TSKindId.LambdaExpression]: LambdaExpression.Bound;
 	[TSKindId.FormatExpression]: FormatExpression.Bound;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Bound;
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Bound;
@@ -17287,6 +17158,7 @@ export interface ParsedByKindId {
 	[TSKindId.BinaryOperator]: BinaryOperator.Parsed;
 	[TSKindId.UnaryOperator]: UnaryOperator.Parsed;
 	[TSKindId.ComparisonOperator]: ComparisonOperator.Parsed;
+	[TSKindId.Lambda]: Lambda.Parsed;
 	[TSKindId.AugmentedAssignment]: AugmentedAssignment.Parsed;
 	[TSKindId.Yield]: Yield.Parsed;
 	[TSKindId.Attribute]: Attribute.Parsed;
@@ -17397,7 +17269,6 @@ export interface ParsedByKindId {
 	[TSKindId.SpreadPattern]: SpreadPattern.Parsed;
 	[TSKindId.MapSpreadPattern]: MapSpreadPattern.Parsed;
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Parsed;
-	[TSKindId.LambdaExpression]: LambdaExpression.Parsed;
 	[TSKindId.FormatExpression]: FormatExpression.Parsed;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Parsed;
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Parsed;
@@ -17592,6 +17463,7 @@ export interface TypeKeyOf {
 	[TSKindId.BinaryOperator]: 'binaryOperator';
 	[TSKindId.UnaryOperator]: 'unaryOperator';
 	[TSKindId.ComparisonOperator]: 'comparisonOperator';
+	[TSKindId.Lambda]: 'lambda';
 	[TSKindId.AugmentedAssignment]: 'augmentedAssignment';
 	[TSKindId.Yield]: 'yield';
 	[TSKindId.Attribute]: 'attribute';
@@ -17702,7 +17574,6 @@ export interface TypeKeyOf {
 	[TSKindId.SpreadPattern]: 'spreadPattern';
 	[TSKindId.MapSpreadPattern]: 'mapSpreadPattern';
 	[TSKindId.AsPatternTarget]: 'asPatternTarget';
-	[TSKindId.LambdaExpression]: 'lambdaExpression';
 	[TSKindId.FormatExpression]: 'formatExpression';
 	[TSKindId.MethodDeclaration]: 'methodDeclaration';
 	[TSKindId.WildcardImport]: 'wildcardImport';
@@ -19742,6 +19613,25 @@ export namespace ComparisonOperator {
 	>;
 }
 
+export namespace Lambda {
+	export type Config = ConfigFor<TSKindId.Lambda>;
+	export interface Bound extends BoundOf<T.Lambda, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.Lambda['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.Lambda, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.Lambda['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.Lambda['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.Lambda>;
+	export type LooseConfig = LooseConfigFor<TSKindId.Lambda>;
+	export type BuildArgs = [config: ConfigOf<T.Lambda>];
+	export type LooseArgs = [config: T.Lambda.Loose];
+	export type Kind = TSKindId.Lambda;
+}
+
 export namespace AugmentedAssignment {
 	export type Config = ConfigFor<TSKindId.AugmentedAssignment>;
 	export interface Bound extends BoundOf<T.AugmentedAssignment, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -20346,10 +20236,7 @@ export namespace CollectionElements {
 }
 
 export namespace ForInClause {
-	export type Config = OmitEach<ConfigFor<TSKindId.ForInClause>, 'trailingComma'>;
-	export type Options = {
-		readonly trailingComma?: TSKindId.Comma | null;
-	};
+	export type Config = ConfigFor<TSKindId.ForInClause>;
 	export interface Bound extends BoundOf<T.ForInClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
 		readonly $type: T.ForInClause['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -20362,19 +20249,9 @@ export namespace ForInClause {
 	}
 	export type Loose = LooseFor<TSKindId.ForInClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ForInClause>;
-	export type BuildArgs = [
-		config: OmitRegistered<ConfigOf<T.ForInClause>, 'trailingComma'>,
-		options?: T.ForInClause.Options
-	];
-	export type LooseArgs = [config: T.ForInClause.Loose, options?: T.ForInClause.Options];
+	export type BuildArgs = [config: ConfigOf<T.ForInClause>];
+	export type LooseArgs = [config: T.ForInClause.Loose];
 	export type Kind = TSKindId.ForInClause;
-	type NonEmptySlots = Proven<
-		[
-			KeyRefusesEmpty<Config, 'iterables'>,
-			KeyRefusesEmpty<LooseConfig, 'iterables'>,
-			SetterRefusesEmpty<Bound, 'iterables'>
-		]
-	>;
 }
 
 export namespace IfClause {
@@ -24124,25 +24001,6 @@ export namespace AsPatternTarget {
 	export type BuildArgs = [value: Admit<T.Expression>];
 	export type LooseArgs = [value: T.AsPatternTarget.Loose];
 	export type Kind = TSKindId.AsPatternTarget;
-}
-
-export namespace LambdaExpression {
-	export type Config = ConfigFor<TSKindId.LambdaExpression>;
-	export interface Bound extends BoundOf<T.LambdaExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.LambdaExpression['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.LambdaExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.LambdaExpression['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.LambdaExpression['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.LambdaExpression>;
-	export type LooseConfig = LooseConfigFor<TSKindId.LambdaExpression>;
-	export type BuildArgs = [config: ConfigOf<T.LambdaExpression>];
-	export type LooseArgs = [config: T.LambdaExpression.Loose];
-	export type Kind = TSKindId.LambdaExpression;
 }
 
 export namespace FormatExpression {

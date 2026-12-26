@@ -78,6 +78,7 @@ export {
 	coerceToBinaryOperator as buildBinaryOperator,
 	coerceToUnaryOperator as buildUnaryOperator,
 	coerceToComparisonOperator as buildComparisonOperator,
+	coerceToLambda as buildLambda,
 	coerceToAugmentedAssignment as buildAugmentedAssignment,
 	coerceToYield as buildYield,
 	coerceToAttribute as buildAttribute,
@@ -209,7 +210,6 @@ export {
 	coerceToSpreadPattern as buildSpreadPattern,
 	coerceToMapSpreadPattern as buildMapSpreadPattern,
 	coerceToAsPatternTarget as buildAsPatternTarget,
-	coerceToLambdaExpression as buildLambdaExpression,
 	coerceToFormatExpression as buildFormatExpression,
 	coerceToMethodDeclaration as buildMethodDeclaration
 } from './coerce.js';

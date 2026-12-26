@@ -109,6 +109,7 @@ export const records = {
 	BinaryOperatorNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
 	UnaryOperatorNode: { words: 4, operator: { word: 2 }, argument: { word: 3 } },
 	ComparisonOperatorNode: { words: 4, left: { word: 2 }, comparators: { word: 3, run: true } },
+	LambdaNode: { words: 4, parameters: { word: 2 }, body: { word: 3 } },
 	AugmentedAssignmentNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
 	YieldNode: { words: 3, content: { word: 2 } },
 	AttributeNode: { words: 4, object: { word: 2 }, property: { word: 3 } },
@@ -134,13 +135,7 @@ export const records = {
 	GeneratorExpressionNode: { words: 4, body: { word: 2 }, clauses: { word: 3 } },
 	ParenthesizedExpressionNode: { words: 3, expression: { word: 2 } },
 	CollectionElementsNode: { words: 3, item: { word: 2, run: true } },
-	ForInClauseNode: {
-		words: 6,
-		async_: { word: 2, bit: 0 },
-		target: { word: 3 },
-		iterables: { word: 4, run: true },
-		trailing_comma: { word: 5 }
-	},
+	ForInClauseNode: { words: 5, async_: { word: 2, bit: 0 }, target: { word: 3 }, iterable: { word: 4 } },
 	IfClauseNode: { words: 3, condition: { word: 2 } },
 	ConditionalExpressionNode: { words: 5, consequence: { word: 2 }, condition: { word: 3 }, alternative: { word: 4 } },
 	ConcatenatedStringNode: { words: 3, string: { word: 2, run: true } },
@@ -288,6 +283,5 @@ export const records = {
 	BareTuplePatternNode: { words: 3, elements: { word: 2, run: true } },
 	SpreadPatternNode: { words: 3, pattern: { word: 2 } },
 	MapSpreadPatternNode: { words: 3, pattern: { word: 2 } },
-	AsPatternTargetNode: { words: 3, content: { word: 2 } },
-	LambdaExpressionNode: { words: 4, parameters: { word: 2 }, body: { word: 3 } }
+	AsPatternTargetNode: { words: 3, content: { word: 2 } }
 } as const;

@@ -1813,10 +1813,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
-		ReturnType<typeof F.buildYieldFromClause>
-	>;
+	readonly yieldFromClause$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildYieldFromClause>>;
 	readonly yieldFromClause$conditional: Seat<
 		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
@@ -1939,7 +1936,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly yield_$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$boolean: Seat<ArgsOf<Builders['buildBooleanOperator']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$lambda: Seat<ArgsOf<Builders['buildLambdaExpression']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$conditional: Seat<ArgsOf<Builders['buildConditionalExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named: Seat<ArgsOf<Builders['buildNamedExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$expressionList: Seat<ArgsOf<Builders['buildExpressionList']>, ReturnType<typeof F.buildYield>>;
@@ -2178,7 +2175,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
+		ArgsOf<Builders['buildLambda']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$conditional: Seat<
@@ -2673,10 +2670,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
-		ReturnType<typeof F.buildReturnStatement>
-	>;
+	readonly returnStatement$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildReturnStatement>>;
 	readonly returnStatement$conditional: Seat<
 		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
@@ -2806,10 +2800,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
-		ReturnType<typeof F.buildDeleteStatement>
-	>;
+	readonly deleteStatement$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildDeleteStatement>>;
 	readonly deleteStatement$conditional: Seat<
 		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
@@ -2970,13 +2961,13 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$lambda: <
 		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Builders['buildLambdaExpression']>[0]>
+			ConfigObject<ArgsOf<Builders['buildLambda']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Builders['buildLambdaExpression']>[0]>
+					ConfigObject<ArgsOf<Builders['buildLambda']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildRaiseStatement']>
 	) => ReturnType<Builders['buildRaiseStatement']>;
@@ -3351,7 +3342,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly type$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildType>>;
 	readonly type$boolean: Seat<ArgsOf<Builders['buildBooleanOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$lambda: Seat<ArgsOf<Builders['buildLambdaExpression']>, ReturnType<typeof F.buildType>>;
+	readonly type$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildType>>;
 	readonly type$conditional: Seat<ArgsOf<Builders['buildConditionalExpression']>, ReturnType<typeof F.buildType>>;
 	readonly type$named: Seat<ArgsOf<Builders['buildNamedExpression']>, ReturnType<typeof F.buildType>>;
 	readonly type$splatType: Seat<ArgsOf<Builders['buildSplatType']>, ReturnType<typeof F.buildType>>;
@@ -3457,7 +3448,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly comparison: Overlay.Routes<Builders>['comparisonOperator'];
 		readonly not: Builders['buildNotOperator'];
 		readonly boolean: Builders['buildBooleanOperator'];
-		readonly lambda: Builders['buildLambdaExpression'];
+		readonly lambda: Builders['buildLambda'];
 		readonly primary: Overlay.Routes<Builders>['primaryExpression'];
 		readonly conditional: Builders['buildConditionalExpression'];
 		readonly named: Overlay.Routes<Builders>['namedExpression'];

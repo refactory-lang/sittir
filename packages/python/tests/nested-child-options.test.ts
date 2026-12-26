@@ -29,17 +29,6 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 		const tagged = coerceToString({ stringStart: { $type: py.kinds.StringStart, quote: "'" }, contents: [] } as never);
 		expect(String(await py.render(tagged))).toBe("''");
 	});
-
-	it('gives a tagged comprehension clause its trailing comma', async () => {
-		const py = await engine;
-		const built = py.build.listComprehension({
-			body: py.kinds.Expression,
-			clauses: {
-				contents: [{ $type: py.kinds.ForInClause, left: py.kinds.Pattern, rights: [py.kinds.Expression], trailingComma: py.kinds.Comma }]
-			}
-		} as never) as unknown as { clauses(): readonly { trailingComma(): unknown }[] };
-		expect(built.clauses()[0]!.trailingComma()).toBe(py.kinds.Comma);
-	});
 });
 
 describe.each(['object', 'arena'] as const)('an option split keeps the slots the config inherits, %s storage', (nodeStorage) => {

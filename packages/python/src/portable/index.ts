@@ -26,7 +26,7 @@ export interface PortableIds {
 	comment: TSKindId.Comment;
 	'comment.line': TSKindId.Comment;
 	declaration:
-		| 321
+		| 320
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentTyped
 		| TSKindId.AssignmentUninitialized
@@ -77,7 +77,7 @@ export interface PortableIds {
 	'declaration.member.method.static': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
-		| 321
+		| 320
 		| TSKindId.DefaultParameter
 		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
@@ -88,7 +88,7 @@ export interface PortableIds {
 		| TSKindId.SplatPatternList
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
-	'declaration.parameter.identifier': 321 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'declaration.parameter.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'declaration.parameter.spread':
 		| TSKindId.MapSpreadPattern
 		| TSKindId.SpreadPattern
@@ -132,7 +132,7 @@ export interface PortableIds {
 	'element.spread.map': TSKindId.DictionarySplat;
 	'element.spread.parenthesized': TSKindId.ParenthesizedListSplat;
 	expression:
-		| 321
+		| 320
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -176,8 +176,7 @@ export interface PortableIds {
 		| TSKindId.IntegerOctalLong
 		| TSKindId.IntegerOctalPlain
 		| TSKindId.Interpolation
-		| TSKindId.LambdaExpression
-		| TSKindId.LambdaWithinForInClause
+		| TSKindId.Lambda
 		| TSKindId.List
 		| TSKindId.ListComprehension
 		| TSKindId.MemberType
@@ -278,7 +277,7 @@ export interface PortableIds {
 	'expression.comprehension.map': TSKindId.DictionaryComprehension;
 	'expression.comprehension.set': TSKindId.SetComprehension;
 	'expression.conditional': TSKindId.ConditionalExpression;
-	'expression.identifier': 321 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'expression.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'expression.interpolation':
 		| TSKindId.FormatExpression
 		| TSKindId.FormatSpecifier
@@ -286,7 +285,7 @@ export interface PortableIds {
 		| TSKindId.TypeConversion;
 	'expression.interpolation.conversion': TSKindId.TypeConversion;
 	'expression.interpolation.format': TSKindId.FormatSpecifier;
-	'expression.lambda': TSKindId.LambdaExpression | TSKindId.LambdaWithinForInClause;
+	'expression.lambda': TSKindId.Lambda;
 	'expression.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -330,8 +329,8 @@ export interface PortableIds {
 	'expression.yield': TSKindId.Yield;
 	'expression.yield.delegate': TSKindId.Yield;
 	file: TSKindId.Module;
-	identifier: 321 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
-	'identifier.qualified': 321 | TSKindId.DottedName | TSKindId.MemberType;
+	identifier: 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'identifier.qualified': 320 | TSKindId.DottedName | TSKindId.MemberType;
 	literal:
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -457,7 +456,7 @@ export interface PortableIds {
 	'literal.string.text': TSKindId.StringFragment;
 	'literal.string.unicode': TSKindId.String;
 	pattern:
-		| 321
+		| 320
 		| TSKindId.CaseAsPattern
 		| TSKindId.CaseListPattern
 		| TSKindId.CaseParenthesizedPattern
@@ -567,7 +566,7 @@ export interface PortableIds {
 		| TSKindId.TuplePattern;
 	'pattern.expression.collection.tuple.bare': TSKindId.CasePatternList | TSKindId.BareTuplePattern;
 	'pattern.expression.parenthesized': TSKindId.CaseParenthesizedPattern | TSKindId.ParenthesizedPattern;
-	'pattern.identifier': 321 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'pattern.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'pattern.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -602,7 +601,7 @@ export interface PortableIds {
 	'pattern.or': TSKindId.UnionPattern;
 	'pattern.wildcard': TSKindId.WildcardPattern;
 	statement:
-		| 321
+		| 320
 		| TSKindId.AliasedImport
 		| TSKindId.AssertStatement
 		| TSKindId.AssignmentTyped
@@ -669,8 +668,7 @@ export interface PortableIds {
 		| TSKindId.IntegerOctalLong
 		| TSKindId.IntegerOctalPlain
 		| TSKindId.Interpolation
-		| TSKindId.LambdaExpression
-		| TSKindId.LambdaWithinForInClause
+		| TSKindId.Lambda
 		| TSKindId.List
 		| TSKindId.ListComprehension
 		| TSKindId.SpreadPattern
@@ -719,7 +717,7 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
-		| 321
+		| 320
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentTyped
 		| TSKindId.AssignmentUninitialized
@@ -747,7 +745,7 @@ export interface PortableIds {
 	'statement.empty': TSKindId.PassStatement;
 	'statement.exec': TSKindId.ExecStatement;
 	'statement.expression':
-		| 321
+		| 320
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -791,8 +789,7 @@ export interface PortableIds {
 		| TSKindId.IntegerOctalLong
 		| TSKindId.IntegerOctalPlain
 		| TSKindId.Interpolation
-		| TSKindId.LambdaExpression
-		| TSKindId.LambdaWithinForInClause
+		| TSKindId.Lambda
 		| TSKindId.List
 		| TSKindId.ListComprehension
 		| TSKindId.MemberType
@@ -829,7 +826,7 @@ export interface PortableIds {
 	'statement.throw': TSKindId.RaiseStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| 321
+		| 320
 		| TSKindId.ConcatenatedString
 		| TSKindId.ConstrainedType
 		| TSKindId.DottedName
@@ -875,7 +872,7 @@ export interface PortableIds {
 	'type.expression.binary.logical.or': TSKindId.UnionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.instantiation.nullable': TSKindId.GenericType;
-	'type.identifier': 321 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'type.identifier': 320 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'type.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -3618,7 +3615,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'imaginary';
 	}
 	interface ForInClause {
-		readonly __modifiers__?: 'async' | 'trailingComma';
+		readonly __modifiers__?: 'async';
 	}
 	interface ForStatement {
 		readonly __modifiers__?: 'async';
@@ -3788,7 +3785,7 @@ declare module '../types.js' {
 	interface ComparisonOperator {
 		readonly __slotModifiers__?: { readonly left: 'imaginary' | 'privateName' };
 	}
-	interface LambdaExpression {
+	interface Lambda {
 		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
 	}
 	interface AugmentedAssignment {
@@ -3852,7 +3849,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface ForInClause {
-		readonly __slotModifiers__?: { readonly target: 'privateName'; readonly iterables: 'imaginary' | 'privateName' };
+		readonly __slotModifiers__?: { readonly target: 'privateName'; readonly iterable: 'imaginary' | 'privateName' };
 	}
 	interface IfClause {
 		readonly __slotModifiers__?: { readonly condition: 'imaginary' | 'privateName' };
@@ -3901,7 +3898,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface ComprehensionClauses {
-		readonly __slotModifiers__?: { readonly contents: 'async' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly contents: 'async' };
 	}
 	interface SimplePatternNegative {
 		readonly __slotModifiers__?: { readonly value: 'imaginary' };

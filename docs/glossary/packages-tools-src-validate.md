@@ -265,8 +265,8 @@ so a kind both sources list keeps the parser's order.
 // An alias-source occurrence sits in its alias TARGET's grammar
 // position, so the target's supertype context is an equally valid
 // reparse context — reach it when the source kind has no supertype
-// edges of its own (e.g. python's `lambda_within_for_in_clause`,
-// whose display `lambda` is the name the supertype graph knows).
+// edges of its own, and its display is the name the supertype graph
+// knows.
 ```
 
 The wrapper is chosen by the kind being rendered when it is visible, else by the parse kind the fixture targets —

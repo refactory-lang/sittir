@@ -2,20 +2,20 @@
 	"paths": {
 		"argument": {
 			"ids": [
-				237
+				235
 			]
 		},
 		"argument.named": {
 			"ids": [
-				237
+				235
 			]
 		},
 		"clause": {
 			"ids": [
 				162,
 				166,
-				249,
-				250,
+				247,
+				248,
 				139,
 				144
 			]
@@ -37,18 +37,18 @@
 		},
 		"clause.comprehension": {
 			"ids": [
-				249,
-				250
+				247,
+				248
 			]
 		},
 		"clause.comprehension.for": {
 			"ids": [
-				249
+				247
 			]
 		},
 		"clause.comprehension.if": {
 			"ids": [
-				250
+				248
 			]
 		},
 		"clause.import": {
@@ -79,30 +79,30 @@
 		},
 		"declaration": {
 			"ids": [
-				321,
+				320,
 				143,
-				306,
-				305,
 				304,
+				303,
+				302,
 				180,
-				329,
+				328,
 				204,
 				207,
 				188,
 				171,
 				1,
 				206,
-				236,
-				375,
-				313,
-				303,
-				302,
+				234,
+				373,
+				311,
+				301,
+				300,
 				179,
-				326,
-				324,
 				325,
+				323,
+				324,
 				205,
-				230
+				228
 			],
 			"targets": [
 				"declaration.constant",
@@ -113,27 +113,27 @@
 		},
 		"declaration.constant": {
 			"ids": [
-				306,
-				305,
-				304
+				304,
+				303,
+				302
 			]
 		},
 		"declaration.function": {
 			"ids": [
-				329,
+				328,
 				171,
-				375
+				373
 			]
 		},
 		"declaration.import": {
 			"ids": [
 				143,
-				313
+				311
 			]
 		},
 		"declaration.import.namespace": {
 			"ids": [
-				313
+				311
 			]
 		},
 		"declaration.import.specifier": {
@@ -143,12 +143,12 @@
 		},
 		"declaration.member": {
 			"ids": [
-				306,
-				305,
 				304,
+				303,
+				302,
 				180,
-				329,
-				375,
+				328,
+				373,
 				179
 			],
 			"namespace": true,
@@ -159,25 +159,25 @@
 		},
 		"declaration.member.accessor": {
 			"ids": [
-				375
+				373
 			],
 			"namespace": true
 		},
 		"declaration.member.accessor.getter": {
 			"ids": [
-				375
+				373
 			]
 		},
 		"declaration.member.accessor.setter": {
 			"ids": [
-				375
+				373
 			]
 		},
 		"declaration.member.constant": {
 			"ids": [
-				306,
-				305,
-				304
+				304,
+				303,
+				302
 			],
 			"namespace": true,
 			"targets": [
@@ -186,28 +186,28 @@
 		},
 		"declaration.member.constructor": {
 			"ids": [
-				329,
-				375
+				328,
+				373
 			]
 		},
 		"declaration.member.method": {
 			"ids": [
-				375
+				373
 			]
 		},
 		"declaration.member.method.class": {
 			"ids": [
-				375
+				373
 			]
 		},
 		"declaration.member.method.special": {
 			"ids": [
-				375
+				373
 			]
 		},
 		"declaration.member.method.static": {
 			"ids": [
-				375
+				373
 			]
 		},
 		"declaration.member.type": {
@@ -222,17 +222,17 @@
 		},
 		"declaration.parameter": {
 			"ids": [
-				321,
+				320,
 				204,
 				207,
 				188,
 				1,
 				206,
-				236,
-				303,
-				302,
+				234,
+				301,
+				300,
 				205,
-				230
+				228
 			],
 			"targets": [
 				"identifier",
@@ -241,10 +241,10 @@
 		},
 		"declaration.parameter.identifier": {
 			"ids": [
-				321,
+				320,
 				188,
 				1,
-				236
+				234
 			],
 			"namespace": true,
 			"targets": [
@@ -255,8 +255,8 @@
 			"ids": [
 				207,
 				206,
-				303,
-				302
+				301,
+				300
 			],
 			"namespace": true,
 			"targets": [
@@ -282,119 +282,119 @@
 		},
 		"declaration.type_parameter": {
 			"ids": [
-				326,
-				324,
-				325
+				325,
+				323,
+				324
 			]
 		},
 		"declaration.type_parameter.parameters": {
 			"ids": [
-				326
+				325
 			]
 		},
 		"declaration.type_parameter.variadic": {
 			"ids": [
-				325
+				324
 			]
 		},
 		"declaration.variable": {
 			"ids": [
-				306,
-				305,
-				304
+				304,
+				303,
+				302
 			]
 		},
 		"element": {
 			"ids": [
-				314,
+				312,
 				175,
 				174,
-				242,
+				240,
 				182,
 				170
 			]
 		},
 		"element.comparator": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.comparison": {
 			"ids": [
-				314
+				312
 			],
 			"namespace": true
 		},
 		"element.comparator.comparison.equal": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.comparison.greater": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.comparison.greater_equal": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.comparison.less": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.comparison.less_equal": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.comparison.not_equal": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.comparison.not_equal.legacy": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.identity": {
 			"ids": [
-				314
+				312
 			],
 			"namespace": true
 		},
 		"element.comparator.identity.is": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.identity.is_not": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.membership": {
 			"ids": [
-				314
+				312
 			],
 			"namespace": true
 		},
 		"element.comparator.membership.in": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.comparator.membership.not_in": {
 			"ids": [
-				314
+				312
 			]
 		},
 		"element.pair": {
 			"ids": [
-				242
+				240
 			]
 		},
 		"element.resource": {
@@ -421,18 +421,18 @@
 		},
 		"expression": {
 			"ids": [
-				321,
-				226,
-				222,
-				262,
-				214,
+				320,
+				224,
+				220,
+				260,
 				213,
-				229,
-				218,
-				252,
-				251,
-				241,
-				244,
+				212,
+				227,
+				217,
+				250,
+				249,
+				239,
+				242,
 				188,
 				63,
 				127,
@@ -444,14 +444,14 @@
 				105,
 				106,
 				187,
-				307,
+				305,
 				70,
 				103,
 				102,
 				104,
-				374,
-				259,
-				246,
+				372,
+				257,
+				244,
 				1,
 				95,
 				96,
@@ -464,29 +464,28 @@
 				98,
 				93,
 				94,
-				255,
-				219,
-				220,
-				238,
-				243,
+				253,
+				218,
 				236,
+				241,
+				234,
 				149,
 				71,
-				212,
-				247,
-				239,
+				211,
 				245,
-				297,
-				228,
-				253,
+				237,
+				243,
+				295,
+				226,
+				251,
 				126,
-				227,
-				271,
+				225,
+				269,
 				69,
-				240,
+				238,
 				66,
-				215,
-				225
+				214,
+				223
 			],
 			"targets": [
 				"identifier",
@@ -495,357 +494,357 @@
 		},
 		"expression.assignment": {
 			"ids": [
-				222,
+				220,
 				149
 			]
 		},
 		"expression.assignment.compound": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.add": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.bitwise_and": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.bitwise_or": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.bitwise_xor": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.divide": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.exponent": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.floor_divide": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.matrix_multiply": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.modulo": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.multiply": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.shift_left": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.shift_right": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.assignment.compound.subtract": {
 			"ids": [
-				222
+				220
 			]
 		},
 		"expression.await": {
 			"ids": [
-				262
+				260
 			]
 		},
 		"expression.binary": {
 			"ids": [
-				214,
 				213,
-				218
+				212,
+				217
 			]
 		},
 		"expression.binary.arithmetic": {
 			"ids": [
-				214
+				213
 			],
 			"namespace": true
 		},
 		"expression.binary.arithmetic.add": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.arithmetic.divide": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.arithmetic.exponent": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.arithmetic.floor_divide": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.arithmetic.modulo": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.arithmetic.multiply": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.arithmetic.subtract": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.bitwise": {
 			"ids": [
-				214
+				213
 			],
 			"namespace": true
 		},
 		"expression.binary.bitwise.and": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.bitwise.or": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.bitwise.xor": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.comparison": {
 			"ids": [
-				218
+				217
 			],
 			"namespace": true
 		},
 		"expression.binary.comparison.chain": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.comparison.equal": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.comparison.greater": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.comparison.greater_equal": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.comparison.less": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.comparison.less_equal": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.comparison.not_equal": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.comparison.not_equal.legacy": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.identity": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.identity.is": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.identity.is_not": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.logical": {
 			"ids": [
-				213
+				212
 			]
 		},
 		"expression.binary.logical.and": {
 			"ids": [
-				213
+				212
 			]
 		},
 		"expression.binary.logical.or": {
 			"ids": [
-				213
+				212
 			]
 		},
 		"expression.binary.matrix_multiply": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.membership": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.membership.in": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.membership.not_in": {
 			"ids": [
-				218
+				217
 			]
 		},
 		"expression.binary.shift": {
 			"ids": [
-				214
+				213
 			],
 			"namespace": true
 		},
 		"expression.binary.shift.left": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.binary.shift.right": {
 			"ids": [
-				214
+				213
 			]
 		},
 		"expression.call": {
 			"ids": [
-				229
+				227
 			]
 		},
 		"expression.call.member": {
 			"ids": [
-				229
+				227
 			]
 		},
 		"expression.collection": {
 			"ids": [
-				241,
-				187,
-				307,
-				238,
 				239,
-				271,
-				240
+				187,
+				305,
+				236,
+				237,
+				269,
+				238
 			],
 			"namespace": true
 		},
 		"expression.collection.list": {
 			"ids": [
-				238
+				236
 			]
 		},
 		"expression.collection.map": {
 			"ids": [
-				241
+				239
 			]
 		},
 		"expression.collection.set": {
 			"ids": [
-				239
+				237
 			]
 		},
 		"expression.collection.tuple": {
 			"ids": [
 				187,
-				307,
-				271,
-				240
+				305,
+				269,
+				238
 			]
 		},
 		"expression.collection.tuple.bare": {
 			"ids": [
 				187,
-				307,
-				271
+				305,
+				269
 			]
 		},
 		"expression.comprehension": {
 			"ids": [
+				242,
 				244,
-				246,
-				243,
-				245
+				241,
+				243
 			]
 		},
 		"expression.comprehension.generator": {
 			"ids": [
-				246
+				244
 			]
 		},
 		"expression.comprehension.list": {
 			"ids": [
-				243
+				241
 			]
 		},
 		"expression.comprehension.map": {
 			"ids": [
-				244
+				242
 			]
 		},
 		"expression.comprehension.set": {
 			"ids": [
-				245
+				243
 			]
 		},
 		"expression.conditional": {
 			"ids": [
-				251
+				249
 			]
 		},
 		"expression.identifier": {
 			"ids": [
-				321,
+				320,
 				188,
 				1,
-				236
+				234
 			],
 			"namespace": true,
 			"targets": [
@@ -854,9 +853,9 @@
 		},
 		"expression.interpolation": {
 			"ids": [
-				374,
-				259,
-				255,
+				372,
+				257,
+				253,
 				66
 			]
 		},
@@ -867,18 +866,17 @@
 		},
 		"expression.interpolation.format": {
 			"ids": [
-				259
+				257
 			]
 		},
 		"expression.lambda": {
 			"ids": [
-				219,
-				220
+				218
 			]
 		},
 		"expression.literal": {
 			"ids": [
-				252,
+				250,
 				63,
 				127,
 				107,
@@ -904,8 +902,8 @@
 				93,
 				94,
 				71,
-				297,
-				253,
+				295,
+				251,
 				126,
 				69
 			],
@@ -916,58 +914,58 @@
 		},
 		"expression.member": {
 			"ids": [
-				226
+				224
 			]
 		},
 		"expression.parenthesized": {
 			"ids": [
-				247
+				245
 			]
 		},
 		"expression.slice": {
 			"ids": [
-				228
+				226
 			]
 		},
 		"expression.subscript": {
 			"ids": [
-				227
+				225
 			]
 		},
 		"expression.unary": {
 			"ids": [
-				212,
-				215
+				211,
+				214
 			]
 		},
 		"expression.unary.bitwise_not": {
 			"ids": [
-				215
+				214
 			]
 		},
 		"expression.unary.negation": {
 			"ids": [
-				215
+				214
 			]
 		},
 		"expression.unary.not": {
 			"ids": [
-				212
+				211
 			]
 		},
 		"expression.unary.plus": {
 			"ids": [
-				215
+				214
 			]
 		},
 		"expression.yield": {
 			"ids": [
-				225
+				223
 			]
 		},
 		"expression.yield.delegate": {
 			"ids": [
-				225
+				223
 			]
 		},
 		"file": {
@@ -977,22 +975,22 @@
 		},
 		"identifier": {
 			"ids": [
-				321,
+				320,
 				188,
 				1,
-				236
+				234
 			]
 		},
 		"identifier.qualified": {
 			"ids": [
-				321,
+				320,
 				188,
-				236
+				234
 			]
 		},
 		"literal": {
 			"ids": [
-				252,
+				250,
 				63,
 				127,
 				107,
@@ -1018,8 +1016,8 @@
 				93,
 				94,
 				71,
-				297,
-				253,
+				295,
+				251,
 				126,
 				69
 			]
@@ -1066,7 +1064,7 @@
 				98,
 				93,
 				94,
-				297
+				295
 			]
 		},
 		"literal.number.float": {
@@ -1153,12 +1151,12 @@
 		},
 		"literal.number.negative": {
 			"ids": [
-				297
+				295
 			]
 		},
 		"literal.string": {
 			"ids": [
-				252,
+				250,
 				127,
 				107,
 				109,
@@ -1167,33 +1165,33 @@
 				110,
 				105,
 				106,
-				253,
+				251,
 				126
 			]
 		},
 		"literal.string.bytes": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.bytes.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.bytes.raw": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.bytes.raw.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.concatenated": {
 			"ids": [
-				252
+				250
 			]
 		},
 		"literal.string.escape": {
@@ -1210,57 +1208,57 @@
 		},
 		"literal.string.interpolated": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.interpolated.deferred": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.interpolated.deferred.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.interpolated.deferred.raw": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.interpolated.deferred.raw.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.interpolated.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.interpolated.raw": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.interpolated.raw.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.raw": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.raw.multiline": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"literal.string.text": {
@@ -1270,20 +1268,20 @@
 		},
 		"literal.string.unicode": {
 			"ids": [
-				253
+				251
 			]
 		},
 		"pattern": {
 			"ids": [
-				321,
+				320,
 				191,
-				317,
-				319,
-				282,
+				316,
 				318,
+				280,
+				317,
 				196,
 				197,
-				252,
+				250,
 				193,
 				207,
 				188,
@@ -1316,19 +1314,19 @@
 				195,
 				203,
 				206,
-				236,
+				234,
 				71,
-				328,
-				223,
-				297,
-				303,
-				302,
-				253,
+				327,
+				221,
+				295,
+				301,
+				300,
+				251,
 				126,
 				69,
 				202,
 				192,
-				289
+				287
 			],
 			"targets": [
 				"identifier",
@@ -1353,8 +1351,8 @@
 				194,
 				195,
 				206,
-				303,
-				302
+				301,
+				300
 			],
 			"namespace": true
 		},
@@ -1367,14 +1365,14 @@
 			"ids": [
 				207,
 				206,
-				303,
-				302
+				301,
+				300
 			]
 		},
 		"pattern.element.spread.map": {
 			"ids": [
 				207,
-				303
+				301
 			]
 		},
 		"pattern.element.struct": {
@@ -1389,16 +1387,16 @@
 		},
 		"pattern.expression": {
 			"ids": [
-				317,
-				319,
-				282,
+				316,
 				318,
+				280,
+				317,
 				196,
 				197,
 				193,
 				203,
-				328,
-				223,
+				327,
+				221,
 				202,
 				192
 			],
@@ -1450,19 +1448,19 @@
 		},
 		"pattern.expression.collection": {
 			"ids": [
+				316,
+				280,
 				317,
-				282,
-				318,
 				193,
 				203,
-				223,
+				221,
 				202
 			],
 			"namespace": true
 		},
 		"pattern.expression.collection.list": {
 			"ids": [
-				317,
+				316,
 				203
 			]
 		},
@@ -1473,30 +1471,30 @@
 		},
 		"pattern.expression.collection.tuple": {
 			"ids": [
-				282,
-				318,
-				223,
+				280,
+				317,
+				221,
 				202
 			]
 		},
 		"pattern.expression.collection.tuple.bare": {
 			"ids": [
-				282,
-				223
+				280,
+				221
 			]
 		},
 		"pattern.expression.parenthesized": {
 			"ids": [
-				319,
-				328
+				318,
+				327
 			]
 		},
 		"pattern.identifier": {
 			"ids": [
-				321,
+				320,
 				188,
 				1,
-				236
+				234
 			],
 			"namespace": true,
 			"targets": [
@@ -1505,7 +1503,7 @@
 		},
 		"pattern.literal": {
 			"ids": [
-				252,
+				250,
 				63,
 				127,
 				107,
@@ -1531,8 +1529,8 @@
 				93,
 				94,
 				71,
-				297,
-				253,
+				295,
+				251,
 				126,
 				69
 			],
@@ -1552,36 +1550,36 @@
 		},
 		"pattern.wildcard": {
 			"ids": [
-				289
+				287
 			]
 		},
 		"statement": {
 			"ids": [
-				321,
+				320,
 				143,
 				147,
-				306,
-				305,
 				304,
-				226,
-				222,
-				262,
-				214,
-				186,
-				331,
+				303,
+				302,
+				224,
+				220,
+				260,
 				213,
+				186,
+				330,
+				212,
 				155,
-				229,
+				227,
 				180,
-				218,
-				252,
-				251,
-				329,
+				217,
+				250,
+				249,
+				328,
 				156,
 				204,
 				152,
-				241,
-				244,
+				239,
+				242,
 				207,
 				188,
 				158,
@@ -1596,17 +1594,17 @@
 				106,
 				178,
 				187,
-				307,
+				305,
 				70,
 				103,
 				102,
 				104,
 				163,
-				374,
-				259,
+				372,
+				257,
 				171,
 				140,
-				246,
+				244,
 				176,
 				1,
 				157,
@@ -1623,52 +1621,51 @@
 				98,
 				93,
 				94,
-				255,
-				219,
-				220,
-				238,
-				243,
+				253,
+				218,
+				236,
+				241,
 				206,
 				160,
-				236,
-				375,
+				234,
+				373,
 				149,
-				313,
+				311,
 				71,
 				177,
-				212,
-				247,
+				211,
+				245,
 				154,
-				287,
-				288,
+				285,
+				286,
 				153,
 				151,
-				239,
-				245,
-				297,
-				228,
-				303,
-				302,
-				253,
+				237,
+				243,
+				295,
+				226,
+				301,
+				300,
+				251,
 				126,
-				227,
-				271,
-				312,
+				225,
+				269,
 				310,
+				308,
 				69,
 				165,
-				240,
+				238,
 				179,
 				66,
-				326,
-				324,
 				325,
+				323,
+				324,
 				205,
-				230,
-				215,
+				228,
+				214,
 				164,
 				168,
-				225
+				223
 			],
 			"targets": [
 				"declaration",
@@ -1688,9 +1685,9 @@
 		"statement.block": {
 			"ids": [
 				186,
-				331,
-				312,
-				310
+				330,
+				310,
+				308
 			]
 		},
 		"statement.break": {
@@ -1705,30 +1702,30 @@
 		},
 		"statement.declaration": {
 			"ids": [
-				321,
+				320,
 				143,
-				306,
-				305,
 				304,
+				303,
+				302,
 				180,
-				329,
+				328,
 				204,
 				207,
 				188,
 				171,
 				1,
 				206,
-				236,
-				375,
-				313,
-				303,
-				302,
+				234,
+				373,
+				311,
+				301,
+				300,
 				179,
-				326,
-				324,
 				325,
+				323,
+				324,
 				205,
-				230
+				228
 			],
 			"namespace": true,
 			"targets": [
@@ -1756,18 +1753,18 @@
 		},
 		"statement.expression": {
 			"ids": [
-				321,
-				226,
-				222,
-				262,
-				214,
+				320,
+				224,
+				220,
+				260,
 				213,
-				229,
-				218,
-				252,
-				251,
-				241,
-				244,
+				212,
+				227,
+				217,
+				250,
+				249,
+				239,
+				242,
 				188,
 				63,
 				127,
@@ -1779,14 +1776,14 @@
 				105,
 				106,
 				187,
-				307,
+				305,
 				70,
 				103,
 				102,
 				104,
-				374,
-				259,
-				246,
+				372,
+				257,
+				244,
 				1,
 				95,
 				96,
@@ -1799,29 +1796,28 @@
 				98,
 				93,
 				94,
-				255,
-				219,
-				220,
-				238,
-				243,
+				253,
+				218,
 				236,
+				241,
+				234,
 				149,
 				71,
-				212,
-				247,
-				239,
+				211,
 				245,
-				297,
-				228,
-				253,
+				237,
+				243,
+				295,
+				226,
+				251,
 				126,
-				227,
-				271,
+				225,
+				269,
 				69,
-				240,
+				238,
 				66,
-				215,
-				225
+				214,
+				223
 			],
 			"namespace": true,
 			"targets": [
@@ -1886,8 +1882,8 @@
 		},
 		"statement.print": {
 			"ids": [
-				287,
-				288
+				285,
+				286
 			]
 		},
 		"statement.resource": {
@@ -1912,9 +1908,9 @@
 		},
 		"type": {
 			"ids": [
-				321,
-				252,
-				235,
+				320,
+				250,
+				233,
 				188,
 				63,
 				127,
@@ -1929,7 +1925,7 @@
 				103,
 				102,
 				104,
-				233,
+				231,
 				1,
 				95,
 				96,
@@ -1942,15 +1938,15 @@
 				98,
 				93,
 				94,
-				236,
+				234,
 				71,
-				297,
-				232,
-				253,
+				295,
+				230,
+				251,
 				126,
 				69,
-				231,
-				234
+				229,
+				232
 			],
 			"targets": [
 				"identifier",
@@ -1960,48 +1956,48 @@
 		},
 		"type.constrained": {
 			"ids": [
-				235
+				233
 			]
 		},
 		"type.expression": {
 			"ids": [
-				233,
-				234
+				231,
+				232
 			]
 		},
 		"type.expression.binary": {
 			"ids": [
-				234
+				232
 			],
 			"namespace": true
 		},
 		"type.expression.binary.logical": {
 			"ids": [
-				234
+				232
 			],
 			"namespace": true
 		},
 		"type.expression.binary.logical.or": {
 			"ids": [
-				234
+				232
 			]
 		},
 		"type.expression.instantiation": {
 			"ids": [
-				233
+				231
 			]
 		},
 		"type.expression.instantiation.nullable": {
 			"ids": [
-				233
+				231
 			]
 		},
 		"type.identifier": {
 			"ids": [
-				321,
+				320,
 				188,
 				1,
-				236
+				234
 			],
 			"namespace": true,
 			"targets": [
@@ -2010,7 +2006,7 @@
 		},
 		"type.literal": {
 			"ids": [
-				252,
+				250,
 				63,
 				127,
 				107,
@@ -2036,8 +2032,8 @@
 				93,
 				94,
 				71,
-				297,
-				253,
+				295,
+				251,
 				126,
 				69
 			],
@@ -2048,42 +2044,42 @@
 		},
 		"type.primitive": {
 			"ids": [
-				231
+				229
 			]
 		},
 		"type.primitive.boolean": {
 			"ids": [
-				231
+				229
 			]
 		},
 		"type.primitive.floating": {
 			"ids": [
-				231
+				229
 			]
 		},
 		"type.primitive.floating.float64": {
 			"ids": [
-				231
+				229
 			]
 		},
 		"type.primitive.integral": {
 			"ids": [
-				231
+				229
 			]
 		},
 		"type.primitive.string": {
 			"ids": [
-				231
+				229
 			]
 		},
 		"type.rest": {
 			"ids": [
-				232
+				230
 			]
 		},
 		"type.union": {
 			"ids": [
-				234
+				232
 			],
 			"namespace": true,
 			"targets": [
@@ -2692,14 +2688,14 @@
 				"test": []
 			}
 		],
-		"212": [
+		"211": [
 			{
 				"path": "expression.unary.not",
 				"within": [],
 				"test": []
 			}
 		],
-		"213": [
+		"212": [
 			{
 				"path": "expression.binary.logical.and",
 				"within": [],
@@ -2711,7 +2707,7 @@
 							"op": "eq",
 							"text": "and",
 							"slots": {
-								"213": 1
+								"212": 1
 							}
 						}
 					}
@@ -2731,7 +2727,7 @@
 							"op": "eq",
 							"text": "or",
 							"slots": {
-								"213": 1
+								"212": 1
 							}
 						}
 					}
@@ -2746,7 +2742,7 @@
 				"test": []
 			}
 		],
-		"214": [
+		"213": [
 			{
 				"path": "expression.binary.shift.left",
 				"within": [],
@@ -2758,7 +2754,7 @@
 							"op": "eq",
 							"text": "<<",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2778,7 +2774,7 @@
 							"op": "eq",
 							"text": ">>",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2798,7 +2794,7 @@
 							"op": "eq",
 							"text": "+",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2818,7 +2814,7 @@
 							"op": "eq",
 							"text": "-",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2838,7 +2834,7 @@
 							"op": "eq",
 							"text": "*",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2858,7 +2854,7 @@
 							"op": "eq",
 							"text": "/",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2878,7 +2874,7 @@
 							"op": "eq",
 							"text": "%",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2898,7 +2894,7 @@
 							"op": "eq",
 							"text": "//",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2918,7 +2914,7 @@
 							"op": "eq",
 							"text": "**",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2938,7 +2934,7 @@
 							"op": "eq",
 							"text": "@",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2958,7 +2954,7 @@
 							"op": "eq",
 							"text": "&",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2978,7 +2974,7 @@
 							"op": "eq",
 							"text": "|",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -2998,7 +2994,7 @@
 							"op": "eq",
 							"text": "^",
 							"slots": {
-								"214": 1
+								"213": 1
 							}
 						}
 					}
@@ -3013,7 +3009,7 @@
 				"test": []
 			}
 		],
-		"215": [
+		"214": [
 			{
 				"path": "expression.unary.negation",
 				"within": [],
@@ -3025,7 +3021,7 @@
 							"op": "eq",
 							"text": "-",
 							"slots": {
-								"215": 0
+								"214": 0
 							}
 						}
 					}
@@ -3045,7 +3041,7 @@
 							"op": "eq",
 							"text": "+",
 							"slots": {
-								"215": 0
+								"214": 0
 							}
 						}
 					}
@@ -3065,7 +3061,7 @@
 							"op": "eq",
 							"text": "~",
 							"slots": {
-								"215": 0
+								"214": 0
 							}
 						}
 					}
@@ -3080,7 +3076,7 @@
 				"test": []
 			}
 		],
-		"218": [
+		"217": [
 			{
 				"path": "expression.binary.comparison.equal",
 				"within": [],
@@ -3090,7 +3086,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3099,7 +3095,7 @@
 							"op": "eq",
 							"text": "==",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3117,7 +3113,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3126,7 +3122,7 @@
 							"op": "eq",
 							"text": "!=",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3144,7 +3140,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3153,7 +3149,7 @@
 							"op": "eq",
 							"text": "<>",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3172,7 +3168,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3181,7 +3177,7 @@
 							"op": "eq",
 							"text": "<",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3199,7 +3195,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3208,7 +3204,7 @@
 							"op": "eq",
 							"text": ">",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3226,7 +3222,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3235,7 +3231,7 @@
 							"op": "eq",
 							"text": "<=",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3253,7 +3249,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3262,7 +3258,7 @@
 							"op": "eq",
 							"text": ">=",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3280,7 +3276,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3289,7 +3285,7 @@
 							"op": "eq",
 							"text": "in",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3307,7 +3303,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3316,7 +3312,7 @@
 							"op": "eq",
 							"text": "not in",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3334,7 +3330,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3343,7 +3339,7 @@
 							"op": "eq",
 							"text": "is",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3361,7 +3357,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3370,7 +3366,7 @@
 							"op": "eq",
 							"text": "is not",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -3388,7 +3384,7 @@
 						"via": [
 							{
 								"slots": {
-									"218": 1
+									"217": 1
 								},
 								"anchor": "only"
 							}
@@ -3398,7 +3394,7 @@
 							"of": {
 								"op": "is",
 								"types": [
-									314
+									312
 								],
 								"self": true
 							}
@@ -3415,7 +3411,7 @@
 				"test": []
 			}
 		],
-		"219": [
+		"218": [
 			{
 				"path": "expression.lambda",
 				"within": [],
@@ -3423,13 +3419,6 @@
 			}
 		],
 		"220": [
-			{
-				"path": "expression.lambda",
-				"within": [],
-				"test": []
-			}
-		],
-		"222": [
 			{
 				"path": "expression.assignment.compound.add",
 				"within": [],
@@ -3441,7 +3430,7 @@
 							"op": "eq",
 							"text": "+=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3461,7 +3450,7 @@
 							"op": "eq",
 							"text": "-=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3481,7 +3470,7 @@
 							"op": "eq",
 							"text": "*=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3501,7 +3490,7 @@
 							"op": "eq",
 							"text": "/=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3521,7 +3510,7 @@
 							"op": "eq",
 							"text": "//=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3541,7 +3530,7 @@
 							"op": "eq",
 							"text": "%=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3561,7 +3550,7 @@
 							"op": "eq",
 							"text": "**=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3581,7 +3570,7 @@
 							"op": "eq",
 							"text": "@=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3601,7 +3590,7 @@
 							"op": "eq",
 							"text": "&=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3621,7 +3610,7 @@
 							"op": "eq",
 							"text": "|=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3641,7 +3630,7 @@
 							"op": "eq",
 							"text": "^=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3661,7 +3650,7 @@
 							"op": "eq",
 							"text": "<<=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3681,7 +3670,7 @@
 							"op": "eq",
 							"text": ">>=",
 							"slots": {
-								"222": 1
+								"220": 1
 							}
 						}
 					}
@@ -3696,14 +3685,14 @@
 				"test": []
 			}
 		],
-		"223": [
+		"221": [
 			{
 				"path": "pattern.expression.collection.tuple.bare",
 				"within": [],
 				"test": []
 			}
 		],
-		"225": [
+		"223": [
 			{
 				"path": "expression.yield.delegate",
 				"within": [],
@@ -3714,10 +3703,10 @@
 						"plan": {
 							"op": "is",
 							"types": [
-								315
+								313
 							],
 							"slots": {
-								"225": 0
+								"223": 0
 							}
 						}
 					}
@@ -3732,7 +3721,7 @@
 				"test": []
 			}
 		],
-		"226": [
+		"224": [
 			{
 				"path": "expression.member",
 				"within": [],
@@ -3744,7 +3733,7 @@
 							"op": "match",
 							"pattern": "^__(?<property>.*[^_]_?)$",
 							"slots": {
-								"226": 1
+								"224": 1
 							}
 						}
 					}
@@ -3756,21 +3745,21 @@
 				"test": []
 			}
 		],
-		"227": [
+		"225": [
 			{
 				"path": "expression.subscript",
 				"within": [],
 				"test": []
 			}
 		],
-		"228": [
+		"226": [
 			{
 				"path": "expression.slice",
 				"within": [],
 				"test": []
 			}
 		],
-		"229": [
+		"227": [
 			{
 				"path": "expression.call.member",
 				"within": [],
@@ -3781,10 +3770,10 @@
 						"plan": {
 							"op": "is",
 							"types": [
-								226
+								224
 							],
 							"slots": {
-								"229": 0
+								"227": 0
 							}
 						}
 					}
@@ -3799,14 +3788,14 @@
 				"test": []
 			}
 		],
-		"230": [
+		"228": [
 			{
 				"path": "declaration.parameter",
 				"within": [],
 				"test": []
 			}
 		],
-		"231": [
+		"229": [
 			{
 				"path": "type.primitive.string",
 				"within": [],
@@ -3818,7 +3807,7 @@
 							"op": "eq",
 							"text": "str",
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					},
@@ -3831,7 +3820,7 @@
 								1
 							],
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					}
@@ -3848,7 +3837,7 @@
 							"op": "eq",
 							"text": "bool",
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					},
@@ -3861,7 +3850,7 @@
 								1
 							],
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					}
@@ -3878,7 +3867,7 @@
 							"op": "eq",
 							"text": "float",
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					},
@@ -3891,7 +3880,7 @@
 								1
 							],
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					}
@@ -3908,7 +3897,7 @@
 							"op": "eq",
 							"text": "int",
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					},
@@ -3921,21 +3910,21 @@
 								1
 							],
 							"slots": {
-								"231": 0
+								"229": 0
 							}
 						}
 					}
 				]
 			}
 		],
-		"232": [
+		"230": [
 			{
 				"path": "type.rest",
 				"within": [],
 				"test": []
 			}
 		],
-		"233": [
+		"231": [
 			{
 				"path": "type.expression.instantiation.nullable",
 				"within": [],
@@ -3947,7 +3936,7 @@
 							"op": "eq",
 							"text": "Optional",
 							"slots": {
-								"233": 0
+								"231": 0
 							}
 						}
 					},
@@ -3956,7 +3945,7 @@
 						"via": [
 							{
 								"slots": {
-									"233": 1
+									"231": 1
 								}
 							},
 							{
@@ -3966,7 +3955,7 @@
 							},
 							{
 								"slots": {
-									"267": 0
+									"265": 0
 								},
 								"anchor": "only"
 							}
@@ -3974,7 +3963,7 @@
 						"plan": {
 							"op": "is",
 							"types": [
-								231
+								229
 							],
 							"self": true
 						}
@@ -3990,133 +3979,133 @@
 				"test": []
 			}
 		],
-		"234": [
+		"232": [
 			{
 				"path": "type.expression.binary.logical.or",
 				"within": [],
 				"test": []
 			}
 		],
-		"235": [
+		"233": [
 			{
 				"path": "type.constrained",
 				"within": [],
 				"test": []
 			}
 		],
-		"236": [
+		"234": [
 			{
 				"path": "identifier.qualified",
 				"within": [],
 				"test": []
 			}
 		],
-		"237": [
+		"235": [
 			{
 				"path": "argument.named",
 				"within": [],
 				"test": []
 			}
 		],
-		"238": [
+		"236": [
 			{
 				"path": "expression.collection.list",
 				"within": [],
 				"test": []
 			}
 		],
-		"239": [
+		"237": [
 			{
 				"path": "expression.collection.set",
 				"within": [],
 				"test": []
 			}
 		],
-		"240": [
+		"238": [
 			{
 				"path": "expression.collection.tuple",
 				"within": [],
 				"test": []
 			}
 		],
-		"241": [
+		"239": [
 			{
 				"path": "expression.collection.map",
 				"within": [],
 				"test": []
 			}
 		],
-		"242": [
+		"240": [
 			{
 				"path": "element.pair",
 				"within": [],
 				"test": []
 			}
 		],
-		"243": [
+		"241": [
 			{
 				"path": "expression.comprehension.list",
 				"within": [],
 				"test": []
 			}
 		],
-		"244": [
+		"242": [
 			{
 				"path": "expression.comprehension.map",
 				"within": [],
 				"test": []
 			}
 		],
-		"245": [
+		"243": [
 			{
 				"path": "expression.comprehension.set",
 				"within": [],
 				"test": []
 			}
 		],
-		"246": [
+		"244": [
 			{
 				"path": "expression.comprehension.generator",
 				"within": [],
 				"test": []
 			}
 		],
-		"247": [
+		"245": [
 			{
 				"path": "expression.parenthesized",
 				"within": [],
 				"test": []
 			}
 		],
-		"249": [
+		"247": [
 			{
 				"path": "clause.comprehension.for",
 				"within": [],
 				"test": []
 			}
 		],
-		"250": [
+		"248": [
 			{
 				"path": "clause.comprehension.if",
 				"within": [],
 				"test": []
 			}
 		],
-		"251": [
+		"249": [
 			{
 				"path": "expression.conditional",
 				"within": [],
 				"test": []
 			}
 		],
-		"252": [
+		"250": [
 			{
 				"path": "literal.string.concatenated",
 				"within": [],
 				"test": []
 			}
 		],
-		"253": [
+		"251": [
 			{
 				"path": "literal.string.interpolated.deferred.raw.multiline",
 				"within": [],
@@ -4128,7 +4117,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[tT]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4139,7 +4128,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4150,7 +4139,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4180,7 +4169,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[fF]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4191,7 +4180,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4202,7 +4191,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4228,7 +4217,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[bB]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4239,7 +4228,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4250,7 +4239,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4276,7 +4265,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[tT]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4287,7 +4276,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4311,7 +4300,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[tT]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4322,7 +4311,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4346,7 +4335,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[fF]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4357,7 +4346,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4379,7 +4368,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[fF]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4390,7 +4379,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4412,7 +4401,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[bB]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4423,7 +4412,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4445,7 +4434,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[bB]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4456,7 +4445,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4478,7 +4467,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					},
@@ -4489,7 +4478,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4511,7 +4500,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[tT]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4532,7 +4521,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[fF]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4552,7 +4541,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[bB]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4572,7 +4561,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[rR]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4592,7 +4581,7 @@
 							"op": "match",
 							"pattern": "^[a-zA-Z]*[uU]",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4612,7 +4601,7 @@
 							"op": "match",
 							"pattern": "\"\"\"|'''",
 							"slots": {
-								"253": 0
+								"251": 0
 							}
 						}
 					}
@@ -4627,28 +4616,28 @@
 				"test": []
 			}
 		],
-		"255": [
+		"253": [
 			{
 				"path": "expression.interpolation",
 				"within": [],
 				"test": []
 			}
 		],
-		"259": [
+		"257": [
 			{
 				"path": "expression.interpolation.format",
 				"within": [],
 				"test": []
 			}
 		],
-		"262": [
+		"260": [
 			{
 				"path": "expression.await",
 				"within": [],
 				"test": []
 			}
 		],
-		"271": [
+		"269": [
 			{
 				"path": "expression.collection.tuple.bare",
 				"within": [],
@@ -4663,7 +4652,7 @@
 									"op": "count",
 									"min": 2,
 									"slots": {
-										"271": 0
+										"269": 0
 									}
 								},
 								{
@@ -4676,51 +4665,128 @@
 				]
 			}
 		],
-		"282": [
+		"280": [
 			{
 				"path": "pattern.expression.collection.tuple.bare",
 				"within": [],
 				"test": []
 			}
 		],
+		"285": [
+			{
+				"path": "statement.print",
+				"within": [],
+				"test": []
+			}
+		],
+		"286": [
+			{
+				"path": "statement.print",
+				"within": [],
+				"test": []
+			}
+		],
 		"287": [
-			{
-				"path": "statement.print",
-				"within": [],
-				"test": []
-			}
-		],
-		"288": [
-			{
-				"path": "statement.print",
-				"within": [],
-				"test": []
-			}
-		],
-		"289": [
 			{
 				"path": "pattern.wildcard",
 				"within": [],
 				"test": []
 			}
 		],
-		"297": [
+		"295": [
 			{
 				"path": "literal.number.negative",
 				"within": [],
 				"test": []
 			}
 		],
-		"302": [
+		"300": [
 			{
 				"path": "pattern.element.spread",
 				"within": [],
 				"test": []
 			}
 		],
-		"303": [
+		"301": [
 			{
 				"path": "pattern.element.spread.map",
+				"within": [],
+				"test": []
+			}
+		],
+		"302": [
+			{
+				"path": "declaration.constant",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z][A-Z_0-9]*$",
+							"slots": {
+								"302": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"302": 0
+							}
+						}
+					}
+				]
+			},
+			{
+				"path": "declaration.variable",
+				"within": [],
+				"test": []
+			}
+		],
+		"303": [
+			{
+				"path": "declaration.constant",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^[A-Z][A-Z_0-9]*$",
+							"slots": {
+								"303": 0
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								1
+							],
+							"slots": {
+								"303": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.variable"
+				]
+			},
+			{
+				"path": "declaration.variable",
 				"within": [],
 				"test": []
 			}
@@ -4764,83 +4830,6 @@
 		],
 		"305": [
 			{
-				"path": "declaration.constant",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "match",
-							"pattern": "^[A-Z][A-Z_0-9]*$",
-							"slots": {
-								"305": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								1
-							],
-							"slots": {
-								"305": 0
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.variable"
-				]
-			},
-			{
-				"path": "declaration.variable",
-				"within": [],
-				"test": []
-			}
-		],
-		"306": [
-			{
-				"path": "declaration.constant",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "match",
-							"pattern": "^[A-Z][A-Z_0-9]*$",
-							"slots": {
-								"306": 0
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "is",
-							"types": [
-								1
-							],
-							"slots": {
-								"306": 0
-							}
-						}
-					}
-				]
-			},
-			{
-				"path": "declaration.variable",
-				"within": [],
-				"test": []
-			}
-		],
-		"307": [
-			{
 				"path": "expression.collection.tuple.bare",
 				"within": [],
 				"test": [
@@ -4854,7 +4843,7 @@
 									"op": "count",
 									"min": 2,
 									"slots": {
-										"307": 0
+										"305": 0
 									}
 								},
 								{
@@ -4867,6 +4856,13 @@
 				]
 			}
 		],
+		"308": [
+			{
+				"path": "statement.block",
+				"within": [],
+				"test": []
+			}
+		],
 		"310": [
 			{
 				"path": "statement.block",
@@ -4874,21 +4870,14 @@
 				"test": []
 			}
 		],
-		"312": [
-			{
-				"path": "statement.block",
-				"within": [],
-				"test": []
-			}
-		],
-		"313": [
+		"311": [
 			{
 				"path": "declaration.import.namespace",
 				"within": [],
 				"test": []
 			}
 		],
-		"314": [
+		"312": [
 			{
 				"path": "element.comparator.comparison.equal",
 				"within": [],
@@ -4900,7 +4889,7 @@
 							"op": "eq",
 							"text": "==",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -4920,7 +4909,7 @@
 							"op": "eq",
 							"text": "!=",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -4940,7 +4929,7 @@
 							"op": "eq",
 							"text": "<>",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -4961,7 +4950,7 @@
 							"op": "eq",
 							"text": "<",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -4981,7 +4970,7 @@
 							"op": "eq",
 							"text": ">",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -5001,7 +4990,7 @@
 							"op": "eq",
 							"text": "<=",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -5021,7 +5010,7 @@
 							"op": "eq",
 							"text": ">=",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -5041,7 +5030,7 @@
 							"op": "eq",
 							"text": "in",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -5061,7 +5050,7 @@
 							"op": "eq",
 							"text": "not in",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -5081,7 +5070,7 @@
 							"op": "eq",
 							"text": "is",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -5101,7 +5090,7 @@
 							"op": "eq",
 							"text": "is not",
 							"slots": {
-								"314": 0
+								"312": 0
 							}
 						}
 					}
@@ -5116,63 +5105,63 @@
 				"test": []
 			}
 		],
-		"317": [
+		"316": [
 			{
 				"path": "pattern.expression.collection.list",
 				"within": [],
 				"test": []
 			}
 		],
-		"318": [
+		"317": [
 			{
 				"path": "pattern.expression.collection.tuple",
 				"within": [],
 				"test": []
 			}
 		],
-		"319": [
+		"318": [
 			{
 				"path": "pattern.expression.parenthesized",
 				"within": [],
 				"test": []
 			}
 		],
-		"321": [
+		"320": [
 			{
 				"path": "identifier.qualified",
 				"within": [],
 				"test": []
 			}
 		],
-		"324": [
+		"323": [
 			{
 				"path": "declaration.type_parameter",
 				"within": [],
 				"test": []
 			}
 		],
-		"325": [
+		"324": [
 			{
 				"path": "declaration.type_parameter.variadic",
 				"within": [],
 				"test": []
 			}
 		],
-		"326": [
+		"325": [
 			{
 				"path": "declaration.type_parameter.parameters",
 				"within": [],
 				"test": []
 			}
 		],
-		"328": [
+		"327": [
 			{
 				"path": "pattern.expression.parenthesized",
 				"within": [],
 				"test": []
 			}
 		],
-		"329": [
+		"328": [
 			{
 				"path": "declaration.member.constructor",
 				"within": [],
@@ -5182,7 +5171,7 @@
 						"via": [
 							{
 								"slots": {
-									"329": 2
+									"328": 2
 								}
 							},
 							{
@@ -5208,7 +5197,7 @@
 						"via": [
 							{
 								"slots": {
-									"329": 2
+									"328": 2
 								}
 							}
 						],
@@ -5227,7 +5216,7 @@
 						"via": [
 							{
 								"slots": {
-									"329": 2
+									"328": 2
 								}
 							},
 							{
@@ -5261,21 +5250,21 @@
 				"test": []
 			}
 		],
-		"331": [
+		"330": [
 			{
 				"path": "statement.block",
 				"within": [],
 				"test": []
 			}
 		],
-		"374": [
+		"372": [
 			{
 				"path": "expression.interpolation",
 				"within": [],
 				"test": []
 			}
 		],
-		"375": [
+		"373": [
 			{
 				"path": "declaration.member.method",
 				"within": [],
@@ -5285,7 +5274,7 @@
 						"via": [
 							{
 								"slots": {
-									"375": 3
+									"373": 3
 								}
 							},
 							{
@@ -5311,7 +5300,7 @@
 						"via": [
 							{
 								"slots": {
-									"375": 3
+									"373": 3
 								}
 							}
 						],
@@ -5330,7 +5319,7 @@
 						"via": [
 							{
 								"slots": {
-									"375": 3
+									"373": 3
 								}
 							},
 							{
@@ -5369,7 +5358,7 @@
 							"op": "match",
 							"pattern": "^__(?<name>.*[^_]_?)$",
 							"slots": {
-								"375": 1
+								"373": 1
 							}
 						}
 					},
@@ -5378,7 +5367,7 @@
 						"via": [
 							{
 								"slots": {
-									"375": 3
+									"373": 3
 								}
 							},
 							{
@@ -5415,7 +5404,7 @@
 							"op": "match",
 							"pattern": "^__.*__$",
 							"slots": {
-								"375": 1
+								"373": 1
 							}
 						}
 					},
@@ -5424,7 +5413,7 @@
 						"via": [
 							{
 								"slots": {
-									"375": 3
+									"373": 3
 								}
 							},
 							{
@@ -5450,7 +5439,7 @@
 						"via": [
 							{
 								"slots": {
-									"375": 3
+									"373": 3
 								}
 							}
 						],
@@ -5469,7 +5458,7 @@
 						"via": [
 							{
 								"slots": {
-									"375": 3
+									"373": 3
 								}
 							},
 							{
@@ -5509,7 +5498,7 @@
 							"op": "eq",
 							"text": "__new__",
 							"slots": {
-								"375": 1
+								"373": 1
 							}
 						}
 					}
@@ -5530,7 +5519,7 @@
 							"op": "eq",
 							"text": "__init_subclass__",
 							"slots": {
-								"375": 1
+								"373": 1
 							}
 						}
 					}
@@ -5551,7 +5540,7 @@
 							"op": "eq",
 							"text": "__class_getitem__",
 							"slots": {
-								"375": 1
+								"373": 1
 							}
 						}
 					}
@@ -5572,7 +5561,7 @@
 							"op": "eq",
 							"text": "__init__",
 							"slots": {
-								"375": 1
+								"373": 1
 							}
 						}
 					}
@@ -5589,15 +5578,15 @@
 		]
 	},
 	"facts": {
-		"375": [
+		"373": [
 			{
-				"container": 333,
+				"container": 332,
 				"name": "getter",
 				"path": "declaration.member.accessor.getter",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"333": 0
+						"332": 0
 					}
 				},
 				"test": {
@@ -5613,7 +5602,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5637,7 +5626,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "is",
@@ -5652,7 +5641,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5684,13 +5673,13 @@
 				}
 			},
 			{
-				"container": 333,
+				"container": 332,
 				"name": "setter",
 				"path": "declaration.member.accessor.setter",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"333": 0
+						"332": 0
 					}
 				},
 				"test": {
@@ -5702,7 +5691,7 @@
 						"op": "eq",
 						"text": "setter",
 						"slots": {
-							"226": 1
+							"224": 1
 						}
 					}
 				},
@@ -5712,7 +5701,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5746,7 +5735,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5770,7 +5759,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "is",
@@ -5785,7 +5774,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5797,8 +5786,8 @@
 									"of": {
 										"op": "is",
 										"types": [
-											264,
-											263
+											262,
+											261
 										],
 										"slots": {
 											"198": 0
@@ -5810,7 +5799,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5849,27 +5838,27 @@
 						},
 						{
 							"slots": {
-								"226": 0
+								"224": 0
 							}
 						}
 					],
 					"node": [
 						{
 							"slots": {
-								"375": 1
+								"373": 1
 							}
 						}
 					]
 				}
 			},
 			{
-				"container": 333,
+				"container": 332,
 				"name": "static",
 				"path": "declaration.member.method.static",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"333": 0
+						"332": 0
 					}
 				},
 				"test": {
@@ -5886,13 +5875,13 @@
 				}
 			},
 			{
-				"container": 333,
+				"container": 332,
 				"name": "class",
 				"path": "declaration.member.method.class",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"333": 0
+						"332": 0
 					}
 				},
 				"test": {
@@ -5908,7 +5897,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5932,7 +5921,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "is",
@@ -5947,7 +5936,7 @@
 						{
 							"op": "child",
 							"slots": {
-								"375": 3
+								"373": 3
 							},
 							"of": {
 								"op": "child",
@@ -5979,13 +5968,13 @@
 				}
 			},
 			{
-				"container": 333,
+				"container": 332,
 				"name": "override",
 				"modifier": "override",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"333": 0
+						"332": 0
 					}
 				},
 				"test": {
@@ -6002,13 +5991,13 @@
 				}
 			},
 			{
-				"container": 333,
+				"container": 332,
 				"name": "override",
 				"modifier": "override",
 				"slot": "decorators",
 				"items": {
 					"slots": {
-						"333": 0
+						"332": 0
 					}
 				},
 				"test": {
@@ -6023,7 +6012,7 @@
 								"op": "eq",
 								"text": "typing",
 								"slots": {
-									"226": 0
+									"224": 0
 								}
 							}
 						},
@@ -6036,7 +6025,7 @@
 								"op": "eq",
 								"text": "override",
 								"slots": {
-									"226": 1
+									"224": 1
 								}
 							}
 						}
@@ -6153,12 +6142,12 @@
 		"154": "pass",
 		"155": "break",
 		"156": "continue",
-		"216": "not in",
-		"217": "is not",
-		"258": "\\",
-		"263": "/",
-		"264": "*",
-		"289": "_"
+		"215": "not in",
+		"216": "is not",
+		"256": "\\",
+		"261": "/",
+		"262": "*",
+		"287": "_"
 	},
 	"literals": [
 		63,
@@ -6265,7 +6254,7 @@
 				}
 			}
 		},
-		"223": {
+		"221": {
 			"trailingComma": {
 				"op": "and",
 				"of": [
@@ -6277,44 +6266,38 @@
 						"op": "count",
 						"min": 2,
 						"slots": {
-							"223": 0
+							"221": 0
 						}
 					}
 				]
 			}
 		},
-		"226": {
+		"224": {
 			"privateName": {
 				"op": "match",
 				"pattern": "^__(?<property>.*[^_]_?)$",
 				"slots": {
-					"226": 1
+					"224": 1
 				}
 			}
 		},
-		"249": {
+		"247": {
 			"async": {
 				"op": "present",
 				"slots": {
-					"249": 0
-				}
-			},
-			"trailingComma": {
-				"op": "present",
-				"slots": {
-					"249": 3
+					"247": 0
 				}
 			}
 		},
-		"255": {
+		"253": {
 			"debug": {
 				"op": "present",
 				"slots": {
-					"255": 1
+					"253": 1
 				}
 			}
 		},
-		"271": {
+		"269": {
 			"trailingComma": {
 				"op": "and",
 				"of": [
@@ -6326,13 +6309,13 @@
 						"op": "count",
 						"min": 2,
 						"slots": {
-							"271": 0
+							"269": 0
 						}
 					}
 				]
 			}
 		},
-		"282": {
+		"280": {
 			"trailingComma": {
 				"op": "and",
 				"of": [
@@ -6344,17 +6327,17 @@
 						"op": "count",
 						"min": 2,
 						"slots": {
-							"282": 0
+							"280": 0
 						}
 					}
 				]
 			}
 		},
-		"287": {
+		"285": {
 			"suppressNewline": {
 				"op": "child",
 				"slots": {
-					"287": 1
+					"285": 1
 				},
 				"of": {
 					"op": "delimiter",
@@ -6362,11 +6345,11 @@
 				}
 			}
 		},
-		"288": {
+		"286": {
 			"suppressNewline": {
 				"op": "child",
 				"slots": {
-					"288": 0
+					"286": 0
 				},
 				"of": {
 					"op": "delimiter",
@@ -6374,7 +6357,7 @@
 				}
 			}
 		},
-		"307": {
+		"305": {
 			"trailingComma": {
 				"op": "and",
 				"of": [
@@ -6386,40 +6369,40 @@
 						"op": "count",
 						"min": 2,
 						"slots": {
-							"307": 0
+							"305": 0
 						}
 					}
 				]
 			}
 		},
-		"329": {
+		"328": {
 			"async": {
 				"op": "present",
 				"slots": {
-					"329": 0
+					"328": 0
 				}
 			}
 		},
-		"374": {
+		"372": {
 			"debug": {
 				"op": "present",
 				"slots": {
-					"374": 1
+					"372": 1
 				}
 			}
 		},
-		"375": {
+		"373": {
 			"async": {
 				"op": "present",
 				"slots": {
-					"375": 0
+					"373": 0
 				}
 			},
 			"privateName": {
 				"op": "match",
 				"pattern": "^__(?<name>.*[^_]_?)$",
 				"slots": {
-					"375": 1
+					"373": 1
 				}
 			},
 			"override": null
@@ -6443,8 +6426,8 @@
 				"suppressNewline": {
 					"types": [],
 					"kinds": [
-						287,
-						288
+						285,
+						286
 					]
 				}
 			}
@@ -6462,7 +6445,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6480,7 +6463,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -6496,7 +6479,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6514,13 +6497,13 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
 					"types": [],
 					"kinds": [
-						307
+						305
 					]
 				}
 			}
@@ -6538,7 +6521,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6556,7 +6539,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -6580,7 +6563,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -6604,7 +6587,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -6626,7 +6609,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6644,7 +6627,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6662,7 +6645,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6680,7 +6663,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -6696,7 +6679,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -6712,7 +6695,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -6736,7 +6719,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6764,7 +6747,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6782,7 +6765,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6800,7 +6783,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6818,7 +6801,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -6834,7 +6817,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6862,7 +6845,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6892,7 +6875,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -6996,7 +6979,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -7014,7 +6997,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -7032,7 +7015,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -7042,7 +7025,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -7052,7 +7035,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -7070,12 +7053,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"212": {
+		"211": {
 			"argument": {
 				"imaginary": {
 					"types": [],
@@ -7088,7 +7071,41 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
+					]
+				}
+			}
+		},
+		"212": {
+			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			},
+			"right": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				}
 			}
@@ -7106,7 +7123,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7122,46 +7139,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
 		"214": {
-			"left": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			},
-			"right": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			}
-		},
-		"215": {
 			"argument": {
 				"imaginary": {
 					"types": [],
@@ -7174,30 +7157,30 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
+					]
+				}
+			}
+		},
+		"217": {
+			"left": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				}
 			}
 		},
 		"218": {
-			"left": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			}
-		},
-		"219": {
 			"body": {
 				"imaginary": {
 					"types": [],
@@ -7210,35 +7193,17 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
 		"220": {
-			"body": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			}
-		},
-		"222": {
 			"left": {
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7254,7 +7219,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -7265,17 +7230,17 @@
 				}
 			}
 		},
-		"223": {
+		"221": {
 			"elements": {
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"225": {
+		"223": {
 			"content": {
 				"imaginary": {
 					"types": [],
@@ -7288,7 +7253,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -7299,7 +7264,7 @@
 				}
 			}
 		},
-		"226": {
+		"224": {
 			"object": {
 				"imaginary": {
 					"types": [],
@@ -7312,12 +7277,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"227": {
+		"225": {
 			"object": {
 				"imaginary": {
 					"types": [],
@@ -7330,7 +7295,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7338,12 +7303,12 @@
 				"trailingComma": {
 					"types": [],
 					"kinds": [
-						271
+						269
 					]
 				}
 			}
 		},
-		"228": {
+		"226": {
 			"start": {
 				"imaginary": {
 					"types": [],
@@ -7356,7 +7321,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7372,12 +7337,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"229": {
+		"227": {
 			"callee": {
 				"imaginary": {
 					"types": [],
@@ -7390,12 +7355,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"231": {
+		"229": {
 			"content": {
 				"imaginary": {
 					"types": [],
@@ -7408,12 +7373,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"232": {
+		"230": {
 			"type": {
 				"imaginary": {
 					"types": [],
@@ -7426,12 +7391,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"234": {
+		"232": {
 			"types": {
 				"imaginary": {
 					"types": [],
@@ -7444,12 +7409,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"237": {
+		"235": {
 			"value": {
 				"imaginary": {
 					"types": [],
@@ -7462,12 +7427,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"242": {
+		"240": {
 			"key": {
 				"imaginary": {
 					"types": [],
@@ -7480,7 +7445,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7496,7 +7461,25 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
+					]
+				}
+			}
+		},
+		"241": {
+			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				}
 			}
@@ -7514,48 +7497,30 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
+					]
+				}
+			}
+		},
+		"244": {
+			"body": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				}
 			}
 		},
 		"245": {
-			"body": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			}
-		},
-		"246": {
-			"body": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			}
-		},
-		"247": {
 			"expression": {
 				"imaginary": {
 					"types": [],
@@ -7568,12 +7533,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"248": {
+		"246": {
 			"items": {
 				"imaginary": {
 					"types": [],
@@ -7586,21 +7551,21 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"249": {
+		"247": {
 			"target": {
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
-			"iterables": {
+			"iterable": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -7612,12 +7577,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"250": {
+		"248": {
 			"condition": {
 				"imaginary": {
 					"types": [],
@@ -7630,12 +7595,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"251": {
+		"249": {
 			"consequence": {
 				"imaginary": {
 					"types": [],
@@ -7648,7 +7613,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7664,7 +7629,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7680,22 +7645,22 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
+					]
+				}
+			}
+		},
+		"251": {
+			"contents": {
+				"debug": {
+					"types": [],
+					"kinds": [
+						253
 					]
 				}
 			}
 		},
 		"253": {
-			"contents": {
-				"debug": {
-					"types": [],
-					"kinds": [
-						255
-					]
-				}
-			}
-		},
-		"255": {
 			"expression": {
 				"imaginary": {
 					"types": [],
@@ -7708,7 +7673,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {
@@ -7719,17 +7684,17 @@
 				}
 			}
 		},
-		"259": {
+		"257": {
 			"elements": {
 				"debug": {
 					"types": [],
 					"kinds": [
-						374
+						372
 					]
 				}
 			}
 		},
-		"262": {
+		"260": {
 			"expression": {
 				"imaginary": {
 					"types": [],
@@ -7742,12 +7707,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"265": {
+		"263": {
 			"items": {
 				"lazy": {
 					"types": [],
@@ -7758,7 +7723,7 @@
 				}
 			}
 		},
-		"268": {
+		"266": {
 			"items": {
 				"imaginary": {
 					"types": [],
@@ -7771,12 +7736,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"271": {
+		"269": {
 			"elements": {
 				"imaginary": {
 					"types": [],
@@ -7789,12 +7754,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"273": {
+		"271": {
 			"expression": {
 				"imaginary": {
 					"types": [],
@@ -7807,17 +7772,35 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
+					]
+				}
+			}
+		},
+		"279": {
+			"items": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				}
 			}
 		},
 		"281": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
@@ -7835,12 +7818,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"285": {
+		"284": {
 			"items": {
 				"imaginary": {
 					"types": [],
@@ -7853,46 +7836,22 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"286": {
-			"items": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			}
-		},
-		"291": {
+		"289": {
 			"contents": {
 				"async": {
 					"types": [],
 					"kinds": [
-						249
-					]
-				},
-				"trailingComma": {
-					"types": [],
-					"kinds": [
-						249
+						247
 					]
 				}
 			}
 		},
-		"297": {
+		"295": {
 			"value": {
 				"imaginary": {
 					"types": [],
@@ -7904,7 +7863,7 @@
 				}
 			}
 		},
-		"298": {
+		"296": {
 			"value": {
 				"imaginary": {
 					"types": [],
@@ -7917,7 +7876,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7933,12 +7892,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"299": {
+		"297": {
 			"values": {
 				"imaginary": {
 					"types": [],
@@ -7951,17 +7910,17 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"304": {
+		"302": {
 			"name": {
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			},
@@ -7977,7 +7936,49 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						187
+					]
+				}
+			}
+		},
+		"303": {
+			"name": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"304": {
+			"name": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			},
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				},
 				"trailingComma": {
@@ -7989,48 +7990,6 @@
 			}
 		},
 		"305": {
-			"name": {
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			}
-		},
-		"306": {
-			"name": {
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				}
-			},
-			"value": {
-				"imaginary": {
-					"types": [],
-					"kinds": [
-						102,
-						103,
-						104
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						226
-					]
-				},
-				"trailingComma": {
-					"types": [],
-					"kinds": [
-						187
-					]
-				}
-			}
-		},
-		"307": {
 			"elements": {
 				"imaginary": {
 					"types": [],
@@ -8043,12 +8002,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"314": {
+		"312": {
 			"primaryExpression": {
 				"imaginary": {
 					"types": [],
@@ -8061,12 +8020,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"315": {
+		"313": {
 			"expression": {
 				"imaginary": {
 					"types": [],
@@ -8079,12 +8038,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"320": {
+		"319": {
 			"content": {
 				"imaginary": {
 					"types": [],
@@ -8102,59 +8061,59 @@
 				}
 			}
 		},
-		"328": {
+		"327": {
 			"pattern": {
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"331": {
+		"330": {
 			"statements": {
 				"async": {
 					"types": [],
 					"kinds": [
 						163,
 						168,
-						329,
-						375
+						328,
+						373
 					]
 				},
 				"override": {
-					"kind": 375
+					"kind": 373
 				},
 				"privateName": {
 					"types": [],
 					"kinds": [
-						375
+						373
 					]
 				}
 			}
 		},
-		"333": {
+		"332": {
 			"definition": {
 				"async": {
 					"types": [],
 					"kinds": [
-						329,
-						375
+						328,
+						373
 					]
 				},
 				"override": {
-					"kind": 375
+					"kind": 373
 				},
 				"privateName": {
 					"types": [],
 					"kinds": [
-						375
+						373
 					]
 				}
 			}
 		},
-		"373": {
+		"371": {
 			"content": {
 				"imaginary": {
 					"types": [],
@@ -8167,12 +8126,12 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				}
 			}
 		},
-		"374": {
+		"372": {
 			"expression": {
 				"imaginary": {
 					"types": [],
@@ -8185,7 +8144,7 @@
 				"privateName": {
 					"types": [],
 					"kinds": [
-						226
+						224
 					]
 				},
 				"trailingComma": {

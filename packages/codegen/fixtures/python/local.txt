@@ -302,3 +302,166 @@ lazy(x)
             (argument_list_elements
               (identifier))))))
     (newline)))
+
+================================================================================
+List comprehensions over one iterable
+================================================================================
+
+[a + b for (a, b) in items]
+[a for b in c for a in b]
+[(x,y) for x in [1,2,3] for y in [1,2,3] if True]
+[a for a in (lambda: True, lambda: False) if a()]
+
+--------------------------------------------------------------------------------
+
+(module
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (list_comprehension
+          (binary_operator
+            (identifier)
+            (identifier))
+          (comprehension_clauses
+            (for_in_clause
+              (tuple_pattern
+                (tuple_pattern_elements
+                  (identifier)
+                  (identifier)))
+              (identifier))))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (list_comprehension
+          (identifier)
+          (comprehension_clauses
+            (for_in_clause
+              (identifier)
+              (identifier))
+            (for_in_clause
+              (identifier)
+              (identifier))))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (list_comprehension
+          (tuple
+            (tuple_elements
+              (identifier)
+              (identifier)))
+          (comprehension_clauses
+            (for_in_clause
+              (identifier)
+              (list
+                (collection_elements
+                  (integer_decimal_plain)
+                  (integer_decimal_plain)
+                  (integer_decimal_plain))))
+            (for_in_clause
+              (identifier)
+              (list
+                (collection_elements
+                  (integer_decimal_plain)
+                  (integer_decimal_plain)
+                  (integer_decimal_plain))))
+            (if_clause
+              (true))))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (list_comprehension
+          (identifier)
+          (comprehension_clauses
+            (for_in_clause
+              (identifier)
+              (tuple
+                (tuple_elements
+                  (lambda
+                    (true))
+                  (lambda
+                    (false)))))
+            (if_clause
+              (call
+                (identifier)
+                (argument_list)))))))
+    (newline)))
+
+================================================================================
+Generator expressions without a trailing comma
+================================================================================
+
+(a[b][c] for a, b, c in items)
+dict((a, b) for a, b in d)
+(a for b in c for d in e)
+(x for x in range(1, 10))
+
+--------------------------------------------------------------------------------
+
+(module
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (generator_expression
+          (subscript
+            (subscript
+              (identifier)
+              (subscripts
+                (identifier)))
+            (subscripts
+              (identifier)))
+          (comprehension_clauses
+            (for_in_clause
+              (bare_tuple_pattern
+                (identifier)
+                (identifier)
+                (identifier))
+              (identifier))))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (call
+          (identifier)
+          (generator_expression
+            (tuple
+              (tuple_elements
+                (identifier)
+                (identifier)))
+            (comprehension_clauses
+              (for_in_clause
+                (bare_tuple_pattern
+                  (identifier)
+                  (identifier))
+                (identifier)))))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (generator_expression
+          (identifier)
+          (comprehension_clauses
+            (for_in_clause
+              (identifier)
+              (identifier))
+            (for_in_clause
+              (identifier)
+              (identifier))))))
+    (newline))
+  (simple_statements
+    (simple_statements_elements
+      (expression_statement
+        (generator_expression
+          (identifier)
+          (comprehension_clauses
+            (for_in_clause
+              (identifier)
+              (call
+                (identifier)
+                (argument_list
+                  (argument_list_elements
+                    (integer_decimal_plain)
+                    (integer_decimal_plain)))))))))
+    (newline)))

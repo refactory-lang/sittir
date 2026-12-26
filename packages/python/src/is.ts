@@ -39,10 +39,10 @@ export interface KindMembers {
 		| TSKindId.ListPattern
 		| TSKindId.ParenthesizedPattern;
 	[TSKindId.Expression]:
-		| TSKindId.LambdaExpression
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
+		| TSKindId.Lambda
 		| TSKindId.Await
 		| TSKindId.BinaryOperator
 		| TSKindId.Identifier
@@ -149,18 +149,58 @@ export interface KindMembers {
 		| TSKindId.IntegerDecimalLong
 		| TSKindId.IntegerDecimalImaginary
 		| TSKindId.IntegerDecimalPlain;
-	[316]:
+	[314]:
+		| TSKindId.ComparisonOperator
+		| TSKindId.NotOperator
+		| TSKindId.BooleanOperator
+		| TSKindId.Await
+		| TSKindId.BinaryOperator
+		| TSKindId.Identifier
+		| TSKindId.String
+		| TSKindId.ConcatenatedString
+		| TSKindId.IntegerHexLong
+		| TSKindId.IntegerHexPlain
+		| TSKindId.IntegerOctalLong
+		| TSKindId.IntegerOctalPlain
+		| TSKindId.IntegerBinaryLong
+		| TSKindId.IntegerBinaryPlain
+		| TSKindId.IntegerLegacyOctalLong
+		| TSKindId.IntegerLegacyOctalPlain
+		| TSKindId.IntegerDecimalLong
+		| TSKindId.IntegerDecimalImaginary
+		| TSKindId.IntegerDecimalPlain
+		| TSKindId.FloatPoint
+		| TSKindId.FloatLeadingPoint
+		| TSKindId.FloatScientific
+		| TSKindId.True
+		| TSKindId.False
+		| TSKindId.None
+		| TSKindId.UnaryOperator
+		| TSKindId.Attribute
+		| TSKindId.Subscript
+		| TSKindId.Call
+		| TSKindId.List
+		| TSKindId.ListComprehension
+		| TSKindId.Dictionary
+		| TSKindId.DictionaryComprehension
+		| TSKindId.Set
+		| TSKindId.SetComprehension
+		| TSKindId.Tuple
+		| TSKindId.ParenthesizedExpression
+		| TSKindId.GeneratorExpression
+		| TSKindId.Ellipsis;
+	[315]:
 		| TSKindId.Identifier
 		| TSKindId.Subscript
 		| TSKindId.Attribute
 		| TSKindId.TuplePattern
 		| TSKindId.ListPattern
 		| TSKindId.ParenthesizedPattern;
-	[323]:
-		| TSKindId.LambdaExpression
+	[322]:
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
+		| TSKindId.Lambda
 		| TSKindId.Await
 		| TSKindId.BinaryOperator
 		| TSKindId.Identifier
@@ -199,11 +239,11 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.AsPattern;
-	[327]:
-		| TSKindId.LambdaExpression
+	[326]:
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
+		| TSKindId.Lambda
 		| TSKindId.Await
 		| TSKindId.BinaryOperator
 		| TSKindId.Identifier
@@ -242,7 +282,7 @@ export interface KindMembers {
 		| TSKindId.Ellipsis
 		| TSKindId.ConditionalExpression
 		| TSKindId.NamedExpression;
-	[330]:
+	[329]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -1821,7 +1861,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ComparisonOperator;
 	};
-	lambdaWithinForInClause<
+	lambda<
 		T extends
 			| {
 					readonly $type: number;
@@ -1835,7 +1875,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.LambdaWithinForInClause;
+		readonly $type: TSKindId.Lambda;
 	};
 	augmentedAssignment<
 		T extends
@@ -3703,22 +3743,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.AsPatternTarget;
 	};
-	lambdaExpression<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.LambdaExpression;
-	};
 	formatExpression<
 		T extends
 			| {
@@ -4788,7 +4812,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.LambdaExpression;
+			readonly $type: TSKindId.Lambda;
 		};
 		primary: IsGuards['primaryExpression'];
 		conditional<
@@ -5987,41 +6011,45 @@ const _supertype_simpleStatement_ids = new Set<number>([
 	140, 137, 141, 145, 147, 148, 151, 152, 153, 154, 155, 156, 176, 177, 178, 179
 ]);
 const _supertype_compoundStatement_ids = new Set<number>([157, 163, 164, 165, 168, 171, 180, 184, 160]);
-const _supertype_withClause_ids = new Set<number>([308, 309]);
-const _supertype_suite_ids = new Set<number>([310, 311, 312]);
+const _supertype_withClause_ids = new Set<number>([306, 307]);
+const _supertype_suite_ids = new Set<number>([308, 309, 310]);
 const _supertype_splatPattern_ids = new Set<number>([206, 207]);
-const _supertype_parameter_ids = new Set<number>([206, 207, 1, 230, 204, 205, 202, 264, 263]);
-const _supertype_pattern_ids = new Set<number>([206, 1, 227, 226, 202, 203, 328]);
+const _supertype_parameter_ids = new Set<number>([206, 207, 1, 228, 204, 205, 202, 262, 261]);
+const _supertype_pattern_ids = new Set<number>([206, 1, 225, 224, 202, 203, 327]);
 const _supertype_expression_ids = new Set<number>([
-	219, 218, 212, 213, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
-	215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 149
+	217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
+	214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 149
 ]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71, 215, 226, 227, 229,
-	238, 243, 241, 244, 239, 245, 240, 247, 246, 63
+	260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71, 214, 224, 225, 227,
+	236, 241, 239, 242, 237, 243, 238, 245, 244, 63
 ]);
-const _supertype_assignment_ids = new Set<number>([304, 305, 306]);
+const _supertype_assignment_ids = new Set<number>([302, 303, 304]);
 const _supertype_escapeSequence_ids = new Set<number>([105, 106, 107, 108, 109, 110, 111]);
 const _supertype_integer_ids = new Set<number>([91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101]);
 const _supertype_float_ids = new Set<number>([102, 103, 104]);
 const _supertype_lineContinuation_ids = new Set<number>([112, 113]);
-const _supertype_typeParam_ids = new Set<number>([324, 325, 326]);
+const _supertype_typeParam_ids = new Set<number>([323, 324, 325]);
 const _supertype_integerHex_ids = new Set<number>([91, 92]);
 const _supertype_integerOctal_ids = new Set<number>([93, 94]);
 const _supertype_integerBinary_ids = new Set<number>([95, 96]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([97, 98]);
 const _supertype_integerDecimal_ids = new Set<number>([99, 100, 101]);
-const _supertype_316_ids = new Set<number>([1, 227, 226, 202, 203, 328]);
-const _supertype_323_ids = new Set<number>([
-	219, 218, 212, 213, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
-	215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 208
+const _supertype_314_ids = new Set<number>([
+	217, 211, 212, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71, 214,
+	224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63
 ]);
-const _supertype_327_ids = new Set<number>([
-	219, 218, 212, 213, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
-	215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 149
+const _supertype_315_ids = new Set<number>([1, 225, 224, 202, 203, 327]);
+const _supertype_322_ids = new Set<number>([
+	217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
+	214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 208
+]);
+const _supertype_326_ids = new Set<number>([
+	217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70, 71,
+	214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 149
 ]);
 const _supertype_layout_ids = new Set<number>([129, 130, 131, 122, 132, 133]);
-const _supertype_330_ids = new Set<number>([136, 375, 157, 163, 164, 165, 168, 329, 180, 333, 160]);
+const _supertype_329_ids = new Set<number>([136, 373, 157, 163, 164, 165, 168, 328, 180, 332, 160]);
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
 	[TSKindId.WithClause, _supertype_withClause_ids],
@@ -6039,10 +6067,11 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.IntegerBinary, _supertype_integerBinary_ids],
 	[TSKindId.IntegerLegacyOctal, _supertype_integerLegacyOctal_ids],
 	[TSKindId.IntegerDecimal, _supertype_integerDecimal_ids],
-	[316, _supertype_316_ids],
-	[323, _supertype_323_ids],
-	[327, _supertype_327_ids],
-	[330, _supertype_330_ids]
+	[314, _supertype_314_ids],
+	[315, _supertype_315_ids],
+	[322, _supertype_322_ids],
+	[326, _supertype_326_ids],
+	[329, _supertype_329_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -6155,7 +6184,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ComparisonOperator_guard = _g(TSKindId.ComparisonOperator);
 	const _kind_NotOperator_guard = _g(TSKindId.NotOperator);
 	const _kind_BooleanOperator_guard = _g(TSKindId.BooleanOperator);
-	const _kind_LambdaExpression_guard = _g(TSKindId.LambdaExpression);
+	const _kind_Lambda_guard = _g(TSKindId.Lambda);
 	const _kind_ConditionalExpression_guard = _g(TSKindId.ConditionalExpression);
 	const _kind_NamedExpression_guard = _g(TSKindId.NamedExpression);
 	const _kind_Await_guard = _g(TSKindId.Await);
@@ -6251,7 +6280,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ParametersElements_guard = _g(TSKindId.ParametersElements);
 	const _kind_Patterns_guard = _g(TSKindId.Patterns);
 	const _kind_AsPattern_guard = _g(TSKindId.AsPattern);
-	const _kind_LambdaWithinForInClause_guard = _g(TSKindId.LambdaWithinForInClause);
 	const _kind_Slice_guard = _g(TSKindId.Slice);
 	const _kind_SplatType_guard = _g(TSKindId.SplatType);
 	const _kind_Type_guard = _g(TSKindId.Type);
@@ -6459,12 +6487,12 @@ export function guardsWith(test: KindTest): IsGuards {
 		list: _kind_ListPattern_guard,
 		parenthesized: _kind_ParenthesizedPattern_guard
 	});
-	const _supertype_assignment_guard = _vg(_mg(221), {
+	const _supertype_assignment_guard = _vg(_mg(219), {
 		untyped: _kind_AssignmentUntyped_guard,
 		uninitialized: _kind_AssignmentUninitialized_guard,
 		typed: _kind_AssignmentTyped_guard
 	});
-	const _supertype_escapeSequence_guard = _vg(_mg(257), {
+	const _supertype_escapeSequence_guard = _vg(_mg(255), {
 		unicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
 		unicodeWide: _kind_EscapeSequenceUnicodeWide_guard,
 		hex: _kind_EscapeSequenceHex_guard,
@@ -6473,7 +6501,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		simple: _kind_EscapeSequenceSimple_guard,
 		named: _kind_EscapeSequenceNamed_guard
 	});
-	const _supertype_float_guard = _vg(_mg(261), {
+	const _supertype_float_guard = _vg(_mg(259), {
 		point: _kind_FloatPoint_guard,
 		leadingPoint: _kind_FloatLeadingPoint_guard,
 		scientific: _kind_FloatScientific_guard
@@ -6482,40 +6510,40 @@ export function guardsWith(test: KindTest): IsGuards {
 		newline: _kind_LineContinuationNewline_guard,
 		nul: _kind_LineContinuationNul_guard
 	});
-	const _supertype_typeParam_guard = _vg(_mg(276), {
+	const _supertype_typeParam_guard = _vg(_mg(274), {
 		typeVar: _kind_TypeParamTypeVar_guard,
 		typeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		paramSpec: _kind_TypeParamParamSpec_guard
 	});
-	const _supertype_integerHex_guard = _vg(_mg(292), {
+	const _supertype_integerHex_guard = _vg(_mg(290), {
 		long: _kind_IntegerHexLong_guard,
 		plain: _kind_IntegerHexPlain_guard
 	});
-	const _supertype_integerOctal_guard = _vg(_mg(293), {
+	const _supertype_integerOctal_guard = _vg(_mg(291), {
 		long: _kind_IntegerOctalLong_guard,
 		plain: _kind_IntegerOctalPlain_guard
 	});
-	const _supertype_integerBinary_guard = _vg(_mg(294), {
+	const _supertype_integerBinary_guard = _vg(_mg(292), {
 		long: _kind_IntegerBinaryLong_guard,
 		plain: _kind_IntegerBinaryPlain_guard
 	});
-	const _supertype_integerLegacyOctal_guard = _vg(_mg(295), {
+	const _supertype_integerLegacyOctal_guard = _vg(_mg(293), {
 		long: _kind_IntegerLegacyOctalLong_guard,
 		plain: _kind_IntegerLegacyOctalPlain_guard
 	});
-	const _supertype_integerDecimal_guard = _vg(_mg(296), {
+	const _supertype_integerDecimal_guard = _vg(_mg(294), {
 		long: _kind_IntegerDecimalLong_guard,
 		imaginary: _kind_IntegerDecimalImaginary_guard,
 		plain: _kind_IntegerDecimalPlain_guard
 	});
-	const _supertype_integer_guard = _vg(_mg(260), {
+	const _supertype_integer_guard = _vg(_mg(258), {
 		hex: _supertype_integerHex_guard,
 		octal: _supertype_integerOctal_guard,
 		binary: _supertype_integerBinary_guard,
 		legacyOctal: _supertype_integerLegacyOctal_guard,
 		decimal: _supertype_integerDecimal_guard
 	});
-	const _supertype_primaryExpression_guard = _vg(_mg(211), {
+	const _supertype_primaryExpression_guard = _vg(_mg(210), {
 		await: _kind_Await_guard,
 		binary: _kind_BinaryOperator_guard,
 		identifier: _kind_Identifier_guard,
@@ -6541,11 +6569,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		generator: _kind_GeneratorExpression_guard,
 		ellipsis: _kind_Ellipsis_guard
 	});
-	const _supertype_expression_guard = _vg(_mg(210), {
+	const _supertype_expression_guard = _vg(_mg(209), {
 		comparison: _kind_ComparisonOperator_guard,
 		not: _kind_NotOperator_guard,
 		boolean: _kind_BooleanOperator_guard,
-		lambda: _kind_LambdaExpression_guard,
+		lambda: _kind_Lambda_guard,
 		primary: _supertype_primaryExpression_guard,
 		conditional: _kind_ConditionalExpression_guard,
 		named: _kind_NamedExpression_guard
@@ -6621,7 +6649,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		binaryOperator: _kind_BinaryOperator_guard,
 		unaryOperator: _kind_UnaryOperator_guard,
 		comparisonOperator: _kind_ComparisonOperator_guard,
-		lambdaWithinForInClause: _kind_LambdaWithinForInClause_guard,
+		lambda: _kind_Lambda_guard,
 		augmentedAssignment: _kind_AugmentedAssignment_guard,
 		yield: _form_Yield_guard,
 		attribute: _kind_Attribute_guard,
@@ -6735,7 +6763,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		spreadPattern: _kind_SpreadPattern_guard,
 		mapSpreadPattern: _kind_MapSpreadPattern_guard,
 		asPatternTarget: _kind_AsPatternTarget_guard,
-		lambdaExpression: _kind_LambdaExpression_guard,
 		formatExpression: _kind_FormatExpression_guard,
 		methodDeclaration: _kind_MethodDeclaration_guard,
 		kind: (

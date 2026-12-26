@@ -2286,21 +2286,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "iterables"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "trailing_comma",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "trailing_comma"
-						}
-					]
-				}
-			]
+			"name": "iterable"
 		},
 		{
 			"kind": "seam",
@@ -3256,10 +3242,10 @@
 			"field": "keyword_pattern_after"
 		}
 	],
-	"lambda_expression": [
+	"lambda": [
 		{
 			"kind": "seam",
-			"field": "lambda_expression_before"
+			"field": "lambda_before"
 		},
 		{
 			"kind": "text",
@@ -3301,7 +3287,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "lambda_expression_after"
+			"field": "lambda_after"
 		}
 	],
 	"lambda_parameters": [

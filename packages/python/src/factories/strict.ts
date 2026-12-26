@@ -77,6 +77,7 @@ export {
 	buildBinaryOperator,
 	buildUnaryOperator,
 	buildComparisonOperator,
+	buildLambda,
 	buildAugmentedAssignment,
 	buildYield,
 	buildAttribute,
@@ -208,7 +209,6 @@ export {
 	buildSpreadPattern,
 	buildMapSpreadPattern,
 	buildAsPatternTarget,
-	buildLambdaExpression,
 	buildFormatExpression,
 	buildMethodDeclaration
 } from './raw.js';

@@ -16,11 +16,33 @@
         "named": true
       },
       {
-        "type": "lambda_expression",
+        "type": "lambda",
         "named": true
       },
       {
         "type": "named_expression",
+        "named": true
+      },
+      {
+        "type": "not_operator",
+        "named": true
+      },
+      {
+        "type": "primary_expression",
+        "named": true
+      }
+    ]
+  },
+  {
+    "type": "_disjunction",
+    "named": true,
+    "subtypes": [
+      {
+        "type": "boolean_operator",
+        "named": true
+      },
+      {
+        "type": "comparison_operator",
         "named": true
       },
       {
@@ -54,7 +76,7 @@
         "named": true
       },
       {
-        "type": "lambda_expression",
+        "type": "lambda",
         "named": true
       },
       {
@@ -262,7 +284,7 @@
         "named": true
       },
       {
-        "type": "lambda_expression",
+        "type": "lambda",
         "named": true
       },
       {
@@ -728,7 +750,7 @@
           "named": true
         },
         {
-          "type": "lambda_expression",
+          "type": "lambda",
           "named": true
         },
         {
@@ -2510,16 +2532,12 @@
           }
         ]
       },
-      "iterables": {
-        "multiple": true,
+      "iterable": {
+        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": ",",
-            "named": false
-          },
-          {
-            "type": "expression",
+            "type": "_disjunction",
             "named": true
           }
         ]
@@ -2535,16 +2553,6 @@
           {
             "type": "pattern",
             "named": true
-          }
-        ]
-      },
-      "trailing_comma": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": ",",
-            "named": false
           }
         ]
       }
@@ -3275,7 +3283,7 @@
     "fields": {}
   },
   {
-    "type": "lambda_expression",
+    "type": "lambda",
     "named": true,
     "fields": {
       "body": {

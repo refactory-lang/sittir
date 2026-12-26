@@ -79,12 +79,9 @@ import {
 	describeValue,
 	restItems,
 	withOptions,
-	blankArmRead,
-	blankArmStored,
 	spelledMember,
 	admitAliasContent,
 	admitSplicedEnvelope,
-	coerceKindEnumStorage,
 	countStorage,
 	kindIdStorage,
 	listStorage,
@@ -263,7 +260,7 @@ export function placeStatement<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -349,7 +346,7 @@ export function place0<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -497,7 +494,7 @@ export function place7<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -587,7 +584,7 @@ export function placeSuite<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -710,7 +707,7 @@ export function place9<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -835,7 +832,7 @@ export function place12<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -921,7 +918,7 @@ export function place13<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -1021,7 +1018,7 @@ export function place14<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -1090,7 +1087,7 @@ export function place15<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -1149,7 +1146,7 @@ export function placeWithClause<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -1251,7 +1248,7 @@ export function place18<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -1336,7 +1333,7 @@ export function place20<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -1415,7 +1412,7 @@ export function place21<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -1508,7 +1505,7 @@ export function place22<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -1571,7 +1568,7 @@ export function place23<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -1627,7 +1624,7 @@ export function place24<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -1918,7 +1915,7 @@ export function place33<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2015,7 +2012,7 @@ export function place36<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Slice:
@@ -2070,7 +2067,7 @@ export function place37<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2128,7 +2125,7 @@ export function place38<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2184,7 +2181,7 @@ export function place39<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2248,7 +2245,7 @@ export function place40<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
@@ -2306,7 +2303,7 @@ export function place41<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
@@ -2363,7 +2360,7 @@ export function place42<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2419,7 +2416,7 @@ export function place43<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2477,7 +2474,7 @@ export function place44<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2578,7 +2575,7 @@ export function placeSimpleStatement<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -2639,7 +2636,7 @@ export function place46<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2780,7 +2777,7 @@ export function place50<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2834,7 +2831,7 @@ export function place51<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2889,7 +2886,7 @@ export function place52<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -2945,7 +2942,7 @@ export function place53<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -3000,7 +2997,7 @@ export function place54<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -3086,7 +3083,7 @@ export function place57<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.Attribute:
 		case TSKindId.Subscript:
 		case TSKindId.Call:
@@ -3171,7 +3168,7 @@ export function place58<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -3373,7 +3370,7 @@ export function place62<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -3467,7 +3464,7 @@ export function place63<T>(value: T): T {
 		case TSKindId.BinaryOperator:
 		case TSKindId.UnaryOperator:
 		case TSKindId.ComparisonOperator:
-		case TSKindId.LambdaExpression:
+		case TSKindId.Lambda:
 		case TSKindId.AugmentedAssignment:
 		case TSKindId.Yield:
 		case TSKindId.Attribute:
@@ -10078,8 +10075,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
-				71, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 149
+				217, 211, 212, 218, 260, 213, 1, 251, 250, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 69, 70,
+				71, 214, 224, 225, 227, 236, 241, 239, 242, 237, 243, 238, 245, 244, 63, 249, 149
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -10498,6 +10495,126 @@ export function objectComparisonOperator$with$left(this: WithMembers, ...args: u
 }
 export function objectComparisonOperator$with$comparators(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'comparators', args);
+}
+
+export function buildLambda<
+	ParametersSlot extends T.Lambda.Config['parameters'],
+	BodySlot extends T.Lambda.Config['body']
+>(config: RefusingConfig<T.Lambda.Config, { parameters: ParametersSlot; body: BodySlot }, T.Lambda>): T.Lambda.Bound;
+export function buildLambda(config: T.Lambda.Config): T.Lambda.Bound {
+	currentHandle()?.admit?.(TSKindId.Lambda, [config]);
+	const _parameters = wrapHoisted(
+		config.parameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildLambdaParameters(
+						isNodeOfKind(v, TSKindId.ParametersElements)
+							? (v as never)
+							: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.LambdaParameters
+	);
+	const _body = kindIdStorage<NonNullable<T.Lambda['_body']>>(config.body);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'lambda', { parameters: _parameters, body: _body });
+	const node = {
+		$type: TSKindId.Lambda as const,
+		_parameters,
+		_body,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		parameters: objectLambda$parameters,
+		body: objectLambda$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildLambda$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { parameters: objectLambda$with$parameters, body: objectLambda$with$body, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.Lambda.Bound;
+}
+
+function buildLambda$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.Lambda.Config;
+	switch (setter) {
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'parametersElements',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'parameters',
+									kind: TSKindId.LambdaParameters as const,
+									items: 'parametersElements',
+									optional: true,
+									make: (...items: never[]) =>
+										(buildLambdaParameters as unknown as (...items: never[]) => never)(
+											...placeEach(items, placeParameter)
+										),
+									inner: TSKindId.ParametersElements
+								},
+								(value?: Admit<NonNullable<T.Lambda.Config>['parameters']>) =>
+									buildLambda({ ...config, parameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildLambdaParameters(
+									isNodeOfKind(v, TSKindId.ParametersElements)
+										? (v as never)
+										: (buildParametersElements as unknown as (...items: never[]) => never)(
+												...(placeEach(v, placeParameter) as never[])
+											)
+								))(wholeOr(args, [TSKindId.ParametersElements]))
+				],
+				[TSKindId.LambdaParameters],
+				[TSKindId.ParametersElements]
+			);
+		case 'body':
+			return applySetter(args, (value: Admit<NonNullable<T.Lambda.Config>['body']>) =>
+				rebuilt(node, handle, () => buildLambda({ ...config, body: value }))
+			);
+	}
+	throw new Error(`lambda has no $with.${setter}`);
+}
+const objectLambda$parameters$hops: readonly HoistHop[] = [listElementsHop('parametersElements', 'items')];
+export function objectLambda$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_parameters'), objectLambda$parameters$hops, true);
+}
+export function objectLambda$body(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_body');
+}
+export function objectLambda$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
+}
+export function objectLambda$with$body(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'body', args);
 }
 
 export function buildAugmentedAssignment<
@@ -12926,40 +13043,28 @@ export function objectCollectionElements$with$delimiter(this: WithMembers, ...ar
 
 export function buildForInClause<
 	TargetSlot extends T.ForInClause.Config['target'],
-	IterablesSlot extends T.ForInClause.Config['iterables']
+	IterableSlot extends T.ForInClause.Config['iterable']
 >(
-	config: RefusingConfig<T.ForInClause.Config, { target: TargetSlot; iterables: IterablesSlot }, T.ForInClause>,
-	options?: T.ForInClause.Options
+	config: RefusingConfig<T.ForInClause.Config, { target: TargetSlot; iterable: IterableSlot }, T.ForInClause>
 ): T.ForInClause.Bound;
-export function buildForInClause(config: T.ForInClause.Config, options?: T.ForInClause.Options): T.ForInClause.Bound {
+export function buildForInClause(config: T.ForInClause.Config): T.ForInClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInClause, [config]);
 	const _async = strictBooleanStorage(config.async);
 	const _target = config.target;
-	const _iterables = listStorage<NonNullable<T.ForInClause['_iterables']>>(config.iterables, kindIdStorage);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ForInClause['_trailing_comma']>>(
-		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
+	const _iterable = kindIdStorage<NonNullable<T.ForInClause['_iterable']>>(config.iterable);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_in_clause', {
-			async: _async,
-			target: _target,
-			iterables: _iterables,
-			trailingComma: _trailing_comma
-		});
+		admitChildren(handle, 'for_in_clause', { async: _async, target: _target, iterable: _iterable });
 	const node = {
 		$type: TSKindId.ForInClause as const,
 		_async,
 		_target,
-		_iterables,
-		_trailing_comma,
+		_iterable,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		async: objectForInClause$async,
 		target: objectForInClause$target,
-		iterables: objectForInClause$iterables,
-		trailingComma: objectForInClause$trailingComma,
+		iterable: objectForInClause$iterable,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12969,15 +13074,13 @@ export function buildForInClause(config: T.ForInClause.Config, options?: T.ForIn
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[INPUT]: config,
-		[OPTIONS]: options,
 		[WITH]: buildForInClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
 		async: objectForInClause$with$async,
 		target: objectForInClause$with$target,
-		iterables: objectForInClause$with$iterables,
-		trailingComma: objectForInClause$with$trailingComma,
+		iterable: objectForInClause$with$iterable,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -12987,30 +13090,18 @@ export function buildForInClause(config: T.ForInClause.Config, options?: T.ForIn
 function buildForInClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ForInClause.Config;
-	const options = node[OPTIONS] as T.ForInClause.Options;
 	switch (setter) {
 		case 'async':
 			return applySetter(args, (value?: Admit<NonNullable<T.ForInClause.Config>['async']>) =>
-				rebuilt(node, handle, () => buildForInClause({ ...config, async: value }, options))
+				rebuilt(node, handle, () => buildForInClause({ ...config, async: value }))
 			);
 		case 'target':
 			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
-				rebuilt(node, handle, () => buildForInClause({ ...config, target: value }, options))
+				rebuilt(node, handle, () => buildForInClause({ ...config, target: value }))
 			);
-		case 'iterables':
-			return applySetter(
-				args,
-				(
-					...values: Admit<
-						NonEmptyArray<
-							Extract<NonNullable<NonNullable<T.ForInClause.Config>['iterables']>, readonly unknown[]>[number]
-						>
-					>
-				) => rebuilt(node, handle, () => buildForInClause({ ...config, iterables: restItems(values) }, options))
-			);
-		case 'trailingComma':
-			return applySetter(args, (spelling: TSKindId.Comma | null) =>
-				rebuilt(node, handle, () => buildForInClause(config, { ...options, trailingComma: spelling }))
+		case 'iterable':
+			return applySetter(args, (value: Admit<NonNullable<T.ForInClause.Config>['iterable']>) =>
+				rebuilt(node, handle, () => buildForInClause({ ...config, iterable: value }))
 			);
 	}
 	throw new Error(`for_in_clause has no $with.${setter}`);
@@ -13021,11 +13112,8 @@ export function objectForInClause$async(this: Held & Readonly<Record<string, unk
 export function objectForInClause$target(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_target');
 }
-export function objectForInClause$iterables(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_iterables');
-}
-export function objectForInClause$trailingComma(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return blankArmRead(this._trailing_comma);
+export function objectForInClause$iterable(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_iterable');
 }
 export function objectForInClause$with$async(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'async', args);
@@ -13033,11 +13121,8 @@ export function objectForInClause$with$async(this: WithMembers, ...args: unknown
 export function objectForInClause$with$target(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'target', args);
 }
-export function objectForInClause$with$iterables(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'iterables', args);
-}
-export function objectForInClause$with$trailingComma(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'trailingComma', args);
+export function objectForInClause$with$iterable(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'iterable', args);
 }
 
 export function buildIfClause<V extends Admit<T.Expression>>(
@@ -22249,132 +22334,6 @@ export function objectAsPatternTarget$with$content(this: WithMembers, ...args: u
 	return callSetter(this, 'content', args);
 }
 
-export function buildLambdaExpression<
-	ParametersSlot extends T.LambdaExpression.Config['parameters'] = undefined,
-	BodySlot extends T.LambdaExpression.Config['body'] = T.LambdaExpression.Config['body']
->(
-	config: RefusingConfig<T.LambdaExpression.Config, { parameters: ParametersSlot; body: BodySlot }, T.LambdaExpression>
-): FoldBuilt<{ readonly parameters: ParametersSlot; readonly body: BodySlot }, TSKindId.LambdaExpression, T.FoldFacts>;
-export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.LambdaExpression, [config]);
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildLambdaParameters(
-						isNodeOfKind(v, TSKindId.ParametersElements)
-							? (v as never)
-							: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.LambdaParameters
-	);
-	const _body = kindIdStorage<NonNullable<T.LambdaExpression['_body']>>(config.body);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'lambda_expression', { parameters: _parameters, body: _body });
-	const node = {
-		$type: TSKindId.LambdaExpression as const,
-		_parameters,
-		_body,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		parameters: objectLambdaExpression$parameters,
-		body: objectLambdaExpression$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildLambdaExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		parameters: objectLambdaExpression$with$parameters,
-		body: objectLambdaExpression$with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.LambdaExpression.Bound;
-}
-
-function buildLambdaExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.LambdaExpression.Config;
-	switch (setter) {
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'parametersElements',
-				true,
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								node,
-								args,
-								{
-									slot: 'parameters',
-									kind: TSKindId.LambdaParameters as const,
-									items: 'parametersElements',
-									optional: true,
-									make: (...items: never[]) =>
-										(buildLambdaParameters as unknown as (...items: never[]) => never)(
-											...placeEach(items, placeParameter)
-										),
-									inner: TSKindId.ParametersElements
-								},
-								(value?: Admit<NonNullable<T.LambdaExpression.Config>['parameters']>) =>
-									buildLambdaExpression({ ...config, parameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildLambdaParameters(
-									isNodeOfKind(v, TSKindId.ParametersElements)
-										? (v as never)
-										: (buildParametersElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, placeParameter) as never[])
-											)
-								))(wholeOr(args, [TSKindId.ParametersElements]))
-				],
-				[TSKindId.LambdaParameters],
-				[TSKindId.ParametersElements]
-			);
-		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.LambdaExpression.Config>['body']>) =>
-				rebuilt(node, handle, () => buildLambdaExpression({ ...config, body: value }))
-			);
-	}
-	throw new Error(`lambda_expression has no $with.${setter}`);
-}
-const objectLambdaExpression$parameters$hops: readonly HoistHop[] = [listElementsHop('parametersElements', 'items')];
-export function objectLambdaExpression$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectLambdaExpression$parameters$hops, true);
-}
-export function objectLambdaExpression$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_body');
-}
-export function objectLambdaExpression$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
-}
-export function objectLambdaExpression$with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-
 export function buildFormatExpression<
 	ExpressionSlot extends T.FormatExpression.Config['expression'],
 	ConversionSlot extends T.FormatExpression.Config['conversion'],
@@ -22865,6 +22824,7 @@ export type FluentKindMap = {
 	binary_operator: T.BinaryOperator.Bound;
 	unary_operator: T.UnaryOperator.Bound;
 	comparison_operator: T.ComparisonOperator.Bound;
+	lambda: T.Lambda.Bound;
 	augmented_assignment: T.AugmentedAssignment.Bound;
 	yield: T.Yield.Bound;
 	attribute: T.Attribute.Bound;
@@ -22998,7 +22958,6 @@ export type FluentKindMap = {
 	spread_pattern: T.SpreadPattern.Bound;
 	map_spread_pattern: T.MapSpreadPattern.Bound;
 	as_pattern_target: T.AsPatternTarget.Bound;
-	lambda_expression: T.LambdaExpression.Bound;
 	format_expression: T.FormatExpression.Bound;
 	method_declaration: T.MethodDeclaration.Bound;
 };
@@ -23078,6 +23037,7 @@ export const _factoryMap = {
 	binary_operator: buildBinaryOperator,
 	unary_operator: buildUnaryOperator,
 	comparison_operator: buildComparisonOperator,
+	lambda: buildLambda,
 	augmented_assignment: buildAugmentedAssignment,
 	yield: buildYield,
 	attribute: buildAttribute,
@@ -23211,7 +23171,6 @@ export const _factoryMap = {
 	spread_pattern: buildSpreadPattern,
 	map_spread_pattern: buildMapSpreadPattern,
 	as_pattern_target: buildAsPatternTarget,
-	lambda_expression: buildLambdaExpression,
 	format_expression: buildFormatExpression,
 	method_declaration: buildMethodDeclaration
 } as const;

@@ -69,7 +69,7 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['DictPattern', 'elements'],
 		['Dictionary', 'elements'],
 		['FunctionDefinition', 'typeParameters'],
-		['LambdaExpression', 'parameters'],
+		['Lambda', 'parameters'],
 		['List', 'elements'],
 		['ListPattern', 'elements'],
 		['MethodDeclaration', 'typeParameters'],

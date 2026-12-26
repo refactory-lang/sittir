@@ -35,7 +35,7 @@ function blankArmSlots(grammar: string): string[] {
 
 // A source whose parse holds a node of each blank-arm slot's kind that chose none.
 const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-	python: { 'ForInClause.trailing_comma': '[x for x in a, b]\n' },
+	python: {},
 	rust: {
 		'LastMatchArm.trailing_comma': 'fn f() { match x { a => 1, b => 2 } }\n',
 		'OrPatternList.leading_vert': 'fn f() { match x { A | B => 1 } }\n'

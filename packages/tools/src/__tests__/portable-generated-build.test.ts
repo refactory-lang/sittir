@@ -650,7 +650,7 @@ describe('the portable build, through a builder that takes options', () => {
 		['typescript', 'break;\n', 'statement.break', 'break;'],
 		['typescript', 'let x = 1;\n', 'declaration.variable.reassignable', 'let x = 1;'],
 		['python', '"x"\n', 'literal.string', '"x"'],
-		['python', '[x for x in a, b,]\n', 'clause.comprehension.for', 'for x in a, b,']
+		['python', 'a, b,\n', 'expression.collection.tuple.bare', 'a, b,']
 	] as const)('%s: %j builds its options from their preference or its modifiers', async (grammar, source, path, rendered) => {
 		expect(await builtText(grammar, await readAt(grammar, source, path))).toBe(rendered);
 	});

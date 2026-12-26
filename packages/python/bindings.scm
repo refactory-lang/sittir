@@ -158,7 +158,7 @@
 (with_item) @element.resource
 (with_item value: (as_pattern expression: (_) @value))
 (with_item value: (as_pattern alias: (_) @target))
-(for_in_clause left: (_) @target right: (_) @iterables) @clause.comprehension.for
+(for_in_clause left: (_) @target right: (_) @iterable) @clause.comprehension.for
 (if_clause) @clause.comprehension.if
 (relative_import) @clause.import.relative
 (relative_import name: (_) @module)
@@ -169,7 +169,6 @@
 (namespace_import_declaration) @declaration.import.namespace
 (wildcard_import) @clause.import.wildcard
 (comprehension_clauses content: (_) @element)
-(lambda_within_for_in_clause) @expression.lambda
 
 ; ── argument (pieces of a call that are not expressions) ───────────────────────
 (keyword_argument) @argument.keyword
