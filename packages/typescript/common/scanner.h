@@ -25,6 +25,10 @@
  *    `_type_member_automatic_semicolon`. Only it is withheld before `}` and
  *    `:`, on the same line or the next, so those braces read as an object
  *    pattern; a statement before `}` always gets its semicolon.
+ *
+ * 4. rejects-valid-syntax, a NUL character in a template's text (a
+ *    template_string): upstream ends the text at any character 0. Here only
+ *    the end of the file does.
  */
 #include "tree_sitter/parser.h"
 
@@ -70,7 +74,11 @@ static bool scan_template_chars(TSLexer *lexer) {
             case '`':
                 return has_content;
             case '\0':
-                return false;
+                if (lexer->eof(lexer)) {
+                    return false;
+                }
+                advance(lexer);
+                break;
             case '$':
                 advance(lexer);
                 if (lexer->lookahead == '{') {

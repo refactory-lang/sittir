@@ -59,3 +59,16 @@ it("refuses the grammar's reserved words as a `let` binding, and no others", () 
 	const grammar: { reserved: { global: { value: string }[] } } = JSON.parse(readFileSync(new URL('.sittir/src/grammar.json', typescript), 'utf8'));
 	expect([...list.matchAll(/"(\w+)"/g)].map((match) => match[1]).sort()).toEqual(grammar.reserved.global.map((word) => word.value).sort());
 });
+
+describe('a NUL character is template text like any other', () => {
+	it.each(['x = `a\0b`;', 'x = `\0`;', 'x = `${a}\0${b}\0`;', 'x = f`\0`;', 'type T = `a\0`;'])('reads %j, which upstream refuses', (text) => {
+		expect(read(upstream, text).hasError).toBe(true);
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(string_fragment');
+	});
+
+	it.each(['x = `a', 'x = `a${b}', 'x = `\0'])('ends the template of %j at the end of the file', (text) => {
+		expect(read(ours, text).hasError).toBe(true);
+	});
+});

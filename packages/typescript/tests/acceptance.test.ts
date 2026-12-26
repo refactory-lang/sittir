@@ -61,7 +61,10 @@ describe('class accessor modifiers', () => {
 		['private override accessor', 'export class B {}\nexport class A extends B { private override accessor x = 1 }\n'],
 		['accessor with a definite assignment assertion', 'export class A { accessor x!: number }\n'],
 		['private accessor with a definite assignment assertion', 'export class A { private accessor x!: number }\n'],
-		['private override accessor with a definite assignment assertion', 'export class B {}\nexport class A extends B { private override accessor x!: number }\n'],
+		[
+			'private override accessor with a definite assignment assertion',
+			'export class B {}\nexport class A extends B { private override accessor x!: number }\n'
+		],
 		// TS1243 (`static` with `abstract`) is a checker error, not a parse error: the grammar is context-free and the builder exclusions refuse it.
 		['static abstract accessor', 'export abstract class A { static abstract accessor x: number }\n']
 	])('accepts the %s', (_, source) => {
@@ -69,7 +72,9 @@ describe('class accessor modifiers', () => {
 	});
 
 	it("parses a setter's parameter as a setter_parameter", () => {
-		const found = [...ts.parse('export class A { set x(v: number) {} }\n').$query().$descendants.ofType(ts.kinds.SetterParameter)];
+		const found = [
+			...ts.parse('export class A { set x(v: number) {} }\n').$query().$descendants.ofType(ts.kinds.SetterParameter)
+		];
 		expect(found).toHaveLength(1);
 	});
 });
@@ -101,9 +106,12 @@ describe('using, import and export in a case clause', () => {
 });
 
 describe('a declaration tsc refuses after declare', () => {
-	it.each([["Flow's declaration of a module's exports", 'declare module.exports: number;\n']])('rejects %s', (_, source) => {
-		expect(errorsOf(source)).not.toEqual([]);
-	});
+	it.each([["Flow's declaration of a module's exports", 'declare module.exports: number;\n']])(
+		'rejects %s',
+		(_, source) => {
+			expect(errorsOf(source)).not.toEqual([]);
+		}
+	);
 
 	it.each([
 		['an ambient module', "declare module 'm' {}\n"],
@@ -169,7 +177,9 @@ describe('declarations in a one-statement body', () => {
 
 	it('reads a labelled function as an expression statement holding a function expression, since the grammar has no expression statement lookahead', () => {
 		expect(errorsOf('L: function g() {}\n')).toEqual([]);
-		expect([...labelledStatement('L: function g() {}\n').$query().$children.ofType(ts.kinds.FunctionExpression)]).toHaveLength(1);
+		expect([
+			...labelledStatement('L: function g() {}\n').$query().$children.ofType(ts.kinds.FunctionExpression)
+		]).toHaveLength(1);
 	});
 
 	it('reads a labelled class as an expression statement holding a class expression, since the grammar has no expression statement lookahead', () => {
