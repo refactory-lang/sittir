@@ -735,7 +735,8 @@ function renderTypedBranchFn(
 			const listSlot = slotByStorage.get(f.storageName);
 			const delimiters = listDelimitersOf(listSlot, nodeStorage);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
-			const noTrailingKinds = separatedList?.singleElementNoTrailingKinds ?? [];
+			const gated = (kinds: readonly string[] = []): readonly number[] => (kinds.length === 0 ? [] : gatedKindIds(kinds, nodeMap, kindIdByKind, node.kind));
+			const exceptLastKindIds = gated(separatedList?.lastElementNoTrailingKinds);
 			const candidates = separatedList === undefined ? [] : separatorCandidateTexts(separatedList, nodeMap).flatMap(({ name, text }) => {
 				const kindId = kindIdByKind.get(name);
 				return kindId === undefined ? [] : [{ kindId, text }];
@@ -751,9 +752,8 @@ function renderTypedBranchFn(
 				leading: { mode: delimiters.leadingDelimiter, ...(listSlot?.singleElementNeedsLeading === true ? { opensItems: true } : {}) },
 				trailing: {
 					mode: delimiters.trailingDelimiter,
-					...(separatedList?.singleElementNeedsTrailing === true
-						? { singleElement: { exceptKindIds: noTrailingKinds.length === 0 ? [] : gatedKindIds(noTrailingKinds, nodeMap, kindIdByKind, node.kind) } }
-						: {})
+					...(separatedList?.singleElementNeedsTrailing === true ? { singleElement: { exceptKindIds: gated(separatedList.singleElementNoTrailingKinds) } } : {}),
+					...(exceptLastKindIds.length === 0 ? {} : { exceptLastKindIds })
 				},
 				join: joinArmMember(joinArmOf(joins, slotByName.get(f.name)?.sourceRuleIds ?? []))
 			};
@@ -1075,7 +1075,8 @@ function boundarySlotOf(
 		const sites = listSitesOf(facts.plan, node, f.name);
 		const fallback = (list === undefined ? undefined : separatorSiteOf(facts.plan, list)?.defaultText) ?? delimiters.separator;
 		const candidates = list === undefined || list.separatorCandidateKindNames.length === 0 ? [] : separatorCandidateTexts(list, facts.nodeMap);
-		const separators = [...candidates.map(({ name, text }) => ({ text, id: facts.idByKind.get(name) })), { text: fallback, id: facts.tokenIdOf(fallback) }];
+		const declared = candidates.map(({ name, text }) => ({ text, id: facts.idByKind.get(name) }));
+		const separators = declared.some(({ text }) => text === fallback) ? declared : [...declared, { text: fallback, id: facts.tokenIdOf(fallback) }];
 		const trailing = delimitingOf(delimiters.trailingDelimiter);
 		return {
 			presence: slot !== undefined && isNodeRequired(slot) ? 'required' : 'optional',

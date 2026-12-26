@@ -5,7 +5,44 @@ function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
 }
 
+function _constant(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	text: string,
+	id: number,
+	where: string
+): number {
+	if (v.text === text) return id;
+	throw new Error(`${where}: ${describeValue(v)} takes its text, ${text}`);
+}
+
 export function _resolve0(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	switch (typeof v) {
+		case 'number':
+			return v;
+		case 'string':
+			switch (v) {
+				case '\n':
+					return TSKindId.LineBreak;
+				case ';':
+					return TSKindId.Semi;
+			}
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged0(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'one of "\\n", ";"');
+}
+
+export function _resolve1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -18,4 +55,17 @@ export function _resolve0(v: unknown, where: string): any {
 			break;
 	}
 	return _refuse(v, where, 'one of ","');
+}
+
+function _tagged0(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.LineBreak:
+			return _constant(v, '\n', TSKindId.LineBreak, where);
+	}
 }

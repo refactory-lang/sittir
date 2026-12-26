@@ -77,7 +77,7 @@ import {
 	optionalSeqBodyOf,
 	listSeparatorOfOptionalSeq,
 	optionalStringLiteral,
-	mapTerminatedListElements,
+	mapListElements,
 	flattenedListBody,
 	separatedListBodyInfo,
 	choicesAreListPositions,
@@ -943,7 +943,7 @@ function separatedListTail(members: readonly Rule[], i: number, symbols: SymbolS
 	return { repeatCursor, inner, innerElement, elementField: labelled?.name, outerPrecStack, innerPrecStack };
 }
 
-function fieldTerminatedListElements(
+function fieldListPositions(
 	seqRule: Rule,
 	info: SeparatedListBodyInfo,
 	site: 'list' | 'separated',
@@ -952,12 +952,12 @@ function fieldTerminatedListElements(
 	ruleOrigins: ReadonlyMap<string, EnrichRuleOrigin>
 ): Rule | null {
 	const sites: Rule[] = [];
-	mapTerminatedListElements(seqRule, symbols, (site) => (sites.push(site), site));
+	mapListElements(seqRule, symbols, (site) => (sites.push(site), site));
 	const unfielded = sites.filter((site) => !isFieldType((site as { type: string }).type));
 	if (unfielded.length === 0) return null;
 	const fielded = sites.find((site) => isFieldType((site as { type: string }).type)) as { name?: string } | undefined;
 	const fieldName = fielded?.name ?? reserve(elementSlotName(info.element, site, ruleOrigins));
-	return mapTerminatedListElements(seqRule, symbols, (site) =>
+	return mapListElements(seqRule, symbols, (site) =>
 		unfielded.includes(site) ? makeField(fieldName, site) : site
 	);
 }
@@ -972,7 +972,8 @@ function fieldSeparatedListElements(
 	const members = (seqRule as unknown as { members?: Rule[] }).members;
 	if (!Array.isArray(members)) return null;
 	const info = separatedListBodyInfo(seqRule, symbols);
-	if (info?.form === 'terminated') return fieldTerminatedListElements(seqRule, info, site, reserve, symbols, ruleOrigins);
+	if (info?.elementSites !== undefined) return fieldListPositions(seqRule, info, site, reserve, symbols, ruleOrigins);
+	if (!isSeqType(seqRule.type)) return null;
 	for (let i = 0; i < members.length - 1; i++) {
 		const leading = members[i]!;
 		if (isFieldType((leading as { type: string }).type)) continue;
@@ -1102,7 +1103,7 @@ function applyNodeChoiceFieldWrap(ruleName: string, rule: Rule, mergedRules: Rec
 			return rebuildRepeat(visitedInner);
 		}
 
-		if (isSeqType((r as { type: string }).type)) {
+		if (isSeqType((r as { type: string }).type) || isChoiceType((r as { type: string }).type)) {
 			for (const body of listKindBodySeqs(r, ctx.sourceSymbols)) listBodySeqs.add(body);
 			const sepListRewrite = fieldSeparatedListElements(r, listBodySeqs.has(r) ? 'list' : 'separated', (base) => reserve(base, scope), ctx.sourceSymbols, ctx.ruleOrigins);
 			if (sepListRewrite) {
@@ -2011,6 +2012,12 @@ function isLoneOptionalToken(optionalSeqBody: Rule): boolean {
 	return inner !== undefined && isFieldType(unwrapPrec(inner).type);
 }
 
+function separatorFlanksIn(rule: Rule, members: Rule[], symbols: SymbolSource): ReadonlySet<Rule> {
+	const whole = separatedListBodyInfo({ ...rule, members } as Rule, symbols);
+	const lists = whole === null ? detectInlineSeparatedListRuns(members, symbols).map((run) => run.info) : [whole];
+	return new Set(lists.flatMap((info) => info.flanks ?? []));
+}
+
 function applyClauseHoist(
 	parentKind: string,
 	rule: Rule,
@@ -2079,7 +2086,9 @@ function applyClauseHoist(
 		const members = absorbed ?? rawMembers;
 		let changed = absorbed !== null;
 		if (absorbed !== null) ctx.shapes.record('trailing-list-separator', parentKind);
+		const flanks = separatorFlanksIn(rule, members, ctx.sourceSymbols);
 		const newMembers = members.map((m) => {
+			if (flanks.has(m)) return m;
 			let out = applyClauseHoist(parentKind, m, ctx, counter, ambientPrecs);
 			out = notedHiddenListRef(out, ctx, parentKind);
 			if (out !== m) changed = true;

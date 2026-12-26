@@ -53,7 +53,6 @@ describe('the portable build table', () => {
 		const seatOf = (path: string, name: string) => armsOf('python', path).flatMap((arm) => arm.slots).find((slot) => slot.name === name)!.seats[0]!;
 		expect(seatOf('pattern.declaration.variable', 'pattern')).toMatchObject({ kinds: [] });
 		expect(seatOf('pattern.declaration.variable', 'pattern').text).toBeUndefined();
-		expect(seatOf('literal.number.float', 'imaginary').text).toBe(true);
 		expect(armsOf('python', 'literal.string.escape').find((arm) => arm.content !== undefined)!.content!.seats[0]!.text).toBe(true);
 	});
 
@@ -103,8 +102,15 @@ describe('the portable build table', () => {
 	it('sets a modifier by its token through the intermediate kind that holds it', () => {
 		const method = readPortableTable('java')!.paths['declaration.member.method']!.arms.find((arm) => arm.kind === java.kinds.MethodDeclaration)!;
 		expect(method.modifiers.final).toEqual({
-			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements' }], kind: java.kinds.FinalKeyword }]
+			presets: [{ steps: [{ key: 'modifiers', builder: 'modifiers', optional: true }, { key: 'elements', many: true, order: expect.any(Number) }], kind: java.kinds.FinalKeyword }]
 		});
+	});
+
+	it("lists a scanner's token at the node it opens or closes, and not at a node that holds one which reads by itself", () => {
+		const { tokens } = tables.rust.table;
+		expect(tokens?.[rust.kinds.RawStringLiteral]).toEqual(['rawStringLiteralStart', 'rawStringLiteralEnd']);
+		expect(tokens?.[rust.kinds.FloatLiteral]).toEqual([]);
+		expect(tokens?.[rust.kinds.BinaryExpression]).toBeUndefined();
 	});
 
 	it('picks a fixed literal by its text, and builds it as its kind id', () => {

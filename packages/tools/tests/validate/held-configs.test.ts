@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { calleeOf, GRAMMARS, isNode, itemType, refusals, slotsOf, typedSlot, type Builder, type Call, type Root } from './typed-calls.ts';
 
+/** The types ask for every required slot, and one that holds an empty list reads as nothing: the node that gives most of its slots stands for its kind. */
 describe.each(GRAMMARS)('a config given for a node (%s)', (grammar) => {
 	it('type-checks with its tag and without it exactly where it builds', async () => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
@@ -10,6 +11,7 @@ describe.each(GRAMMARS)('a config given for a node (%s)', (grammar) => {
 		const names = new Map(Object.entries(engine.kinds as unknown as Record<string, number>).map(([name, kind]) => [kind, name]));
 		const builders = engine.build as unknown as Record<string, Builder | undefined>;
 		const cases = new Map<string, readonly [whole: Call, ...configs: Call[]]>();
+		const fullest = new Map<string, number>();
 		for (const entry of loadCorpusEntries(grammar)) {
 			const root = engine.parse(entry.source) as unknown as Root;
 			for (const holder of [root, ...root.$query().$descendants]) {
@@ -24,7 +26,8 @@ describe.each(GRAMMARS)('a config given for a node (%s)', (grammar) => {
 						if (!isNode(item) || kind === undefined) continue;
 						const given = slotsOf(item);
 						const what = alone ? `${name}(${kind})` : `${name}({ ${key}: ${kind} })`;
-						if (given.length === 0 || cases.has(what)) continue;
+						if (given.length <= (fullest.get(what) ?? 0)) continue;
+						fullest.set(what, given.length);
 						const beside = slots.flatMap(([other]) => (other === key ? [] : [typedSlot(name, other)]));
 						const call = (label: string, text: string, input: unknown): Call => ({
 							what: label,

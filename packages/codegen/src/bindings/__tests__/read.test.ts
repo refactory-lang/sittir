@@ -612,7 +612,11 @@ describe('the value directive', () => {
 		const facts = await readBindings('((true) @literal.number.integer (#set! value 0))');
 		expect(facts.claims.map((c) => [c.vocab, c.value])).toEqual([['literal.number.integer', 0]]);
 	});
+	it('says that a number is read by its exact value, and states no value then', async () => {
+		const facts = await readBindings('((float_literal) @literal.number.float (#set! value exact))');
+		expect(facts.claims.map((c) => [c.vocab, c.value, c.exact])).toEqual([['literal.number.float', undefined, true]]);
+	});
 	it('refuses a value that is not true, false or a number', async () => {
-		await expect(readBindings('((true) @literal.boolean.true (#set! value yes))')).rejects.toThrow(/#set! value takes true, false or a number, not yes/);
+		await expect(readBindings('((true) @literal.boolean.true (#set! value yes))')).rejects.toThrow(/#set! value takes true, false, a number or exact, not yes/);
 	});
 });

@@ -4074,7 +4074,7 @@ The two sets a leaf kind is stamped with: `leading`, the gap kinds that may stan
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::leafEdgesOf`
 
-A leaf's `LeafEdges`, or nothing when both edges take every gap kind the grammar admits. A gap kind is refused at an edge when its text is not empty and every character of it is one the pattern can begin (or end) with: written there, the lexer would read the text as part of the leaf. `_tight` has no characters and is always taken. A `token.immediate` leaf takes only `_tight` before it. A leaf with no pattern, or one the automaton cannot read, takes every kind at the edge it cannot decide. A grammar that declares no whitespace has no sets.
+A leaf's `LeafEdges`, or nothing when both edges take every gap kind the grammar admits. A gap kind is refused at an edge when its text is not empty and every character of it is one the pattern can begin (or end) with: written there, the lexer would read the text as part of the leaf. `_tight` has no characters and is always taken. A `token.immediate` leaf takes only `_tight` before it. A leaf of fixed text begins and ends with that text's own characters: beside go's `line_break`, whose text is one line break, the lexer reads further line breaks into the leaf, since `\s` is an extra there. A leaf an external scanner gives, whose reach the scanner decides, or a pattern the automaton cannot read, takes every kind at the edge it cannot decide. A grammar that declares no whitespace has no sets.
 
 ### `packages/codegen/src/compiler/model/layout-kinds.ts::indentChars`
 
@@ -5319,7 +5319,7 @@ What `mergeExclusiveSlots` reads besides the slots: the rule whose slots are bei
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedRequired`
 
-The `required` stamp for a slot folded from two parts. Positions in sequence are all written, so one required part makes the slot required. Arms of a choice are exclusive, so every arm must require it. The stamp is set only when the folded values no longer say so themselves, as for java's `array_creation_expression_arm1.dimensions` (`repeat1` beside an optional position) and rust's `match_block_arms.arms` (`repeat` beside a required last arm).
+The `required` stamp for a slot folded from two parts. Positions in sequence are all written, so one required part makes the slot required. Arms of a choice are exclusive, so every arm must require it. The stamp is set only when the folded values no longer say so themselves, as for python's `comprehension_clauses.content` (one `for` clause beside any number of `for` and `if` clauses) and rust's `match_block_arms.arms` (`repeat` beside a required last arm).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::everyValuePresent`
 
@@ -5579,7 +5579,7 @@ The value class a slot's low-level accessor belongs to: `boolean` for a boolean 
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassClashes`
 
-The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A list, and a single slot that only wraps a list, under one name are the one sanctioned pair, so `isNodePair` leaves that name out. A wrapper may hold a keyword or a setting beside its list: typescript's `attributes` is a list on a class and one `import_attribute` on an import, whose `with` or `assert` is a choice beside its list. A wrapper that holds another node beside its list still clashes.
+The accessor names that hold more than one value class across the user-facing nodes, each with its classes and the kinds that hold each class. A list, and a single slot that only wraps a list, under one name are the one sanctioned pair, so `isNodePair` leaves that name out. A wrapper may hold a keyword or a setting beside its list: typescript's `attributes` is a list on a class and one `import_attribute` on an import, whose `with` or `assert` is a choice beside its list. A wrapper that holds another node beside its list still clashes. A name whose every slot reads as text is no clash either, whether the grammar lists the texts or leaves them free: rust's `suffix` is one of a few on an integer and any on a float.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassDiagnostics`
 
@@ -7061,6 +7061,10 @@ nothing for a value arm.
 
 The tuple seats (`tupleSeatOf`) that a config builder fills: an array given at such a slot is handed to the seated kind's builder as its arguments. A builder that forwards to its one child has none.
 
+### `packages/codegen/src/compiler/model/sub-factories.ts::configTupleKindAt`
+
+The kind whose arguments a kind's config takes in place of a slot's node (`configTupleSeatsOf`), `undefined` where the slot has no such seat or no user can reach the kind's builder. It may be a wrapper around the slot's list: a setter then takes in an array what the wrapper's builder takes in one, as the config does.
+
 ### `packages/codegen/src/compiler/model/sub-factories.ts::tupleSeatOf`
 
 The shape-4 seat. A singular slot whose one value is a hoisted kind whose OWN
@@ -7548,10 +7552,6 @@ The hops after `from` whose node can stand for the whole value given to a chain:
 
 The required, multiple and non-empty facts of a hoisted slot: required when the holder slot and every wrapper slot are, multiple when the slot or any hop holds a list, non-empty by the slot itself when it is a list, else by the chain's last slot.
 
-### `packages/codegen/src/compiler/model/wrapper-chain.ts::chainReadsAsList`
-
-Whether a hoisted slot reads as a list: the slot is multiple, its last wrapper slot admits a list kind, or any hop is a list or holds one.
-
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isListHop`
 
 Whether hop `hop` of a chain is a list or holds one: its wrapper is a list node or the wrapper's slot is multiple. The one per-hop list fact: `chainWrapExpr` spreads items at such a hop, `hoistedCardinality` makes the hoisted slot multiple, and `chainReadsAsList` reads the slot as a list.
@@ -7700,7 +7700,11 @@ The alternatives a kind's text can begin with (`LeadAlternative`): each literal,
 
 ### `packages/codegen/src/compiler/model/interior.ts::numberShape`
 
-The numeric shape of a guard pattern: an integer written in base 2, 8, 10 or 16 with the prefix the pattern requires (`0x`, `0o`, `0b`, or none), or a float, or nothing. It is found by probing the anchored pattern, never by reading its source: a base is taken when the pattern accepts digits of that base (with the prefix, when it needs one) and rejects a digit outside it, so `0x[0-9a-f]+` is hex with prefix `0x`, a bare `[\da-fA-F]+` is hex with no prefix, `\d+` is decimal, and a pattern that accepts a letter outside the base, or the empty string, has no shape. A float is a pattern that accepts a float numeral and no letter; its shape also carries the spelling a whole number takes in it, probed as `1.0`, `1.` then `1e0` (rust's `float_literal` takes `.0`, so `1` writes `1.0`), or none when the pattern spells no whole number (a leading-point float), leaving a whole number to its plain text for the guard to reject. The one classifier behind bare-number coercion, the number acceptance of builders and the widened config types.
+The numeric shape of a guard pattern: an integer written in base 2, 8, 10 or 16 with the prefix the pattern requires (`0x`, `0o`, `0b`, or none), or a float, or nothing. It is found by probing the anchored pattern, never by reading its source: a base is taken when the pattern accepts digits of that base (with the prefix, when it needs one) and rejects a digit outside it, so `0x[0-9a-f]+` is hex with prefix `0x`, a bare `[\da-fA-F]+` is hex with no prefix, `\d+` is decimal, and a pattern that accepts a letter outside the base, or the empty string, has no shape. A float is a pattern that accepts a float numeral and no letter; its shape also carries the spelling a whole number takes in it, probed as `1.0`, `1.` then `1e0` (rust's `float_literal` takes `.0`, so `1` writes `1.0`), or none when the pattern spells no whole number (a leading-point float), leaving a whole number to its plain text for the guard to reject. A pattern that takes no decimal float but takes a hexadecimal one (probed as `0x1.8p-3` and `0x1p3`) is a float with the prefix `0x`, whose value is written with its significand in base sixteen and a power of two. The one classifier behind bare-number coercion, the number acceptance of builders and the widened config types.
+
+### `packages/codegen/src/compiler/model/interior.ts::NumberShape`
+
+What `numberShape` finds of a guard pattern. `base` says how a value is written: an integer in base 2, 8, 10 or 16 after `prefix`, or a float. A decimal float has `whole`, the spelling a whole number takes in it, and a hexadecimal float has the prefix `0x` in its place, which is how the two are told apart. `complete` says whether the pattern takes every value of the shape, a zero for an integer and a point with an exponent for a float, and `signed` whether it takes a leading minus.
 
 ### `packages/codegen/src/compiler/model/interior.ts::numberShapeOfPattern`
 
@@ -7713,6 +7717,10 @@ The shape of a text slot whose values are one pattern; a slot of any other kind 
 ### `packages/codegen/src/compiler/model/interior.ts::numericLeafShape`
 
 The shape of a pattern leaf's own text pattern.
+
+### `packages/codegen/src/compiler/model/interior.ts::spelledNumberShape`
+
+The number shape of what a kind's slots spell: `kindNumberShape`, or, for a lexed kind whose interior ends in fixed text, the shape of the interior before that text. Go's `1.5i` is a float followed by a required `i`. No bare number spells the whole token, so `kindNumberShape` has no answer and a loose builder takes no bare number there. Its integer, fraction and exponent still spell the value that the portable API reads and writes.
 
 ### `packages/codegen/src/compiler/model/interior.ts::bareInteriorText`
 
@@ -7917,11 +7925,11 @@ The decimal parts a number kind's slots can spell, in the order a spelling write
 
 ### `packages/codegen/src/compiler/model/interior.ts::numberSlotsOf`
 
-The slots a number kind's value is written from, for a kind with a number shape; none for any other kind. When the kind's builder takes no config, they are the slots of its lexed content's number spelling. When it takes a config, they are the numeric slots that spell their own base, or, with none, its lexed content's spelling or its base prefix and digits (`prefixedDigits`); two or more must each be a decimal part (`DECIMAL_PARTS`) and come back in that order, else the emit fails with `portable-vocabulary-mismatch`. The factory map stamps them, less the kind's options, as the slots' `valueSource`.
+The slots a number kind's value is written from, for a kind whose slots spell a number (`spelledNumberShape`); none for any other kind. When the kind's builder takes no config, they are the slots of its lexed content's number spelling. When it takes a config, they are the numeric slots that spell their own base, or, with none, its lexed content's spelling or its base prefix and digits (`prefixedDigits`); two or more must each be a decimal part (`DECIMAL_PARTS`) and come back in that order, else the emit fails with `portable-vocabulary-mismatch`. The factory map stamps them, less the kind's options, as the slots' `valueSource`.
 
 ### `packages/codegen/src/compiler/model/interior.ts::prefixedDigits`
 
-The base-prefix slot and the digits slot of a config kind whose prefix is a choice of its own: the whole text has a prefixed integer shape, the interior opens with an enum slot holding that prefix, and one slot holds digits of that base. Empty for any other kind.
+The base prefix and digits of a config kind that spells its prefix itself: the whole text has a prefixed integer shape, its interior opens with that prefix, and one slot holds digits of the base. Where the prefix is a choice of its own the answer is the prefix slot and the digits slot; where it is fixed text, only the digits slot, since the kind's template writes the prefix (java's octal `0`, before its digits and suffix). Empty for any other kind.
 
 ### `packages/codegen/src/compiler/model/render-options-rs.ts::idOf`
 
@@ -8036,7 +8044,7 @@ The node kinds a slot of several kinds takes besides those it holds: the kinds o
 The node kinds a slot takes besides those it holds, each with the one of the slot's kinds it is put into (`taker`). It is the one answer to where a node goes: the types, the routes and the generated placement functions (`emitters/place.ts`) all read it, so a builder, a setter and a parsed node's setter put a node into the same kind. At a slot that holds one kind, that kind takes the node. At a slot of several, the kind is chosen in this order:
 
 1. the only kind that takes the node and writes nothing of its own (`kindsTakenAlone`);
-2. the only kind that takes it bare (`kindsTakenBare`);
+2. the only kind that takes it bare (`kindsTakenBare`), unless that one gives way to the slot's default (`givesWay`): then no kind takes the node;
 3. the slot's declared default, when that takes it and holds no list;
 4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
 
@@ -8098,6 +8106,16 @@ For each kind, the node kinds it takes without writing anything of its own: what
 
 The model asks it to choose a slot's kind for a node or a text. The coercer has the same answer as code for a text (`_takesAlone`); for a node it calls the slot's placement function.
 
+### `packages/codegen/src/compiler/model/from.ts::givesWay`
+
+Whether a kind gives way to a slot's declared default: it writes text of its own, and its content slot holds some of the kinds the default's holds. Where both take expressions, the default says which expressions stand in the slot. A node that the default refuses is then refused, though the other kind could hold it: java's `throw` holds every expression, but a sum given as the arm of a switch that runs statements is no `throw`. A default that takes other nodes than its neighbour says nothing about the neighbour's, so a computed key beside a quoted one still takes an expression. Nothing gives way to a default that holds a list, because that default only says which kind an array builds.
+
+The model asks it when it chooses a slot's kind for a lone node (`takerOf`), and the slot's placement function is generated from that choice.
+
+### `packages/codegen/src/compiler/model/from.ts::addsNoText`
+
+Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it never gives way to a slot's default (`givesWay`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
+
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
 What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own. It is empty for a kind that holds a list, because such a default says which kind an array builds. A lone node goes there as the array's one item, by the step after this one (`kindsTakenAsItem`).
@@ -8148,7 +8166,7 @@ Whether a kind is made of items: a list, a kind with a repeated slot, or one tha
 
 ### `packages/codegen/src/compiler/model/held-lists.ts::hoistedListKind`
 
-The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the kind an array builds at the chain's last slot (`from.ts::arrayKindAt`), when that builds from items, and the slot's other kinds are forms seated as they are. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when an array builds nothing at the last slot. The builder refuses an array there, so the setter takes a node: typescript's class heritage holds an `extends` clause or an `implements` list, and reading items as the list would lose the clause.
+The kind a hoisted list slot builds through. It is the chain's last wrapper when that wrapper builds from items (`buildsFromItems`); otherwise it is the kind an array builds at the chain's last slot (`from.ts::arrayKindAt`), when that builds from items, and the slot's other kinds are forms seated as they are. `forms` lists them only where the wrapper's own slot holds several kinds; without them the wrapper's own setter takes the items. It also returns the slot that holds that kind (`holder`), whose own words are set whole too, as C#'s `managed` is where the slot otherwise holds a list, the wrappers around the kind, and those of them that can be built without the list (`emptied`). `undefined` when nothing on the chain builds from items, when the items are wrapped already, or when an array builds nothing at the last slot. The builder refuses an array there, so the setter takes a node: typescript's class heritage holds an `extends` clause or an `implements` list, and reading items as the list would lose the clause.
 
 ### `packages/codegen/src/compiler/model/held-lists.ts::HoistedList`
 
@@ -8177,9 +8195,13 @@ the node's elements: the argument is resolved as the slot's value, and the call 
 config slots is not selected either: its argument is a config object, which a node is not.
 ```
 
+### `packages/codegen/src/compiler/model/held-lists.ts::chainReadsAsList`
+
+Whether a hoisted slot reads as a list, so that it reads `[]` where the wrapper is there and holds nothing: the slot is multiple, its last wrapper slot admits a list kind, a hop is a list or holds one, or the last wrapper slot may be empty and an array there builds a list (`arrayKindAt`). The last covers a list with no choice of its own at an end, which is stored as an envelope and not as a list kind: java's `()` reads `[]`, as typescript's does, whose parameter list may end in a comma.
+
 ### `packages/codegen/src/compiler/model/held-lists.ts::nestsInArray`
 
-Whether a list node that is an array's only item is an item of the list the array builds, not that list itself. It is where the list can hold one of its own: directly (`holdsOwnKind`), or through an item kind that adds no text. Go's `{3}` goes into `{{3}}` through `literal_element`, which writes nothing; python's `{'a': 1}` could be held only as `{**{'a': 1}}`, so there the array stands for the list. A list that needs two items can't have the node as its only one.
+Whether a list node that is an array's only item is an item of the list the array builds, not that list itself. It is where the list can hold one of its own: directly (`holdsOwnKind`), or through an item kind that adds no text. Go's `{3}` without a type (`elided_literal_value`) goes into `{{3}}` through `literal_element`, which writes nothing; python's `{'a': 1}` could be held only as `{**{'a': 1}}`, so there the array stands for the list. A list that needs two items can't have the node as its only one.
 
 ### `packages/codegen/src/compiler/model/held-lists.ts::aloneInArray`
 
@@ -8647,6 +8669,10 @@ On a slot of a fold's display, the slots of the same name under each kind the fo
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::singleElementNoTrailingKinds`
 
 The kinds a terminated list writes alone: a single element of one of them renders no separator after it (rust's `(..)`, beside `(p,)`). Read from link's separator stamp; empty for a list with none. The render module asks the single element's kind (`KindTest::kind_in`) only for a list that stamps one, so every other list's trailing condition is unchanged; a separator read from the source is still written.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::lastElementNoTrailingKinds`
+
+The kinds after which a list writes no trailing separator, whatever its `delimiter` option says: Go's label at the end of a block. Read from link's separator stamp; empty for a list with none. The render module asks the last element's kind only for a list that stamps one.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::finalSeatValuesOf`
 

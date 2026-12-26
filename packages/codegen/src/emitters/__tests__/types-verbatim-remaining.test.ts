@@ -262,7 +262,7 @@ describe('the coercer module input', async () => {
 	it('leaves only fold coercers, whose result is still text, as text', () => {
 		const text = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'text' ? [item.text] : []))).join('\n');
 		const signatures = text.match(/^export function coerce\w+[<(].*$/gm) ?? [];
-		expect(signatures.filter((line) => !/FoldBuilt<|\): ReturnType<typeof F\.\w+> \{$|unknown\[\]|\(\.\.\.input: T\./.test(line)).slice(0, 8)).toEqual([]);
+		expect(signatures.filter((line) => !/FoldBuilt<|\): T\.\w+\.Bound \{$|unknown\[\]|\(\.\.\.input: T\./.test(line)).slice(0, 8)).toEqual([]);
 	});
 
 	it('holds each coercer signature as an item, with no type text from any helper', () => {

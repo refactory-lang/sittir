@@ -25,11 +25,17 @@ describe("a slot's tails", () => {
 		expect(tailsOf(['x', 'a.x'])).toEqual([]);
 	});
 
+	it('lets a path the slot takes only as text make no short name ambiguous, and gives that path none', () => {
+		const slots = new Map([['declaration.variable', new Map([['type', set(['identifier', 'literal.string', 'type.primitive.string', 'type.identifier'])]])]]);
+		const stated = new Set(['literal.string', 'type.identifier']);
+		expect(mapTailsOf(slots, new Set(['identifier']), stated)).toEqual([['declaration.variable', [['type', [['literal.string', 'string']]]]]]);
+	});
+
 	it('fails generation when a tail is the full name of another path in the grammar', () => {
 		const slots = new Map([['statement.return', new Map([['expression', set(['expression.member', 'expression.call'])]])]]);
-		expect(mapTailsOf(slots, new Set(['statement.return', 'expression.member', 'expression.call']))).toEqual([
+		expect(mapTailsOf(slots, new Set(['statement.return', 'expression.member', 'expression.call']), new Set(['expression.member', 'expression.call']))).toEqual([
 			['statement.return', [['expression', [['expression.member', 'member'], ['expression.call', 'call']]]]]
 		]);
-		expect(() => mapTailsOf(slots, new Set(['member']))).toThrow(/portable-emit-tail-is-path: statement\.return\.expression: expression\.member's tail member is the full name of the path member/);
+		expect(() => mapTailsOf(slots, new Set(['member']), new Set(['expression.member', 'expression.call']))).toThrow(/portable-emit-tail-is-path: statement\.return\.expression: expression\.member's tail member is the full name of the path member/);
 	});
 });

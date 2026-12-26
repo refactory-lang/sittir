@@ -10423,7 +10423,9 @@ export function coerceToEscapeSequence(input: T.EscapeSequence.Loose): ReturnTyp
 		TSKindId.EscapeSequence
 	);
 	return F.buildEscapeSequence(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'EscapeSequence.content')
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '0', _value)
+			: _resolve0(_value, 'EscapeSequence.content')
 	);
 }
 
@@ -10719,7 +10721,7 @@ export function coerceToPair<const I extends T.Pair.Loose>(
 	input: I & RefuseUndeclared<I, T.Pair.Loose>
 ): FoldBuilt<I, TSKindId.Pair, T.FoldFacts>;
 
-export function coerceToPair(input: T.Pair.Loose): ReturnType<typeof F.buildPair> {
+export function coerceToPair(input: T.Pair.Loose): T.Pair.Bound {
 	if (!_isLooseConfig<T.Pair.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.Pair, input);
 		return input as unknown as ReturnType<typeof F.buildPair>;
@@ -12795,7 +12797,9 @@ export function coerceToNumberHex<
 		currentHandle()?.admit?.(TSKindId.NumberHex, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildNumberHex(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberHex.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '', _value)
+			: _resolve0(_value, 'NumberHex.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -12837,7 +12841,7 @@ export function coerceToNumberFloatPoint(
 		return input as unknown as ReturnType<typeof F.buildNumberFloatPoint>;
 	}
 	currentHandle()?.admit?.(TSKindId.NumberFloatPoint, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_number_float_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'NumberFloatPoint', 'the text of its kind')
@@ -12893,7 +12897,7 @@ export function coerceToNumberFloatLeadingPoint(
 		return input as unknown as ReturnType<typeof F.buildNumberFloatLeadingPoint>;
 	}
 	currentHandle()?.admit?.(TSKindId.NumberFloatLeadingPoint, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_number_float_leading_point(numberText('float', '', input), options) ??
 			_refuse(input, 'NumberFloatLeadingPoint', 'the text of its kind')
@@ -12945,7 +12949,7 @@ export function coerceToNumberFloatScientific(
 		return input as unknown as ReturnType<typeof F.buildNumberFloatScientific>;
 	}
 	currentHandle()?.admit?.(TSKindId.NumberFloatScientific, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_number_float_scientific(numberText('float', 'e0', input), options) ??
 			_refuse(input, 'NumberFloatScientific', 'the text of its kind')
@@ -12996,7 +13000,9 @@ export function coerceToNumberLegacyOctal(
 		TSKindId.NumberLegacyOctal
 	);
 	return F.buildNumberLegacyOctal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberLegacyOctal.content')
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolve0(_value, 'NumberLegacyOctal.content')
 	);
 }
 
@@ -13117,7 +13123,9 @@ export function coerceToNumberBinary<
 		currentHandle()?.admit?.(TSKindId.NumberBinary, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildNumberBinary(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberBinary.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '', _value)
+			: _resolve0(_value, 'NumberBinary.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -13233,7 +13241,9 @@ export function coerceToNumberOctal<
 		currentHandle()?.admit?.(TSKindId.NumberOctal, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildNumberOctal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberOctal.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolve0(_value, 'NumberOctal.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -13270,7 +13280,9 @@ export function coerceToNumberBigintHex(input: T.NumberBigintHex.Loose): ReturnT
 		TSKindId.NumberBigintHex
 	);
 	return F.buildNumberBigintHex(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberBigintHex.content')
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '0x', _value)
+			: _resolve0(_value, 'NumberBigintHex.content')
 	);
 }
 
@@ -13303,7 +13315,9 @@ export function coerceToNumberBigintBinary(
 		TSKindId.NumberBigintBinary
 	);
 	return F.buildNumberBigintBinary(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberBigintBinary.content')
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '0b', _value)
+			: _resolve0(_value, 'NumberBigintBinary.content')
 	);
 }
 
@@ -13336,7 +13350,9 @@ export function coerceToNumberBigintOctal(
 		TSKindId.NumberBigintOctal
 	);
 	return F.buildNumberBigintOctal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberBigintOctal.content')
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '0o', _value)
+			: _resolve0(_value, 'NumberBigintOctal.content')
 	);
 }
 
@@ -13369,7 +13385,9 @@ export function coerceToNumberBigintDecimal(
 		TSKindId.NumberBigintDecimal
 	);
 	return F.buildNumberBigintDecimal(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve0(_value, 'NumberBigintDecimal.content')
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(10, '', _value)
+			: _resolve0(_value, 'NumberBigintDecimal.content')
 	);
 }
 
@@ -15087,9 +15105,7 @@ export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifie
 	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
 ): FoldBuilt<I, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 
-export function coerceToQualifiedIdentifier(
-	input: T.QualifiedIdentifier.Loose
-): ReturnType<typeof F.buildQualifiedIdentifier> {
+export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
 	if (!_isLooseConfig<T.QualifiedIdentifier.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedIdentifier, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedIdentifier>;
@@ -15134,9 +15150,7 @@ export function coerceToOrTypeExpression<const A extends T.OrTypeExpression.Loos
 	...input: A & RefuseUndeclared<A, T.OrTypeExpression.LooseArgs>
 ): FoldBuilt<FoldItems<A, TSKindId.OrTypeExpression, 'types', true, true>, TSKindId.OrTypeExpression, T.FoldFacts>;
 
-export function coerceToOrTypeExpression(
-	...input: T.OrTypeExpression.LooseArgs
-): ReturnType<typeof F.buildOrTypeExpression> {
+export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs): T.OrTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, input, undefined, true);
 	let options = {} as { delimiter?: Delimiter.None | Delimiter.Leading };
 	let _rest: readonly unknown[] = input;
@@ -15150,30 +15164,31 @@ export function coerceToOrTypeExpression(
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.OrTypeExpression)) {
 		let _node = _rest[0] as { readonly $with: { delimiter(value: unknown): typeof _node } };
 		if (options.delimiter !== undefined) _node = _node.$with.delimiter(options.delimiter);
-		return _node as unknown as ReturnType<typeof F.buildOrTypeExpression>;
+		return _node as unknown as T.OrTypeExpression.Bound;
 	}
 	if (_rest.length === 1 && _isConfig(_rest[0])) {
 		const { $type: _tag = TSKindId.OrTypeExpression, types: _items, delimiter: _own0, ..._strays } = _rest[0];
 		if (_tag === TSKindId.OrTypeExpression && ('types' in _rest[0] || Object.keys(_strays).length === 0)) {
 			if (_own0 !== undefined && options.delimiter !== undefined)
 				throw new TypeError('or_type_expression: delimiter given twice, in the options and in the config');
-			return (coerceToOrTypeExpression as (...args: readonly unknown[]) => ReturnType<typeof F.buildOrTypeExpression>)(
+			return (coerceToOrTypeExpression as (...args: readonly unknown[]) => T.OrTypeExpression.Bound)(
 				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
 	}
 	const _elems = restItems(_rest);
-	return F.buildOrTypeExpression(options, ..._each(_elems, _resolve78, 'OrTypeExpression.types'));
+	return F.buildOrTypeExpression(
+		options,
+		..._each(_elems, _resolve78, 'OrTypeExpression.types')
+	) as unknown as T.OrTypeExpression.Bound;
 }
 
 export function coerceToAndTypeExpression<const A extends T.AndTypeExpression.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.AndTypeExpression.LooseArgs>
 ): FoldBuilt<FoldItems<A, TSKindId.AndTypeExpression, 'types', true, true>, TSKindId.AndTypeExpression, T.FoldFacts>;
 
-export function coerceToAndTypeExpression(
-	...input: T.AndTypeExpression.LooseArgs
-): ReturnType<typeof F.buildAndTypeExpression> {
+export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArgs): T.AndTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, input, undefined, true);
 	let options = {} as { delimiter?: Delimiter.None | Delimiter.Leading };
 	let _rest: readonly unknown[] = input;
@@ -15187,21 +15202,22 @@ export function coerceToAndTypeExpression(
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.AndTypeExpression)) {
 		let _node = _rest[0] as { readonly $with: { delimiter(value: unknown): typeof _node } };
 		if (options.delimiter !== undefined) _node = _node.$with.delimiter(options.delimiter);
-		return _node as unknown as ReturnType<typeof F.buildAndTypeExpression>;
+		return _node as unknown as T.AndTypeExpression.Bound;
 	}
 	if (_rest.length === 1 && _isConfig(_rest[0])) {
 		const { $type: _tag = TSKindId.AndTypeExpression, types: _items, delimiter: _own0, ..._strays } = _rest[0];
 		if (_tag === TSKindId.AndTypeExpression && ('types' in _rest[0] || Object.keys(_strays).length === 0)) {
 			if (_own0 !== undefined && options.delimiter !== undefined)
 				throw new TypeError('and_type_expression: delimiter given twice, in the options and in the config');
-			return (
-				coerceToAndTypeExpression as (...args: readonly unknown[]) => ReturnType<typeof F.buildAndTypeExpression>
-			)(
+			return (coerceToAndTypeExpression as (...args: readonly unknown[]) => T.AndTypeExpression.Bound)(
 				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
 	}
 	const _elems = restItems(_rest);
-	return F.buildAndTypeExpression(options, ..._each(_elems, _resolve53, 'AndTypeExpression.types'));
+	return F.buildAndTypeExpression(
+		options,
+		..._each(_elems, _resolve53, 'AndTypeExpression.types')
+	) as unknown as T.AndTypeExpression.Bound;
 }

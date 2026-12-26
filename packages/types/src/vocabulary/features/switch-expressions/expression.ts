@@ -1,5 +1,10 @@
-import type { GrammarMap } from '../../map.ts';
+import type { GrammarMap, Slot } from '../../map.ts';
+import type { SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Expression {
-	export type Switch<G extends GrammarMap> = V.Statement.Switch.Any<G>;
+	export interface Switch<G extends GrammarMap, K extends Under<'expression.switch'> = 'expression.switch'> extends SubKindOf<V.Expression<G, K>> {
+		readonly $path: K;
+		readonly cases: Slot<G, K, 'cases', V.Clause.Case.Switch.Any<G>>[];
+		readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
+	}
 }

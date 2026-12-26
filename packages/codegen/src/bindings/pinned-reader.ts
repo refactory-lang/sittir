@@ -609,7 +609,7 @@ function slotFact(
 	const claims = claimed.get(direct ? parent : home);
 	const of = { ...(claims === undefined ? {} : { claims }), ...(leadMatch === undefined ? {} : { leadMatch }) };
 	const token = tokenText(v);
-	if (name === DROPPED) return { route: 'dropped', owner, ...selector(v), ...(token === null ? {} : { token }), ...of };
+	if (name === DROPPED) return { route: 'dropped', owner, ...selector(v), ...(token === null ? {} : { token }), ...(direct || homeKind === null ? {} : { home: homeKind }), ...of };
 	if (direct) {
 		if (token !== null && v.field === null) return { route: 'presence', owner, name, token, via: [], ...anchorOf(v), ...of };
 		return isGroup(v) && v.field === null ? null : { route: 'rename', owner, name, ...selector(v), ...(token === null ? {} : { token }), ...of };
@@ -693,11 +693,14 @@ function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<stri
 
 const NUMBER_VALUE = /^-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/;
 
-function valueOf(declared: string | true | undefined, origin: PatternOrigin): boolean | number | undefined {
+const EXACT_VALUE = 'exact';
+
+function valueOf(declared: string | true | undefined, origin: PatternOrigin): boolean | number | typeof EXACT_VALUE | undefined {
 	if (declared === undefined) return undefined;
+	if (declared === EXACT_VALUE) return declared;
 	if (declared === 'true' || declared === 'false') return declared === 'true';
 	if (declared !== true && NUMBER_VALUE.test(declared)) return Number(declared);
-	return refuse(origin, `#set! value takes true, false or a number, not ${declared === true ? 'nothing' : declared}`);
+	return refuse(origin, `#set! value takes true, false, a number or exact, not ${declared === true ? 'nothing' : declared}`);
 }
 
 function partOf(declared: string | true | undefined, origin: PatternOrigin): string | undefined {
@@ -757,7 +760,7 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
 			facts.claims.push({
 				...claim,
-				...(value === undefined ? {} : { value }),
+				...(value === undefined ? {} : value === EXACT_VALUE ? { exact: true as const } : { value }),
 				...(part === undefined ? {} : { part }),
 				...(templates[0] === undefined ? {} : { template: templates[0] })
 			});

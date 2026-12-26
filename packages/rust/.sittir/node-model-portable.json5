@@ -8281,7 +8281,19 @@
           "test": []
         }
       ],
-      "slots": []
+      "slots": [
+        {
+          "name": "suffix",
+          "route": "slot",
+          "slot": "suffix",
+          "path": [
+            {
+              "owner": "float_literal",
+              "slot": "suffix"
+            }
+          ]
+        }
+      ]
     },
     "for_expression": {
       "vocab": "statement.loop.for_each",

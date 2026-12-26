@@ -14011,6 +14011,22 @@ export interface AttributedTypeParameter {
 	readonly content: () => TypeParameter | LifetimeParameter | ConstParameter;
 }
 
+export interface FloatLiteral {
+	readonly $type: TSKindId.FloatLiteral;
+	readonly _content: string;
+	readonly _suffix?: string;
+	readonly __slotNames__?: {
+		readonly _content: 'content';
+		readonly _suffix: 'suffix';
+	};
+	readonly __slotHints__?: {
+		readonly content: SlotHint<string | NumberBeside<TSKindId>>;
+		readonly suffix: SlotHint<string, true>;
+	};
+	readonly content: () => string;
+	readonly suffix: () => string | undefined;
+}
+
 export interface RawStringLiteralStart {
 	readonly $type: TSKindId.RawStringLiteralStart;
 	readonly _prefix: 'r' | 'br' | 'cr';
@@ -17024,8 +17040,6 @@ export type LineCommentRegular = Terminal<TSKindId.LineCommentRegular, string>;
 export type BlockCommentRegular = Terminal<TSKindId.BlockCommentRegular, string>;
 
 export type WildcardPattern = TSKindId.WildcardPattern;
-
-export type FloatLiteral = Terminal<TSKindId.FloatLiteral, string>;
 
 export type StringContent = Terminal<TSKindId.StringContent, string>;
 
@@ -26206,6 +26220,22 @@ export interface AttributedTypeParameterNs extends NodeNs<
 	readonly LooseArgs: AttributedTypeParameter.LooseArgs;
 }
 
+export interface FloatLiteralNs extends NodeNs<
+	FloatLiteral,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	FloatLiteral.Bound,
+	never,
+	TSKindId.FloatLiteral,
+	FloatLiteral.Parsed,
+	never,
+	'content'
+> {
+	readonly BuildArgs: FloatLiteral.BuildArgs;
+	readonly LooseArgs: FloatLiteral.LooseArgs;
+}
+
 export interface RawStringLiteralStartNs extends NodeNs<
 	RawStringLiteralStart,
 	LeafScalarMap,
@@ -26595,13 +26625,6 @@ export interface BlockCommentRegularNs extends LeafNs<
 	TSKindId.BlockCommentRegular
 > {}
 
-export interface FloatLiteralNs extends LeafNs<
-	FloatLiteral,
-	string | number,
-	FloatLiteral.Bound,
-	TSKindId.FloatLiteral
-> {}
-
 export interface StringContentNs extends LeafNs<StringContent, string, StringContent.Bound, TSKindId.StringContent> {}
 
 export interface RawStringLiteralContentNs extends LeafNs<
@@ -26841,6 +26864,7 @@ export interface NamespaceMap {
 	[TSKindId.ArrayExpressionRepeat]: ArrayExpressionRepeatNs;
 	[TSKindId.ArrayExpressionList]: ArrayExpressionListNs;
 	[TSKindId.AttributedTypeParameter]: AttributedTypeParameterNs;
+	[TSKindId.FloatLiteral]: FloatLiteralNs;
 	[TSKindId.RawStringLiteralStart]: RawStringLiteralStartNs;
 	[TSKindId.RawStringLiteralEnd]: RawStringLiteralEndNs;
 	[TSKindId.TraitInterfaceDeclarationBody]: TraitInterfaceDeclarationBodyNs;
@@ -26891,7 +26915,6 @@ export interface NamespaceMap {
 	[TSKindId.LineCommentExtraSlashes]: LineCommentExtraSlashesNs;
 	[TSKindId.LineCommentRegular]: LineCommentRegularNs;
 	[TSKindId.BlockCommentRegular]: BlockCommentRegularNs;
-	[TSKindId.FloatLiteral]: FloatLiteralNs;
 	[TSKindId.StringContent]: StringContentNs;
 	[TSKindId.RawStringLiteralContent]: RawStringLiteralContentNs;
 	[TSKindId.DocComment]: DocCommentNs;
@@ -27118,6 +27141,7 @@ export interface BoundByKindId {
 	[TSKindId.ArrayExpressionRepeat]: ArrayExpressionRepeat.Bound;
 	[TSKindId.ArrayExpressionList]: ArrayExpressionList.Bound;
 	[TSKindId.AttributedTypeParameter]: AttributedTypeParameter.Bound;
+	[TSKindId.FloatLiteral]: FloatLiteral.Bound;
 	[TSKindId.RawStringLiteralStart]: RawStringLiteralStart.Bound;
 	[TSKindId.RawStringLiteralEnd]: RawStringLiteralEnd.Bound;
 	[TSKindId.TraitInterfaceDeclarationBody]: TraitInterfaceDeclarationBody.Bound;
@@ -27143,7 +27167,6 @@ export interface BoundByKindId {
 	[TSKindId.LineCommentExtraSlashes]: LineCommentExtraSlashes.Bound;
 	[TSKindId.LineCommentRegular]: LineCommentRegular.Bound;
 	[TSKindId.BlockCommentRegular]: BlockCommentRegular.Bound;
-	[TSKindId.FloatLiteral]: FloatLiteral.Bound;
 	[TSKindId.StringContent]: StringContent.Bound;
 	[TSKindId.RawStringLiteralContent]: RawStringLiteralContent.Bound;
 	[TSKindId.DocComment]: DocComment.Bound;
@@ -27370,6 +27393,7 @@ export interface ParsedByKindId {
 	[TSKindId.ArrayExpressionRepeat]: ArrayExpressionRepeat.Parsed;
 	[TSKindId.ArrayExpressionList]: ArrayExpressionList.Parsed;
 	[TSKindId.AttributedTypeParameter]: AttributedTypeParameter.Parsed;
+	[TSKindId.FloatLiteral]: FloatLiteral.Parsed;
 	[TSKindId.RawStringLiteralStart]: RawStringLiteralStart.Parsed;
 	[TSKindId.RawStringLiteralEnd]: RawStringLiteralEnd.Parsed;
 	[TSKindId.TraitInterfaceDeclarationBody]: TraitInterfaceDeclarationBody.Parsed;
@@ -27395,7 +27419,6 @@ export interface ParsedByKindId {
 	[TSKindId.LineCommentExtraSlashes]: LineCommentExtraSlashes.Parsed;
 	[TSKindId.LineCommentRegular]: LineCommentRegular.Parsed;
 	[TSKindId.BlockCommentRegular]: BlockCommentRegular.Parsed;
-	[TSKindId.FloatLiteral]: FloatLiteral.Parsed;
 	[TSKindId.StringContent]: StringContent.Parsed;
 	[TSKindId.RawStringLiteralContent]: RawStringLiteralContent.Parsed;
 	[TSKindId.DocComment]: DocComment.Parsed;
@@ -27777,6 +27800,7 @@ export interface TypeKeyOf {
 	[TSKindId.ArrayExpressionRepeat]: 'arrayExpressionRepeat';
 	[TSKindId.ArrayExpressionList]: 'arrayExpressionList';
 	[TSKindId.AttributedTypeParameter]: 'attributedTypeParameter';
+	[TSKindId.FloatLiteral]: 'floatLiteral';
 	[TSKindId.RawStringLiteralStart]: 'rawStringLiteralStart';
 	[TSKindId.RawStringLiteralEnd]: 'rawStringLiteralEnd';
 	[TSKindId.TraitInterfaceDeclarationBody]: 'traitInterfaceDeclarationBody';
@@ -27827,7 +27851,6 @@ export interface TypeKeyOf {
 	[TSKindId.LineCommentExtraSlashes]: 'lineCommentExtraSlashes';
 	[TSKindId.LineCommentRegular]: 'lineCommentRegular';
 	[TSKindId.BlockCommentRegular]: 'blockCommentRegular';
-	[TSKindId.FloatLiteral]: 'floatLiteral';
 	[TSKindId.StringContent]: 'stringContent';
 	[TSKindId.RawStringLiteralContent]: 'rawStringLiteralContent';
 	[TSKindId.DocComment]: 'docComment';
@@ -34096,9 +34119,17 @@ export namespace MatchBlockArms {
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
-								BareNodesAt<T.MatchBlockArms, 'arms'>
+								BareNodesAt<T.MatchBlockArms, 'arms'>,
+								T.MatchArm | T.LastMatchArm
 							>[],
-							LooseValue<T.LastMatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+							LooseValue<
+								T.LastMatchArm,
+								T.LeafScalarMap,
+								T.LeafStringMap,
+								T.NamespaceMap,
+								unknown,
+								T.MatchArm | T.LastMatchArm
+							>
 					  ]
 					| [Admit<T.MatchBlockArms> | T.MatchBlockArms.LooseConfig]
 		  ]
@@ -34110,9 +34141,17 @@ export namespace MatchBlockArms {
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
-							BareNodesAt<T.MatchBlockArms, 'arms'>
+							BareNodesAt<T.MatchBlockArms, 'arms'>,
+							T.MatchArm | T.LastMatchArm
 						>[],
-						LooseValue<T.LastMatchArm, T.LeafScalarMap, T.LeafStringMap, T.NamespaceMap>
+						LooseValue<
+							T.LastMatchArm,
+							T.LeafScalarMap,
+							T.LeafStringMap,
+							T.NamespaceMap,
+							unknown,
+							T.MatchArm | T.LastMatchArm
+						>
 					]
 				>
 		  ];
@@ -34351,6 +34390,44 @@ export namespace AttributedTypeParameter {
 	export type BuildArgs = [config: ConfigOf<T.AttributedTypeParameter>];
 	export type LooseArgs = [config: T.AttributedTypeParameter.Loose];
 	export type Kind = TSKindId.AttributedTypeParameter;
+}
+
+export namespace FloatLiteral {
+	export type Config = WidenSlots<
+		ConfigFor<TSKindId.FloatLiteral>,
+		{
+			content: NumberBeside<TSKindId>;
+		}
+	>;
+	export interface Bound extends BoundOf<T.FloatLiteral, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.FloatLiteral['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.FloatLiteral, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.FloatLiteral['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.FloatLiteral['$type']>;
+	}
+	export type Loose =
+		| LooseFor<TSKindId.FloatLiteral>
+		| WidenSlots<
+				LooseConfigFor<TSKindId.FloatLiteral>,
+				{
+					content: NumberBeside<TSKindId>;
+				}
+		  >
+		| string
+		| NumberBeside<TSKindId>;
+	export type LooseConfig = WidenSlots<
+		LooseConfigFor<TSKindId.FloatLiteral>,
+		{
+			content: NumberBeside<TSKindId>;
+		}
+	>;
+	export type BuildArgs = [config: WidenSlots<ConfigOf<T.FloatLiteral>, { content: NumberBeside<TSKindId> }>];
+	export type LooseArgs = [config: T.FloatLiteral.Loose];
+	export type Kind = TSKindId.FloatLiteral;
 }
 
 export namespace RawStringLiteralStart {
@@ -35416,23 +35493,6 @@ export namespace BlockCommentRegular {
 	export type BuildArgs = BlockCommentRegularNs['BuildArgs'];
 	export type LooseArgs = BlockCommentRegularNs['LooseArgs'];
 	export type Kind = TSKindId.BlockCommentRegular;
-}
-
-export namespace FloatLiteral {
-	export type Config = FloatLiteralNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.FloatLiteral;
-		$text(): string;
-	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.FloatLiteral;
-		$text(): string;
-	}
-	export type Loose = FloatLiteralNs['Loose'];
-	export type LooseConfig = FloatLiteralNs['LooseConfig'];
-	export type BuildArgs = FloatLiteralNs['BuildArgs'];
-	export type LooseArgs = FloatLiteralNs['LooseArgs'];
-	export type Kind = TSKindId.FloatLiteral;
 }
 
 export namespace StringContent {

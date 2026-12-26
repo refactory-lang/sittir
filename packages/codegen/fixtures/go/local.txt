@@ -1,0 +1,167 @@
+================================================================================
+Names left of :=, the predeclared ones among them
+================================================================================
+
+package p
+
+func f(m map[string]int, c chan int, x any) {
+	a, b := 1, 2
+	nil, true := a, b
+	new, make := 1, 2
+	int, iota := 1, 2
+	for i, v := range m {
+	}
+	for string := range m {
+	}
+	switch v := x.(type) {
+	}
+	select {
+	case v, ok := <-c:
+	}
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (identifier)
+    (line_break))
+  (source_file_statements
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter_list_elements
+          (parameter_declaration
+            (identifier)
+            (map_type
+              (primitive_type)
+              (primitive_type)))
+          (parameter_declaration
+            (identifier)
+            (channel_type_bidirectional
+              (primitive_type)))
+          (parameter_declaration
+            (identifier)
+            (identifier))))
+      (block
+        (statement_list
+          (short_var_declaration
+            (identifier_list
+              (identifier)
+              (identifier))
+            (expression_list
+              (int_literal_decimal)
+              (int_literal_decimal)))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier)
+              (identifier))
+            (expression_list
+              (identifier)
+              (identifier)))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier)
+              (identifier))
+            (expression_list
+              (int_literal_decimal)
+              (int_literal_decimal)))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier)
+              (identifier))
+            (expression_list
+              (int_literal_decimal)
+              (int_literal_decimal)))
+          (source_file_text)
+          (for_statement_range
+            (range_clause_define
+              (identifier)
+              (identifier)
+              (identifier))
+            (block))
+          (source_file_text)
+          (for_statement_range
+            (range_clause_define
+              (identifier)
+              (identifier))
+            (block))
+          (source_file_text)
+          (type_switch_statement
+            (identifier)
+            (identifier))
+          (source_file_text)
+          (select_statement
+            (communication_case
+              (receive_statement
+                (receive_statement_define
+                  (identifier_list
+                    (identifier)
+                    (identifier))
+                  (unary_expression
+                    (identifier))))))
+          (source_file_text))))
+    (source_file_text)))
+
+================================================================================
+Allocations as results
+================================================================================
+
+package p
+
+func f() []int {
+	return make([]int, 1, 2)
+}
+
+func g() *T {
+	return new(T)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (identifier)
+    (line_break))
+  (source_file_statements
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (parameter_declaration
+        (slice_type
+          (primitive_type)))
+      (block
+        (statement_list
+          (return_statement
+            (expression_list
+              (call_expression_allocation
+                (identifier)
+                (special_argument_list
+                  (special_argument_list_group
+                    (slice_type
+                      (primitive_type))
+                    (int_literal_decimal)
+                    (int_literal_decimal))))))
+          (source_file_text))))
+    (source_file_text)
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (parameter_declaration
+        (pointer_type
+          (identifier)))
+      (block
+        (statement_list
+          (return_statement
+            (expression_list
+              (call_expression_allocation
+                (identifier)
+                (special_argument_list
+                  (special_argument_list_group
+                    (identifier))))))
+          (source_file_text))))
+    (source_file_text)))
+

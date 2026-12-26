@@ -158,6 +158,7 @@ export type RuleSeparator<V = Rule> = {
 	readonly finalKinds?: readonly string[];
 	readonly singleElementNeedsLeading?: true;
 	readonly singleElementNoTrailingKinds?: readonly string[];
+	readonly lastElementNoTrailingKinds?: readonly string[];
 };
 
 export type RepeatRule<T extends PhaseName = 'link'> = T extends 'link'

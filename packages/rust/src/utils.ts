@@ -116,6 +116,10 @@ export const querySlots: QuerySlots = Object.freeze({
 		['hashes', 1, undefined, '_hashes']
 	],
 	161: [['hashes', 0, undefined, '_hashes']],
+	162: [
+		['content', 0, undefined, '_content'],
+		['suffix', 1, undefined, '_suffix']
+	],
 	176: [
 		['shebang', 0, undefined, '_shebang'],
 		['statements', 1, undefined, '_statements']
@@ -971,6 +975,15 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_hashes', 'RawStringLiteralEnd.hashes']],
 		config: ['hashes'],
 		options: ['hashes']
+	},
+	162: {
+		kind: 'float_literal',
+		required: [['_content', 'content']],
+		single: [
+			['_content', 'FloatLiteral.content'],
+			['_suffix', 'FloatLiteral.suffix']
+		],
+		config: ['content', 'suffix']
 	},
 	176: {
 		kind: 'source_file',
@@ -3004,7 +3017,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'negative_literal',
 		required: [['_value', 'value']],
 		single: [['_value', 'NegativeLiteral.value']],
-		nodeOnly: [['_value', 'NegativeLiteral.value', 'buildFloatLiteral(\u2026)', [162, 328]]],
+		nodeOnly: [['_value', 'NegativeLiteral.value', 'a built IntegerLiteral / FloatLiteral', [162, 328]]],
 		config: ['value']
 	},
 	329: {

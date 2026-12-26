@@ -46,7 +46,10 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['.. .. a', 'range_expression · range_expression', 1, 'a range takes no range as its end, so the second dots continue the first range'],
 		['* [ T ] = a', '_pointer_indirection_expression · assignment_expression', 13, UNARY_OPERAND]
 	],
-	java: [['a instanceof T . T', 'instanceof_expression · field_access', 1, TYPE]],
+	java: [
+		['a instanceof T . T', 'instanceof_expression · field_access', 1, TYPE],
+		['( T ) + a', 'cast_expression · unary_expression', 4, PARENTHESIZED_NAME]
+	],
 	rust: [
 		['a as T < b', 'type_cast_expression · binary_expression', 3, TYPE],
 		['a as T <<= b', 'type_cast_expression · compound_assignment_expr', 1, TYPE],

@@ -55,18 +55,18 @@ describe('the grammars', () => {
 		const found = storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!;
 		return { required: isRequired(found), nonEmpty: isNonEmpty(found) };
 	};
-	let java: Awaited<ReturnType<typeof slotOf>>;
+	let clauses: Awaited<ReturnType<typeof slotOf>>;
 	let rust: Awaited<ReturnType<typeof slotOf>>;
 	let python: Awaited<ReturnType<typeof slotOf>>;
 
 	beforeAll(async () => {
-		java = await slotOf('java', 'array_creation_expression_arm1', 'dimensions');
+		clauses = await slotOf('python', 'comprehension_clauses', 'content');
 		rust = await slotOf('rust', 'match_block_arms', 'arms');
 		python = await slotOf('python', 'match_block', 'alternative');
 	}, FULL_PIPELINE_TIMEOUT);
 
-	it("java's array dimensions are non-empty", () => {
-		expect(java).toEqual({ required: true, nonEmpty: true });
+	it("python's comprehension clauses are non-empty", () => {
+		expect(clauses).toEqual({ required: true, nonEmpty: true });
 	});
 
 	it("rust's match arms are non-empty", () => {

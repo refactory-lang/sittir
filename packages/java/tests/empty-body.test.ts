@@ -8,7 +8,7 @@ const engines = await Promise.all(STORAGES.map(async (nodeStorage) => ({ nodeSto
 
 describe.each(engines)('a method body given as an array ($nodeStorage storage)', ({ engine }) => {
 	const { build } = engine;
-	const method = { returnType: 'void', name: 'm', parameters: build.formalParametersList() } as const;
+	const method = { returnType: 'void', name: 'm', parameters: build.formalParameters() } as const;
 	const text = (node: unknown): string => String(node).replace(/\s+/g, '');
 
 	it('is an empty block when the array is empty, and no body when it is left out', () => {

@@ -1,6 +1,6 @@
-import type { UnfitReads } from '../../types/tests/support/reads-fit.ts';
+import type { ReadsFitIn, ReadsFitOutside } from '../../types/tests/support/reads-fit.ts';
 import type { PythonMap } from '../src/portable/map.ts';
 
-type Unfit = UnfitReads<PythonMap>;
-
-export const everyReadFitsItsInput: [Unfit] extends [never] ? true : Unfit = true;
+export const everyDeclarationReadFitsItsInput: ReadsFitIn<PythonMap, 'declaration'> = true;
+export const everyExpressionReadFitsItsInput: ReadsFitIn<PythonMap, 'expression'> = true;
+export const everyOtherReadFitsItsInput: ReadsFitOutside<PythonMap, 'declaration' | 'expression'> = true;

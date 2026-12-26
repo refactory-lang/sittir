@@ -28,7 +28,7 @@ const tree: PathTree = (path, namespace) => ({
 			member: path('expression.call.member', (kind) => kind === MEMBER_CALL)
 		})
 	}),
-	operator: path('operator', (kind) => kind === PLUS)
+	operator: path('operator', (kind) => kind === PLUS, {}, (text) => text === 'plus')
 });
 
 const PATHS = ['declaration.member.method', 'declaration.member.method.public', 'expression', 'expression.call', 'expression.call.member', 'operator'];
@@ -78,6 +78,11 @@ describe('pathGuards', () => {
 		expect(guardAt(is, 'operator')('+')).toBe(true);
 		expect(guardAt(is, 'expression')('+')).toBe(false);
 		expect(guardAt(is, 'operator')('-')).toBe(false);
+	});
+
+	it('takes the text a claim reads as the path beside the texts its kinds spell', () => {
+		expect(guardAt(is, 'operator')('plus')).toBe(true);
+		expect(guardAt(is, 'expression')('plus')).toBe(false);
 	});
 
 	it('refuses a node of another language, one no engine stamped, and any other value', () => {
