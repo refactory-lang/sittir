@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "69176918b6db16e581d740b1943fef61d59175f0b9017073ed791a2a38482c84",
-		"wasm": "ef162075777dce8298188fdac53b1b50536f1df656a1950a17348dea58c71e26"
+		"source": "50b0b2ef5b5762046681697edb2e4b338d63b77fd92ba4705a6f8f912f47a49e",
+		"wasm": "d8212a55209faf55dd1a466cc929924be28e46f138b2ad3137e5864ecc665301"
 	},
-	"inputs": "80a040b8c11cc987591767c934b7460e595d383486706b8bbc5c74b05743ecdb",
+	"inputs": "5f869f796d1abbf70c56fd2d96e0bb0a796e63d528df32fd7d6b8ec69a86c173",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven","ends":"+-"},
 		{"seam":"_expressions:members.1","next":"proven","ends":"+-"},
@@ -109,8 +109,8 @@
 		{"seam":"instantiation_expression:members.1","next":"proven","ends":"<"},
 		{"seam":"instantiation_expression:members.1/members.0","next":"proven","ends":"<"},
 		{"seam":"labeled_statement:members.2","next":"proven","ends":"+-"},
-		{"seam":"method_definition_plain:members.7","next":"proven","ends":"?"},
-		{"seam":"method_definition_plain:members.7/members.0","next":"proven","ends":"?"},
+		{"seam":"method_definition_plain:members.7","next":"unproven","ends":"?"},
+		{"seam":"method_definition_plain:members.7/members.0","next":"unproven","ends":"?"},
 		{"seam":"method_definition_plain:members.8","next":"proven","ends":"<"},
 		{"seam":"module_block:members.1","next":"proven","ends":"+-"},
 		{"seam":"module_block:members.1/content","next":"proven","ends":"!+-/<"},
@@ -120,7 +120,6 @@
 		{"seam":"non_null_expression:members.1","next":"proven","ends":"!"},
 		{"seam":"object_assignment_pattern:members.2","next":"proven","ends":"+-"},
 		{"seam":"optional_parameter:members.1","next":"proven","ends":"?"},
-		{"seam":"optional_tuple_parameter:members.1","next":"proven","ends":"?"},
 		{"seam":"optional_type:members.1","next":"proven","ends":"?"},
 		{"seam":"pair:members.2","next":"proven","ends":"+-"},
 		{"seam":"parenthesized_expression:members.1","next":"proven","ends":"+-"},
@@ -144,8 +143,7 @@
 		{"seam":"switch_default:members.2/content","next":"proven","ends":"!+-/<"},
 		{"seam":"template_substitution:members.1","next":"proven","ends":"+-"},
 		{"seam":"template_type:members.1","next":"proven","ends":"-"},
-		{"seam":"ternary_expression:members.1","next":"proven","ends":"?"},
-		{"seam":"ternary_expression:members.2","previous":"proven","next":"proven","ends":"+-"},
+		{"seam":"ternary_expression:members.2","previous":"unproven","next":"proven","ends":"+-"},
 		{"seam":"ternary_expression:members.4","next":"proven","ends":"+-"},
 		{"seam":"throw_statement:members.1","next":"proven","ends":"+-"},
 		{"seam":"tuple_type:members.1","next":"proven","ends":"-"},

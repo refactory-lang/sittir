@@ -52449,7 +52449,6 @@ fn render_ternary_expression<N: TernaryExpressionFields + ?Sized>(node: &N, w: &
     w.edge(::sittir_core::types::KindId(270), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_TERNARY_EXPRESSION_QMARK_BEFORE);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     w.text("?")?;
     w.site_at(options::SITE_TERNARY_EXPRESSION_QMARK_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("+-"));
@@ -53238,7 +53237,6 @@ fn render_optional_tuple_parameter<N: OptionalTupleParameterFields + ?Sized>(nod
     w.edge(::sittir_core::types::KindId(335), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_name", ::sittir_core::types::ItemIndex(0), w, |w| name.render(w))?;
     w.site_at(options::SITE_OPTIONAL_TUPLE_PARAMETER_QMARK_BEFORE);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
     w.text("?")?;
     w.site_at(options::SITE_OPTIONAL_TUPLE_PARAMETER_QMARK_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;

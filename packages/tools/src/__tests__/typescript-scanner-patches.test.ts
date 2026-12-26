@@ -148,3 +148,18 @@ describe('a line break after `export` or `new`', () => {
 		expect(branch.tree).not.toContain('(automatic_semicolon) statements');
 	});
 });
+
+describe('a `?` before a number that starts with its point', () => {
+	it.each(['x = a?.5:b;', 'x = a ?.5 : b;', 'x = a? .5:b;', 'x = a\n?.5\n: b;'])('starts the conditional of %j', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(ternary_expression');
+	});
+
+	it.each(['x = a?.b;', 'x = a?.[0];', 'x = a?.(5);', 'x = a?.b ? c : d;', 'function f(a?, b?: c) {}'])('leaves %j as upstream reads it', (text) => {
+		expect(read(upstream, text).hasError).toBe(false);
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree.includes('(ternary_expression')).toBe(read(upstream, text).tree.includes('(ternary_expression'));
+	});
+});

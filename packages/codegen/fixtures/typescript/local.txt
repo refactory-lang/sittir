@@ -2341,3 +2341,33 @@ class A {
             (automatic_semicolon)))
         (automatic_semicolon)))
     (automatic_semicolon)))
+
+================================================================================
+A conditional whose value starts with a point
+================================================================================
+
+x = a?.5:b;
+y = a?.b ? c : d;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (ternary_expression
+        (identifier)
+        (number_float_leading_point)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (ternary_expression
+        (member_expression
+          (identifier)
+          (optional_chain)
+          (identifier))
+        (identifier)
+        (identifier)))))

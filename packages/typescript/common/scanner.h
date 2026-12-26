@@ -58,6 +58,9 @@
  *    never-emitted external `_refused` follow it. After `throw` and `return`
  *    it places the never-emitted `_no_line_break`: where that is valid, any
  *    line break ends the statement, and a `throw` needs its value.
+ *
+ * 10. rejects-valid-syntax, `x = a?.5:b;` (a ternary_expression): upstream
+ *     takes every `?.` for optional chaining, also before a digit.
  */
 #include "tree_sitter/parser.h"
 
@@ -462,13 +465,18 @@ static bool scan_ternary_qmark(TSLexer *lexer) {
     if (lexer->lookahead == '?') {
         advance(lexer);
 
-        /* Optional chaining. */
-        if (lexer->lookahead == '?' || lexer->lookahead == '.') {
+        if (lexer->lookahead == '?') {
             return false;
         }
 
         lexer->mark_end(lexer);
         lexer->result_symbol = TERNARY_QMARK;
+
+        /* Optional chaining, unless a number starts with the point. */
+        if (lexer->lookahead == '.') {
+            advance(lexer);
+            return iswdigit(lexer->lookahead);
+        }
 
         /* TypeScript optional arguments contain the ?: sequence, possibly
            with whitespace. */
