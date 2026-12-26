@@ -68,6 +68,8 @@ export const PICK_DIAGNOSTIC_CODES = [
 	'portable-token-ambiguous',
 	'portable-claim-unplaced',
 	'portable-claim-unread',
+	'portable-kind-uncaptured',
+	'portable-modifier-unwritten',
 	'portable-kind-armless',
 	'portable-kind-unclaimed',
 	'portable-value-unshaped',

@@ -430,7 +430,9 @@ function enrichedIntake(source: GrammarResult, { config, declared }: Pick<Intake
 
 function enrichedUpstreamOf(source: GrammarResult, completed: GrammarResult, ctx: IntakeCtx): GrammarResult {
 	if (ctx.inherited !== undefined) return ctx.inherited.enrichedUpstream;
-	return ctx.refined.size === 0 ? completed : enrichedIntake(source, ctx);
+	if (ctx.refined.size === 0) return completed;
+	const edits = Object.fromEntries(Object.entries(ctx.config.edits ?? {}).filter(([name]) => !ctx.refined.has(name)));
+	return enrichedIntake(source, { ...ctx, config: { ...ctx.config, edits } });
 }
 
 function renamedUpstream(snapshot: GrammarResult, inherited: LayerRecord | undefined): EnrichedUpstream {

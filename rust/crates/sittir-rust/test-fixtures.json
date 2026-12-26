@@ -81706,8 +81706,8 @@
             "_left": {
               "$type": 267,
               "_left": {
-                "$text": "1.0",
-                "$type": 162
+                "$type": 162,
+                "_content": "1.0"
               },
               "_operator": 8,
               "_right": {
@@ -81745,8 +81745,8 @@
             },
             "_operator": 8,
             "_right": {
-              "$text": "1.0",
-              "$type": 162
+              "$type": 162,
+              "_content": "1.0"
             }
           }
         }
@@ -82002,8 +82002,8 @@
         "_left": {
           "$type": 267,
           "_left": {
-            "$text": "1.0",
-            "$type": 162
+            "$type": 162,
+            "_content": "1.0"
           },
           "_operator": 8,
           "_right": {
@@ -82041,8 +82041,8 @@
         },
         "_operator": 8,
         "_right": {
-          "$text": "1.0",
-          "$type": 162
+          "$type": 162,
+          "_content": "1.0"
         }
       }
     },
@@ -82069,8 +82069,8 @@
       "_left": {
         "$type": 267,
         "_left": {
-          "$text": "1.0",
-          "$type": 162
+          "$type": 162,
+          "_content": "1.0"
         },
         "_operator": 8,
         "_right": {
@@ -82108,8 +82108,8 @@
       },
       "_operator": 8,
       "_right": {
-        "$text": "1.0",
-        "$type": 162
+        "$type": 162,
+        "_content": "1.0"
       }
     },
     "kind": "render",
@@ -82133,8 +82133,8 @@
     "input": {
       "$type": 267,
       "_left": {
-        "$text": "1.0",
-        "$type": 162
+        "$type": 162,
+        "_content": "1.0"
       },
       "_operator": 8,
       "_right": {
@@ -82184,6 +82184,50 @@
     "sourceIn": "1.0 + -len(values) as f64",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 1.0 + -len(values) as f64; }"
+  },
+  {
+    "expectedOutput": "1.0",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "1.0"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n1000 as u8;\nlet character = integer as char;\nlet size: f64 = 1.0 + -len(values) as f64 + 1.0;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "1.0",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "1.0",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 1.0; }"
+  },
+  {
+    "expectedOutput": "1.0",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "1.0"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n1000 as u8;\nlet character = integer as char;\nlet size: f64 = 1.0 + -len(values) as f64 + 1.0;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "1.0",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "1.0",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 1.0; }"
   },
   {
     "expectedOutput": "-len(values)",
@@ -85941,8 +85985,8 @@
                         "$type": 1
                       },
                       "_value": {
-                        "$text": "10.0",
-                        "$type": 162
+                        "$type": 162,
+                        "_content": "10.0"
                       }
                     },
                     {
@@ -85953,8 +85997,8 @@
                         "$type": 1
                       },
                       "_value": {
-                        "$text": "20.0",
-                        "$type": 162
+                        "$type": 162,
+                        "_content": "20.0"
                       }
                     }
                   ]
@@ -86232,8 +86276,8 @@
                     "$type": 1
                   },
                   "_value": {
-                    "$text": "10.0",
-                    "$type": 162
+                    "$type": 162,
+                    "_content": "10.0"
                   }
                 },
                 {
@@ -86244,8 +86288,8 @@
                     "$type": 1
                   },
                   "_value": {
-                    "$text": "20.0",
-                    "$type": 162
+                    "$type": 162,
+                    "_content": "20.0"
                   }
                 }
               ]
@@ -86325,8 +86369,8 @@
                   "$type": 1
                 },
                 "_value": {
-                  "$text": "10.0",
-                  "$type": 162
+                  "$type": 162,
+                  "_content": "10.0"
                 }
               },
               {
@@ -86337,8 +86381,8 @@
                   "$type": 1
                 },
                 "_value": {
-                  "$text": "20.0",
-                  "$type": 162
+                  "$type": 162,
+                  "_content": "20.0"
                 }
               }
             ]
@@ -86412,8 +86456,8 @@
                 "$type": 1
               },
               "_value": {
-                "$text": "10.0",
-                "$type": 162
+                "$type": 162,
+                "_content": "10.0"
               }
             },
             {
@@ -86424,8 +86468,8 @@
                 "$type": 1
               },
               "_value": {
-                "$text": "20.0",
-                "$type": 162
+                "$type": 162,
+                "_content": "20.0"
               }
             }
           ]
@@ -86710,8 +86754,8 @@
               "$type": 1
             },
             "_value": {
-              "$text": "10.0",
-              "$type": 162
+              "$type": 162,
+              "_content": "10.0"
             }
           },
           {
@@ -86722,8 +86766,8 @@
               "$type": 1
             },
             "_value": {
-              "$text": "20.0",
-              "$type": 162
+              "$type": 162,
+              "_content": "20.0"
             }
           }
         ]
@@ -86952,8 +86996,8 @@
             "$type": 1
           },
           "_value": {
-            "$text": "10.0",
-            "$type": 162
+            "$type": 162,
+            "_content": "10.0"
           }
         },
         {
@@ -86964,8 +87008,8 @@
             "$type": 1
           },
           "_value": {
-            "$text": "20.0",
-            "$type": 162
+            "$type": 162,
+            "_content": "20.0"
           }
         }
       ]
@@ -87180,8 +87224,8 @@
         "$type": 1
       },
       "_value": {
-        "$text": "10.0",
-        "$type": 162
+        "$type": 162,
+        "_content": "10.0"
       }
     },
     "kind": "render",
@@ -87210,8 +87254,8 @@
         "$type": 1
       },
       "_value": {
-        "$text": "20.0",
-        "$type": 162
+        "$type": 162,
+        "_content": "20.0"
       }
     },
     "kind": "render",
@@ -87414,6 +87458,50 @@
     "sourceIn": "0: Duration::from_millis(0)",
     "wrappedOffset": 23,
     "wrappedText": "fn _f() { let _ = User{0: Duration::from_millis(0)}; }"
+  },
+  {
+    "expectedOutput": "10.0",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "10.0"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\nNothingInMe {};\nPoint {x: 10.0, y: 20.0};\nlet a = SomeStruct { field1, field2: expression, field3, };\nlet u = game::User {name: \"Joe\", age: 35, score: 100_000};\nlet i = Instant { 0: Duration::from_millis(0) };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "10.0",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "10.0",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 10.0; }"
+  },
+  {
+    "expectedOutput": "20.0",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "20.0"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\nNothingInMe {};\nPoint {x: 10.0, y: 20.0};\nlet a = SomeStruct { field1, field2: expression, field3, };\nlet u = game::User {name: \"Joe\", age: 35, score: 100_000};\nlet i = Instant { 0: Duration::from_millis(0) };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "20.0",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "20.0",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 20.0; }"
   },
   {
     "expectedOutput": "let a = SomeStruct { field1, field2: expression, field3, };",
@@ -92808,8 +92896,8 @@
                       "_pattern": {
                         "$type": 327,
                         "_value": {
-                          "$text": "3.14",
-                          "$type": 162
+                          "$type": 162,
+                          "_content": "3.14"
                         }
                       }
                     }
@@ -93287,8 +93375,8 @@
                   "_pattern": {
                     "$type": 327,
                     "_value": {
-                      "$text": "3.14",
-                      "$type": 162
+                      "$type": 162,
+                      "_content": "3.14"
                     }
                   }
                 }
@@ -93512,8 +93600,8 @@
                 "_pattern": {
                   "$type": 327,
                   "_value": {
-                    "$text": "3.14",
-                    "$type": 162
+                    "$type": 162,
+                    "_content": "3.14"
                   }
                 }
               }
@@ -93994,8 +94082,8 @@
               "_pattern": {
                 "$type": 327,
                 "_value": {
-                  "$text": "3.14",
-                  "$type": 162
+                  "$type": 162,
+                  "_content": "3.14"
                 }
               }
             }
@@ -94462,8 +94550,8 @@
             "_pattern": {
               "$type": 327,
               "_value": {
-                "$text": "3.14",
-                "$type": 162
+                "$type": 162,
+                "_content": "3.14"
               }
             }
           }
@@ -95028,8 +95116,8 @@
       "_pattern": {
         "$type": 327,
         "_value": {
-          "$text": "3.14",
-          "$type": 162
+          "$type": 162,
+          "_content": "3.14"
         }
       }
     },
@@ -96092,8 +96180,8 @@
         "_pattern": {
           "$type": 327,
           "_value": {
-            "$text": "3.14",
-            "$type": 162
+            "$type": 162,
+            "_content": "3.14"
           }
         }
       }
@@ -96466,8 +96554,8 @@
     "input": {
       "$type": 327,
       "_value": {
-        "$text": "3.14",
-        "$type": 162
+        "$type": 162,
+        "_content": "3.14"
       }
     },
     "kind": "render",
@@ -96484,6 +96572,28 @@
     "sourceIn": "-3.14",
     "wrappedOffset": 14,
     "wrappedText": "fn _f() { let -3.14 = (); }"
+  },
+  {
+    "expectedOutput": "3.14",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "3.14"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\nmatch x {\n    1 => { \"one\" }\n    2 => \"two\",\n    -1 => 1,\n    -3.14 => 3,\n\n    #[attr1]\n    3 => \"three\",\n    macro!(4) => \"four\",\n    _ => \"something else\",\n}\n\nlet msg = match x {\n    0 | 1 | 10 => \"one of zero, one, or ten\",\n    y if y < 20 => \"less than 20, but not zero, one, or ten\",\n    y if y == 200 =>\n      if a {\n        \"200 (but this is not very stylish)\"\n      }\n    y if let Some(z) = foo && z && let Some(w) = bar => \"very chained\",\n    _ => \"something else\",\n};\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "3.14",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "3.14",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 3.14; }"
   },
   {
     "expectedOutput": "#[attr1]",
@@ -114709,8 +114819,8 @@
           "_content": {
             "$type": 399,
             "_expression": {
-              "$text": "123.123",
-              "$type": 162
+              "$type": 162,
+              "_content": "123.123"
             }
           }
         },
@@ -114719,8 +114829,8 @@
           "_content": {
             "$type": 399,
             "_expression": {
-              "$text": "2.",
-              "$type": 162
+              "$type": 162,
+              "_content": "2."
             }
           }
         },
@@ -114729,8 +114839,9 @@
           "_content": {
             "$type": 399,
             "_expression": {
-              "$text": "123.0f64",
-              "$type": 162
+              "$type": 162,
+              "_content": "123.0",
+              "_suffix": "f64"
             }
           }
         },
@@ -114739,8 +114850,9 @@
           "_content": {
             "$type": 399,
             "_expression": {
-              "$text": "0.1f64",
-              "$type": 162
+              "$type": 162,
+              "_content": "0.1",
+              "_suffix": "f64"
             }
           }
         },
@@ -114749,8 +114861,9 @@
           "_content": {
             "$type": 399,
             "_expression": {
-              "$text": "0.1f32",
-              "$type": 162
+              "$type": 162,
+              "_content": "0.1",
+              "_suffix": "f32"
             }
           }
         },
@@ -114759,8 +114872,9 @@
           "_content": {
             "$type": 399,
             "_expression": {
-              "$text": "12E+99_f64",
-              "$type": 162
+              "$type": 162,
+              "_content": "12E+99_",
+              "_suffix": "f64"
             }
           }
         }
@@ -114789,8 +114903,8 @@
       "_content": {
         "$type": 399,
         "_expression": {
-          "$text": "123.123",
-          "$type": 162
+          "$type": 162,
+          "_content": "123.123"
         }
       }
     },
@@ -114817,8 +114931,8 @@
       "_content": {
         "$type": 399,
         "_expression": {
-          "$text": "2.",
-          "$type": 162
+          "$type": 162,
+          "_content": "2."
         }
       }
     },
@@ -114845,8 +114959,9 @@
       "_content": {
         "$type": 399,
         "_expression": {
-          "$text": "123.0f64",
-          "$type": 162
+          "$type": 162,
+          "_content": "123.0",
+          "_suffix": "f64"
         }
       }
     },
@@ -114873,8 +114988,9 @@
       "_content": {
         "$type": 399,
         "_expression": {
-          "$text": "0.1f64",
-          "$type": 162
+          "$type": 162,
+          "_content": "0.1",
+          "_suffix": "f64"
         }
       }
     },
@@ -114901,8 +115017,9 @@
       "_content": {
         "$type": 399,
         "_expression": {
-          "$text": "0.1f32",
-          "$type": 162
+          "$type": 162,
+          "_content": "0.1",
+          "_suffix": "f32"
         }
       }
     },
@@ -114929,8 +115046,9 @@
       "_content": {
         "$type": 399,
         "_expression": {
-          "$text": "12E+99_f64",
-          "$type": 162
+          "$type": 162,
+          "_content": "12E+99_",
+          "_suffix": "f64"
         }
       }
     },
@@ -114955,8 +115073,8 @@
     "input": {
       "$type": 399,
       "_expression": {
-        "$text": "123.123",
-        "$type": 162
+        "$type": 162,
+        "_content": "123.123"
       }
     },
     "kind": "render",
@@ -114980,8 +115098,8 @@
     "input": {
       "$type": 399,
       "_expression": {
-        "$text": "2.",
-        "$type": 162
+        "$type": 162,
+        "_content": "2."
       }
     },
     "kind": "render",
@@ -115005,8 +115123,9 @@
     "input": {
       "$type": 399,
       "_expression": {
-        "$text": "123.0f64",
-        "$type": 162
+        "$type": 162,
+        "_content": "123.0",
+        "_suffix": "f64"
       }
     },
     "kind": "render",
@@ -115030,8 +115149,9 @@
     "input": {
       "$type": 399,
       "_expression": {
-        "$text": "0.1f64",
-        "$type": 162
+        "$type": 162,
+        "_content": "0.1",
+        "_suffix": "f64"
       }
     },
     "kind": "render",
@@ -115055,8 +115175,9 @@
     "input": {
       "$type": 399,
       "_expression": {
-        "$text": "0.1f32",
-        "$type": 162
+        "$type": 162,
+        "_content": "0.1",
+        "_suffix": "f32"
       }
     },
     "kind": "render",
@@ -115080,8 +115201,9 @@
     "input": {
       "$type": 399,
       "_expression": {
-        "$text": "12E+99_f64",
-        "$type": 162
+        "$type": 162,
+        "_content": "12E+99_",
+        "_suffix": "f64"
       }
     },
     "kind": "render",
@@ -115098,6 +115220,142 @@
     "sourceIn": "12E+99_f64;",
     "wrappedOffset": 0,
     "wrappedText": "12E+99_f64;\n"
+  },
+  {
+    "expectedOutput": "123.123",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "123.123"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n123.123;\n2.;\n123.0f64;\n0.1f64;\n0.1f32;\n12E+99_f64;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "123.123",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "123.123",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 123.123; }"
+  },
+  {
+    "expectedOutput": "2.",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "2."
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n123.123;\n2.;\n123.0f64;\n0.1f64;\n0.1f32;\n12E+99_f64;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "2.",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "2.",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 2.; }"
+  },
+  {
+    "expectedOutput": "123.0f64",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "123.0",
+      "_suffix": "f64"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n123.123;\n2.;\n123.0f64;\n0.1f64;\n0.1f32;\n12E+99_f64;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "123.0f64",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "123.0f64",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 123.0f64; }"
+  },
+  {
+    "expectedOutput": "0.1f64",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "0.1",
+      "_suffix": "f64"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n123.123;\n2.;\n123.0f64;\n0.1f64;\n0.1f32;\n12E+99_f64;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "0.1f64",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "0.1f64",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 0.1f64; }"
+  },
+  {
+    "expectedOutput": "0.1f32",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "0.1",
+      "_suffix": "f32"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n123.123;\n2.;\n123.0f64;\n0.1f64;\n0.1f32;\n12E+99_f64;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "0.1f32",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "0.1f32",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 0.1f32; }"
+  },
+  {
+    "expectedOutput": "12E+99_f64",
+    "grammar": "rust",
+    "input": {
+      "$type": 162,
+      "_content": "12E+99_",
+      "_suffix": "f64"
+    },
+    "kind": "render",
+    "pattern": "float_literal",
+    "source": "\n123.123;\n2.;\n123.0f64;\n0.1f64;\n0.1f32;\n12E+99_f64;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(float_literal)",
+    "expectedSourceOut": "12E+99_f64",
+    "grammar": "rust",
+    "kind": "roundtrip",
+    "pattern": "float_literal",
+    "sourceIn": "12E+99_f64",
+    "wrappedOffset": 18,
+    "wrappedText": "fn _f() { let _ = 12E+99_f64; }"
   },
   {
     "expectedOutput": "\n\"\";\n\"abc\";\nc\"foo\";\nb\"foo\\nbar\";\n\"foo\\\n    bar\";\n\"\\\"foo\\\"\";\n\"/* foo bar */ foo bar\";\n\"foo\\x42\\x43bar\";\n\"foo \\x42  \\x43 bar\";\n",

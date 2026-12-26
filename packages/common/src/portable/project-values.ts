@@ -1,4 +1,4 @@
-import { integerValue } from '../number.ts';
+import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
 import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-data.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
@@ -44,6 +44,8 @@ export const unreadIn = (items: unknown, unreadOf: (item: ReadNode) => string | 
 	}
 	return undefined;
 };
+
+export const tokenIn = (items: unknown, among: (kind: number) => boolean): boolean => asList(items).some((item) => typeof item === 'number' && among(item));
 
 export const severalIn = (items: unknown, admits: (kind: number) => boolean = () => true): boolean => asList(items).filter((item) => {
 		const kind = valueKind(item);
@@ -180,10 +182,17 @@ export { nodeText };
 
 export const floatFrom = (text: string | undefined): number | undefined => {
 	if (text === undefined) return undefined;
-	const digits = text.replace(/(?<=\d)_(?=\d)/g, '');
-	if (!/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(digits)) return undefined;
+	const digits = text.replaceAll('_', '');
+	if (!/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(digits)) return hexFloatValue(digits);
 	const value = Number(digits);
 	return Number.isFinite(value) ? value : undefined;
+};
+
+export const exactFloatFrom = (text: string | undefined): number | undefined => {
+	const value = floatFrom(text);
+	if (value === undefined) return undefined;
+	const digits = text!.replaceAll('_', '');
+	return (/^0x/i.test(digits) ? holdsHexFloat(digits) : holdsDecimal(digits, value)) ? value : undefined;
 };
 
 export const integerFrom = (text: string | undefined, base: 2 | 8 | 10 | 16, affix: string, big: boolean): number | bigint | undefined => {
@@ -191,8 +200,14 @@ export const integerFrom = (text: string | undefined, base: 2 | 8 | 10 | 16, aff
 	return value === undefined || big || value > BigInt(Number.MAX_SAFE_INTEGER) ? value : Number(value);
 };
 
+const decimalText = (integer: string | undefined, fraction: string | undefined, exponent: string | undefined, sign: string | undefined): string =>
+	`${integer ?? '0'}.${fraction ?? '0'}${exponent === undefined ? '' : `e${sign ?? ''}${exponent}`}`;
+
 export const decimalFrom = (integer: string | undefined, fraction: string | undefined, exponent: string | undefined, sign: string | undefined): number | undefined =>
-	floatFrom(`${integer ?? '0'}.${fraction ?? '0'}${exponent === undefined ? '' : `e${sign ?? ''}${exponent}`}`);
+	floatFrom(decimalText(integer, fraction, exponent, sign));
+
+export const exactDecimalFrom = (integer: string | undefined, fraction: string | undefined, exponent: string | undefined, sign: string | undefined): number | undefined =>
+	exactFloatFrom(decimalText(integer, fraction, exponent, sign));
 
 export const joinedText = (texts: readonly (string | undefined)[]): string | undefined => (texts.every((text) => text !== undefined) ? texts.join('') : undefined);
 

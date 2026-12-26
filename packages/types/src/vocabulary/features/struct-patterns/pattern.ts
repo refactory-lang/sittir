@@ -1,6 +1,8 @@
 import type { GrammarMap, Slot } from '../../map.ts';
 import type { Flag, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
+import type * as gate from '../../utils.ts';
+import type * as features from '../index.ts';
 export namespace Pattern {
 	export namespace Element {
 		export interface Struct<G extends GrammarMap, K extends Under<'pattern.element.struct'> = 'pattern.element.struct'> extends SubKindOf<V.Pattern<G, K>> {
@@ -31,6 +33,7 @@ export namespace Pattern {
 					| V.Identifier.Qualified<G>
 					| V.Identifier.Any<G>
 					| V.Type.Expression.Instantiation.Turbofish<G>
+					| gate.In<G, features.JavaPatterns, V.Type.Expression.Instantiation<G>>
 					| string
 				>;
 			}

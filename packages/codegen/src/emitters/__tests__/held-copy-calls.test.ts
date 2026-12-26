@@ -106,3 +106,37 @@ describe('the calls a builder takes where a slot holds a copy that narrows its l
 		).toEqual([]);
 	}, 300_000);
 });
+
+describe('a kind that may be empty and that a copy narrows', () => {
+	it('is what a holder built without it gets, and the generated builders type-check', async () => {
+		const { pkg } = await emitted({
+			rules: [
+				'source: ($) => repeat(choice($.method, $.record))',
+				"method: ($) => seq('method', field('name', $.word), field('parameters', $.parameters))",
+				"record: ($) => seq('record', field('name', $.word), field('parameters', $.parameters))",
+				"parameters: ($) => seq('(', optional(field('elements', choice($.elements, $.receiver))), ')')",
+				"receiver: ($) => seq('this', field('type', $.word))",
+				`elements: ($) => seq(${ITEM}, repeat(seq(',', ${ITEM})))`,
+				'num: () => /[0-9]+/',
+				'word: () => /[a-z]+/'
+			],
+			options: "edits: { record: { 'parameters:': ($) => edit(copy('parameters'), { 'elements:': $.elements }) } }"
+		});
+		const diagnostics = await typeProbe(
+			pkg,
+			[
+				"import { coerceToParameters } from './from.ts';",
+				"import { buildElements, buildMethod, buildParameters, buildRecord, buildWord } from './factories.ts';",
+				"import type { EmptyParameters } from './types.ts';",
+				"const name = buildWord('a');",
+				'const parameters = buildParameters(buildElements(name));',
+				'buildMethod({ name, parameters });',
+				'buildRecord({ name, parameters });',
+				'const none: EmptyParameters = buildParameters();',
+				'const loose: EmptyParameters = coerceToParameters();',
+				'coerceToParameters({ elements: buildElements(name) }).elements().items()[0].toString();'
+			].join('\n')
+		);
+		expect(diagnostics.map((d) => d.head.replace(/^.*\//, ''))).toEqual([]);
+	}, 300_000);
+});

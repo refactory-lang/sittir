@@ -8,20 +8,20 @@ const engines = [
 	['arena', await sharedEngine(() => createEngine(language, { nodeStorage: 'arena' }))]
 ] as const;
 
-const TERMINATED: [string, string][] = [
-	['an import list', 'package p\n\nimport (\n\t"x"\n)\n'],
-	['a struct', 'package p\n\ntype S struct {\n\ta int\n}\n'],
-	['an interface', 'package p\n\ntype I interface {\n\tM()\n}\n'],
-	['a type group', 'package p\n\ntype (\n\tA int\n)\n']
+const TERMINATED: [string, string, 'ImportSpecs' | 'FieldDeclarations' | 'InterfaceElems' | 'TypeSpecs', 'ImportSpec' | 'FieldDeclarationNamed' | 'MethodElem' | 'TypeSpec'][] = [
+	['an import list', 'package p\n\nimport (\n\t"x"\n)\n', 'ImportSpecs', 'ImportSpec'],
+	['a struct', 'package p\n\ntype S struct {\n\ta int\n}\n', 'FieldDeclarations', 'FieldDeclarationNamed'],
+	['an interface', 'package p\n\ntype I interface {\n\tM()\n}\n', 'InterfaceElems', 'MethodElem'],
+	['a type group', 'package p\n\ntype (\n\tA int\n)\n', 'TypeSpecs', 'TypeSpec']
 ];
 
 describe.each(engines)('a walk over a list whose last member ends in a newline (%s)', (_, engine) => {
-	it.each(TERMINATED)('takes the terminator arm of %s as its one token', (_, source) => {
-		const root = engine.parse(source);
-		const [arm, ...others] = [...root.$query().$descendants.ofType(engine.kinds.ImportSpecListArm)];
+	it.each(TERMINATED)('meets the member of %s, and no token for that newline', (_, source, list, member) => {
+		const [held, ...others] = [...engine.parse(source).$query().$descendants.ofType(engine.kinds[list])];
 		expect(others).toEqual([]);
-		expect([...engine.query(arm!).$descendants]).toEqual([]);
-		expect([...root.$query().$descendants.ofType(engine.kinds.SourceFileText)]).toHaveLength(2);
+		const met = [...engine.query(held!).$descendants].map((node) => (typeof node === 'number' ? node : node.$type));
+		expect(met[0]).toBe(engine.kinds[member]);
+		expect(met).not.toContain(engine.kinds.SourceFileText);
 	});
 });
 

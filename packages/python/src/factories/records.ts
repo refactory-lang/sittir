@@ -6081,22 +6081,32 @@ export function buildDictPattern<V extends Admit<T.DictPatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -6667,33 +6677,26 @@ function withClassPattern(node: object, setter: string, args: readonly unknown[]
 }
 
 export function buildComplexPattern<
-	RealSlot extends T.ComplexPattern.Config['real'],
-	ImaginarySlot extends T.ComplexPattern.Config['imaginary']
->(
-	config: RefusingConfig<T.ComplexPattern.Config, { real: RealSlot; imaginary: ImaginarySlot }>
-): T.ComplexPattern.Bound;
+	LeftSlot extends T.ComplexPattern.Config['left'],
+	RightSlot extends T.ComplexPattern.Config['right']
+>(config: RefusingConfig<T.ComplexPattern.Config, { left: LeftSlot; right: RightSlot }>): T.ComplexPattern.Bound;
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
 	const _negative = strictBooleanStorage(config.negative);
-	const _real = config.real;
+	const _left = config.left;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
-	const _imaginary = config.imaginary;
+	const _right = config.right;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'complex_pattern', {
-			negative: _negative,
-			real: _real,
-			operator: _operator,
-			imaginary: _imaginary
-		});
+		admitChildren(handle, 'complex_pattern', { negative: _negative, left: _left, operator: _operator, right: _right });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _real, _operator, _imaginary });
+	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ComplexPattern as const);
 		if (_negative) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _real);
+		storeCell(arena, record, 3, _left);
 		storeCell(arena, record, 4, _operator);
-		storeCell(arena, record, 5, _imaginary);
+		storeCell(arena, record, 5, _right);
 		const node = arena.view(record);
 		return node as unknown as T.ComplexPattern.Bound;
 	});
@@ -6702,25 +6705,20 @@ export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexP
 function buildComplexPattern$patch(source: object, config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
 	const _negative = strictBooleanStorage(config.negative);
-	const _real = config.real;
+	const _left = config.left;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
-	const _imaginary = config.imaginary;
+	const _right = config.right;
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'complex_pattern', {
-			negative: _negative,
-			real: _real,
-			operator: _operator,
-			imaginary: _imaginary
-		});
+		admitChildren(handle, 'complex_pattern', { negative: _negative, left: _left, operator: _operator, right: _right });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _real, _operator, _imaginary });
+	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ComplexPattern as const);
 		patchFlag(record, 2, 1, _negative);
-		patchCell(arena, record, 3, carriedSlot(source, 'real', _real));
+		patchCell(arena, record, 3, carriedSlot(source, 'left', _left));
 		patchCell(arena, record, 4, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 5, carriedSlot(source, 'imaginary', _imaginary));
+		patchCell(arena, record, 5, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.ComplexPattern.Bound;
 	});
@@ -6729,17 +6727,17 @@ function buildComplexPattern$set(
 	source: object,
 	...[slot, input]:
 		| ['negative', Partial<T.ComplexPattern.Config>]
-		| ['real', Partial<T.ComplexPattern.Config>]
+		| ['left', Partial<T.ComplexPattern.Config>]
 		| ['operator', Partial<T.ComplexPattern.Config>]
-		| ['imaginary', Partial<T.ComplexPattern.Config>]
+		| ['right', Partial<T.ComplexPattern.Config>]
 ): T.ComplexPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'negative':
-			case 'real':
+			case 'left':
 			case 'operator':
-			case 'imaginary':
+			case 'right':
 				return buildComplexPattern$patch(source, { ...(inputs.config as T.ComplexPattern.Config), ...input });
 		}
 	}
@@ -6756,16 +6754,16 @@ function buildComplexPattern$set(
 				_negative
 			) as unknown as T.ComplexPattern.Bound;
 		}
-		case 'real': {
+		case 'left': {
 			const config = input;
-			const _real = config.real;
+			const _left = config.left;
 			return setSlot(
 				source,
 				TSKindId.ComplexPattern as const,
 				'complex_pattern',
 				1,
-				'real',
-				_real
+				'left',
+				_left
 			) as unknown as T.ComplexPattern.Bound;
 		}
 		case 'operator': {
@@ -6780,16 +6778,16 @@ function buildComplexPattern$set(
 				_operator
 			) as unknown as T.ComplexPattern.Bound;
 		}
-		case 'imaginary': {
+		case 'right': {
 			const config = input;
-			const _imaginary = config.imaginary;
+			const _right = config.right;
 			return setSlot(
 				source,
 				TSKindId.ComplexPattern as const,
 				'complex_pattern',
 				3,
-				'imaginary',
-				_imaginary
+				'right',
+				_right
 			) as unknown as T.ComplexPattern.Bound;
 		}
 	}
@@ -6801,17 +6799,17 @@ function withComplexPattern(node: object, setter: string, args: readonly unknown
 			return applySetter(args, (value?: Admit<NonNullable<T.ComplexPattern.Config>['negative']>) =>
 				rebuilt(node, handle, () => buildComplexPattern$set(node, 'negative', { negative: value }))
 			);
-		case 'real':
+		case 'left':
 			return applySetter(args, (value: Admit<T.Integer | T.Float>) =>
-				rebuilt(node, handle, () => buildComplexPattern$set(node, 'real', { real: value }))
+				rebuilt(node, handle, () => buildComplexPattern$set(node, 'left', { left: value }))
 			);
 		case 'operator':
 			return applySetter(args, (value: Admit<NonNullable<T.ComplexPattern.Config>['operator']>) =>
 				rebuilt(node, handle, () => buildComplexPattern$set(node, 'operator', { operator: value }))
 			);
-		case 'imaginary':
+		case 'right':
 			return applySetter(args, (value: Admit<T.Integer | T.Float>) =>
-				rebuilt(node, handle, () => buildComplexPattern$set(node, 'imaginary', { imaginary: value }))
+				rebuilt(node, handle, () => buildComplexPattern$set(node, 'right', { right: value }))
 			);
 	}
 	throw new Error(`complex_pattern has no $with.${setter}`);
@@ -12817,19 +12815,29 @@ function withListPatternCasePatterns(node: object, setter: string, args: readonl
 }
 
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -12845,14 +12853,15 @@ export function buildDictPatternElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as [
-		...Admit<T.KeyValuePattern>[],
-		Admit<T.KeyValuePattern | T.SplatPatternDictionary>
-	];
+	const elements = restItems(given) as unknown as
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>];
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
-	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
+	elements:
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -12873,7 +12882,9 @@ function _buildDictPatternElements(
 
 function _buildDictPatternElements$patch(
 	source: object,
-	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
+	elements:
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -12894,7 +12905,13 @@ function _buildDictPatternElements$patch(
 function _buildDictPatternElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]]
+		| [
+				'items',
+				(
+					| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+					| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+				)
+		  ]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.DictPatternElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -12909,7 +12926,9 @@ function _buildDictPatternElements$set(
 			case 'delimiter':
 				return _buildDictPatternElements$patch(
 					source,
-					inputs.elements as [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
+					inputs.elements as
+						| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+						| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
 					{
 						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 						...input
@@ -12954,7 +12973,11 @@ function withDictPatternElements(node: object, setter: string, args: readonly un
 		case 'items':
 			return applySetter(
 				args,
-				(...vs: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]) =>
+				(
+					...vs:
+						| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+						| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+				) =>
 					rebuilt(node, handle, () =>
 						typeof vs[0] === 'object' &&
 						vs[0] !== null &&
@@ -16479,7 +16502,7 @@ function withFloatPoint(node: object, setter: string, args: readonly unknown[]):
 			);
 		}
 		case 'imaginary':
-			return applySetter(args, (value?: Admit<string>) =>
+			return applySetter(args, (value?: Admit<'j' | 'J'>) =>
 				rebuilt(node, handle, () => buildFloatPoint$set(node, 'imaginary', { imaginary: value }))
 			);
 	}
@@ -16798,7 +16821,7 @@ function withFloatLeadingPoint(node: object, setter: string, args: readonly unkn
 			);
 		}
 		case 'imaginary':
-			return applySetter(args, (value?: Admit<string>) =>
+			return applySetter(args, (value?: Admit<'j' | 'J'>) =>
 				rebuilt(node, handle, () => buildFloatLeadingPoint$set(node, 'imaginary', { imaginary: value }))
 			);
 	}
@@ -17090,7 +17113,7 @@ function withFloatScientific(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildFloatScientific$set(node, 'exponent', { exponent: value }))
 			);
 		case 'imaginary':
-			return applySetter(args, (value?: Admit<string>) =>
+			return applySetter(args, (value?: Admit<'j' | 'J'>) =>
 				rebuilt(node, handle, () => buildFloatScientific$set(node, 'imaginary', { imaginary: value }))
 			);
 	}
@@ -23472,9 +23495,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		196: [
 			[2, 0, '_negative'],
-			[3, false, '_real'],
+			[3, false, '_left'],
 			[4, false, '_operator'],
-			[5, false, '_imaginary']
+			[5, false, '_right']
 		],
 		197: [
 			[2, true, '_item'],

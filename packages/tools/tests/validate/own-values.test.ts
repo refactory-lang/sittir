@@ -1,6 +1,6 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
-import { loadCorpusEntries } from '../../src/validate/common.ts';
+import { loadCorpusEntries, loadLanguageForGrammar, treeParser } from '../../src/validate/common.ts';
 import { calleeOf, GRAMMARS, outcomeOf, slotsOf, written, type Builder, type Root } from './typed-calls.ts';
 
 /** The record of a list holds one separator, so where a source mixes them, the first one is written throughout: here a line break in place of the last `;`. */
@@ -12,9 +12,12 @@ describe.each(GRAMMARS.flatMap((grammar) => (['object', 'arena'] as const).map((
 		using engine = await createEngine(lang, { nodeStorage });
 		const names = new Map(Object.entries(engine.kinds as unknown as Record<string, number>).map(([name, kind]) => [kind, name]));
 		const builders = engine.build as unknown as Record<string, Builder | undefined>;
+		using parser = treeParser(await loadLanguageForGrammar(grammar));
 		const changed = new Map<string, string>();
 		let lists = 0;
 		for (const entry of loadCorpusEntries(grammar)) {
+			using tree = parser.parse(entry.source);
+			if (tree.root.hasError) continue;
 			const root = engine.parse(entry.source) as unknown as Root;
 			for (const node of [root, ...root.$query().$descendants]) {
 				const name = names.get(node.$type);

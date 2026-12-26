@@ -1,6 +1,8 @@
 export type * from './declaration.ts';
 
-/** Java's declarations: modifiers, permitted subtypes, array dimensions, enum constants' arguments and bodies, compact constructors, annotation interfaces, and the receiver's qualifier. */
-export interface JavaDeclarations {
+import type { ClassVisibility } from '../visibility/class-visibility/index.ts';
+
+/** Java's declarations: modifiers, permitted subtypes, attributes on variables, constants and modules, enum constants' arguments and bodies, compact constructors, annotation interfaces with their members' default values, and receivers with a qualifier. */
+export interface JavaDeclarations extends ClassVisibility {
 	readonly 'java-declarations': true;
 }

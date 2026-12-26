@@ -91,7 +91,7 @@ interface Given {
 }
 
 /** Slots a node has only beside another one, which its config names too: a node's type has the setter once it says that the other slot is filled. */
-const BESIDE_ANOTHER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = { python: ['ExecStatement.locals'], typescript: ['CatchClause.type'], go: ['ConstSpec.type'] };
+const BESIDE_ANOTHER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = { python: ['ExecStatement.locals'], typescript: ['CatchClause.type'] };
 
 /** Whether a side took a kind id as a number: a number and a kind id look the same at run time. */
 const readsAsNumber = (value: Node | number, texts: readonly string[]): boolean => typeof value === 'number' && texts.some((text) => text.includes(String(value)));

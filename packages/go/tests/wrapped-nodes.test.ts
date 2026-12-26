@@ -16,7 +16,7 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 	it('makes a statement of a name in a block, and no label', () => {
 		const block = build.block(build.identifier('a'));
 		expect(written(block)).toBe('{a}');
-		expect(structure(block)).toEqual(structure(build.block(build.statements(build.expressionStatement('a')))));
+		expect(structure(block)).toEqual(structure(build.block(build.statementList(build.expressionStatement('a')))));
 		expect(structure(build.block('a'))).toEqual(structure(block));
 	});
 

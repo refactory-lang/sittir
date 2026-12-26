@@ -2,7 +2,10 @@ import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../../../grammars.ts';
 import type { VocabularyAlias } from '../../../bindings/vocabulary.ts';
+import { textsClaimedAt, type ClaimedText } from './guarded-paths.ts';
 import { descendants, type NamespaceNode } from './namespaces.ts';
+
+type TextsOf = (node: Pick<NamespaceNode, 'path' | 'kinds' | 'targets'>) => readonly string[];
 
 export interface PortableSurfaceConfig {
 	readonly nodeType: string;
@@ -10,15 +13,15 @@ export interface PortableSurfaceConfig {
 	readonly aliases: readonly VocabularyAlias[];
 	readonly root: NamespaceNode;
 	readonly kindIdOf: (kind: string) => string;
-	readonly textsOf: (kinds: readonly string[]) => readonly string[];
+	readonly textsOf: TextsOf;
 	readonly modifierTypes: readonly (readonly [typeName: string, flags: readonly string[]])[];
 	readonly slotModifierTypes: readonly (readonly [typeName: string, slots: readonly (readonly [accessor: string, flags: readonly string[]])[]])[];
 }
 
-export function fixedTextsOf(fixedText: Iterable<readonly [kind: string, text: string]>, literals: Iterable<string>, kindIdOf: (kind: string) => string): (kinds: readonly string[]) => readonly string[] {
+export function fixedTextsOf(fixedText: Iterable<readonly [kind: string, text: string]>, literals: Iterable<string>, kindIdOf: (kind: string) => string, claimed: readonly ClaimedText[] = []): TextsOf {
 	const valued = new Set([...literals].map(kindIdOf));
 	const textById = new Map([...fixedText].flatMap(([kind, text]) => (valued.has(kindIdOf(kind)) ? [] : [[kindIdOf(kind), text] as const])));
-	return (kinds) => [...new Set(kinds.flatMap((kind) => textById.get(kindIdOf(kind)) ?? []))].sort();
+	return ({ path, kinds, targets }) => [...new Set([...kinds.flatMap((kind) => textById.get(kindIdOf(kind)) ?? []), ...textsClaimedAt(claimed, path, targets)])].sort();
 }
 
 export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindIdOf, textsOf, modifierTypes: flagTypes, slotModifierTypes: slotFlagTypes }: PortableSurfaceConfig): string {
@@ -41,7 +44,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindI
 		'}',
 		'',
 		'export interface PortableTexts {',
-		...nodes.map((n) => `\t${q(n.path)}: ${textsOf(n.kinds).map(q).join(' | ') || 'never'};`),
+		...nodes.map((n) => `\t${q(n.path)}: ${textsOf(n).map(q).join(' | ') || 'never'};`),
 		'}',
 		'',
 		'export interface PortableKindsAt {',

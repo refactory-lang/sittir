@@ -1,4 +1,4 @@
-import type { Vocabulary } from '../../bindings/vocabulary.ts';
+import type { Vocabulary, VocabularySlot } from '../../bindings/vocabulary.ts';
 
 export const EMPTY_VOCABULARY: Vocabulary = {
 	kinds: new Map(),
@@ -12,14 +12,15 @@ export const EMPTY_VOCABULARY: Vocabulary = {
 	composedAs: () => EMPTY_VOCABULARY
 };
 
-export const declaredVocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean>>>>): Vocabulary => {
+export const declaredVocabulary = (own: Readonly<Record<string, Readonly<Record<string, boolean | Partial<VocabularySlot>>>>>, texts: readonly string[] = []): Vocabulary => {
+	const slotOf = (declared: boolean | Partial<VocabularySlot>): VocabularySlot => ({ optional: true, modifier: declared === true, ...(typeof declared === 'boolean' ? {} : declared) });
 	const kinds = new Map(
-		Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([name, modifier]) => [name, { optional: true, modifier }])), parent: undefined, refines: undefined }])
+		Object.entries(own).map(([path, slots]) => [path, { name: path, own: new Map(Object.entries(slots).map(([name, declared]) => [name, slotOf(declared)])), parent: undefined, refines: undefined, ...(texts.includes(path) ? { text: true as const } : {}) }])
 	);
 	const built: Vocabulary = {
 		...EMPTY_VOCABULARY,
 		kinds,
-		modifiers: new Set(Object.values(own).flatMap((slots) => Object.entries(slots).flatMap(([name, modifier]) => (modifier ? [name] : [])))),
+		modifiers: new Set(Object.values(own).flatMap((slots) => Object.entries(slots).flatMap(([name, declared]) => (slotOf(declared).modifier ? [name] : [])))),
 		slots: (path) => kinds.get(path)?.own ?? new Map(),
 		composedAs: () => built
 	};

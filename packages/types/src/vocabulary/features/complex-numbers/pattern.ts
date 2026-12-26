@@ -7,11 +7,11 @@ export namespace Pattern {
 			export interface Arithmetic<G extends GrammarMap, K extends Under<'pattern.expression.binary.arithmetic'> = 'pattern.expression.binary.arithmetic'> extends SubKindOf<V.Pattern<G, K>> {
 				// claimed by p
 				readonly $path: K;
-				readonly imaginary:
+				readonly left:
 					Slot<
 					G,
 					K,
-					'imaginary',
+					'left',
 					| V.Literal.Number.Float.Any<G>
 					| V.Literal.Number.Integer<G>
 					| V.Literal.Number.Integer.Big<G>
@@ -23,11 +23,11 @@ export namespace Pattern {
 					| V.Literal.Number.Integer.Imaginary<G>
 					| V.Literal.Number.Integer.Octal<G>
 				>;
-				readonly real:
+				readonly right:
 					Slot<
 					G,
 					K,
-					'real',
+					'right',
 					| V.Literal.Number.Float.Any<G>
 					| V.Literal.Number.Integer<G>
 					| V.Literal.Number.Integer.Big<G>

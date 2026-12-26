@@ -74,3 +74,35 @@ describe("a path read from the variants of two supertypes, whose holders each ta
 		expect((await treeBuild(true)).defaultSubtypes).toEqual(['matcher_tree_round', 'transcriber_tree_round']);
 	});
 });
+
+describe('a path whose default variant takes fewer kinds in a slot than the variant beside it', () => {
+	const armsOf = async (round: string, square: string) => {
+		const raw = await evaluateTempGrammar(
+			{
+				extras: '/\\s/',
+				rules: ['source: ($) => repeat($.tree)', `tree: ($) => choice(seq('(', field('item', ${round}), ')'), seq('[', field('item', ${square}), ']'))`].join(', ')
+			},
+			"edits: { tree: { 0: variant('round', { default: true }), 1: variant('square') } }"
+		);
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw);
+		hydrateSlotRefs(nodeMap);
+		const claims = [`(tree) @${TREE}`, ...FORMS.map((form) => `(tree_${form} item: (_) @item)`)];
+		const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model: slotModelOf(buildNodeModel(nodeMap, generatedIdTables), raw), textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+		const { arms } = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map()).emit.table.paths[TREE]!;
+		const idOf = (kind: string): number => nodeMap.nodes.get(kind)!.kindId!;
+		const kindTests = (form: string) => arms.find((arm) => arm.kind === idOf(`tree_${form}`))!.when.filter((test) => 'kinds' in test);
+		return { first: arms[0]!.kind === idOf('tree_round'), round: kindTests('round'), square: kindTests('square'), word: idOf('word') };
+	};
+
+	it('picks the default where it takes what the slot is given, and leaves any other kind to the variant that takes it', async () => {
+		const { first, round, square, word } = await armsOf('$.word', 'choice($.word, $.tree)');
+		expect(first).toBe(true);
+		expect(round).toEqual([{ slot: 'item', kinds: [word] }]);
+		expect(square).toEqual([]);
+	});
+
+	it('tests no kind where the default takes every kind the other does', async () => {
+		const { round, square } = await armsOf('choice($.word, $.tree)', '$.word');
+		expect([round, square]).toEqual([[], []]);
+	});
+});

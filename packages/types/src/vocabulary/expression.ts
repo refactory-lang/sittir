@@ -30,8 +30,8 @@ export namespace Expression {
 	export interface Assignment<G extends GrammarMap, K extends Under<'expression.assignment'> = 'expression.assignment'> extends SubKindOf<V.Expression<G, K>> {
 		// claimed by prt
 		readonly $path: K;
-		readonly left: Slot<G, K, 'left', V.Pattern.AnyWithExpression<G> | string>;
-		readonly right: Slot<G, K, 'right', V.Expression.Any<G>>;
+		readonly left?: Slot<G, K, 'left', V.Pattern.AnyWithExpression<G> | string>;
+		readonly right?: Slot<G, K, 'right', V.Expression.Any<G>>;
 	}
 	export namespace Assignment {
 		export interface Compound<G extends GrammarMap, K extends Under<'expression.assignment.compound'> = 'expression.assignment.compound'> extends SubKindOf<V.Expression.Assignment<G, K>, 'left' | 'right'> {
@@ -179,7 +179,7 @@ export namespace Expression {
 	export interface Call<G extends GrammarMap, K extends Under<'expression.call'> = 'expression.call'> extends SubKindOf<V.Expression<G, K>> {
 		// claimed by prt
 		readonly $path: K;
-		readonly arguments?: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>> | Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
+		readonly arguments?: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>> | Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G> | gate.In<G, features.GoExpressions, V.Type.Any<G>>>[];
 		readonly callee?: Slot<G, K, 'callee', V.Expression.Any<G> | string>;
 	}
 	export namespace Call {
@@ -199,7 +199,10 @@ export namespace Expression {
 				G,
 				K,
 				'elements',
-				V.Expression.AnyWithSpread<G> | gate.In<G, features.Elisions, null> | gate.In<G, features.JavaExpressions, V.Attribute.Any<G>>
+				| V.Expression.AnyWithSpread<G>
+				| gate.In<G, features.Elisions, null>
+				| gate.In<G, features.GoExpressions, V.Element.Pair<G>>
+				| gate.In<G, features.JavaExpressions, V.Attribute.Any<G>>
 			>[];
 		}
 	}

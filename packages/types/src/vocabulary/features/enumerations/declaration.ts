@@ -1,12 +1,14 @@
 import type { GrammarMap, Slot } from '../../map.ts';
 import type { Flag, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
+import type * as gate from '../../utils.ts';
+import type * as features from '../index.ts';
 export namespace Declaration {
 	export namespace Type {
 		export interface Enum<G extends GrammarMap, K extends Under<'declaration.type.enum'> = 'declaration.type.enum'> extends SubKindOf<V.Declaration<G, K>> {
 			// claimed by rt
 			readonly $path: K;
-			readonly members: Slot<G, K, 'members', V.Declaration.Member.EnumMember.Any<G>>[];
+			readonly members: Slot<G, K, 'members', V.Declaration.Member.EnumMember.Any<G> | gate.In<G, features.JavaDeclarations, V.Declaration.Member.AnyWithStatement<G>>>[];
 			readonly const?: Flag;
 			// t only
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;

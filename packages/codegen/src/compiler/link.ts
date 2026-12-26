@@ -2075,11 +2075,18 @@ function liftTerminatedList(body: SeqRule<'link'> | ChoiceRule<'link'>, ctx: Lin
 	return { ...body, type: SEQ, members: [list] } as SeqRule<'link'>;
 }
 
+function liftListBesideLoneElements(body: ChoiceRule<'link'>, ctx: LinkCtx): Rule<'link'> | null {
+	if (separatedListBodyInfo(body, ctx.sourceSymbols) === null) return null;
+	const { members, ...own } = body;
+	const { list } = separatedListAt(members.find((arm) => arm.type === SEQ) as SeqRule<'link'>, 0, ctx)!;
+	return absorbDroppedIds({ ...own, ...list } as Rule<'link'>, ...members);
+}
+
 function separatedListAt(seq: SeqRule<'link'>, start: number, ctx: LinkCtx): { list: Rule<'link'>; end: number; whole: boolean } | null {
 	for (let end = seq.members.length; end >= start + 2; end--) {
 		const info = separatedListBodyInfo({ type: SEQ, members: seq.members.slice(start, end) } as SeqRule<'link'>, ctx.sourceSymbols);
 		if (info === null || info.form === 'terminated' || info.repeat === undefined) continue;
-		const separator = { value: info.separatorRule, trailing: info.trailing, leading: info.leading, ...(info.finalKinds === undefined ? {} : { finalKinds: info.finalKinds }) };
+		const separator = { value: info.separatorRule, trailing: info.trailing, leading: info.leading, ...(info.finalKinds === undefined ? {} : { finalKinds: info.finalKinds }), ...(info.lastElementNoTrailingKinds === undefined ? {} : { lastElementNoTrailingKinds: info.lastElementNoTrailingKinds }) };
 		const element = liftSeparators(info.final ?? info.element, ctx);
 		const content = info.outerElement === undefined ? element : absorbAlignedIds(element, liftSeparators(info.outerElement, ctx));
 		const whole = info.form === 'head' && start === 0 && end === seq.members.length;
@@ -2123,7 +2130,7 @@ export function liftSeparators(rule: Rule<'link'>, ctx: LinkCtx): Rule<'link'> {
 		case SEQ:
 			return liftTerminatedList(rule, ctx) ?? liftSeq(rule, ctx);
 		case CHOICE:
-			return liftTerminatedList(rule, ctx) ?? { ...rule, members: rule.members.map((m) => liftSeparators(m, ctx)) };
+			return liftTerminatedList(rule, ctx) ?? liftListBesideLoneElements(rule, ctx) ?? { ...rule, members: rule.members.map((m) => liftSeparators(m, ctx)) };
 		case REPEAT:
 		case REPEAT1: {
 			const content = liftSeparators(rule.content, ctx);

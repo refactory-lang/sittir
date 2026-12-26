@@ -7,7 +7,7 @@
  */
 
 import go from '../src/index.ts';
-import type { FieldDeclarationArm, Identifier, PointerType, SliceType as SliceTypeNode } from '../src/types.ts';
+import type { FieldDeclarationEmbedded, Identifier, PointerType, SliceType as SliceTypeNode } from '../src/types.ts';
 import { createEngine } from '@sittir/common';
 
 const engine = await createEngine(go);
@@ -15,58 +15,58 @@ const strict = await createEngine(go, { api: 'strict' });
 
 export function anEmbeddedFieldTakesAPointerToATypeName(): void {
 	const ir = engine.build;
-	ir.fieldDeclarationArm(ir.pointerType(ir.identifier('T')));
-	ir.fieldDeclarationArm(ir.pointerType(ir.qualifiedType({ package: 'p', name: 'T' })));
+	ir.fieldDeclaration.embedded({ type: ir.pointerType(ir.identifier('T')) });
+	ir.fieldDeclaration.embedded({ type: ir.pointerType(ir.qualifiedType({ qualifier: 'p', name: 'T' })) });
 	// @ts-expect-error a pointer to a slice is no embedded field
-	ir.fieldDeclarationArm(ir.pointerType(ir.sliceType(ir.identifier('int'))));
+	ir.fieldDeclaration.embedded({ type: ir.pointerType(ir.sliceType(ir.identifier('int'))) });
 	ir.pointerType(ir.sliceType(ir.identifier('int')));
 }
 
 export function aConfigForAnEmbeddedPointerPointsAtATypeName(): void {
-	const { fieldDeclaration, fieldDeclarationArm, identifier, sliceType, parameterDeclaration } = engine.build;
+	const { fieldDeclaration, identifier, sliceType, parameterDeclaration } = engine.build;
 	const { PointerType: $type, SliceType, QualifiedType } = engine.kinds;
-	fieldDeclaration({ fieldDeclarationArm: { $type, type: 'T' } });
-	fieldDeclaration({ fieldDeclarationArm: { $type, type: identifier('T') } });
-	fieldDeclaration({ fieldDeclarationArm: { $type, type: { $type: QualifiedType, package: 'p', name: 'T' } } });
+	fieldDeclaration.embedded({ type: { $type, type: 'T' } });
+	fieldDeclaration.embedded({ type: { $type, type: identifier('T') } });
+	fieldDeclaration.embedded({ type: { $type, type: { $type: QualifiedType, qualifier: 'p', name: 'T' } } });
 	// @ts-expect-error a pointer to a slice is no embedded field
-	fieldDeclaration({ fieldDeclarationArm: { $type, type: { $type: SliceType, element: 'T' } } });
+	fieldDeclaration.embedded({ type: { $type, type: { $type: SliceType, element: 'T' } } });
 	// @ts-expect-error a pointer to a slice is no embedded field
-	fieldDeclaration({ fieldDeclarationArm: { $type, type: sliceType(identifier('T')) } });
-	fieldDeclarationArm({ $type, type: 'T' });
+	fieldDeclaration.embedded({ type: { $type, type: sliceType(identifier('T')) } });
+	fieldDeclaration.embedded({ type: { $type, type: 'T' } });
 	// @ts-expect-error a pointer to a slice is no embedded field
-	fieldDeclarationArm({ $type, type: { $type: SliceType, element: 'T' } });
+	fieldDeclaration.embedded({ type: { $type, type: { $type: SliceType, element: 'T' } } });
 	parameterDeclaration({ names: ['a'], type: { $type, type: { $type: SliceType, element: 'T' } } });
 }
 
 export function aReadEmbeddedFieldBuildsBackInPlace(): void {
-	const [arm] = [...engine.parse('package p\n\ntype S struct {\n\t*T\n}\n').$query().$descendants.ofType(engine.kinds.FieldDeclarationArm)];
-	engine.build.fieldDeclarationArm(arm!.type());
+	const [arm] = [...engine.parse('package p\n\ntype S struct {\n\t*T\n}\n').$query().$descendants.ofType(engine.kinds.FieldDeclarationEmbedded)];
+	engine.build.fieldDeclaration.embedded({ type: arm!.type() });
 }
 
 type HeldPointer<T> = Extract<T, { readonly $type: PointerType['$type'] }>;
 
 export function aSetterOnAnEmbeddedPointerKeepsWhatItIsGiven(
-	built: HeldPointer<ReturnType<FieldDeclarationArm.Bound['type']>>,
-	parsed: HeldPointer<ReturnType<FieldDeclarationArm.Parsed['type']>>
+	built: HeldPointer<ReturnType<FieldDeclarationEmbedded.Bound['type']>>,
+	parsed: HeldPointer<ReturnType<FieldDeclarationEmbedded.Parsed['type']>>
 ): void {
 	const ir = engine.build;
 	const name = ir.identifier('U');
 	const slice = ir.sliceType(ir.identifier('int'));
 	const free = ir.pointerType(slice);
-	ir.fieldDeclarationArm(built.$with.type(name));
-	ir.fieldDeclarationArm(parsed.$with.type(name));
-	ir.fieldDeclarationArm(free.$with.type(name));
-	ir.fieldDeclarationArm(built.$with.type(slice).$with.type(name));
-	ir.fieldDeclarationArm(parsed.$with.type(slice).$with.type(name));
+	ir.fieldDeclaration.embedded({ type: built.$with.type(name) });
+	ir.fieldDeclaration.embedded({ type: parsed.$with.type(name) });
+	ir.fieldDeclaration.embedded({ type: free.$with.type(name) });
+	ir.fieldDeclaration.embedded({ type: built.$with.type(slice).$with.type(name) });
+	ir.fieldDeclaration.embedded({ type: parsed.$with.type(slice).$with.type(name) });
 	ir.sliceType(built.$with.type(slice));
 	// @ts-expect-error a built embedded pointer, set to a slice
-	ir.fieldDeclarationArm(built.$with.type(slice));
+	ir.fieldDeclaration.embedded({ type: built.$with.type(slice) });
 	// @ts-expect-error a parsed embedded pointer, set to a slice
-	ir.fieldDeclarationArm(parsed.$with.type(slice));
+	ir.fieldDeclaration.embedded({ type: parsed.$with.type(slice) });
 	// @ts-expect-error a pointer of its own, set to a slice
-	ir.fieldDeclarationArm(free.$with.type(slice));
+	ir.fieldDeclaration.embedded({ type: free.$with.type(slice) });
 	// @ts-expect-error the last set counts
-	ir.fieldDeclarationArm(built.$with.type(name).$with.type(slice));
+	ir.fieldDeclaration.embedded({ type: built.$with.type(name).$with.type(slice) });
 	// @ts-expect-error a string is no type
 	built.$with.type('x');
 	const wide: PointerType.Bound[] = [built, free, free.$with.type(name)];
@@ -81,13 +81,13 @@ export function aPointerGivenAsAConfigReadsAsTheNodeItBuilds(): void {
 	const { PointerType: $type, SliceType } = engine.kinds;
 	const own = ir.pointerType({ $type, type: 'T' });
 	expectTrue<Equals<ReturnType<typeof own.type>, Identifier.Bound>>();
-	ir.fieldDeclarationArm(own);
+	ir.fieldDeclaration.embedded({ type: own });
 	const deep = ir.pointerType({ type: { $type, type: { $type, type: 'T' } } });
 	expectTrue<Equals<ReturnType<ReturnType<ReturnType<typeof deep.type>['type']>['type']>, Identifier.Bound>>();
 	const slice = ir.pointerType({ $type: SliceType, element: 'T' });
 	expectTrue<Equals<ReturnType<typeof slice.type>, SliceTypeNode.Bound>>();
 	// @ts-expect-error a pointer to a slice is no embedded field
-	ir.fieldDeclarationArm(slice);
+	ir.fieldDeclaration.embedded({ type: slice });
 	const wide: PointerType.Bound[] = [own, deep, slice];
 	void wide;
 }
@@ -108,7 +108,7 @@ export function anyInputABuilderTakesBuildsItsKind(input: PointerType.Loose, str
 }
 
 export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
-	engine.build.fieldDeclarationArm(engine.build.pointerType({ type: unchecked }));
-	engine.build.fieldDeclarationArm(engine.build.pointerType(unchecked));
-	strict.build.fieldDeclarationArm(strict.build.pointerType(unchecked));
+	engine.build.fieldDeclaration.embedded({ type: engine.build.pointerType({ type: unchecked }) });
+	engine.build.fieldDeclaration.embedded({ type: engine.build.pointerType(unchecked) });
+	strict.build.fieldDeclaration.embedded({ type: strict.build.pointerType(unchecked) });
 }

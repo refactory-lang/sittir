@@ -28,6 +28,7 @@ export interface PortableSlotStep {
 	readonly kinds?: readonly number[];
 	readonly empty?: string;
 	readonly anchor?: StepAnchor;
+	readonly order?: number;
 }
 
 export interface PortableContainer {
@@ -57,6 +58,7 @@ export interface PortableSeat {
 	readonly within?: readonly PortableContainer[];
 	readonly many?: true;
 	readonly final?: true;
+	readonly presence?: true;
 	readonly contents?: Readonly<Record<number, string>>;
 }
 
@@ -67,6 +69,7 @@ export interface PortableSlotRoute {
 	readonly minimum?: 1 | 2;
 	readonly emptyContainer?: true;
 	readonly list?: boolean;
+	readonly readsAsList?: true;
 	readonly seats: readonly PortableSeat[];
 	readonly requires?: readonly (readonly string[])[];
 	readonly reads?: readonly number[];
@@ -144,6 +147,16 @@ export interface PortableReadTexts {
 	readonly others: readonly (readonly PortableSlotText[])[];
 }
 
+export const leftOutWhenEmpty = ({ emptyContainer, steps }: Pick<PortableSlotRoute, 'emptyContainer' | 'steps'>): number | undefined => {
+	const at = steps.slice(0, -1).findLastIndex((step) => step.optional === true);
+	return emptyContainer === true && steps.slice(0, Math.max(at, 0)).some((step) => step.optional === true) ? at : undefined;
+};
+
+export interface PortableUnreadTokens {
+	readonly steps: readonly PortableSlotStep[];
+	readonly kinds: readonly number[];
+}
+
 export interface PortableBuildArm {
 	readonly kind: number;
 	readonly builder?: string;
@@ -152,16 +165,19 @@ export interface PortableBuildArm {
 	readonly valueless?: true;
 	readonly scalar?: 'integer' | 'float' | 'bigint';
 	readonly numeric?: readonly string[] | PortableDecimalParts;
+	readonly exact?: true;
 	readonly carriesNode?: true;
 	readonly scientific?: true;
 	readonly numberTaken?: true;
 	readonly digits?: { readonly base: 2 | 8 | 10 | 16; readonly affix: string };
 	readonly literal?: { readonly value?: boolean | number };
+	readonly text?: string;
 	readonly fixedText?: string;
 	readonly when: readonly PortablePickTest[];
 	readonly holders?: readonly (readonly [holder: number, key: string])[];
 	readonly slots: readonly PortableSlotRoute[];
 	readonly readOnly?: readonly PortableSlotRoute[];
+	readonly unreadTokens?: readonly PortableUnreadTokens[];
 	readonly owners?: readonly (readonly number[])[];
 	readonly presets: readonly PortablePreset[];
 	readonly modifiers: Readonly<Record<string, PortableModifierStep>>;
@@ -208,6 +224,22 @@ export interface PortableHeldSlot {
 	readonly many?: true;
 }
 
+export interface FoldedKinds {
+	readonly membersOf: (kind: number) => readonly number[];
+	readonly displaysOf: (kinds: readonly number[]) => readonly number[];
+	readonly isAmong: (kind: number, kinds: readonly number[]) => boolean;
+}
+
+export function foldedKindsOf(folds: PortableBuildTable['folds'] = {}): FoldedKinds {
+	const membersOf = (kind: number): readonly number[] => [kind, ...(folds[kind] ?? [])];
+	const displayOf = new Map(Object.keys(folds).flatMap((kind) => folds[Number(kind)]!.map((member) => [member, Number(kind)] as const)));
+	return {
+		membersOf,
+		displaysOf: (kinds) => [...new Set(kinds.map((kind) => displayOf.get(kind) ?? kind))],
+		isAmong: (kind, kinds) => membersOf(kind).some((member) => kinds.includes(member))
+	};
+}
+
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
 	readonly options?: Readonly<Record<string, readonly string[]>>;
@@ -216,6 +248,7 @@ export interface PortableBuildTable {
 	readonly values?: Readonly<Record<string, PortableValueBuild>>;
 	readonly tokens?: Readonly<Record<number, readonly string[]>>;
 	readonly delimiters?: Readonly<Record<number, PortableDelimiterToken>>;
+	readonly admitsOnlyWhitespace?: readonly number[];
 	readonly features?: readonly string[];
 	readonly folds?: Readonly<Record<number, readonly number[]>>;
 	readonly slots?: Readonly<Record<number, Readonly<Record<string, PortableHeldSlot>>>>;
@@ -246,6 +279,10 @@ export const builtModifiers = (arm: PortableBuildArm): readonly string[] => [
 	...Object.keys(arm.modifiers),
 	...arm.when.flatMap((test) => ('modifier' in test ? [test.modifier] : [])),
 	...(arm.facts ?? []).flatMap((fact) => fact.modifier ?? [])
+];
+
+export const writtenModifiers = (arm: PortableBuildArm): readonly string[] => [
+	...new Set(builtModifiers({ ...arm, when: arm.when.filter((test) => !('modifier' in test) || test.set) }))
 ];
 
 export const readableModifiers = (arm: PortableBuildArm): readonly string[] => builtModifiers(arm).filter((flag) => arm.modifiers[flag]?.carriesNode !== true);

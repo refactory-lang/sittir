@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { SubKindOf, Under } from '../../utils.ts';
+import type { RefinedBy, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
@@ -12,7 +12,7 @@ export namespace Declaration {
 		readonly names?: Slot<G, K, 'names', V.Identifier.Any<G>>[];
 	}
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
-		readonly names?: Slot<G, K, 'names', V.Identifier.Any<G>>[];
+		readonly names?: Slot<G, K, 'names', V.Identifier.Any<G> | V.Literal.Null<G> | V.Literal.Boolean.Any<G>>[];
 		readonly values?: Slot<G, K, 'values', V.Expression.Any<G>>[];
 	}
 	export interface Constant<G extends GrammarMap, K extends Under<'declaration.constant'> = 'declaration.constant'> {
@@ -35,13 +35,21 @@ export namespace Declaration {
 			readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
 			readonly value: Slot<G, K, 'value', V.Type.Any<G>>;
 		}
+		export namespace Definition {
+			export interface Private<G extends GrammarMap, K extends Under<'declaration.type.definition.private'> = 'declaration.type.definition.private'> extends RefinedBy<V.Declaration.Type.Definition<G, K>, V.Modifier.Visibility.Private<G>> {
+				readonly $path: K;
+			}
+			export interface Public<G extends GrammarMap, K extends Under<'declaration.type.definition.public'> = 'declaration.type.definition.public'> extends RefinedBy<V.Declaration.Type.Definition<G, K>, V.Modifier.Visibility.Public<G>> {
+				readonly $path: K;
+			}
+		}
 		export interface List<G extends GrammarMap, K extends Under<'declaration.type.list'> = 'declaration.type.list'> extends SubKindOf<V.Declaration<G, K>> {
 			readonly $path: K;
 			readonly declarators: Slot<
 				G,
 				K,
 				'declarators',
-				V.Declaration.Type.Definition<G> | V.Declaration.Type.TypeAlias<G> | V.Declaration.Type.Struct<G> | V.Declaration.Type.Interface<G>
+				V.Declaration.Type.Definition.Any<G> | V.Declaration.Type.TypeAlias.Any<G> | V.Declaration.Type.Struct.Any<G> | V.Declaration.Type.Interface.Any<G>
 			>[];
 		}
 	}

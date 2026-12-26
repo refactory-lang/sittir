@@ -252,9 +252,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	});
 
 	it.each([
-		['arguments no slot reads', 'go', 'package a\nvar c = g(1, y)\n', 'call_expression', 'g(1, y)', 'arguments'],
-		['two results where the slot takes one', 'go', 'package a\nfunc f() (int, error) {}\n', 'function_declaration', 'func f() (int, error) {}', 'returnType'],
-		['two targets where the slot takes one', 'go', 'package a\nfunc f() { a, b = b, a }\n', 'assignment_statement', 'a, b = b, a', 'left'],
 		['a receiver among parameters that take none', 'rust', 'type F = fn(self: X);\n', 'function_type_pointer', 'fn(self: X)', 'elements'],
 		['a label on the body a path passes', 'rust', "fn f() 'a: {}\n", 'function_item', "fn f() 'a: {}", 'label'],
 		['a receiver a lambda has no slot for', 'typescript', 'const f = (this: X) => 1;\n', 'arrow_function', '(this: X) => 1', 'elements']
@@ -268,8 +265,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 			expect(carries).toEqual([]);
 			return read;
 		};
-		expect(await clean('go', 'package a\nfunc f() (error) {}\n', 'function_declaration')).toMatchObject({ returnType: { $path: 'declaration.parameter', type: 'error' } });
-		expect(await clean('go', 'package a\nfunc f() { a = b }\n', 'assignment_statement')).toEqual({ $path: 'expression.assignment', left: 'a', operator: '=', right: 'b' });
+		expect(await clean('go', 'package a\nfunc f() (error) {}\n', 'function_declaration')).toMatchObject({ results: [{ $path: 'declaration.parameter', type: 'error' }] });
+		expect(await clean('go', 'package a\nfunc f() { a = b }\n', 'assignment_statement_plain')).toEqual({ $path: 'expression.assignment', targets: ['a'], values: ['b'] });
 		expect(await clean('go', 'package a\ntype A = Foo[Bar[T]]\n', 'generic_type')).toEqual({ $path: 'type.expression.instantiation', type: 'Foo', typeArguments: [{ $path: 'type.expression.instantiation', type: 'Bar', typeArguments: ['T'] }] });
 		expect(await clean('rust', 'fn f() { h(#[a] x); }\n', 'call_expression')).toMatchObject({ $path: 'expression.call', arguments: [{ $path: 'argument', attributes: [{ $path: 'attribute', path: 'a' }], value: 'x' }] });
 		expect(await clean('python', 'a[1, 2]\n', 'subscript')).toMatchObject({ $path: 'expression.subscript', index: { $path: 'expression.collection.tuple.bare' } });
