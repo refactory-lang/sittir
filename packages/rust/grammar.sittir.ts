@@ -413,6 +413,15 @@ const STATIC_SAFETY_WITNESSES = [
 	{ text: 'unsafe extern "C" { unsafe static X: i32; }\n', form: ['unsafe', 'static', { symbol: 'identifier' }, ':', { symbol: '_type' }, ';'], kind: 'static_item' }
 ] as const;
 
+const CLOSURE_TRAILING_COMMA_WITNESSES = [
+	{ text: 'fn f() { let _ = |a: u8, b: u8,| a; }\n', form: ['|', { symbol: 'parameter' }, ',', { symbol: 'parameter' }, ',', '|'], kind: 'closure_parameters' },
+	{ text: 'fn f() { let g = |a,| a; g(1); }\n', form: ['|', { symbol: 'identifier' }, ',', '|'], kind: 'closure_parameters' }
+] as const;
+
+const CLOSURE_BODY_BAR_MISREAD = [
+	{ text: 'fn f(b: u8) { let _ = |a: u8, | b | 0; }\n', form: [{ symbol: 'identifier' }, '|', { symbol: 'integer_literal' }], kind: 'binary_expression', read: 'or_pattern' }
+] as const;
+
 const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
 
 const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
@@ -485,6 +494,8 @@ export default grammar(enrich(base), wire({
 		// One element is a parenthesized pattern, and a comma after it makes a
 		// tuple.
 		tuple_pattern_elements: { 'item:/delimiter': preference('Delimiter.None') },
+		// rustfmt breaks a closure's parameters without a comma after the last.
+		closure_parameters_elements: { 'item:/delimiter': preference('Delimiter.None') },
 		// rustc refuses a comma after a struct literal's base and after a struct
 		// pattern's rest, which are the last element of these lists.
 		field_initializer_list_elements: { 'item:/delimiter': preference('Delimiter.None') },
@@ -701,15 +712,6 @@ export default grammar(enrich(base), wire({
 			1: field('initializers')
 		},
 
-		// A closure's untyped parameter is a pattern, which says nothing of its
-		// role; the alias names it as a parameter where it stands, at both of
-		// the list's occurrences of it. It comes before the field, since a
-		// kind-match passes over a symbol already inside a named field. The
-		// typed arm, `parameter`, is a parameter kind already.
-		closure_parameters: [
-			{ '(_pattern)': alias('closure_parameter') },
-			{ 1: field('parameters') }
-		],
 		struct_pattern: {
 			2: field('fields')
 		},
@@ -1297,6 +1299,21 @@ export default grammar(enrich(base), wire({
 				'where',
 				'while'
 			)
+		),
+
+		// A closure's untyped parameter is a pattern, which says nothing of its
+		// role; the alias names it as a parameter where it stands. The typed
+		// arm, `parameter`, is a parameter kind already.
+		_closure_parameters_elements: vocabulary(($) => {
+			const item = field('item', choice(alias($._pattern_no_top_alt, $.closure_parameter), $.parameter));
+			return seq(item, repeat(seq(',', item)), optional(','));
+		}),
+		closure_parameters: reauthored(
+			[
+				['rejects-valid-syntax', CLOSURE_TRAILING_COMMA_WITNESSES],
+				['misreads-valid-syntax', CLOSURE_BODY_BAR_MISREAD]
+			],
+			($) => seq('|', optional(field('parameters', alias($._closure_parameters_elements, $.closure_parameters_elements))), '|')
 		),
 
 		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),

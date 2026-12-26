@@ -276,7 +276,7 @@ function wrapMacroRule$with(node: Held, setter: string, args: readonly unknown[]
 							optional: false,
 							make: (...items: never[]) =>
 								(RAW.buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place77)
+									...RAW.placeEach(items, RAW.place78)
 								),
 							arrays: true
 						},
@@ -305,7 +305,7 @@ function wrapMacroRule$with(node: Held, setter: string, args: readonly unknown[]
 							optional: false,
 							make: (...items: never[]) =>
 								(RAW.buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place77)
+									...RAW.placeEach(items, RAW.place78)
 								),
 							arrays: true
 						},
@@ -1011,7 +1011,7 @@ function wrapUnionItem$with(node: Held, setter: string, args: readonly unknown[]
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -1247,7 +1247,7 @@ function wrapEnumItem$with(node: Held, setter: string, args: readonly unknown[])
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -1327,7 +1327,7 @@ function wrapEnumItem$with(node: Held, setter: string, args: readonly unknown[])
 									element: {
 										keys: ['attributeItems', 'enumVariant'],
 										make: RAW.buildAttributedEnumVariant,
-										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place66 }
+										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place67 }
 									},
 									inner: TSKindId.EnumVariantListElements
 								},
@@ -1479,7 +1479,7 @@ function wrapEnumVariantList$with(node: Held, setter: string, args: readonly unk
 									element: {
 										keys: ['attributeItems', 'enumVariant'],
 										make: RAW.buildAttributedEnumVariant,
-										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place66 }
+										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place67 }
 									}
 								},
 								(v: NonNullable<T.EnumVariantList['_elements']>) =>
@@ -2486,7 +2486,7 @@ function wrapTypeItem$with(node: Held, setter: string, args: readonly unknown[])
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -2745,7 +2745,7 @@ function wrapFunctionItem$with(node: Held, setter: string, args: readonly unknow
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -2796,7 +2796,7 @@ function wrapFunctionItem$with(node: Held, setter: string, args: readonly unknow
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: RAW.buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: RAW.place27
@@ -3081,7 +3081,7 @@ function wrapFunctionSignatureItem$with(node: Held, setter: string, args: readon
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -3132,7 +3132,7 @@ function wrapFunctionSignatureItem$with(node: Held, setter: string, args: readon
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: RAW.buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: RAW.place27
@@ -3442,7 +3442,7 @@ function wrapImplItem$with(node: Held, setter: string, args: readonly unknown[])
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -3683,7 +3683,7 @@ function wrapTraitItem$with(node: Held, setter: string, args: readonly unknown[]
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -3917,7 +3917,7 @@ function wrapAssociatedType$with(node: Held, setter: string, args: readonly unkn
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4144,7 +4144,7 @@ function wrapHigherRankedTraitBound$with(node: Held, setter: string, args: reado
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4344,7 +4344,7 @@ function wrapTypeParameters$with(node: Held, setter: string, args: readonly unkn
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									}
 								},
 								(v: NonNullable<T.TypeParameters['_elements']>) =>
@@ -5245,7 +5245,7 @@ function wrapParameters$with(node: Held, setter: string, args: readonly unknown[
 							element: {
 								keys: ['attributeItem', 'content'],
 								make: RAW.buildAttributedParameter,
-								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 							},
 							arrays: true,
 							alone: [TSKindId.ParametersElements]
@@ -5891,7 +5891,7 @@ function wrapGenericFunction$with(node: Held, setter: string, args: readonly unk
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: RAW.buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -6001,7 +6001,7 @@ function wrapGenericType$with(node: Held, setter: string, args: readonly unknown
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: RAW.buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -6114,7 +6114,7 @@ function wrapGenericTypeWithTurbofish$with(node: Held, setter: string, args: rea
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: RAW.buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -6469,7 +6469,7 @@ function wrapTypeArguments$with(node: Held, setter: string, args: readonly unkno
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: RAW.buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place69 }
 									}
 								},
 								(v: NonNullable<T.TypeArguments['_elements']>) =>
@@ -6576,7 +6576,7 @@ function wrapTypeBinding$with(node: Held, setter: string, args: readonly unknown
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: RAW.buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -6926,7 +6926,7 @@ function wrapMacroInvocation$with(node: Held, setter: string, args: readonly unk
 							optional: false,
 							make: (...items: never[]) =>
 								(RAW.buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place63)
+									...RAW.placeEach(items, RAW.place64)
 								),
 							arrays: true
 						},
@@ -9153,13 +9153,49 @@ function wrapConstBlock$with(node: Held, setter: string, args: readonly unknown[
 	throw new Error(`const_block has no $with.${setter}`);
 }
 
+function wrapClosureParameters$listRead(this: { readonly parameters: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.parameters(), 'items'), undefined);
+}
 export function wrapClosureParameters(data: T.ClosureParameters, tree: TreeHandle): T.ClosureParameters.Parsed {
 	const handle = currentHandle();
+	const listView = ownerView(data._parameters, '_item', (list) =>
+		isCoordinate(list) ? readNode(tree, list) : hydrate(list, tree)
+	);
 	const node = {
 		...data,
 		$type: TSKindId.ClosureParameters as const,
 		$with: undefined as unknown as object,
 		parameters: O.objectClosureParameters$parameters,
+		length: listView.length,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: listOption(listView.list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -9168,6 +9204,8 @@ export function wrapClosureParameters(data: T.ClosureParameters, tree: TreeHandl
 		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
 		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
 		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
@@ -9178,6 +9216,10 @@ export function wrapClosureParameters(data: T.ClosureParameters, tree: TreeHandl
 	};
 	node.$with = { parameters: O.objectClosureParameters$with$parameters, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
+	holdReadItems(
+		node,
+		ownerRead(listView, (value) => hydrate(value, tree), undefined, wrapClosureParameters$listRead)
+	);
 	return node as unknown as T.ClosureParameters.Parsed;
 }
 function wrapClosureParameters$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -9186,24 +9228,59 @@ function wrapClosureParameters$with(node: Held, setter: string, args: readonly u
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'parameters':
-			return applySetter(args, (...v: NonNullable<T.ClosureParameters['_parameters']>[number][]) =>
-				rebuilt(node, handle, () =>
-					wrapClosureParameters(
-						{
-							...$edited(data),
-							_parameters: admitSlot(
-								handle,
-								TSKindId.ClosureParameters,
-								'parameters',
-								RAW.placeEach(restItems(v), RAW.place47)
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'items',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'parameters',
+									kind: TSKindId.ClosureParametersElements as const,
+									items: 'items',
+									optional: true,
+									make: (...items: never[]) =>
+										(RAW.buildClosureParametersElements as unknown as (...items: never[]) => never)(
+											...RAW.placeEach(items, RAW.place61)
+										)
+								},
+								(v: NonNullable<T.ClosureParameters['_parameters']>) =>
+									wrapClosureParameters(
+										{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.ClosureParameters, 'parameters', v) },
+										tree
+									)
 							)
-						},
-						tree
-					)
-				)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (RAW.buildClosureParametersElements as unknown as (...items: never[]) => never)(
+									...(RAW.placeEach(v, RAW.place61) as never[])
+								))(args)
+				],
+				[TSKindId.ClosureParametersElements],
+				[TSKindId.ClosureParametersElements]
 			);
 	}
 	throw new Error(`closure_parameters has no $with.${setter}`);
+}
+
+function wrapClosureParameters$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.ClosureParametersElements | undefined>(this, '_parameters', tree);
 }
 
 export function wrapLabel(data: T.Label, tree: TreeHandle): T.Label.Parsed {
@@ -9844,7 +9921,7 @@ function wrapGenericPattern$with(node: Held, setter: string, args: readonly unkn
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: RAW.buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -11137,7 +11214,7 @@ function wrapEnumVariantListElements$with(node: Held, setter: string, args: read
 							slot: 'items',
 							keys: ['attributeItems', 'enumVariant'],
 							make: RAW.buildAttributedEnumVariant,
-							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place66 }
+							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: RAW.place67 }
 						},
 						(...v: NonEmptyArray<NonNullable<T.EnumVariantListElements['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
@@ -11676,7 +11753,7 @@ function wrapTypeParametersElements$with(node: Held, setter: string, args: reado
 							slot: 'items',
 							keys: ['attributeItems', 'content'],
 							make: RAW.buildAttributedTypeParameter,
-							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 						},
 						(...v: NonEmptyArray<NonNullable<T.TypeParametersElements['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
@@ -11925,7 +12002,7 @@ function wrapParametersElements$with(node: Held, setter: string, args: readonly 
 							slot: 'items',
 							keys: ['attributeItem', 'content'],
 							make: RAW.buildAttributedParameter,
-							wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+							wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 						},
 						(...v: NonEmptyArray<NonNullable<T.ParametersElements['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
@@ -12178,7 +12255,7 @@ function wrapTypeArgumentsElements$with(node: Held, setter: string, args: readon
 							slot: 'items',
 							keys: ['content', 'traitBounds'],
 							make: RAW.buildTypeArgument,
-							wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place68 }
+							wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: RAW.place69 }
 						},
 						(...v: NonEmptyArray<NonNullable<T.TypeArgumentsElements['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
@@ -13221,6 +13298,130 @@ function wrapSliceType$with(node: Held, setter: string, args: readonly unknown[]
 			);
 	}
 	throw new Error(`slice_type has no $with.${setter}`);
+}
+
+function wrapClosureParametersElements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+export function wrapClosureParametersElements(
+	data: T.ClosureParametersElements,
+	tree: TreeHandle
+): T.ClosureParametersElements.Parsed {
+	const handle = currentHandle();
+	const listedLength = storedElements(data._item).length;
+	const node = {
+		...data,
+		$type: TSKindId.ClosureParametersElements as const,
+		$with: undefined as unknown as object,
+		items: O.objectClosureParametersElements$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapClosureParametersElements$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: O.objectClosureParametersElements$with$items,
+		delimiter: O.objectClosureParametersElements$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapClosureParametersElements$listRead);
+	return node as unknown as T.ClosureParametersElements.Parsed;
+}
+function wrapClosureParametersElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ClosureParametersElements;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'items':
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ClosureParametersElements['_item']>[number]>) =>
+				rebuilt(node, handle, () =>
+					typeof v[0] === 'object' &&
+					v[0] !== null &&
+					!Array.isArray(v[0]) &&
+					!('$type' in (v[0] as object)) &&
+					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+						? withOptions(
+								wrapClosureParametersElements(
+									{
+										...$edited(data),
+										_item: admitSlot(
+											handle,
+											TSKindId.ClosureParametersElements,
+											'items',
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place61)
+										)
+									},
+									tree
+								),
+								v[0] as object
+							)
+						: wrapClosureParametersElements(
+								{
+									...$edited(data),
+									_item: admitSlot(
+										handle,
+										TSKindId.ClosureParametersElements,
+										'items',
+										RAW.placeEach(restItems(v), RAW.place61)
+									)
+								},
+								tree
+							)
+				)
+			);
+		case 'delimiter':
+			return applySetter(
+				args,
+				(
+					v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }['delimiter']>
+				) => rebuilt(node, handle, () => wrapClosureParametersElements({ ...$edited(data), _delimiter: v }, tree))
+			);
+	}
+	throw new Error(`closure_parameters_elements has no $with.${setter}`);
 }
 
 export function wrapAttributedElement(data: T.AttributedElement, tree: TreeHandle): T.AttributedElement.Parsed {
@@ -14372,7 +14573,7 @@ function wrapAttributeInput$with(node: Held, setter: string, args: readonly unkn
 							empty: () => RAW.buildDelimTokenTreeParen(),
 							make: (...items: never[]) =>
 								(RAW.buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place63)
+									...RAW.placeEach(items, RAW.place64)
 								),
 							arrays: true
 						},
@@ -14500,8 +14701,9 @@ function wrapClosureExpressionBlock$with(node: Held, setter: string, args: reado
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildClosureParameters as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place47)
-										)
+											...RAW.placeEach(items, RAW.place61)
+										),
+									inner: TSKindId.ClosureParametersElements
 								},
 								(v: NonNullable<T.ClosureExpressionBlock['_parameters']>) =>
 									wrapClosureExpressionBlock(
@@ -14519,12 +14721,16 @@ function wrapClosureExpressionBlock$with(node: Held, setter: string, args: reado
 					((v: readonly never[]) =>
 						v.length === 0
 							? RAW.buildClosureParameters()
-							: (RAW.buildClosureParameters as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place47) as never[])
-								))(args)
+							: RAW.buildClosureParameters(
+									isNodeOfKind(v, TSKindId.ClosureParametersElements)
+										? (v as never)
+										: (RAW.buildClosureParametersElements as unknown as (...items: never[]) => never)(
+												...(RAW.placeEach(v, RAW.place61) as never[])
+											)
+								))(wholeOr(args, [TSKindId.ClosureParametersElements]))
 				],
 				[TSKindId.ClosureParameters],
-				[TSKindId.ClosureParameters]
+				[TSKindId.ClosureParametersElements]
 			);
 		case 'returnType':
 			return applySetter(args, (v: NonNullable<T.ClosureExpressionBlock['_return_type']>) =>
@@ -14653,8 +14859,9 @@ function wrapClosureExpressionExpr$with(node: Held, setter: string, args: readon
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildClosureParameters as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place47)
-										)
+											...RAW.placeEach(items, RAW.place61)
+										),
+									inner: TSKindId.ClosureParametersElements
 								},
 								(v: NonNullable<T.ClosureExpressionExpr['_parameters']>) =>
 									wrapClosureExpressionExpr(
@@ -14672,12 +14879,16 @@ function wrapClosureExpressionExpr$with(node: Held, setter: string, args: readon
 					((v: readonly never[]) =>
 						v.length === 0
 							? RAW.buildClosureParameters()
-							: (RAW.buildClosureParameters as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place47) as never[])
-								))(args)
+							: RAW.buildClosureParameters(
+									isNodeOfKind(v, TSKindId.ClosureParametersElements)
+										? (v as never)
+										: (RAW.buildClosureParametersElements as unknown as (...items: never[]) => never)(
+												...(RAW.placeEach(v, RAW.place61) as never[])
+											)
+								))(wholeOr(args, [TSKindId.ClosureParametersElements]))
 				],
 				[TSKindId.ClosureParameters],
-				[TSKindId.ClosureParameters]
+				[TSKindId.ClosureParametersElements]
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.ClosureExpressionExpr['_body']>) =>
@@ -15236,7 +15447,7 @@ function wrapFunctionTypeTrait$with(node: Held, setter: string, args: readonly u
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: RAW.buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: RAW.place27
@@ -15368,7 +15579,7 @@ function wrapFunctionTypePointer$with(node: Held, setter: string, args: readonly
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -15437,7 +15648,7 @@ function wrapFunctionTypePointer$with(node: Held, setter: string, args: readonly
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: RAW.buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: RAW.place27
@@ -15677,7 +15888,7 @@ function wrapWherePredicateTypeBound$with(node: Held, setter: string, args: read
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -16788,7 +16999,7 @@ function wrapDelimTokenTreeParen$with(node: Held, setter: string, args: readonly
 								handle,
 								TSKindId.DelimTokenTreeParen,
 								'tokens',
-								RAW.placeEach(restItems(v), RAW.place63)
+								RAW.placeEach(restItems(v), RAW.place64)
 							)
 						},
 						tree
@@ -16844,7 +17055,7 @@ function wrapDelimTokenTreeBracket$with(node: Held, setter: string, args: readon
 								handle,
 								TSKindId.DelimTokenTreeBracket,
 								'tokens',
-								RAW.placeEach(restItems(v), RAW.place63)
+								RAW.placeEach(restItems(v), RAW.place64)
 							)
 						},
 						tree
@@ -16897,7 +17108,7 @@ function wrapDelimTokenTreeBrace$with(node: Held, setter: string, args: readonly
 								handle,
 								TSKindId.DelimTokenTreeBrace,
 								'tokens',
-								RAW.placeEach(restItems(v), RAW.place63)
+								RAW.placeEach(restItems(v), RAW.place64)
 							)
 						},
 						tree
@@ -17640,7 +17851,7 @@ function wrapStructItemNamed$with(node: Held, setter: string, args: readonly unk
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -17882,7 +18093,7 @@ function wrapStructItemTuple$with(node: Held, setter: string, args: readonly unk
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -18120,7 +18331,7 @@ function wrapStructItemUnit$with(node: Held, setter: string, args: readonly unkn
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -18335,7 +18546,7 @@ function wrapAttributedEnumVariant$with(node: Held, setter: string, args: readon
 					wrapAttributedEnumVariant(
 						{
 							...$edited(data),
-							_enum_variant: admitSlot(handle, TSKindId.AttributedEnumVariant, 'enumVariant', RAW.place66(v))
+							_enum_variant: admitSlot(handle, TSKindId.AttributedEnumVariant, 'enumVariant', RAW.place67(v))
 						},
 						tree
 					)
@@ -18420,7 +18631,7 @@ function wrapAttributedParameter$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.AttributedParameter['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapAttributedParameter(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.AttributedParameter, 'content', RAW.place67(v)) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.AttributedParameter, 'content', RAW.place68(v)) },
 						tree
 					)
 				)
@@ -18681,7 +18892,7 @@ function wrapTypeArgument$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (v: NonNullable<T.TypeArgument['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeArgument(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TypeArgument, 'content', RAW.place68(v)) },
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.TypeArgument, 'content', RAW.place69(v)) },
 						tree
 					)
 				)
@@ -18821,7 +19032,7 @@ function wrapParenthesizedTraitBound$with(node: Held, setter: string, args: read
 			return applySetter(args, (v: NonNullable<T.ParenthesizedTraitBound['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapParenthesizedTraitBound(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.ParenthesizedTraitBound, 'type', RAW.place69(v)) },
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.ParenthesizedTraitBound, 'type', RAW.place70(v)) },
 						tree
 					)
 				)
@@ -18869,7 +19080,7 @@ function wrapParenthesizedPattern$with(node: Held, setter: string, args: readonl
 			return applySetter(args, (v: NonNullable<T.ParenthesizedPattern['_pattern']>) =>
 				rebuilt(node, handle, () =>
 					wrapParenthesizedPattern(
-						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.ParenthesizedPattern, 'pattern', RAW.place70(v)) },
+						{ ...$edited(data), _pattern: admitSlot(handle, TSKindId.ParenthesizedPattern, 'pattern', RAW.place71(v)) },
 						tree
 					)
 				)
@@ -19427,7 +19638,7 @@ function wrapAttributedTypeParameter$with(node: Held, setter: string, args: read
 					wrapAttributedTypeParameter(
 						{
 							...$edited(data),
-							_content: admitSlot(handle, TSKindId.AttributedTypeParameter, 'content', RAW.place73(v))
+							_content: admitSlot(handle, TSKindId.AttributedTypeParameter, 'content', RAW.place74(v))
 						},
 						tree
 					)
@@ -19908,7 +20119,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 					wrapParametersElementsReceiver(
 						{
 							...$edited(data),
-							_receiver: admitSlot(handle, TSKindId.ParametersElementsReceiver, 'receiver', RAW.place74(v))
+							_receiver: admitSlot(handle, TSKindId.ParametersElementsReceiver, 'receiver', RAW.place75(v))
 						},
 						tree
 					)
@@ -19932,7 +20143,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 							element: {
 								keys: ['attributeItem', 'content'],
 								make: RAW.buildAttributedParameter,
-								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 							},
 							inner: TSKindId.ParametersElements,
 							alone: [TSKindId.ParametersElementsReceiverGroup, TSKindId.ParametersElements]
@@ -19945,7 +20156,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 										handle,
 										TSKindId.ParametersElementsReceiver,
 										'parametersElementsReceiverGroup',
-										RAW.place75(v)
+										RAW.place76(v)
 									)
 								},
 								tree
@@ -19972,7 +20183,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 							wrapParametersElementsReceiver(
 								{
 									...$edited(data),
-									_receiver: admitSlot(handle, TSKindId.ParametersElementsReceiver, 'receiver', RAW.place74(v))
+									_receiver: admitSlot(handle, TSKindId.ParametersElementsReceiver, 'receiver', RAW.place75(v))
 								},
 								tree
 							),
@@ -19999,7 +20210,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 							wrapParametersElementsReceiver(
 								{
 									...$edited(data),
-									_receiver: admitSlot(handle, TSKindId.ParametersElementsReceiver, 'receiver', RAW.place74(v))
+									_receiver: admitSlot(handle, TSKindId.ParametersElementsReceiver, 'receiver', RAW.place75(v))
 								},
 								tree
 							),
@@ -20127,7 +20338,7 @@ function wrapParametersElementsReceiverGroup$with(node: Held, setter: string, ar
 									element: {
 										keys: ['attributeItem', 'content'],
 										make: RAW.buildAttributedParameter,
-										wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+										wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 									}
 								},
 								(v: NonNullable<T.ParametersElementsReceiverGroup['_elements']>) =>
@@ -20204,7 +20415,7 @@ function wrapParenTokenTreeMacro$with(node: Held, setter: string, args: readonly
 								handle,
 								TSKindId.ParenTokenTreeMacro,
 								'tokens',
-								RAW.placeEach(restItems(v), RAW.place77)
+								RAW.placeEach(restItems(v), RAW.place78)
 							)
 						},
 						tree
@@ -20260,7 +20471,7 @@ function wrapBracketTokenTreeMacro$with(node: Held, setter: string, args: readon
 								handle,
 								TSKindId.BracketTokenTreeMacro,
 								'tokens',
-								RAW.placeEach(restItems(v), RAW.place77)
+								RAW.placeEach(restItems(v), RAW.place78)
 							)
 						},
 						tree
@@ -20313,7 +20524,7 @@ function wrapBraceTokenTreeMacro$with(node: Held, setter: string, args: readonly
 								handle,
 								TSKindId.BraceTokenTreeMacro,
 								'tokens',
-								RAW.placeEach(restItems(v), RAW.place77)
+								RAW.placeEach(restItems(v), RAW.place78)
 							)
 						},
 						tree
@@ -20436,7 +20647,7 @@ function wrapMacroType$with(node: Held, setter: string, args: readonly unknown[]
 							optional: false,
 							make: (...items: never[]) =>
 								(RAW.buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place63)
+									...RAW.placeEach(items, RAW.place64)
 								),
 							arrays: true
 						},
@@ -20491,10 +20702,7 @@ function wrapClosureParameter$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (v: NonNullable<T.ClosureParameter['_content']>) =>
 				rebuilt(node, handle, () =>
 					wrapClosureParameter(
-						{
-							...$edited(data),
-							_content: admitSlot(handle, TSKindId.ClosureParameter, 'content', RAW.placePattern(v))
-						},
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.ClosureParameter, 'content', v) },
 						tree
 					)
 				)
@@ -20602,7 +20810,7 @@ function wrapMacroPattern$with(node: Held, setter: string, args: readonly unknow
 							optional: false,
 							make: (...items: never[]) =>
 								(RAW.buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place63)
+									...RAW.placeEach(items, RAW.place64)
 								),
 							arrays: true
 						},
@@ -20792,7 +21000,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -20843,7 +21051,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: RAW.buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: RAW.place27
@@ -21137,7 +21345,7 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: RAW.buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: RAW.place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -21188,7 +21396,7 @@ function wrapSignatureMethodDeclaration$with(node: Held, setter: string, args: r
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: RAW.buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: RAW.place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: RAW.place27
@@ -25686,7 +25894,17 @@ function viewConstBlock(data: RecordPosition, tree: TreeHandle): T.ConstBlock.Pa
 }
 
 function viewClosureParameters$parameters(this: RecordHandle) {
-	return viewSlots<T.ClosureParameter | T.Parameter>(this, 2, true);
+	return hoistRead(
+		viewSlot<T.ClosureParametersElements | undefined>(this, 2),
+		[listElementsHop(undefined, 'items')],
+		true
+	);
+}
+function viewClosureParameters$parameters$native(this: RecordHandle) {
+	return viewSlot<T.ClosureParametersElements | undefined>(this, 2);
+}
+function viewClosureParameters$listRead(this: { readonly parameters: () => unknown }): readonly unknown[] {
+	return listItems(ownerElements(this.parameters(), 'items'), undefined);
 }
 function viewClosureParameters(data: RecordPosition, tree: TreeHandle): T.ClosureParameters.Parsed {
 	const node = {
@@ -25694,9 +25912,39 @@ function viewClosureParameters(data: RecordPosition, tree: TreeHandle): T.Closur
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
+		$cache: (data as Partial<RecordHandle>).$cache,
 		$_layout: data.$_layout,
 		parameters: viewClosureParameters$parameters,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -25706,10 +25954,16 @@ function viewClosureParameters(data: RecordPosition, tree: TreeHandle): T.Closur
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { parameters: $with$parameters, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
+	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
+	node.length = listView.length ?? 0;
+	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
+	holdReadItems(node, viewClosureParameters$listRead);
 	return node as unknown as T.ClosureParameters.Parsed;
 }
 
@@ -27929,6 +28183,72 @@ function viewSliceType(data: RecordPosition, tree: TreeHandle): T.SliceType.Pars
 	return node as unknown as T.SliceType.Parsed;
 }
 
+function viewClosureParametersElements$items(this: RecordHandle) {
+	return viewSlots<T.ClosureParameter | T.Parameter>(this, 2, true);
+}
+function viewClosureParametersElements$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewClosureParametersElements(data: RecordPosition, tree: TreeHandle): T.ClosureParametersElements.Parsed {
+	const node = {
+		$type: TSKindId.ClosureParametersElements as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewClosureParametersElements$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, true);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewClosureParametersElements$listRead);
+	return node as unknown as T.ClosureParametersElements.Parsed;
+}
+
 function viewAttributedElement$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.AttributeItem>(this, 2, true),
@@ -28642,15 +28962,7 @@ function viewClosureExpressionBlock$move(this: RecordHandle) {
 	return recordFlag(this, 2, 2);
 }
 function viewClosureExpressionBlock$parameters(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ClosureParameters>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.ClosureParameter | T.Parameter>(this, 2, true);
-			}
-		],
-		true
-	);
+	return hoistRead(viewSlot<T.ClosureParameters>(this, 3), [listElementsHop('parameters', 'items')], true);
 }
 function viewClosureExpressionBlock$returnType(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 4);
@@ -28709,15 +29021,7 @@ function viewClosureExpressionExpr$move(this: RecordHandle) {
 	return recordFlag(this, 2, 2);
 }
 function viewClosureExpressionExpr$parameters(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.ClosureParameters>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.ClosureParameter | T.Parameter>(this, 2, true);
-			}
-		],
-		true
-	);
+	return hoistRead(viewSlot<T.ClosureParameters>(this, 3), [listElementsHop('parameters', 'items')], true);
 }
 function viewClosureExpressionExpr$body(this: RecordHandle) {
 	return viewSlot<T.Expression | TSKindId.Underscore>(this, 4);
@@ -31547,7 +31851,7 @@ function viewMacroType(data: RecordPosition, tree: TreeHandle): T.MacroType.Pars
 }
 
 function viewClosureParameter$content(this: RecordHandle) {
-	return viewSlot<T.Pattern>(this, 2);
+	return viewSlot<T.PatternNoTopAlt>(this, 2);
 }
 function viewClosureParameter(data: RecordPosition, tree: TreeHandle): T.ClosureParameter.Parsed {
 	const node = {
@@ -32400,6 +32704,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ParenthesizedType]: (d, t) => wrapParenthesizedType(d as unknown as T.ParenthesizedType, t),
 	[TSKindId.TupleTypeElements]: (d, t) => wrapTupleTypeElements(d as unknown as T.TupleTypeElements, t),
 	[TSKindId.SliceType]: (d, t) => wrapSliceType(d as unknown as T.SliceType, t),
+	[TSKindId.ClosureParametersElements]: (d, t) =>
+		wrapClosureParametersElements(d as unknown as T.ClosureParametersElements, t),
 	[TSKindId.AttributedElement]: (d, t) => wrapAttributedElement(d as unknown as T.AttributedElement, t),
 	[TSKindId.ArrayExpressionListElements]: (d, t) =>
 		wrapArrayExpressionListElements(d as unknown as T.ArrayExpressionListElements, t),
@@ -32688,6 +32994,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ParenthesizedType]: viewParenthesizedType,
 	[TSKindId.TupleTypeElements]: viewTupleTypeElements,
 	[TSKindId.SliceType]: viewSliceType,
+	[TSKindId.ClosureParametersElements]: viewClosureParametersElements,
 	[TSKindId.AttributedElement]: viewAttributedElement,
 	[TSKindId.ArrayExpressionListElements]: viewArrayExpressionListElements,
 	[TSKindId.TupleExpressionElements]: viewTupleExpressionElements,
@@ -33179,6 +33486,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewMatchBlock$matchBlockArms$native.call(this as unknown as RecordHandle)
 				: wrapMatchBlock$matchBlockArms$native.call(this);
+		}
+	}),
+	[TSKindId.ClosureParameters]: Object.freeze({
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewClosureParameters$parameters$native.call(this as unknown as RecordHandle)
+				: wrapClosureParameters$parameters$native.call(this);
 		}
 	}),
 	[TSKindId.GenericPattern]: Object.freeze({

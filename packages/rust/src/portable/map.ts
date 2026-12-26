@@ -15400,7 +15400,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.declaration.variable'>
 				| V.Text<RustMap, 'pattern.element.struct.base'>
-				| V.Read<RustMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.expression.call.macro'>
 				| V.Read<RustMap, 'pattern.expression.collection.list'>
@@ -15483,53 +15482,9 @@ export interface RustMap extends V.GrammarMap {
 				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name', {}, never, never, 'attributes'>;
 				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
 				readonly parameter: V.Form<
-					never,
+					'name',
 					never,
 					{
-						readonly name:
-							| V.Read<RustMap, 'identifier'>
-							| V.Text<RustMap, 'identifier'>
-							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-							| V.Read<RustMap, 'literal.boolean.false'>
-							| V.Read<RustMap, 'literal.boolean.true'>
-							| V.Read<RustMap, 'literal.character'>
-							| V.Read<RustMap, 'literal.number.float'>
-							| V.Read<RustMap, 'literal.number.integer'>
-							| V.Read<RustMap, 'literal.number.integer.binary'>
-							| V.Read<RustMap, 'literal.number.integer.hex'>
-							| V.Read<RustMap, 'literal.number.integer.octal'>
-							| V.Read<RustMap, 'literal.number.negative'>
-							| V.Read<RustMap, 'literal.string'>
-							| V.Read<RustMap, 'literal.string.bytes'>
-							| V.Read<RustMap, 'literal.string.bytes.raw'>
-							| V.Read<RustMap, 'literal.string.c'>
-							| V.Read<RustMap, 'literal.string.c.raw'>
-							| V.Read<RustMap, 'literal.string.raw'>
-							| V.Read<RustMap, 'pattern.declaration.variable'>
-							| V.Text<RustMap, 'pattern.element.struct.base'>
-							| V.Read<RustMap, 'pattern.expression.call.construct'>
-							| V.Read<RustMap, 'pattern.expression.call.macro'>
-							| V.Read<RustMap, 'pattern.expression.collection.list'>
-							| V.Read<RustMap, 'pattern.expression.collection.tuple'>
-							| V.Read<RustMap, 'pattern.expression.instantiation'>
-							| V.Read<RustMap, 'pattern.expression.parenthesized'>
-							| V.Read<RustMap, 'pattern.expression.range.exclusive'>
-							| V.Read<RustMap, 'pattern.expression.range.inclusive'>
-							| V.Read<RustMap, 'pattern.expression.range.inclusive.legacy'>
-							| V.Read<RustMap, 'pattern.expression.reference'>
-							| V.Read<RustMap, 'pattern.statement.block.const'>
-							| V.Text<RustMap, 'pattern.wildcard'>
-							| '..'
-							| '_'
-							| 'false'
-							| 'true'
-							| T.ConstPattern.Parsed
-							| T.FloatLiteral.Parsed
-							| T.IntegerLiteralBinary.Parsed
-							| T.IntegerLiteralHex.Parsed
-							| T.IntegerLiteralOctal.Parsed
-							| T.RawStringLiteral.Parsed
-							| T.StringLiteral.Parsed;
 						readonly type:
 							| V.Read<RustMap, 'identifier'>
 							| V.Text<RustMap, 'identifier'>
@@ -52423,7 +52378,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.expression.binary.logical.or': 'or';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.expression.call.macro': 'macro';
 				readonly 'pattern.expression.collection.list': 'list';

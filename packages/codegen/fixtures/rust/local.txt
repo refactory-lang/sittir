@@ -280,3 +280,85 @@ fn f() {
                     (identifier)
                     (identifier)))
                 (block)))))))))
+
+================================================================================
+Closures with a comma after the last parameter
+================================================================================
+
+fn f() { let _ = |a: u8, b: u8,| a; }
+fn f() { let g = |a,| a; }
+fn f() { let g = |a, b,| a; }
+fn f() { let _ = || 1; }
+fn f() { let g = |(1 | 2 | _)| 0; }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (wildcard_pattern)
+        (closure_expression_expr
+          (closure_parameters
+            (closure_parameters_elements
+              (parameter
+                (identifier)
+                (primitive_type))
+              (parameter
+                (identifier)
+                (primitive_type))))
+          (identifier)))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (identifier)
+        (closure_expression_expr
+          (closure_parameters
+            (closure_parameters_elements
+              (closure_parameter
+                (identifier))))
+          (identifier)))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (identifier)
+        (closure_expression_expr
+          (closure_parameters
+            (closure_parameters_elements
+              (closure_parameter
+                (identifier))
+              (closure_parameter
+                (identifier))))
+          (identifier)))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (wildcard_pattern)
+        (closure_expression_expr
+          (closure_parameters)
+          (integer_literal_decimal)))))
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (let_declaration
+        (identifier)
+        (closure_expression_expr
+          (closure_parameters
+            (closure_parameters_elements
+              (closure_parameter
+                (parenthesized_pattern
+                  (or_pattern_list
+                    (or_pattern_elements
+                      (integer_literal_decimal)
+                      (integer_literal_decimal)
+                      (wildcard_pattern)))))))
+          (integer_literal_decimal))))))

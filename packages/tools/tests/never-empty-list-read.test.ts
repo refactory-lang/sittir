@@ -84,6 +84,7 @@ const SLOTS: Readonly<Record<string, readonly (readonly [kind: string, slot: str
 		['ArrayExpressionList', 'elements'],
 		['AssociatedType', 'bounds'],
 		['AssociatedType', 'typeParameters'],
+		['ClosureParameters', 'parameters'],
 		['EnumItem', 'typeParameters'],
 		['EnumVariantList', 'elements'],
 		['FieldDeclarationList', 'elements'],

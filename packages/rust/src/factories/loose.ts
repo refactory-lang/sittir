@@ -163,6 +163,7 @@ export {
 	coerceToParenthesizedType as buildParenthesizedType,
 	coerceToTupleTypeElements as buildTupleTypeElements,
 	coerceToSliceType as buildSliceType,
+	coerceToClosureParametersElements as buildClosureParametersElements,
 	coerceToAttributedElement as buildAttributedElement,
 	coerceToArrayExpressionListElements as buildArrayExpressionListElements,
 	coerceToTupleExpressionElements as buildTupleExpressionElements,

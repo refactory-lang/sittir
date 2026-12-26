@@ -5973,9 +5973,6 @@ declare module '../types.js' {
 			readonly iterable: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
-	interface ClosureParameters {
-		readonly __slotModifiers__?: { readonly parameters: 'mutable' };
-	}
 	interface BreakExpression {
 		readonly __slotModifiers__?: {
 			readonly expression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
@@ -6041,6 +6038,9 @@ declare module '../types.js' {
 	}
 	interface SliceType {
 		readonly __slotModifiers__?: { readonly element: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
+	}
+	interface ClosureParametersElements {
+		readonly __slotModifiers__?: { readonly items: 'mutable' };
 	}
 	interface AttributedElement {
 		readonly __slotModifiers__?: {

@@ -2350,11 +2350,11 @@
       "required": true,
       "types": [
         {
-          "type": "_pattern_no_top_alt",
+          "type": "_pattern_without_range",
           "named": true
         },
         {
-          "type": "or_pattern",
+          "type": "range_pattern",
           "named": true
         }
       ]
@@ -2365,8 +2365,24 @@
     "named": true,
     "fields": {
       "parameters": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
+        "types": [
+          {
+            "type": "closure_parameters_elements",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "closure_parameters_elements",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
         "types": [
           {
             "type": "closure_parameter",

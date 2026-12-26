@@ -162,6 +162,7 @@ export {
 	buildParenthesizedType,
 	buildTupleTypeElements,
 	buildSliceType,
+	buildClosureParametersElements,
 	buildAttributedElement,
 	buildArrayExpressionListElements,
 	buildTupleExpressionElements,

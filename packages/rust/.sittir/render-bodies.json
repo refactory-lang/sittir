@@ -1577,11 +1577,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "body"
 		},
 		{
 			"kind": "seam",
@@ -1612,12 +1608,18 @@
 			"field": "pipe_after"
 		},
 		{
-			"kind": "slot",
-			"name": "parameters",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"kind": "if",
+			"arms": [
+				{
+					"test": "parameters",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "parameters"
+						}
+					]
+				}
+			]
 		},
 		{
 			"kind": "seam",
@@ -1634,6 +1636,20 @@
 		{
 			"kind": "seam",
 			"field": "closure_parameters_after"
+		}
+	],
+	"closure_parameters_elements": [
+		{
+			"kind": "seam",
+			"field": "closure_parameters_elements_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item"
+		},
+		{
+			"kind": "seam",
+			"field": "closure_parameters_elements_after"
 		}
 	],
 	"compound_assignment_expr": [

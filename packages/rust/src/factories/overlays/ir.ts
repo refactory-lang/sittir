@@ -145,6 +145,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parenthesizedType: Builders['buildParenthesizedType'];
 	readonly tupleTypeElements: Builders['buildTupleTypeElements'];
 	readonly sliceType: Builders['buildSliceType'];
+	readonly closureParametersElements: Builders['buildClosureParametersElements'];
 	readonly attributedElement: Builders['buildAttributedElement'];
 	readonly arrayExpressionListElements: Builders['buildArrayExpressionListElements'];
 	readonly tupleExpressionElements: Builders['buildTupleExpressionElements'];
@@ -1154,6 +1155,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesizedType: $at('buildParenthesizedType'),
 		tupleTypeElements: $at('buildTupleTypeElements'),
 		sliceType: $at('buildSliceType'),
+		closureParametersElements: $at('buildClosureParametersElements'),
 		attributedElement: $at('buildAttributedElement'),
 		arrayExpressionListElements: $at('buildArrayExpressionListElements'),
 		tupleExpressionElements: $at('buildTupleExpressionElements'),

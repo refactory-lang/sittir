@@ -339,6 +339,9 @@ export const buildTupleTypeElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildTupleTypeElements ?? O.buildTupleTypeElements
 );
 export const buildSliceType = /* @__PURE__ */ dispatched(() => records()?.buildSliceType ?? O.buildSliceType);
+export const buildClosureParametersElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildClosureParametersElements ?? O.buildClosureParametersElements
+);
 export const buildAttributedElement = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedElement ?? O.buildAttributedElement
 );
@@ -808,6 +811,7 @@ export const _factoryMap = {
 	parenthesized_type: buildParenthesizedType,
 	tuple_type_elements: buildTupleTypeElements,
 	slice_type: buildSliceType,
+	closure_parameters_elements: buildClosureParametersElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,

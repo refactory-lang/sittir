@@ -109,7 +109,6 @@ import {
 	place44,
 	place45,
 	place46,
-	place47,
 	place51,
 	place52,
 	place53,
@@ -120,16 +119,17 @@ import {
 	place58,
 	place59,
 	place60,
-	place63,
-	place66,
+	place61,
+	place64,
 	place67,
 	place68,
 	place69,
 	place70,
-	place73,
+	place71,
 	place74,
 	place75,
-	place77
+	place76,
+	place78
 } from './objects.js';
 
 import {
@@ -470,7 +470,7 @@ function withMacroRule(node: object, setter: string, args: readonly unknown[]): 
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place77)),
+								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place78)),
 							arrays: true
 						},
 						(value: Admit<T.TokenTreePattern>) =>
@@ -491,7 +491,7 @@ function withMacroRule(node: object, setter: string, args: readonly unknown[]): 
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place77)),
+								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place78)),
 							arrays: true
 						},
 						(value: Admit<T.TokenTree>) =>
@@ -2086,7 +2086,7 @@ function withUnionItem(node: object, setter: string, args: readonly unknown[]): 
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -2491,7 +2491,7 @@ function withEnumItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -2562,7 +2562,7 @@ function withEnumItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: ['attributeItems', 'enumVariant'],
 										make: buildAttributedEnumVariant,
-										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place66 }
+										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place67 }
 									},
 									inner: TSKindId.EnumVariantListElements
 								},
@@ -2704,7 +2704,7 @@ function withEnumVariantList(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: ['attributeItems', 'enumVariant'],
 										make: buildAttributedEnumVariant,
-										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place66 }
+										wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place67 }
 									}
 								},
 								(value?: Admit<NonNullable<T.EnumVariantListElements>>) => _buildEnumVariantList$patch(node, value)
@@ -4333,7 +4333,7 @@ function withTypeItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4871,7 +4871,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4914,7 +4914,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: place27
@@ -5447,7 +5447,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -5490,7 +5490,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: place27
@@ -5946,7 +5946,7 @@ function withImplItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -6411,7 +6411,7 @@ function withTraitItem(node: object, setter: string, args: readonly unknown[]): 
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -6755,7 +6755,7 @@ function withAssociatedType(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -7088,7 +7088,7 @@ function withHigherRankedTraitBound(node: object, setter: string, args: readonly
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -7284,7 +7284,7 @@ function withTypeParameters(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									}
 								},
 								(value: Admit<NonNullable<T.TypeParametersElements>>) => _buildTypeParameters$patch(node, value)
@@ -8673,7 +8673,7 @@ function withParameters(node: object, setter: string, args: readonly unknown[]):
 							element: {
 								keys: ['attributeItem', 'content'],
 								make: buildAttributedParameter,
-								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 							},
 							arrays: true,
 							alone: [TSKindId.ParametersElements]
@@ -9627,7 +9627,7 @@ function withGenericFunction(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -9793,7 +9793,7 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -9975,7 +9975,7 @@ function withGenericTypeWithTurbofish(node: object, setter: string, args: readon
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -10375,7 +10375,7 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place69 }
 									}
 								},
 								(value: Admit<NonNullable<T.TypeArgumentsElements>>) => _buildTypeArguments$patch(node, value)
@@ -10576,7 +10576,7 @@ function withTypeBinding(node: object, setter: string, args: readonly unknown[])
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -11110,7 +11110,7 @@ function withMacroInvocation(node: object, setter: string, args: readonly unknow
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place63)),
+								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place64)),
 							arrays: true
 						},
 						(value: Admit<T.DelimTokenTree>) =>
@@ -14332,66 +14332,87 @@ function withConstBlock(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildClosureParameters(): T.EmptyClosureParameters;
+export function buildClosureParameters<V extends Admit<T.ClosureParametersElements>>(
+	...value: [value?: V] & RefuseUndeclared<V>
+): ReturnType<typeof _buildClosureParameters>;
 export function buildClosureParameters<
-	A extends Admit<((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]>
->(...children: A & RefuseUndeclared<A>): T.ClosureParameters.Bound;
+	A extends NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildClosureParameters>;
 export function buildClosureParameters<
-	V extends ListItems<Admit<((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]>>
->(children: V & RefuseUndeclared<V>): T.ClosureParameters.Bound;
-export function buildClosureParameters(...args: unknown[]): T.ClosureParameters.Bound {
-	const children = restItems(args) as unknown as Admit<
-		((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.ClosureParameters, children);
-	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(
-		rejectBareText(children, 'ClosureParameters.parameters', 'a built ClosureParameter / Parameter'),
-		[
-			[
-				[
-					330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 261, 313, 314, 316, 317,
-					322, 315, 323, 324, 319, 320, 489, 492, 439, 440, 424, 425, 423, 443, 444
-				],
-				(v: unknown) => buildClosureParameter(v as never)
-			]
-		]
-	);
+	A extends NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildClosureParameters>;
+export function buildClosureParameters<
+	V extends ListItems<NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildClosureParameters>;
+export function buildClosureParameters<
+	V extends ListItems<NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildClosureParameters>;
+export function buildClosureParameters(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildClosureParameters(args[0] as Parameters<typeof _buildClosureParameters>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ClosureParametersElements as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ClosureParameters as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('ClosureParameters: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildClosureParameters(args[0] as Parameters<typeof _buildClosureParameters>[0])
+		: _buildClosureParameters(
+				(buildClosureParametersElements as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildClosureParameters
+				>[0]
+			);
+}
+function _buildClosureParameters(value?: Admit<T.ClosureParametersElements>): T.ClosureParameters.Bound {
+	const _parameters = hydrateStored(value);
+	const listView = ownerView(_parameters, '_item');
+	if (listView.length === undefined) refuseParsedStub('_parameters');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'closure_parameters', { parameters: _parameters });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ClosureParameters as const, { _parameters });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClosureParameters as const);
-		storeList(arena, record, 2, _parameters);
-		const node = arena.view(record);
+		storeCell(arena, record, 2, _parameters);
+		const node = arena.view(record, 2, _parameters);
 		return node as unknown as T.ClosureParameters.Bound;
 	});
 }
 
-function buildClosureParameters$patch(source: object, ...args: unknown[]): T.ClosureParameters.Bound {
-	const children = restItems(args) as unknown as Admit<
-		((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]
-	>;
-	currentHandle()?.admit?.(TSKindId.ClosureParameters, children);
-	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(
-		rejectBareText(children, 'ClosureParameters.parameters', 'a built ClosureParameter / Parameter'),
-		[
-			[
-				[
-					330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 261, 313, 314, 316, 317,
-					322, 315, 323, 324, 319, 320, 489, 492, 439, 440, 424, 425, 423, 443, 444
-				],
-				(v: unknown) => buildClosureParameter(v as never)
-			]
-		]
-	);
+function _buildClosureParameters$patch(
+	source: object,
+	value?: Admit<T.ClosureParametersElements>
+): T.ClosureParameters.Bound {
+	const _parameters = hydrateStored(value);
+	const listView = ownerView(_parameters, '_item');
+	if (listView.length === undefined) refuseParsedStub('_parameters');
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'closure_parameters', { parameters: _parameters });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ClosureParameters as const, { _parameters });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClosureParameters as const);
-		patchList(arena, record, 2, _parameters);
-		const node = arena.view(record);
+		const carried = carriedSlot(source, 'parameters', _parameters);
+		patchCell(arena, record, 2, carried);
+		const node = arena.view(record, 2, carried);
 		return node as unknown as T.ClosureParameters.Bound;
 	});
 }
@@ -14399,8 +14420,47 @@ function withClosureParameters(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'parameters':
-			return applySetter(args, (...vs: Admit<(T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types>[]) =>
-				rebuilt(node, handle, () => buildClosureParameters$patch(node, ...placeEach(restItems(vs), place47)))
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'items',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'parameters',
+									kind: TSKindId.ClosureParametersElements as const,
+									items: 'items',
+									optional: true,
+									make: (...items: never[]) =>
+										(buildClosureParametersElements as unknown as (...items: never[]) => never)(
+											...placeEach(items, place61)
+										)
+								},
+								(value?: Admit<NonNullable<T.ClosureParametersElements>>) => _buildClosureParameters$patch(node, value)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildClosureParametersElements as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place61) as never[])
+								))(args)
+				],
+				[TSKindId.ClosureParametersElements],
+				[TSKindId.ClosureParametersElements]
 			);
 	}
 	throw new Error(`closure_parameters has no $with.${setter}`);
@@ -15420,7 +15480,7 @@ function withGenericPattern(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: ['content', 'traitBounds'],
 										make: buildTypeArgument,
-										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+										wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place69 }
 									},
 									inner: TSKindId.TypeArgumentsElements
 								},
@@ -17312,7 +17372,7 @@ function withEnumVariantListElements(node: object, setter: string, args: readonl
 							slot: 'items',
 							keys: ['attributeItems', 'enumVariant'],
 							make: buildAttributedEnumVariant,
-							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place66 }
+							wrapper: { kind: TSKindId.AttributedEnumVariant, content: 'enumVariant', place: place67 }
 						},
 						(...vs: NonEmptyArray<Admit<T.AttributedEnumVariant | T.EnumVariant>>) =>
 							typeof vs[0] === 'object' &&
@@ -18045,7 +18105,7 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 							slot: 'items',
 							keys: ['attributeItems', 'content'],
 							make: buildAttributedTypeParameter,
-							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 						},
 						(
 							...vs: NonEmptyArray<
@@ -18549,7 +18609,7 @@ function withParametersElements(node: object, setter: string, args: readonly unk
 							slot: 'items',
 							keys: ['attributeItem', 'content'],
 							make: buildAttributedParameter,
-							wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+							wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 						},
 						(
 							...vs: NonEmptyArray<
@@ -18899,7 +18959,7 @@ function withTypeArgumentsElements(node: object, setter: string, args: readonly 
 							slot: 'items',
 							keys: ['content', 'traitBounds'],
 							make: buildTypeArgument,
-							wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place68 }
+							wrapper: { kind: TSKindId.TypeArgument, content: 'content', place: place69 }
 						},
 						(...vs: NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>) =>
 							typeof vs[0] === 'object' &&
@@ -20243,6 +20303,202 @@ function withSliceType(node: object, setter: string, args: readonly unknown[]): 
 			);
 	}
 	throw new Error(`slice_type has no $with.${setter}`);
+}
+
+export function buildClosureParametersElements<
+	A extends NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildClosureParametersElements>;
+export function buildClosureParametersElements<
+	V extends ListItems<NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildClosureParametersElements>;
+export function buildClosureParametersElements<
+	A extends NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildClosureParametersElements>;
+export function buildClosureParametersElements<
+	V extends ListItems<NonEmptyArgs<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>>
+>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildClosureParametersElements>;
+export function buildClosureParametersElements(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>
+	>;
+	return _buildClosureParametersElements(elements, options);
+}
+function _buildClosureParametersElements(
+	elements: NonEmptyArray<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ClosureParametersElements.Bound {
+	currentHandle()?.admit?.(TSKindId.ClosureParametersElements, elements);
+	const _item = admitAliasContent<NonEmptyArray<T.ClosureParameter | T.Parameter>>(
+		rejectBareText(elements, 'ClosureParametersElements.items', 'a built ClosureParameter / Parameter'),
+		[
+			[
+				[
+					330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 261, 313, 314, 316, 317,
+					322, 315, 323, 324, 319, 320, 490, 493, 440, 441, 425, 426, 424
+				],
+				(v: unknown) => buildClosureParameter(v as never)
+			]
+		]
+	);
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'closure_parameters_elements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ClosureParametersElements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ClosureParametersElements as const);
+		storeList(arena, record, 2, _item);
+		storeListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ClosureParametersElements.Bound;
+	});
+}
+
+function _buildClosureParametersElements$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ClosureParametersElements.Bound {
+	currentHandle()?.admit?.(TSKindId.ClosureParametersElements, elements);
+	const _item = admitAliasContent<NonEmptyArray<T.ClosureParameter | T.Parameter>>(
+		rejectBareText(elements, 'ClosureParametersElements.items', 'a built ClosureParameter / Parameter'),
+		[
+			[
+				[
+					330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 261, 313, 314, 316, 317,
+					322, 315, 323, 324, 319, 320, 490, 493, 440, 441, 425, 426, 424
+				],
+				(v: unknown) => buildClosureParameter(v as never)
+			]
+		]
+	);
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'closure_parameters_elements', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ClosureParametersElements as const, { _item });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ClosureParametersElements as const);
+		patchList(arena, record, 2, _item);
+		patchListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ClosureParametersElements.Bound;
+	});
+}
+function _buildClosureParametersElements$set(
+	source: object,
+	...[slot, input]:
+		| ['items', NonEmptyArray<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
+): T.ClosureParametersElements.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'items':
+				return _buildClosureParametersElements$patch(
+					source,
+					input,
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+				);
+			case 'delimiter':
+				return _buildClosureParametersElements$patch(
+					source,
+					inputs.elements as NonEmptyArray<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>,
+					{
+						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+						...input
+					}
+				);
+		}
+	}
+	switch (slot) {
+		case 'items': {
+			const elements = input;
+			const _item = admitAliasContent<NonEmptyArray<T.ClosureParameter | T.Parameter>>(
+				rejectBareText(elements, 'ClosureParametersElements.items', 'a built ClosureParameter / Parameter'),
+				[
+					[
+						[
+							330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 261, 313, 314, 316,
+							317, 322, 315, 323, 324, 319, 320, 490, 493, 440, 441, 425, 426, 424
+						],
+						(v: unknown) => buildClosureParameter(v as never)
+					]
+				]
+			);
+			return setSlot(
+				source,
+				TSKindId.ClosureParametersElements as const,
+				'closure_parameters_elements',
+				0,
+				'items',
+				_item
+			) as unknown as T.ClosureParametersElements.Bound;
+		}
+		case 'delimiter': {
+			const options = {
+				...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
+				...input
+			};
+			const _delimiter = options.delimiter;
+			const handle = currentHandle();
+			const arena = engineArenaOf(handle);
+			return arena.scope(() => {
+				const record = arena.copy(source, TSKindId.ClosureParametersElements as const, 1);
+				patchListOptions(arena, record, _delimiter, undefined);
+				arena.carry(source, record, 1);
+				const node = arena.view(record);
+				return node as unknown as T.ClosureParametersElements.Bound;
+			});
+		}
+	}
+}
+function withClosureParametersElements(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items':
+			return applySetter(
+				args,
+				(...vs: NonEmptyArray<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							? withOptions(
+									_buildClosureParametersElements$set(
+										node,
+										'items',
+										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61)
+									),
+									vs[0] as object
+								)
+							: _buildClosureParametersElements$set(node, 'items', placeEach(restItems(vs), place61))
+					)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
+				rebuilt(node, handle, () => _buildClosureParametersElements$set(node, 'delimiter', { delimiter: v }))
+			);
+	}
+	throw new Error(`closure_parameters_elements has no $with.${setter}`);
 }
 
 export function buildAttributedElement<
@@ -22214,7 +22470,7 @@ function withAttributeInput(node: object, setter: string, args: readonly unknown
 							optional: true,
 							empty: () => buildDelimTokenTreeParen(),
 							make: (...items: never[]) =>
-								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place63)),
+								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place64)),
 							arrays: true
 						},
 						(value: Admit<T.DelimTokenTree>) =>
@@ -22258,7 +22514,11 @@ export function buildClosureExpressionBlock(
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildClosureParameters()
-					: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+					: buildClosureParameters(
+							isNodeOfKind(v, TSKindId.ClosureParametersElements)
+								? (v as never)
+								: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.ClosureParameters
 		),
 		() => buildClosureParameters()
@@ -22311,7 +22571,11 @@ function buildClosureExpressionBlock$patch(
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildClosureParameters()
-					: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+					: buildClosureParameters(
+							isNodeOfKind(v, TSKindId.ClosureParametersElements)
+								? (v as never)
+								: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.ClosureParameters
 		),
 		() => buildClosureParameters()
@@ -22419,7 +22683,11 @@ function buildClosureExpressionBlock$set(
 					(v: readonly never[]) =>
 						v.length === 0
 							? buildClosureParameters()
-							: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+							: buildClosureParameters(
+									isNodeOfKind(v, TSKindId.ClosureParametersElements)
+										? (v as never)
+										: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								),
 					TSKindId.ClosureParameters
 				),
 				() => buildClosureParameters()
@@ -22497,7 +22765,8 @@ function withClosureExpressionBlock(node: object, setter: string, args: readonly
 									items: 'parameters',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildClosureParameters as unknown as (...items: never[]) => never)(...placeEach(items, place47))
+										(buildClosureParameters as unknown as (...items: never[]) => never)(...placeEach(items, place61)),
+									inner: TSKindId.ClosureParametersElements
 								},
 								(value: Admit<NonNullable<T.ClosureExpressionBlock.Config>['parameters']>) =>
 									buildClosureExpressionBlock$set(node, 'parameters', { parameters: value })
@@ -22509,12 +22778,16 @@ function withClosureExpressionBlock(node: object, setter: string, args: readonly
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildClosureParameters()
-							: (buildClosureParameters as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place47) as never[])
-								))(args)
+							: buildClosureParameters(
+									isNodeOfKind(v, TSKindId.ClosureParametersElements)
+										? (v as never)
+										: (buildClosureParametersElements as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place61) as never[])
+											)
+								))(wholeOr(args, [TSKindId.ClosureParametersElements]))
 				],
 				[TSKindId.ClosureParameters],
-				[TSKindId.ClosureParameters]
+				[TSKindId.ClosureParametersElements]
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<NonNullable<T.ClosureExpressionBlock.Config>['returnType']>) =>
@@ -22551,7 +22824,11 @@ export function buildClosureExpressionExpr(config: T.ClosureExpressionExpr.Confi
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildClosureParameters()
-					: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+					: buildClosureParameters(
+							isNodeOfKind(v, TSKindId.ClosureParametersElements)
+								? (v as never)
+								: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.ClosureParameters
 		),
 		() => buildClosureParameters()
@@ -22594,7 +22871,11 @@ function buildClosureExpressionExpr$patch(
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildClosureParameters()
-					: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+					: buildClosureParameters(
+							isNodeOfKind(v, TSKindId.ClosureParametersElements)
+								? (v as never)
+								: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.ClosureParameters
 		),
 		() => buildClosureParameters()
@@ -22690,7 +22971,11 @@ function buildClosureExpressionExpr$set(
 					(v: readonly never[]) =>
 						v.length === 0
 							? buildClosureParameters()
-							: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+							: buildClosureParameters(
+									isNodeOfKind(v, TSKindId.ClosureParametersElements)
+										? (v as never)
+										: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								),
 					TSKindId.ClosureParameters
 				),
 				() => buildClosureParameters()
@@ -22756,7 +23041,8 @@ function withClosureExpressionExpr(node: object, setter: string, args: readonly 
 									items: 'parameters',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildClosureParameters as unknown as (...items: never[]) => never)(...placeEach(items, place47))
+										(buildClosureParameters as unknown as (...items: never[]) => never)(...placeEach(items, place61)),
+									inner: TSKindId.ClosureParametersElements
 								},
 								(value: Admit<NonNullable<T.ClosureExpressionExpr.Config>['parameters']>) =>
 									buildClosureExpressionExpr$set(node, 'parameters', { parameters: value })
@@ -22768,12 +23054,16 @@ function withClosureExpressionExpr(node: object, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildClosureParameters()
-							: (buildClosureParameters as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place47) as never[])
-								))(args)
+							: buildClosureParameters(
+									isNodeOfKind(v, TSKindId.ClosureParametersElements)
+										? (v as never)
+										: (buildClosureParametersElements as unknown as (...items: never[]) => never)(
+												...(placeEach(v, place61) as never[])
+											)
+								))(wholeOr(args, [TSKindId.ClosureParametersElements]))
 				],
 				[TSKindId.ClosureParameters],
-				[TSKindId.ClosureParameters]
+				[TSKindId.ClosureParametersElements]
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ClosureExpressionExpr.Config>['body']>) =>
@@ -23400,7 +23690,7 @@ function withFunctionTypeTrait(node: object, setter: string, args: readonly unkn
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: place27
@@ -23679,7 +23969,7 @@ function withFunctionTypePointer(node: object, setter: string, args: readonly un
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -23730,7 +24020,7 @@ function withFunctionTypePointer(node: object, setter: string, args: readonly un
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: place27
@@ -24109,7 +24399,7 @@ function withWherePredicateTypeBound(node: object, setter: string, args: readonl
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -25561,7 +25851,7 @@ function withDelimTokenTreeParen(node: object, setter: string, args: readonly un
 	switch (setter) {
 		case 'tokens':
 			return applySetter(args, (...vs: Admit<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>[]) =>
-				rebuilt(node, handle, () => buildDelimTokenTreeParen$patch(node, ...placeEach(restItems(vs), place63)))
+				rebuilt(node, handle, () => buildDelimTokenTreeParen$patch(node, ...placeEach(restItems(vs), place64)))
 			);
 	}
 	throw new Error(`delim_token_tree_paren has no $with.${setter}`);
@@ -25610,7 +25900,7 @@ function withDelimTokenTreeBracket(node: object, setter: string, args: readonly 
 	switch (setter) {
 		case 'tokens':
 			return applySetter(args, (...vs: Admit<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>[]) =>
-				rebuilt(node, handle, () => buildDelimTokenTreeBracket$patch(node, ...placeEach(restItems(vs), place63)))
+				rebuilt(node, handle, () => buildDelimTokenTreeBracket$patch(node, ...placeEach(restItems(vs), place64)))
 			);
 	}
 	throw new Error(`delim_token_tree_bracket has no $with.${setter}`);
@@ -25659,7 +25949,7 @@ function withDelimTokenTreeBrace(node: object, setter: string, args: readonly un
 	switch (setter) {
 		case 'tokens':
 			return applySetter(args, (...vs: Admit<T.NonSpecialToken | TSKindId.Dollar | T.DelimTokenTree>[]) =>
-				rebuilt(node, handle, () => buildDelimTokenTreeBrace$patch(node, ...placeEach(restItems(vs), place63)))
+				rebuilt(node, handle, () => buildDelimTokenTreeBrace$patch(node, ...placeEach(restItems(vs), place64)))
 			);
 	}
 	throw new Error(`delim_token_tree_brace has no $with.${setter}`);
@@ -27022,7 +27312,7 @@ function withStructItemNamed(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -27450,7 +27740,7 @@ function withStructItemTuple(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -27770,7 +28060,7 @@ function withStructItemUnit(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -28084,7 +28374,7 @@ function withAttributedEnumVariant(node: object, setter: string, args: readonly 
 		case 'enumVariant':
 			return applySetter(args, (value: Admit<T.EnumVariant>) =>
 				rebuilt(node, handle, () =>
-					buildAttributedEnumVariant$set(node, 'enumVariant', { enumVariant: place66(value) })
+					buildAttributedEnumVariant$set(node, 'enumVariant', { enumVariant: place67(value) })
 				)
 			);
 	}
@@ -28218,7 +28508,7 @@ function withAttributedParameter(node: object, setter: string, args: readonly un
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.AttributedParameter.Config>['content']>) =>
-				rebuilt(node, handle, () => buildAttributedParameter$set(node, 'content', { content: place67(value) }))
+				rebuilt(node, handle, () => buildAttributedParameter$set(node, 'content', { content: place68(value) }))
 			);
 	}
 	throw new Error(`attributed_parameter has no $with.${setter}`);
@@ -28657,7 +28947,7 @@ function withTypeArgument(node: object, setter: string, args: readonly unknown[]
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.TypeArgument.Config>['content']>) =>
-				rebuilt(node, handle, () => buildTypeArgument$set(node, 'content', { content: place68(value) }))
+				rebuilt(node, handle, () => buildTypeArgument$set(node, 'content', { content: place69(value) }))
 			);
 		case 'traitBounds':
 			return hoistedWith(
@@ -28792,7 +29082,7 @@ function withParenthesizedTraitBound(node: object, setter: string, args: readonl
 			return applySetter(
 				args,
 				(value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>) =>
-					rebuilt(node, handle, () => buildParenthesizedTraitBound$patch(node, place69(value)))
+					rebuilt(node, handle, () => buildParenthesizedTraitBound$patch(node, place70(value)))
 			);
 	}
 	throw new Error(`parenthesized_trait_bound has no $with.${setter}`);
@@ -28842,7 +29132,7 @@ function withParenthesizedPattern(node: object, setter: string, args: readonly u
 			return applySetter(
 				args,
 				(value: Admit<NonNullable<Exclude<T.Pattern, T.RemainingFieldPattern> | T.RangePattern | T.OrPattern>>) =>
-					rebuilt(node, handle, () => buildParenthesizedPattern$patch(node, place70(value)))
+					rebuilt(node, handle, () => buildParenthesizedPattern$patch(node, place71(value)))
 			);
 	}
 	throw new Error(`parenthesized_pattern has no $with.${setter}`);
@@ -29539,7 +29829,7 @@ function withAttributedTypeParameter(node: object, setter: string, args: readonl
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.TypeParameter | T.LifetimeParameter | T.ConstParameter>) =>
-				rebuilt(node, handle, () => buildAttributedTypeParameter$set(node, 'content', { content: place73(value) }))
+				rebuilt(node, handle, () => buildAttributedTypeParameter$set(node, 'content', { content: place74(value) }))
 			);
 	}
 	throw new Error(`attributed_type_parameter has no $with.${setter}`);
@@ -30568,7 +30858,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 	switch (setter) {
 		case 'receiver':
 			return applySetter(args, (value: Admit<T.AttributedParameterReceiver>) =>
-				rebuilt(node, handle, () => buildParametersElementsReceiver$set(node, 'receiver', { receiver: place74(value) }))
+				rebuilt(node, handle, () => buildParametersElementsReceiver$set(node, 'receiver', { receiver: place75(value) }))
 			);
 		case 'parametersElementsReceiverGroup':
 			return applySetter(args, (...args: unknown[]) =>
@@ -30588,14 +30878,14 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 							element: {
 								keys: ['attributeItem', 'content'],
 								make: buildAttributedParameter,
-								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+								wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 							},
 							inner: TSKindId.ParametersElements,
 							alone: [TSKindId.ParametersElementsReceiverGroup, TSKindId.ParametersElements]
 						},
 						(value?: Admit<T.ParametersElementsReceiverGroup>) =>
 							buildParametersElementsReceiver$set(node, 'parametersElementsReceiverGroup', {
-								parametersElementsReceiverGroup: place75(value)
+								parametersElementsReceiverGroup: place76(value)
 							})
 					)
 				)
@@ -30616,7 +30906,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						'attributeItem',
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
-							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place74(value) }),
+							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place75(value) }),
 						() => readGroup_receiver.call(node)
 					)
 				)
@@ -30637,7 +30927,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						'content',
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
-							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place74(value) }),
+							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place75(value) }),
 						() => readGroup_receiver.call(node)
 					)
 				)
@@ -30774,7 +31064,7 @@ function withParametersElementsReceiverGroup(node: object, setter: string, args:
 									element: {
 										keys: ['attributeItem', 'content'],
 										make: buildAttributedParameter,
-										wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+										wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 									}
 								},
 								(value?: Admit<NonNullable<T.ParametersElements>>) =>
@@ -30938,7 +31228,7 @@ function withParenTokenTreeMacro(node: object, setter: string, args: readonly un
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildParenTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place77)))
+				) => rebuilt(node, handle, () => buildParenTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
 			);
 	}
 	throw new Error(`paren_token_tree_macro has no $with.${setter}`);
@@ -31048,7 +31338,7 @@ function withBracketTokenTreeMacro(node: object, setter: string, args: readonly 
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildBracketTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place77)))
+				) => rebuilt(node, handle, () => buildBracketTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
 			);
 	}
 	throw new Error(`bracket_token_tree_macro has no $with.${setter}`);
@@ -31158,7 +31448,7 @@ function withBraceTokenTreeMacro(node: object, setter: string, args: readonly un
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildBraceTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place77)))
+				) => rebuilt(node, handle, () => buildBraceTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
 			);
 	}
 	throw new Error(`brace_token_tree_macro has no $with.${setter}`);
@@ -31368,7 +31658,7 @@ function withMacroType(node: object, setter: string, args: readonly unknown[]): 
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place63)),
+								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place64)),
 							arrays: true
 						},
 						(value: Admit<T.DelimTokenTree>) =>
@@ -31380,10 +31670,10 @@ function withMacroType(node: object, setter: string, args: readonly unknown[]): 
 	throw new Error(`macro_type has no $with.${setter}`);
 }
 
-export function buildClosureParameter<V extends Admit<T.Pattern>>(
+export function buildClosureParameter<V extends Admit<T.PatternNoTopAlt>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ClosureParameter, 'content'>>
 ): T.ClosureParameter.Bound;
-export function buildClosureParameter(value: Admit<T.Pattern>): T.ClosureParameter.Bound {
+export function buildClosureParameter(value: Admit<T.PatternNoTopAlt>): T.ClosureParameter.Bound {
 	const _content = kindIdStorage<NonNullable<T.ClosureParameter['_content']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'closure_parameter', { content: _content });
@@ -31397,7 +31687,7 @@ export function buildClosureParameter(value: Admit<T.Pattern>): T.ClosureParamet
 	});
 }
 
-function buildClosureParameter$patch(source: object, value: Admit<T.Pattern>): T.ClosureParameter.Bound {
+function buildClosureParameter$patch(source: object, value: Admit<T.PatternNoTopAlt>): T.ClosureParameter.Bound {
 	const _content = kindIdStorage<NonNullable<T.ClosureParameter['_content']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'closure_parameter', { content: _content });
@@ -31414,8 +31704,8 @@ function withClosureParameter(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<NonNullable<T.Pattern>>) =>
-				rebuilt(node, handle, () => buildClosureParameter$patch(node, placePattern(value)))
+			return applySetter(args, (value: Admit<NonNullable<T.PatternNoTopAlt>>) =>
+				rebuilt(node, handle, () => buildClosureParameter$patch(node, value))
 			);
 	}
 	throw new Error(`closure_parameter has no $with.${setter}`);
@@ -31600,7 +31890,7 @@ function withMacroPattern(node: object, setter: string, args: readonly unknown[]
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place63)),
+								(buildDelimTokenTreeParen as unknown as (...items: never[]) => never)(...placeEach(items, place64)),
 							arrays: true
 						},
 						(value: Admit<T.DelimTokenTree>) =>
@@ -32078,7 +32368,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -32121,7 +32411,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: place27
@@ -32657,7 +32947,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 									element: {
 										keys: ['attributeItems', 'content'],
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place73 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place74 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -32700,7 +32990,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 					element: {
 						keys: ['attributeItem', 'content'],
 						make: buildAttributedParameter,
-						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place67 }
+						wrapper: { kind: TSKindId.AttributedParameter, content: 'content', place: place68 }
 					},
 					forms: [TSKindId.ParametersElementsReceiver],
 					place: place27
@@ -32917,6 +33207,7 @@ export type FluentKindMap = {
 	parenthesized_type: T.ParenthesizedType.Bound;
 	tuple_type_elements: T.TupleTypeElements.Bound;
 	slice_type: T.SliceType.Bound;
+	closure_parameters_elements: T.ClosureParametersElements.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -33193,6 +33484,7 @@ export const _factoryMap = {
 	parenthesized_type: buildParenthesizedType,
 	tuple_type_elements: buildTupleTypeElements,
 	slice_type: buildSliceType,
+	closure_parameters_elements: buildClosureParametersElements,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -33474,84 +33766,85 @@ export const builtViews: BuiltViews = Object.freeze({
 		363: withParenthesizedType,
 		364: withTupleTypeElements,
 		365: withSliceType,
-		370: withAttributedElement,
-		371: withArrayExpressionListElements,
-		372: withTupleExpressionElements,
-		375: withAttributeInput,
-		376: withClosureExpressionBlock,
-		377: withClosureExpressionExpr,
-		378: withReferenceExpressionRaw,
-		379: withReferenceExpressionRawMutable,
-		380: withReferenceExpressionMutable,
-		381: withReferenceExpressionBare,
-		382: withImplItemPositiveClause,
-		383: withImplItemNegativeClause,
-		384: withVisibilityModifierPublicScopePath,
-		385: withVisibilityModifierPublicScope,
-		386: withVisibilityModifierPublic,
-		387: withFunctionTypeTrait,
-		388: withFunctionTypePointer,
-		389: withWherePredicateLifetime,
-		390: withWherePredicateTypeBound,
-		391: withModItemExternal,
-		392: withModItemInline,
-		393: withPointerTypeImmutable,
-		394: withPointerTypeMutable,
-		396: withRangeExpressionBounded,
-		397: withRangeExpressionLowerBounded,
-		398: withRangeExpressionUpperBounded,
-		399: withRangeExpressionUnbounded,
-		400: withExpressionStatementTerminated,
-		401: withMatchArmExpression,
-		402: withMatchArmBlock,
-		404: withLineCommentDocOuter,
-		405: withLineCommentDocInner,
-		406: withBlockCommentDocOuter,
-		407: withBlockCommentDocInner,
-		409: withParenTokenTreeMacro,
-		410: withBracketTokenTreeMacro,
-		411: withBraceTokenTreeMacro,
-		415: withDelimTokenTreeParen,
-		416: withDelimTokenTreeBracket,
-		417: withDelimTokenTreeBrace,
-		418: withFieldPatternShorthand,
-		419: withFieldPatternNamed,
-		420: withMacroDefinitionParen,
-		421: withMacroDefinitionBracket,
-		422: withMacroDefinitionBrace,
-		423: withRangePatternUpperBounded,
-		424: withRangePatternBounded,
-		425: withRangePatternLowerBounded,
-		426: withStructItemNamed,
-		427: withStructItemTuple,
-		428: withStructItemUnit,
-		429: withAttributedFieldDeclaration,
-		430: withAttributedEnumVariant,
-		431: withAttributedParameter,
-		432: withArgument,
-		433: withAttributedOrderedField,
-		434: withTypeArgument,
-		435: withMatchBlockArms,
-		436: withParenthesizedTraitBound,
-		440: withParenthesizedPattern,
-		443: withOrPatternList,
-		444: withOrPatternPrefix,
-		445: withTuplePatternElements,
-		446: withArrayExpressionRepeat,
-		447: withArrayExpressionList,
-		448: withAttributedTypeParameter,
-		449: withTraitInterfaceDeclarationBody,
-		450: withExtensionDeclarationBody,
-		451: withReceiverParameterDeclaration,
-		452: withAttributedParameterReceiver,
-		453: withParametersElementsReceiver,
-		454: withParametersElementsReceiverGroup,
-		488: withClosureParameter,
-		489: withConstPattern,
-		492: withMacroPattern,
-		493: withMacroType,
-		494: withMethodDeclaration,
-		496: withSignatureMethodDeclaration
+		370: withClosureParametersElements,
+		371: withAttributedElement,
+		372: withArrayExpressionListElements,
+		373: withTupleExpressionElements,
+		376: withAttributeInput,
+		377: withClosureExpressionBlock,
+		378: withClosureExpressionExpr,
+		379: withReferenceExpressionRaw,
+		380: withReferenceExpressionRawMutable,
+		381: withReferenceExpressionMutable,
+		382: withReferenceExpressionBare,
+		383: withImplItemPositiveClause,
+		384: withImplItemNegativeClause,
+		385: withVisibilityModifierPublicScopePath,
+		386: withVisibilityModifierPublicScope,
+		387: withVisibilityModifierPublic,
+		388: withFunctionTypeTrait,
+		389: withFunctionTypePointer,
+		390: withWherePredicateLifetime,
+		391: withWherePredicateTypeBound,
+		392: withModItemExternal,
+		393: withModItemInline,
+		394: withPointerTypeImmutable,
+		395: withPointerTypeMutable,
+		397: withRangeExpressionBounded,
+		398: withRangeExpressionLowerBounded,
+		399: withRangeExpressionUpperBounded,
+		400: withRangeExpressionUnbounded,
+		401: withExpressionStatementTerminated,
+		402: withMatchArmExpression,
+		403: withMatchArmBlock,
+		405: withLineCommentDocOuter,
+		406: withLineCommentDocInner,
+		407: withBlockCommentDocOuter,
+		408: withBlockCommentDocInner,
+		410: withParenTokenTreeMacro,
+		411: withBracketTokenTreeMacro,
+		412: withBraceTokenTreeMacro,
+		416: withDelimTokenTreeParen,
+		417: withDelimTokenTreeBracket,
+		418: withDelimTokenTreeBrace,
+		419: withFieldPatternShorthand,
+		420: withFieldPatternNamed,
+		421: withMacroDefinitionParen,
+		422: withMacroDefinitionBracket,
+		423: withMacroDefinitionBrace,
+		424: withRangePatternUpperBounded,
+		425: withRangePatternBounded,
+		426: withRangePatternLowerBounded,
+		427: withStructItemNamed,
+		428: withStructItemTuple,
+		429: withStructItemUnit,
+		430: withAttributedFieldDeclaration,
+		431: withAttributedEnumVariant,
+		432: withAttributedParameter,
+		433: withArgument,
+		434: withAttributedOrderedField,
+		435: withTypeArgument,
+		436: withMatchBlockArms,
+		437: withParenthesizedTraitBound,
+		441: withParenthesizedPattern,
+		444: withOrPatternList,
+		445: withOrPatternPrefix,
+		446: withTuplePatternElements,
+		447: withArrayExpressionRepeat,
+		448: withArrayExpressionList,
+		449: withAttributedTypeParameter,
+		450: withTraitInterfaceDeclarationBody,
+		451: withExtensionDeclarationBody,
+		452: withReceiverParameterDeclaration,
+		453: withAttributedParameterReceiver,
+		454: withParametersElementsReceiver,
+		455: withParametersElementsReceiverGroup,
+		489: withClosureParameter,
+		490: withConstPattern,
+		493: withMacroPattern,
+		494: withMacroType,
+		495: withMethodDeclaration,
+		497: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		127: 4,
@@ -33713,13 +34006,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		363: 3,
 		364: 3,
 		365: 3,
-		370: 4,
-		371: 3,
+		370: 3,
+		371: 4,
 		372: 3,
-		375: 4,
-		376: 6,
-		377: 5,
-		378: 3,
+		373: 3,
+		376: 4,
+		377: 6,
+		378: 5,
 		379: 3,
 		380: 3,
 		381: 3,
@@ -33728,69 +34021,70 @@ export const builtViews: BuiltViews = Object.freeze({
 		384: 3,
 		385: 3,
 		386: 3,
-		387: 5,
-		388: 7,
-		389: 4,
-		390: 5,
-		391: 4,
-		392: 5,
-		393: 3,
+		387: 3,
+		388: 5,
+		389: 7,
+		390: 4,
+		391: 5,
+		392: 4,
+		393: 5,
 		394: 3,
-		396: 5,
-		397: 3,
+		395: 3,
+		397: 5,
 		398: 3,
-		399: 2,
-		400: 3,
-		401: 5,
+		399: 3,
+		400: 2,
+		401: 3,
 		402: 5,
-		404: 3,
+		403: 5,
 		405: 3,
 		406: 3,
 		407: 3,
-		409: 3,
+		408: 3,
 		410: 3,
 		411: 3,
-		415: 3,
+		412: 3,
 		416: 3,
 		417: 3,
-		418: 4,
-		419: 5,
-		420: 4,
+		418: 3,
+		419: 4,
+		420: 5,
 		421: 4,
 		422: 4,
 		423: 4,
-		424: 5,
-		425: 3,
-		426: 7,
+		424: 4,
+		425: 5,
+		426: 3,
 		427: 7,
-		428: 5,
-		429: 4,
+		428: 7,
+		429: 5,
 		430: 4,
 		431: 4,
 		432: 4,
-		433: 5,
-		434: 4,
-		435: 3,
+		433: 4,
+		434: 5,
+		435: 4,
 		436: 3,
-		440: 3,
-		443: 4,
-		444: 3,
+		437: 3,
+		441: 3,
+		444: 4,
 		445: 3,
-		446: 4,
-		447: 3,
-		448: 4,
-		449: 3,
+		446: 3,
+		447: 4,
+		448: 3,
+		449: 4,
 		450: 3,
-		451: 4,
+		451: 3,
 		452: 4,
 		453: 4,
-		454: 3,
-		488: 3,
+		454: 4,
+		455: 3,
 		489: 3,
-		492: 4,
+		490: 3,
 		493: 4,
-		494: 11,
-		496: 10
+		494: 4,
+		495: 11,
+		497: 10
 	}),
 	cells: Object.freeze({
 		127: 2,
@@ -33955,10 +34249,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		370: 2,
 		371: 2,
 		372: 2,
-		375: 2,
-		376: 3,
+		373: 2,
+		376: 2,
 		377: 3,
-		378: 2,
+		378: 3,
 		379: 2,
 		380: 2,
 		381: 2,
@@ -33968,33 +34262,33 @@ export const builtViews: BuiltViews = Object.freeze({
 		385: 2,
 		386: 2,
 		387: 2,
-		388: 3,
-		389: 2,
+		388: 2,
+		389: 3,
 		390: 2,
 		391: 2,
 		392: 2,
 		393: 2,
 		394: 2,
-		396: 2,
+		395: 2,
 		397: 2,
 		398: 2,
 		399: 2,
 		400: 2,
 		401: 2,
 		402: 2,
-		404: 2,
+		403: 2,
 		405: 2,
 		406: 2,
 		407: 2,
-		409: 2,
+		408: 2,
 		410: 2,
 		411: 2,
-		415: 2,
+		412: 2,
 		416: 2,
 		417: 2,
-		418: 3,
+		418: 2,
 		419: 3,
-		420: 2,
+		420: 3,
 		421: 2,
 		422: 2,
 		423: 2,
@@ -34011,8 +34305,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		434: 2,
 		435: 2,
 		436: 2,
-		440: 2,
-		443: 2,
+		437: 2,
+		441: 2,
 		444: 2,
 		445: 2,
 		446: 2,
@@ -34020,16 +34314,17 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: 2,
 		449: 2,
 		450: 2,
-		451: 3,
-		452: 2,
+		451: 2,
+		452: 3,
 		453: 2,
 		454: 2,
-		488: 2,
+		455: 2,
 		489: 2,
-		492: 2,
+		490: 2,
 		493: 2,
-		494: 3,
-		496: 3
+		494: 2,
+		495: 3,
+		497: 3
 	}),
 	places: Object.freeze({
 		127: [[2, false, '_content']],
@@ -34424,7 +34719,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_body']
 		],
 		298: [[2, false, '_body']],
-		300: [[2, true, '_parameters']],
+		300: [[2, false, '_parameters']],
 		301: [[2, false, '_name']],
 		302: [
 			[2, false, '_label'],
@@ -34566,22 +34861,26 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		365: [[2, false, '_element']],
 		370: [
-			[2, true, '_attributes'],
-			[3, false, '_expression']
-		],
-		371: [
 			[2, true, '_item'],
 			['side', true, false]
+		],
+		371: [
+			[2, true, '_attributes'],
+			[3, false, '_expression']
 		],
 		372: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		375: [
+		373: [
+			[2, true, '_item'],
+			['side', true, false]
+		],
+		376: [
 			[2, false, '_value'],
 			[3, false, '_arguments']
 		],
-		376: [
+		377: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
@@ -34589,97 +34888,93 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, false, '_return_type'],
 			[5, false, '_body']
 		],
-		377: [
+		378: [
 			[2, 0, '_static'],
 			[2, 1, '_async'],
 			[2, 2, '_move'],
 			[3, false, '_parameters'],
 			[4, false, '_body']
 		],
-		378: [[2, false, '_argument']],
 		379: [[2, false, '_argument']],
 		380: [[2, false, '_argument']],
 		381: [[2, false, '_argument']],
-		382: [[2, false, '_trait']],
+		382: [[2, false, '_argument']],
 		383: [[2, false, '_trait']],
-		384: [[2, false, '_path']],
-		385: [[2, false, '_content']],
-		386: [[2, false, '_visibility_modifier_public_scope']],
-		387: [
+		384: [[2, false, '_trait']],
+		385: [[2, false, '_path']],
+		386: [[2, false, '_content']],
+		387: [[2, false, '_visibility_modifier_public_scope']],
+		388: [
 			[2, false, '_trait'],
 			[3, false, '_parameters'],
 			[4, false, '_return_type']
 		],
-		388: [
+		389: [
 			[3, false, '_type_parameters'],
 			[2, 0, '_unsafe'],
 			[4, false, '_extern'],
 			[5, false, '_parameters'],
 			[6, false, '_return_type']
 		],
-		389: [
+		390: [
 			[2, false, '_bounded'],
 			[3, false, '_bounds']
 		],
-		390: [
+		391: [
 			[2, false, '_type_parameters'],
 			[3, false, '_bounded'],
 			[4, false, '_bounds']
 		],
-		391: [
+		392: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name']
 		],
-		392: [
+		393: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_body']
 		],
-		393: [[2, false, '_type']],
 		394: [[2, false, '_type']],
-		396: [
+		395: [[2, false, '_type']],
+		397: [
 			[2, false, '_start'],
 			[3, false, '_operator'],
 			[4, false, '_end']
 		],
-		397: [[2, false, '_start']],
-		398: [[2, false, '_end']],
-		399: [],
-		400: [[2, false, '_expression']],
-		401: [
-			[2, true, '_attributes'],
-			[3, false, '_match'],
-			[4, false, '_body']
-		],
+		398: [[2, false, '_start']],
+		399: [[2, false, '_end']],
+		400: [],
+		401: [[2, false, '_expression']],
 		402: [
 			[2, true, '_attributes'],
 			[3, false, '_match'],
 			[4, false, '_body']
 		],
-		404: [[2, false, '_doc']],
+		403: [
+			[2, true, '_attributes'],
+			[3, false, '_match'],
+			[4, false, '_body']
+		],
 		405: [[2, false, '_doc']],
 		406: [[2, false, '_doc']],
 		407: [[2, false, '_doc']],
-		409: [[2, true, '_tokens']],
+		408: [[2, false, '_doc']],
 		410: [[2, true, '_tokens']],
 		411: [[2, true, '_tokens']],
-		415: [[2, true, '_tokens']],
+		412: [[2, true, '_tokens']],
 		416: [[2, true, '_tokens']],
 		417: [[2, true, '_tokens']],
-		418: [
+		418: [[2, true, '_tokens']],
+		419: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[3, false, '_member']
 		],
-		419: [
+		420: [
 			[2, 0, '_by_reference'],
 			[2, 1, '_mutable'],
 			[3, false, '_member'],
 			[4, false, '_pattern']
-		],
-		420: [
-			[2, false, '_name'],
-			[3, false, '_macro_rules']
 		],
 		421: [
 			[2, false, '_name'],
@@ -34690,106 +34985,110 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_macro_rules']
 		],
 		423: [
+			[2, false, '_name'],
+			[3, false, '_macro_rules']
+		],
+		424: [
 			[2, false, '_operator'],
 			[3, false, '_end']
 		],
-		424: [
+		425: [
 			[2, false, '_start'],
 			[3, false, '_operator'],
 			[4, false, '_end']
 		],
-		425: [[2, false, '_start']],
-		426: [
+		426: [[2, false, '_start']],
+		427: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_where_clause'],
 			[6, false, '_body']
 		],
-		427: [
+		428: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_body'],
 			[6, false, '_where_clause']
 		],
-		428: [
+		429: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters']
 		],
-		429: [
+		430: [
 			[2, true, '_attribute_item'],
 			[3, false, '_field_declaration']
 		],
-		430: [
+		431: [
 			[2, true, '_attribute_item'],
 			[3, false, '_enum_variant']
 		],
-		431: [
+		432: [
 			[2, false, '_attribute_item'],
 			[3, false, '_content']
 		],
-		432: [
+		433: [
 			[2, true, '_attribute_item'],
 			[3, false, '_expression']
 		],
-		433: [
+		434: [
 			[2, true, '_attribute_item'],
 			[3, false, '_visibility_modifier'],
 			[4, false, '_type']
 		],
-		434: [
+		435: [
 			[2, false, '_content'],
 			[3, false, '_trait_bounds']
 		],
-		435: [[2, true, '_arms']],
-		436: [[2, false, '_type']],
-		440: [[2, false, '_pattern']],
-		443: [
+		436: [[2, true, '_arms']],
+		437: [[2, false, '_type']],
+		441: [[2, false, '_pattern']],
+		444: [
 			[2, false, '_leading_vert'],
 			[3, false, '_elements']
 		],
-		444: [[2, false, '_pattern']],
-		445: [
+		445: [[2, false, '_pattern']],
+		446: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		446: [
+		447: [
 			[2, false, '_element'],
 			[3, false, '_length']
 		],
-		447: [[2, false, '_elements']],
-		448: [
+		448: [[2, false, '_elements']],
+		449: [
 			[2, true, '_attribute_item'],
 			[3, false, '_content']
 		],
-		449: [[2, true, '_declarations']],
 		450: [[2, true, '_declarations']],
-		451: [
+		451: [[2, true, '_declarations']],
+		452: [
 			[2, 0, '_mutable'],
 			[3, false, '_type']
 		],
-		452: [
+		453: [
 			[2, false, '_attribute_item'],
 			[3, false, '_content']
 		],
-		453: [
+		454: [
 			[2, false, '_receiver'],
 			[3, false, '_parameters_elements_receiver_group']
 		],
-		454: [[2, false, '_elements']],
-		488: [[2, false, '_content']],
-		489: [[2, false, '_body']],
-		492: [
-			[2, false, '_callee'],
-			[3, false, '_arguments']
-		],
+		455: [[2, false, '_elements']],
+		489: [[2, false, '_content']],
+		490: [[2, false, '_body']],
 		493: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
 		494: [
+			[2, false, '_callee'],
+			[3, false, '_arguments']
+		],
+		495: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -34803,7 +35102,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, false, '_where_clause'],
 			[10, false, '_body']
 		],
-		496: [
+		497: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -34829,7 +35128,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		166: leafBlockCommentContent,
 		167: leafDocComment,
 		168: leafErrorSentinel,
-		403: leafLineCommentExtraSlashes,
-		408: leafBlockCommentRegular
+		404: leafLineCommentExtraSlashes,
+		409: leafBlockCommentRegular
 	})
 });

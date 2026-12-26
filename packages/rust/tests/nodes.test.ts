@@ -2886,6 +2886,26 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('closure_parameters_elements', () => {
+		it('factory produces correct type', () => {
+			const node = ir.closureParametersElements(
+				...[
+					{ $type: TSKindId.ClosureParameter, content: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
+			);
+			expect(node.$type).toBe(TSKindId.ClosureParametersElements);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.closureParametersElements(
+				...[
+					{ $type: TSKindId.ClosureParameter, content: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
+			);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('attributed_element', () => {
 		it('factory produces correct type', () => {
 			const node = ir.attributedElement({

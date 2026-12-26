@@ -36,3 +36,24 @@ describe('the safety of an item in an extern block', () => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});
 });
+
+describe('the parameters of a closure', () => {
+	it.each([
+		['comma after typed parameters', 'fn f() { let _ = |a: u8, b: u8,| a; }\n'],
+		['comma after one parameter', 'fn f() { let g = |a,| a; }\n'],
+		['comma after untyped parameters', 'fn f() { let g = |a, b,| a; }\n'],
+		['closure without parameters', 'fn f() { let _ = || 1; }\n'],
+		['alternatives in parentheses', 'fn f() { let g = |(1 | 2 | _)| 0; }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+
+	it.each([
+		['comma without a parameter', 'fn f() { let _ = |,| 1; }\n'],
+		['second comma at the end', 'fn f() { let _ = |a: u8,,| a; }\n'],
+		['comma before the first parameter', 'fn f() { let _ = |, a: u8| a; }\n'],
+		['list after a closed one', 'fn f() { let _ = |a, | b, c| 0; }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+});

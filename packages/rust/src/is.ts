@@ -300,7 +300,7 @@ export interface KindMembers {
 		| TSKindId.CharLiteralEscapedUnicodeFixed
 		| TSKindId.CharLiteralEscapedUnicodeBraced
 		| TSKindId.CharLiteralEscapedHex;
-	[437]:
+	[438]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.MacroType
 		| TSKindId.AbstractType
@@ -334,7 +334,7 @@ export interface KindMembers {
 		| TSKindId.CharKeyword
 		| TSKindId.SliceType
 		| TSKindId.ParenthesizedType;
-	[438]:
+	[439]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ConstPattern
 		| TSKindId.MacroPattern
@@ -367,7 +367,7 @@ export interface KindMembers {
 		| TSKindId.MutPattern
 		| TSKindId.WildcardPattern
 		| TSKindId.ParenthesizedPattern;
-	[441]:
+	[442]:
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ConstPattern
 		| TSKindId.MacroPattern
@@ -3046,6 +3046,22 @@ export interface IsGuards {
 		}
 	> & {
 		readonly $type: TSKindId.SliceType;
+	};
+	closureParametersElements<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ClosureParametersElements;
 	};
 	attributedElement<
 		T extends
@@ -6695,43 +6711,43 @@ export interface IsGuards {
 }
 
 const _supertype_statement_ids = new Set<number>([
-	180, 206, 257, 420, 421, 422, 179, 191, 192, 391, 392, 195, 426, 427, 428, 198, 199, 208, 209, 210, 213, 214, 215,
+	180, 206, 257, 421, 422, 423, 179, 191, 192, 392, 393, 195, 427, 428, 429, 198, 199, 208, 209, 210, 213, 214, 215,
 	223, 224, 205, 207
 ]);
 const _supertype_declarationStatement_ids = new Set<number>([
-	206, 257, 420, 421, 422, 179, 191, 192, 391, 392, 195, 426, 427, 428, 198, 199, 208, 209, 210, 213, 214, 215, 223,
+	206, 257, 421, 422, 423, 179, 191, 192, 392, 393, 195, 427, 428, 429, 198, 199, 208, 209, 210, 213, 214, 215, 223,
 	224, 205, 207
 ]);
-const _supertype_macroDefinition_ids = new Set<number>([420, 421, 422]);
-const _supertype_tokenTreePattern_ids = new Set<number>([409, 410, 411]);
-const _supertype_tokenTree_ids = new Set<number>([409, 410, 411]);
-const _supertype_modItem_ids = new Set<number>([391, 392]);
-const _supertype_structItem_ids = new Set<number>([426, 427, 428]);
-const _supertype_wherePredicate_ids = new Set<number>([389, 390]);
+const _supertype_macroDefinition_ids = new Set<number>([421, 422, 423]);
+const _supertype_tokenTreePattern_ids = new Set<number>([410, 411, 412]);
+const _supertype_tokenTree_ids = new Set<number>([410, 411, 412]);
+const _supertype_modItem_ids = new Set<number>([392, 393]);
+const _supertype_structItem_ids = new Set<number>([427, 428, 429]);
+const _supertype_wherePredicate_ids = new Set<number>([390, 391]);
 const _supertype_type_ids = new Set<number>([
-	261, 493, 253, 250, 393, 394, 244, 241, 242, 239, 387, 388, 1, 252, 254, 246, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
+	261, 494, 253, 250, 394, 395, 244, 241, 242, 239, 388, 389, 1, 252, 254, 246, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70,
 	71, 72, 73, 74, 75, 76, 77, 365, 363
 ]);
-const _supertype_functionType_ids = new Set<number>([387, 388]);
-const _supertype_pointerType_ids = new Set<number>([393, 394]);
+const _supertype_functionType_ids = new Set<number>([388, 389]);
+const _supertype_pointerType_ids = new Set<number>([394, 395]);
 const _supertype_expression_ids = new Set<number>([
-	261, 265, 378, 379, 380, 381, 266, 268, 269, 270, 271, 274, 272, 273, 330, 331, 148, 149, 150, 151, 146, 147, 118,
-	119, 142, 143, 144, 145, 163, 1, 128, 243, 305, 306, 446, 447, 278, 257, 279, 302, 303, 304, 376, 377, 277, 280, 307,
-	308, 309, 310, 311, 285, 290, 295, 296, 297, 298, 396, 397, 398, 399
+	261, 265, 379, 380, 381, 382, 266, 268, 269, 270, 271, 274, 272, 273, 330, 331, 148, 149, 150, 151, 146, 147, 118,
+	119, 142, 143, 144, 145, 163, 1, 128, 243, 305, 306, 447, 448, 278, 257, 279, 302, 303, 304, 377, 378, 277, 280, 307,
+	308, 309, 310, 311, 285, 290, 295, 296, 297, 298, 397, 398, 399, 400
 ]);
-const _supertype_delimTokenTree_ids = new Set<number>([415, 416, 417]);
-const _supertype_rangeExpression_ids = new Set<number>([396, 397, 398, 399]);
-const _supertype_referenceExpression_ids = new Set<number>([378, 379, 380, 381]);
-const _supertype_arrayExpression_ids = new Set<number>([446, 447]);
-const _supertype_matchArm_ids = new Set<number>([401, 402]);
-const _supertype_closureExpression_ids = new Set<number>([376, 377]);
+const _supertype_delimTokenTree_ids = new Set<number>([416, 417, 418]);
+const _supertype_rangeExpression_ids = new Set<number>([397, 398, 399, 400]);
+const _supertype_referenceExpression_ids = new Set<number>([379, 380, 381, 382]);
+const _supertype_arrayExpression_ids = new Set<number>([447, 448]);
+const _supertype_matchArm_ids = new Set<number>([402, 403]);
+const _supertype_closureExpression_ids = new Set<number>([377, 378]);
 const _supertype_pattern_ids = new Set<number>([
-	261, 489, 492, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
-	322, 315, 323, 324, 319, 320, 439, 440, 424, 425, 423, 443, 444
+	261, 490, 493, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
+	322, 315, 323, 324, 319, 320, 440, 441, 425, 426, 424, 444, 445
 ]);
-const _supertype_fieldPattern_ids = new Set<number>([418, 419]);
-const _supertype_rangePattern_ids = new Set<number>([424, 425, 423]);
-const _supertype_orPattern_ids = new Set<number>([443, 444]);
+const _supertype_fieldPattern_ids = new Set<number>([419, 420]);
+const _supertype_rangePattern_ids = new Set<number>([425, 426, 424]);
+const _supertype_orPattern_ids = new Set<number>([444, 445]);
 const _supertype_literal_ids = new Set<number>([
 	330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163
 ]);
@@ -6743,21 +6759,21 @@ const _supertype_charLiteral_ids = new Set<number>([148, 149, 150, 151, 146, 147
 const _supertype_escapeSequence_ids = new Set<number>([152, 153, 154, 155]);
 const _supertype_comment_ids = new Set<number>([335, 338]);
 const _supertype_patternNoTopAlt_ids = new Set<number>([
-	261, 489, 492, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
-	322, 315, 323, 324, 319, 320, 439, 440, 424, 425, 423
+	261, 490, 493, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
+	322, 315, 323, 324, 319, 320, 440, 441, 425, 426, 424
 ]);
 const _supertype_charLiteralEscaped_ids = new Set<number>([148, 149, 150, 151]);
-const _supertype_437_ids = new Set<number>([
-	261, 493, 253, 250, 393, 394, 244, 241, 242, 239, 387, 1, 252, 254, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
+const _supertype_438_ids = new Set<number>([
+	261, 494, 253, 250, 394, 395, 244, 241, 242, 239, 388, 1, 252, 254, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72,
 	73, 74, 75, 76, 77, 365, 363
 ]);
-const _supertype_438_ids = new Set<number>([
-	261, 489, 492, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
-	322, 315, 323, 324, 319, 320, 439, 440
+const _supertype_439_ids = new Set<number>([
+	261, 490, 493, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
+	322, 315, 323, 324, 319, 320, 440, 441
 ]);
-const _supertype_441_ids = new Set<number>([
-	261, 489, 492, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
-	322, 315, 323, 324, 320, 424, 425, 423, 443, 444, 439, 440
+const _supertype_442_ids = new Set<number>([
+	261, 490, 493, 330, 331, 148, 149, 150, 151, 146, 147, 118, 119, 142, 143, 144, 145, 163, 328, 1, 313, 314, 316, 317,
+	322, 315, 323, 324, 320, 425, 426, 424, 444, 445, 440, 441
 ]);
 const _supertype_layout_ids = new Set<number>([169, 170, 171, 172, 173, 174, 175, 176]);
 const _members = new Map<number, ReadonlySet<number>>([
@@ -6789,9 +6805,9 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
 	[TSKindId.PatternNoTopAlt, _supertype_patternNoTopAlt_ids],
 	[TSKindId.CharLiteralEscaped, _supertype_charLiteralEscaped_ids],
-	[437, _supertype_437_ids],
 	[438, _supertype_438_ids],
-	[441, _supertype_441_ids],
+	[439, _supertype_439_ids],
+	[442, _supertype_442_ids],
 	[TSKindId.FragmentSpecifier, new Set<number>([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26])],
 	[TSKindId.BooleanLiteral, new Set<number>([118, 119])],
 	[TSKindId.PrimitiveType, new Set<number>([61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77])],
@@ -7087,6 +7103,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ParenthesizedType_guard = _g(TSKindId.ParenthesizedType);
 	const _kind_TupleTypeElements_guard = _g(TSKindId.TupleTypeElements);
 	const _kind_SliceType_guard = _g(TSKindId.SliceType);
+	const _kind_ClosureParametersElements_guard = _g(TSKindId.ClosureParametersElements);
 	const _kind_AttributedElement_guard = _g(TSKindId.AttributedElement);
 	const _kind_ArrayExpressionListElements_guard = _g(TSKindId.ArrayExpressionListElements);
 	const _kind_TupleExpressionElements_guard = _g(TSKindId.TupleExpressionElements);
@@ -7291,7 +7308,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		lineComment: _form_LineComment_guard,
 		blockComment: _form_BlockComment_guard
 	});
-	const _supertype_charLiteralEscaped_guard = _vg(_mg(374), {
+	const _supertype_charLiteralEscaped_guard = _vg(_mg(375), {
 		simple: _kind_CharLiteralEscapedSimple_guard,
 		unicodeFixed: _kind_CharLiteralEscapedUnicodeFixed_guard,
 		unicodeBraced: _kind_CharLiteralEscapedUnicodeBraced_guard,
@@ -7470,6 +7487,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		parenthesizedType: _kind_ParenthesizedType_guard,
 		tupleTypeElements: _kind_TupleTypeElements_guard,
 		sliceType: _kind_SliceType_guard,
+		closureParametersElements: _kind_ClosureParametersElements_guard,
 		attributedElement: _kind_AttributedElement_guard,
 		arrayExpressionListElements: _kind_ArrayExpressionListElements_guard,
 		tupleExpressionElements: _kind_TupleExpressionElements_guard,
