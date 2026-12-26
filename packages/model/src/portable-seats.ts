@@ -18,7 +18,7 @@ export const mountHolderOf = ({ mounted }: { readonly mounted?: { readonly holde
 
 export const containersKey = (within: readonly object[]): string => JSON.stringify(within, (key, value: unknown) => (key === 'kind' ? undefined : value));
 
-type ModifierContainer = Parameters<typeof setsOn>[0] & { readonly builder?: string; readonly mounted?: unknown; readonly flatten?: boolean; readonly through?: readonly string[] };
+type ModifierContainer = Parameters<typeof setsOn>[0] & { readonly builder?: string; readonly mounted?: unknown; readonly flatten?: boolean };
 
 const buildsWithSet = (container: ModifierContainer, kind: number): boolean =>
 	setsOn(container, kind).length > 0 && container.builder !== undefined && container.mounted === undefined && container.flatten !== true;
@@ -50,19 +50,23 @@ interface Wrapping {
 	readonly at: readonly [number, string];
 	readonly kinds: readonly number[];
 	readonly many?: boolean;
-	readonly within?: readonly (ModifierContainer & { readonly slots?: readonly unknown[] })[];
+	readonly within?: readonly (ModifierContainer & { readonly slots?: readonly unknown[]; readonly through?: readonly string[]; readonly holder?: number })[];
 }
 
-const wraps = (seat: Wrapping): boolean => {
-	const inner = seat.within?.at(-1);
-	return seat.many !== true && inner !== undefined && inner.through === undefined && ((inner.slots?.length ?? 0) > 0 || seat.kinds.some((kind) => buildsWithSet(inner, kind)));
+const wrapperKindOf = ({ at, kinds, many, within }: Wrapping): number | undefined => {
+	const inner = within?.at(-1);
+	if (many === true || inner === undefined || ((inner.slots?.length ?? 0) === 0 && !kinds.some((kind) => buildsWithSet(inner, kind)))) return undefined;
+	return inner.through === undefined ? at[0] : inner.holder;
 };
 
 export const wrapperSeats = <S extends Wrapping>(seats: readonly S[]) =>
-	seats.flatMap((seat) => (wraps(seat) ? [{ at: seat.at, kinds: [seat.at[0]], within: seat.within!.slice(0, -1) as NonNullable<S['within']> }] : []));
+	seats.flatMap((seat) => {
+		const kind = wrapperKindOf(seat);
+		return kind === undefined ? [] : [{ at: seat.at, kinds: [kind], within: seat.within!.slice(0, -1) as NonNullable<S['within']> }];
+	});
 
 export const kindsWithWrappers = (seats: readonly Wrapping[], kinds: readonly number[]): readonly number[] => [
-	...new Set([...kinds, ...seats.flatMap((seat) => (wraps(seat) && seat.kinds.some((kind) => kinds.includes(kind)) ? [seat.at[0]] : []))])
+	...new Set([...kinds, ...seats.flatMap((seat) => (seat.kinds.some((kind) => kinds.includes(kind)) ? (wrapperKindOf(seat) ?? []) : []))])
 ];
 
 export const seatsOfBuilt = <S extends Wrapping>(seats: readonly S[]) => [...seats, ...wrapperSeats(seats)];

@@ -5,15 +5,15 @@ import type { RustMap } from './map.js';
 import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
-	ScopedIdentifier,
-	ScopedTypeIdentifier,
-	ScopedTypeIdentifierInExpressionPosition,
-	TokenTreeBrace,
-	TokenTreeBracket,
-	TokenTreeParen,
-	TokenTreePatternBrace,
-	TokenTreePatternBracket,
-	TokenTreePatternParen
+	BraceTokenTreeMacroInMatcher,
+	BraceTokenTreeMacroInTranscriber,
+	BracketTokenTreeMacroInMatcher,
+	BracketTokenTreeMacroInTranscriber,
+	ParenTokenTreeMacroInMatcher,
+	ParenTokenTreeMacroInTranscriber,
+	QualifiedIdentifierInExpression,
+	QualifiedIdentifierInStruct,
+	QualifiedIdentifierInType
 } from '../types-internal.js';
 import {
 	admittedStructure,
@@ -18739,8 +18739,8 @@ const declaration_function$208_statements = (value: declaration_function$Slots['
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -20487,8 +20487,8 @@ const declaration_function_private$208_statements = (value: declaration_function
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -22244,8 +22244,8 @@ const declaration_function_public$208_statements = (value: declaration_function_
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -24029,8 +24029,8 @@ const declaration_function_public_internal$208_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -25817,8 +25817,8 @@ const declaration_function_public_parent$208_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -27679,8 +27679,8 @@ const declaration_function_public_restricted$208_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -44544,8 +44544,8 @@ const declaration_member_method$492_statements = (value: declaration_member_meth
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -46319,8 +46319,8 @@ const declaration_member_method_private$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -48093,8 +48093,8 @@ const declaration_member_method_public$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -49902,8 +49902,8 @@ const declaration_member_method_public_internal$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -51712,8 +51712,8 @@ const declaration_member_method_public_parent$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -53582,8 +53582,8 @@ const declaration_member_method_public_restricted$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -63241,8 +63241,8 @@ const declaration_member_method_static$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -65050,8 +65050,8 @@ const declaration_member_method_static_private$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -66860,8 +66860,8 @@ const declaration_member_method_static_public$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -68670,8 +68670,8 @@ const declaration_member_method_static_public_internal$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -70480,8 +70480,8 @@ const declaration_member_method_static_public_parent$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -72350,8 +72350,8 @@ const declaration_member_method_static_public_restricted$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -122929,8 +122929,8 @@ const expression_lambda$375_statements = (value: expression_lambda$Slots['statem
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -124447,8 +124447,8 @@ const expression_lambda$376_statements = (value: expression_lambda$Slots['statem
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -133996,8 +133996,8 @@ const file$176_statements = (value: file$Slots['statements']) => {
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -134721,10 +134721,10 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords3, 'ScopedIdentifier.name'));
+					return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifierInExpression.name'));
 				}
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords3, 'ScopedIdentifier.name'));
+				return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifierInExpression.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134740,7 +134740,7 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 			if (value.$value === 'super') return identifier$129(value);
 			return statesOnly(value, 'super')
 				? 129
-				: identifier$1(admittedStructure(value, refusedWords3, 'ScopedIdentifier.name'));
+				: identifier$1(admittedStructure(value, refusedWords3, 'QualifiedIdentifierInExpression.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134762,12 +134762,12 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'ScopedIdentifier.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInExpression.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'ScopedIdentifier.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInExpression.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134789,7 +134789,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedIdentifier.qualifier'));
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifierInExpression.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -134805,8 +134805,8 @@ type identifier_qualified$261_name$Item = _I52;
 const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInStruct.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInStruct.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -134818,7 +134818,7 @@ const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifierInStruct.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134840,12 +134840,12 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInStruct.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInStruct.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134867,9 +134867,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(
-								admittedStructure(value, refusedWords1, 'ScopedTypeIdentifierInExpressionPosition.qualifier')
-							);
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifierInStruct.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -134885,8 +134883,8 @@ type identifier_qualified$262_name$Item = _I52;
 const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInType.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInType.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -134898,7 +134896,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedTypeIdentifier.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifierInType.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134920,12 +134918,12 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifier.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInType.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifier.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInType.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134947,7 +134945,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedTypeIdentifier.qualifier'));
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifierInType.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'instantiation':
@@ -147457,8 +147455,8 @@ const pattern_statement_block_const$487_statements = (value: pattern_statement_b
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -148566,8 +148564,8 @@ const statement_block$310_statements = (value: statement_block$Slots['statements
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -149650,8 +149648,8 @@ const statement_block_async$307_statements = (value: statement_block_async$Slots
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -150734,8 +150732,8 @@ const statement_block_const$297_statements = (value: statement_block_const$Slots
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -151818,8 +151816,8 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -152905,8 +152903,8 @@ const statement_block_try$309_statements = (value: statement_block_try$Slots['st
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -153989,8 +153987,8 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slo
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -155885,8 +155883,8 @@ const statement_if$284_statements = (value: statement_if$Slots['statements']) =>
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -157431,8 +157429,8 @@ const statement_loop$295_statements = (value: statement_loop$Slots['statements']
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -158903,8 +158901,8 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$S
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -160564,8 +160562,8 @@ const statement_loop_while$294_statements = (value: statement_loop_while$Slots['
 			seated(
 				value,
 				[
-					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
-					391, 419, 420, 421, 425, 426, 427
+					177, 178, 179, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256,
+					390, 391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -175135,7 +175133,7 @@ const identifier_lifetime$237 = (
 };
 const identifier_qualified$260 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260_261$Slots>
-): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
+): SupertypeSurface<QualifiedIdentifierInExpression, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$260_qualifier(input.qualifier),
@@ -175144,7 +175142,7 @@ const identifier_qualified$260 = (
 };
 const identifier_qualified$261 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260_261$Slots>
-): SupertypeSurface<ScopedTypeIdentifierInExpressionPosition, BoundByKindId> => {
+): SupertypeSurface<QualifiedIdentifierInStruct, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$261_qualifier(input.qualifier),
@@ -175153,7 +175151,7 @@ const identifier_qualified$261 = (
 };
 const identifier_qualified$262 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
-): SupertypeSurface<ScopedTypeIdentifier, BoundByKindId> => {
+): SupertypeSurface<QualifiedIdentifierInType, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$262_qualifier(input.qualifier),
@@ -175588,37 +175586,37 @@ const macro_repetition_zero_or_one$188 = (
 };
 const macro_token_tree_brace$410 = (
 	input: PathInput<RustMap, 'macro.token_tree.brace', 'brace'>
-): SupertypeSurface<TokenTreePatternBrace, BoundByKindId> => {
+): SupertypeSurface<BraceTokenTreeMacroInMatcher, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$410_tokens));
 };
 const macro_token_tree_brace$413 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
-): SupertypeSurface<TokenTreeBrace, BoundByKindId> => {
+): SupertypeSurface<BraceTokenTreeMacroInTranscriber, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$413_tokens));
 };
 const macro_token_tree_bracket$409 = (
 	input: PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
-): SupertypeSurface<TokenTreePatternBracket, BoundByKindId> => {
+): SupertypeSurface<BracketTokenTreeMacroInMatcher, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$409_tokens));
 };
 const macro_token_tree_bracket$412 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
-): SupertypeSurface<TokenTreeBracket, BoundByKindId> => {
+): SupertypeSurface<BracketTokenTreeMacroInTranscriber, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$412_tokens));
 };
 const macro_token_tree_paren$408 = (
 	input: PathInput<RustMap, 'macro.token_tree.paren', 'paren'>
-): SupertypeSurface<TokenTreePatternParen, BoundByKindId> => {
+): SupertypeSurface<ParenTokenTreeMacroInMatcher, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$408_tokens));
 };
 const macro_token_tree_paren$411 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
-): SupertypeSurface<TokenTreeParen, BoundByKindId> => {
+): SupertypeSurface<ParenTokenTreeMacroInTranscriber, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$411_tokens));
 };

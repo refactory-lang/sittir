@@ -478,6 +478,14 @@ The narrowings the portable map holds per path: for each slot whose set admits a
 
 Collects `MapNarrowings` from the typed slot sets, leaving out every slot with no narrowed child and every path with no such slot.
 
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapWrappers`
+
+The wrappers the portable map holds per path: for each slot, the kinds of the nodes it takes around what it holds, `decorated_definition` in the `statements` of python's `file`. A slot that takes none is left out, and so is a path with no such slot. The map's `wrappers` types what a slot takes as input. A read returns the structure inside, with the wrapper's slots and modifiers on it, so the types of reads never name a wrapper.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapWrappersOf`
+
+Collects `MapWrappers` from the build table, through the seats the build itself places a built wrapper by (`kindsWithWrappers`), so the types and the run time take the same nodes. A kind that one of the slot's paths already builds is left out.
+
 ### `packages/codegen/src/emitters/pinned/portable-build.ts::emitPortableBuild`
 
 The portable build module's entry in `EMITTERS`: it writes the module with `emitPortableModule` through the builders it is given and returns the program as the root to render, its diagnostics naming the module they are about.
