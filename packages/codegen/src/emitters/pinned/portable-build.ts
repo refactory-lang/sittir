@@ -764,7 +764,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const exact = input.slots[owner]?.[name];
 		const spelled = factsIn(arm, name).flatMap((fact) => fact.spellings.map((spelling) => spelling.item.$path));
 		if (spelled.length === 0) return exact;
-		return { paths: [...new Set([...(exact?.paths ?? []), ...spelled])].sort(), texts: exact?.texts ?? [], unmapped: exact?.unmapped ?? [], string: exact?.string ?? false, scalars: exact?.scalars ?? [], optional: true, narrowed: exact?.narrowed ?? [] };
+		return { paths: [...new Set([...(exact?.paths ?? []), ...spelled])].sort(), texts: exact?.texts ?? [], unmapped: exact?.unmapped ?? [], string: exact?.string ?? false, scalars: exact?.scalars ?? [], optional: true, narrowed: exact?.narrowed ?? [], ...(exact?.wrapped === true ? { wrapped: true as const } : {}) };
 	};
 	const factSeatOf = (arm: PortableBuildArm): readonly PortableSeat[] => {
 		const slots = [...new Set((arm.facts ?? []).map((fact) => fact.slot))];
@@ -784,8 +784,17 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return { within: mountHolderOf(arm, seat) === 'built' ? within.slice(0, -1) : within, sets: setFlagsOf(within, arm.kind) };
 	};
 	const distinctPlacings = (placings: readonly Placing[]): readonly Placing[] => [...new Map(placings.map((placing) => [`${containersKey(placing.within)}${placing.sets.join(' ')}`, placing] as const)).values()];
-	const rootPlacingsOf = (arm: PortableBuildArm): readonly Placing[] => {
-		const seats = modifierSeatsOf(tableSeats, arm.kind);
+	const slotSeatsOf = (path: string, arm: PortableBuildArm): readonly PortableSeat[] => {
+		const names = new Set(ownedNames(path, arm));
+		return tableSeats.flatMap((seat) => {
+			if (!seat.kinds.includes(arm.kind)) return [];
+			const within = seat.within ?? [];
+			const at = within.findLastIndex((container) => (container.slots ?? []).some((route) => names.has(route.name)));
+			return at < 0 || within.slice(at).some((container) => container.builder === undefined) ? [] : [{ ...seat, within: within.slice(at) }];
+		});
+	};
+	const rootPlacingsOf = (path: string, arm: PortableBuildArm): readonly Placing[] => {
+		const seats = [...modifierSeatsOf(tableSeats, arm.kind), ...slotSeatsOf(path, arm)];
 		const own: readonly Placing[] = seats.some((seat) => mountHolderOf(arm, seat) === 'built') ? [] : [{ within: [], sets: [] }];
 		return distinctPlacings([...own, ...[...factSeatOf(arm), ...seats].map((seat) => placingOf(arm, seat))]);
 	};
@@ -1240,8 +1249,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const recordItemType = (name: string, { owner, name: slotName, exact, parted, drops, holds, decided, tails, valued, valuedPaths, free }: ExactSlot, texts: boolean): void => {
 		const placed = exact.paths.filter((path) => viewed.has(path) && !drops.includes(path));
 		const takesNoText = (path: string): boolean => exact.structured === true && path !== exact.textPath && textInputs.has(path);
-		const ownNodes = (path: string): TypeNode =>
-			t.lookupType({ objectType: t.lookupType({ objectType: t.lookupType({ objectType: t.lookupType({ objectType: input.map, indexType: t.literalType(str('narrowings')) }), indexType: t.literalType(str(owner)) }), indexType: t.literalType(str(slotName)) }), indexType: t.literalType(str(path)) });
+		const mapSlotType = (member: 'narrowings' | 'wrappers'): TypeNode =>
+			t.lookupType({ objectType: t.lookupType({ objectType: t.lookupType({ objectType: input.map, indexType: t.literalType(str(member)) }), indexType: t.literalType(str(owner)) }), indexType: t.literalType(str(slotName)) });
+		const ownNodes = (path: string): TypeNode => t.lookupType({ objectType: mapSlotType('narrowings'), indexType: t.literalType(str(path)) });
 		const scalarType = (scalar: string): TypeNode => (scalar === 'true' ? t.literalType(t.true) : scalar === 'false' ? t.literalType(t.false) : scalar === 'integer' || scalar === 'float' || scalar === 'number' ? numberType : scalar);
 		const valueOf = (path: string): TypeNode => union([...new Set(valued.flatMap(([scalar, taker]) => (taker === path ? [scalar === 'integer' || scalar === 'float' ? 'number' : scalar] : [])))].map(scalarType));
 		const shared: TypeNode[] = [
@@ -1276,7 +1286,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			),
 			...exact.unmapped.map((unmapped) => typeRef(uses('Unmapped'), t.literalType(str(unmapped))))
 		];
-		itemTypes.set(name, { shared, own: placed.filter((path) => exact.narrowed.includes(path)).map(ownNodes) });
+		itemTypes.set(name, { shared, own: [...placed.filter((path) => exact.narrowed.includes(path)).map(ownNodes), ...(exact.wrapped === true ? [mapSlotType('wrappers')] : [])] });
 	};
 
 	const slotFunctionOf = (name: string, owner: string, arm: PortableBuildArm, slot: PortableSlotRoute, skip: number, every: readonly PortableSeat[]): string => {
@@ -2257,7 +2267,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				withNamesWritten(() => tracked(identifierOf(path), () => {
 					statements.splice(0, statements.length, otherPathGuard(path, value));
 					type = narrowedInput(pathInputType(path), [identifierOf(path)]);
-					const results = arms.map((arm) => (rootPlacingsOf(arm).every(({ within }) => within.length === 0) ? armReturnType(arm) : undefined));
+					const results = arms.map((arm) => (rootPlacingsOf(path, arm).every(({ within }) => within.length === 0) ? armReturnType(arm) : undefined));
 					if (results.every((result) => result !== undefined)) returns = union(results as TypeNode[]);
 					statements.push(...claimGuards(path, arms, value, false));
 					if (row.builds !== undefined) {
@@ -2274,7 +2284,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							generated = false;
 							break;
 						}
-						const placed = placement(path, arm, rootPlacingsOf(arm), value, (given) => call(id(name), given), 'the root');
+						const placed = placement(path, arm, rootPlacingsOf(path, arm), value, (given) => call(id(name), given), 'the root');
 						const condition = i === arms.length - 1 ? lastPickOf(path, arm, value, false) : pickOf(path, arm, value, false);
 						if (condition === undefined) {
 							statements.push(...placed);

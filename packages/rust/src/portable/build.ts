@@ -10178,7 +10178,9 @@ const clause_bounds_higher_ranked$216_type = (value: clause_bounds_higher_ranked
 			return unbuilt('clause.bounds.higher_ranked.type', value);
 	}
 };
-type clause_bounds_higher_ranked$216_typeParameters$item$Item = _I5;
+type clause_bounds_higher_ranked$216_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['clause.bounds.higher_ranked']['typeParameters'];
 const clause_bounds_higher_ranked$216_typeParameters$item = (
 	value: clause_bounds_higher_ranked$Slots['typeParameters']
 ) => {
@@ -10371,7 +10373,7 @@ const clause_bounds_use$246_bounds$item = (value: clause_bounds_use$246_bounds$i
 			return unbuilt('clause.bounds.use.bounds', value);
 	}
 };
-type clause_case_match$292_attributes$Item = _I0;
+type clause_case_match$292_attributes$Item = _I0 | RustMap['wrappers']['clause.case.match']['attributes'];
 const clause_case_match$292_attributes = (value: clause_case_match$401_400_292$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('clause.case.match.attributes', value);
@@ -10380,6 +10382,7 @@ const clause_case_match$292_attributes = (value: clause_case_match$401_400_292$S
 		return unnumbered('clause.case.match.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
+		if (seated(value, [191])) return value;
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
 	}
@@ -11316,7 +11319,7 @@ const clause_case_match$292_pattern = (value: clause_case_match$401_400_292$Slot
 			return unbuilt('clause.case.match.pattern', value);
 	}
 };
-type clause_case_match$400_attributes$Item = _I0;
+type clause_case_match$400_attributes$Item = _I0 | RustMap['wrappers']['clause.case.match']['attributes'];
 const clause_case_match$400_attributes = (value: clause_case_match$401_400_292$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('clause.case.match.attributes', value);
@@ -11325,6 +11328,7 @@ const clause_case_match$400_attributes = (value: clause_case_match$401_400_292$S
 		return unnumbered('clause.case.match.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
+		if (seated(value, [191])) return value;
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
 	}
@@ -12261,7 +12265,7 @@ const clause_case_match$400_pattern = (value: clause_case_match$401_400_292$Slot
 			return unbuilt('clause.case.match.pattern', value);
 	}
 };
-type clause_case_match$401_attributes$Item = _I0;
+type clause_case_match$401_attributes$Item = _I0 | RustMap['wrappers']['clause.case.match']['attributes'];
 const clause_case_match$401_attributes = (value: clause_case_match$401_400_292$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('clause.case.match.attributes', value);
@@ -12270,6 +12274,7 @@ const clause_case_match$401_attributes = (value: clause_case_match$401_400_292$S
 		return unnumbered('clause.case.match.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
+		if (seated(value, [191])) return value;
 		if (seated(value, [192])) return b.attributeItem(value);
 		return unseated('clause.case.match.attributes', value);
 	}
@@ -17602,7 +17607,7 @@ const declaration_extension$212_implements$1 = (value: declaration_extension$Slo
 			return unbuilt('declaration.extension.implements', value);
 	}
 };
-type declaration_extension$212_members$item$Item = _I18;
+type declaration_extension$212_members$item$Item = _I18 | RustMap['wrappers']['declaration.extension']['members'];
 const declaration_extension$212_members$item = (value: declaration_extension$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17620,8 +17625,8 @@ const declaration_extension$212_members$item = (value: declaration_extension$Slo
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420,
-					421, 425, 426, 427, 492
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
+					420, 421, 425, 426, 427, 492
 				]
 			)
 		)
@@ -18090,7 +18095,9 @@ const declaration_extension$212_type = (value: declaration_extension$Slots['type
 			return unbuilt('declaration.extension.type', value);
 	}
 };
-type declaration_extension$212_typeParameters$item$Item = _I5;
+type declaration_extension$212_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.extension']['typeParameters'];
 const declaration_extension$212_typeParameters$item = (value: declaration_extension$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.extension.typeParameters', value);
@@ -18528,7 +18535,7 @@ const declaration_function$208_parameters$1 = (value: declaration_function$Slots
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$208_receiver$Item = _I21;
+type declaration_function$208_receiver$Item = _I21 | RustMap['wrappers']['declaration.function']['receiver'];
 const declaration_function$208_receiver = (value: declaration_function$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.receiver', value);
@@ -18688,7 +18695,8 @@ const declaration_function$208_returnType = (value: declaration_function$Slots['
 };
 type declaration_function$208_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.function']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.function']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.function']['statements'];
 const declaration_function$208_statements = (value: declaration_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -18731,8 +18739,8 @@ const declaration_function$208_statements = (value: declaration_function$Slots['
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -19769,7 +19777,7 @@ const declaration_function$208_trailingExpression = (value: declaration_function
 			return unbuilt('declaration.function.trailingExpression', value);
 	}
 };
-type declaration_function$208_typeParameters$Item = _I5;
+type declaration_function$208_typeParameters$Item = _I5 | RustMap['wrappers']['declaration.function']['typeParameters'];
 const declaration_function$208_typeParameters = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -19833,7 +19841,9 @@ const declaration_function$208_typeParameters = (value: declaration_function$Slo
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function$208_typeParameters$item$Item = _I5;
+type declaration_function$208_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function']['typeParameters'];
 const declaration_function$208_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -20271,7 +20281,9 @@ const declaration_function_private$208_parameters$1 = (value: declaration_functi
 			return unbuilt('declaration.function.private.parameters', value);
 	}
 };
-type declaration_function_private$208_receiver$Item = _I21;
+type declaration_function_private$208_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.private']['receiver'];
 const declaration_function_private$208_receiver = (value: declaration_function_private$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.private.receiver', value);
@@ -20431,7 +20443,8 @@ const declaration_function_private$208_returnType = (value: declaration_function
 };
 type declaration_function_private$208_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.function.private']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.function.private']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.function.private']['statements'];
 const declaration_function_private$208_statements = (value: declaration_function_private$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -20474,8 +20487,8 @@ const declaration_function_private$208_statements = (value: declaration_function
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -21515,7 +21528,9 @@ const declaration_function_private$208_trailingExpression = (
 			return unbuilt('declaration.function.private.trailingExpression', value);
 	}
 };
-type declaration_function_private$208_typeParameters$Item = _I5;
+type declaration_function_private$208_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.private']['typeParameters'];
 const declaration_function_private$208_typeParameters = (
 	value: declaration_function_private$Slots['typeParameters']
 ) => {
@@ -21581,7 +21596,9 @@ const declaration_function_private$208_typeParameters = (
 			return unbuilt('declaration.function.private.typeParameters', value);
 	}
 };
-type declaration_function_private$208_typeParameters$item$Item = _I5;
+type declaration_function_private$208_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.private']['typeParameters'];
 const declaration_function_private$208_typeParameters$item = (
 	value: declaration_function_private$Slots['typeParameters']
 ) => {
@@ -22021,7 +22038,9 @@ const declaration_function_public$208_parameters$1 = (value: declaration_functio
 			return unbuilt('declaration.function.public.parameters', value);
 	}
 };
-type declaration_function_public$208_receiver$Item = _I21;
+type declaration_function_public$208_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.public']['receiver'];
 const declaration_function_public$208_receiver = (value: declaration_function_public$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.public.receiver', value);
@@ -22181,7 +22200,8 @@ const declaration_function_public$208_returnType = (value: declaration_function_
 };
 type declaration_function_public$208_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.function.public']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.function.public']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.function.public']['statements'];
 const declaration_function_public$208_statements = (value: declaration_function_public$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -22224,8 +22244,8 @@ const declaration_function_public$208_statements = (value: declaration_function_
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -23265,7 +23285,9 @@ const declaration_function_public$208_trailingExpression = (
 			return unbuilt('declaration.function.public.trailingExpression', value);
 	}
 };
-type declaration_function_public$208_typeParameters$Item = _I5;
+type declaration_function_public$208_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public']['typeParameters'];
 const declaration_function_public$208_typeParameters = (value: declaration_function_public$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.public.typeParameters', value);
@@ -23329,7 +23351,9 @@ const declaration_function_public$208_typeParameters = (value: declaration_funct
 			return unbuilt('declaration.function.public.typeParameters', value);
 	}
 };
-type declaration_function_public$208_typeParameters$item$Item = _I5;
+type declaration_function_public$208_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public']['typeParameters'];
 const declaration_function_public$208_typeParameters$item = (
 	value: declaration_function_public$Slots['typeParameters']
 ) => {
@@ -23785,7 +23809,9 @@ const declaration_function_public_internal$208_parameters$1 = (
 			return unbuilt('declaration.function.public.internal.parameters', value);
 	}
 };
-type declaration_function_public_internal$208_receiver$Item = _I21;
+type declaration_function_public_internal$208_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.public.internal']['receiver'];
 const declaration_function_public_internal$208_receiver = (
 	value: declaration_function_public_internal$Slots['receiver']
 ) => {
@@ -23957,7 +23983,8 @@ const declaration_function_public_internal$208_returnType = (
 };
 type declaration_function_public_internal$208_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.function.public.internal']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.function.public.internal']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.function.public.internal']['statements'];
 const declaration_function_public_internal$208_statements = (
 	value: declaration_function_public_internal$Slots['statements']
 ) => {
@@ -24002,8 +24029,8 @@ const declaration_function_public_internal$208_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -25044,7 +25071,9 @@ const declaration_function_public_internal$208_trailingExpression = (
 			return unbuilt('declaration.function.public.internal.trailingExpression', value);
 	}
 };
-type declaration_function_public_internal$208_typeParameters$Item = _I5;
+type declaration_function_public_internal$208_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public.internal']['typeParameters'];
 const declaration_function_public_internal$208_typeParameters = (
 	value: declaration_function_public_internal$Slots['typeParameters']
 ) => {
@@ -25114,7 +25143,9 @@ const declaration_function_public_internal$208_typeParameters = (
 			return unbuilt('declaration.function.public.internal.typeParameters', value);
 	}
 };
-type declaration_function_public_internal$208_typeParameters$item$Item = _I5;
+type declaration_function_public_internal$208_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public.internal']['typeParameters'];
 const declaration_function_public_internal$208_typeParameters$item = (
 	value: declaration_function_public_internal$Slots['typeParameters']
 ) => {
@@ -25570,7 +25601,9 @@ const declaration_function_public_parent$208_parameters$1 = (
 			return unbuilt('declaration.function.public.parent.parameters', value);
 	}
 };
-type declaration_function_public_parent$208_receiver$Item = _I21;
+type declaration_function_public_parent$208_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.public.parent']['receiver'];
 const declaration_function_public_parent$208_receiver = (
 	value: declaration_function_public_parent$Slots['receiver']
 ) => {
@@ -25738,7 +25771,8 @@ const declaration_function_public_parent$208_returnType = (
 };
 type declaration_function_public_parent$208_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.function.public.parent']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.function.public.parent']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.function.public.parent']['statements'];
 const declaration_function_public_parent$208_statements = (
 	value: declaration_function_public_parent$Slots['statements']
 ) => {
@@ -25783,8 +25817,8 @@ const declaration_function_public_parent$208_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -26825,7 +26859,9 @@ const declaration_function_public_parent$208_trailingExpression = (
 			return unbuilt('declaration.function.public.parent.trailingExpression', value);
 	}
 };
-type declaration_function_public_parent$208_typeParameters$Item = _I5;
+type declaration_function_public_parent$208_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public.parent']['typeParameters'];
 const declaration_function_public_parent$208_typeParameters = (
 	value: declaration_function_public_parent$Slots['typeParameters']
 ) => {
@@ -26895,7 +26931,9 @@ const declaration_function_public_parent$208_typeParameters = (
 			return unbuilt('declaration.function.public.parent.typeParameters', value);
 	}
 };
-type declaration_function_public_parent$208_typeParameters$item$Item = _I5;
+type declaration_function_public_parent$208_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public.parent']['typeParameters'];
 const declaration_function_public_parent$208_typeParameters$item = (
 	value: declaration_function_public_parent$Slots['typeParameters']
 ) => {
@@ -27421,7 +27459,9 @@ const declaration_function_public_restricted$208_path = (
 			return unbuilt('declaration.function.public.restricted.path', value);
 	}
 };
-type declaration_function_public_restricted$208_receiver$Item = _I21;
+type declaration_function_public_restricted$208_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.public.restricted']['receiver'];
 const declaration_function_public_restricted$208_receiver = (
 	value: declaration_function_public_restricted$Slots['receiver']
 ) => {
@@ -27593,7 +27633,8 @@ const declaration_function_public_restricted$208_returnType = (
 };
 type declaration_function_public_restricted$208_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.function.public.restricted']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.function.public.restricted']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.function.public.restricted']['statements'];
 const declaration_function_public_restricted$208_statements = (
 	value: declaration_function_public_restricted$Slots['statements']
 ) => {
@@ -27638,8 +27679,8 @@ const declaration_function_public_restricted$208_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -28680,7 +28721,9 @@ const declaration_function_public_restricted$208_trailingExpression = (
 			return unbuilt('declaration.function.public.restricted.trailingExpression', value);
 	}
 };
-type declaration_function_public_restricted$208_typeParameters$Item = _I5;
+type declaration_function_public_restricted$208_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public.restricted']['typeParameters'];
 const declaration_function_public_restricted$208_typeParameters = (
 	value: declaration_function_public_restricted$Slots['typeParameters']
 ) => {
@@ -28750,7 +28793,9 @@ const declaration_function_public_restricted$208_typeParameters = (
 			return unbuilt('declaration.function.public.restricted.typeParameters', value);
 	}
 };
-type declaration_function_public_restricted$208_typeParameters$item$Item = _I5;
+type declaration_function_public_restricted$208_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.public.restricted']['typeParameters'];
 const declaration_function_public_restricted$208_typeParameters$item = (
 	value: declaration_function_public_restricted$Slots['typeParameters']
 ) => {
@@ -29194,7 +29239,9 @@ const declaration_function_signature$209_parameters$1 = (value: declaration_func
 			return unbuilt('declaration.function.signature.parameters', value);
 	}
 };
-type declaration_function_signature$209_receiver$Item = _I21;
+type declaration_function_signature$209_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.signature']['receiver'];
 const declaration_function_signature$209_receiver = (value: declaration_function_signature$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.signature.receiver', value);
@@ -29352,7 +29399,9 @@ const declaration_function_signature$209_returnType = (value: declaration_functi
 			return unbuilt('declaration.function.signature.returnType', value);
 	}
 };
-type declaration_function_signature$209_typeParameters$item$Item = _I5;
+type declaration_function_signature$209_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.signature']['typeParameters'];
 const declaration_function_signature$209_typeParameters$item = (
 	value: declaration_function_signature$Slots['typeParameters']
 ) => {
@@ -29822,7 +29871,9 @@ const declaration_function_signature_private$209_parameters$1 = (
 			return unbuilt('declaration.function.signature.private.parameters', value);
 	}
 };
-type declaration_function_signature_private$209_receiver$Item = _I21;
+type declaration_function_signature_private$209_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.signature.private']['receiver'];
 const declaration_function_signature_private$209_receiver = (
 	value: declaration_function_signature_private$Slots['receiver']
 ) => {
@@ -29992,7 +30043,9 @@ const declaration_function_signature_private$209_returnType = (
 			return unbuilt('declaration.function.signature.private.returnType', value);
 	}
 };
-type declaration_function_signature_private$209_typeParameters$item$Item = _I5;
+type declaration_function_signature_private$209_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.signature.private']['typeParameters'];
 const declaration_function_signature_private$209_typeParameters$item = (
 	value: declaration_function_signature_private$Slots['typeParameters']
 ) => {
@@ -30460,7 +30513,9 @@ const declaration_function_signature_public$209_parameters$1 = (
 			return unbuilt('declaration.function.signature.public.parameters', value);
 	}
 };
-type declaration_function_signature_public$209_receiver$Item = _I21;
+type declaration_function_signature_public$209_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.signature.public']['receiver'];
 const declaration_function_signature_public$209_receiver = (
 	value: declaration_function_signature_public$Slots['receiver']
 ) => {
@@ -30630,7 +30685,9 @@ const declaration_function_signature_public$209_returnType = (
 			return unbuilt('declaration.function.signature.public.returnType', value);
 	}
 };
-type declaration_function_signature_public$209_typeParameters$item$Item = _I5;
+type declaration_function_signature_public$209_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.signature.public']['typeParameters'];
 const declaration_function_signature_public$209_typeParameters$item = (
 	value: declaration_function_signature_public$Slots['typeParameters']
 ) => {
@@ -31104,7 +31161,9 @@ const declaration_function_signature_public_internal$209_parameters$1 = (
 			return unbuilt('declaration.function.signature.public.internal.parameters', value);
 	}
 };
-type declaration_function_signature_public_internal$209_receiver$Item = _I21;
+type declaration_function_signature_public_internal$209_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.signature.public.internal']['receiver'];
 const declaration_function_signature_public_internal$209_receiver = (
 	value: declaration_function_signature_public_internal$Slots['receiver']
 ) => {
@@ -31274,7 +31333,9 @@ const declaration_function_signature_public_internal$209_returnType = (
 			return unbuilt('declaration.function.signature.public.internal.returnType', value);
 	}
 };
-type declaration_function_signature_public_internal$209_typeParameters$item$Item = _I5;
+type declaration_function_signature_public_internal$209_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.signature.public.internal']['typeParameters'];
 const declaration_function_signature_public_internal$209_typeParameters$item = (
 	value: declaration_function_signature_public_internal$Slots['typeParameters']
 ) => {
@@ -31748,7 +31809,9 @@ const declaration_function_signature_public_parent$209_parameters$1 = (
 			return unbuilt('declaration.function.signature.public.parent.parameters', value);
 	}
 };
-type declaration_function_signature_public_parent$209_receiver$Item = _I21;
+type declaration_function_signature_public_parent$209_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.signature.public.parent']['receiver'];
 const declaration_function_signature_public_parent$209_receiver = (
 	value: declaration_function_signature_public_parent$Slots['receiver']
 ) => {
@@ -31918,7 +31981,9 @@ const declaration_function_signature_public_parent$209_returnType = (
 			return unbuilt('declaration.function.signature.public.parent.returnType', value);
 	}
 };
-type declaration_function_signature_public_parent$209_typeParameters$item$Item = _I5;
+type declaration_function_signature_public_parent$209_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.signature.public.parent']['typeParameters'];
 const declaration_function_signature_public_parent$209_typeParameters$item = (
 	value: declaration_function_signature_public_parent$Slots['typeParameters']
 ) => {
@@ -32452,7 +32517,9 @@ const declaration_function_signature_public_restricted$209_path = (
 			return unbuilt('declaration.function.signature.public.restricted.path', value);
 	}
 };
-type declaration_function_signature_public_restricted$209_receiver$Item = _I21;
+type declaration_function_signature_public_restricted$209_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.function.signature.public.restricted']['receiver'];
 const declaration_function_signature_public_restricted$209_receiver = (
 	value: declaration_function_signature_public_restricted$Slots['receiver']
 ) => {
@@ -32622,7 +32689,9 @@ const declaration_function_signature_public_restricted$209_returnType = (
 			return unbuilt('declaration.function.signature.public.restricted.returnType', value);
 	}
 };
-type declaration_function_signature_public_restricted$209_typeParameters$item$Item = _I5;
+type declaration_function_signature_public_restricted$209_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.function.signature.public.restricted']['typeParameters'];
 const declaration_function_signature_public_restricted$209_typeParameters$item = (
 	value: declaration_function_signature_public_restricted$Slots['typeParameters']
 ) => {
@@ -36052,7 +36121,9 @@ const declaration_member_enum_member_struct$200_attributes = (
 			return unbuilt('declaration.member.enum_member.struct.attributes', value);
 	}
 };
-type declaration_member_enum_member_struct$200_fields$item$Item = _I25;
+type declaration_member_enum_member_struct$200_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.member.enum_member.struct']['fields'];
 const declaration_member_enum_member_struct$200_fields$item = (
 	value: declaration_member_enum_member_struct$Slots['fields']
 ) => {
@@ -36561,7 +36632,9 @@ const declaration_member_enum_member_struct_private$200_attributes = (
 			return unbuilt('declaration.member.enum_member.struct.private.attributes', value);
 	}
 };
-type declaration_member_enum_member_struct_private$200_fields$item$Item = _I25;
+type declaration_member_enum_member_struct_private$200_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.member.enum_member.struct.private']['fields'];
 const declaration_member_enum_member_struct_private$200_fields$item = (
 	value: declaration_member_enum_member_struct_private$Slots['fields']
 ) => {
@@ -37077,7 +37150,9 @@ const declaration_member_enum_member_struct_public$200_attributes = (
 			return unbuilt('declaration.member.enum_member.struct.public.attributes', value);
 	}
 };
-type declaration_member_enum_member_struct_public$200_fields$item$Item = _I25;
+type declaration_member_enum_member_struct_public$200_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.member.enum_member.struct.public']['fields'];
 const declaration_member_enum_member_struct_public$200_fields$item = (
 	value: declaration_member_enum_member_struct_public$Slots['fields']
 ) => {
@@ -37594,7 +37669,9 @@ const declaration_member_enum_member_struct_public_internal$200_attributes = (
 			return unbuilt('declaration.member.enum_member.struct.public.internal.attributes', value);
 	}
 };
-type declaration_member_enum_member_struct_public_internal$200_fields$item$Item = _I25;
+type declaration_member_enum_member_struct_public_internal$200_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.member.enum_member.struct.public.internal']['fields'];
 const declaration_member_enum_member_struct_public_internal$200_fields$item = (
 	value: declaration_member_enum_member_struct_public_internal$Slots['fields']
 ) => {
@@ -38110,7 +38187,9 @@ const declaration_member_enum_member_struct_public_parent$200_attributes = (
 			return unbuilt('declaration.member.enum_member.struct.public.parent.attributes', value);
 	}
 };
-type declaration_member_enum_member_struct_public_parent$200_fields$item$Item = _I25;
+type declaration_member_enum_member_struct_public_parent$200_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.member.enum_member.struct.public.parent']['fields'];
 const declaration_member_enum_member_struct_public_parent$200_fields$item = (
 	value: declaration_member_enum_member_struct_public_parent$Slots['fields']
 ) => {
@@ -38627,7 +38706,9 @@ const declaration_member_enum_member_struct_public_restricted$200_attributes = (
 			return unbuilt('declaration.member.enum_member.struct.public.restricted.attributes', value);
 	}
 };
-type declaration_member_enum_member_struct_public_restricted$200_fields$item$Item = _I25;
+type declaration_member_enum_member_struct_public_restricted$200_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.member.enum_member.struct.public.restricted']['fields'];
 const declaration_member_enum_member_struct_public_restricted$200_fields$item = (
 	value: declaration_member_enum_member_struct_public_restricted$Slots['fields']
 ) => {
@@ -44259,7 +44340,7 @@ const declaration_member_method$492_parameters = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.parameters', value);
 	}
 };
-type declaration_member_method$492_receiver$Item = _I21;
+type declaration_member_method$492_receiver$Item = _I21 | RustMap['wrappers']['declaration.member.method']['receiver'];
 const declaration_member_method$492_receiver = (value: declaration_member_method$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.receiver', value);
@@ -44419,7 +44500,8 @@ const declaration_member_method$492_returnType = (value: declaration_member_meth
 };
 type declaration_member_method$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method']['statements'];
 const declaration_member_method$492_statements = (value: declaration_member_method$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -44462,8 +44544,8 @@ const declaration_member_method$492_statements = (value: declaration_member_meth
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -45503,7 +45585,9 @@ const declaration_member_method$492_trailingExpression = (
 			return unbuilt('declaration.member.method.trailingExpression', value);
 	}
 };
-type declaration_member_method$492_typeParameters$Item = _I5;
+type declaration_member_method$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method']['typeParameters'];
 const declaration_member_method$492_typeParameters = (value: declaration_member_method$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.typeParameters', value);
@@ -45567,7 +45651,9 @@ const declaration_member_method$492_typeParameters = (value: declaration_member_
 			return unbuilt('declaration.member.method.typeParameters', value);
 	}
 };
-type declaration_member_method$492_typeParameters$item$Item = _I5;
+type declaration_member_method$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method']['typeParameters'];
 const declaration_member_method$492_typeParameters$item = (
 	value: declaration_member_method$Slots['typeParameters']
 ) => {
@@ -46019,7 +46105,9 @@ const declaration_member_method_private$492_parameters$1 = (
 			return unbuilt('declaration.member.method.private.parameters', value);
 	}
 };
-type declaration_member_method_private$492_receiver$Item = _I21;
+type declaration_member_method_private$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.private']['receiver'];
 const declaration_member_method_private$492_receiver = (value: declaration_member_method_private$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.private.receiver', value);
@@ -46185,7 +46273,8 @@ const declaration_member_method_private$492_returnType = (
 };
 type declaration_member_method_private$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.private']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.private']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.private']['statements'];
 const declaration_member_method_private$492_statements = (
 	value: declaration_member_method_private$Slots['statements']
 ) => {
@@ -46230,8 +46319,8 @@ const declaration_member_method_private$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -47272,7 +47361,9 @@ const declaration_member_method_private$492_trailingExpression = (
 			return unbuilt('declaration.member.method.private.trailingExpression', value);
 	}
 };
-type declaration_member_method_private$492_typeParameters$Item = _I5;
+type declaration_member_method_private$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.private']['typeParameters'];
 const declaration_member_method_private$492_typeParameters = (
 	value: declaration_member_method_private$Slots['typeParameters']
 ) => {
@@ -47342,7 +47433,9 @@ const declaration_member_method_private$492_typeParameters = (
 			return unbuilt('declaration.member.method.private.typeParameters', value);
 	}
 };
-type declaration_member_method_private$492_typeParameters$item$Item = _I5;
+type declaration_member_method_private$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.private']['typeParameters'];
 const declaration_member_method_private$492_typeParameters$item = (
 	value: declaration_member_method_private$Slots['typeParameters']
 ) => {
@@ -47790,7 +47883,9 @@ const declaration_member_method_public$492_parameters$1 = (
 			return unbuilt('declaration.member.method.public.parameters', value);
 	}
 };
-type declaration_member_method_public$492_receiver$Item = _I21;
+type declaration_member_method_public$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.public']['receiver'];
 const declaration_member_method_public$492_receiver = (value: declaration_member_method_public$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.public.receiver', value);
@@ -47952,7 +48047,8 @@ const declaration_member_method_public$492_returnType = (
 };
 type declaration_member_method_public$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.public']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.public']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.public']['statements'];
 const declaration_member_method_public$492_statements = (
 	value: declaration_member_method_public$Slots['statements']
 ) => {
@@ -47997,8 +48093,8 @@ const declaration_member_method_public$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -49038,7 +49134,9 @@ const declaration_member_method_public$492_trailingExpression = (
 			return unbuilt('declaration.member.method.public.trailingExpression', value);
 	}
 };
-type declaration_member_method_public$492_typeParameters$Item = _I5;
+type declaration_member_method_public$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public']['typeParameters'];
 const declaration_member_method_public$492_typeParameters = (
 	value: declaration_member_method_public$Slots['typeParameters']
 ) => {
@@ -49108,7 +49206,9 @@ const declaration_member_method_public$492_typeParameters = (
 			return unbuilt('declaration.member.method.public.typeParameters', value);
 	}
 };
-type declaration_member_method_public$492_typeParameters$item$Item = _I5;
+type declaration_member_method_public$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public']['typeParameters'];
 const declaration_member_method_public$492_typeParameters$item = (
 	value: declaration_member_method_public$Slots['typeParameters']
 ) => {
@@ -49582,7 +49682,9 @@ const declaration_member_method_public_internal$492_parameters$1 = (
 			return unbuilt('declaration.member.method.public.internal.parameters', value);
 	}
 };
-type declaration_member_method_public_internal$492_receiver$Item = _I21;
+type declaration_member_method_public_internal$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.public.internal']['receiver'];
 const declaration_member_method_public_internal$492_receiver = (
 	value: declaration_member_method_public_internal$Slots['receiver']
 ) => {
@@ -49754,7 +49856,8 @@ const declaration_member_method_public_internal$492_returnType = (
 };
 type declaration_member_method_public_internal$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.public.internal']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.public.internal']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.public.internal']['statements'];
 const declaration_member_method_public_internal$492_statements = (
 	value: declaration_member_method_public_internal$Slots['statements']
 ) => {
@@ -49799,8 +49902,8 @@ const declaration_member_method_public_internal$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -50841,7 +50944,9 @@ const declaration_member_method_public_internal$492_trailingExpression = (
 			return unbuilt('declaration.member.method.public.internal.trailingExpression', value);
 	}
 };
-type declaration_member_method_public_internal$492_typeParameters$Item = _I5;
+type declaration_member_method_public_internal$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public.internal']['typeParameters'];
 const declaration_member_method_public_internal$492_typeParameters = (
 	value: declaration_member_method_public_internal$Slots['typeParameters']
 ) => {
@@ -50911,7 +51016,9 @@ const declaration_member_method_public_internal$492_typeParameters = (
 			return unbuilt('declaration.member.method.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_public_internal$492_typeParameters$item$Item = _I5;
+type declaration_member_method_public_internal$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public.internal']['typeParameters'];
 const declaration_member_method_public_internal$492_typeParameters$item = (
 	value: declaration_member_method_public_internal$Slots['typeParameters']
 ) => {
@@ -51385,7 +51492,9 @@ const declaration_member_method_public_parent$492_parameters$1 = (
 			return unbuilt('declaration.member.method.public.parent.parameters', value);
 	}
 };
-type declaration_member_method_public_parent$492_receiver$Item = _I21;
+type declaration_member_method_public_parent$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.public.parent']['receiver'];
 const declaration_member_method_public_parent$492_receiver = (
 	value: declaration_member_method_public_parent$Slots['receiver']
 ) => {
@@ -51557,7 +51666,8 @@ const declaration_member_method_public_parent$492_returnType = (
 };
 type declaration_member_method_public_parent$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.public.parent']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.public.parent']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.public.parent']['statements'];
 const declaration_member_method_public_parent$492_statements = (
 	value: declaration_member_method_public_parent$Slots['statements']
 ) => {
@@ -51602,8 +51712,8 @@ const declaration_member_method_public_parent$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -52644,7 +52754,9 @@ const declaration_member_method_public_parent$492_trailingExpression = (
 			return unbuilt('declaration.member.method.public.parent.trailingExpression', value);
 	}
 };
-type declaration_member_method_public_parent$492_typeParameters$Item = _I5;
+type declaration_member_method_public_parent$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public.parent']['typeParameters'];
 const declaration_member_method_public_parent$492_typeParameters = (
 	value: declaration_member_method_public_parent$Slots['typeParameters']
 ) => {
@@ -52714,7 +52826,9 @@ const declaration_member_method_public_parent$492_typeParameters = (
 			return unbuilt('declaration.member.method.public.parent.typeParameters', value);
 	}
 };
-type declaration_member_method_public_parent$492_typeParameters$item$Item = _I5;
+type declaration_member_method_public_parent$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public.parent']['typeParameters'];
 const declaration_member_method_public_parent$492_typeParameters$item = (
 	value: declaration_member_method_public_parent$Slots['typeParameters']
 ) => {
@@ -53248,7 +53362,9 @@ const declaration_member_method_public_restricted$492_path = (
 			return unbuilt('declaration.member.method.public.restricted.path', value);
 	}
 };
-type declaration_member_method_public_restricted$492_receiver$Item = _I21;
+type declaration_member_method_public_restricted$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.public.restricted']['receiver'];
 const declaration_member_method_public_restricted$492_receiver = (
 	value: declaration_member_method_public_restricted$Slots['receiver']
 ) => {
@@ -53420,7 +53536,8 @@ const declaration_member_method_public_restricted$492_returnType = (
 };
 type declaration_member_method_public_restricted$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.public.restricted']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.public.restricted']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.public.restricted']['statements'];
 const declaration_member_method_public_restricted$492_statements = (
 	value: declaration_member_method_public_restricted$Slots['statements']
 ) => {
@@ -53465,8 +53582,8 @@ const declaration_member_method_public_restricted$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -54507,7 +54624,9 @@ const declaration_member_method_public_restricted$492_trailingExpression = (
 			return unbuilt('declaration.member.method.public.restricted.trailingExpression', value);
 	}
 };
-type declaration_member_method_public_restricted$492_typeParameters$Item = _I5;
+type declaration_member_method_public_restricted$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public.restricted']['typeParameters'];
 const declaration_member_method_public_restricted$492_typeParameters = (
 	value: declaration_member_method_public_restricted$Slots['typeParameters']
 ) => {
@@ -54577,7 +54696,9 @@ const declaration_member_method_public_restricted$492_typeParameters = (
 			return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_public_restricted$492_typeParameters$item$Item = _I5;
+type declaration_member_method_public_restricted$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.public.restricted']['typeParameters'];
 const declaration_member_method_public_restricted$492_typeParameters$item = (
 	value: declaration_member_method_public_restricted$Slots['typeParameters']
 ) => {
@@ -55033,7 +55154,9 @@ const declaration_member_method_signature$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.parameters', value);
 	}
 };
-type declaration_member_method_signature$494_receiver$Item = _I21;
+type declaration_member_method_signature$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature']['receiver'];
 const declaration_member_method_signature$494_receiver = (
 	value: declaration_member_method_signature$Slots['receiver']
 ) => {
@@ -55203,7 +55326,9 @@ const declaration_member_method_signature$494_returnType = (
 			return unbuilt('declaration.member.method.signature.returnType', value);
 	}
 };
-type declaration_member_method_signature$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature']['typeParameters'];
 const declaration_member_method_signature$494_typeParameters$item = (
 	value: declaration_member_method_signature$Slots['typeParameters']
 ) => {
@@ -55677,7 +55802,9 @@ const declaration_member_method_signature_private$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_private$494_receiver$Item = _I21;
+type declaration_member_method_signature_private$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.private']['receiver'];
 const declaration_member_method_signature_private$494_receiver = (
 	value: declaration_member_method_signature_private$Slots['receiver']
 ) => {
@@ -55847,7 +55974,9 @@ const declaration_member_method_signature_private$494_returnType = (
 			return unbuilt('declaration.member.method.signature.private.returnType', value);
 	}
 };
-type declaration_member_method_signature_private$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_private$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.private']['typeParameters'];
 const declaration_member_method_signature_private$494_typeParameters$item = (
 	value: declaration_member_method_signature_private$Slots['typeParameters']
 ) => {
@@ -56321,7 +56450,9 @@ const declaration_member_method_signature_public$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_public$494_receiver$Item = _I21;
+type declaration_member_method_signature_public$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.public']['receiver'];
 const declaration_member_method_signature_public$494_receiver = (
 	value: declaration_member_method_signature_public$Slots['receiver']
 ) => {
@@ -56491,7 +56622,9 @@ const declaration_member_method_signature_public$494_returnType = (
 			return unbuilt('declaration.member.method.signature.public.returnType', value);
 	}
 };
-type declaration_member_method_signature_public$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_public$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.public']['typeParameters'];
 const declaration_member_method_signature_public$494_typeParameters$item = (
 	value: declaration_member_method_signature_public$Slots['typeParameters']
 ) => {
@@ -56965,7 +57098,9 @@ const declaration_member_method_signature_public_internal$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.public.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_public_internal$494_receiver$Item = _I21;
+type declaration_member_method_signature_public_internal$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.public.internal']['receiver'];
 const declaration_member_method_signature_public_internal$494_receiver = (
 	value: declaration_member_method_signature_public_internal$Slots['receiver']
 ) => {
@@ -57135,7 +57270,9 @@ const declaration_member_method_signature_public_internal$494_returnType = (
 			return unbuilt('declaration.member.method.signature.public.internal.returnType', value);
 	}
 };
-type declaration_member_method_signature_public_internal$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_public_internal$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.public.internal']['typeParameters'];
 const declaration_member_method_signature_public_internal$494_typeParameters$item = (
 	value: declaration_member_method_signature_public_internal$Slots['typeParameters']
 ) => {
@@ -57609,7 +57746,9 @@ const declaration_member_method_signature_public_parent$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.public.parent.parameters', value);
 	}
 };
-type declaration_member_method_signature_public_parent$494_receiver$Item = _I21;
+type declaration_member_method_signature_public_parent$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.public.parent']['receiver'];
 const declaration_member_method_signature_public_parent$494_receiver = (
 	value: declaration_member_method_signature_public_parent$Slots['receiver']
 ) => {
@@ -57779,7 +57918,9 @@ const declaration_member_method_signature_public_parent$494_returnType = (
 			return unbuilt('declaration.member.method.signature.public.parent.returnType', value);
 	}
 };
-type declaration_member_method_signature_public_parent$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_public_parent$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.public.parent']['typeParameters'];
 const declaration_member_method_signature_public_parent$494_typeParameters$item = (
 	value: declaration_member_method_signature_public_parent$Slots['typeParameters']
 ) => {
@@ -58313,7 +58454,9 @@ const declaration_member_method_signature_public_restricted$494_path = (
 			return unbuilt('declaration.member.method.signature.public.restricted.path', value);
 	}
 };
-type declaration_member_method_signature_public_restricted$494_receiver$Item = _I21;
+type declaration_member_method_signature_public_restricted$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.public.restricted']['receiver'];
 const declaration_member_method_signature_public_restricted$494_receiver = (
 	value: declaration_member_method_signature_public_restricted$Slots['receiver']
 ) => {
@@ -58483,7 +58626,9 @@ const declaration_member_method_signature_public_restricted$494_returnType = (
 			return unbuilt('declaration.member.method.signature.public.restricted.returnType', value);
 	}
 };
-type declaration_member_method_signature_public_restricted$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_public_restricted$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.public.restricted']['typeParameters'];
 const declaration_member_method_signature_public_restricted$494_typeParameters$item = (
 	value: declaration_member_method_signature_public_restricted$Slots['typeParameters']
 ) => {
@@ -58957,7 +59102,9 @@ const declaration_member_method_signature_static$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.static.parameters', value);
 	}
 };
-type declaration_member_method_signature_static$494_receiver$Item = _I21;
+type declaration_member_method_signature_static$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.static']['receiver'];
 const declaration_member_method_signature_static$494_receiver = (
 	value: declaration_member_method_signature_static$Slots['receiver']
 ) => {
@@ -59127,7 +59274,9 @@ const declaration_member_method_signature_static$494_returnType = (
 			return unbuilt('declaration.member.method.signature.static.returnType', value);
 	}
 };
-type declaration_member_method_signature_static$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_static$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.static']['typeParameters'];
 const declaration_member_method_signature_static$494_typeParameters$item = (
 	value: declaration_member_method_signature_static$Slots['typeParameters']
 ) => {
@@ -59601,7 +59750,9 @@ const declaration_member_method_signature_static_private$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_private$494_receiver$Item = _I21;
+type declaration_member_method_signature_static_private$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.static.private']['receiver'];
 const declaration_member_method_signature_static_private$494_receiver = (
 	value: declaration_member_method_signature_static_private$Slots['receiver']
 ) => {
@@ -59771,7 +59922,9 @@ const declaration_member_method_signature_static_private$494_returnType = (
 			return unbuilt('declaration.member.method.signature.static.private.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_private$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_static_private$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.static.private']['typeParameters'];
 const declaration_member_method_signature_static_private$494_typeParameters$item = (
 	value: declaration_member_method_signature_static_private$Slots['typeParameters']
 ) => {
@@ -60245,7 +60398,9 @@ const declaration_member_method_signature_static_public$494_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_public$494_receiver$Item = _I21;
+type declaration_member_method_signature_static_public$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.static.public']['receiver'];
 const declaration_member_method_signature_static_public$494_receiver = (
 	value: declaration_member_method_signature_static_public$Slots['receiver']
 ) => {
@@ -60415,7 +60570,9 @@ const declaration_member_method_signature_static_public$494_returnType = (
 			return unbuilt('declaration.member.method.signature.static.public.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_public$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_static_public$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.static.public']['typeParameters'];
 const declaration_member_method_signature_static_public$494_typeParameters$item = (
 	value: declaration_member_method_signature_static_public$Slots['typeParameters']
 ) => {
@@ -60890,7 +61047,9 @@ const declaration_member_method_signature_static_public_internal$494_parameters$
 			return unbuilt('declaration.member.method.signature.static.public.internal.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_public_internal$494_receiver$Item = _I21;
+type declaration_member_method_signature_static_public_internal$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.static.public.internal']['receiver'];
 const declaration_member_method_signature_static_public_internal$494_receiver = (
 	value: declaration_member_method_signature_static_public_internal$Slots['receiver']
 ) => {
@@ -61061,7 +61220,9 @@ const declaration_member_method_signature_static_public_internal$494_returnType 
 			return unbuilt('declaration.member.method.signature.static.public.internal.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_public_internal$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_static_public_internal$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.static.public.internal']['typeParameters'];
 const declaration_member_method_signature_static_public_internal$494_typeParameters$item = (
 	value: declaration_member_method_signature_static_public_internal$Slots['typeParameters']
 ) => {
@@ -61536,7 +61697,9 @@ const declaration_member_method_signature_static_public_parent$494_parameters$1 
 			return unbuilt('declaration.member.method.signature.static.public.parent.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_public_parent$494_receiver$Item = _I21;
+type declaration_member_method_signature_static_public_parent$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.static.public.parent']['receiver'];
 const declaration_member_method_signature_static_public_parent$494_receiver = (
 	value: declaration_member_method_signature_static_public_parent$Slots['receiver']
 ) => {
@@ -61707,7 +61870,9 @@ const declaration_member_method_signature_static_public_parent$494_returnType = 
 			return unbuilt('declaration.member.method.signature.static.public.parent.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_public_parent$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_static_public_parent$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.static.public.parent']['typeParameters'];
 const declaration_member_method_signature_static_public_parent$494_typeParameters$item = (
 	value: declaration_member_method_signature_static_public_parent$Slots['typeParameters']
 ) => {
@@ -62243,7 +62408,9 @@ const declaration_member_method_signature_static_public_restricted$494_path = (
 			return unbuilt('declaration.member.method.signature.static.public.restricted.path', value);
 	}
 };
-type declaration_member_method_signature_static_public_restricted$494_receiver$Item = _I21;
+type declaration_member_method_signature_static_public_restricted$494_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.signature.static.public.restricted']['receiver'];
 const declaration_member_method_signature_static_public_restricted$494_receiver = (
 	value: declaration_member_method_signature_static_public_restricted$Slots['receiver']
 ) => {
@@ -62414,7 +62581,9 @@ const declaration_member_method_signature_static_public_restricted$494_returnTyp
 			return unbuilt('declaration.member.method.signature.static.public.restricted.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_public_restricted$494_typeParameters$item$Item = _I5;
+type declaration_member_method_signature_static_public_restricted$494_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.signature.static.public.restricted']['typeParameters'];
 const declaration_member_method_signature_static_public_restricted$494_typeParameters$item = (
 	value: declaration_member_method_signature_static_public_restricted$Slots['typeParameters']
 ) => {
@@ -62862,7 +63031,9 @@ const declaration_member_method_static$492_parameters$1 = (
 			return unbuilt('declaration.member.method.static.parameters', value);
 	}
 };
-type declaration_member_method_static$492_receiver$Item = _I21;
+type declaration_member_method_static$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.static']['receiver'];
 const declaration_member_method_static$492_receiver = (value: declaration_member_method_static$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.static.receiver', value);
@@ -63024,7 +63195,8 @@ const declaration_member_method_static$492_returnType = (
 };
 type declaration_member_method_static$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.static']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.static']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.static']['statements'];
 const declaration_member_method_static$492_statements = (
 	value: declaration_member_method_static$Slots['statements']
 ) => {
@@ -63069,8 +63241,8 @@ const declaration_member_method_static$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -64110,7 +64282,9 @@ const declaration_member_method_static$492_trailingExpression = (
 			return unbuilt('declaration.member.method.static.trailingExpression', value);
 	}
 };
-type declaration_member_method_static$492_typeParameters$Item = _I5;
+type declaration_member_method_static$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static']['typeParameters'];
 const declaration_member_method_static$492_typeParameters = (
 	value: declaration_member_method_static$Slots['typeParameters']
 ) => {
@@ -64180,7 +64354,9 @@ const declaration_member_method_static$492_typeParameters = (
 			return unbuilt('declaration.member.method.static.typeParameters', value);
 	}
 };
-type declaration_member_method_static$492_typeParameters$item$Item = _I5;
+type declaration_member_method_static$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static']['typeParameters'];
 const declaration_member_method_static$492_typeParameters$item = (
 	value: declaration_member_method_static$Slots['typeParameters']
 ) => {
@@ -64654,7 +64830,9 @@ const declaration_member_method_static_private$492_parameters$1 = (
 			return unbuilt('declaration.member.method.static.private.parameters', value);
 	}
 };
-type declaration_member_method_static_private$492_receiver$Item = _I21;
+type declaration_member_method_static_private$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.static.private']['receiver'];
 const declaration_member_method_static_private$492_receiver = (
 	value: declaration_member_method_static_private$Slots['receiver']
 ) => {
@@ -64826,7 +65004,8 @@ const declaration_member_method_static_private$492_returnType = (
 };
 type declaration_member_method_static_private$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.static.private']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.static.private']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.static.private']['statements'];
 const declaration_member_method_static_private$492_statements = (
 	value: declaration_member_method_static_private$Slots['statements']
 ) => {
@@ -64871,8 +65050,8 @@ const declaration_member_method_static_private$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -65913,7 +66092,9 @@ const declaration_member_method_static_private$492_trailingExpression = (
 			return unbuilt('declaration.member.method.static.private.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_private$492_typeParameters$Item = _I5;
+type declaration_member_method_static_private$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.private']['typeParameters'];
 const declaration_member_method_static_private$492_typeParameters = (
 	value: declaration_member_method_static_private$Slots['typeParameters']
 ) => {
@@ -65983,7 +66164,9 @@ const declaration_member_method_static_private$492_typeParameters = (
 			return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_static_private$492_typeParameters$item$Item = _I5;
+type declaration_member_method_static_private$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.private']['typeParameters'];
 const declaration_member_method_static_private$492_typeParameters$item = (
 	value: declaration_member_method_static_private$Slots['typeParameters']
 ) => {
@@ -66457,7 +66640,9 @@ const declaration_member_method_static_public$492_parameters$1 = (
 			return unbuilt('declaration.member.method.static.public.parameters', value);
 	}
 };
-type declaration_member_method_static_public$492_receiver$Item = _I21;
+type declaration_member_method_static_public$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.static.public']['receiver'];
 const declaration_member_method_static_public$492_receiver = (
 	value: declaration_member_method_static_public$Slots['receiver']
 ) => {
@@ -66629,7 +66814,8 @@ const declaration_member_method_static_public$492_returnType = (
 };
 type declaration_member_method_static_public$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.static.public']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.static.public']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.static.public']['statements'];
 const declaration_member_method_static_public$492_statements = (
 	value: declaration_member_method_static_public$Slots['statements']
 ) => {
@@ -66674,8 +66860,8 @@ const declaration_member_method_static_public$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -67716,7 +67902,9 @@ const declaration_member_method_static_public$492_trailingExpression = (
 			return unbuilt('declaration.member.method.static.public.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_public$492_typeParameters$Item = _I5;
+type declaration_member_method_static_public$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public']['typeParameters'];
 const declaration_member_method_static_public$492_typeParameters = (
 	value: declaration_member_method_static_public$Slots['typeParameters']
 ) => {
@@ -67786,7 +67974,9 @@ const declaration_member_method_static_public$492_typeParameters = (
 			return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public$492_typeParameters$item$Item = _I5;
+type declaration_member_method_static_public$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public']['typeParameters'];
 const declaration_member_method_static_public$492_typeParameters$item = (
 	value: declaration_member_method_static_public$Slots['typeParameters']
 ) => {
@@ -68260,7 +68450,9 @@ const declaration_member_method_static_public_internal$492_parameters$1 = (
 			return unbuilt('declaration.member.method.static.public.internal.parameters', value);
 	}
 };
-type declaration_member_method_static_public_internal$492_receiver$Item = _I21;
+type declaration_member_method_static_public_internal$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.static.public.internal']['receiver'];
 const declaration_member_method_static_public_internal$492_receiver = (
 	value: declaration_member_method_static_public_internal$Slots['receiver']
 ) => {
@@ -68432,7 +68624,8 @@ const declaration_member_method_static_public_internal$492_returnType = (
 };
 type declaration_member_method_static_public_internal$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.static.public.internal']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.static.public.internal']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.static.public.internal']['statements'];
 const declaration_member_method_static_public_internal$492_statements = (
 	value: declaration_member_method_static_public_internal$Slots['statements']
 ) => {
@@ -68477,8 +68670,8 @@ const declaration_member_method_static_public_internal$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -69519,7 +69712,9 @@ const declaration_member_method_static_public_internal$492_trailingExpression = 
 			return unbuilt('declaration.member.method.static.public.internal.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_public_internal$492_typeParameters$Item = _I5;
+type declaration_member_method_static_public_internal$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public.internal']['typeParameters'];
 const declaration_member_method_static_public_internal$492_typeParameters = (
 	value: declaration_member_method_static_public_internal$Slots['typeParameters']
 ) => {
@@ -69589,7 +69784,9 @@ const declaration_member_method_static_public_internal$492_typeParameters = (
 			return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public_internal$492_typeParameters$item$Item = _I5;
+type declaration_member_method_static_public_internal$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public.internal']['typeParameters'];
 const declaration_member_method_static_public_internal$492_typeParameters$item = (
 	value: declaration_member_method_static_public_internal$Slots['typeParameters']
 ) => {
@@ -70063,7 +70260,9 @@ const declaration_member_method_static_public_parent$492_parameters$1 = (
 			return unbuilt('declaration.member.method.static.public.parent.parameters', value);
 	}
 };
-type declaration_member_method_static_public_parent$492_receiver$Item = _I21;
+type declaration_member_method_static_public_parent$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.static.public.parent']['receiver'];
 const declaration_member_method_static_public_parent$492_receiver = (
 	value: declaration_member_method_static_public_parent$Slots['receiver']
 ) => {
@@ -70235,7 +70434,8 @@ const declaration_member_method_static_public_parent$492_returnType = (
 };
 type declaration_member_method_static_public_parent$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.static.public.parent']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.static.public.parent']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.static.public.parent']['statements'];
 const declaration_member_method_static_public_parent$492_statements = (
 	value: declaration_member_method_static_public_parent$Slots['statements']
 ) => {
@@ -70280,8 +70480,8 @@ const declaration_member_method_static_public_parent$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -71322,7 +71522,9 @@ const declaration_member_method_static_public_parent$492_trailingExpression = (
 			return unbuilt('declaration.member.method.static.public.parent.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_public_parent$492_typeParameters$Item = _I5;
+type declaration_member_method_static_public_parent$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public.parent']['typeParameters'];
 const declaration_member_method_static_public_parent$492_typeParameters = (
 	value: declaration_member_method_static_public_parent$Slots['typeParameters']
 ) => {
@@ -71392,7 +71594,9 @@ const declaration_member_method_static_public_parent$492_typeParameters = (
 			return unbuilt('declaration.member.method.static.public.parent.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public_parent$492_typeParameters$item$Item = _I5;
+type declaration_member_method_static_public_parent$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public.parent']['typeParameters'];
 const declaration_member_method_static_public_parent$492_typeParameters$item = (
 	value: declaration_member_method_static_public_parent$Slots['typeParameters']
 ) => {
@@ -71926,7 +72130,9 @@ const declaration_member_method_static_public_restricted$492_path = (
 			return unbuilt('declaration.member.method.static.public.restricted.path', value);
 	}
 };
-type declaration_member_method_static_public_restricted$492_receiver$Item = _I21;
+type declaration_member_method_static_public_restricted$492_receiver$Item =
+	| _I21
+	| RustMap['wrappers']['declaration.member.method.static.public.restricted']['receiver'];
 const declaration_member_method_static_public_restricted$492_receiver = (
 	value: declaration_member_method_static_public_restricted$Slots['receiver']
 ) => {
@@ -72098,7 +72304,8 @@ const declaration_member_method_static_public_restricted$492_returnType = (
 };
 type declaration_member_method_static_public_restricted$492_statements$Item =
 	| _I22
-	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['statements']['identifier.qualified']
+	| RustMap['wrappers']['declaration.member.method.static.public.restricted']['statements'];
 const declaration_member_method_static_public_restricted$492_statements = (
 	value: declaration_member_method_static_public_restricted$Slots['statements']
 ) => {
@@ -72143,8 +72350,8 @@ const declaration_member_method_static_public_restricted$492_statements = (
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -73185,7 +73392,9 @@ const declaration_member_method_static_public_restricted$492_trailingExpression 
 			return unbuilt('declaration.member.method.static.public.restricted.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_public_restricted$492_typeParameters$Item = _I5;
+type declaration_member_method_static_public_restricted$492_typeParameters$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public.restricted']['typeParameters'];
 const declaration_member_method_static_public_restricted$492_typeParameters = (
 	value: declaration_member_method_static_public_restricted$Slots['typeParameters']
 ) => {
@@ -73255,7 +73464,9 @@ const declaration_member_method_static_public_restricted$492_typeParameters = (
 			return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public_restricted$492_typeParameters$item$Item = _I5;
+type declaration_member_method_static_public_restricted$492_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.member.method.static.public.restricted']['typeParameters'];
 const declaration_member_method_static_public_restricted$492_typeParameters$item = (
 	value: declaration_member_method_static_public_restricted$Slots['typeParameters']
 ) => {
@@ -73357,7 +73568,7 @@ const declaration_module$391_name = (value: declaration_module$391_name$Item) =>
 			return unbuilt('declaration.module.name', value);
 	}
 };
-type declaration_module$391_statements$item$Item = _I27;
+type declaration_module$391_statements$item$Item = _I27 | RustMap['wrappers']['declaration.module']['statements'];
 const declaration_module$391_statements$item = (value: declaration_module$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73375,8 +73586,8 @@ const declaration_module$391_statements$item = (value: declaration_module$Slots[
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
-					420, 421, 425, 426, 427
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
+					419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -73732,7 +73943,9 @@ const declaration_module_foreign$194_extern = (value: declaration_module_foreign
 			return unbuilt('declaration.module.foreign.extern', value);
 	}
 };
-type declaration_module_foreign$194_statements$item$Item = _I27;
+type declaration_module_foreign$194_statements$item$Item =
+	| _I27
+	| RustMap['wrappers']['declaration.module.foreign']['statements'];
 const declaration_module_foreign$194_statements$item = (value: declaration_module_foreign$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -73750,8 +73963,8 @@ const declaration_module_foreign$194_statements$item = (value: declaration_modul
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
-					420, 421, 425, 426, 427
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
+					419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -74129,7 +74342,9 @@ const declaration_module_private$391_name = (value: declaration_module_private$3
 			return unbuilt('declaration.module.private.name', value);
 	}
 };
-type declaration_module_private$391_statements$item$Item = _I27;
+type declaration_module_private$391_statements$item$Item =
+	| _I27
+	| RustMap['wrappers']['declaration.module.private']['statements'];
 const declaration_module_private$391_statements$item = (value: declaration_module_private$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -74147,8 +74362,8 @@ const declaration_module_private$391_statements$item = (value: declaration_modul
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
-					420, 421, 425, 426, 427
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
+					419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -74526,7 +74741,9 @@ const declaration_module_public$391_name = (value: declaration_module_public$391
 			return unbuilt('declaration.module.public.name', value);
 	}
 };
-type declaration_module_public$391_statements$item$Item = _I27;
+type declaration_module_public$391_statements$item$Item =
+	| _I27
+	| RustMap['wrappers']['declaration.module.public']['statements'];
 const declaration_module_public$391_statements$item = (value: declaration_module_public$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -74544,8 +74761,8 @@ const declaration_module_public$391_statements$item = (value: declaration_module
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
-					420, 421, 425, 426, 427
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
+					419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -74923,7 +75140,9 @@ const declaration_module_public_internal$391_name = (value: declaration_module_p
 			return unbuilt('declaration.module.public.internal.name', value);
 	}
 };
-type declaration_module_public_internal$391_statements$item$Item = _I27;
+type declaration_module_public_internal$391_statements$item$Item =
+	| _I27
+	| RustMap['wrappers']['declaration.module.public.internal']['statements'];
 const declaration_module_public_internal$391_statements$item = (
 	value: declaration_module_public_internal$Slots['statements']
 ) => {
@@ -74946,8 +75165,8 @@ const declaration_module_public_internal$391_statements$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
-					420, 421, 425, 426, 427
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
+					419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -75326,7 +75545,9 @@ const declaration_module_public_parent$391_name = (value: declaration_module_pub
 			return unbuilt('declaration.module.public.parent.name', value);
 	}
 };
-type declaration_module_public_parent$391_statements$item$Item = _I27;
+type declaration_module_public_parent$391_statements$item$Item =
+	| _I27
+	| RustMap['wrappers']['declaration.module.public.parent']['statements'];
 const declaration_module_public_parent$391_statements$item = (
 	value: declaration_module_public_parent$Slots['statements']
 ) => {
@@ -75346,8 +75567,8 @@ const declaration_module_public_parent$391_statements$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
-					420, 421, 425, 426, 427
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
+					419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -75833,7 +76054,9 @@ const declaration_module_public_restricted$391_path = (value: declaration_module
 			return unbuilt('declaration.module.public.restricted.path', value);
 	}
 };
-type declaration_module_public_restricted$391_statements$item$Item = _I27;
+type declaration_module_public_restricted$391_statements$item$Item =
+	| _I27
+	| RustMap['wrappers']['declaration.module.public.restricted']['statements'];
 const declaration_module_public_restricted$391_statements$item = (
 	value: declaration_module_public_restricted$Slots['statements']
 ) => {
@@ -75856,8 +76079,8 @@ const declaration_module_public_restricted$391_statements$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391, 419,
-					420, 421, 425, 426, 427
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
+					419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -77254,7 +77477,7 @@ const declaration_type_enum$198_bounds = (value: declaration_type_enum$Slots['bo
 			return unbuilt('declaration.type.enum.bounds', value);
 	}
 };
-type declaration_type_enum$198_members$item$Item = _I31;
+type declaration_type_enum$198_members$item$Item = _I31 | RustMap['wrappers']['declaration.type.enum']['members'];
 const declaration_type_enum$198_members$item = (value: declaration_type_enum$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.members', value);
@@ -77493,7 +77716,9 @@ const declaration_type_enum$198_name = (value: declaration_type_enum$198_name$It
 			return unbuilt('declaration.type.enum.name', value);
 	}
 };
-type declaration_type_enum$198_typeParameters$item$Item = _I5;
+type declaration_type_enum$198_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.enum']['typeParameters'];
 const declaration_type_enum$198_typeParameters$item = (value: declaration_type_enum$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.typeParameters', value);
@@ -77569,7 +77794,9 @@ const declaration_type_enum_private$198_bounds = (value: declaration_type_enum_p
 			return unbuilt('declaration.type.enum.private.bounds', value);
 	}
 };
-type declaration_type_enum_private$198_members$item$Item = _I31;
+type declaration_type_enum_private$198_members$item$Item =
+	| _I31
+	| RustMap['wrappers']['declaration.type.enum.private']['members'];
 const declaration_type_enum_private$198_members$item = (value: declaration_type_enum_private$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.private.members', value);
@@ -77808,7 +78035,9 @@ const declaration_type_enum_private$198_name = (value: declaration_type_enum_pri
 			return unbuilt('declaration.type.enum.private.name', value);
 	}
 };
-type declaration_type_enum_private$198_typeParameters$item$Item = _I5;
+type declaration_type_enum_private$198_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.enum.private']['typeParameters'];
 const declaration_type_enum_private$198_typeParameters$item = (
 	value: declaration_type_enum_private$Slots['typeParameters']
 ) => {
@@ -77890,7 +78119,9 @@ const declaration_type_enum_public$198_bounds = (value: declaration_type_enum_pu
 			return unbuilt('declaration.type.enum.public.bounds', value);
 	}
 };
-type declaration_type_enum_public$198_members$item$Item = _I31;
+type declaration_type_enum_public$198_members$item$Item =
+	| _I31
+	| RustMap['wrappers']['declaration.type.enum.public']['members'];
 const declaration_type_enum_public$198_members$item = (value: declaration_type_enum_public$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.public.members', value);
@@ -78129,7 +78360,9 @@ const declaration_type_enum_public$198_name = (value: declaration_type_enum_publ
 			return unbuilt('declaration.type.enum.public.name', value);
 	}
 };
-type declaration_type_enum_public$198_typeParameters$item$Item = _I5;
+type declaration_type_enum_public$198_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.enum.public']['typeParameters'];
 const declaration_type_enum_public$198_typeParameters$item = (
 	value: declaration_type_enum_public$Slots['typeParameters']
 ) => {
@@ -78213,7 +78446,9 @@ const declaration_type_enum_public_internal$198_bounds = (
 			return unbuilt('declaration.type.enum.public.internal.bounds', value);
 	}
 };
-type declaration_type_enum_public_internal$198_members$item$Item = _I31;
+type declaration_type_enum_public_internal$198_members$item$Item =
+	| _I31
+	| RustMap['wrappers']['declaration.type.enum.public.internal']['members'];
 const declaration_type_enum_public_internal$198_members$item = (
 	value: declaration_type_enum_public_internal$Slots['members']
 ) => {
@@ -78458,7 +78693,9 @@ const declaration_type_enum_public_internal$198_name = (value: declaration_type_
 			return unbuilt('declaration.type.enum.public.internal.name', value);
 	}
 };
-type declaration_type_enum_public_internal$198_typeParameters$item$Item = _I5;
+type declaration_type_enum_public_internal$198_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.enum.public.internal']['typeParameters'];
 const declaration_type_enum_public_internal$198_typeParameters$item = (
 	value: declaration_type_enum_public_internal$Slots['typeParameters']
 ) => {
@@ -78540,7 +78777,9 @@ const declaration_type_enum_public_parent$198_bounds = (value: declaration_type_
 			return unbuilt('declaration.type.enum.public.parent.bounds', value);
 	}
 };
-type declaration_type_enum_public_parent$198_members$item$Item = _I31;
+type declaration_type_enum_public_parent$198_members$item$Item =
+	| _I31
+	| RustMap['wrappers']['declaration.type.enum.public.parent']['members'];
 const declaration_type_enum_public_parent$198_members$item = (
 	value: declaration_type_enum_public_parent$Slots['members']
 ) => {
@@ -78781,7 +79020,9 @@ const declaration_type_enum_public_parent$198_name = (value: declaration_type_en
 			return unbuilt('declaration.type.enum.public.parent.name', value);
 	}
 };
-type declaration_type_enum_public_parent$198_typeParameters$item$Item = _I5;
+type declaration_type_enum_public_parent$198_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.enum.public.parent']['typeParameters'];
 const declaration_type_enum_public_parent$198_typeParameters$item = (
 	value: declaration_type_enum_public_parent$Slots['typeParameters']
 ) => {
@@ -78869,7 +79110,9 @@ const declaration_type_enum_public_restricted$198_bounds = (
 			return unbuilt('declaration.type.enum.public.restricted.bounds', value);
 	}
 };
-type declaration_type_enum_public_restricted$198_members$item$Item = _I31;
+type declaration_type_enum_public_restricted$198_members$item$Item =
+	| _I31
+	| RustMap['wrappers']['declaration.type.enum.public.restricted']['members'];
 const declaration_type_enum_public_restricted$198_members$item = (
 	value: declaration_type_enum_public_restricted$Slots['members']
 ) => {
@@ -79180,7 +79423,9 @@ const declaration_type_enum_public_restricted$198_path = (
 			return unbuilt('declaration.type.enum.public.restricted.path', value);
 	}
 };
-type declaration_type_enum_public_restricted$198_typeParameters$item$Item = _I5;
+type declaration_type_enum_public_restricted$198_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.enum.public.restricted']['typeParameters'];
 const declaration_type_enum_public_restricted$198_typeParameters$item = (
 	value: declaration_type_enum_public_restricted$Slots['typeParameters']
 ) => {
@@ -79385,7 +79630,9 @@ const declaration_type_interface_trait$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.extends', value);
 	}
 };
-type declaration_type_interface_trait$213_members$item$Item = _I33;
+type declaration_type_interface_trait$213_members$item$Item =
+	| _I33
+	| RustMap['wrappers']['declaration.type.interface.trait']['members'];
 const declaration_type_interface_trait$213_members$item = (
 	value: declaration_type_interface_trait$Slots['members']
 ) => {
@@ -79405,8 +79652,8 @@ const declaration_type_interface_trait$213_members$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420, 421,
-					425, 426, 427, 492, 494
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420,
+					421, 425, 426, 427, 492, 494
 				]
 			)
 		)
@@ -79798,7 +80045,9 @@ const declaration_type_interface_trait$213_name = (value: declaration_type_inter
 			return unbuilt('declaration.type.interface.trait.name', value);
 	}
 };
-type declaration_type_interface_trait$213_typeParameters$item$Item = _I5;
+type declaration_type_interface_trait$213_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.interface.trait']['typeParameters'];
 const declaration_type_interface_trait$213_typeParameters$item = (
 	value: declaration_type_interface_trait$Slots['typeParameters']
 ) => {
@@ -80013,7 +80262,9 @@ const declaration_type_interface_trait_private$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.private.extends', value);
 	}
 };
-type declaration_type_interface_trait_private$213_members$item$Item = _I33;
+type declaration_type_interface_trait_private$213_members$item$Item =
+	| _I33
+	| RustMap['wrappers']['declaration.type.interface.trait.private']['members'];
 const declaration_type_interface_trait_private$213_members$item = (
 	value: declaration_type_interface_trait_private$Slots['members']
 ) => {
@@ -80036,8 +80287,8 @@ const declaration_type_interface_trait_private$213_members$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420, 421,
-					425, 426, 427, 492, 494
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420,
+					421, 425, 426, 427, 492, 494
 				]
 			)
 		)
@@ -80436,7 +80687,9 @@ const declaration_type_interface_trait_private$213_name = (
 			return unbuilt('declaration.type.interface.trait.private.name', value);
 	}
 };
-type declaration_type_interface_trait_private$213_typeParameters$item$Item = _I5;
+type declaration_type_interface_trait_private$213_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.interface.trait.private']['typeParameters'];
 const declaration_type_interface_trait_private$213_typeParameters$item = (
 	value: declaration_type_interface_trait_private$Slots['typeParameters']
 ) => {
@@ -80651,7 +80904,9 @@ const declaration_type_interface_trait_public$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.extends', value);
 	}
 };
-type declaration_type_interface_trait_public$213_members$item$Item = _I33;
+type declaration_type_interface_trait_public$213_members$item$Item =
+	| _I33
+	| RustMap['wrappers']['declaration.type.interface.trait.public']['members'];
 const declaration_type_interface_trait_public$213_members$item = (
 	value: declaration_type_interface_trait_public$Slots['members']
 ) => {
@@ -80674,8 +80929,8 @@ const declaration_type_interface_trait_public$213_members$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420, 421,
-					425, 426, 427, 492, 494
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420,
+					421, 425, 426, 427, 492, 494
 				]
 			)
 		)
@@ -81074,7 +81329,9 @@ const declaration_type_interface_trait_public$213_name = (
 			return unbuilt('declaration.type.interface.trait.public.name', value);
 	}
 };
-type declaration_type_interface_trait_public$213_typeParameters$item$Item = _I5;
+type declaration_type_interface_trait_public$213_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.interface.trait.public']['typeParameters'];
 const declaration_type_interface_trait_public$213_typeParameters$item = (
 	value: declaration_type_interface_trait_public$Slots['typeParameters']
 ) => {
@@ -81289,7 +81546,9 @@ const declaration_type_interface_trait_public_internal$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.internal.extends', value);
 	}
 };
-type declaration_type_interface_trait_public_internal$213_members$item$Item = _I33;
+type declaration_type_interface_trait_public_internal$213_members$item$Item =
+	| _I33
+	| RustMap['wrappers']['declaration.type.interface.trait.public.internal']['members'];
 const declaration_type_interface_trait_public_internal$213_members$item = (
 	value: declaration_type_interface_trait_public_internal$Slots['members']
 ) => {
@@ -81312,8 +81571,8 @@ const declaration_type_interface_trait_public_internal$213_members$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420, 421,
-					425, 426, 427, 492, 494
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420,
+					421, 425, 426, 427, 492, 494
 				]
 			)
 		)
@@ -81712,7 +81971,9 @@ const declaration_type_interface_trait_public_internal$213_name = (
 			return unbuilt('declaration.type.interface.trait.public.internal.name', value);
 	}
 };
-type declaration_type_interface_trait_public_internal$213_typeParameters$item$Item = _I5;
+type declaration_type_interface_trait_public_internal$213_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.interface.trait.public.internal']['typeParameters'];
 const declaration_type_interface_trait_public_internal$213_typeParameters$item = (
 	value: declaration_type_interface_trait_public_internal$Slots['typeParameters']
 ) => {
@@ -81927,7 +82188,9 @@ const declaration_type_interface_trait_public_parent$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.parent.extends', value);
 	}
 };
-type declaration_type_interface_trait_public_parent$213_members$item$Item = _I33;
+type declaration_type_interface_trait_public_parent$213_members$item$Item =
+	| _I33
+	| RustMap['wrappers']['declaration.type.interface.trait.public.parent']['members'];
 const declaration_type_interface_trait_public_parent$213_members$item = (
 	value: declaration_type_interface_trait_public_parent$Slots['members']
 ) => {
@@ -81950,8 +82213,8 @@ const declaration_type_interface_trait_public_parent$213_members$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420, 421,
-					425, 426, 427, 492, 494
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420,
+					421, 425, 426, 427, 492, 494
 				]
 			)
 		)
@@ -82350,7 +82613,9 @@ const declaration_type_interface_trait_public_parent$213_name = (
 			return unbuilt('declaration.type.interface.trait.public.parent.name', value);
 	}
 };
-type declaration_type_interface_trait_public_parent$213_typeParameters$item$Item = _I5;
+type declaration_type_interface_trait_public_parent$213_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.interface.trait.public.parent']['typeParameters'];
 const declaration_type_interface_trait_public_parent$213_typeParameters$item = (
 	value: declaration_type_interface_trait_public_parent$Slots['typeParameters']
 ) => {
@@ -82565,7 +82830,9 @@ const declaration_type_interface_trait_public_restricted$213_extends$item = (
 			return unbuilt('declaration.type.interface.trait.public.restricted.extends', value);
 	}
 };
-type declaration_type_interface_trait_public_restricted$213_members$item$Item = _I33;
+type declaration_type_interface_trait_public_restricted$213_members$item$Item =
+	| _I33
+	| RustMap['wrappers']['declaration.type.interface.trait.public.restricted']['members'];
 const declaration_type_interface_trait_public_restricted$213_members$item = (
 	value: declaration_type_interface_trait_public_restricted$Slots['members']
 ) => {
@@ -82588,8 +82855,8 @@ const declaration_type_interface_trait_public_restricted$213_members$item = (
 			seated(
 				value,
 				[
-					178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420, 421,
-					425, 426, 427, 492, 494
+					178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 212, 213, 214, 222, 223, 256, 390, 391, 419, 420,
+					421, 425, 426, 427, 492, 494
 				]
 			)
 		)
@@ -83048,7 +83315,9 @@ const declaration_type_interface_trait_public_restricted$213_path = (
 			return unbuilt('declaration.type.interface.trait.public.restricted.path', value);
 	}
 };
-type declaration_type_interface_trait_public_restricted$213_typeParameters$item$Item = _I5;
+type declaration_type_interface_trait_public_restricted$213_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.interface.trait.public.restricted']['typeParameters'];
 const declaration_type_interface_trait_public_restricted$213_typeParameters$item = (
 	value: declaration_type_interface_trait_public_restricted$Slots['typeParameters']
 ) => {
@@ -83865,7 +84134,7 @@ const declaration_type_struct$425_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$425_fields$item$Item = _I35;
+type declaration_type_struct$425_fields$item$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$425_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
@@ -83950,7 +84219,7 @@ const declaration_type_struct$425_fields$item = (value: declaration_type_struct$
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$425_fields$kind$Item = _I35;
+type declaration_type_struct$425_fields$kind$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$425_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
@@ -84004,7 +84273,9 @@ const declaration_type_struct$425_name = (value: declaration_type_struct$425_nam
 			return unbuilt('declaration.type.struct.name', value);
 	}
 };
-type declaration_type_struct$425_typeParameters$item$Item = _I5;
+type declaration_type_struct$425_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct']['typeParameters'];
 const declaration_type_struct$425_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.typeParameters', value);
@@ -84080,7 +84351,7 @@ const declaration_type_struct$426_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$426_fields$item$Item = _I35;
+type declaration_type_struct$426_fields$item$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$426_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
@@ -84116,7 +84387,7 @@ const declaration_type_struct$426_fields$item = (value: declaration_type_struct$
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$426_fields$kind$Item = _I35;
+type declaration_type_struct$426_fields$kind$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$426_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
@@ -84170,7 +84441,9 @@ const declaration_type_struct$426_name = (value: declaration_type_struct$426_nam
 			return unbuilt('declaration.type.struct.name', value);
 	}
 };
-type declaration_type_struct$426_typeParameters$item$Item = _I5;
+type declaration_type_struct$426_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct']['typeParameters'];
 const declaration_type_struct$426_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.typeParameters', value);
@@ -84244,7 +84517,9 @@ const declaration_type_struct$427_name = (value: declaration_type_struct$427_nam
 			return unbuilt('declaration.type.struct.name', value);
 	}
 };
-type declaration_type_struct$427_typeParameters$item$Item = _I5;
+type declaration_type_struct$427_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct']['typeParameters'];
 const declaration_type_struct$427_typeParameters$item = (value: declaration_type_struct$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.typeParameters', value);
@@ -84320,7 +84595,9 @@ const declaration_type_struct_private$425_bounds = (value: declaration_type_stru
 			return unbuilt('declaration.type.struct.private.bounds', value);
 	}
 };
-type declaration_type_struct_private$425_fields$item$Item = _I25;
+type declaration_type_struct_private$425_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.struct.private']['fields'];
 const declaration_type_struct_private$425_fields$item = (value: declaration_type_struct_private$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.private.fields', value);
@@ -84427,7 +84704,9 @@ const declaration_type_struct_private$425_name = (value: declaration_type_struct
 			return unbuilt('declaration.type.struct.private.name', value);
 	}
 };
-type declaration_type_struct_private$425_typeParameters$item$Item = _I5;
+type declaration_type_struct_private$425_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.private']['typeParameters'];
 const declaration_type_struct_private$425_typeParameters$item = (
 	value: declaration_type_struct_private$Slots['typeParameters']
 ) => {
@@ -84509,7 +84788,9 @@ const declaration_type_struct_public$425_bounds = (value: declaration_type_struc
 			return unbuilt('declaration.type.struct.public.bounds', value);
 	}
 };
-type declaration_type_struct_public$425_fields$item$Item = _I25;
+type declaration_type_struct_public$425_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.struct.public']['fields'];
 const declaration_type_struct_public$425_fields$item = (value: declaration_type_struct_public$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.public.fields', value);
@@ -84616,7 +84897,9 @@ const declaration_type_struct_public$425_name = (value: declaration_type_struct_
 			return unbuilt('declaration.type.struct.public.name', value);
 	}
 };
-type declaration_type_struct_public$425_typeParameters$item$Item = _I5;
+type declaration_type_struct_public$425_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.public']['typeParameters'];
 const declaration_type_struct_public$425_typeParameters$item = (
 	value: declaration_type_struct_public$Slots['typeParameters']
 ) => {
@@ -84704,7 +84987,9 @@ const declaration_type_struct_public_internal$425_bounds = (
 			return unbuilt('declaration.type.struct.public.internal.bounds', value);
 	}
 };
-type declaration_type_struct_public_internal$425_fields$item$Item = _I25;
+type declaration_type_struct_public_internal$425_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.struct.public.internal']['fields'];
 const declaration_type_struct_public_internal$425_fields$item = (
 	value: declaration_type_struct_public_internal$Slots['fields']
 ) => {
@@ -84823,7 +85108,9 @@ const declaration_type_struct_public_internal$425_name = (
 			return unbuilt('declaration.type.struct.public.internal.name', value);
 	}
 };
-type declaration_type_struct_public_internal$425_typeParameters$item$Item = _I5;
+type declaration_type_struct_public_internal$425_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.public.internal']['typeParameters'];
 const declaration_type_struct_public_internal$425_typeParameters$item = (
 	value: declaration_type_struct_public_internal$Slots['typeParameters']
 ) => {
@@ -84911,7 +85198,9 @@ const declaration_type_struct_public_parent$425_bounds = (
 			return unbuilt('declaration.type.struct.public.parent.bounds', value);
 	}
 };
-type declaration_type_struct_public_parent$425_fields$item$Item = _I25;
+type declaration_type_struct_public_parent$425_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.struct.public.parent']['fields'];
 const declaration_type_struct_public_parent$425_fields$item = (
 	value: declaration_type_struct_public_parent$Slots['fields']
 ) => {
@@ -85024,7 +85313,9 @@ const declaration_type_struct_public_parent$425_name = (value: declaration_type_
 			return unbuilt('declaration.type.struct.public.parent.name', value);
 	}
 };
-type declaration_type_struct_public_parent$425_typeParameters$item$Item = _I5;
+type declaration_type_struct_public_parent$425_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.public.parent']['typeParameters'];
 const declaration_type_struct_public_parent$425_typeParameters$item = (
 	value: declaration_type_struct_public_parent$Slots['typeParameters']
 ) => {
@@ -85112,7 +85403,9 @@ const declaration_type_struct_public_restricted$425_bounds = (
 			return unbuilt('declaration.type.struct.public.restricted.bounds', value);
 	}
 };
-type declaration_type_struct_public_restricted$425_fields$item$Item = _I25;
+type declaration_type_struct_public_restricted$425_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.struct.public.restricted']['fields'];
 const declaration_type_struct_public_restricted$425_fields$item = (
 	value: declaration_type_struct_public_restricted$Slots['fields']
 ) => {
@@ -85291,7 +85584,9 @@ const declaration_type_struct_public_restricted$425_path = (
 			return unbuilt('declaration.type.struct.public.restricted.path', value);
 	}
 };
-type declaration_type_struct_public_restricted$425_typeParameters$item$Item = _I5;
+type declaration_type_struct_public_restricted$425_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.public.restricted']['typeParameters'];
 const declaration_type_struct_public_restricted$425_typeParameters$item = (
 	value: declaration_type_struct_public_restricted$Slots['typeParameters']
 ) => {
@@ -85431,7 +85726,9 @@ const declaration_type_struct_tuple$426_name = (value: declaration_type_struct_t
 			return unbuilt('declaration.type.struct.tuple.name', value);
 	}
 };
-type declaration_type_struct_tuple$426_typeParameters$item$Item = _I5;
+type declaration_type_struct_tuple$426_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.tuple']['typeParameters'];
 const declaration_type_struct_tuple$426_typeParameters$item = (
 	value: declaration_type_struct_tuple$Slots['typeParameters']
 ) => {
@@ -85583,7 +85880,9 @@ const declaration_type_struct_tuple_private$426_name = (value: declaration_type_
 			return unbuilt('declaration.type.struct.tuple.private.name', value);
 	}
 };
-type declaration_type_struct_tuple_private$426_typeParameters$item$Item = _I5;
+type declaration_type_struct_tuple_private$426_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.tuple.private']['typeParameters'];
 const declaration_type_struct_tuple_private$426_typeParameters$item = (
 	value: declaration_type_struct_tuple_private$Slots['typeParameters']
 ) => {
@@ -85727,7 +86026,9 @@ const declaration_type_struct_tuple_public$426_name = (value: declaration_type_s
 			return unbuilt('declaration.type.struct.tuple.public.name', value);
 	}
 };
-type declaration_type_struct_tuple_public$426_typeParameters$item$Item = _I5;
+type declaration_type_struct_tuple_public$426_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.tuple.public']['typeParameters'];
 const declaration_type_struct_tuple_public$426_typeParameters$item = (
 	value: declaration_type_struct_tuple_public$Slots['typeParameters']
 ) => {
@@ -85885,7 +86186,9 @@ const declaration_type_struct_tuple_public_internal$426_name = (
 			return unbuilt('declaration.type.struct.tuple.public.internal.name', value);
 	}
 };
-type declaration_type_struct_tuple_public_internal$426_typeParameters$item$Item = _I5;
+type declaration_type_struct_tuple_public_internal$426_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.tuple.public.internal']['typeParameters'];
 const declaration_type_struct_tuple_public_internal$426_typeParameters$item = (
 	value: declaration_type_struct_tuple_public_internal$Slots['typeParameters']
 ) => {
@@ -86043,7 +86346,9 @@ const declaration_type_struct_tuple_public_parent$426_name = (
 			return unbuilt('declaration.type.struct.tuple.public.parent.name', value);
 	}
 };
-type declaration_type_struct_tuple_public_parent$426_typeParameters$item$Item = _I5;
+type declaration_type_struct_tuple_public_parent$426_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.tuple.public.parent']['typeParameters'];
 const declaration_type_struct_tuple_public_parent$426_typeParameters$item = (
 	value: declaration_type_struct_tuple_public_parent$Slots['typeParameters']
 ) => {
@@ -86261,7 +86566,9 @@ const declaration_type_struct_tuple_public_restricted$426_path = (
 			return unbuilt('declaration.type.struct.tuple.public.restricted.path', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$426_typeParameters$item$Item = _I5;
+type declaration_type_struct_tuple_public_restricted$426_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.tuple.public.restricted']['typeParameters'];
 const declaration_type_struct_tuple_public_restricted$426_typeParameters$item = (
 	value: declaration_type_struct_tuple_public_restricted$Slots['typeParameters']
 ) => {
@@ -86341,7 +86648,9 @@ const declaration_type_struct_unit$427_name = (value: declaration_type_struct_un
 			return unbuilt('declaration.type.struct.unit.name', value);
 	}
 };
-type declaration_type_struct_unit$427_typeParameters$item$Item = _I5;
+type declaration_type_struct_unit$427_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.unit']['typeParameters'];
 const declaration_type_struct_unit$427_typeParameters$item = (
 	value: declaration_type_struct_unit$Slots['typeParameters']
 ) => {
@@ -86417,7 +86726,9 @@ const declaration_type_struct_unit_private$427_name = (value: declaration_type_s
 			return unbuilt('declaration.type.struct.unit.private.name', value);
 	}
 };
-type declaration_type_struct_unit_private$427_typeParameters$item$Item = _I5;
+type declaration_type_struct_unit_private$427_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.unit.private']['typeParameters'];
 const declaration_type_struct_unit_private$427_typeParameters$item = (
 	value: declaration_type_struct_unit_private$Slots['typeParameters']
 ) => {
@@ -86497,7 +86808,9 @@ const declaration_type_struct_unit_public$427_name = (value: declaration_type_st
 			return unbuilt('declaration.type.struct.unit.public.name', value);
 	}
 };
-type declaration_type_struct_unit_public$427_typeParameters$item$Item = _I5;
+type declaration_type_struct_unit_public$427_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.unit.public']['typeParameters'];
 const declaration_type_struct_unit_public$427_typeParameters$item = (
 	value: declaration_type_struct_unit_public$Slots['typeParameters']
 ) => {
@@ -86583,7 +86896,9 @@ const declaration_type_struct_unit_public_internal$427_name = (
 			return unbuilt('declaration.type.struct.unit.public.internal.name', value);
 	}
 };
-type declaration_type_struct_unit_public_internal$427_typeParameters$item$Item = _I5;
+type declaration_type_struct_unit_public_internal$427_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.unit.public.internal']['typeParameters'];
 const declaration_type_struct_unit_public_internal$427_typeParameters$item = (
 	value: declaration_type_struct_unit_public_internal$Slots['typeParameters']
 ) => {
@@ -86669,7 +86984,9 @@ const declaration_type_struct_unit_public_parent$427_name = (
 			return unbuilt('declaration.type.struct.unit.public.parent.name', value);
 	}
 };
-type declaration_type_struct_unit_public_parent$427_typeParameters$item$Item = _I5;
+type declaration_type_struct_unit_public_parent$427_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.unit.public.parent']['typeParameters'];
 const declaration_type_struct_unit_public_parent$427_typeParameters$item = (
 	value: declaration_type_struct_unit_public_parent$Slots['typeParameters']
 ) => {
@@ -86815,7 +87132,9 @@ const declaration_type_struct_unit_public_restricted$427_path = (
 			return unbuilt('declaration.type.struct.unit.public.restricted.path', value);
 	}
 };
-type declaration_type_struct_unit_public_restricted$427_typeParameters$item$Item = _I5;
+type declaration_type_struct_unit_public_restricted$427_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.struct.unit.public.restricted']['typeParameters'];
 const declaration_type_struct_unit_public_restricted$427_typeParameters$item = (
 	value: declaration_type_struct_unit_public_restricted$Slots['typeParameters']
 ) => {
@@ -86943,7 +87262,9 @@ const declaration_type_type_alias$207_name = (value: declaration_type_type_alias
 			return unbuilt('declaration.type.type_alias.name', value);
 	}
 };
-type declaration_type_type_alias$207_typeParameters$item$Item = _I5;
+type declaration_type_type_alias$207_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.type_alias']['typeParameters'];
 const declaration_type_type_alias$207_typeParameters$item = (
 	value: declaration_type_type_alias$Slots['typeParameters']
 ) => {
@@ -87348,7 +87669,9 @@ const declaration_type_type_alias_associated$214_name = (
 			return unbuilt('declaration.type.type_alias.associated.name', value);
 	}
 };
-type declaration_type_type_alias_associated$214_typeParameters$item$Item = _I5;
+type declaration_type_type_alias_associated$214_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.type_alias.associated']['typeParameters'];
 const declaration_type_type_alias_associated$214_typeParameters$item = (
 	value: declaration_type_type_alias_associated$Slots['typeParameters']
 ) => {
@@ -87478,7 +87801,9 @@ const declaration_type_type_alias_private$207_name = (value: declaration_type_ty
 			return unbuilt('declaration.type.type_alias.private.name', value);
 	}
 };
-type declaration_type_type_alias_private$207_typeParameters$item$Item = _I5;
+type declaration_type_type_alias_private$207_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.type_alias.private']['typeParameters'];
 const declaration_type_type_alias_private$207_typeParameters$item = (
 	value: declaration_type_type_alias_private$Slots['typeParameters']
 ) => {
@@ -87723,7 +88048,9 @@ const declaration_type_type_alias_public$207_name = (value: declaration_type_typ
 			return unbuilt('declaration.type.type_alias.public.name', value);
 	}
 };
-type declaration_type_type_alias_public$207_typeParameters$item$Item = _I5;
+type declaration_type_type_alias_public$207_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.type_alias.public']['typeParameters'];
 const declaration_type_type_alias_public$207_typeParameters$item = (
 	value: declaration_type_type_alias_public$Slots['typeParameters']
 ) => {
@@ -87986,7 +88313,9 @@ const declaration_type_type_alias_public_internal$207_name = (
 			return unbuilt('declaration.type.type_alias.public.internal.name', value);
 	}
 };
-type declaration_type_type_alias_public_internal$207_typeParameters$item$Item = _I5;
+type declaration_type_type_alias_public_internal$207_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.type_alias.public.internal']['typeParameters'];
 const declaration_type_type_alias_public_internal$207_typeParameters$item = (
 	value: declaration_type_type_alias_public_internal$Slots['typeParameters']
 ) => {
@@ -88255,7 +88584,9 @@ const declaration_type_type_alias_public_parent$207_name = (
 			return unbuilt('declaration.type.type_alias.public.parent.name', value);
 	}
 };
-type declaration_type_type_alias_public_parent$207_typeParameters$item$Item = _I5;
+type declaration_type_type_alias_public_parent$207_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.type_alias.public.parent']['typeParameters'];
 const declaration_type_type_alias_public_parent$207_typeParameters$item = (
 	value: declaration_type_type_alias_public_parent$Slots['typeParameters']
 ) => {
@@ -88584,7 +88915,9 @@ const declaration_type_type_alias_public_restricted$207_path = (
 			return unbuilt('declaration.type.type_alias.public.restricted.path', value);
 	}
 };
-type declaration_type_type_alias_public_restricted$207_typeParameters$item$Item = _I5;
+type declaration_type_type_alias_public_restricted$207_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.type_alias.public.restricted']['typeParameters'];
 const declaration_type_type_alias_public_restricted$207_typeParameters$item = (
 	value: declaration_type_type_alias_public_restricted$Slots['typeParameters']
 ) => {
@@ -88789,7 +89122,7 @@ const declaration_type_union$197_bounds = (value: declaration_type_union$Slots['
 			return unbuilt('declaration.type.union.bounds', value);
 	}
 };
-type declaration_type_union$197_fields$item$Item = _I25;
+type declaration_type_union$197_fields$item$Item = _I25 | RustMap['wrappers']['declaration.type.union']['fields'];
 const declaration_type_union$197_fields$item = (value: declaration_type_union$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.union.fields', value);
@@ -88896,7 +89229,9 @@ const declaration_type_union$197_name = (value: declaration_type_union$197_name$
 			return unbuilt('declaration.type.union.name', value);
 	}
 };
-type declaration_type_union$197_typeParameters$item$Item = _I5;
+type declaration_type_union$197_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.union']['typeParameters'];
 const declaration_type_union$197_typeParameters$item = (value: declaration_type_union$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.union.typeParameters', value);
@@ -88972,7 +89307,9 @@ const declaration_type_union_private$197_bounds = (value: declaration_type_union
 			return unbuilt('declaration.type.union.private.bounds', value);
 	}
 };
-type declaration_type_union_private$197_fields$item$Item = _I25;
+type declaration_type_union_private$197_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.union.private']['fields'];
 const declaration_type_union_private$197_fields$item = (value: declaration_type_union_private$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.union.private.fields', value);
@@ -89079,7 +89416,9 @@ const declaration_type_union_private$197_name = (value: declaration_type_union_p
 			return unbuilt('declaration.type.union.private.name', value);
 	}
 };
-type declaration_type_union_private$197_typeParameters$item$Item = _I5;
+type declaration_type_union_private$197_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.union.private']['typeParameters'];
 const declaration_type_union_private$197_typeParameters$item = (
 	value: declaration_type_union_private$Slots['typeParameters']
 ) => {
@@ -89161,7 +89500,9 @@ const declaration_type_union_public$197_bounds = (value: declaration_type_union_
 			return unbuilt('declaration.type.union.public.bounds', value);
 	}
 };
-type declaration_type_union_public$197_fields$item$Item = _I25;
+type declaration_type_union_public$197_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.union.public']['fields'];
 const declaration_type_union_public$197_fields$item = (value: declaration_type_union_public$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.union.public.fields', value);
@@ -89268,7 +89609,9 @@ const declaration_type_union_public$197_name = (value: declaration_type_union_pu
 			return unbuilt('declaration.type.union.public.name', value);
 	}
 };
-type declaration_type_union_public$197_typeParameters$item$Item = _I5;
+type declaration_type_union_public$197_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.union.public']['typeParameters'];
 const declaration_type_union_public$197_typeParameters$item = (
 	value: declaration_type_union_public$Slots['typeParameters']
 ) => {
@@ -89356,7 +89699,9 @@ const declaration_type_union_public_internal$197_bounds = (
 			return unbuilt('declaration.type.union.public.internal.bounds', value);
 	}
 };
-type declaration_type_union_public_internal$197_fields$item$Item = _I25;
+type declaration_type_union_public_internal$197_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.union.public.internal']['fields'];
 const declaration_type_union_public_internal$197_fields$item = (
 	value: declaration_type_union_public_internal$Slots['fields']
 ) => {
@@ -89471,7 +89816,9 @@ const declaration_type_union_public_internal$197_name = (
 			return unbuilt('declaration.type.union.public.internal.name', value);
 	}
 };
-type declaration_type_union_public_internal$197_typeParameters$item$Item = _I5;
+type declaration_type_union_public_internal$197_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.union.public.internal']['typeParameters'];
 const declaration_type_union_public_internal$197_typeParameters$item = (
 	value: declaration_type_union_public_internal$Slots['typeParameters']
 ) => {
@@ -89555,7 +89902,9 @@ const declaration_type_union_public_parent$197_bounds = (
 			return unbuilt('declaration.type.union.public.parent.bounds', value);
 	}
 };
-type declaration_type_union_public_parent$197_fields$item$Item = _I25;
+type declaration_type_union_public_parent$197_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.union.public.parent']['fields'];
 const declaration_type_union_public_parent$197_fields$item = (
 	value: declaration_type_union_public_parent$Slots['fields']
 ) => {
@@ -89664,7 +90013,9 @@ const declaration_type_union_public_parent$197_name = (value: declaration_type_u
 			return unbuilt('declaration.type.union.public.parent.name', value);
 	}
 };
-type declaration_type_union_public_parent$197_typeParameters$item$Item = _I5;
+type declaration_type_union_public_parent$197_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.union.public.parent']['typeParameters'];
 const declaration_type_union_public_parent$197_typeParameters$item = (
 	value: declaration_type_union_public_parent$Slots['typeParameters']
 ) => {
@@ -89752,7 +90103,9 @@ const declaration_type_union_public_restricted$197_bounds = (
 			return unbuilt('declaration.type.union.public.restricted.bounds', value);
 	}
 };
-type declaration_type_union_public_restricted$197_fields$item$Item = _I25;
+type declaration_type_union_public_restricted$197_fields$item$Item =
+	| _I25
+	| RustMap['wrappers']['declaration.type.union.public.restricted']['fields'];
 const declaration_type_union_public_restricted$197_fields$item = (
 	value: declaration_type_union_public_restricted$Slots['fields']
 ) => {
@@ -89931,7 +90284,9 @@ const declaration_type_union_public_restricted$197_path = (
 			return unbuilt('declaration.type.union.public.restricted.path', value);
 	}
 };
-type declaration_type_union_public_restricted$197_typeParameters$item$Item = _I5;
+type declaration_type_union_public_restricted$197_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.union.public.restricted']['typeParameters'];
 const declaration_type_union_public_restricted$197_typeParameters$item = (
 	value: declaration_type_union_public_restricted$Slots['typeParameters']
 ) => {
@@ -94399,7 +94754,7 @@ const element_predicate$389_bounds$item = (value: element_predicate$Slots['bound
 			return unbuilt('element.predicate.bounds', value);
 	}
 };
-type element_predicate$389_typeParameters$item$Item = _I5;
+type element_predicate$389_typeParameters$item$Item = _I5 | RustMap['wrappers']['element.predicate']['typeParameters'];
 const element_predicate$389_typeParameters$item = (value: element_predicate$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('element.predicate.typeParameters', value);
@@ -122530,7 +122885,8 @@ const expression_lambda$375_returnType = (value: expression_lambda$Slots['return
 };
 type expression_lambda$375_statements$Item =
 	| _I22
-	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified']
+	| RustMap['wrappers']['expression.lambda']['statements'];
 const expression_lambda$375_statements = (value: expression_lambda$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122573,8 +122929,8 @@ const expression_lambda$375_statements = (value: expression_lambda$Slots['statem
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -124047,7 +124403,8 @@ const expression_lambda$376_parameters$item = (value: expression_lambda$Slots['p
 };
 type expression_lambda$376_statements$Item =
 	| _I22
-	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified']
+	| RustMap['wrappers']['expression.lambda']['statements'];
 const expression_lambda$376_statements = (value: expression_lambda$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -124090,8 +124447,8 @@ const expression_lambda$376_statements = (value: expression_lambda$Slots['statem
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -133593,7 +133950,10 @@ const file$176_shebang = (value: file$176_shebang$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('file.shebang', value);
 	throw new Error('file.shebang takes no structure');
 };
-type file$176_statements$Item = _I22 | RustMap['narrowings']['file']['statements']['identifier.qualified'];
+type file$176_statements$Item =
+	| _I22
+	| RustMap['narrowings']['file']['statements']['identifier.qualified']
+	| RustMap['wrappers']['file']['statements'];
 const file$176_statements = (value: file$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133636,8 +133996,8 @@ const file$176_statements = (value: file$Slots['statements']) => {
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -147053,7 +147413,8 @@ const pattern_expression_reference$323_pattern = (value: pattern_expression_refe
 };
 type pattern_statement_block_const$487_statements$Item =
 	| _I22
-	| RustMap['narrowings']['pattern.statement.block.const']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['pattern.statement.block.const']['statements']['identifier.qualified']
+	| RustMap['wrappers']['pattern.statement.block.const']['statements'];
 const pattern_statement_block_const$487_statements = (value: pattern_statement_block_const$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -147096,8 +147457,8 @@ const pattern_statement_block_const$487_statements = (value: pattern_statement_b
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -148161,7 +148522,8 @@ const statement_block$310_label = (value: statement_block$310_label$Item) => {
 };
 type statement_block$310_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.block']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.block']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.block']['statements'];
 const statement_block$310_statements = (value: statement_block$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -148204,8 +148566,8 @@ const statement_block$310_statements = (value: statement_block$Slots['statements
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -149244,7 +149606,8 @@ const statement_block$310_trailingExpression = (value: statement_block$Slots['tr
 };
 type statement_block_async$307_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.block.async']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.block.async']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.block.async']['statements'];
 const statement_block_async$307_statements = (value: statement_block_async$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -149287,8 +149650,8 @@ const statement_block_async$307_statements = (value: statement_block_async$Slots
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -150327,7 +150690,8 @@ const statement_block_async$307_trailingExpression = (value: statement_block_asy
 };
 type statement_block_const$297_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.block.const']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.block.const']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.block.const']['statements'];
 const statement_block_const$297_statements = (value: statement_block_const$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -150370,8 +150734,8 @@ const statement_block_const$297_statements = (value: statement_block_const$Slots
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -151410,7 +151774,8 @@ const statement_block_const$297_trailingExpression = (value: statement_block_con
 };
 type statement_block_generator$308_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.block.generator']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.block.generator']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.block.generator']['statements'];
 const statement_block_generator$308_statements = (value: statement_block_generator$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -151453,8 +151818,8 @@ const statement_block_generator$308_statements = (value: statement_block_generat
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -152496,7 +152861,8 @@ const statement_block_generator$308_trailingExpression = (
 };
 type statement_block_try$309_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.block.try']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.block.try']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.block.try']['statements'];
 const statement_block_try$309_statements = (value: statement_block_try$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -152539,8 +152905,8 @@ const statement_block_try$309_statements = (value: statement_block_try$Slots['st
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -153579,7 +153945,8 @@ const statement_block_try$309_trailingExpression = (value: statement_block_try$S
 };
 type statement_block_unsafe$306_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.block.unsafe']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.block.unsafe']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.block.unsafe']['statements'];
 const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -153622,8 +153989,8 @@ const statement_block_unsafe$306_statements = (value: statement_block_unsafe$Slo
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -155474,7 +155841,8 @@ const statement_if$284_condition = (value: statement_if$Slots['condition']) => {
 };
 type statement_if$284_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.if']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.if']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.if']['statements'];
 const statement_if$284_statements = (value: statement_if$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -155517,8 +155885,8 @@ const statement_if$284_statements = (value: statement_if$Slots['statements']) =>
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -157019,7 +157387,8 @@ const statement_loop$295_label = (value: statement_loop$295_label$Item) => {
 };
 type statement_loop$295_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.loop']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.loop']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.loop']['statements'];
 const statement_loop$295_statements = (value: statement_loop$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -157062,8 +157431,8 @@ const statement_loop$295_statements = (value: statement_loop$Slots['statements']
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -158490,7 +158859,8 @@ const statement_loop_for_each$296_label = (value: statement_loop_for_each$296_la
 };
 type statement_loop_for_each$296_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.loop.for_each']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.loop.for_each']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.loop.for_each']['statements'];
 const statement_loop_for_each$296_statements = (value: statement_loop_for_each$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -158533,8 +158903,8 @@ const statement_loop_for_each$296_statements = (value: statement_loop_for_each$S
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -160150,7 +160520,8 @@ const statement_loop_while$294_label = (value: statement_loop_while$294_label$It
 };
 type statement_loop_while$294_statements$Item =
 	| _I22
-	| RustMap['narrowings']['statement.loop.while']['statements']['identifier.qualified'];
+	| RustMap['narrowings']['statement.loop.while']['statements']['identifier.qualified']
+	| RustMap['wrappers']['statement.loop.while']['statements'];
 const statement_loop_while$294_statements = (value: statement_loop_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -160193,8 +160564,8 @@ const statement_loop_while$294_statements = (value: statement_loop_while$Slots['
 			seated(
 				value,
 				[
-					177, 178, 180, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390, 391,
-					419, 420, 421, 425, 426, 427
+					177, 178, 180, 191, 193, 194, 196, 197, 198, 204, 205, 206, 207, 208, 209, 212, 213, 214, 222, 223, 256, 390,
+					391, 419, 420, 421, 425, 426, 427
 				]
 			)
 		)
@@ -163541,7 +163912,9 @@ const type_expression_function$387_returnType = (value: type_expression_function
 			return unbuilt('type.expression.function.returnType', value);
 	}
 };
-type type_expression_function$387_typeParameters$item$Item = _I5;
+type type_expression_function$387_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['type.expression.function']['typeParameters'];
 const type_expression_function$387_typeParameters$item = (value: type_expression_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.function.typeParameters', value);

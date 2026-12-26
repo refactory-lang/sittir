@@ -12,6 +12,8 @@ type Tails<G extends GrammarMap, R, M> = AtSlot<G['tails'], R, M, {}>;
 
 type Narrowings<G extends GrammarMap, R, M> = AtSlot<G['narrowings'], R, M, {}>;
 
+type Wrappers<G extends GrammarMap, R, M> = AtSlot<G['wrappers'], R, M, never>;
+
 type BareText<G extends GrammarMap, R, M> = AtSlot<G['bareTexts'], R, M, never>;
 
 type AtMostOneInput<T> = readonly T[] & { readonly '0'?: T; readonly '1'?: never };
@@ -20,15 +22,15 @@ type HoldsOneAtMost<T> = T extends AtMostOneArray<unknown> ? (T extends readonly
 
 type TakesOneAtMost<T> = '1' extends keyof T ? (T extends readonly [unknown, unknown, ...unknown[]] ? false : true) : false;
 
-type MemberInput<T, G extends GrammarMap, D, S, N, B> = T extends readonly unknown[]
+type MemberInput<T, G extends GrammarMap, D, S, N, W, B> = T extends readonly unknown[]
 	? HoldsOneAtMost<T> extends true
-		? AtMostOneInput<MemberInput<T[number], G, D, S, N, B>>
-		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, B> }
+		? AtMostOneInput<MemberInput<T[number], G, D, S, N, W, B>>
+		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, W, B> }
 	: T extends { readonly $path: infer P }
-		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>)
+		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>) | W
 		: T;
 
-type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>, BareText<G, R, M>>;
+type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>, Wrappers<G, R, M>, BareText<G, R, M>>;
 
 type Inputs<R, G extends GrammarMap> = { readonly [M in keyof R]: Member<R, G, M> };
 

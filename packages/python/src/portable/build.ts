@@ -33,7 +33,6 @@ import {
 	textIsOneOf,
 	textMatches,
 	unbuilt,
-	unrouted,
 	unset
 } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1 } from '../refused-words.js';
@@ -11708,7 +11707,8 @@ const clause_case_match$161_pattern = (value: clause_case_match$Slots['pattern']
 };
 type clause_case_match$161_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['clause.case.match']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['clause.case.match']['statements']['expression.lambda']
+	| PythonMap['wrappers']['clause.case.match']['statements'];
 const clause_case_match$161_statements = (value: clause_case_match$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -12624,7 +12624,8 @@ const clause_catch$165_name = (value: clause_catch$Slots['name']) => {
 };
 type clause_catch$165_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['clause.catch']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['clause.catch']['statements']['expression.lambda']
+	| PythonMap['wrappers']['clause.catch']['statements'];
 const clause_catch$165_statements = (value: clause_catch$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16512,7 +16513,8 @@ const declaration_function$170_returnType = (value: declaration_function$Slots['
 };
 type declaration_function$170_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.function']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.function']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.function']['statements'];
 const declaration_function$170_statements = (value: declaration_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17907,7 +17909,8 @@ const declaration_function$327_returnType = (value: declaration_function$327_373
 };
 type declaration_function$327_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.function']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.function']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.function']['statements'];
 const declaration_function$327_statements = (value: declaration_function$327_373$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19324,7 +19327,8 @@ const declaration_function$373_returnType = (value: declaration_function$327_373
 };
 type declaration_function$373_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.function']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.function']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.function']['statements'];
 const declaration_function$373_statements = (value: declaration_function$327_373$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -20479,7 +20483,8 @@ const declaration_member_accessor_getter$373_name = (value: declaration_member_a
 };
 type declaration_member_accessor_getter$373_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.accessor.getter']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.accessor.getter']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.accessor.getter']['statements'];
 const declaration_member_accessor_getter$373_statements = (
 	value: declaration_member_accessor_getter$Slots['statements']
 ) => {
@@ -22196,7 +22201,8 @@ const declaration_member_accessor_setter$373_returnType = (
 };
 type declaration_member_accessor_setter$373_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.accessor.setter']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.accessor.setter']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.accessor.setter']['statements'];
 const declaration_member_accessor_setter$373_statements = (
 	value: declaration_member_accessor_setter$Slots['statements']
 ) => {
@@ -23573,7 +23579,8 @@ const declaration_member_constructor$327_returnType = (value: declaration_member
 };
 type declaration_member_constructor$327_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.constructor']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.constructor']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.constructor']['statements'];
 const declaration_member_constructor$327_statements = (value: declaration_member_constructor$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -25002,7 +25009,8 @@ const declaration_member_method$373_returnType = (value: declaration_member_meth
 };
 type declaration_member_method$373_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.method']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.method']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.method']['statements'];
 const declaration_member_method$373_statements = (value: declaration_member_method$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -26421,7 +26429,8 @@ const declaration_member_method_class$373_returnType = (value: declaration_membe
 };
 type declaration_member_method_class$373_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.method.class']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.method.class']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.method.class']['statements'];
 const declaration_member_method_class$373_statements = (value: declaration_member_method_class$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -27862,7 +27871,8 @@ const declaration_member_method_special$373$1_returnType = (
 };
 type declaration_member_method_special$373$1_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.method.special']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.method.special']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.method.special']['statements'];
 const declaration_member_method_special$373$1_statements = (
 	value: declaration_member_method_special$Slots['statements']
 ) => {
@@ -29306,7 +29316,8 @@ const declaration_member_method_special$373_returnType = (
 };
 type declaration_member_method_special$373_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.method.special']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.method.special']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.method.special']['statements'];
 const declaration_member_method_special$373_statements = (
 	value: declaration_member_method_special$Slots['statements']
 ) => {
@@ -30744,7 +30755,8 @@ const declaration_member_method_static$373_returnType = (
 };
 type declaration_member_method_static$373_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['declaration.member.method.static']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.member.method.static']['statements']['expression.lambda']
+	| PythonMap['wrappers']['declaration.member.method.static']['statements'];
 const declaration_member_method_static$373_statements = (
 	value: declaration_member_method_static$Slots['statements']
 ) => {
@@ -33657,7 +33669,8 @@ const declaration_type_class$179_doc = (value: declaration_type_class$Slots['doc
 };
 type declaration_type_class$179_members$Item =
 	| _I17
-	| PythonMap['narrowings']['declaration.type.class']['members']['expression.lambda'];
+	| PythonMap['narrowings']['declaration.type.class']['members']['expression.lambda']
+	| PythonMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$179_members = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -69533,7 +69546,10 @@ const expression_yield_delegate$224_expression = (value: expression_yield_delega
 			return unbuilt('expression.yield.delegate.expression', value);
 	}
 };
-type file$133_statements$Item = _I3 | PythonMap['narrowings']['file']['statements']['expression.lambda'];
+type file$133_statements$Item =
+	| _I3
+	| PythonMap['narrowings']['file']['statements']['expression.lambda']
+	| PythonMap['wrappers']['file']['statements'];
 const file$133_statements = (value: file$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -75590,7 +75606,8 @@ const statement_global$175_names = (value: statement_global$175_names$Item) => {
 };
 type statement_if$156_alternative$1$Item =
 	| _I56
-	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda'];
+	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda']
+	| PythonMap['wrappers']['statement.if']['alternative'];
 const statement_if$156_alternative$1 = (value: statement_if$156_157$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -76524,7 +76541,8 @@ const statement_if$156_condition = (value: statement_if$156_157$Slots['condition
 };
 type statement_if$156_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.if']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['statement.if']['statements']['expression.lambda']
+	| PythonMap['wrappers']['statement.if']['statements'];
 const statement_if$156_statements = (value: statement_if$156_157$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -77153,7 +77171,8 @@ const statement_if$156_statements = (value: statement_if$156_157$Slots['statemen
 };
 type statement_if$157_alternative$1$Item =
 	| _I56
-	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda'];
+	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda']
+	| PythonMap['wrappers']['statement.if']['alternative'];
 const statement_if$157_alternative$1 = (value: statement_if$156_157$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78087,7 +78106,8 @@ const statement_if$157_condition = (value: statement_if$156_157$Slots['condition
 };
 type statement_if$157_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.if']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['statement.if']['statements']['expression.lambda']
+	| PythonMap['wrappers']['statement.if']['statements'];
 const statement_if$157_statements = (value: statement_if$156_157$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78841,7 +78861,8 @@ const statement_import_future$139_names$item = (value: statement_import_future$S
 };
 type statement_loop_for_each$162_alternative$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.loop.for_each']['alternative']['expression.lambda'];
+	| PythonMap['narrowings']['statement.loop.for_each']['alternative']['expression.lambda']
+	| PythonMap['wrappers']['statement.loop.for_each']['alternative'];
 const statement_loop_for_each$162_alternative = (value: statement_loop_for_each$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -79762,7 +79783,8 @@ const statement_loop_for_each$162_iterable = (value: statement_loop_for_each$Slo
 };
 type statement_loop_for_each$162_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.loop.for_each']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['statement.loop.for_each']['statements']['expression.lambda']
+	| PythonMap['wrappers']['statement.loop.for_each']['statements'];
 const statement_loop_for_each$162_statements = (value: statement_loop_for_each$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -80437,7 +80459,8 @@ const statement_loop_for_each$162_target = (value: statement_loop_for_each$Slots
 };
 type statement_loop_while$163_alternative$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.loop.while']['alternative']['expression.lambda'];
+	| PythonMap['narrowings']['statement.loop.while']['alternative']['expression.lambda']
+	| PythonMap['wrappers']['statement.loop.while']['alternative'];
 const statement_loop_while$163_alternative = (value: statement_loop_while$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -81355,7 +81378,8 @@ const statement_loop_while$163_condition = (value: statement_loop_while$Slots['c
 };
 type statement_loop_while$163_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.loop.while']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['statement.loop.while']['statements']['expression.lambda']
+	| PythonMap['wrappers']['statement.loop.while']['statements'];
 const statement_loop_while$163_statements = (value: statement_loop_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -83231,7 +83255,8 @@ const statement_resource$167_resources$item = (value: statement_resource$Slots['
 };
 type statement_resource$167_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.resource']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['statement.resource']['statements']['expression.lambda']
+	| PythonMap['wrappers']['statement.resource']['statements'];
 const statement_resource$167_statements = (value: statement_resource$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -84731,7 +84756,8 @@ const statement_throw$152_expression = (value: statement_throw$Slots['expression
 };
 type statement_try$164_alternative$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.try']['alternative']['expression.lambda'];
+	| PythonMap['narrowings']['statement.try']['alternative']['expression.lambda']
+	| PythonMap['wrappers']['statement.try']['alternative'];
 const statement_try$164_alternative = (value: statement_try$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -85360,7 +85386,8 @@ const statement_try$164_alternative = (value: statement_try$Slots['alternative']
 };
 type statement_try$164_finalizer$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.try']['finalizer']['expression.lambda'];
+	| PythonMap['narrowings']['statement.try']['finalizer']['expression.lambda']
+	| PythonMap['wrappers']['statement.try']['finalizer'];
 const statement_try$164_finalizer = (value: statement_try$Slots['finalizer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -86011,7 +86038,8 @@ const statement_try$164_handlers = (value: statement_try$Slots['handlers']) => {
 };
 type statement_try$164_statements$Item =
 	| _I3
-	| PythonMap['narrowings']['statement.try']['statements']['expression.lambda'];
+	| PythonMap['narrowings']['statement.try']['statements']['expression.lambda']
+	| PythonMap['wrappers']['statement.try']['statements'];
 const statement_try$164_statements = (value: statement_try$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -92148,14 +92176,21 @@ const declaration_constant = (
 };
 const declaration_function = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.function'>, declaration_function$Slots>
-): ReturnType<typeof b.functionDefinition> => {
+) => {
 	refuseOtherPath('declaration.function', input);
 	if (spelledValueIs(input.name, '__init__', false))
 		throw new Error(
 			'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 		);
-	if (input.decorators !== undefined) return unrouted('declaration.function', 'decorators');
-	return declaration_function$170(input);
+	if ((input.decorators ?? []).length === 0) return declaration_function$170(input);
+	return b.decoratedDefinition({
+		definition: declaration_function$170(input),
+		decorators: atLeast(
+			'declaration.function.decorators',
+			1,
+			(input.decorators ?? []).map(declaration_function$170_decorators)
+		)
+	});
 };
 const declaration_import_namespace = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
@@ -92261,10 +92296,17 @@ const declaration_member_accessor_setter = (
 };
 const declaration_member_constructor = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
-): ReturnType<typeof b.constructorDeclaration> => {
+) => {
 	refuseOtherPath('declaration.member.constructor', input);
-	if (input.decorators !== undefined) return unrouted('declaration.member.constructor', 'decorators');
-	return declaration_member_constructor$327(input);
+	if ((input.decorators ?? []).length === 0) return declaration_member_constructor$327(input);
+	return b.decoratedDefinitionClassDeclaration({
+		definition: declaration_member_constructor$327(input),
+		decorators: atLeast(
+			'declaration.member.constructor.decorators',
+			1,
+			(input.decorators ?? []).map(declaration_member_constructor$327_decorators)
+		)
+	});
 };
 const declaration_member_method = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>
@@ -92457,10 +92499,17 @@ const declaration_parameter = (
 };
 const declaration_type_class = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
-): ReturnType<typeof b.classDefinition> => {
+) => {
 	refuseOtherPath('declaration.type.class', input);
-	if (input.decorators !== undefined) return unrouted('declaration.type.class', 'decorators');
-	return declaration_type_class$179(input);
+	if ((input.decorators ?? []).length === 0) return declaration_type_class$179(input);
+	return b.decoratedDefinition({
+		definition: declaration_type_class$179(input),
+		decorators: atLeast(
+			'declaration.type.class.decorators',
+			1,
+			(input.decorators ?? []).map(declaration_type_class$179_decorators)
+		)
+	});
 };
 const declaration_type_type_alias = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
