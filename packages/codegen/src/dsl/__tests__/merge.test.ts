@@ -7,6 +7,7 @@ import { evaluateDsl } from '../evaluate.ts';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
 import { verbCtxOf } from '../verbs/copy.ts';
+import type { MergeEntry } from '../primitives/merge.ts';
 import { applyMerges } from '../verbs/merge.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
@@ -84,7 +85,7 @@ describe('applyMerges: every reference to a merged kind becomes its display', ()
 });
 
 describe('applyMerges refusals', () => {
-	const refused = (entry: { name: string; kinds: string[] }, rules: Record<string, unknown>) => {
+	const refused = (entry: MergeEntry, rules: Record<string, unknown>) => {
 		const ctx = ctxOf(rules);
 		applyMerges([entry], ctx);
 		return { messages: ctx.diagnostics.map((diagnostic) => [diagnostic.code, diagnostic.message]), rules: ctx.rules };
@@ -97,6 +98,14 @@ describe('applyMerges refusals', () => {
 		const taken = refused({ name: 'taken', kinds: ['a', 'b'] }, rules);
 		expect(taken.messages).toEqual([['merge-invalid', "merge 'taken': the grammar already names 'taken'"]]);
 		expect(taken.rules).toEqual(rules);
+	});
+
+	it('records the places of its kinds, and refuses a place of a kind it does not name or one place for two kinds', () => {
+		const ctx = ctxOf(rules);
+		applyMerges([{ name: 'ab', kinds: ['a', 'b'], places: { a: 'type', b: 'expression' } }], ctx);
+		expect(ctx.effects.at(-1)).toEqual({ kind: 'merge', name: 'ab', kinds: ['a', 'b'], places: { a: 'type', b: 'expression' } });
+		expect(refused({ name: 'ab', kinds: ['a', 'b'], places: { taken: 'type' } }, rules).messages).toEqual([['merge-invalid', "merge 'ab': 'taken' has a place but is none of its kinds"]]);
+		expect(refused({ name: 'ab', kinds: ['a', 'b'], places: { a: 'type', b: 'type' } }, rules).messages).toEqual([['merge-invalid', "merge 'ab': 'a' and 'b' have the same place 'type'"]]);
 	});
 });
 

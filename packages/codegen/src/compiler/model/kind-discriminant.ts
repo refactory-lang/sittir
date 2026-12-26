@@ -11,8 +11,8 @@ export interface KindEnumEntry extends GeneratedKindEntry {
 }
 
 export function kindIdMemberName(nodeMap: NodeMap, kind: string): string {
-	const typeName = nodeMap.nodes.get(kind)?.typeName;
-	if (typeName) return typeName;
+	const node = nodeMap.nodes.get(kind);
+	if (node?.typeName && node.foldPlace === undefined) return node.typeName;
 	const prefix = kind.match(/^_+/)?.[0] ?? '';
 	return `${prefix}${kindTypeName(kind)}`;
 }

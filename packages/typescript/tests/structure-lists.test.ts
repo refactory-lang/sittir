@@ -17,6 +17,11 @@ describe.each([['arena', 'takes one of'], ['object', 'holds one value, not a lis
 		expect(String(ts.render(node.$with.terminator(node.terminator()!)))).toBe('debugger;');
 	});
 
+	it('names a built leaf it refuses by its text', () => {
+		const node = ts.build.debuggerStatement();
+		expect(() => node.$with.terminator(ts.build.identifier('x') as never)).toThrow('DebuggerStatement.terminator: takes one of "\\n", ";", not "x"');
+	});
+
 	it('refuses a list, at the edit', () => {
 		const node = statement();
 		expect(() => node.$with.terminator([node.terminator()!] as never)).toThrow(`DebuggerStatement.terminator: ${refusal}`);

@@ -904,9 +904,13 @@ The `rename(to)` placeholder: the name the kind takes.
 
 Whether a value is a `rename` placeholder.
 
+### `packages/codegen/src/dsl/primitives/merge.ts::MergeEntry`
+
+A fold: the display `name`, the `kinds` shown under it, in order, the first of which carries the fold's id, and the `places` that name the types of those that read narrower than the display, by kind.
+
 ### `packages/codegen/src/dsl/primitives/merge.ts::MergePlaceholder`
 
-The entry `merge(name, kinds)` returns: the display `name` and the kinds it folds, in order, the first of which carries the fold's id.
+The entry `merge(name, kinds, places)` returns: a `MergeEntry` marked as a placeholder.
 
 ### `packages/codegen/src/dsl/primitives/merge.ts::isMergePlaceholder`
 

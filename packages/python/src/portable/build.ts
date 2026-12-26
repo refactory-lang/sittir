@@ -5,12 +5,12 @@ import type { PythonMap, DottedName$319 } from './map.js';
 import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
-	CasePatternList,
-	Lambda,
-	ListSplatPattern,
-	PatternList,
-	SplatPatternDictionary,
-	SplatPatternList
+	BareTuplePatternInCase,
+	BareTuplePatternInTarget,
+	LambdaExpressionInExpression,
+	MapSpreadPatternInCase,
+	SpreadPatternInCase,
+	SpreadPatternInTarget
 } from '../types-internal.js';
 import type {
 	DottedName as Built$DottedName,
@@ -64968,8 +64968,8 @@ type expression_lambda$218_body$Item = _I1 | PythonMap['narrowings']['expression
 const expression_lambda$218_body = (value: expression_lambda$218_219$Slots['body']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'Lambda.body'));
-		return b.identifier(admittedWord(value, refusedWords0, 'Lambda.body'));
+			return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpressionInExpression.body'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpressionInExpression.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -65144,7 +65144,7 @@ const expression_lambda$218_body = (value: expression_lambda$218_219$Slots['body
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Lambda.body'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'LambdaExpressionInExpression.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -71977,8 +71977,8 @@ type pattern_element_spread$205_pattern$Item = _I42;
 const pattern_element_spread$205_pattern = (value: pattern_element_spread$205_300$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'ListSplatPattern.pattern'));
-		return b.identifier(admittedWord(value, refusedWords0, 'ListSplatPattern.pattern'));
+			return b.identifier(admittedWord(value, refusedWords0, 'SpreadPatternInTarget.pattern'));
+		return b.identifier(admittedWord(value, refusedWords0, 'SpreadPatternInTarget.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -71996,7 +71996,7 @@ const pattern_element_spread$205_pattern = (value: pattern_element_spread$205_30
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'ListSplatPattern.pattern'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'SpreadPatternInTarget.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
@@ -72010,10 +72010,10 @@ const pattern_element_spread$300_pattern = (value: pattern_element_spread$205_30
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
 					if (value === '_') return 89;
-					return b.identifier(admittedWord(value, refusedWords0, 'SplatPatternList.pattern'));
+					return b.identifier(admittedWord(value, refusedWords0, 'SpreadPatternInCase.pattern'));
 				}
 				if (value === '_') return 89;
-				return b.identifier(admittedWord(value, refusedWords0, 'SplatPatternList.pattern'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SpreadPatternInCase.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -72028,7 +72028,7 @@ const pattern_element_spread$300_pattern = (value: pattern_element_spread$205_30
 		case 'identifier':
 			return statesOnly(value, '_')
 				? 89
-				: identifier$1(admittedStructure(value, refusedWords0, 'SplatPatternList.pattern'));
+				: identifier$1(admittedStructure(value, refusedWords0, 'SpreadPatternInCase.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
@@ -72065,8 +72065,8 @@ type pattern_element_spread_map$301_pattern$Item = _I0;
 const pattern_element_spread_map$301_pattern = (value: pattern_element_spread_map$301$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords1, 'SplatPatternDictionary.pattern'));
-		return b.identifier(admittedWord(value, refusedWords1, 'SplatPatternDictionary.pattern'));
+			return b.identifier(admittedWord(value, refusedWords1, 'MapSpreadPatternInCase.pattern'));
+		return b.identifier(admittedWord(value, refusedWords1, 'MapSpreadPatternInCase.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -72078,7 +72078,7 @@ const pattern_element_spread_map$301_pattern = (value: pattern_element_spread_ma
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.spread.map.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'SplatPatternDictionary.pattern'));
+			return identifier$1(admittedStructure(value, refusedWords1, 'MapSpreadPatternInCase.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.map.pattern', value);
 	}
@@ -73492,8 +73492,8 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'PatternList.elements'));
-		return b.identifier(admittedWord(value, refusedWords0, 'PatternList.elements'));
+			return b.identifier(admittedWord(value, refusedWords0, 'BareTuplePatternInTarget.elements'));
+		return b.identifier(admittedWord(value, refusedWords0, 'BareTuplePatternInTarget.elements'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('pattern.expression.collection.tuple.bare.elements', 'bigint');
@@ -73521,7 +73521,7 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'PatternList.elements'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BareTuplePatternInTarget.elements'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);
@@ -90710,7 +90710,7 @@ const expression_interpolation_format$258 = (
 };
 const expression_lambda$218 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda', 'lambda'>, expression_lambda$218_219$Slots>
-): SupertypeSurface<Lambda, BoundByKindId> => {
+): SupertypeSurface<LambdaExpressionInExpression, BoundByKindId> => {
 	refuseUnheld('expression.lambda', input, ['body', 'parameters']);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
@@ -91310,13 +91310,13 @@ const pattern_element_pair$193 = (
 };
 const pattern_element_spread$205 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$205_300$Slots>
-): SupertypeSurface<ListSplatPattern, BoundByKindId> => {
+): SupertypeSurface<SpreadPatternInTarget, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$205_pattern(input.pattern));
 };
 const pattern_element_spread$300 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$205_300$Slots>
-): SupertypeSurface<SplatPatternList, BoundByKindId> => {
+): SupertypeSurface<SpreadPatternInCase, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$300_pattern(input.pattern));
 };
@@ -91328,7 +91328,7 @@ const pattern_element_spread_map$206 = (
 };
 const pattern_element_spread_map$301 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$301$Slots>
-): SupertypeSurface<SplatPatternDictionary, BoundByKindId> => {
+): SupertypeSurface<MapSpreadPatternInCase, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread.map', input, ['pattern']);
 	return b.mapSpreadPattern(pattern_element_spread_map$301_pattern(input.pattern));
 };
@@ -91527,7 +91527,7 @@ const pattern_expression_collection_tuple_bare$222 = (
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
 		pattern_expression_collection_tuple_bare$Slots
 	>
-): SupertypeSurface<PatternList, BoundByKindId> => {
+): SupertypeSurface<BareTuplePatternInTarget, BoundByKindId> => {
 	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	if (input.elements === undefined) return missing('pattern.expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma')
@@ -91552,7 +91552,7 @@ const pattern_expression_collection_tuple_bare$280 = (
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
 		pattern_expression_collection_tuple_bare$Slots
 	>
-): SupertypeSurface<CasePatternList, BoundByKindId> => {
+): SupertypeSurface<BareTuplePatternInCase, BoundByKindId> => {
 	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	if (input.elements === undefined) return missing('pattern.expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma')
@@ -92939,7 +92939,7 @@ const expression_interpolation_format = (
 };
 const expression_lambda = (
 	input: ArmInput<PathInput<PythonMap, 'expression.lambda'>, expression_lambda$Slots>
-): SupertypeSurface<Lambda, BoundByKindId> => {
+): SupertypeSurface<LambdaExpressionInExpression, BoundByKindId> => {
 	refuseOtherPath('expression.lambda', input);
 	return expression_lambda$218(input);
 };
@@ -93339,7 +93339,9 @@ const pattern_expression_collection_tuple_bare = (
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare'>,
 		pattern_expression_collection_tuple_bare$Slots
 	>
-): SupertypeSurface<PatternList, BoundByKindId> | SupertypeSurface<CasePatternList, BoundByKindId> => {
+):
+	| SupertypeSurface<BareTuplePatternInTarget, BoundByKindId>
+	| SupertypeSurface<BareTuplePatternInCase, BoundByKindId> => {
 	refuseOtherPath('pattern.expression.collection.tuple.bare', input);
 	if (
 		(input.elements ?? []).every((item) =>

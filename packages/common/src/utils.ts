@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, heldUnitSides, indexOf, inOwnWrappers, isParsed, isSameItem, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { arenaOf, carryParsed, carryPlace, coordinateOf, couldHold, heldUnitSides, indexOf, inOwnWrappers, isParsed, isSameItem, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity, nodeText } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle, admitEngines } from './engine-scope.ts';
@@ -864,7 +864,7 @@ function taggedKindName(v: unknown): string | undefined {
 
 function describedData(v: unknown): unknown {
 	if (typeof v === 'bigint') return `${v}n`;
-	if (isNode(v)) return String(v);
+	if (isNode(v)) return nodeText(v) ?? String(v);
 	if (Array.isArray(v)) return v.map(describedData);
 	if (v === null || typeof v !== 'object') return v;
 	return Object.fromEntries(Object.entries(v).map(([key, member]) => [key, describedData(member)]));

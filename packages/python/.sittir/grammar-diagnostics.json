@@ -622,7 +622,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.expression.collection.list.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.list.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: SpreadPatternInCase & SpreadPatternInTarget"
   },
   {
     "scope": "grammar",
@@ -631,7 +631,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.expression.collection.tuple.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.tuple.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: SpreadPatternInCase & SpreadPatternInTarget"
   },
   {
     "scope": "grammar",
@@ -640,6 +640,6 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.expression.collection.tuple.bare.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+    "message": "pattern.expression.collection.tuple.bare.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: SpreadPatternInCase & SpreadPatternInTarget"
   }
 ]

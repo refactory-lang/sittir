@@ -46,6 +46,10 @@ function _member(where: string, text: string, member: string): never {
 	throw new Error(`${where}: '${text}' is an enum member, given by its kind id: kinds.${member}`);
 }
 
+function _memberVerified(where: string, text: string, member: string): void {
+	if (currentHandle()?.admit !== undefined) _member(where, text, member);
+}
+
 function _word(text: string, refused: (text: string) => string | undefined, where: string): string {
 	const reason = refused(text);
 	if (reason !== undefined) throw new Error(`${where}: '${text}' ${reason}`);
@@ -827,6 +831,12 @@ function _resolve_type(v: unknown, where: string): any {
 					return _member(where, 'ulong', 'UlongKeyword');
 				case 'ushort':
 					return _member(where, 'ushort', 'UshortKeyword');
+				case 'nint':
+					_memberVerified(where, 'nint', 'NintKeyword');
+					break;
+				case 'nuint':
+					_memberVerified(where, 'nuint', 'NuintKeyword');
+					break;
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
 			}
@@ -1052,6 +1062,12 @@ function _resolve9(v: unknown, where: string): any {
 					return _member(where, 'ulong', 'UlongKeyword');
 				case 'ushort':
 					return _member(where, 'ushort', 'UshortKeyword');
+				case 'nint':
+					_memberVerified(where, 'nint', 'NintKeyword');
+					break;
+				case 'nuint':
+					_memberVerified(where, 'nuint', 'NuintKeyword');
+					break;
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
 			}
@@ -6024,6 +6040,12 @@ function _resolve83(v: unknown, where: string): any {
 					return _member(where, 'ulong', 'UlongKeyword');
 				case 'ushort':
 					return _member(where, 'ushort', 'UshortKeyword');
+				case 'nint':
+					_memberVerified(where, 'nint', 'NintKeyword');
+					break;
+				case 'nuint':
+					_memberVerified(where, 'nuint', 'NuintKeyword');
+					break;
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
 			}
