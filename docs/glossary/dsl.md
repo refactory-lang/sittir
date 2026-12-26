@@ -2496,11 +2496,11 @@ can never diverge.
 Stamps `variant`/`variantOf` annotations on every arm that needs one, once,
 in `enrich`, right after `synthesizeFieldEnumRules`, so a sub-factory arm
 exists exactly where a variant label sits at the end of wire and nothing
-downstream re-derives arm-ness from a choice's shape. A label carries no
-authorship marker: whether it is automatic is answered by one record,
-`AutomaticVariants`, which enrich attaches to its result, wire copies into
+downstream re-derives arm-ness from a choice's shape. An automatic label
+says so itself, with `definedBy: 'enrich'`; an authored one has no such mark.
+`AutomaticVariants` records the supertype owners, which enrich attaches to its result, wire copies into
 each wire context (`seedAutomaticVariants`), evaluate carries onto
-`RawGrammar.automaticVariants`, and link reads for `definedBy`. Wire's
+`RawGrammar.automaticVariants`. Wire's
 readers take it from the context: `resolveFieldPlaceholder` strips a label
 a patch fields (`withoutAutomaticVariants`); `resolveAliasPlaceholder` and
 `replaceInBodyRt` restamp a label at a rewritten site (`relabelledArm`); an
@@ -2508,13 +2508,12 @@ authored label writer claims its site (`withAuthoredLabel`).
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::AutomaticVariants`
 
-The record of which labels are automatic: `keys` holds every automatic
-label's key (`automaticVariantKey`) and is the single source of truth for
-"this label is automatic"; `supertypeOwners` holds the owners whose arms are
+The record the automatic labels rest on: `supertypeOwners` holds the owners whose arms are
 named by the supertype member rule (`isSupertypeOwner`), decided once at
-enrich. Enrich builds it, wire keeps one copy per context and edits that
-copy (restamps add keys, authored writers remove them), and link reads the
-copy evaluate carries.
+enrich. Enrich builds it, wire keeps one copy per context, to which
+`stampAutomaticVariants` adds an owner it labels later, and evaluate carries it
+on the raw grammar. Whether a label is automatic stands on the label
+(`definedBy: 'enrich'`), not here.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::ArmShape`
 
@@ -2526,10 +2525,9 @@ types.
 ### `packages/codegen/src/dsl/automatic-variants.ts::ENRICH_AUTOMATIC_VARIANTS_KEY`
 
 Well-known non-enumerable key attached by `enrich()` to the grammar result:
-the `AutomaticVariants` sidecar (`keys` + `supertypeOwners`)
-`stampAutomaticVariants` accumulated. `withWireContext`/`wire()` read it
-(`getEnrichAutomaticVariants`) into `WireContext.automaticVariants`, the
-record `withoutAutomaticVariants` strips a label against.
+the `AutomaticVariants` sidecar
+`stampAutomaticVariants` returned. `withWireContext`/`wire()` read it
+(`getEnrichAutomaticVariants`) into `WireContext.automaticVariants`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::SLOT_BOUNDARIES`
 
@@ -2566,22 +2564,6 @@ outright, since the display it stands under already has its own arm.
 
 The annotations a rule carries its variant stamp (`variant`, `variantOf`, `default`) on: an ALIAS keeps them on its `content`, everything else on itself, as `withAnnotations` writes them. Automatic variants read an arm's stamp through it, and an entered copy reads whether the reference it replaces was the default.
 
-### `packages/codegen/src/dsl/automatic-variants.ts::refOf`
-
-The identity half of an arm's stamp key: an ALIAS keys by its `value` and
-its content's `name` (so re-pointing a mint at a new target changes the
-key), a SYMBOL keys by its own `name`, anything else by its
-JSON-stringified `value` (a literal keys by its own text).
-
-### `packages/codegen/src/dsl/automatic-variants.ts::automaticVariantKey`
-
-An arm's label key, `variantOf\0variant\0ref` (`refOf`), or `undefined` for
-an arm with no `variantOf`. Exported because link's `definedByOf` looks a
-labelled arm up in the record by the same key. The key is content-based, so
-two sites with the same owner, name and reference share it; an authored
-label that spells the automatic name removes the key (`withAuthoredLabel`),
-which is how authoring claims the site.
-
 ### `packages/codegen/src/dsl/automatic-variants.ts::labelOf`
 
 The `variant`/`variantOf` annotation pair for an arm: `{ variantOf: owner }`
@@ -2591,8 +2573,8 @@ supertype or suffix naming rule from `ownerIsSupertype`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::withAutomaticLabel`
 
-Writes an automatic label onto an arm's core (`withAnnotations`) and records
-the labelled node's key in the record. The one site that mints an automatic
+Writes an automatic label onto an arm's core (`withAnnotations`), marked
+`definedBy: 'enrich'`, and counts it in `stampedLabels`. The one site that mints an automatic
 label: `stampRuleVariants` and `relabelledArm`'s automatic branch both go
 through it.
 
@@ -2640,7 +2622,7 @@ the walk. A body whose choices are list positions (`choicesAreListPositions`) is
 entered, and this is asked before a choice is labelled: a terminated list's
 choices and a final position are the list's own spelling, not sets of
 variants. The label is `labelOf(owner, armDisplayOf(core), <owner is in
-supertypeOwners>)`, written and recorded by `withAutomaticLabel`.
+supertypeOwners>)`, written by `withAutomaticLabel`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::stampAutomaticVariants`
 
@@ -2656,32 +2638,31 @@ An arm of a choice that is itself a choice is not labelled whole; its own arms a
 
 With `into`, the labels go onto an existing record instead of a fresh one, and `owners` limits the run to the rules named. `stampWiredVariants` uses both to label what wire created or changed with this same function, so a kind a patch authors after enrich ran carries the labels enrich would have given it. A supertype owner joins `into` only when stamping it added a label.
 
-`enrich` passes a `seedAutomaticVariants` copy of its input's record as `into`, so a grammar that was already enriched keeps the provenance of its earlier labels: stamping an already-labelled arm adds no key, and without the seed the second pass's record would be empty while the labels stay on the rules.
+`enrich` passes a `seedAutomaticVariants` copy of its input's record as `into`, so a grammar that was already enriched keeps the supertype owners its earlier labels were named by.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::getEnrichAutomaticVariants`
 
 The record on an enriched grammar, or `undefined` when the grammar carries
 none (it never went through `enrich`). A value under the key that is not a
-`{ keys: Set, supertypeOwners: Set }` record throws: a malformed record is
+`{ supertypeOwners: Set }` record throws: a malformed record is
 an error, never read as empty.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::seedAutomaticVariants`
 
 The record a wire context or an `enrich` pass starts from, built once when it is: a
-copy of the base's record (its own `keys` and `supertypeOwners` sets, so later edits never reach
+copy of the base's record (its own `supertypeOwners` set, so later edits never reach
 the input's), or a new empty record when the base never went through `enrich`,
 since then no label is automatic.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::withoutAutomaticVariants`
 
-Strips every automatically-stamped label (never an override-declared one —
-only a key present in `automatic.keys`) from a rule tree. Checks
-`automaticVariantKey` at every node it visits, starting at the root itself,
+Strips every automatic label (one marked `definedBy: 'enrich'`, never an
+override-declared one) from a rule tree. Checks the mark at every node it
+visits, starting at the root itself,
 not only at choice-member positions: a match is de-labelled
 (`withoutLabel`), and the walk still recurses into what's left — through
 `members`/`content` — until it passes a `SLOT_BOUNDARIES` type, where it
-stops. A grammar with no automatic labels at all (`automatic.keys.size ===
-0`) short-circuits to the input unchanged. Used by `resolveFieldPlaceholder`
+stops. Used by `resolveFieldPlaceholder`
 so a patch that pulls a labelled arm under a `field()` doesn't leave the
 enrich label sitting underneath the field's own address.
 
@@ -2691,15 +2672,15 @@ Removes `variant`/`variantOf` from a rule's own annotations (or, for an
 ALIAS, its `content`'s), dropping the `annotations` key entirely once both
 are gone rather than leaving an empty object behind. Generic and exported
 directly: `wire.ts`'s `wireRegisterSyntheticRule` calls it on a minted body
-with no `AutomaticVariants` set to check against, since a mint's label
+whoever wrote the label, since a mint's label
 belongs on the reference site that names it, not on the body it points to;
-`withoutAutomaticVariants`'s own strip calls it once a node's key is
-confirmed to be in `automatic.keys`.
+`withoutAutomaticVariants`'s own strip calls it on a label marked
+`definedBy: 'enrich'`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::withAuthoredLabel`
 
-Writes an authored label onto `site` (`withAnnotations`) and removes the
-labelled site's key from the record: authoring claims the site, so an
+Writes an authored label onto `site` (`withAnnotations`) without a
+`definedBy` mark (`withoutDefinedBy`): authoring claims the site, so an
 authored label that spells the automatic name is never taken for automatic
 and survives a later strip. `relabelledArm`'s authored branch and
 `transform/transform.ts`'s `withVariantAnnotation` (every `variant()`) go
@@ -2713,12 +2694,12 @@ The one word arm a choice keeps, carrying the label of its duplicates: the label
 
 Re-labels a rewritten site after the arm it replaced (`original`, read off
 its `coreOf`). No `variantOf` on `original` leaves `site` untouched. An
-authored original (its key not in the record) keeps its label whole —
+authored original (not marked `definedBy: 'enrich'`) keeps its label whole —
 `variantOf`, `variant`, `default` — written onto `site` through
 `withAuthoredLabel`. An automatic original is restamped from the site's own
 display (`armDisplayOf`, `labelOf` with the owner's `supertypeOwners`
 membership) through `withAutomaticLabel`, so the name matches what the site
-now spells and the new key is recorded. Used by `resolveAliasPlaceholder`'s
+now spells. Used by `resolveAliasPlaceholder`'s
 lift/mint/rename branches and `replaceInBodyRt`'s group substitution.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::carriedLabel`
