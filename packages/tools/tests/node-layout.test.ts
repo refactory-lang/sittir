@@ -30,19 +30,21 @@ function byParts(engine: NativeEngineLike, treeId: number, index: number): objec
 describe.each(allGrammars())('%s: what a parsed node holds beside its slots', (grammar) => {
 	it('is the same from one native call as from the three for its parts, on every node of the corpus', async () => {
 		const withTree = await withTreeOf(grammar);
-		const met = { nodes: 0, nothing: 0 };
+		const met = { nodes: 0, nothing: 0, lists: 0 };
 		for (const { name, source } of loadCorpusEntries(grammar)) {
 			withTree(source, (engine, treeId) => {
 				for (let index = 0; namesNode(engine, treeId, index); index++) {
-					const { flanks, ...parts } = engine.nodeLayout(treeId, index);
+					const { flanks, trailing, ...parts } = engine.nodeLayout(treeId, index);
 					expect(parts, `${name}, node ${index}`).toStrictEqual(byParts(engine, treeId, index));
 					expect(flanks !== undefined, `flanks of ${name}, node ${index}`).toBe(index === 0 && parts.trivia?.inner !== undefined);
 					met.nodes++;
+					if (trailing !== undefined) met.lists++;
 					if (Object.keys(parts).length === 0) met.nothing++;
 				}
 			});
 		}
 		expect(met.nothing).toBeGreaterThan(0);
+		expect(met.lists > 0, 'neither scm nor regex has a list with a separator').toBe(!['scm', 'regex'].includes(grammar));
 		expect(met.nodes > met.nothing, 'regex has no comments and no list layout to store').toBe(grammar !== 'regex');
 	});
 
@@ -53,7 +55,7 @@ describe.each(allGrammars())('%s: what a parsed node holds beside its slots', (g
 		using arena = await createEngine(language, { nodeStorage: 'arena' });
 		const presentIn = (engine: typeof objects, source: string): string[] =>
 			wrappedNodesOf(engine.parse(source), accessorOf).map((node) => {
-				const { flanks: _onlyInObjectStorage, ...layout } = layoutOf(node);
+				const { flanks: _onlyInObjectStorage, trailing: _inTheDelimiterInArenaStorage, ...layout } = layoutOf(node);
 				return [...Object.keys(layout), ...Object.keys(layout.trivia ?? {})].sort().join(' ');
 			});
 		for (const { name, source } of loadCorpusEntries(grammar)) expect(presentIn(arena, source), name).toEqual(presentIn(objects, source));
