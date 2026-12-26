@@ -98,45 +98,83 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWordList_buildIdentifier = [
-	'False',
-	'await',
-	'else',
-	'import',
-	'pass',
-	'None',
-	'break',
-	'except',
-	'in',
-	'raise',
-	'True',
-	'class',
-	'finally',
-	'is',
-	'return',
-	'and',
-	'continue',
-	'for',
-	'lambda',
-	'try',
-	'as',
-	'def',
-	'from',
-	'nonlocal',
-	'while',
-	'assert',
-	'del',
-	'global',
-	'not',
-	'with',
-	'async',
-	'elif',
-	'if',
-	'or',
-	'yield'
-] as const;
-export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export type _ReservedWord_buildIdentifier =
+	| 'False'
+	| 'await'
+	| 'else'
+	| 'import'
+	| 'pass'
+	| 'None'
+	| 'break'
+	| 'except'
+	| 'in'
+	| 'raise'
+	| 'True'
+	| 'class'
+	| 'finally'
+	| 'is'
+	| 'return'
+	| 'and'
+	| 'continue'
+	| 'for'
+	| 'lambda'
+	| 'try'
+	| 'as'
+	| 'def'
+	| 'from'
+	| 'nonlocal'
+	| 'while'
+	| 'assert'
+	| 'del'
+	| 'global'
+	| 'not'
+	| 'with'
+	| 'async'
+	| 'elif'
+	| 'if'
+	| 'or'
+	| 'yield';
+export const _isReserved_buildIdentifier = (text: string): boolean => {
+	switch (text) {
+		case 'False':
+		case 'await':
+		case 'else':
+		case 'import':
+		case 'pass':
+		case 'None':
+		case 'break':
+		case 'except':
+		case 'in':
+		case 'raise':
+		case 'True':
+		case 'class':
+		case 'finally':
+		case 'is':
+		case 'return':
+		case 'and':
+		case 'continue':
+		case 'for':
+		case 'lambda':
+		case 'try':
+		case 'as':
+		case 'def':
+		case 'from':
+		case 'nonlocal':
+		case 'while':
+		case 'assert':
+		case 'del':
+		case 'global':
+		case 'not':
+		case 'with':
+		case 'async':
+		case 'elif':
+		case 'if':
+		case 'or':
+		case 'yield':
+			return true;
+	}
+	return false;
+};
 export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}]+))$/u;
 export const _leafRe_buildTypeConversion = /^(?:(?:![a-z]))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
@@ -13939,7 +13977,7 @@ export function buildIdentifier<const W extends string>(
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
+	if (_isReserved_buildIdentifier(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type'],
 		W

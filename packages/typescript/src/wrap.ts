@@ -27,6 +27,7 @@ import {
 	LIST_METHODS,
 	listIterator,
 	listItems,
+	holdsDecoration,
 	holdReadItems,
 	listSeparator,
 	storedElements,
@@ -283,10 +284,8 @@ function wrapNamespaceExport$with(node: Held, setter: string, args: readonly unk
 const wrapExportClause$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
-	decorations: [
-		{ accessor: 'typeOnly', storage: '_type_only', many: false },
-		{ accessor: 'alias', storage: '_alias', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'typeOnly', '_type_only', false) || holdsDecoration(node, 'alias', '_alias', false)
 };
 function wrapExportClause$listRead(this: { readonly exportSpecifiers: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.exportSpecifiers(), 'items'), wrapExportClause$wrapper);
@@ -10919,11 +10918,10 @@ function wrapPropertySignature$type$native(this: object) {
 const wrapTypeParameters$wrapper = {
 	kind: TSKindId.TypeParameter,
 	content: 'name',
-	decorations: [
-		{ accessor: 'const', storage: '_const', many: false },
-		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'const', '_const', false) ||
+		holdsDecoration(node, 'constraint', '_constraint', false) ||
+		holdsDecoration(node, 'default', '_default', false)
 };
 function wrapTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapTypeParameters$wrapper);
@@ -11958,10 +11956,8 @@ function wrapFunctionType$parameters$native(this: object) {
 const wrapExportSpecifiers$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
-	decorations: [
-		{ accessor: 'typeOnly', storage: '_type_only', many: false },
-		{ accessor: 'alias', storage: '_alias', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'typeOnly', '_type_only', false) || holdsDecoration(node, 'alias', '_alias', false)
 };
 function wrapExportSpecifiers$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapExportSpecifiers$wrapper);
@@ -12634,11 +12630,10 @@ function wrapTypes$with(node: Held, setter: string, args: readonly unknown[]): u
 const wrapTypeParametersElements$wrapper = {
 	kind: TSKindId.TypeParameter,
 	content: 'name',
-	decorations: [
-		{ accessor: 'const', storage: '_const', many: false },
-		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'const', '_const', false) ||
+		holdsDecoration(node, 'constraint', '_constraint', false) ||
+		holdsDecoration(node, 'default', '_default', false)
 };
 function wrapTypeParametersElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapTypeParametersElements$wrapper);
@@ -21947,10 +21942,8 @@ function viewExportClause$exportSpecifiers$native(this: RecordHandle) {
 const viewExportClause$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
-	decorations: [
-		{ accessor: 'typeOnly', storage: '_type_only', many: false },
-		{ accessor: 'alias', storage: '_alias', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'typeOnly', '_type_only', false) || holdsDecoration(node, 'alias', '_alias', false)
 };
 function viewExportClause$listRead(this: { readonly exportSpecifiers: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.exportSpecifiers(), 'items'), viewExportClause$wrapper);
@@ -27150,11 +27143,10 @@ function viewTypeParameters$elements$native(this: RecordHandle) {
 const viewTypeParameters$wrapper = {
 	kind: TSKindId.TypeParameter,
 	content: 'name',
-	decorations: [
-		{ accessor: 'const', storage: '_const', many: false },
-		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'const', '_const', false) ||
+		holdsDecoration(node, 'constraint', '_constraint', false) ||
+		holdsDecoration(node, 'default', '_default', false)
 };
 function viewTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewTypeParameters$wrapper);
@@ -27660,10 +27652,8 @@ function viewExportSpecifiers$items(this: RecordHandle) {
 const viewExportSpecifiers$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
-	decorations: [
-		{ accessor: 'typeOnly', storage: '_type_only', many: false },
-		{ accessor: 'alias', storage: '_alias', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'typeOnly', '_type_only', false) || holdsDecoration(node, 'alias', '_alias', false)
 };
 function viewExportSpecifiers$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewExportSpecifiers$wrapper);
@@ -28026,11 +28016,10 @@ function viewTypeParametersElements$items(this: RecordHandle) {
 const viewTypeParametersElements$wrapper = {
 	kind: TSKindId.TypeParameter,
 	content: 'name',
-	decorations: [
-		{ accessor: 'const', storage: '_const', many: false },
-		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'const', '_const', false) ||
+		holdsDecoration(node, 'constraint', '_constraint', false) ||
+		holdsDecoration(node, 'default', '_default', false)
 };
 function viewTypeParametersElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewTypeParametersElements$wrapper);

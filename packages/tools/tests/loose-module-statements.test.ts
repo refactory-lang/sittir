@@ -24,6 +24,9 @@ const LISTS = {
 	'texts and kind ids': new RegExp(String.raw`\[\[${TEXT}, TSKindId`, 'g'),
 	'texts searched': new RegExp(String.raw`\[${TEXT}(?:, ${TEXT})*\]\.(?:includes|find|some)\(`, 'g'),
 	'property names': new RegExp(String.raw`keys: \[|isGroupConfig\(\w+, \[|Object\.hasOwn\(\w+, key\)|\{(?: \w+: ${TEXT},?)+ \}\)?\[key\]`, 'g'),
+	'names': new RegExp(String.raw`(?<=[(,:=] ?)\[${TEXT}(?:, ${TEXT})*\](?=[,);])`, 'g'),
+	'sets': /new (?:Set|Map)\(/g,
+	'slots': /\[\{ accessor: /g,
 	'readers': /hoistRead\([^;]*\[(?:function|\()/g
 };
 
@@ -33,6 +36,6 @@ describe('the strict builders, the setters and the readers walk no list', () => 
 		const { code } = await transform(source, { loader: 'ts', target: 'esnext', minifySyntax: false });
 		const flat = code.replace(/\s+/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']');
 
-		expect(Object.fromEntries(Object.entries(LISTS).map(([name, list]) => [name, flat.match(list)?.slice(0, 3) ?? []]))).toEqual({ 'kind ids': [], 'texts and kind ids': [], 'texts searched': [], 'property names': [], readers: [] });
+		expect(Object.fromEntries(Object.entries(LISTS).map(([name, list]) => [name, flat.match(list)?.slice(0, 3) ?? []]))).toEqual({ 'kind ids': [], 'texts and kind ids': [], 'texts searched': [], 'property names': [], names: [], sets: [], slots: [], readers: [] });
 	});
 });

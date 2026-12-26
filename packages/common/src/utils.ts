@@ -517,16 +517,10 @@ function textEntryOf(text: string, facts: TriviaFacts): TriviaEntry {
 	return spelled === undefined ? facts.comment(text) : spelled.build(text);
 }
 
-interface StoredDecoration {
-	readonly accessor: string;
-	readonly storage: string;
-	readonly many: boolean;
-}
-
 interface ListViewWrapper {
 	readonly kind: number;
 	readonly content: string;
-	readonly decorations: readonly (string | StoredDecoration)[];
+	readonly decorated?: (node: object) => boolean;
 }
 
 type KindPredicate = (kind: number) => boolean;
@@ -598,13 +592,16 @@ void readonlyArrayCovered;
 
 export const LIST_VIEW_MEMBERS: readonly string[] = [...READONLY_ARRAY_METHODS, 'length'];
 
-const holdsDecoration = (value: unknown): boolean => value !== undefined && value !== false && !(Array.isArray(value) && value.length === 0);
+export function holdsDecoration(node: object, accessor: string, storage: string, many: boolean): boolean {
+	const value = storedSlotRead(node, accessor, storage, many);
+	return value !== undefined && value !== false && !(Array.isArray(value) && value.length === 0);
+}
 
 const collapseWrapper = (item: unknown, wrapper: ListViewWrapper | undefined): unknown => {
 	if (wrapper === undefined || item === null || typeof item !== 'object') return item;
 	const node = item as Members & Record<string, unknown>;
 	if ((node as { $type?: unknown }).$type !== wrapper.kind) return item;
-	if (wrapper.decorations.some((decoration) => holdsDecoration(typeof decoration === 'string' ? node[decoration]!.call(node) : storedSlotRead(node, decoration.accessor, decoration.storage, decoration.many)))) return item;
+	if (wrapper.decorated?.(node) === true) return item;
 	return node[wrapper.content]!.call(node);
 };
 
@@ -921,7 +918,7 @@ export function isWrapperConfig(
 	input: unknown,
 	key: string,
 	own: unknown,
-	options?: readonly string[]
+	options?: KeyPredicate
 ): input is Record<string, unknown> {
 	return (
 		input !== null &&
@@ -929,7 +926,7 @@ export function isWrapperConfig(
 		!Array.isArray(input) &&
 		!isNodeValue(input) &&
 		(!('$type' in input) || input.$type === own) &&
-		(key in input || Object.keys(input).every((name) => name === '$type' || options?.includes(name) === true))
+		(key in input || Object.keys(input).every((name) => name === '$type' || options?.(name) === true))
 	);
 }
 
@@ -955,12 +952,12 @@ export function configFieldOr(
 	key: string,
 	orElse: () => unknown,
 	own: unknown,
-	options?: readonly string[]
+	options?: KeyPredicate
 ): unknown {
 	return isWrapperConfig(input, key, own, options) ? input[key] : orElse();
 }
 
-export function isFormConfig(input: unknown, sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: readonly string[]): input is Record<string, unknown> {
+export function isFormConfig(input: unknown, sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: KeyPredicate): input is Record<string, unknown> {
 	return isWrapperConfig(input, sole, own, beside) && !('$type' in input && Object.keys(pins).some((key) => key in input));
 }
 

@@ -27,6 +27,7 @@ import {
 	LIST_METHODS,
 	listIterator,
 	listItems,
+	holdsDecoration,
 	holdReadItems,
 	storedElements,
 	ownerView,
@@ -5277,10 +5278,8 @@ function wrapUsingVariableDeclarator$with(node: Held, setter: string, args: read
 const wrapBracketedArgumentList$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function wrapBracketedArgumentList$listRead(this: { readonly arguments: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.arguments(), 'items'), wrapBracketedArgumentList$wrapper);
@@ -8876,7 +8875,7 @@ function wrapPositionalPatternClause$with(node: Held, setter: string, args: read
 const wrapPropertyPatternClause$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function wrapPropertyPatternClause$listRead(this: { readonly subpatterns: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.subpatterns(), 'items'), wrapPropertyPatternClause$wrapper);
@@ -16886,7 +16885,7 @@ function wrapCommentArm2$with(node: Held, setter: string, args: readonly unknown
 const wrapAttributes$wrapper = {
 	kind: TSKindId.Attribute,
 	content: 'name',
-	decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeArgumentList', '_attribute_argument_list', false)
 };
 function wrapAttributes$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapAttributes$wrapper);
@@ -17136,10 +17135,8 @@ function wrapEnumMemberDeclarationListElements$with(node: Held, setter: string, 
 const wrapArguments$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function wrapArguments$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapArguments$wrapper);
@@ -17436,7 +17433,7 @@ function wrapListPatternElements$with(node: Held, setter: string, args: readonly
 const wrapSubpatterns$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function wrapSubpatterns$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapSubpatterns$wrapper);
@@ -22584,10 +22581,8 @@ function viewBracketedArgumentList$arguments$native(this: RecordHandle) {
 const viewBracketedArgumentList$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function viewBracketedArgumentList$listRead(this: { readonly arguments: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.arguments(), 'items'), viewBracketedArgumentList$wrapper);
@@ -24449,7 +24444,7 @@ function viewPropertyPatternClause$subpatterns$native(this: RecordHandle) {
 const viewPropertyPatternClause$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function viewPropertyPatternClause$listRead(this: { readonly subpatterns: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.subpatterns(), 'items'), viewPropertyPatternClause$wrapper);
@@ -28875,7 +28870,7 @@ function viewAttributes$items(this: RecordHandle) {
 const viewAttributes$wrapper = {
 	kind: TSKindId.Attribute,
 	content: 'name',
-	decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeArgumentList', '_attribute_argument_list', false)
 };
 function viewAttributes$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewAttributes$wrapper);
@@ -29015,10 +29010,8 @@ function viewArguments$items(this: RecordHandle) {
 const viewArguments$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function viewArguments$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewArguments$wrapper);
@@ -29186,7 +29179,7 @@ function viewSubpatterns$items(this: RecordHandle) {
 const viewSubpatterns$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function viewSubpatterns$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewSubpatterns$wrapper);

@@ -27,6 +27,7 @@ import {
 	LIST_METHODS,
 	listIterator,
 	listItems,
+	holdsDecoration,
 	holdReadItems,
 	listSeparator,
 	storedElements,
@@ -8700,7 +8701,7 @@ function wrapSourceFileArm2$with(node: Held, setter: string, args: readonly unkn
 const wrapImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
 	content: 'module',
-	decorations: [{ accessor: 'name', storage: '_name', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'name', '_name', false)
 };
 function wrapImportSpecs$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapImportSpecs$wrapper);
@@ -16170,7 +16171,7 @@ function viewImportSpecs$items(this: RecordHandle) {
 const viewImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
 	content: 'module',
-	decorations: [{ accessor: 'name', storage: '_name', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'name', '_name', false)
 };
 function viewImportSpecs$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewImportSpecs$wrapper);

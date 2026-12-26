@@ -261,18 +261,17 @@ function buildLeafReConsts(
 	if (word?.rawFactoryName) {
 		const typeName = `_ReservedWord_${word.rawFactoryName}`;
 		const sameAsGlobal = leafReserved.length === reserved.length && leafReserved.every((text) => reserved.includes(text));
-		const emitGuard = (listName: string, constName: string, words: readonly string[]): void => {
+		const emitGuard = (testName: string, words: readonly string[]): void => {
 			for (const kind of wordLeafKinds(nodeMap)) {
-				leafReConsts.set(reservedGuardKey(kind), constName);
+				leafReConsts.set(reservedGuardKey(kind), testName);
 				leafReConsts.set(reservedTypeKey(kind), typeName);
 			}
-			lines.push(`export const ${listName} = ${asciiJson(words)} as const;`);
-			lines.push(`export type ${typeName} = (typeof ${listName})[number];`);
-			lines.push(`export const ${constName}: ReadonlySet<string> = new Set(${listName});`);
+			lines.push(`export type ${typeName} = ${words.map((text) => asciiJson(text)).join(' | ')};`);
+			lines.push(`export const ${testName} = (text: string): boolean => {`, '  switch (text) {', ...words.map((text) => `    case ${asciiJson(text)}:`), '      return true;', '  }', '  return false;', '};');
 		};
 		if (wordLeafGuarded(nodeMap)) {
-			if (sameAsGlobal) emitGuard(`_reservedWordList_${word.rawFactoryName}`, `_reservedWords_${word.rawFactoryName}`, reserved);
-			else emitGuard(`_reservedLeafWordList_${word.rawFactoryName}`, `_reservedLeafWords_${word.rawFactoryName}`, leafReserved);
+			if (sameAsGlobal) emitGuard(`_isReserved_${word.rawFactoryName}`, reserved);
+			else emitGuard(`_isReservedLeaf_${word.rawFactoryName}`, leafReserved);
 		}
 	}
 	const declared = new Map<string, string>();
@@ -477,7 +476,7 @@ export namespace factory {
 					shape === undefined ? undefined : numericLiteralSignature(leaf.rawFactoryName!, shape, 'text', leafLiteralTypeOf(leaf.typeName)),
 					views
 				);
-			const guarded = [...guards, `if (${reservedGuard}.has(text)) throw new Error(\`${leaf.kind}: '\${text}' is a reserved word\`);`].join(' ');
+			const guarded = [...guards, `if (${reservedGuard}(text)) throw new Error(\`${leaf.kind}: '\${text}' is a reserved word\`);`].join(' ');
 			return [
 				emitTextFactory(backend, leaf, `text: W extends ${reservedType} ? never : W`, 'text', guarded, kindEntries, ctx, WORD_TEXT_PARAMS, undefined, views),
 				'',
@@ -3164,6 +3163,11 @@ export function listSelfViewPlan(list: AssembledList | AssembledAlias<AssembledL
 	return viewPlanOfTarget({ list }, nodeMap, kindEntries);
 }
 
+function decoratedTest(decorations: readonly { readonly accessor: string; readonly storage: string; readonly many: boolean }[]): string {
+	if (decorations.length === 0) return '';
+	return `, decorated: (node: object) => ${decorations.map(({ accessor, storage, many }) => `holdsDecoration(node, ${asciiJson(accessor)}, ${asciiJson(storage)}, ${many})`).join(' || ')}`;
+}
+
 function viewPlanOfTarget(
 	target: { readonly owner?: AssembledNonterminal; readonly list: AssembledList | AssembledAlias<AssembledList> },
 	nodeMap: NodeMap,
@@ -3178,7 +3182,7 @@ function viewPlanOfTarget(
 		options: listOptionDefaults(storageNodeOf(target.list), nodeMap, kindEntries),
 		...(wrapper === undefined
 			? {}
-			: { wrapper: `{ kind: ${wrapper.kindId}, content: ${asciiJson(wrapper.contentProperty)}, decorations: ${asciiJson(wrapper.decorations)} }` })
+			: { wrapper: `{ kind: ${wrapper.kindId}, content: ${asciiJson(wrapper.contentProperty)}${decoratedTest(wrapper.decorations)} }` })
 	};
 }
 
@@ -4105,7 +4109,7 @@ function objectLeafViewOf(typeName: string): string {
 	return `${objectMembersOf(typeName)}$view`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
+const OBJECT_MEMBER_VALUES = ['holdsDecoration', 'HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLostArm', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

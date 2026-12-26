@@ -29,6 +29,7 @@ import {
 	LIST_METHODS,
 	listIterator,
 	listItems,
+	holdsDecoration,
 	holdReadItems,
 	storedElements,
 	ownerView,
@@ -1372,7 +1373,7 @@ function wrapEnumItem$body$native(this: object) {
 const wrapEnumVariantList$wrapper = {
 	kind: TSKindId.AttributedEnumVariant,
 	content: 'enumVariant',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapEnumVariantList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapEnumVariantList$wrapper);
@@ -1637,7 +1638,7 @@ function wrapEnumVariant$visibilityModifier$native(this: object) {
 const wrapFieldDeclarationList$wrapper = {
 	kind: TSKindId.AttributedFieldDeclaration,
 	content: 'fieldDeclaration',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapFieldDeclarationList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapFieldDeclarationList$wrapper);
@@ -1881,10 +1882,9 @@ function wrapFieldDeclaration$visibilityModifier$native(this: object) {
 const wrapOrderedFieldDeclarationList$wrapper = {
 	kind: TSKindId.AttributedOrderedField,
 	content: 'type',
-	decorations: [
-		{ accessor: 'attributeItems', storage: '_attribute_item', many: true },
-		{ accessor: 'visibilityModifier', storage: '_visibility_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'attributeItems', '_attribute_item', true) ||
+		holdsDecoration(node, 'visibilityModifier', '_visibility_modifier', false)
 };
 function wrapOrderedFieldDeclarationList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapOrderedFieldDeclarationList$wrapper);
@@ -4201,7 +4201,7 @@ function wrapRemovedTraitBound$with(node: Held, setter: string, args: readonly u
 const wrapTypeParameters$wrapper = {
 	kind: TSKindId.AttributedTypeParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapTypeParameters$wrapper);
@@ -6322,7 +6322,7 @@ function wrapUseBounds$bounds$native(this: object) {
 const wrapTypeArguments$wrapper = {
 	kind: TSKindId.TypeArgument,
 	content: 'content',
-	decorations: [{ accessor: 'traitBounds', storage: '_trait_bounds', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'traitBounds', '_trait_bounds', false)
 };
 function wrapTypeArguments$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapTypeArguments$wrapper);
@@ -7482,7 +7482,7 @@ function wrapCallExpression$arguments$native(this: object) {
 const wrapArguments$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'expression',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapArguments$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapArguments$wrapper);
@@ -10986,7 +10986,7 @@ function wrapMacroRules$with(node: Held, setter: string, args: readonly unknown[
 const wrapEnumVariantListElements$wrapper = {
 	kind: TSKindId.AttributedEnumVariant,
 	content: 'enumVariant',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapEnumVariantListElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapEnumVariantListElements$wrapper);
@@ -11126,7 +11126,7 @@ function wrapEnumVariantListElements$with(node: Held, setter: string, args: read
 const wrapFieldDeclarationListElements$wrapper = {
 	kind: TSKindId.AttributedFieldDeclaration,
 	content: 'fieldDeclaration',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapFieldDeclarationListElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapFieldDeclarationListElements$wrapper);
@@ -11266,10 +11266,9 @@ function wrapFieldDeclarationListElements$with(node: Held, setter: string, args:
 const wrapOrderedFieldDeclarationListElements$wrapper = {
 	kind: TSKindId.AttributedOrderedField,
 	content: 'type',
-	decorations: [
-		{ accessor: 'attributeItems', storage: '_attribute_item', many: true },
-		{ accessor: 'visibilityModifier', storage: '_visibility_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'attributeItems', '_attribute_item', true) ||
+		holdsDecoration(node, 'visibilityModifier', '_visibility_modifier', false)
 };
 function wrapOrderedFieldDeclarationListElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapOrderedFieldDeclarationListElements$wrapper);
@@ -11525,7 +11524,7 @@ function wrapWherePredicates$with(node: Held, setter: string, args: readonly unk
 const wrapTypeParametersElements$wrapper = {
 	kind: TSKindId.AttributedTypeParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapTypeParametersElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapTypeParametersElements$wrapper);
@@ -11777,7 +11776,7 @@ function wrapUseClauses$with(node: Held, setter: string, args: readonly unknown[
 const wrapParametersElements$wrapper = {
 	kind: TSKindId.AttributedParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItem', storage: '_attribute_item', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItem', '_attribute_item', false)
 };
 function wrapParametersElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapParametersElements$wrapper);
@@ -12027,7 +12026,7 @@ function wrapUseBoundsElements$with(node: Held, setter: string, args: readonly u
 const wrapTypeArgumentsElements$wrapper = {
 	kind: TSKindId.TypeArgument,
 	content: 'content',
-	decorations: [{ accessor: 'traitBounds', storage: '_trait_bounds', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'traitBounds', '_trait_bounds', false)
 };
 function wrapTypeArgumentsElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapTypeArgumentsElements$wrapper);
@@ -12167,7 +12166,7 @@ function wrapTypeArgumentsElements$with(node: Held, setter: string, args: readon
 const wrapArgumentsElements$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'expression',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function wrapArgumentsElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapArgumentsElements$wrapper);
@@ -19847,7 +19846,7 @@ function wrapParametersElementsReceiver$with(node: Held, setter: string, args: r
 const wrapParametersElementsReceiverGroup$wrapper = {
 	kind: TSKindId.AttributedParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItem', storage: '_attribute_item', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItem', '_attribute_item', false)
 };
 function wrapParametersElementsReceiverGroup$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), wrapParametersElementsReceiverGroup$wrapper);
@@ -21775,7 +21774,7 @@ function viewEnumVariantList$elements$native(this: RecordHandle) {
 const viewEnumVariantList$wrapper = {
 	kind: TSKindId.AttributedEnumVariant,
 	content: 'enumVariant',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewEnumVariantList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewEnumVariantList$wrapper);
@@ -21911,7 +21910,7 @@ function viewFieldDeclarationList$elements$native(this: RecordHandle) {
 const viewFieldDeclarationList$wrapper = {
 	kind: TSKindId.AttributedFieldDeclaration,
 	content: 'fieldDeclaration',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewFieldDeclarationList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewFieldDeclarationList$wrapper);
@@ -22037,10 +22036,9 @@ function viewOrderedFieldDeclarationList$elements$native(this: RecordHandle) {
 const viewOrderedFieldDeclarationList$wrapper = {
 	kind: TSKindId.AttributedOrderedField,
 	content: 'type',
-	decorations: [
-		{ accessor: 'attributeItems', storage: '_attribute_item', many: true },
-		{ accessor: 'visibilityModifier', storage: '_visibility_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'attributeItems', '_attribute_item', true) ||
+		holdsDecoration(node, 'visibilityModifier', '_visibility_modifier', false)
 };
 function viewOrderedFieldDeclarationList$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewOrderedFieldDeclarationList$wrapper);
@@ -23010,7 +23008,7 @@ function viewTypeParameters$elements$native(this: RecordHandle) {
 const viewTypeParameters$wrapper = {
 	kind: TSKindId.AttributedTypeParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewTypeParameters$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewTypeParameters$wrapper);
@@ -24112,7 +24110,7 @@ function viewTypeArguments$elements$native(this: RecordHandle) {
 const viewTypeArguments$wrapper = {
 	kind: TSKindId.TypeArgument,
 	content: 'content',
-	decorations: [{ accessor: 'traitBounds', storage: '_trait_bounds', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'traitBounds', '_trait_bounds', false)
 };
 function viewTypeArguments$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewTypeArguments$wrapper);
@@ -24737,7 +24735,7 @@ function viewArguments$elements$native(this: RecordHandle) {
 const viewArguments$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'expression',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewArguments$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewArguments$wrapper);
@@ -26666,7 +26664,7 @@ function viewEnumVariantListElements$items(this: RecordHandle) {
 const viewEnumVariantListElements$wrapper = {
 	kind: TSKindId.AttributedEnumVariant,
 	content: 'enumVariant',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewEnumVariantListElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewEnumVariantListElements$wrapper);
@@ -26737,7 +26735,7 @@ function viewFieldDeclarationListElements$items(this: RecordHandle) {
 const viewFieldDeclarationListElements$wrapper = {
 	kind: TSKindId.AttributedFieldDeclaration,
 	content: 'fieldDeclaration',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewFieldDeclarationListElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewFieldDeclarationListElements$wrapper);
@@ -26811,10 +26809,9 @@ function viewOrderedFieldDeclarationListElements$items(this: RecordHandle) {
 const viewOrderedFieldDeclarationListElements$wrapper = {
 	kind: TSKindId.AttributedOrderedField,
 	content: 'type',
-	decorations: [
-		{ accessor: 'attributeItems', storage: '_attribute_item', many: true },
-		{ accessor: 'visibilityModifier', storage: '_visibility_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'attributeItems', '_attribute_item', true) ||
+		holdsDecoration(node, 'visibilityModifier', '_visibility_modifier', false)
 };
 function viewOrderedFieldDeclarationListElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewOrderedFieldDeclarationListElements$wrapper);
@@ -26954,7 +26951,7 @@ function viewTypeParametersElements$items(this: RecordHandle) {
 const viewTypeParametersElements$wrapper = {
 	kind: TSKindId.AttributedTypeParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewTypeParametersElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewTypeParametersElements$wrapper);
@@ -27101,7 +27098,7 @@ function viewParametersElements$items(this: RecordHandle) {
 const viewParametersElements$wrapper = {
 	kind: TSKindId.AttributedParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItem', storage: '_attribute_item', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItem', '_attribute_item', false)
 };
 function viewParametersElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewParametersElements$wrapper);
@@ -27238,7 +27235,7 @@ function viewTypeArgumentsElements$items(this: RecordHandle) {
 const viewTypeArgumentsElements$wrapper = {
 	kind: TSKindId.TypeArgument,
 	content: 'content',
-	decorations: [{ accessor: 'traitBounds', storage: '_trait_bounds', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'traitBounds', '_trait_bounds', false)
 };
 function viewTypeArgumentsElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewTypeArgumentsElements$wrapper);
@@ -27309,7 +27306,7 @@ function viewArgumentsElements$items(this: RecordHandle) {
 const viewArgumentsElements$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'expression',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 function viewArgumentsElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewArgumentsElements$wrapper);
@@ -31221,7 +31218,7 @@ function viewParametersElementsReceiverGroup$elements$native(this: RecordHandle)
 const viewParametersElementsReceiverGroup$wrapper = {
 	kind: TSKindId.AttributedParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItem', storage: '_attribute_item', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItem', '_attribute_item', false)
 };
 function viewParametersElementsReceiverGroup$listRead(this: { readonly elements: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.elements(), 'items'), viewParametersElementsReceiverGroup$wrapper);

@@ -67,6 +67,7 @@ import {
 	RECEIVER,
 	SOURCE,
 	Source,
+	holdsDecoration,
 	HANDLE,
 	INPUT,
 	OPTIONS,
@@ -18746,10 +18747,8 @@ export function objectFunctionType$with$returnType(this: WithMembers, ...args: u
 const buildExportSpecifiers$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
-	decorations: [
-		{ accessor: 'typeOnly', storage: '_type_only', many: false },
-		{ accessor: 'alias', storage: '_alias', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'typeOnly', '_type_only', false) || holdsDecoration(node, 'alias', '_alias', false)
 };
 export function buildExportSpecifiers<
 	A extends NonEmptyArgs<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
@@ -19542,11 +19541,10 @@ export function objectTypes$with$delimiter(this: WithMembers, ...args: unknown[]
 const buildTypeParametersElements$wrapper = {
 	kind: TSKindId.TypeParameter,
 	content: 'name',
-	decorations: [
-		{ accessor: 'const', storage: '_const', many: false },
-		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'const', '_const', false) ||
+		holdsDecoration(node, 'constraint', '_constraint', false) ||
+		holdsDecoration(node, 'default', '_default', false)
 };
 export function buildTypeParametersElements<A extends NonEmptyArgs<Admit<T.TypeParameter | T.Identifier>>>(
 	...elements: A & RefuseUndeclared<A>

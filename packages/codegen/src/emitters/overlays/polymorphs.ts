@@ -1053,7 +1053,7 @@ function formMethod(name: string, { given, pins, options: preset, optional, besi
 		];
 	}
 	const key = given.slot.propertyName;
-	const read = `${asciiJson(key)}, kind, pins${beside.length === 0 ? '' : `, ${asciiJson(beside)}`}`;
+	const read = `${asciiJson(key)}, kind, pins${beside.length === 0 ? '' : `, ${keyTest(beside)}`}`;
 	const mounted = takesConfig ? mount : `${mount}, loose: boolean`;
 	const taken = (value: string, held: string): string =>
 		`${takesConfig ? '' : 'loose && '}isFormConfig(${value}, ${read}) ? ${merged(value)} : ${record(`${quoteKey(key)}: ${held}`, ...pinned)}`;

@@ -57,6 +57,7 @@ import {
 	RECEIVER,
 	SOURCE,
 	Source,
+	holdsDecoration,
 	HANDLE,
 	INPUT,
 	OPTIONS,
@@ -97,87 +98,167 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWordList_buildIdentifier = [
-	'abstract',
-	'as',
-	'base',
-	'bool',
-	'break',
-	'byte',
-	'case',
-	'catch',
-	'char',
-	'checked',
-	'class',
-	'const',
-	'continue',
-	'decimal',
-	'default',
-	'delegate',
-	'do',
-	'double',
-	'else',
-	'enum',
-	'event',
-	'explicit',
-	'extern',
-	'false',
-	'finally',
-	'fixed',
-	'float',
-	'for',
-	'foreach',
-	'goto',
-	'if',
-	'implicit',
-	'in',
-	'int',
-	'interface',
-	'internal',
-	'is',
-	'lock',
-	'long',
-	'namespace',
-	'new',
-	'null',
-	'object',
-	'operator',
-	'out',
-	'override',
-	'params',
-	'private',
-	'protected',
-	'public',
-	'readonly',
-	'ref',
-	'return',
-	'sbyte',
-	'sealed',
-	'short',
-	'sizeof',
-	'stackalloc',
-	'static',
-	'string',
-	'struct',
-	'switch',
-	'this',
-	'throw',
-	'true',
-	'try',
-	'typeof',
-	'uint',
-	'ulong',
-	'unchecked',
-	'unsafe',
-	'ushort',
-	'using',
-	'virtual',
-	'void',
-	'volatile',
-	'while'
-] as const;
-export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export type _ReservedWord_buildIdentifier =
+	| 'abstract'
+	| 'as'
+	| 'base'
+	| 'bool'
+	| 'break'
+	| 'byte'
+	| 'case'
+	| 'catch'
+	| 'char'
+	| 'checked'
+	| 'class'
+	| 'const'
+	| 'continue'
+	| 'decimal'
+	| 'default'
+	| 'delegate'
+	| 'do'
+	| 'double'
+	| 'else'
+	| 'enum'
+	| 'event'
+	| 'explicit'
+	| 'extern'
+	| 'false'
+	| 'finally'
+	| 'fixed'
+	| 'float'
+	| 'for'
+	| 'foreach'
+	| 'goto'
+	| 'if'
+	| 'implicit'
+	| 'in'
+	| 'int'
+	| 'interface'
+	| 'internal'
+	| 'is'
+	| 'lock'
+	| 'long'
+	| 'namespace'
+	| 'new'
+	| 'null'
+	| 'object'
+	| 'operator'
+	| 'out'
+	| 'override'
+	| 'params'
+	| 'private'
+	| 'protected'
+	| 'public'
+	| 'readonly'
+	| 'ref'
+	| 'return'
+	| 'sbyte'
+	| 'sealed'
+	| 'short'
+	| 'sizeof'
+	| 'stackalloc'
+	| 'static'
+	| 'string'
+	| 'struct'
+	| 'switch'
+	| 'this'
+	| 'throw'
+	| 'true'
+	| 'try'
+	| 'typeof'
+	| 'uint'
+	| 'ulong'
+	| 'unchecked'
+	| 'unsafe'
+	| 'ushort'
+	| 'using'
+	| 'virtual'
+	| 'void'
+	| 'volatile'
+	| 'while';
+export const _isReserved_buildIdentifier = (text: string): boolean => {
+	switch (text) {
+		case 'abstract':
+		case 'as':
+		case 'base':
+		case 'bool':
+		case 'break':
+		case 'byte':
+		case 'case':
+		case 'catch':
+		case 'char':
+		case 'checked':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'decimal':
+		case 'default':
+		case 'delegate':
+		case 'do':
+		case 'double':
+		case 'else':
+		case 'enum':
+		case 'event':
+		case 'explicit':
+		case 'extern':
+		case 'false':
+		case 'finally':
+		case 'fixed':
+		case 'float':
+		case 'for':
+		case 'foreach':
+		case 'goto':
+		case 'if':
+		case 'implicit':
+		case 'in':
+		case 'int':
+		case 'interface':
+		case 'internal':
+		case 'is':
+		case 'lock':
+		case 'long':
+		case 'namespace':
+		case 'new':
+		case 'null':
+		case 'object':
+		case 'operator':
+		case 'out':
+		case 'override':
+		case 'params':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'readonly':
+		case 'ref':
+		case 'return':
+		case 'sbyte':
+		case 'sealed':
+		case 'short':
+		case 'sizeof':
+		case 'stackalloc':
+		case 'static':
+		case 'string':
+		case 'struct':
+		case 'switch':
+		case 'this':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'uint':
+		case 'ulong':
+		case 'unchecked':
+		case 'unsafe':
+		case 'ushort':
+		case 'using':
+		case 'virtual':
+		case 'void':
+		case 'volatile':
+		case 'while':
+			return true;
+	}
+	return false;
+};
 export const _leafRe_buildAttributeTargetSpecifier =
 	/^(?:(?:field|event|method|param|property|return|type|typevar):)$/u;
 export const _leafRe_buildInterpolationFormatClause = /^(?::(?:[^}"]+))$/u;
@@ -21611,7 +21692,7 @@ export function buildIdentifier<const W extends string>(
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
+	if (_isReserved_buildIdentifier(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type'],
 		W
@@ -25273,7 +25354,7 @@ export function objectCommentArm2$with$content(this: WithMembers, ...args: unkno
 const buildAttributes$wrapper = {
 	kind: TSKindId.Attribute,
 	content: 'name',
-	decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeArgumentList', '_attribute_argument_list', false)
 };
 export function buildAttributes<
 	A extends NonEmptyArgs<Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>
@@ -25589,10 +25670,8 @@ export function objectEnumMemberDeclarationListElements$with$delimiter(this: Wit
 const buildArguments$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 export function buildArguments<A extends NonEmptyArgs<Admit<T.Argument | T.Expression | T.DeclarationExpression>>>(
 	...elements: A & RefuseUndeclared<A>
@@ -25947,7 +26026,7 @@ export function objectListPatternElements$with$delimiter(this: WithMembers, ...a
 const buildSubpatterns$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 export function buildSubpatterns<A extends NonEmptyArgs<Admit<T.Subpattern | T.Pattern>>>(
 	...elements: A & RefuseUndeclared<A>

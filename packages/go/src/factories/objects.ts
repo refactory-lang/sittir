@@ -57,6 +57,7 @@ import {
 	RECEIVER,
 	SOURCE,
 	Source,
+	holdsDecoration,
 	HANDLE,
 	INPUT,
 	OPTIONS,
@@ -95,35 +96,63 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWordList_buildIdentifier = [
-	'break',
-	'default',
-	'func',
-	'interface',
-	'select',
-	'case',
-	'defer',
-	'go',
-	'map',
-	'struct',
-	'chan',
-	'else',
-	'goto',
-	'package',
-	'switch',
-	'const',
-	'fallthrough',
-	'if',
-	'range',
-	'type',
-	'continue',
-	'for',
-	'import',
-	'return',
-	'var'
-] as const;
-export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export type _ReservedWord_buildIdentifier =
+	| 'break'
+	| 'default'
+	| 'func'
+	| 'interface'
+	| 'select'
+	| 'case'
+	| 'defer'
+	| 'go'
+	| 'map'
+	| 'struct'
+	| 'chan'
+	| 'else'
+	| 'goto'
+	| 'package'
+	| 'switch'
+	| 'const'
+	| 'fallthrough'
+	| 'if'
+	| 'range'
+	| 'type'
+	| 'continue'
+	| 'for'
+	| 'import'
+	| 'return'
+	| 'var';
+export const _isReserved_buildIdentifier = (text: string): boolean => {
+	switch (text) {
+		case 'break':
+		case 'default':
+		case 'func':
+		case 'interface':
+		case 'select':
+		case 'case':
+		case 'defer':
+		case 'go':
+		case 'map':
+		case 'struct':
+		case 'chan':
+		case 'else':
+		case 'goto':
+		case 'package':
+		case 'switch':
+		case 'const':
+		case 'fallthrough':
+		case 'if':
+		case 'range':
+		case 'type':
+		case 'continue':
+		case 'for':
+		case 'import':
+		case 'return':
+		case 'var':
+			return true;
+	}
+	return false;
+};
 export const _leafRe_buildSourceFileText = /^(?:(?:\n+))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
 export const _leafRe_buildRawStringLiteralContent = /^(?:(?:[^`]*))$/u;
@@ -10783,7 +10812,7 @@ export function buildIdentifier<const W extends string>(
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
+	if (_isReserved_buildIdentifier(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type'],
 		W
@@ -12755,7 +12784,7 @@ export function objectSourceFileArm2$with$terminator(this: WithMembers, ...args:
 const buildImportSpecs$wrapper = {
 	kind: TSKindId.ImportSpec,
 	content: 'module',
-	decorations: [{ accessor: 'name', storage: '_name', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'name', '_name', false)
 };
 export function buildImportSpecs<
 	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>

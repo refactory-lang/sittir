@@ -53,6 +53,7 @@ import {
 	RECEIVER,
 	SOURCE,
 	Source,
+	holdsDecoration,
 	HANDLE,
 	INPUT,
 	OPTIONS,
@@ -86,61 +87,115 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWordList_buildIdentifier = [
-	'abstract',
-	'assert',
-	'boolean',
-	'break',
-	'byte',
-	'case',
-	'catch',
-	'char',
-	'class',
-	'continue',
-	'default',
-	'do',
-	'double',
-	'else',
-	'enum',
-	'extends',
-	'final',
-	'finally',
-	'float',
-	'for',
-	'if',
-	'implements',
-	'import',
-	'instanceof',
-	'int',
-	'interface',
-	'long',
-	'native',
-	'new',
-	'package',
-	'private',
-	'protected',
-	'public',
-	'return',
-	'short',
-	'static',
-	'strictfp',
-	'super',
-	'switch',
-	'synchronized',
-	'this',
-	'throw',
-	'throws',
-	'transient',
-	'try',
-	'void',
-	'volatile',
-	'while',
-	'true',
-	'false',
-	'null'
-] as const;
-export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export type _ReservedWord_buildIdentifier =
+	| 'abstract'
+	| 'assert'
+	| 'boolean'
+	| 'break'
+	| 'byte'
+	| 'case'
+	| 'catch'
+	| 'char'
+	| 'class'
+	| 'continue'
+	| 'default'
+	| 'do'
+	| 'double'
+	| 'else'
+	| 'enum'
+	| 'extends'
+	| 'final'
+	| 'finally'
+	| 'float'
+	| 'for'
+	| 'if'
+	| 'implements'
+	| 'import'
+	| 'instanceof'
+	| 'int'
+	| 'interface'
+	| 'long'
+	| 'native'
+	| 'new'
+	| 'package'
+	| 'private'
+	| 'protected'
+	| 'public'
+	| 'return'
+	| 'short'
+	| 'static'
+	| 'strictfp'
+	| 'super'
+	| 'switch'
+	| 'synchronized'
+	| 'this'
+	| 'throw'
+	| 'throws'
+	| 'transient'
+	| 'try'
+	| 'void'
+	| 'volatile'
+	| 'while'
+	| 'true'
+	| 'false'
+	| 'null';
+export const _isReserved_buildIdentifier = (text: string): boolean => {
+	switch (text) {
+		case 'abstract':
+		case 'assert':
+		case 'boolean':
+		case 'break':
+		case 'byte':
+		case 'case':
+		case 'catch':
+		case 'char':
+		case 'class':
+		case 'continue':
+		case 'default':
+		case 'do':
+		case 'double':
+		case 'else':
+		case 'enum':
+		case 'extends':
+		case 'final':
+		case 'finally':
+		case 'float':
+		case 'for':
+		case 'if':
+		case 'implements':
+		case 'import':
+		case 'instanceof':
+		case 'int':
+		case 'interface':
+		case 'long':
+		case 'native':
+		case 'new':
+		case 'package':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'return':
+		case 'short':
+		case 'static':
+		case 'strictfp':
+		case 'super':
+		case 'switch':
+		case 'synchronized':
+		case 'this':
+		case 'throw':
+		case 'throws':
+		case 'transient':
+		case 'try':
+		case 'void':
+		case 'volatile':
+		case 'while':
+		case 'true':
+		case 'false':
+		case 'null':
+			return true;
+	}
+	return false;
+};
 export const _leafRe_buildHexIntegerLiteral = /^(?:(?:0x|0X)(?:[A-Fa-f0-9]+)(?:_(?:[A-Fa-f0-9]+))*(?:(?:l|L))?)$/u;
 export const _leafRe_buildStringFragment = /^(?:(?:[^"\\]+))$/u;
 export const _leafRe_buildMultilineStringFragment = /^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u;
@@ -14426,7 +14481,7 @@ export function buildIdentifier<const W extends string>(
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
+	if (_isReserved_buildIdentifier(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return leafLiteral(TSKindId.Identifier as const, text, objectIdentifier$view) as unknown as LeafLiteral<
 		T.Identifier.Bound['$type'],
 		W
@@ -16110,11 +16165,10 @@ export function objectElementValues$with$delimiter(this: WithMembers, ...args: u
 const buildEnumConstants$wrapper = {
 	kind: TSKindId.EnumConstant,
 	content: 'name',
-	decorations: [
-		{ accessor: 'modifiers', storage: '_modifiers', many: false },
-		{ accessor: 'arguments', storage: '_arguments', many: false },
-		{ accessor: 'body', storage: '_body', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'modifiers', '_modifiers', false) ||
+		holdsDecoration(node, 'arguments', '_arguments', false) ||
+		holdsDecoration(node, 'body', '_body', false)
 };
 export function buildEnumConstants<A extends NonEmptyArgs<Admit<T.EnumConstant | T.Identifier>>>(
 	...elements: A & RefuseUndeclared<A>

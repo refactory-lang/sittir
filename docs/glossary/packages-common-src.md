@@ -479,6 +479,10 @@ The value, or the default's when it is absent. The default's type is not an infe
 
 The names a list node takes from `ReadonlyArray`: its non-mutating methods and `length`. `toString` and `toLocaleString` are not among them; every object already has them. A compile-time check keeps the method list equal to `ReadonlyArray`'s own, so the runtime cannot miss a method the type promises. The emitter refuses a list whose accessors or options take one of these names.
 
+### `packages/common/src/utils.ts::holdsDecoration`
+
+Whether a wrapper holds something in a slot beside its content: any value but `undefined`, `false` or an empty list. The generated `decorated` test of a list view's wrapper asks it once for each such slot, and a wrapper that holds one is shown as itself, not as its content.
+
 ### `packages/common/src/utils.ts::isGroupConfig`
 
 Whether a value is a group's config object rather than a node: a non-empty plain object without a `$type` whose keys all pass `keys`, the test for the group's config keys. The overlay factories, the elements setters (`elementsWith`) and the list-slot setters share it, so a config object means the same thing on every surface.

@@ -61,6 +61,7 @@ import {
 	RECEIVER,
 	SOURCE,
 	Source,
+	holdsDecoration,
 	HANDLE,
 	INPUT,
 	OPTIONS,
@@ -18003,7 +18004,7 @@ export function objectMacroRules$with$delimiter(this: WithMembers, ...args: unkn
 const buildEnumVariantListElements$wrapper = {
 	kind: TSKindId.AttributedEnumVariant,
 	content: 'enumVariant',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 export function buildEnumVariantListElements<A extends NonEmptyArgs<Admit<T.AttributedEnumVariant | T.EnumVariant>>>(
 	...elements: A & RefuseUndeclared<A>
@@ -18168,7 +18169,7 @@ export function objectEnumVariantListElements$with$delimiter(this: WithMembers, 
 const buildFieldDeclarationListElements$wrapper = {
 	kind: TSKindId.AttributedFieldDeclaration,
 	content: 'fieldDeclaration',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 export function buildFieldDeclarationListElements<
 	A extends NonEmptyArgs<Admit<T.AttributedFieldDeclaration | T.FieldDeclaration>>
@@ -18337,10 +18338,9 @@ export function objectFieldDeclarationListElements$with$delimiter(this: WithMemb
 const buildOrderedFieldDeclarationListElements$wrapper = {
 	kind: TSKindId.AttributedOrderedField,
 	content: 'type',
-	decorations: [
-		{ accessor: 'attributeItems', storage: '_attribute_item', many: true },
-		{ accessor: 'visibilityModifier', storage: '_visibility_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'attributeItems', '_attribute_item', true) ||
+		holdsDecoration(node, 'visibilityModifier', '_visibility_modifier', false)
 };
 export function buildOrderedFieldDeclarationListElements<
 	A extends NonEmptyArgs<Admit<T.AttributedOrderedField | T.Type>>
@@ -18649,7 +18649,7 @@ export function objectWherePredicates$with$delimiter(this: WithMembers, ...args:
 const buildTypeParametersElements$wrapper = {
 	kind: TSKindId.AttributedTypeParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 export function buildTypeParametersElements<
 	A extends NonEmptyArgs<Admit<T.AttributedTypeParameter | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>>
@@ -19069,7 +19069,7 @@ export function objectUseClauses$with$delimiter(this: WithMembers, ...args: unkn
 const buildParametersElements$wrapper = {
 	kind: TSKindId.AttributedParameter,
 	content: 'content',
-	decorations: [{ accessor: 'attributeItem', storage: '_attribute_item', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItem', '_attribute_item', false)
 };
 export function buildParametersElements<
 	A extends NonEmptyArgs<
@@ -19391,7 +19391,7 @@ export function objectUseBoundsElements$with$delimiter(this: WithMembers, ...arg
 const buildTypeArgumentsElements$wrapper = {
 	kind: TSKindId.TypeArgument,
 	content: 'content',
-	decorations: [{ accessor: 'traitBounds', storage: '_trait_bounds', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'traitBounds', '_trait_bounds', false)
 };
 export function buildTypeArgumentsElements<
 	A extends NonEmptyArgs<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>
@@ -19562,7 +19562,7 @@ export function objectTypeArgumentsElements$with$delimiter(this: WithMembers, ..
 const buildArgumentsElements$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'expression',
-	decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeItems', '_attribute_item', true)
 };
 export function buildArgumentsElements<A extends NonEmptyArgs<Admit<T.Argument | T.Expression>>>(
 	...elements: A & RefuseUndeclared<A>

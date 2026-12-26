@@ -24,6 +24,7 @@ import {
 	LIST_METHODS,
 	listIterator,
 	listItems,
+	holdsDecoration,
 	holdReadItems,
 	storedElements,
 	ownerView,
@@ -11240,11 +11241,10 @@ function wrapElementValues$with(node: Held, setter: string, args: readonly unkno
 const wrapEnumConstants$wrapper = {
 	kind: TSKindId.EnumConstant,
 	content: 'name',
-	decorations: [
-		{ accessor: 'modifiers', storage: '_modifiers', many: false },
-		{ accessor: 'arguments', storage: '_arguments', many: false },
-		{ accessor: 'body', storage: '_body', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'modifiers', '_modifiers', false) ||
+		holdsDecoration(node, 'arguments', '_arguments', false) ||
+		holdsDecoration(node, 'body', '_body', false)
 };
 function wrapEnumConstants$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapEnumConstants$wrapper);
@@ -18427,11 +18427,10 @@ function viewEnumConstants$items(this: RecordHandle) {
 const viewEnumConstants$wrapper = {
 	kind: TSKindId.EnumConstant,
 	content: 'name',
-	decorations: [
-		{ accessor: 'modifiers', storage: '_modifiers', many: false },
-		{ accessor: 'arguments', storage: '_arguments', many: false },
-		{ accessor: 'body', storage: '_body', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'modifiers', '_modifiers', false) ||
+		holdsDecoration(node, 'arguments', '_arguments', false) ||
+		holdsDecoration(node, 'body', '_body', false)
 };
 function viewEnumConstants$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewEnumConstants$wrapper);

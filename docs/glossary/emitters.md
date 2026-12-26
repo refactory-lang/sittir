@@ -456,9 +456,9 @@ The whole-text guard of every text-leaf factory. For each pattern-model kind tha
 
 The guards themselves are `buildLeafGuards`'s, and they always run: the guard is the factory's contract, never conditional on a debug flag. Whether a leaf gets the non-empty guard is its pattern's call alone (an empty doc comment is valid text for a `.*` leaf).
 
-The grammar's word kind also gets the `reserved.global` words (`reservedWordset`), when the grammar declares any, as one `as const` list `_reservedWordList_<factory>`. Both its readers derive from that list: the runtime set `_reservedWords_<factory>` (map key `reservedGuardKey(kind)`) and the type `_ReservedWord_<factory>`, the list's element union (map key `reservedTypeKey(kind)`). Neither key can equal a slot guard key, because a slot name never contains `\0`.
+The grammar's word kind also gets the `reserved.global` words (`reservedWordset`), when the grammar declares any, written out twice from the one list: the test `_isReserved_<factory>`, a `switch` over the words (map key `reservedGuardKey(kind)`), and the type `_ReservedWord_<factory>`, their union (map key `reservedTypeKey(kind)`). Neither key can equal a slot guard key, because a slot name never contains `\0`.
 
-With the type present, the word builder is generic, `<const W extends string>(text: W extends _ReservedWord_<factory> ? never : W)`, so a reserved literal fails to compile where it is written and a wide `string` reaches the runtime set. Only python declares a wordset today. `W` rather than `T`, because `T` names the types namespace in the factories module.
+With the type present, the word builder is generic, `<const W extends string>(text: W extends _ReservedWord_<factory> ? never : W)`, so a reserved literal fails to compile where it is written and a wide `string` reaches the test at run time. Only python declares a wordset today. `W` rather than `T`, because `T` names the types namespace in the factories module.
 
 #### token interior
 
@@ -787,7 +787,7 @@ The runtime guard statements of a text-leaf factory, each a complete `if (…) t
 1. **Type**, on every leaf: `typeof text !== 'string'` throws `textTypeMismatchThrow`'s message before any other guard reads the argument. A leaf builder takes a string only, and a node writes its text, so a later `length` read or `test` call would otherwise act on a node or on `undefined`; a missing argument gets the builder's own message, not a property-read `TypeError`.
 2. **Non-empty**, on every leaf whose pattern does not accept the empty string.
 3. **Pattern**, where `buildLeafReConsts` hoisted a `_leafRe_<factory>` constant: a string the constant does not match throws `patternMismatchThrow`'s message.
-4. **Reserved word**, on the grammar's word kind only, where `buildLeafReConsts` hoisted a `_reservedWords_<factory>` set: text in the grammar's declared `reserved.global` wordset throws `<kind>: '<text>' is a reserved word`. The set is the grammar's own declaration read through `reservedWordset`, never a collected keyword list: a contextual keyword the grammar admits as an identifier (python `print`, `match`, `exec`) is not in it, and a grammar that declares no wordset (typescript and rust today) gets no guard. The builder has no slot context, so its message cannot name a keyword arm; a slot's own words are checked where the loose resolver makes the word (`wordSiteOf`).
+4. **Reserved word**, on the grammar's word kind only, where `buildLeafReConsts` wrote a `_isReserved_<factory>` test: text in the grammar's declared `reserved.global` wordset throws `<kind>: '<text>' is a reserved word`. The words are the grammar's own declaration read through `reservedWordset`, never a collected keyword list: a contextual keyword the grammar admits as an identifier (python `print`, `match`, `exec`) is not in it, and a grammar that declares no wordset (typescript and rust today) gets no guard. The builder has no slot context, so its message cannot name a keyword arm; a slot's own words are checked where the loose resolver makes the word (`wordSiteOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::childElementType`
 
