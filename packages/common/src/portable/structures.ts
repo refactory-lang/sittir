@@ -1,4 +1,4 @@
-import { statedTextOf } from './facts.ts';
+import { literalValueIs, statedTextOf } from './facts.ts';
 
 interface SlotTemplate {
 	readonly slot: string;
@@ -70,7 +70,7 @@ export const unrouted = (owner: string, slot: string): never => {
 
 export const unbuilt = (owner: string, value: { readonly $path?: string } | null | undefined): never => {
 	if (value === null) throw new Error(`${owner} takes no null. A null is a hole, which only a list that has holes takes; the null literal is { $path: 'literal.null' }`);
-	throw new Error(`${owner} takes no ${value?.$path ?? (typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
+	throw new Error(`${owner} takes no ${value?.$path ?? (Array.isArray(value) ? 'list' : typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
 };
 
 export const holdsNone = (owner: string, end: unknown, items: readonly unknown[]): end is undefined => {
@@ -98,9 +98,15 @@ export function refuseUnheld(owner: string, structure: unknown, slots: readonly 
 	}
 }
 
-export function refuseOtherPath(path: string, structure: unknown): void {
-	if (structure === null) unbuilt(path, structure);
-	if (typeof structure !== 'object' || structure === null) return;
-	const given = structure as { readonly $path?: string };
-	if (given.$path !== undefined && given.$path !== path) unbuilt(path, given);
+export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {
+	const value = typeof structure === 'string' ? structure : structure.$value;
+	if (value !== undefined && !literalValueIs(value, own)) throw new Error(`${path} takes no $value ${typeof value === 'string' ? JSON.stringify(value) : String(value)}`);
+}
+
+export function refuseOtherPath(path: string, structure: unknown, texts?: true | readonly string[]): void {
+	if (typeof structure === 'object' && structure !== null) {
+		const given = structure as { readonly $path?: string };
+		if (given.$path === undefined ? Array.isArray(structure) : given.$path !== path) unbuilt(path, given);
+	} else if (typeof structure !== 'string') unbuilt(path, structure as null | undefined);
+	else if (texts !== true && texts?.includes(structure) !== true) throw new Error(`${path} takes no text ${JSON.stringify(structure)}`);
 }

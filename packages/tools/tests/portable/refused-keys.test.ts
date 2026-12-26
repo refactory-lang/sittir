@@ -1,6 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { portableOn } from '@sittir/common/testing';
 import python from '@sittir/python';
+import type { Language, PortableLanguageAPI } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../../src/languages.ts';
 
@@ -67,4 +68,85 @@ describe.each(['off', 'runtime'] as const)('a build refuses what its path does n
 		expect(() => engine.build.declaration.function({ ...PY_FUNCTION, $path } as never)).toThrow(`declaration.function takes no ${$path}`);
 		expect(engine.build.declaration.function(PY_FUNCTION as never).$render()).toContain('def f');
 	});
+});
+
+describe.each(['off', 'runtime'] as const)('a slot refuses what it does not take, with verifyStructure %s', (verifyStructure) => {
+	const portable = async (grammar: string) => createEngine(await languageByName(grammar), { api: 'strict', ...(verifyStructure === 'runtime' && { verifyStructure }) });
+
+	it.each([
+		['typescript', { $path: 'statement.if', condition: { $path: 'statement.throw', expression: 'e' }, statements: [] }, 'statement.if.condition takes no statement.throw'],
+		['typescript', { $path: 'statement.import', module: true }, 'statement.import.module takes no boolean'],
+		['typescript', { $path: 'statement.import', module: 2n }, 'statement.import.module takes no bigint'],
+		['rust', { $path: 'statement.break', label: { $path: 'declaration.module', name: 'm' } }, 'statement.break.label takes no declaration.module'],
+		['go', { $path: 'clause.import.wildcard', module: true }, 'clause.import.wildcard.module takes no boolean'],
+		['typescript', { $path: 'statement.import', module: [] }, 'statement.import.module takes no list'],
+		['rust', { $path: 'declaration.function', name: 'f', parameters: [], statements: [], extern: [] }, 'declaration.function.extern takes no list'],
+		['rust', { $path: 'declaration.member.method', name: 'walk', receiver: 'a', parameters: [], statements: [] }, 'declaration.member.method.receiver has no route that seats the text "a"'],
+		['python', { $path: 'literal.string.interpolated', elements: ['a b'] }, 'literal.string.interpolated.elements has no route that seats the text "a b"']
+	])('%s: %o', async (grammar, structure, message) => {
+		using engine = await portable(grammar);
+		const { build } = await portableOn(engine);
+		expect(() => build(structure as never)).toThrow(message);
+	});
+
+	it.each([
+		['python', 'literal.boolean.false', false, true, 'False'],
+		['rust', 'literal.boolean.true', true, false, 'true'],
+		['rust', 'identifier.receiver', 'self', 'a', 'self'],
+		['typescript', 'identifier.super', 'super', 'a', 'super'],
+		['java', 'literal.boolean.true', true, false, 'true'],
+		['go', 'literal.boolean.false', false, true, 'false']
+	])("%s's %s takes the $value it reads as, %o, and refuses %o", async (grammar, $path, own, other, text) => {
+		using engine = await portable(grammar);
+		const { build } = await portableOn(engine);
+		expect(String(engine.render(build({ $path, $value: own } as never) as never))).toBe(text);
+		expect(String(engine.render(build({ $path } as never) as never))).toBe(text);
+		expect(() => build({ $path, $value: other } as never)).toThrow(`${$path} takes no $value ${JSON.stringify(other)}`);
+	});
+});
+
+it.each(['python', 'rust', 'typescript', 'java', 'go'])("%s's true and false read with the $value their build takes", async (grammar) => {
+	using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+	const { build, read } = await portableOn(engine);
+	for (const $value of [true, false]) {
+		const structure = { $path: `literal.boolean.${$value}`, $value };
+		expect(read(build(structure as never) as never)).toEqual(structure);
+	}
+});
+
+describe("a path's own build function given a bare value", () => {
+	const functionOf = (build: object, path: string) => path.split('.').reduce<unknown>((at, name) => (at as Record<string, unknown>)[name], build) as (input: unknown) => unknown;
+	it.each([
+		['python', 'literal.string', 'hello', 'literal.string takes no text "hello"'],
+		['typescript', 'statement.return', 1, 'statement.return takes no number'],
+		['typescript', 'statement.break', 'outer', 'statement.break takes no text "outer"'],
+		['rust', 'literal.boolean.true', false, 'literal.boolean.true takes no boolean'],
+		['java', 'type.primitive.boolean', 'int', 'type.primitive.boolean takes no text "int"'],
+		['go', 'literal.null', undefined, 'literal.null takes no undefined'],
+		['typescript', 'expression.meta', 'a', 'expression.meta takes no text "a"'],
+		['python', 'literal.string', [], 'literal.string takes no list']
+	])("%s's %s refuses %o", async (grammar, path, bare, message) => {
+		using engine = await createEngine((await languageByName(grammar)) as Language<PortableLanguageAPI>, { api: 'portable' });
+		expect(() => functionOf(engine.build, path)(bare)).toThrow(message);
+	});
+
+	it.each([
+		['python', 'identifier', 'x', 'x'],
+		['python', 'statement.break', 'break', 'break'],
+		['typescript', 'expression.meta', 'import.meta', 'import.meta'],
+		['java', 'type.primitive.boolean', 'boolean', 'boolean']
+	])("%s's %s takes %o, the text it reads as", async (grammar, path, bare, text) => {
+		using engine = await createEngine((await languageByName(grammar)) as Language<PortableLanguageAPI>, { api: 'portable' });
+		expect(String(engine.render(functionOf(engine.build, path)(bare) as never))).toBe(text);
+	});
+});
+
+it.each([
+	['typescript', 'literal.string.escape.$value takes no'],
+	['python', 'text must be a string'],
+	['go', 'text must be a string']
+])("%s's escape in a string takes its text, never a number", async (grammar, message) => {
+	using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
+	const { build } = await portableOn(engine);
+	for (const $value of [1, 1n]) expect(() => build({ $path: 'literal.string.escape', $value } as never)).toThrow(message);
 });

@@ -278,6 +278,10 @@ The grammar's map with its exact sets (`PortableMapOutput`), from the same route
 
 `src/portable/index.ts`: the types of a bound grammar's portable surface. It holds no value. `PortableIds` names, per path, the union of the kind ids read at or under it (`namespaceTree`). `PortableKindsAt` and `PortableIsAt` type each path's `kinds` node (its `$path`, or at a vocabulary namespace its `$namespace`) and guard (`PortableGuard` over the path's ids, the grammar's node union from `./types.js` and its `TSKindId`, so a node or kind id of another language, or a node widened to a bare `$type`, is refused at compile time, and a kind id narrows to the path's ids), both with their child segments, each referring to the next path by key. A path is reached only by its full path: no segment is linked under a further ancestor. `PortableKinds` and `PortableIs` are the roots. In `./types.js` it fills the grammar's `PortableReads` with its `PortableIds` (`interface PortableReads extends PortableIds {}`), merged by declaration into the empty interface the types module declares, so a parsed node's query views narrow a portable kind by the paths this grammar reads, and a grammar without bindings, which has no portable module, keeps it empty. It also declares each flagged kind's flags on its node interface there (`readonly __flags__?: …`, `flagTypes`), merged by declaration, so a recorder's `is` takes only the flags the view's kind declares (`types/src/query.ts::FlagOf`), and declares each slot's readable flags beside them (`readonly __slotFlags__?: { readonly <accessor>: … }`, `slotFlagTypes`), so a slot's `is` takes only those (`types/src/query.ts::SlotRef`). The grammar's `api.ts` imports this module, and its index imports `api.ts`, so the declaration is in every program that imports the grammar package, portable surface used or not.
 
+### `packages/codegen/src/emitters/overlays/portable/surface.ts::fixedTextsOf`
+
+The fixed texts of a set of kinds, but not those of kinds that hold a value (python's `True`), which read as the value. The surface types a path's guard and bare text by it (`PortableTexts`), and the generated build takes just these texts in place of the path's structure (`refuseOtherPath`).
+
 ### `packages/codegen/src/emitters/overlays/portable/read-table.ts::portableReadTable`
 
 A bound grammar's read table (`PortableReadTable`): each path's kind ids, each kind id's read entries in read order (placement kinds nearest first, `null` for a wildcard, and the compiled test), its container-spelled facts, every fixed kind's text, and the modifier plans. Kinds the parser shows by one name share one id, so their entries are written once under it and a path's ids are listed once each. A kind that is read and has no kind id fails generation, naming it.
@@ -378,17 +382,41 @@ What `mapFactsOf` returns: per path, each fact the path's arms spell and the tex
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapFormsOf`
 
-Each path's forms, one `V.Form` per build arm, from the arm's pick tests: the members it requires present or absent, the members a kinds test narrows, a member a `spelled` test states, typed as its text, and the list members it requires to hold at least one item or at least two, by the least `minimum` of the member's routes in the arm (none where a route has none) where the arm has no `owners`. A path with an arm that has no form is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
+Each path's forms, from the facts (`FormFact`) of each of its build arms. A path has one form for each set of routes an arm places (its `owners`), and one more for each way to meet what a route is stated beside (`requires`, and the other keys of an optional branch). The facts come from three places:
+
+- The arm's pick tests: the members they require present or absent, the members a kinds test narrows, and a member a `spelled` test states, typed as its text.
+- The arm's routes: a list holds at least one or two items by the least `minimum` of its routes, and one at most where every route seats a single item, or a single value in a slot that takes one value or a list. A member the arm has no place for is absent, or an empty list where the vocabulary declares a list. A member is required where its presence is what tells the form from another one that puts something else in the same place: rust's closure has a `body` or `statements`.
+- What a route is stated beside: python's `exec` takes `locals` only with `globals`.
+
+Two forms that differ only in one member's presence are written as one that leaves it open, and a form that another one covers is dropped (`joinedForms`). A form that requires a member the vocabulary doesn't have at the path would admit an input that lacks it, so it is left out as long as another form remains. It stays where the path is read from several kinds and the member is a slot, since a slot can hold the path by that kind's name and read it so. A path whose arms are all told apart by a text states `never`, since no structure of it builds. What only the path's modifiers decide is not stated: a union over `$modifiers` would make every read of the path a union.
+
+A path with a form that states nothing is left unformed, so its read and input stay as the vocabulary declares them. It also returns the slots a kinds test names that have no exact set.
 
 `arms` holds the same forms for each arm of a path in `ExactArms`, by kind, with every slot narrowed to what that arm holds. A build arm belongs to the kind of the node it builds; a kind no build arm of the path builds states what its slots hold alone. An arm whose forms are the whole path's is left out, and a slot holding it reads as the whole path. A kinds test narrows a slot to the paths one of the slot's readers of those kinds reads as: a plain rust struct's tuple arm tests for tuple fields, which its reads never give, so that form's `fields` holds nothing.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::FormFact`
+
+One thing a form says of a member: that it is `required` or `absent`, that its list is `empty`, `nonEmpty`, holds `twoOrMore` items or `atMostOne`, or that it is `typed` more narrowly than the path declares it.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::FormFacts`
+
+A form as the set of its facts, keyed by their JSON, so that two forms are compared fact by fact.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::joinedForms`
+
+The least list of forms that admits what the given forms admit: a form whose facts include all of another's is dropped, and two forms that differ in one fact, a member required in one and absent in the other, or a list never empty in one and empty in the other, become one form without that fact. It repeats until neither applies. Without it a path with several optional places would be written as every combination of them, and an error message or a hover would list them all.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapForms::arms`
 
 The forms of each arm of a path, by the kind it is read from. The map writes at the path, as `$arms`, those that some read type in it names (`namedArmsOf`). A folded copy has no name of its own, so its arm is named after the kind it is folded into and its kind id (`pair$468`), as its type is (`emitters/types.ts::foldMemberNameOf`).
 
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapForms::neededLists`
+
+For each build arm of a path and each of its forms, the slots that take a list and that the form's type asks for (`NeededLists`). The generated build refuses one that is left out by name, where it would otherwise write an empty list. Type and build read the same facts here: a slot the vocabulary requires, one the arm's pick test requires, or one whose presence tells the form from another.
+
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapArmsOf`
 
-The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the slot holds some of the path's arms and not all, and the map states a form for each of them. `held` collects those reads by their text, and `namesOf` gives the same names per path a slot takes, which the build's item types use.
+The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, or as `V.Structure` where the slot reads no bare text (`ExactSet::structured`), a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the slot holds some of the path's arms and not all, and the map states a form for each of them. `held` collects those reads by their text, and `namesOf` gives the same names per path a slot takes, which the build's item types use.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapArms::held`
 
@@ -478,7 +506,7 @@ Adds a part to a key of a frame. Two slots that each give a list to one key join
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Part`
 
-What one source puts at a key: an expression or the items of a list, the condition it is present under (`Presence`; none when it always is), the expression that takes its place when it is absent and its key may not be left out (`missing`), and, for a slot, the test that it is given a text and what builds that text through a named builder (`text`), which a `TextBuilder` at the key uses. A part whose value is an object holding its key and those beside it is `flat`, and is spread into its holder's input. `slot` is the slot it comes from, and `needs` the groups of slots its route is only stated beside, one of each.
+What one source puts at a key: an expression or the items of a list, the condition it is present under (`Presence`; none when it always is), the expression that takes its place when it is absent and its key may not be left out (`missing`), and, for a slot, the test that it is given a text and what builds that text through a named builder (`text`), which a `TextBuilder` at the key uses. `text` is `false` for a slot that takes no text, whose value then goes in as it is: a text given there would otherwise reach the builder of the container it stands in. A part whose value is an object holding its key and those beside it is `flat`, and is spread into its holder's input. `slot` is the slot it comes from, and `needs` the groups of slots its route is only stated beside, one of each.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Presence`
 
@@ -691,6 +719,14 @@ For each path the slot holds, the kinds its place holds that read as it. A place
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSet::holes`
 
 Whether the slot's list may leave a position empty, which reads as `null`: one of the slot's build routes seats a list that takes holes (`holeTakerOf` over the build's `holes`) and the slot's declared type admits `null` (`VocabularySlot::admitsNull`). Neither is enough alone. TypeScript's grammar also takes `f(a, , b)`, which JavaScript refuses, and the vocabulary admits `null` for every language with elisions.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSet::structured`
+
+Set where the slot is built, none of its routes seats a text or a leaf made from one, and it takes no bare scalar. What it holds then always reads as a structure, a path made of text included, so the map types that path by `V.Structure`, and the build's item type leaves its bare text out, but for the slot's `textPath`.
+
+### `packages/codegen/src/emitters/overlays/portable/exact.ts::ExactSet::textPath`
+
+The path a bare text stands for at a slot no route of which seats a text: a text can still mean one thing there when every path the slot holds is made of text, and exactly one of them is built from a text as it stands, by a single arm whose kind the slot seats. Python's plain string holds text and escapes, and only `literal.string.text` is built from any text, so `elements: ['a']` is that. A string with interpolations also holds a path that is no text, so it has none.
 
 ### `packages/codegen/src/emitters/overlays/portable/exact.ts::exactSetsOf`
 
