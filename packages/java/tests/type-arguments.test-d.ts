@@ -7,7 +7,7 @@
 
 import type * as T from '../src/types.ts';
 
-declare const call: T.MethodInvocationArm.Parsed;
+declare const call: T.MethodInvocationMember.Parsed;
 declare const creation: T.UnqualifiedObjectCreationExpression.Parsed;
 declare const generic: T.GenericType.Parsed;
 declare const type: T.Identifier.Bound;

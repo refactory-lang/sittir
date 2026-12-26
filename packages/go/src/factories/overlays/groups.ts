@@ -4,10 +4,27 @@ import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
 export type { Routes };
 export interface Groups<Builders extends AnyBuilders> {
+	readonly type: {
+		readonly parenthesized: Builders['buildParenthesizedType'];
+	};
+	readonly simpleType: {
+		readonly identifier: typeof F.buildIdentifier;
+		readonly generic: Builders['buildGenericType'];
+		readonly qualified: Builders['buildQualifiedType'];
+		readonly pointer: Builders['buildPointerType'];
+		readonly struct: Builders['buildStructType'];
+		readonly interface: Overlay.Routes<Builders>['interfaceType'];
+		readonly array: Builders['buildArrayType'];
+		readonly slice: Builders['buildSliceType'];
+		readonly map: Builders['buildMapType'];
+		readonly channel: Overlay.Routes<Builders>['channelType'];
+		readonly function: Builders['buildFunctionType'];
+		readonly negated: Builders['buildNegatedType'];
+	};
 	readonly statement: {
-		readonly const: Overlay.Routes<Builders>['constDeclaration'];
-		readonly type: Overlay.Routes<Builders>['typeDeclaration'];
-		readonly var: Overlay.Routes<Builders>['varDeclaration'];
+		readonly const: Builders['buildConstDeclaration'];
+		readonly type: Builders['buildTypeDeclaration'];
+		readonly var: Builders['buildVarDeclaration'];
 		readonly simple: Overlay.Routes<Builders>['simpleStatement'];
 		readonly return: Builders['buildReturnStatement'];
 		readonly go: Builders['buildGoStatement'];

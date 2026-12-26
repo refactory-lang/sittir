@@ -28,7 +28,8 @@ const views: readonly RenderViewInput[] = [
 	{ field: 'none', ...list, items: undefined },
 	{ field: 'kinds', ...list, separator: ';', candidates: [{ kindId: 3, text: ',' }, { kindId: 4, text: ';' }], leading: { mode: 'optional' }, trailing: { mode: 'optional' } },
 	{ field: 'one', ...list, leading: { mode: 'optional', opensItems: true }, trailing: { mode: 'mandatory', singleElement: { exceptKindIds: [] } } },
-	{ field: 'lone', ...list, leading: { mode: 'mandatory' }, trailing: { mode: 'optional', singleElement: { exceptKindIds: [5, 6] } } }
+	{ field: 'lone', ...list, leading: { mode: 'mandatory' }, trailing: { mode: 'optional', singleElement: { exceptKindIds: [5, 6] } } },
+	{ field: 'capped', ...list, trailing: { mode: 'optional', exceptLastKindIds: [7] } }
 ];
 
 const body: readonly RenderStatementInput[] = [
@@ -119,6 +120,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render functions through t
 		);
 		expect(text).toContain(
 			`leading:::sittir_core::view::Leading::Written,trailing:${single}&&!::sittir_core::view::KindTest::kind_in(&::sittir_core::view::SlotItems::item(&node.items(),0),&*w,&[::sittir_core::types::KindId(5),::sittir_core::types::KindId(6)]){::sittir_core::view::Trailing::Always}else{::sittir_core::view::Trailing::of(node.delimiter())},`
+		);
+	});
+
+	it('writes no flank after a last element of the kinds that take none', () => {
+		const count = '::sittir_core::view::SlotItems::count(&node.items())';
+		expect(bodyOf('render_x')).toContain(
+			`trailing:if::sittir_core::view::KindTest::kind_in(&::sittir_core::view::SlotItems::item(&node.items(),${count}.wrapping_sub(1)),&*w,&[::sittir_core::types::KindId(7)]){::sittir_core::view::Trailing::No}else{::sittir_core::view::Trailing::of(node.delimiter())},`
 		);
 	});
 

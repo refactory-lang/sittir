@@ -7,6 +7,7 @@ import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts
 let dir: string;
 let baseModule: string;
 let nestedModule: string;
+let tokenModule: string;
 
 beforeAll(() => {
 	dir = mkdtempSync(join(tmpdir(), 'variant-field-choice-'));
@@ -33,6 +34,18 @@ beforeAll(() => {
 		source_file: $ => repeat($.declaration),
 		declaration: $ => seq(field('kind', choice('a', seq('b', 'a'))), $.identifier, optional(seq(',', field('kind', choice('a', seq('b', 'a'))))), ';'),
 		identifier: _ => /[a-z]+/
+	}
+});
+`
+	);
+	tokenModule = join(dir, 'token.mjs');
+	writeFileSync(
+		tokenModule,
+		`export default grammar({
+	name: 'tokentest',
+	rules: {
+		source_file: $ => repeat($.rune),
+		rune: _ => token(seq("'", choice(/[^'~]/, seq('~', choice(seq('x', /[0-9a-f]{2}/), choice('a', 'b')))), "'"))
 	}
 });
 `
@@ -106,4 +119,17 @@ describe('variants of a choice a field holds', () => {
 		expect(defaults(rules.declaration)).toEqual(expected);
 		expect(defaults(rules._declaration_optional1)).toEqual(expected);
 	}, 120_000);
+});
+
+describe('variants of the forms inside one form of a token', () => {
+	it('keep one default: the declared one displaces the one the forms start with', async () => {
+		const { rules } = await evaluateSittirGrammar(
+			tokenModule,
+			'tokentest',
+			`edits: { rune: { 0: variant('plain', { default: true }), 1: variant('escaped'), '1/0': variant('hex'), '1/1': variant('simple', { default: true }) } }`
+		);
+		const defaults = (rule: unknown): unknown[] => (rule as { members: { name: string; annotations?: Record<string, unknown> }[] }).members.map((m) => [m.name, m.annotations?.default === true]);
+		expect(defaults(rules.rune)).toEqual([['rune_plain', true], ['rune_escaped', false]]);
+		expect(defaults(rules.rune_escaped)).toEqual([['rune_escaped_hex', false], ['rune_escaped_simple', true]]);
+	});
 });

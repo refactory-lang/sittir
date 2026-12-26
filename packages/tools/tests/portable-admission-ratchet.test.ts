@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computePortableAdmission, formatAdmission } from '../src/index.ts';
 
-const UNTYPED = 22;
+const UNTYPED = 19;
 
 const SLOTS: Readonly<Record<string, number>> = { python: 0, rust: 0, typescript: 0 };
 
@@ -11,7 +11,7 @@ const RAW: Readonly<Record<string, { readonly kind: number; readonly value: numb
 	python: { kind: 3, value: 3 },
 	// `kind` returns to 8 once the grammar reads a label only on a block used as an expression and no `self` in a
 	// function type, both of which rustc refuses, and to 7 if a closure whose block has a label gets a portable form.
-	rust: { kind: 23, value: 4 },
+	rust: { kind: 18, value: 4 },
 	// `kind` returns to 1 once the grammar reads no `this` parameter in an arrow function or a constructor, which tsc refuses.
 	typescript: { kind: 4, value: 3 }
 };

@@ -45,6 +45,19 @@ describe('variants authored on the arms of a token-form arm with no form alterna
 		expect(await armsOf("choice('!', blank())")).toEqual(viaOptional);
 	}, 120_000);
 
+	it('keep an arm that is itself an alternation as one form when they name the arms within it', async () => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '/\\s/', rules: "integer: () => token(choice(/[1-9][0-9]*/, choice(seq(choice('0o', '0O'), /[0-7]+/), seq('0', /[0-7]+/)), seq('0x', /[0-9a-f]+/)))" },
+			"edits: { integer: { 0: variant('decimal', { default: true }), 1: variant('octal'), '1/0': variant('prefixed', { default: true }), '1/1': variant('legacy'), 2: variant('hex') } }"
+		);
+		const rules = raw.rules as unknown as Record<string, Rule>;
+		expect(rules.integer!.members?.map((arm) => arm.name)).toEqual(['integer_decimal', 'integer_octal', 'integer_hex']);
+		expect(rules.integer_octal!.members?.map((arm) => [arm.name, arm.annotations])).toEqual([
+			['integer_octal_prefixed', { symbolSource: 'group-lift', variant: 'prefixed', variantOf: 'integer_octal', default: true }],
+			['integer_octal_legacy', { symbolSource: 'group-lift', variant: 'legacy', variantOf: 'integer_octal' }]
+		]);
+	}, 120_000);
+
 	it('refuse a token-form arm with no presence choice to split, naming it', async () => {
 		const evaluated = evaluateTempGrammar(
 			{ ...upstream, rules: upstream.rules.replace(', optional(/[Ll]/)),', '),') },

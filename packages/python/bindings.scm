@@ -320,6 +320,10 @@
 
 ; ── type ───────────────────────────────────────────────────────────────────────
 (type (_) @element)
+((type (identifier) @_n) @type.primitive.string (#eq? @_n "str"))
+((type (identifier) @_n) @type.primitive.boolean (#eq? @_n "bool"))
+((type (identifier) @_n) @type.primitive.floating.float64 (#eq? @_n "float"))
+((type (identifier) @_n) @type.primitive.integral (#eq? @_n "int"))
 (generic_type) @type.expression.instantiation
 (generic_type name: (_) @type)
 (generic_type (type_parameter (_) @typeArguments))

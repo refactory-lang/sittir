@@ -8,9 +8,9 @@ type Leaf = { $text(): string };
 type ComplexPattern = {
 	$type: number;
 	negative(): true | undefined;
-	real(): Leaf;
+	left(): Leaf;
 	operator(): number;
-	imaginary(): { content(): string; marker(): string };
+	right(): { content(): string; marker(): string };
 	$render(): string;
 };
 
@@ -26,24 +26,24 @@ function readComplexPattern(pattern: string): ComplexPattern {
 }
 
 describe('complex_pattern names its parts', () => {
-	it('reads 1+2j as real 1, imaginary 2j, not negative', () => {
+	it('reads 1+2j as 1 on the left and 2j on the right, not negative', () => {
 		const node = readComplexPattern('1+2j');
 		expect(node.$type).toBe(py.kinds.ComplexPattern);
 		expect(node.negative()).toBe(false);
-		expect(node.real().$text()).toBe('1');
+		expect(node.left().$text()).toBe('1');
 		expect(node.operator()).toBe(py.kinds.Plus);
-		expect(node.imaginary().content()).toBe('2');
-		expect(node.imaginary().marker()).toBe('j');
+		expect(node.right().content()).toBe('2');
+		expect(node.right().marker()).toBe('j');
 		expect(node.$render()).toBe('1+2j');
 	});
 
-	it('reads -1-2j as negative, real 1, imaginary 2j', () => {
+	it('reads -1-2j as negative, 1 on the left and 2j on the right', () => {
 		const node = readComplexPattern('-1-2j');
 		expect(node.negative()).toBe(true);
-		expect(node.real().$text()).toBe('1');
+		expect(node.left().$text()).toBe('1');
 		expect(node.operator()).toBe(py.kinds.Dash);
-		expect(node.imaginary().content()).toBe('2');
-		expect(node.imaginary().marker()).toBe('j');
+		expect(node.right().content()).toBe('2');
+		expect(node.right().marker()).toBe('j');
 		expect(node.$render()).toBe('-1-2j');
 	});
 });

@@ -17,11 +17,11 @@ describe.each(Object.entries(engines))('an address-of expression in %s storage',
 		return runtime.read([...parsed.$query().$descendants.ofType(engine.kinds.UnaryExpression)][0]!) as Read;
 	};
 
-	it('reads &x as expression.reference, which no builder builds yet', async () => {
+	it('reads &x as expression.reference, and builds it back', async () => {
 		const runtime = await portableOn(engine);
 		const read = await readOf('&x');
 		expect(read.$path).toBe('expression.reference');
-		expect(runtime.rebuilt(read)).toBe('go builds no expression.reference');
+		expect(runtime.rebuilt(read)).toBe('&x');
 	});
 
 	it('reads -x as expression.unary.negation, since only & is a reference', async () => {

@@ -787,6 +787,10 @@ A trivia side as its reader gets it, each entry through `hydrateTriviaEntry` on 
 
 The size of the index field a packed handle holds (`2 ** 32`): the native `encode_handle` multiplies the tree id by it and adds the descendant index, inside a double's exact integer range.
 
+### `packages/common/src/utils.ts::taggedContent`
+
+Gives a plain object the kind it is a config of. The coercer calls it for the content of a kind whose content slot holds one kind only: an object without a `$type`, given by itself or under the slot's key, becomes a config of that kind. A node, an array, a text and an object that states its `$type` come back as they are.
+
 ### `packages/common/src/node-data.ts::indexOf`
 
 The number a read node or a coordinate names itself by to its tree (`coordinateIndex`): the one its tree's per-node reads take (trivia sides, unit sides, slot layouts, separators, emptiness) and an arena render of a coordinate. A view that carries its holder chunk's words is refused first once that holder is released or its chunk freed (`refuseReleasedCoordinate`). `undefined` for a node with no coordinate (a built node, a draft).
@@ -1761,6 +1765,10 @@ Whether a value is an object with a numeric `$type`, the shape of a node. The po
 
 Whether a kind reads at or under one path, given the kind and, for a node, the node itself. A generated guards module (`portable/is.ts`) has one per path. A path the kind decides ignores the node; the others ask the kind's path function about it, and answer for a bare kind id by what the id alone reads as.
 
+### `packages/common/src/portable/guards.ts::TextTest`
+
+Whether a text reads at or under one path though no kind is fixed to it: the whole text of a node with slots that a claim reads there (python's `str` in an annotation is `type.primitive.string`). Only a path with such a text has one.
+
 ### `packages/common/src/portable/guards.ts::PathTree`
 
 A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's. The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
@@ -1771,7 +1779,7 @@ A language's portable kinds: at each path an object with its `$path`, or its `$n
 
 ### `packages/common/src/portable/guards.ts::pathGuards`
 
-A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells, and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
+A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells and by the path's own test of texts where it has one (`TextTest`), and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
 
 ### `packages/common/src/portable/slot-values.ts::module`
 
@@ -1830,6 +1838,30 @@ The decimal parts `decimalSpelling` writes, typed from the parts object and whet
 ### `packages/common/src/number.ts::decimalSpelling`
 
 Spells a number in a builder's decimal parts, scientific or not, or returns `undefined` when the parts can't spell it; each caller throws its own message. No part spells a sign, so negative zero is one it can't spell: its digits would write it as `0` and lose the sign. The generated build spells a float through it.
+
+### `packages/common/src/number.ts::NumberBase`
+
+How `numberText` writes a value: a base of an integer literal, `float` for a decimal float and `hex-float` for a hexadecimal one.
+
+### `packages/common/src/number.ts::IntegerBase`
+
+The bases an integer literal is written in: the `NumberBase` values that are no float's.
+
+### `packages/common/src/number.ts::hexFloatSpelling`
+
+Spells a finite number of zero or more as the digits of a hexadecimal float, without its prefix: the double's own leading bit, its fraction in base sixteen with no trailing zeros, and its power of two. It reads back as the same number (`hexFloatValue`).
+
+### `packages/common/src/number.ts::hexFloatValue`
+
+The number a hexadecimal float's text reads as (`0x1.8p3` is 12), rounded once to the nearest double with a tie to even, as a compiler rounds the literal. It is `undefined` when the text is not one or its value lies past the largest double; a value too small for a double reads as zero. The significand is taken as one integer, so digits past a double's precision still count toward the rounding. Its caller takes the digit separators out first.
+
+### `packages/common/src/number.ts::holdsHexFloat`
+
+Whether a double holds a hexadecimal float exactly: its significand, without trailing zero bits, fits 53 bits, and its last bit lies at or above the smallest subnormal. The caller has the value already, so a text past the largest double never comes here.
+
+### `packages/common/src/number.ts::holdsDecimal`
+
+Whether a decimal text and the number read from it are one value. Both are compared as their digits without leading and trailing zeros and the power of ten of the last digit. The number is taken as the shortest text that reads as it, which is what a build writes.
 
 ### `packages/common/src/stored-slot.ts::storedSlotRead`
 
@@ -2185,6 +2217,10 @@ An item opened, or the item itself where the opener finds it `unfit`. The slot t
 
 The first slot an unread check names among the nodes of a value, or `undefined`. Texts, kind ids and keywords are no nodes and are passed over.
 
+### `packages/common/src/portable/project-values.ts::tokenIn`
+
+Whether a slot holds a keyword of the given kinds. The read asks it of the keywords no claim accounts for, in a slot that holds other content too (`PortableBuildArm::unreadTokens`).
+
 ### `packages/common/src/portable/project-values.ts::severalIn`
 
 Whether a slot holds more than one item of the kinds a one-value route takes, so that the read would keep the first and drop the rest.
@@ -2235,7 +2271,7 @@ A node whose text spells its value: the text where the position takes text, the 
 
 ### `packages/common/src/portable/project-values.ts::floatFrom`
 
-The number a float's text reads as, or `undefined` when the text is not one.
+The number a float's text reads as, decimal or hexadecimal, digit separators left out, or `undefined` when the text is not one or its value lies past the largest double.
 
 ### `packages/common/src/portable/project-values.ts::integerFrom`
 
@@ -2244,6 +2280,14 @@ The integer a digit string reads as in `base` after `affix`, a bigint when `big`
 ### `packages/common/src/portable/project-values.ts::decimalFrom`
 
 The number a decimal's integer, fraction and exponent parts read as; a missing integer or fraction reads as zero.
+
+### `packages/common/src/portable/project-values.ts::exactFloatFrom`
+
+`floatFrom` for a language whose constants are exact (go): the number only where that number, written out, is the value the text spells, and `undefined` otherwise, so `0.1` reads as a number and `1e-400` or forty digits of pi stay the node.
+
+### `packages/common/src/portable/project-values.ts::exactDecimalFrom`
+
+`decimalFrom` under the rule of `exactFloatFrom`.
 
 ### `packages/common/src/portable/project-values.ts::joinedText`
 

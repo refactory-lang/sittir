@@ -198,6 +198,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly arrayExpressionRepeat: Builders['buildArrayExpressionRepeat'];
 	readonly arrayExpressionList: Builders['buildArrayExpressionList'];
+	readonly floatLiteral: Builders['buildFloatLiteral'];
 	readonly traitInterfaceDeclarationBody: Builders['buildTraitInterfaceDeclarationBody'];
 	readonly extensionDeclarationBody: Builders['buildExtensionDeclarationBody'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
@@ -262,7 +263,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly lineCommentExtraSlashes: typeof F.buildLineCommentExtraSlashes;
 	readonly lineCommentRegular: typeof F.buildLineCommentRegular;
 	readonly blockCommentRegular: typeof F.buildBlockCommentRegular;
-	readonly floatLiteral: typeof F.buildFloatLiteral;
 	readonly stringContent: typeof F.buildStringContent;
 	readonly rawStringLiteralContent: typeof F.buildRawStringLiteralContent;
 	readonly docComment: typeof F.buildDocComment;
@@ -1207,6 +1207,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		arrayExpressionRepeat: $at('buildArrayExpressionRepeat'),
 		arrayExpressionList: $at('buildArrayExpressionList'),
+		floatLiteral: $at('buildFloatLiteral'),
 		traitInterfaceDeclarationBody: $at('buildTraitInterfaceDeclarationBody'),
 		extensionDeclarationBody: $at('buildExtensionDeclarationBody'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
@@ -1271,7 +1272,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		lineCommentExtraSlashes: F.buildLineCommentExtraSlashes,
 		lineCommentRegular: F.buildLineCommentRegular,
 		blockCommentRegular: F.buildBlockCommentRegular,
-		floatLiteral: F.buildFloatLiteral,
 		stringContent: F.buildStringContent,
 		rawStringLiteralContent: F.buildRawStringLiteralContent,
 		docComment: F.buildDocComment,
@@ -1364,14 +1364,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			rawString: rawStringLiteral,
 			char: charLiteral,
 			integer: integerLiteral,
-			float: F.buildFloatLiteral
+			float: $at('buildFloatLiteral')
 		} as const),
 		literalPattern: Object.freeze({
 			string: $at('buildStringLiteral'),
 			rawString: rawStringLiteral,
 			char: charLiteral,
 			integer: integerLiteral,
-			float: F.buildFloatLiteral,
+			float: $at('buildFloatLiteral'),
 			negative: $at('buildNegativeLiteral')
 		} as const),
 		patternNoTopAlt: Object.freeze({ range: rangePattern } as const),

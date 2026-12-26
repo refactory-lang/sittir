@@ -5,12 +5,6 @@ import language from '../src/index.ts';
 
 const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
 
-const REFUSED: Readonly<Record<string, string>> = {
-	FunctionDeclaration: 'go builds no declaration.function.private',
-	TypeSwitchStatement: 'go builds no statement.switch',
-	VarSpec: 'go builds no declaration.variable.private'
-};
-
 const engines = {
 	arena: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'arena' })),
 	object: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'object' }))
@@ -22,16 +16,16 @@ describe.each(Object.entries(engines))('a Go node that holds a type, in %s stora
 		['a parameter', 'func f(x int) {}', 'ParameterDeclaration'],
 		['a generic type', 'var x List[int]', 'GenericType'],
 		['a type switch', 'func f(x any) { switch y := x.(type) { case int: _ = y } }', 'TypeSwitchStatement'],
-		['a typed variable', 'var x int', 'VarSpec']
-	])('%s reads, and rebuilds its text or is refused', async (_, source, kind) => {
+		['a typed variable', 'var x int', 'VarSpecTyped']
+	])('%s reads, and builds back', async (_, source, kind) => {
 		const runtime = await portableOn(engine);
 		const parsed = engine.parse(`package p\n${source}\n`);
 		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0]!;
 		const read = runtime.read(node);
-		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(REFUSED[kind] ?? String(node)));
+		expect(withoutSpace(runtime.rebuilt(read))).toBe(withoutSpace(String(node)));
 	});
 
-	it('reads a predeclared type name as an identifier', async () => {
+	it('reads a primitive type as its word', async () => {
 		const runtime = await portableOn(engine);
 		const parsed = engine.parse('package p\nfunc f(x int) {}\n');
 		const parameter = [...parsed.$query().$descendants.ofType(engine.kinds.ParameterDeclaration)][0]!;
@@ -82,15 +76,5 @@ describe("go's function literal is a declaration too, by its alias", () => {
 		const literal = [...engine.parse('package p\nvar f = func() {}\n').$query().$descendants.ofType(engine.kinds.FuncLiteral)][0]!;
 		expect(is.expression!.function!(literal)).toBe(true);
 		expect(is.declaration!.function_expression!(literal)).toBe(true);
-	});
-});
-
-describe.each(Object.entries(engines))('a value no path claims, in %s storage', (_, engine) => {
-	it('reads as its node inside an import, which no builder builds yet', async () => {
-		const runtime = await portableOn(engine);
-		const declaration = [...engine.parse('package p\nimport (\n\t"a"\n)\n').$query().$descendants.ofType(engine.kinds.ImportDeclaration)][0]!;
-		const read = runtime.read(declaration) as { readonly content?: { readonly $type?: number } };
-		expect(read.content?.$type).toBe(engine.kinds.ImportSpecListGroup);
-		expect(runtime.rebuilt(read)).toBe('go builds no statement.import');
 	});
 });

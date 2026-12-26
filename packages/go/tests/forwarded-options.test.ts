@@ -12,7 +12,7 @@ const forward = coerceToSpecialArgumentList as (...args: unknown[]) => object;
 describe.each(['object', 'arena'] as const)('a forwarded child takes its registered option, %s storage', (nodeStorage) => {
 	const open = async () => {
 		const engine = await createEngine(go, { nodeStorage });
-		const group = () => ({ type: { $type: engine.kinds.Identifier, text: 'int' }, expressions: [{ $type: engine.kinds.Identifier, text: 'n' }] });
+		const group = () => ({ type: { $type: engine.kinds.Identifier, text: 'int' }, sizes: [{ $type: engine.kinds.Identifier, text: 'n' }] });
 		const rendered = (node: object) => String(engine.render(node as never));
 		return { engine, group, rendered, comma: engine.kinds.Comma };
 	};

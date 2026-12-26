@@ -141,6 +141,9 @@ export interface FoldFacts {
 					readonly '/': TSKindId.PositionalSeparator;
 				};
 				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.LambdaParameters]: 'parametersElements';
+				};
 			};
 			readonly body: {
 				readonly texts: {

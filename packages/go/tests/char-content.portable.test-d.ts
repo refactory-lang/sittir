@@ -1,6 +1,5 @@
 /**
- * A character literal's content reads one part of a string: its text, or an escape as a string holds it. Java's
- * character literal is one token until a grammar refinement splits its escapes from its text, so its content is text.
+ * A character literal's content reads one part of a string: its text, or an escape as a string holds it.
  */
 
 import type * as V from '@sittir/types/vocabulary';

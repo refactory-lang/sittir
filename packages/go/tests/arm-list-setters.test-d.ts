@@ -7,9 +7,9 @@
 
 import type * as T from '../src/types.ts';
 
-declare const parsed: T.FieldDeclaration.Parsed;
-declare const bound: T.FieldDeclaration.Bound;
-declare const name: NonNullable<T.FieldDeclaration.Config['names']>[number];
+declare const parsed: T.FieldDeclarationNamed.Parsed;
+declare const bound: T.FieldDeclarationNamed.Bound;
+declare const name: NonNullable<T.FieldDeclarationNamed.Config['names']>[number];
 
 export function anArmRequiredListSetterTakesAnItem(): void {
 	parsed.$with.names(name);

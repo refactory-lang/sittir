@@ -90,6 +90,14 @@ describe('emitPortableSurface', () => {
 		expect(text).toContain('\t"expression.binary": never;');
 	});
 
+	it('types a path by the texts a claim reads as it or as a path beneath it', async () => {
+		const text = await emit(SCM, { textsOf: fixedTextsOf([], [], kindIdOf, [['str', 'expression.call.nested'], ['int', 'expression.call']]) });
+		expect(text).toContain('\t"expression.call.nested": "str";');
+		expect(text).toContain('\t"expression.call": "int" | "str";');
+		expect(text).toContain('\t"expression": "int" | "str";');
+		expect(text).toContain('\t"expression.binary": never;');
+	});
+
 	it('writes types alone: no table, no modifier plan and no other value', async () => {
 		expect(await emit(SCM)).not.toMatch(/export (const|function|default)/);
 	});
