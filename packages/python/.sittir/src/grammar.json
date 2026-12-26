@@ -531,6 +531,7 @@
           "type": "SYMBOL",
           "name": "print_statement_plain",
           "annotations": {
+            "default": true,
             "variant": "plain",
             "variantOf": "print_statement",
             "definedBy": "enrich"
@@ -934,14 +935,14 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "elif_clause",
-                    "annotations": {
-                      "default": true
-                    }
+                    "name": "elif_clause"
                   },
                   {
                     "type": "SYMBOL",
-                    "name": "else_clause"
+                    "name": "else_clause",
+                    "annotations": {
+                      "default": true
+                    }
                   }
                 ]
               },
@@ -1003,14 +1004,14 @@
                     "members": [
                       {
                         "type": "SYMBOL",
-                        "name": "elif_clause",
-                        "annotations": {
-                          "default": true
-                        }
+                        "name": "elif_clause"
                       },
                       {
                         "type": "SYMBOL",
-                        "name": "else_clause"
+                        "name": "else_clause",
+                        "annotations": {
+                          "default": true
+                        }
                       }
                     ]
                   },

@@ -93,16 +93,15 @@ import {
 	place26,
 	place27,
 	place28,
-	place29,
-	place34,
+	place33,
+	place35,
 	place36,
-	place37,
 	placeFieldDeclaration,
+	place38,
 	place39,
 	place40,
-	place41,
 	placeRangeClause,
-	place47
+	place46
 } from './objects.js';
 
 import {
@@ -301,7 +300,7 @@ function withSourceFile(node: object, setter: string, args: readonly unknown[]):
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildSourceFileStatements as unknown as (...items: never[]) => never)(...placeEach(items, place41))
+										(buildSourceFileStatements as unknown as (...items: never[]) => never)(...placeEach(items, place40))
 								},
 								(value?: Admit<NonNullable<T.SourceFile.Config>['statements']>) =>
 									buildSourceFile$set(node, 'statements', { statements: value })
@@ -314,7 +313,7 @@ function withSourceFile(node: object, setter: string, args: readonly unknown[]):
 						v.length === 0
 							? undefined
 							: (buildSourceFileStatements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place41) as never[])
+									...(placeEach(v, place40) as never[])
 								))(args)
 				],
 				[TSKindId.SourceFileStatements],
@@ -519,7 +518,7 @@ function withImportDeclaration(node: object, setter: string, args: readonly unkn
 							items: 'importSpecs',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildImportSpecList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
+								(buildImportSpecList as unknown as (...items: never[]) => never)(...placeEach(items, place35)),
 							element: {
 								make: buildImportSpec,
 								wrapper: { kind: TSKindId.ImportSpec, content: 'module', place: place3 }
@@ -745,7 +744,7 @@ function withImportSpecList(node: object, setter: string, args: readonly unknown
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildImportSpecs as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
+										(buildImportSpecs as unknown as (...items: never[]) => never)(...placeEach(items, place35)),
 									element: {
 										make: buildImportSpec,
 										wrapper: { kind: TSKindId.ImportSpec, content: 'module', place: place3 }
@@ -760,7 +759,7 @@ function withImportSpecList(node: object, setter: string, args: readonly unknown
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildImportSpecs as unknown as (...items: never[]) => never)(...(placeEach(v, place36) as never[])))(
+							: (buildImportSpecs as unknown as (...items: never[]) => never)(...(placeEach(v, place35) as never[])))(
 						args
 					)
 				],
@@ -1340,7 +1339,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.FunctionDeclaration.Config>['parameters']>) =>
@@ -1357,7 +1356,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -1377,7 +1376,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: [TSKindId.ParameterListElements]
@@ -1689,7 +1688,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['receiver']>) =>
@@ -1706,7 +1705,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place47) as never[])
+												...(placeEach(v, place46) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -1740,7 +1739,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
@@ -1757,7 +1756,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -1777,7 +1776,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: [TSKindId.ParameterListElements]
@@ -2192,7 +2191,7 @@ function withParameterList(node: object, setter: string, args: readonly unknown[
 									optional: true,
 									make: (...items: never[]) =>
 										(buildParameterListElements as unknown as (...items: never[]) => never)(
-											...placeEach(items, place37)
+											...placeEach(items, place36)
 										)
 								},
 								(value?: Admit<NonNullable<T.ParameterListElements>>) => _buildParameterList$patch(node, value)
@@ -2205,7 +2204,7 @@ function withParameterList(node: object, setter: string, args: readonly unknown[
 						v.length === 0
 							? undefined
 							: (buildParameterListElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place37) as never[])
+									...(placeEach(v, place36) as never[])
 								))(args)
 				],
 				[TSKindId.ParameterListElements],
@@ -3899,7 +3898,7 @@ function withInterfaceType(node: object, setter: string, args: readonly unknown[
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildInterfaceElems as unknown as (...items: never[]) => never)(...placeEach(items, place39))
+										(buildInterfaceElems as unknown as (...items: never[]) => never)(...placeEach(items, place38))
 								},
 								(value?: Admit<NonNullable<T.InterfaceElems>>) => _buildInterfaceType$patch(node, value)
 							)
@@ -3911,7 +3910,7 @@ function withInterfaceType(node: object, setter: string, args: readonly unknown[
 						v.length === 0
 							? undefined
 							: (buildInterfaceElems as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place39) as never[])
+									...(placeEach(v, place38) as never[])
 								))(args)
 				],
 				[TSKindId.InterfaceElems],
@@ -4098,7 +4097,7 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.MethodElem.Config>['parameters']>) =>
@@ -4115,7 +4114,7 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -4135,7 +4134,7 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: [TSKindId.ParameterListElements]
@@ -4423,7 +4422,7 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
@@ -4440,7 +4439,7 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -4460,7 +4459,7 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: [TSKindId.ParameterListElements]
@@ -6945,7 +6944,7 @@ function withSelectStatement(node: object, setter: string, args: readonly unknow
 	switch (setter) {
 		case 'cases':
 			return applySetter(args, (...vs: Admit<T.CommunicationCase | T.DefaultCommunicationCase>[]) =>
-				rebuilt(node, handle, () => buildSelectStatement$patch(node, ...placeEach(restItems(vs), place27)))
+				rebuilt(node, handle, () => buildSelectStatement$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`select_statement has no $with.${setter}`);
@@ -7056,7 +7055,7 @@ function withCommunicationCase(node: object, setter: string, args: readonly unkn
 		case 'communication':
 			return applySetter(args, (value: Admit<T.SendStatement | T.ReceiveStatement>) =>
 				rebuilt(node, handle, () =>
-					buildCommunicationCase$set(node, 'communication', { communication: place28(value) })
+					buildCommunicationCase$set(node, 'communication', { communication: place27(value) })
 				)
 			);
 		case 'statements':
@@ -7233,7 +7232,7 @@ function withSpecialArgumentList(node: object, setter: string, args: readonly un
 	switch (setter) {
 		case 'specialArgumentListGroup':
 			return applySetter(args, (value?: Admit<T.SpecialArgumentListGroup>) =>
-				rebuilt(node, handle, () => buildSpecialArgumentList$patch(node, place29(value)))
+				rebuilt(node, handle, () => buildSpecialArgumentList$patch(node, place28(value)))
 			);
 		case 'type':
 			return applySetter(args, (...args: unknown[]) =>
@@ -7251,7 +7250,7 @@ function withSpecialArgumentList(node: object, setter: string, args: readonly un
 						},
 						'type',
 						args,
-						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place29(value)),
+						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
 					)
 				)
@@ -7272,7 +7271,7 @@ function withSpecialArgumentList(node: object, setter: string, args: readonly un
 						},
 						'sizes',
 						args,
-						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place29(value)),
+						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
 					)
 				)
@@ -7293,7 +7292,7 @@ function withSpecialArgumentList(node: object, setter: string, args: readonly un
 						},
 						'trailingComma',
 						args,
-						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place29(value)),
+						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList$patch(node, place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
 					)
 				)
@@ -8217,7 +8216,7 @@ function withCompositeLiteral(node: object, setter: string, args: readonly unkno
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+										(buildLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 									inner: TSKindId.LiteralValueElements
 								},
 								(value: Admit<NonNullable<T.CompositeLiteral.Config>['body']>) =>
@@ -8234,7 +8233,7 @@ function withCompositeLiteral(node: object, setter: string, args: readonly unkno
 									isNodeOfKind(v, TSKindId.LiteralValueElements)
 										? (v as never)
 										: (buildLiteralValueElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place40) as never[])
+												...(placeEach(v, place39) as never[])
 											)
 								))(wholeOr(args, [TSKindId.LiteralValueElements]))
 				],
@@ -8347,7 +8346,7 @@ function withLiteralValue(node: object, setter: string, args: readonly unknown[]
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place40))
+										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place39))
 								},
 								(value?: Admit<NonNullable<T.LiteralValueElements>>) => _buildLiteralValue$patch(node, value)
 							)
@@ -8359,7 +8358,7 @@ function withLiteralValue(node: object, setter: string, args: readonly unknown[]
 						v.length === 0
 							? undefined
 							: (buildLiteralValueElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place40) as never[])
+									...(placeEach(v, place39) as never[])
 								))(args)
 				],
 				[TSKindId.LiteralValueElements],
@@ -8417,13 +8416,13 @@ function withLiteralElement(node: object, setter: string, args: readonly unknown
 							items: 'elements',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+								(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 							arrays: true,
 							inner: TSKindId.LiteralValueElements,
 							alone: [TSKindId.LiteralValueElements]
 						},
 						(value: Admit<NonNullable<T.Expression | T.ElidedLiteralValue>>) =>
-							buildLiteralElement$patch(node, place34(value))
+							buildLiteralElement$patch(node, place33(value))
 					)
 				)
 			);
@@ -8523,7 +8522,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 					items: 'elements',
 					optional: false,
 					make: (...items: never[]) =>
-						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 					forms: [
 						TSKindId.UnaryExpression,
 						TSKindId.BinaryExpression,
@@ -8571,7 +8570,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 						TSKindId.ParenthesizedExpression
 					],
 					units: [TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota],
-					place: place34,
+					place: place33,
 					inner: TSKindId.LiteralValueElements
 				},
 				handle,
@@ -8585,7 +8584,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.KeyedElement.Config>['key']>) =>
 										buildKeyedElement$set(node, 'key', { key: value }))(
-										(list === undefined ? undefined : buildLiteralElement(place34(list))) as never
+										(list === undefined ? undefined : buildLiteralElement(place33(list))) as never
 									)
 								)
 							),
@@ -8612,7 +8611,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 					items: 'elements',
 					optional: false,
 					make: (...items: never[]) =>
-						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 					forms: [
 						TSKindId.UnaryExpression,
 						TSKindId.BinaryExpression,
@@ -8660,7 +8659,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 						TSKindId.ParenthesizedExpression
 					],
 					units: [TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota],
-					place: place34,
+					place: place33,
 					inner: TSKindId.LiteralValueElements
 				},
 				handle,
@@ -8674,7 +8673,7 @@ function withKeyedElement(node: object, setter: string, args: readonly unknown[]
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.KeyedElement.Config>['value']>) =>
 										buildKeyedElement$set(node, 'value', { value: value }))(
-										(list === undefined ? undefined : buildLiteralElement(place34(list))) as never
+										(list === undefined ? undefined : buildLiteralElement(place33(list))) as never
 									)
 								)
 							),
@@ -8906,7 +8905,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.FuncLiteral.Config>['parameters']>) =>
@@ -8923,7 +8922,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -8943,7 +8942,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: [TSKindId.ParameterListElements]
@@ -9775,11 +9774,11 @@ function withImportSpecs(node: object, setter: string, args: readonly unknown[])
 										_buildImportSpecs$set(
 											node,
 											'items',
-											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place36)
+											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place35)
 										),
 										vs[0] as object
 									)
-								: _buildImportSpecs$set(node, 'items', placeEach(restItems(vs), place36))
+								: _buildImportSpecs$set(node, 'items', placeEach(restItems(vs), place35))
 					)
 				)
 			);
@@ -10132,11 +10131,11 @@ function withParameterListElements(node: object, setter: string, args: readonly 
 									_buildParameterListElements$set(
 										node,
 										'items',
-										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place37)
+										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place36)
 									),
 									vs[0] as object
 								)
-							: _buildParameterListElements$set(node, 'items', placeEach(restItems(vs), place37))
+							: _buildParameterListElements$set(node, 'items', placeEach(restItems(vs), place36))
 					)
 			);
 		case 'delimiter':
@@ -10681,11 +10680,11 @@ function withInterfaceElems(node: object, setter: string, args: readonly unknown
 								_buildInterfaceElems$set(
 									node,
 									'items',
-									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place39)
+									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place38)
 								),
 								vs[0] as object
 							)
-						: _buildInterfaceElems$set(node, 'items', placeEach(restItems(vs), place39))
+						: _buildInterfaceElems$set(node, 'items', placeEach(restItems(vs), place38))
 				)
 			);
 		case 'separator':
@@ -11131,11 +11130,11 @@ function withLiteralValueElements(node: object, setter: string, args: readonly u
 								_buildLiteralValueElements$set(
 									node,
 									'items',
-									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place40)
+									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place39)
 								),
 								vs[0] as object
 							)
-						: _buildLiteralValueElements$set(node, 'items', placeEach(restItems(vs), place40))
+						: _buildLiteralValueElements$set(node, 'items', placeEach(restItems(vs), place39))
 				)
 			);
 		case 'delimiter':
@@ -11517,11 +11516,11 @@ function withSourceFileStatements(node: object, setter: string, args: readonly u
 									_buildSourceFileStatements$set(
 										node,
 										'items',
-										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place41)
+										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place40)
 									),
 									vs[0] as object
 								)
-							: _buildSourceFileStatements$set(node, 'items', placeEach(restItems(vs), place41))
+							: _buildSourceFileStatements$set(node, 'items', placeEach(restItems(vs), place40))
 					)
 			);
 		case 'separator':
@@ -12858,7 +12857,7 @@ function withCallExpressionAllocation(node: object, setter: string, args: readon
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) =>
-						wrapHoisted(v, (v: never) => buildSpecialArgumentList(place29(v)), TSKindId.SpecialArgumentList)
+						wrapHoisted(v, (v: never) => buildSpecialArgumentList(place28(v)), TSKindId.SpecialArgumentList)
 					),
 				[TSKindId.SpecialArgumentList],
 				[]
@@ -18983,7 +18982,7 @@ function withElidedLiteralValue(node: object, setter: string, args: readonly unk
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place40))
+										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place39))
 								},
 								(value?: Admit<NonNullable<T.LiteralValueElements>>) => _buildElidedLiteralValue$patch(node, value)
 							)
@@ -18995,7 +18994,7 @@ function withElidedLiteralValue(node: object, setter: string, args: readonly unk
 						v.length === 0
 							? undefined
 							: (buildLiteralValueElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place40) as never[])
+									...(placeEach(v, place39) as never[])
 								))(args)
 				],
 				[TSKindId.LiteralValueElements],

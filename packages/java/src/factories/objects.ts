@@ -1057,28 +1057,13 @@ export function place25<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ModuleBody:
 			return value;
-		case TSKindId.Identifier:
 		case TSKindId.RequiresModuleDirective:
 		case TSKindId.ExportsModuleDirective:
 		case TSKindId.OpensModuleDirective:
 		case TSKindId.UsesModuleDirective:
 		case TSKindId.ProvidesModuleDirective:
-		case TSKindId.ScopedIdentifier:
 			return (
 				recordBuilders<{ readonly buildModuleBody: typeof buildModuleBody }>()?.buildModuleBody ?? buildModuleBody
-			)(placeModuleDirective(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function placeModuleDirective<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.Identifier:
-		case TSKindId.ScopedIdentifier:
-			return (
-				recordBuilders<{ readonly buildUsesModuleDirective: typeof buildUsesModuleDirective }>()
-					?.buildUsesModuleDirective ?? buildUsesModuleDirective
 			)(value as never) as T;
 		default:
 			return value;
@@ -7602,10 +7587,7 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 									kind: TSKindId.ModuleBody as const,
 									items: 'moduleDirectives',
 									optional: false,
-									make: (...items: never[]) =>
-										(buildModuleBody as unknown as (...items: never[]) => never)(
-											...placeEach(items, placeModuleDirective)
-										)
+									make: buildModuleBody
 								},
 								(value: Admit<NonNullable<T.ModuleDeclaration.Config>['body']>) =>
 									buildModuleDeclaration({ ...config, body: value })
@@ -7617,9 +7599,7 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildModuleBody()
-							: (buildModuleBody as unknown as (...items: never[]) => never)(
-									...(placeEach(v, placeModuleDirective) as never[])
-								))(args)
+							: (buildModuleBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				[TSKindId.ModuleBody],
 				[TSKindId.ModuleBody]
@@ -7695,7 +7675,7 @@ function buildModuleBody$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'moduleDirectives':
 			return applySetter(args, (...vs: Admit<T.ModuleDirective>[]) =>
-				rebuilt(node, handle, () => buildModuleBody(...placeEach(restItems(vs), placeModuleDirective)))
+				rebuilt(node, handle, () => buildModuleBody(...restItems(vs)))
 			);
 	}
 	throw new Error(`module_body has no $with.${setter}`);

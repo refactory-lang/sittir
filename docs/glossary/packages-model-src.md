@@ -324,7 +324,7 @@ What a slot's value holds that the record writes: its multiplicity, the storage 
 
 ### `packages/model/src/node-model.ts::SlotShape`
 
-What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, the fewest items it takes, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it. The class always gives `minimum`; the record writes it only where it is two, since `multiple` and `nonEmpty` tell none from one.
+What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, the fewest items it takes, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain, its spellings, and the kinds that refuse a bare node (`refusesBare`). The slot class implements it. The class always gives `minimum`; the record writes it only where it is two, since `multiple` and `nonEmpty` tell none from one.
 
 ### `packages/model/src/node-model.ts::NodeShape`
 

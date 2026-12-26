@@ -14,7 +14,7 @@ import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
-import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
+import { bareAcceptClosure, transparentEnvelopeTextLeaves, kindsRefusingBareNodes } from './from.ts';
 import { stampBareRoutes } from './bare-text.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry } from './kind-discriminant.ts';
 import { classifyFromEmission } from './shared.ts';
@@ -173,4 +173,5 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });
 	}
 	stampBareRoutes(new Set([...slots, ...chainSlots]), nodeMap, kindEntries);
+	for (const slot of slots) slot.stampRefusesBare(() => kindsRefusingBareNodes(slot, nodeMap));
 }

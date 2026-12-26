@@ -182,7 +182,7 @@ function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildSourceFileStatements as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place41)
+											...RAW.placeEach(items, RAW.place40)
 										)
 								},
 								(v: NonNullable<T.SourceFile['_statements']>) =>
@@ -199,7 +199,7 @@ function wrapSourceFile$with(node: Held, setter: string, args: readonly unknown[
 						v.length === 0
 							? undefined
 							: (RAW.buildSourceFileStatements as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place41) as never[])
+									...(RAW.placeEach(v, RAW.place40) as never[])
 								))(args)
 				],
 				[TSKindId.SourceFileStatements],
@@ -318,7 +318,7 @@ function wrapImportDeclaration$with(node: Held, setter: string, args: readonly u
 							optional: false,
 							make: (...items: never[]) =>
 								(RAW.buildImportSpecList as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place36)
+									...RAW.placeEach(items, RAW.place35)
 								),
 							element: {
 								make: RAW.buildImportSpec,
@@ -496,7 +496,7 @@ function wrapImportSpecList$with(node: Held, setter: string, args: readonly unkn
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildImportSpecs as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place36)
+											...RAW.placeEach(items, RAW.place35)
 										),
 									element: {
 										make: RAW.buildImportSpec,
@@ -517,7 +517,7 @@ function wrapImportSpecList$with(node: Held, setter: string, args: readonly unkn
 						v.length === 0
 							? undefined
 							: (RAW.buildImportSpecs as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place36) as never[])
+									...(RAW.placeEach(v, RAW.place35) as never[])
 								))(args)
 				],
 				[TSKindId.ImportSpecs],
@@ -910,7 +910,7 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place37)
+											...RAW.placeEach(items, RAW.place36)
 										),
 									inner: TSKindId.ParameterListElements
 								},
@@ -931,7 +931,7 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place37) as never[])
+												...(RAW.placeEach(v, RAW.place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -952,7 +952,7 @@ function wrapFunctionDeclaration$with(node: Held, setter: string, args: readonly
 							empty: () => RAW.buildParameterList(),
 							make: (...items: never[]) =>
 								(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place37)
+									...RAW.placeEach(items, RAW.place36)
 								),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
@@ -1076,7 +1076,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place37)
+											...RAW.placeEach(items, RAW.place36)
 										),
 									inner: TSKindId.ParameterListElements
 								},
@@ -1097,7 +1097,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place47) as never[])
+												...(RAW.placeEach(v, RAW.place46) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -1137,7 +1137,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place37)
+											...RAW.placeEach(items, RAW.place36)
 										),
 									inner: TSKindId.ParameterListElements
 								},
@@ -1158,7 +1158,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place37) as never[])
+												...(RAW.placeEach(v, RAW.place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -1179,7 +1179,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 							empty: () => RAW.buildParameterList(),
 							make: (...items: never[]) =>
 								(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place37)
+									...RAW.placeEach(items, RAW.place36)
 								),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
@@ -1557,7 +1557,7 @@ function wrapParameterList$with(node: Held, setter: string, args: readonly unkno
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place37)
+											...RAW.placeEach(items, RAW.place36)
 										)
 								},
 								(v: NonNullable<T.ParameterList['_elements']>) =>
@@ -1574,7 +1574,7 @@ function wrapParameterList$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place37) as never[])
+									...(RAW.placeEach(v, RAW.place36) as never[])
 								))(args)
 				],
 				[TSKindId.ParameterListElements],
@@ -2870,7 +2870,7 @@ function wrapInterfaceType$with(node: Held, setter: string, args: readonly unkno
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildInterfaceElems as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place39)
+											...RAW.placeEach(items, RAW.place38)
 										)
 								},
 								(v: NonNullable<T.InterfaceType['_interface_elems']>) =>
@@ -2890,7 +2890,7 @@ function wrapInterfaceType$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: (RAW.buildInterfaceElems as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place39) as never[])
+									...(RAW.placeEach(v, RAW.place38) as never[])
 								))(args)
 				],
 				[TSKindId.InterfaceElems],
@@ -2974,7 +2974,7 @@ function wrapMethodElem$with(node: Held, setter: string, args: readonly unknown[
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place37)
+											...RAW.placeEach(items, RAW.place36)
 										),
 									inner: TSKindId.ParameterListElements
 								},
@@ -2995,7 +2995,7 @@ function wrapMethodElem$with(node: Held, setter: string, args: readonly unknown[
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place37) as never[])
+												...(RAW.placeEach(v, RAW.place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -3016,7 +3016,7 @@ function wrapMethodElem$with(node: Held, setter: string, args: readonly unknown[
 							empty: () => RAW.buildParameterList(),
 							make: (...items: never[]) =>
 								(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place37)
+									...RAW.placeEach(items, RAW.place36)
 								),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
@@ -3191,7 +3191,7 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place37)
+											...RAW.placeEach(items, RAW.place36)
 										),
 									inner: TSKindId.ParameterListElements
 								},
@@ -3212,7 +3212,7 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place37) as never[])
+												...(RAW.placeEach(v, RAW.place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -3233,7 +3233,7 @@ function wrapFunctionType$with(node: Held, setter: string, args: readonly unknow
 							empty: () => RAW.buildParameterList(),
 							make: (...items: never[]) =>
 								(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place37)
+									...RAW.placeEach(items, RAW.place36)
 								),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
@@ -5037,10 +5037,7 @@ function wrapSelectStatement$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (...v: NonNullable<T.SelectStatement['_cases']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapSelectStatement(
-						{
-							...$edited(data),
-							_cases: admitSlot(handle, TSKindId.SelectStatement, 'cases', RAW.placeEach(restItems(v), RAW.place27))
-						},
+						{ ...$edited(data), _cases: admitSlot(handle, TSKindId.SelectStatement, 'cases', restItems(v)) },
 						tree
 					)
 				)
@@ -5092,7 +5089,7 @@ function wrapCommunicationCase$with(node: Held, setter: string, args: readonly u
 					wrapCommunicationCase(
 						{
 							...$edited(data),
-							_communication: admitSlot(handle, TSKindId.CommunicationCase, 'communication', RAW.place28(v))
+							_communication: admitSlot(handle, TSKindId.CommunicationCase, 'communication', RAW.place27(v))
 						},
 						tree
 					)
@@ -5302,7 +5299,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 								handle,
 								TSKindId.SpecialArgumentList,
 								'specialArgumentListGroup',
-								RAW.place29(v)
+								RAW.place28(v)
 							)
 						},
 						tree
@@ -5333,7 +5330,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 										handle,
 										TSKindId.SpecialArgumentList,
 										'specialArgumentListGroup',
-										RAW.place29(v)
+										RAW.place28(v)
 									)
 								},
 								tree
@@ -5366,7 +5363,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 										handle,
 										TSKindId.SpecialArgumentList,
 										'specialArgumentListGroup',
-										RAW.place29(v)
+										RAW.place28(v)
 									)
 								},
 								tree
@@ -5399,7 +5396,7 @@ function wrapSpecialArgumentList$with(node: Held, setter: string, args: readonly
 										handle,
 										TSKindId.SpecialArgumentList,
 										'specialArgumentListGroup',
-										RAW.place29(v)
+										RAW.place28(v)
 									)
 								},
 								tree
@@ -5961,7 +5958,7 @@ function wrapCompositeLiteral$with(node: Held, setter: string, args: readonly un
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildLiteralValue as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place40)
+											...RAW.placeEach(items, RAW.place39)
 										),
 									inner: TSKindId.LiteralValueElements
 								},
@@ -5982,7 +5979,7 @@ function wrapCompositeLiteral$with(node: Held, setter: string, args: readonly un
 									isNodeOfKind(v, TSKindId.LiteralValueElements)
 										? (v as never)
 										: (RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place40) as never[])
+												...(RAW.placeEach(v, RAW.place39) as never[])
 											)
 								))(wholeOr(args, [TSKindId.LiteralValueElements]))
 				],
@@ -6096,7 +6093,7 @@ function wrapLiteralValue$with(node: Held, setter: string, args: readonly unknow
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place40)
+											...RAW.placeEach(items, RAW.place39)
 										)
 								},
 								(v: NonNullable<T.LiteralValue['_elements']>) =>
@@ -6113,7 +6110,7 @@ function wrapLiteralValue$with(node: Held, setter: string, args: readonly unknow
 						v.length === 0
 							? undefined
 							: (RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place40) as never[])
+									...(RAW.placeEach(v, RAW.place39) as never[])
 								))(args)
 				],
 				[TSKindId.LiteralValueElements],
@@ -6173,7 +6170,7 @@ function wrapLiteralElement$with(node: Held, setter: string, args: readonly unkn
 							optional: false,
 							make: (...items: never[]) =>
 								(RAW.buildElidedLiteralValue as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place40)
+									...RAW.placeEach(items, RAW.place39)
 								),
 							arrays: true,
 							inner: TSKindId.LiteralValueElements,
@@ -6181,7 +6178,7 @@ function wrapLiteralElement$with(node: Held, setter: string, args: readonly unkn
 						},
 						(v: NonNullable<T.LiteralElement['_content']>) =>
 							wrapLiteralElement(
-								{ ...$edited(data), _content: admitSlot(handle, TSKindId.LiteralElement, 'content', RAW.place34(v)) },
+								{ ...$edited(data), _content: admitSlot(handle, TSKindId.LiteralElement, 'content', RAW.place33(v)) },
 								tree
 							)
 					)
@@ -6238,7 +6235,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 					optional: false,
 					make: (...items: never[]) =>
 						(RAW.buildElidedLiteralValue as unknown as (...items: never[]) => never)(
-							...RAW.placeEach(items, RAW.place40)
+							...RAW.placeEach(items, RAW.place39)
 						),
 					forms: [
 						TSKindId.UnaryExpression,
@@ -6287,7 +6284,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						TSKindId.ParenthesizedExpression
 					],
 					units: [TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota],
-					place: RAW.place34,
+					place: RAW.place33,
 					inner: TSKindId.LiteralValueElements
 				},
 				handle,
@@ -6305,7 +6302,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 										wrapKeyedElement(
 											{ ...$edited(data), _key: admitSlot(handle, TSKindId.KeyedElement, 'key', v) },
 											tree
-										))((list === undefined ? undefined : RAW.buildLiteralElement(RAW.place34(list))) as never)
+										))((list === undefined ? undefined : RAW.buildLiteralElement(RAW.place33(list))) as never)
 								)
 							),
 				(value) =>
@@ -6334,7 +6331,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 					optional: false,
 					make: (...items: never[]) =>
 						(RAW.buildElidedLiteralValue as unknown as (...items: never[]) => never)(
-							...RAW.placeEach(items, RAW.place40)
+							...RAW.placeEach(items, RAW.place39)
 						),
 					forms: [
 						TSKindId.UnaryExpression,
@@ -6383,7 +6380,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 						TSKindId.ParenthesizedExpression
 					],
 					units: [TSKindId.Nil, TSKindId.True, TSKindId.False, TSKindId.Iota],
-					place: RAW.place34,
+					place: RAW.place33,
 					inner: TSKindId.LiteralValueElements
 				},
 				handle,
@@ -6404,7 +6401,7 @@ function wrapKeyedElement$with(node: Held, setter: string, args: readonly unknow
 										wrapKeyedElement(
 											{ ...$edited(data), _value: admitSlot(handle, TSKindId.KeyedElement, 'value', v) },
 											tree
-										))((list === undefined ? undefined : RAW.buildLiteralElement(RAW.place34(list))) as never)
+										))((list === undefined ? undefined : RAW.buildLiteralElement(RAW.place33(list))) as never)
 								)
 							),
 				(value) =>
@@ -6496,7 +6493,7 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 									optional: false,
 									make: (...items: never[]) =>
 										(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place37)
+											...RAW.placeEach(items, RAW.place36)
 										),
 									inner: TSKindId.ParameterListElements
 								},
@@ -6517,7 +6514,7 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place37) as never[])
+												...(RAW.placeEach(v, RAW.place36) as never[])
 											)
 								))(wholeOr(args, [TSKindId.ParameterListElements]))
 				],
@@ -6538,7 +6535,7 @@ function wrapFuncLiteral$with(node: Held, setter: string, args: readonly unknown
 							empty: () => RAW.buildParameterList(),
 							make: (...items: never[]) =>
 								(RAW.buildParameterList as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.place37)
+									...RAW.placeEach(items, RAW.place36)
 								),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
@@ -7005,7 +7002,7 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 													handle,
 													TSKindId.ImportSpecs,
 													'items',
-													RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place36)
+													RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place35)
 												)
 											},
 											tree
@@ -7015,7 +7012,7 @@ function wrapImportSpecs$with(node: Held, setter: string, args: readonly unknown
 								: wrapImportSpecs(
 										{
 											...$edited(data),
-											_item: admitSlot(handle, TSKindId.ImportSpecs, 'items', RAW.placeEach(restItems(v), RAW.place36))
+											_item: admitSlot(handle, TSKindId.ImportSpecs, 'items', RAW.placeEach(restItems(v), RAW.place35))
 										},
 										tree
 									)
@@ -7261,7 +7258,7 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 											handle,
 											TSKindId.ParameterListElements,
 											'items',
-											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place37)
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place36)
 										)
 									},
 									tree
@@ -7275,7 +7272,7 @@ function wrapParameterListElements$with(node: Held, setter: string, args: readon
 										handle,
 										TSKindId.ParameterListElements,
 										'items',
-										RAW.placeEach(restItems(v), RAW.place37)
+										RAW.placeEach(restItems(v), RAW.place36)
 									)
 								},
 								tree
@@ -7655,7 +7652,7 @@ function wrapInterfaceElems$with(node: Held, setter: string, args: readonly unkn
 											handle,
 											TSKindId.InterfaceElems,
 											'items',
-											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place39)
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place38)
 										)
 									},
 									tree
@@ -7665,7 +7662,7 @@ function wrapInterfaceElems$with(node: Held, setter: string, args: readonly unkn
 						: wrapInterfaceElems(
 								{
 									...$edited(data),
-									_item: admitSlot(handle, TSKindId.InterfaceElems, 'items', RAW.placeEach(restItems(v), RAW.place39))
+									_item: admitSlot(handle, TSKindId.InterfaceElems, 'items', RAW.placeEach(restItems(v), RAW.place38))
 								},
 								tree
 							)
@@ -8008,7 +8005,7 @@ function wrapLiteralValueElements$with(node: Held, setter: string, args: readonl
 											handle,
 											TSKindId.LiteralValueElements,
 											'items',
-											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place40)
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place39)
 										)
 									},
 									tree
@@ -8022,7 +8019,7 @@ function wrapLiteralValueElements$with(node: Held, setter: string, args: readonl
 										handle,
 										TSKindId.LiteralValueElements,
 										'items',
-										RAW.placeEach(restItems(v), RAW.place40)
+										RAW.placeEach(restItems(v), RAW.place39)
 									)
 								},
 								tree
@@ -8210,7 +8207,7 @@ function wrapSourceFileStatements$with(node: Held, setter: string, args: readonl
 											handle,
 											TSKindId.SourceFileStatements,
 											'items',
-											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place41)
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place40)
 										)
 									},
 									tree
@@ -8224,7 +8221,7 @@ function wrapSourceFileStatements$with(node: Held, setter: string, args: readonl
 										handle,
 										TSKindId.SourceFileStatements,
 										'items',
-										RAW.placeEach(restItems(v), RAW.place41)
+										RAW.placeEach(restItems(v), RAW.place40)
 									)
 								},
 								tree
@@ -9216,7 +9213,7 @@ function wrapCallExpressionAllocation$with(node: Held, setter: string, args: rea
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) =>
-						wrapHoisted(v, (v: never) => RAW.buildSpecialArgumentList(RAW.place29(v)), TSKindId.SpecialArgumentList)
+						wrapHoisted(v, (v: never) => RAW.buildSpecialArgumentList(RAW.place28(v)), TSKindId.SpecialArgumentList)
 					),
 				[TSKindId.SpecialArgumentList],
 				[]
@@ -12578,7 +12575,7 @@ function wrapElidedLiteralValue$with(node: Held, setter: string, args: readonly 
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place40)
+											...RAW.placeEach(items, RAW.place39)
 										)
 								},
 								(v: NonNullable<T.ElidedLiteralValue['_elements']>) =>
@@ -12595,7 +12592,7 @@ function wrapElidedLiteralValue$with(node: Held, setter: string, args: readonly 
 						v.length === 0
 							? undefined
 							: (RAW.buildLiteralValueElements as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place40) as never[])
+									...(RAW.placeEach(v, RAW.place39) as never[])
 								))(args)
 				],
 				[TSKindId.LiteralValueElements],

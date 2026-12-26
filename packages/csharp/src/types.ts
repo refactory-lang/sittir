@@ -5315,6 +5315,7 @@ export interface OperatorDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -5530,6 +5531,7 @@ export interface ConversionOperatorDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -5785,6 +5787,9 @@ export interface ConstructorDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly body: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly modifiers: SlotHint<
@@ -5867,6 +5872,9 @@ export interface DestructorDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -6027,6 +6035,7 @@ export interface MethodDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly returns: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -6464,6 +6473,9 @@ export interface AccessorDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W3;
 	};
+	readonly __shadowedTexts__?: {
+		readonly body: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly modifiers: SlotHint<
@@ -6850,6 +6862,7 @@ export interface PropertyDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly content: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -9125,18 +9138,16 @@ export interface CatchClause {
 		)[];
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N6;
+		readonly elements: never;
 		readonly body: _N26;
 	};
 	readonly __placedIds__?: {
-		readonly elements: _N5;
 		readonly body: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<(T.CatchDeclaration | T.CatchFilterClause)[], true, true>;
 		readonly body: SlotHint<NonNullable<T.CatchClause.Config>['body']>;
 		readonly $placed: {
-			readonly elements: PlacedHint<T.CatchClause.LooseConfig['elements'], _N5, _N5>;
 			readonly body: PlacedHint<T.CatchClause.LooseConfig['body'], _N1, _N1>;
 		};
 		readonly $listSlots: {
@@ -9834,6 +9845,7 @@ export interface LocalFunctionStatement {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -11358,12 +11370,14 @@ export interface QueryExpression {
 		readonly _query_body_group: 'queryBodyGroups';
 	};
 	readonly __bareNodes__?: {
-		readonly query_clauses: _N6;
+		readonly query_clauses: never;
 		readonly select_or_group_clause: _N6;
 	};
 	readonly __placedIds__?: {
-		readonly query_clauses: _N5;
 		readonly select_or_group_clause: _N5;
+	};
+	readonly __shadowedTexts__?: {
+		readonly selectOrGroupClause: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly fromClause: SlotHint<T.FromClause>;
@@ -11375,7 +11389,6 @@ export interface QueryExpression {
 		readonly selectOrGroupClause: SlotHint<T.GroupClause | T.SelectClause>;
 		readonly queryBodyGroups: SlotHint<T.QueryBodyGroup[], true, true, T.QueryBodyGroup.Config>;
 		readonly $placed: {
-			readonly queryClauses: PlacedHint<T.QueryExpression.LooseConfig['queryClauses'], _N5, _N5>;
 			readonly selectOrGroupClause: PlacedHint<T.QueryExpression.LooseConfig['selectOrGroupClause'], _N5, never>;
 		};
 	};
@@ -15302,10 +15315,7 @@ export interface PreprocIfInExpression {
 	readonly __bareNodes__?: {
 		readonly condition: never;
 		readonly expression: never;
-		readonly alternative: _N6;
-	};
-	readonly __placedIds__?: {
-		readonly alternative: _N5;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15319,9 +15329,6 @@ export interface PreprocIfInExpression {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly expression: SlotHint<NonNullable<T.PreprocIfInExpression.Config>['expression'], true>;
 		readonly alternative: SlotHint<T.PreprocElseInExpression | T.PreprocElifInExpression, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocIfInExpression.LooseConfig['alternative'], _N5, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15413,10 +15420,7 @@ export interface PreprocElifInExpression {
 	readonly __bareNodes__?: {
 		readonly condition: never;
 		readonly expression: never;
-		readonly alternative: _N6;
-	};
-	readonly __placedIds__?: {
-		readonly alternative: _N5;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15430,9 +15434,6 @@ export interface PreprocElifInExpression {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly expression: SlotHint<NonNullable<T.PreprocElifInExpression.Config>['expression'], true>;
 		readonly alternative: SlotHint<T.PreprocElseInExpression | T.PreprocElifInExpression, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocElifInExpression.LooseConfig['alternative'], _N5, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15480,7 +15481,7 @@ export interface PreprocIfInEnumMemberDeclaration {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N47;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15496,7 +15497,6 @@ export interface PreprocIfInEnumMemberDeclaration {
 				never,
 				never
 			>;
-			readonly alternative: PlacedHint<T.PreprocIfInEnumMemberDeclaration.LooseConfig['alternative'], never, never>;
 		};
 	};
 	readonly condition: () =>
@@ -15564,7 +15564,7 @@ export interface PreprocElifInEnumMemberDeclaration {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N47;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15580,7 +15580,6 @@ export interface PreprocElifInEnumMemberDeclaration {
 				never,
 				never
 			>;
-			readonly alternative: PlacedHint<T.PreprocElifInEnumMemberDeclaration.LooseConfig['alternative'], never, never>;
 		};
 	};
 	readonly condition: () =>
@@ -15629,7 +15628,7 @@ export interface PreprocIfInAttributeList {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N48;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15639,9 +15638,6 @@ export interface PreprocIfInAttributeList {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly attributeList: SlotHint<T.AttributeList, true>;
 		readonly alternative: SlotHint<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocIfInAttributeList.LooseConfig['alternative'], never, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15701,7 +15697,7 @@ export interface PreprocElifInAttributeList {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N48;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15711,9 +15707,6 @@ export interface PreprocElifInAttributeList {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly attributeList: SlotHint<T.AttributeList, true>;
 		readonly alternative: SlotHint<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocElifInAttributeList.LooseConfig['alternative'], never, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15968,7 +15961,7 @@ export interface PreprocLine {
 			| PreprocLineArm2;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N49;
+		readonly content: _N47;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.PreprocLine.Config>['content']>;
@@ -16930,15 +16923,17 @@ export interface QueryBodyGroup {
 		readonly _select_or_group_clause: 'selectOrGroupClause';
 	};
 	readonly __bareNodes__?: {
-		readonly query_clauses: _N6;
+		readonly query_clauses: never;
 		readonly select_or_group_clause: _N6;
 	};
 	readonly __placedIds__?: {
-		readonly query_clauses: _N5;
 		readonly select_or_group_clause: _N5;
 	};
 	readonly __refusedWords__?: {
 		readonly identifier: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly selectOrGroupClause: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly identifier: SlotHint<T.Identifier>;
@@ -16949,7 +16944,6 @@ export interface QueryBodyGroup {
 		>;
 		readonly selectOrGroupClause: SlotHint<T.GroupClause | T.SelectClause>;
 		readonly $placed: {
-			readonly queryClauses: PlacedHint<T.QueryBodyGroup.LooseConfig['queryClauses'], _N5, _N5>;
 			readonly selectOrGroupClause: PlacedHint<T.QueryBodyGroup.LooseConfig['selectOrGroupClause'], _N5, never>;
 		};
 	};
@@ -20035,9 +20029,7 @@ type _N46 =
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
 	| TSKindId.PreprocIfInExpression;
-type _N47 = TSKindId.EnumMemberDeclaration;
-type _N48 = TSKindId.AttributeList;
-type _N49 = TSKindId.IntegerLiteralArm1 | TSKindId.IntegerLiteralArm2 | TSKindId.IntegerLiteralArm3;
+type _N47 = TSKindId.IntegerLiteralArm1 | TSKindId.IntegerLiteralArm2 | TSKindId.IntegerLiteralArm3;
 // Leaf node types
 export type AttributeTargetSpecifier = Terminal<TSKindId.AttributeTargetSpecifier, string>;
 

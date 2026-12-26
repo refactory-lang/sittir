@@ -1626,7 +1626,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ModuleDeclaration.body', 'a built ModuleBody', [235]]
 		],
 		booleans: [['_reflective', 'ModuleDeclaration.reflective']],
-		hoisted: [['body', 'ModuleDeclaration.body', 'a built ModuleBody', [1, 235, 236, 265]]],
+		hoisted: [['body', 'ModuleDeclaration.body', 'a built ModuleBody', [235, 236]]],
 		config: ['attributes', 'reflective', 'name', 'body'],
 		lists: [['attributes', false, 'key']]
 	},

@@ -74,4 +74,15 @@ describe('arm.default', () => {
 			/arm\.default: path '0' is not a choice arm/
 		);
 	});
+
+	it('takes a kind inside an arm, through the arm\'s sequence and field', () => {
+		const held = { type: 'FIELD', name: 'body', content: { type: 'SYMBOL', name: '_b' } };
+		const rule = { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_a' }, { type: 'SEQ', members: [held, { type: 'STRING', value: ';' }] }] } as unknown as RuntimeRule;
+		expect(transform(rule, { '1/0/0': arm.default })).toMatchObject({ members: [{ name: '_a' }, { members: [{ content: { name: '_b', annotations: { default: true } } }, { value: ';' }] }] });
+	});
+
+	it('rejects a kind inside an optional part, which is no arm among others', () => {
+		const rule = { type: 'CHOICE', members: [{ type: 'SEQ', members: [{ type: 'SYMBOL', name: '_a' }] }, { type: 'BLANK' }] } as unknown as RuntimeRule;
+		expect(() => transform(rule, { '0/0': arm.default })).toThrow(/arm\.default: path '0\/0' is not a choice arm/);
+	});
 });

@@ -160,7 +160,7 @@ function _resolve_list_element(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged5(v, where);
+				const tagged = _tagged5(v);
 				if (tagged !== undefined) return F.placeListElement(tagged);
 			}
 			break;
@@ -348,7 +348,7 @@ function _resolve7(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged12(v, where);
+				const tagged = _tagged12(v);
 				if (tagged !== undefined) return F.place7(tagged);
 			}
 			break;
@@ -498,8 +498,6 @@ function _tagged4(
 	switch (v.$type) {
 		case TSKindId.Identifier:
 			return F.buildIdentifier(_text(v, where) as never);
-		case TSKindId.ImmediateIdentifier:
-			return F.buildImmediateIdentifier(_text(v, where) as never);
 		case TSKindId.Capture:
 			return coerceToCapture(v as never);
 		case TSKindId.String:
@@ -509,16 +507,8 @@ function _tagged4(
 	}
 }
 
-function _tagged5(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
+function _tagged5(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
-		case TSKindId.ImmediateIdentifier:
-			return F.buildImmediateIdentifier(_text(v, where) as never);
 		case TSKindId.Capture:
 			return coerceToCapture(v as never);
 		case TSKindId.ListElementQuantifier:
@@ -602,16 +592,8 @@ function _tagged11(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged12(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
+function _tagged12(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
 		case TSKindId.NegatedField:
 			return coerceToNegatedField(v as never);
 		case TSKindId.NamedNodeExpressionArm:

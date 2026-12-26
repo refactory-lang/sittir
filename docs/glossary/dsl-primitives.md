@@ -565,7 +565,9 @@ is a reserved word and therefore illegal as a function name but legal as a
 property. `arm.default` is a value, not a call — it carries no per-site data.
 
 Placed on a choice arm in `edits`, it stamps `annotations.default` on that
-arm, and `resolvePatch` rejects a path whose parent is not a choice. The fact
+arm. The path may also lead into an arm, through its sequence and field, to a
+kind the arm holds: C#'s method body is `=> x` and a `;`, and `'1/0/0'` marks the
+`=> x`. A path that ends in no arm among others is rejected. The fact
 then rides the slot's value bag beside `variant`/`variantOf`, which is what
 carries it through an ALIAS collapse; the from emitter reads it as the
 tie-break when several arms admit the same bare value.

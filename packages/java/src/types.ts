@@ -4765,13 +4765,10 @@ export interface ModuleBody {
 		readonly _module_directives: 'moduleDirectives';
 	};
 	readonly __bareNodes__?: {
-		readonly module_directives: _N0;
+		readonly module_directives: never;
 	};
 	readonly __slotHints__?: {
 		readonly moduleDirectives: SlotHint<T.ModuleDirective[], false, true>;
-		readonly $placed: {
-			readonly moduleDirectives: PlacedHint<T.ModuleBody.LooseConfig['moduleDirectives'], never, never>;
-		};
 	};
 	readonly moduleDirectives: () => readonly ModuleDirective[];
 }
@@ -10439,13 +10436,11 @@ type _N25 =
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix;
 type _N26 =
-	| TSKindId.Identifier
 	| TSKindId.RequiresModuleDirective
 	| TSKindId.ExportsModuleDirective
 	| TSKindId.OpensModuleDirective
 	| TSKindId.UsesModuleDirective
-	| TSKindId.ProvidesModuleDirective
-	| TSKindId.ScopedIdentifier;
+	| TSKindId.ProvidesModuleDirective;
 type _N27 =
 	| TSKindId.Identifier
 	| TSKindId.ByteKeyword

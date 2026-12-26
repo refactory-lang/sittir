@@ -111,17 +111,14 @@ import {
 	place37,
 	place38,
 	place44,
-	place45,
 	placeSimpleStatement,
-	place47,
-	place48,
+	place46,
 	placeTypeParam,
+	place51,
 	place53,
-	place54,
-	place56,
-	place61,
-	place62,
-	place64
+	place58,
+	place59,
+	place61
 } from './objects.js';
 
 import {
@@ -446,7 +443,7 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 									items: 'names',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildNames as unknown as (...items: never[]) => never)(...placeEach(items, place61))
+										(buildNames as unknown as (...items: never[]) => never)(...placeEach(items, place58))
 								},
 								(value: Admit<NonNullable<T.Names>>) => _buildImportStatement$patch(node, value)
 							)
@@ -455,7 +452,7 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildNames as unknown as (...items: never[]) => never)(...(placeEach(v, place61) as never[])))(args)
+						(buildNames as unknown as (...items: never[]) => never)(...(placeEach(v, place58) as never[])))(args)
 				],
 				[TSKindId.Names],
 				[TSKindId.Names]
@@ -1046,8 +1043,25 @@ function withPrintStatement(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.PrintStatementChevron | T.PrintStatementPlain>) =>
-				rebuilt(node, handle, () => buildPrintStatement$patch(node, place7(value)))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'content',
+							kind: TSKindId.PrintStatementPlain as const,
+							items: 'arguments',
+							optional: false,
+							make: buildPrintStatementPlain,
+							arrays: true,
+							inner: TSKindId.PrintArguments,
+							alone: [TSKindId.PrintArguments]
+						},
+						(value: Admit<T.PrintStatementChevron | T.PrintStatementPlain>) =>
+							buildPrintStatement$patch(node, place7(value))
+					)
+				)
 			);
 	}
 	throw new Error(`print_statement has no $with.${setter}`);
@@ -1743,8 +1757,33 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 				)
 			);
 		case 'alternative':
-			return applySetter(args, (value?: Admit<T.ElifClause | T.ElseClause>) =>
-				rebuilt(node, handle, () => buildIfStatement$set(node, 'alternative', { alternative: place9(value) }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'alternative',
+							kind: TSKindId.ElseClause as const,
+							items: 'body',
+							optional: true,
+							make: (...items: never[]) =>
+								buildElseClause(
+									(
+										((...items: never[]) =>
+											(buildSuiteBlock as unknown as (...items: never[]) => never)(
+												...placeEach(items, placeStatement)
+											)) as unknown as (...items: never[]) => never
+									)(...items)
+								),
+							arrays: true,
+							inner: TSKindId.Block,
+							alone: [TSKindId.Block]
+						},
+						(value?: Admit<T.ElifClause | T.ElseClause>) =>
+							buildIfStatement$set(node, 'alternative', { alternative: place9(value) })
+					)
+				)
 			);
 	}
 	throw new Error(`if_statement has no $with.${setter}`);
@@ -1892,8 +1931,33 @@ function withElifClause(node: object, setter: string, args: readonly unknown[]):
 				)
 			);
 		case 'alternative':
-			return applySetter(args, (value?: Admit<T.ElifClause | T.ElseClause>) =>
-				rebuilt(node, handle, () => buildElifClause$set(node, 'alternative', { alternative: place9(value) }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'alternative',
+							kind: TSKindId.ElseClause as const,
+							items: 'body',
+							optional: true,
+							make: (...items: never[]) =>
+								buildElseClause(
+									(
+										((...items: never[]) =>
+											(buildSuiteBlock as unknown as (...items: never[]) => never)(
+												...placeEach(items, placeStatement)
+											)) as unknown as (...items: never[]) => never
+									)(...items)
+								),
+							arrays: true,
+							inner: TSKindId.Block,
+							alone: [TSKindId.Block]
+						},
+						(value?: Admit<T.ElifClause | T.ElseClause>) =>
+							buildElifClause$set(node, 'alternative', { alternative: place9(value) })
+					)
+				)
 			);
 	}
 	throw new Error(`elif_clause has no $with.${setter}`);
@@ -3116,7 +3180,7 @@ function withExceptClause(node: object, setter: string, args: readonly unknown[]
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) =>
-						wrapHoisted(v, (v: never) => buildExceptClauseException(place54(v)), TSKindId.ExceptClauseException)
+						wrapHoisted(v, (v: never) => buildExceptClauseException(place51(v)), TSKindId.ExceptClauseException)
 					),
 				[TSKindId.ExceptClauseException],
 				[]
@@ -4851,7 +4915,7 @@ function withClassDefinition(node: object, setter: string, args: readonly unknow
 							optional: false,
 							make: (...items: never[]) =>
 								(buildSuiteBlockClassDeclaration as unknown as (...items: never[]) => never)(
-									...placeEach(items, place62)
+									...placeEach(items, place59)
 								),
 							arrays: true,
 							inner: TSKindId.BlockClassDeclaration,
@@ -6191,8 +6255,7 @@ function withDictPattern(node: object, setter: string, args: readonly unknown[])
 									kind: TSKindId.DictPatternElements as const,
 									items: 'items',
 									optional: true,
-									make: (...items: never[]) =>
-										(buildDictPatternElements as unknown as (...items: never[]) => never)(...placeEach(items, place48))
+									make: buildDictPatternElements
 								},
 								(value?: Admit<NonNullable<T.DictPatternElements>>) => _buildDictPattern$patch(node, value)
 							)
@@ -6203,9 +6266,7 @@ function withDictPattern(node: object, setter: string, args: readonly unknown[])
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildDictPatternElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place48) as never[])
-								))(args)
+							: (buildDictPatternElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				[TSKindId.DictPatternElements],
 				[TSKindId.DictPatternElements]
@@ -10011,8 +10072,7 @@ function withDictionary(node: object, setter: string, args: readonly unknown[]):
 									kind: TSKindId.DictionaryElements as const,
 									items: 'items',
 									optional: true,
-									make: (...items: never[]) =>
-										(buildDictionaryElements as unknown as (...items: never[]) => never)(...placeEach(items, place44))
+									make: buildDictionaryElements
 								},
 								(value?: Admit<NonNullable<T.DictionaryElements>>) => _buildDictionary$patch(node, value)
 							)
@@ -10023,9 +10083,7 @@ function withDictionary(node: object, setter: string, args: readonly unknown[]):
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildDictionaryElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place44) as never[])
-								))(args)
+							: (buildDictionaryElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				[TSKindId.DictionaryElements],
 				[TSKindId.DictionaryElements]
@@ -10230,8 +10288,7 @@ function withListComprehension(node: object, setter: string, args: readonly unkn
 									kind: TSKindId.ComprehensionClauses as const,
 									items: 'contents',
 									optional: false,
-									make: (...items: never[]) =>
-										(buildComprehensionClauses as unknown as (...items: never[]) => never)(...placeEach(items, place53))
+									make: buildComprehensionClauses
 								},
 								(value: Admit<NonNullable<T.ListComprehension.Config>['clauses']>) =>
 									buildListComprehension$set(node, 'clauses', { clauses: value })
@@ -10241,9 +10298,7 @@ function withListComprehension(node: object, setter: string, args: readonly unkn
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildComprehensionClauses as unknown as (...items: never[]) => never)(
-							...(placeEach(v, place53) as never[])
-						))(args)
+						(buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				[TSKindId.ComprehensionClauses],
 				[TSKindId.ComprehensionClauses]
@@ -10358,7 +10413,7 @@ function withDictionaryComprehension(node: object, setter: string, args: readonl
 	switch (setter) {
 		case 'body':
 			return applySetter(args, (value: Admit<T.Pair | T.DictionarySplat>) =>
-				rebuilt(node, handle, () => buildDictionaryComprehension$set(node, 'body', { body: place44(value) }))
+				rebuilt(node, handle, () => buildDictionaryComprehension$set(node, 'body', { body: value }))
 			);
 		case 'clauses':
 			return hoistedWith(
@@ -10382,8 +10437,7 @@ function withDictionaryComprehension(node: object, setter: string, args: readonl
 									kind: TSKindId.ComprehensionClauses as const,
 									items: 'contents',
 									optional: false,
-									make: (...items: never[]) =>
-										(buildComprehensionClauses as unknown as (...items: never[]) => never)(...placeEach(items, place53))
+									make: buildComprehensionClauses
 								},
 								(value: Admit<NonNullable<T.DictionaryComprehension.Config>['clauses']>) =>
 									buildDictionaryComprehension$set(node, 'clauses', { clauses: value })
@@ -10393,9 +10447,7 @@ function withDictionaryComprehension(node: object, setter: string, args: readonl
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildComprehensionClauses as unknown as (...items: never[]) => never)(
-							...(placeEach(v, place53) as never[])
-						))(args)
+						(buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				[TSKindId.ComprehensionClauses],
 				[TSKindId.ComprehensionClauses]
@@ -10524,8 +10576,7 @@ function withSetComprehension(node: object, setter: string, args: readonly unkno
 									kind: TSKindId.ComprehensionClauses as const,
 									items: 'contents',
 									optional: false,
-									make: (...items: never[]) =>
-										(buildComprehensionClauses as unknown as (...items: never[]) => never)(...placeEach(items, place53))
+									make: buildComprehensionClauses
 								},
 								(value: Admit<NonNullable<T.SetComprehension.Config>['clauses']>) =>
 									buildSetComprehension$set(node, 'clauses', { clauses: value })
@@ -10535,9 +10586,7 @@ function withSetComprehension(node: object, setter: string, args: readonly unkno
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildComprehensionClauses as unknown as (...items: never[]) => never)(
-							...(placeEach(v, place53) as never[])
-						))(args)
+						(buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				[TSKindId.ComprehensionClauses],
 				[TSKindId.ComprehensionClauses]
@@ -10669,8 +10718,7 @@ function withGeneratorExpression(node: object, setter: string, args: readonly un
 									kind: TSKindId.ComprehensionClauses as const,
 									items: 'contents',
 									optional: false,
-									make: (...items: never[]) =>
-										(buildComprehensionClauses as unknown as (...items: never[]) => never)(...placeEach(items, place53))
+									make: buildComprehensionClauses
 								},
 								(value: Admit<NonNullable<T.GeneratorExpression.Config>['clauses']>) =>
 									buildGeneratorExpression$set(node, 'clauses', { clauses: value })
@@ -10680,9 +10728,7 @@ function withGeneratorExpression(node: object, setter: string, args: readonly un
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildComprehensionClauses as unknown as (...items: never[]) => never)(
-							...(placeEach(v, place53) as never[])
-						))(args)
+						(buildComprehensionClauses as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				[TSKindId.ComprehensionClauses],
 				[TSKindId.ComprehensionClauses]
@@ -11690,7 +11736,7 @@ function withInterpolation(node: object, setter: string, args: readonly unknown[
 							alone: [TSKindId.FormatSpecifier]
 						},
 						(value?: Admit<T.FormatSpecifier>) =>
-							buildInterpolation$set(node, 'formatSpec', { formatSpec: place45(value) })
+							buildInterpolation$set(node, 'formatSpec', { formatSpec: place44(value) })
 					)
 				)
 			);
@@ -12799,11 +12845,11 @@ function withListPatternCasePatterns(node: object, setter: string, args: readonl
 								_buildListPatternCasePatterns$set(
 									node,
 									'items',
-									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place47)
+									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place46)
 								),
 								vs[0] as object
 							)
-						: _buildListPatternCasePatterns$set(node, 'items', placeEach(restItems(vs), place47))
+						: _buildListPatternCasePatterns$set(node, 'items', placeEach(restItems(vs), place46))
 				)
 			);
 		case 'delimiter':
@@ -12985,14 +13031,10 @@ function withDictPatternElements(node: object, setter: string, args: readonly un
 						!('$type' in (vs[0] as object)) &&
 						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 							? withOptions(
-									_buildDictPatternElements$set(
-										node,
-										'items',
-										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place48)
-									),
+									_buildDictPatternElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 									vs[0] as object
 								)
-							: _buildDictPatternElements$set(node, 'items', placeEach(restItems(vs), place48))
+							: _buildDictPatternElements$set(node, 'items', restItems(vs))
 					)
 			);
 		case 'delimiter':
@@ -13291,14 +13333,10 @@ function withDictionaryElements(node: object, setter: string, args: readonly unk
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
-								_buildDictionaryElements$set(
-									node,
-									'items',
-									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place44)
-								),
+								_buildDictionaryElements$set(node, 'items', restItems(vs.slice(1)) as unknown as typeof vs),
 								vs[0] as object
 							)
-						: _buildDictionaryElements$set(node, 'items', placeEach(restItems(vs), place44))
+						: _buildDictionaryElements$set(node, 'items', restItems(vs))
 				)
 			);
 		case 'delimiter':
@@ -13975,7 +14013,7 @@ function withCaseTuplePatternElements(node: object, setter: string, args: readon
 						? withOptions(
 								_buildCaseTuplePatternElements$patch(
 									node,
-									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place47),
+									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place46),
 									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
 										? { ...options, delimiter: undefined }
 										: options
@@ -13984,7 +14022,7 @@ function withCaseTuplePatternElements(node: object, setter: string, args: readon
 							)
 						: _buildCaseTuplePatternElements$patch(
 								node,
-								placeEach(restItems(vs), place47),
+								placeEach(restItems(vs), place46),
 								restItems(vs).length === 1 && options.delimiter === Delimiter.None
 									? { ...options, delimiter: undefined }
 									: options
@@ -14803,7 +14841,7 @@ function withComprehensionClauses(node: object, setter: string, args: readonly u
 	switch (setter) {
 		case 'contents':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.ForInClause | T.IfClause>>) =>
-				rebuilt(node, handle, () => buildComprehensionClauses$patch(node, ...placeEach(restItems(vs), place53)))
+				rebuilt(node, handle, () => buildComprehensionClauses$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`comprehension_clauses has no $with.${setter}`);
@@ -17854,7 +17892,7 @@ function withExceptClauseException(node: object, setter: string, args: readonly 
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>) =>
-				rebuilt(node, handle, () => buildExceptClauseException$patch(node, place54(value)))
+				rebuilt(node, handle, () => buildExceptClauseException$patch(node, place51(value)))
 			);
 	}
 	throw new Error(`except_clause_exception has no $with.${setter}`);
@@ -18073,7 +18111,7 @@ function withAssignmentUntyped(node: object, setter: string, args: readonly unkn
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.AssignmentUntyped.Config>['value']>) =>
-				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'value', { value: place56(value) }))
+				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'value', { value: place53(value) }))
 			);
 	}
 	throw new Error(`assignment_untyped has no $with.${setter}`);
@@ -19492,7 +19530,7 @@ function withCaseListPattern(node: object, setter: string, args: readonly unknow
 									optional: true,
 									make: (...items: never[]) =>
 										(buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-											...placeEach(items, place47)
+											...placeEach(items, place46)
 										)
 								},
 								(value?: Admit<NonNullable<T.ListPatternCasePatterns>>) => _buildCaseListPattern$patch(node, value)
@@ -19505,7 +19543,7 @@ function withCaseListPattern(node: object, setter: string, args: readonly unknow
 						v.length === 0
 							? undefined
 							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place47) as never[])
+									...(placeEach(v, place46) as never[])
 								))(args)
 				],
 				[TSKindId.ListPatternCasePatterns],
@@ -19623,7 +19661,7 @@ function withCaseTuplePattern(node: object, setter: string, args: readonly unkno
 									optional: true,
 									make: (...items: never[]) =>
 										(buildCaseTuplePatternElements as unknown as (...items: never[]) => never)(
-											...placeEach(items, place47)
+											...placeEach(items, place46)
 										)
 								},
 								(value?: Admit<NonNullable<T.CaseTuplePatternElements>>) => _buildCaseTuplePattern$patch(node, value)
@@ -19636,7 +19674,7 @@ function withCaseTuplePattern(node: object, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: (buildCaseTuplePatternElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place47) as never[])
+									...(placeEach(v, place46) as never[])
 								))(args)
 				],
 				[TSKindId.CaseTuplePatternElements],
@@ -20107,10 +20145,10 @@ function withNames(node: object, setter: string, args: readonly unknown[]): unkn
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
 						? withOptions(
-								_buildNames$set(node, 'names', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61)),
+								_buildNames$set(node, 'names', placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place58)),
 								vs[0] as object
 							)
-						: _buildNames$set(node, 'names', placeEach(restItems(vs), place61))
+						: _buildNames$set(node, 'names', placeEach(restItems(vs), place58))
 				)
 			);
 		case 'delimiter':
@@ -20942,7 +20980,7 @@ function withBlockClassDeclaration(node: object, setter: string, args: readonly 
 						| T.DecoratedDefinitionClassDeclaration
 						| T.MethodDeclaration
 					>[]
-				) => rebuilt(node, handle, () => buildBlockClassDeclaration$patch(node, ...placeEach(restItems(vs), place62)))
+				) => rebuilt(node, handle, () => buildBlockClassDeclaration$patch(node, ...placeEach(restItems(vs), place59)))
 			);
 	}
 	throw new Error(`block_class_declaration has no $with.${setter}`);
@@ -21069,7 +21107,7 @@ function withSuiteBlockClassDeclaration(node: object, setter: string, args: read
 									optional: false,
 									make: (...items: never[]) =>
 										(buildBlockClassDeclaration as unknown as (...items: never[]) => never)(
-											...placeEach(items, place62)
+											...placeEach(items, place59)
 										)
 								},
 								(value: Admit<NonNullable<T.BlockClassDeclaration>>) =>
@@ -21083,7 +21121,7 @@ function withSuiteBlockClassDeclaration(node: object, setter: string, args: read
 						v.length === 0
 							? buildBlockClassDeclaration()
 							: (buildBlockClassDeclaration as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place62) as never[])
+									...(placeEach(v, place59) as never[])
 								))(args)
 				],
 				[TSKindId.BlockClassDeclaration],
@@ -21347,7 +21385,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 						? withOptions(
 								_buildBareTuplePattern$patch(
 									node,
-									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place64),
+									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place61),
 									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None
 										? { ...options, delimiter: undefined }
 										: options
@@ -21356,7 +21394,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 							)
 						: _buildBareTuplePattern$patch(
 								node,
-								placeEach(restItems(vs), place64),
+								placeEach(restItems(vs), place61),
 								restItems(vs).length === 1 && options.delimiter === Delimiter.None
 									? { ...options, delimiter: undefined }
 									: options
@@ -21847,7 +21885,7 @@ function withFormatExpression(node: object, setter: string, args: readonly unkno
 							alone: [TSKindId.FormatSpecifier]
 						},
 						(value?: Admit<T.FormatSpecifier>) =>
-							buildFormatExpression$set(node, 'formatSpec', { formatSpec: place45(value) })
+							buildFormatExpression$set(node, 'formatSpec', { formatSpec: place44(value) })
 					)
 				)
 			);
