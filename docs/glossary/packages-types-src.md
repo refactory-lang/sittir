@@ -2152,6 +2152,12 @@ The input type of the build for path `P` in grammar `G`: its structure (`Structu
 
 A path's input as a structure: the input of what reads as that path (`FormsRead`), without the bare text a path made of text also takes. A build's item types name it where the slot takes no bare text (`ExactSet::structured`): the pieces of a python f-string, where `'a'` could be the string's text or an expression.
 
+### `packages/types/src/vocabulary/input.ts::MemberInput`
+
+What a place takes, from what it reads as: for a structure the read itself, its input (`Inputs`), and the shorter forms the place allows, down to its bare text and its nodes. A list becomes the list of its items' inputs.
+
+The read adds no value, since every read fits its own input, and leaving it out changes no answer in principle. It is named so that a read given back to its place is found in the union as the same type. Otherwise the compiler compares the two structures, level by level. In a program that has compared nothing yet, that can take more type instantiations than one statement may use. And three levels down it stops comparing, answers that the two fit, and keeps that answer for the rest of the program, also where they don't.
+
 ### `packages/types/src/vocabulary/input.ts::AtSlot`
 
 What a map member `F` that is keyed by path and then by slot states for member `M` of the read `R`, or `None` where it states nothing. `Decided`, `Tails`, `Narrowings` and `BareText` are this over their own map members.
