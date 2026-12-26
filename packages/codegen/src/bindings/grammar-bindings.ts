@@ -1,3 +1,4 @@
+import type { MergeEntry } from '../dsl/primitives/merge.ts';
 import { foldDifference, slotKindsInLayout, withSlotNames, type MergeShape } from '../compiler/merge-shape.ts';
 import {
 	childFields,
@@ -26,7 +27,7 @@ import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
 import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';
 import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/annotations.ts';
-import { type BindingFacts, type LiteralText, type SlotFact, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
+import { type BindingFacts, type ClaimFact, type LiteralText, type SlotFact, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
 import { type ModelSlot } from '@sittir/model/node-model-portable';
 import { type GrammarRoutes, type SlotRoute, concreteKinds, formsOf, modelNode, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
 import { boundKindName, camel } from './names.ts';
@@ -38,11 +39,6 @@ import { predictedEntriesOf, renameAwareSymbolSource } from '../dsl/symbol-table
 
 export type GrammarBindingsEdit = { readonly field: string };
 
-export interface GrammarBindingsMerge {
-	readonly name: string;
-	readonly kinds: readonly string[];
-}
-
 export interface GrammarBindingsPatch {
 	readonly path: string;
 	readonly edit: GrammarBindingsEdit;
@@ -51,7 +47,7 @@ export interface GrammarBindingsPatch {
 export interface GrammarBindings {
 	readonly patches: ReadonlyMap<string, readonly (readonly GrammarBindingsPatch[])[]>;
 	readonly renames: Readonly<Record<string, string>>;
-	readonly merges: readonly GrammarBindingsMerge[];
+	readonly merges: readonly MergeEntry[];
 	readonly leads: readonly Lead[];
 	readonly splits: readonly Split[];
 }
@@ -876,7 +872,21 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	});
 	const layerRules = Object.fromEntries(Object.keys(rules).map((name) => [name, input.layerRules[name]]));
 	const patches = grammarBindingsPatches({ ...checks, rules: layerRules }, fieldRenames, fieldWraps);
-	const merges = mergesOf(aliases);
+	const placedClaims = facts.claims.filter((c): c is ClaimFact & { readonly kind: string; readonly place: string } => c.kind !== null && c.place !== undefined);
+	const places = Object.fromEntries(placedClaims.map(({ kind, place }) => [kind, place]));
+	const merges = mergesOf(aliases, places);
+	const placeDiagnostics = placedClaims
+		.filter(({ kind }) => !Object.hasOwn(aliases, kind))
+		.map(({ kind, place, line }): GrammarDiagnostic => ({
+			scope: 'grammar',
+			code: 'place-without-merge',
+			severity: 'fail',
+			grammar: base.name,
+			ownerKind: kind,
+			message: `the claim of ${kind} states the place ${place}, but no other kind is shown under its path; a place tells apart the kinds of one path`,
+			canProceed: false,
+			details: { kind, place, line }
+		}));
 	const { leads, diagnostics: leadDiagnostics } = deriveLeads({ file: input.file, base, facts, naming: input.naming });
 	const collisionDiagnostics = boundNameCollisions(vocabSlots.keys(), input.naming).map(
 		({ name, kind, other }): GrammarDiagnostic => ({
@@ -890,7 +900,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			details: { name, kind, other }
 		})
 	);
-	const diagnostics = [...collisionDiagnostics, ...leadDiagnostics, ...literalDiagnostics];
+	const diagnostics = [...collisionDiagnostics, ...placeDiagnostics, ...leadDiagnostics, ...literalDiagnostics];
 	return {
 		bindings: { patches, renames, merges, leads, splits: layerSplits },
 		diagnostics,
@@ -919,10 +929,13 @@ function shownCopiesByKind(model: SlotModel): ReadonlyMap<string, readonly strin
 	return copies;
 }
 
-function mergesOf(aliases: Readonly<Record<string, string>>): readonly GrammarBindingsMerge[] {
+function mergesOf(aliases: Readonly<Record<string, string>>, places: Readonly<Record<string, string>>): readonly MergeEntry[] {
 	const kindsOf = new Map<string, string[]>();
 	for (const [kind, name] of Object.entries(aliases)) kindsOf.set(name, [...(kindsOf.get(name) ?? []), kind]);
-	return [...kindsOf].map(([name, kinds]) => ({ name, kinds }));
+	return [...kindsOf].map(([name, kinds]) => {
+		const placed = kinds.filter((kind) => Object.hasOwn(places, kind));
+		return { name, kinds, ...(placed.length === 0 ? {} : { places: Object.fromEntries(placed.map((kind) => [kind, places[kind]!])) }) };
+	});
 }
 
 export function grammarBindingsPatches(

@@ -360,7 +360,8 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		rules: normalized.normalizedRules,
 		derive: { kindEntries, simplifiedRules: normalized.rules, displayLexemes: normalized.displayLexemes },
 		folds: new Map([...nodes.keys()].flatMap((kind) => { const fold = foldOf(normalized.normalizedRules[kind]); return fold === undefined ? [] : [[kind, fold] as const]; })),
-		idFolds: normalized.generatedIdTables.folds
+		idFolds: normalized.generatedIdTables.folds,
+		foldPlaces: normalized.foldPlaces
 	});
 	refuseDroppedFoldKinds(nodes, droppedSubtypes);
 	for (const node of nodes.values()) {

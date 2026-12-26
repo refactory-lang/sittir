@@ -423,10 +423,6 @@ Why a grammar's committed grammar bindings cannot be used, or nothing. The gramm
 
 One grammar change at a patch position: a field of the member's name. A reference shown under a bound name is a `merge`, not an edit.
 
-### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsMerge`
-
-A fold the bindings derive: the display `name` and the kinds it covers, the path's first kind first. The printed layer writes it as one `merge` entry at that first kind, in place of an alias at every site a reference sits.
-
 ### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsPatch`
 
 An `GrammarBindingsEdit` at a patch path of its rule, in the patch stage's path syntax.
@@ -578,7 +574,7 @@ Whether every pair of the given kinds agrees in the shape `foldDifference` check
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergesOf`
 
-The merges the bindings propose, from the alias map (kind → shared display name): one `GrammarBindingsMerge` per display name, holding every kind that displays as it, in the alias map's order.
+The merges the bindings propose, from the alias map (kind → shared display name): one `MergeEntry` per display name, holding every kind that displays as it, in the alias map's order, with the place of each kind whose claim states one. The printed layer writes it as one `merge` entry at its first kind, in place of an alias at every site a reference sits.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::relaxedFamilyOf`
 
@@ -2203,6 +2199,14 @@ The fields the kind's form spells as one fixed word, by the kind that spells eac
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::part`
 
 The path whose part the claimed kind's text reads as, from the pattern's `#set! part "<path>"` directive at its top. A part claim names no kind: an outer claim of the same path already names the kind its pattern captures, and the part claim says only how that kind's text reads. So kind renames and merges leave it out.
+
+### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
+
+The place the claimed kind stands in, in one word, from the pattern's `#set! place <word>` directive on a claim at its top. Several kinds of a grammar can be claimed by one path and so show as one kind; where one of them reads narrower than that kind, the place names its type apart: rust's `((scoped_type_identifier) @identifier.scoped (#set! place type))` gives `QualifiedIdentifierInType`. A place on a kind no other kind is merged with is refused (`place-without-merge`).
+
+### `packages/codegen/src/bindings/pinned-reader.ts::placeOf`
+
+The word of a pattern's `#set! place` directive, or undefined without one. It refuses a directive with no word or with more than one, since the word becomes part of a type's name.
 
 ### `packages/codegen/src/bindings/facts.ts::ModelList::singleElementNoTrailingKinds`
 

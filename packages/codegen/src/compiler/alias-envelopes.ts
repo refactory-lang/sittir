@@ -10,6 +10,7 @@ import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { runToFixpoint } from './fixpoint.ts';
+import { pascalCase } from './model/casing.ts';
 import { wideningOf, type KindOf, type NarrowingCtx } from './copy-narrowing.ts';
 import { asSourceHolds, copyDifference, foldDifference, isSlotLayout, layoutOf, slotKindsInLayout, slotText, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isFixedTextLeaf, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isTerminalValue, isUnresolvedRef, nodeOfRef, slotMaximum, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type DeriveCtx, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
@@ -144,13 +145,14 @@ export interface FoldInput extends NodesCtx {
 	readonly derive: DeriveCtx;
 	readonly folds: ReadonlyMap<string, readonly string[]>;
 	readonly idFolds?: ReadonlyMap<number, readonly number[]>;
+	readonly foldPlaces?: ReadonlyMap<string, string>;
 }
 
 export function linkFolds(input: FoldInput): void {
-	const { nodes, folds, idFolds = new Map() } = input;
+	const { nodes, folds, idFolds = new Map(), foldPlaces = new Map() } = input;
 	for (const [kind, fold] of folds) {
 		const node = nodes.get(kind);
-		if (node !== undefined && node.modelType !== 'alias') linkFold(node, fold, nodes, idFolds);
+		if (node !== undefined && node.modelType !== 'alias') linkFold(node, fold, nodes, idFolds, foldPlaces);
 	}
 	linkCopyFolds(input);
 	linkExternalFolds(nodes, idFolds);
@@ -506,7 +508,7 @@ function pointRefAt(ref: NodeBackedRef, node: StorageNode | AssembledNode): void
 	delete ref.storage;
 }
 
-function linkFold(display: StorageNode, fold: readonly string[], nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): void {
+function linkFold(display: StorageNode, fold: readonly string[], nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>, foldPlaces: ReadonlyMap<string, string>): void {
 	const kinds = fold.flatMap((kind) => {
 		const node = nodes.get(kind);
 		return node === undefined || node.modelType === 'alias' ? [] : [node];
@@ -534,6 +536,10 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 	for (const member of kinds) {
 		member.foldedInto = display;
 		member.userFacing = false;
+		const place = foldPlaces.get(member.kind);
+		if (place === undefined) continue;
+		member.foldPlace = place;
+		member.typeName = `${display.typeName}In${pascalCase(place)}`;
 	}
 	const heldOf = (slot: AssembledNonterminal): readonly AssembledNonterminal[] => kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name));
 	display.foldedKinds = kinds;

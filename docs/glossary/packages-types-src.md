@@ -1224,6 +1224,10 @@ A node typed as its whole kind is not one of these. Setting a slot on it gives t
 
 The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts returns the narrowed node.
 
+### `packages/types/src/node-surface.ts::NarrowedReads`
+
+The reads a fold's narrowed kind has of its own: for each slot the narrowing names, the accessor with what the narrowing reads there, resolved against the bound or the parsed kinds. TypeScript writes it out where a declaration file holds the type of such a read, so it is exported.
+
 ### `packages/types/src/node-surface.ts::SetNarrowed`
 
 What a narrowed node's setter returns: the node the kind's own setter returns, narrowed by the value given (`GivenRead`) and by the narrowings of the slots left alone. Setting a slot drops the narrowings of the slots it clears (`ClearedBy`), since those no longer hold what was read from them.

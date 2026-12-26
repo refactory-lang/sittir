@@ -7008,8 +7008,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ReferenceType_guard = _g(TSKindId.ReferenceType);
 	const _kind_AbstractType_guard = _g(TSKindId.AbstractType);
 	const _kind_DynamicType_guard = _g(TSKindId.DynamicType);
-	const _kind_ScopedTypeIdentifierInExpressionPosition_guard = _g(TSKindId.ScopedTypeIdentifierInExpressionPosition);
-	const _kind_ScopedTypeIdentifier_guard = _g(TSKindId.ScopedTypeIdentifier);
+	const _kind_QualifiedIdentifierInStruct_guard = _g(TSKindId.ScopedTypeIdentifierInExpressionPosition);
+	const _kind_QualifiedIdentifierInType_guard = _g(TSKindId.ScopedTypeIdentifier);
 	const _kind_UnaryExpression_guard = _g(TSKindId.UnaryExpression);
 	const _kind_TryExpression_guard = _g(TSKindId.TryExpression);
 	const _kind_BinaryExpression_guard = _g(TSKindId.BinaryExpression);
@@ -7090,9 +7090,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AttributedElement_guard = _g(TSKindId.AttributedElement);
 	const _kind_ArrayExpressionListElements_guard = _g(TSKindId.ArrayExpressionListElements);
 	const _kind_TupleExpressionElements_guard = _g(TSKindId.TupleExpressionElements);
-	const _kind_TokenTreeParen_guard = _g(TSKindId.TokenTreeParen);
-	const _kind_TokenTreeBracket_guard = _g(TSKindId.TokenTreeBracket);
-	const _kind_TokenTreeBrace_guard = _g(TSKindId.TokenTreeBrace);
+	const _kind_ParenTokenTreeMacroInTranscriber_guard = _g(TSKindId.TokenTreeParen);
+	const _kind_BracketTokenTreeMacroInTranscriber_guard = _g(TSKindId.TokenTreeBracket);
+	const _kind_BraceTokenTreeMacroInTranscriber_guard = _g(TSKindId.TokenTreeBrace);
 	const _kind_AttributedFieldDeclaration_guard = _g(TSKindId.AttributedFieldDeclaration);
 	const _kind_AttributedEnumVariant_guard = _g(TSKindId.AttributedEnumVariant);
 	const _kind_AttributedParameter_guard = _g(TSKindId.AttributedParameter);
@@ -7389,8 +7389,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		abstractType: _kind_AbstractType_guard,
 		dynamicType: _kind_DynamicType_guard,
 		macroInvocation: _kind_MacroInvocation_guard,
-		scopedTypeIdentifierInExpressionPosition: _kind_ScopedTypeIdentifierInExpressionPosition_guard,
-		scopedTypeIdentifier: _kind_ScopedTypeIdentifier_guard,
+		scopedTypeIdentifierInExpressionPosition: _kind_QualifiedIdentifierInStruct_guard,
+		scopedTypeIdentifier: _kind_QualifiedIdentifierInType_guard,
 		unaryExpression: _kind_UnaryExpression_guard,
 		tryExpression: _kind_TryExpression_guard,
 		binaryExpression: _kind_BinaryExpression_guard,
@@ -7517,9 +7517,9 @@ export function guardsWith(test: KindTest): IsGuards {
 		lineCommentDocInner: _kind_LineCommentDocInner_guard,
 		blockCommentDocOuter: _kind_BlockCommentDocOuter_guard,
 		blockCommentDocInner: _kind_BlockCommentDocInner_guard,
-		tokenTreeParen: _kind_TokenTreeParen_guard,
-		tokenTreeBracket: _kind_TokenTreeBracket_guard,
-		tokenTreeBrace: _kind_TokenTreeBrace_guard,
+		tokenTreeParen: _kind_ParenTokenTreeMacroInTranscriber_guard,
+		tokenTreeBracket: _kind_BracketTokenTreeMacroInTranscriber_guard,
+		tokenTreeBrace: _kind_BraceTokenTreeMacroInTranscriber_guard,
 		delimTokenTreeParen: _kind_DelimTokenTreeParen_guard,
 		delimTokenTreeBracket: _kind_DelimTokenTreeBracket_guard,
 		delimTokenTreeBrace: _kind_DelimTokenTreeBrace_guard,

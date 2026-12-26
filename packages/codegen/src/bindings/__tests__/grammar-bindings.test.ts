@@ -338,6 +338,19 @@ describe('deriveGrammarBindings', () => {
 			expect([...bindings.patches.values()].flat(2).filter((patch) => 'alias' in patch.edit)).toEqual([]);
 		});
 
+		it('gives the merge the place each claim states, and refuses a place on a kind no merge holds', () => {
+			const placed = (path: string): BindingFacts => ({ ...FACTS, claims: [claim('expression.call', 'call', { place: 'value' }), claim(path, 'let_item', { place: 'statement' })], slots: [] });
+			const merged = derive(placed('expression.call'), routed([], []));
+			expect(merged.bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'], places: { call: 'value', let_item: 'statement' } }]);
+			expect(merged.diagnostics).toEqual([]);
+			const apart = derive(placed('expression.let'), routed([], []));
+			expect(apart.bindings.merges).toEqual([]);
+			expect(apart.diagnostics.map(({ code, ownerKind, canProceed }) => [code, ownerKind, canProceed])).toEqual([
+				['place-without-merge', 'call', false],
+				['place-without-merge', 'let_item', false]
+			]);
+		});
+
 		it('keeps both kinds under their own grammar names, neither renamed nor merged, when their slots differ only in requiredness or arity', () => {
 			const slot = (required: boolean, multiple: boolean): ModelSlot => ({ name: 'x', propertyName: 'x', required, multiple, storage: 'verbatim', kinds: [], terminals: [] });
 			for (const [first, second] of [

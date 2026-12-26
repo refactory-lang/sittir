@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '9dfbe948a359fa8bca6a8fdf3a32f64b30ebe77da997ebcabbc765ba506048f2';
+export const hash = 'b1e971d60178b6a2a6f4ae27a9017fef9d5d7f6a8ed47219642a4e67cfcb367d';
 
 export const renames = {
 	module: 'file',
@@ -130,7 +130,11 @@ export default grammar(
 			default_parameter: { '2': field('default') },
 			dictionary_splat_pattern: [
 				{ '1': field('pattern') },
-				{ '.': merge('map_spread_pattern', ['dictionary_splat_pattern', 'splat_pattern_dictionary']) }
+				{
+					'.': merge('map_spread_pattern', ['dictionary_splat_pattern', 'splat_pattern_dictionary'], {
+						splat_pattern_dictionary: 'case'
+					})
+				}
 			],
 			expression_list: { '0': field('elements'), '1/1/0/0/1': field('elements') },
 			expression_statement_tuple: { '0': field('elements'), '1/0/1': field('elements') },
@@ -145,14 +149,24 @@ export default grammar(
 			list_pattern: { '1/0': field('elements') },
 			list_splat_pattern: [
 				{ '1': field('pattern') },
-				{ '.': merge('spread_pattern', ['list_splat_pattern', 'splat_pattern_list']) }
+				{
+					'.': merge('spread_pattern', ['list_splat_pattern', 'splat_pattern_list'], {
+						list_splat_pattern: 'target',
+						splat_pattern_list: 'case'
+					})
+				}
 			],
 			member_type: { '0': field('qualifier') },
 			named_expression: { '0': field('left'), '2': field('right') },
 			parenthesized_list_splat: { '1': field('expression') },
 			pattern_list: [
 				{ '0': field('elements'), '1/1/0/0/1': field('elements') },
-				{ '.': merge('bare_tuple_pattern', ['pattern_list', 'case_pattern_list']) }
+				{
+					'.': merge('bare_tuple_pattern', ['pattern_list', 'case_pattern_list'], {
+						pattern_list: 'target',
+						case_pattern_list: 'case'
+					})
+				}
 			],
 			print_statement_chevron: { '2/0': field('arguments') },
 			print_statement_plain: { '1': field('arguments') },
@@ -166,7 +180,9 @@ export default grammar(
 			union_pattern: { '0': field('patterns'), '1/0/1': field('patterns') },
 			union_type: { '0': field('types'), '1/0/1': field('types') },
 			with_statement: { '2': field('resources') },
-			lambda_within_for_in_clause: { '.': merge('lambda_expression', ['lambda_within_for_in_clause', 'lambda']) }
+			lambda_within_for_in_clause: {
+				'.': merge('lambda_expression', ['lambda_within_for_in_clause', 'lambda'], { lambda: 'expression' })
+			}
 		}
 	})
 );

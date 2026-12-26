@@ -1164,7 +1164,7 @@ describe.each(STORAGES)('a word a build reads before it places it, in %s storage
 
 	it('names the slot a reserved lambda body is stated in', async () => {
 		using engine = await engineOf('python');
-		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("Lambda.body: 'class' is a reserved word");
+		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("LambdaExpressionInExpression.body: 'class' is a reserved word");
 	});
 });
 

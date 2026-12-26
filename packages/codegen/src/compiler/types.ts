@@ -245,6 +245,7 @@ export interface LinkedGrammar {
 	readonly references: SymbolRef[];
 	readonly displayUnions?: DisplayUnions;
 	readonly folds?: ReadonlyMap<string, readonly string[]>;
+	readonly foldPlaces?: ReadonlyMap<string, string>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
@@ -277,6 +278,7 @@ export interface NormalizedGrammar {
 	readonly lineEndings?: LineEndings;
 	readonly displayUnions?: DisplayUnions;
 	readonly folds?: ReadonlyMap<string, readonly string[]>;
+	readonly foldPlaces?: ReadonlyMap<string, string>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly parentAliasedKinds?: ReadonlySet<string>;
@@ -295,6 +297,7 @@ export interface SimplifiedGrammar {
 	readonly aliasStorages: ReadonlyMap<string, AliasStorage>;
 	readonly displayUnions?: DisplayUnions;
 	readonly folds?: ReadonlyMap<string, readonly string[]>;
+	readonly foldPlaces?: ReadonlyMap<string, string>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly parentAliasedKinds?: ReadonlySet<string>;
