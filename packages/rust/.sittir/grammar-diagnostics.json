@@ -1350,37 +1350,5 @@
     "canProceed": true,
     "slotName": "type",
     "message": "pattern.expression.call.construct.type: each of its kinds holds identifier.qualified under a different narrowing, so it takes only what every one admits: ScopedIdentifier & ScopedTypeIdentifierInExpressionPosition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 284's seats don't place, though another arm of element.struct.field does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 284's seats don't place, though another arm of element.struct.field does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 284's seats don't place, though another arm of element.struct.field does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 284's seats don't place, though another arm of element.struct.field does"
   }
 ]

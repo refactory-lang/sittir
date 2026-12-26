@@ -2518,7 +2518,7 @@ The host language's top-level namespaces, `declaration`, `expression` and `state
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitCode`
 
-The portable module emitter's diagnostic codes: a path in a slot's type with no arm that fits the slot's seats in any arm of the slot's owner (`portable-emit-unplaced-path`); a path the slot's type admits that one arm's seats don't place, though another arm of the owner does (`portable-emit-unplaced-arm`); a path the emitter can't compile whole, which the module leaves out (`portable-emit-unfit-slot`); a construct the pinned builders can't express (`emit-pinned-gap`); a generated module that fails its type-check (`portable-emit-type`); and a slot's tail that is the full name of another path (`portable-emit-tail-is-path`).
+The portable module emitter's diagnostic codes: a path in a slot's type with no arm that fits the slot's seats in any arm of the slot's owner (`portable-emit-unplaced-path`); a path the slot's type admits that one arm's seats don't place, though another arm of the owner that the same members could pick does (`portable-emit-unplaced-arm`; an arm picked only where a member is absent that the other requires is never picked in its place); a path the emitter can't compile whole, which the module leaves out (`portable-emit-unfit-slot`); a construct the pinned builders can't express (`emit-pinned-gap`); a generated module that fails its type-check (`portable-emit-type`); and a slot's tail that is the full name of another path (`portable-emit-tail-is-path`).
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitDiagnostic`
 

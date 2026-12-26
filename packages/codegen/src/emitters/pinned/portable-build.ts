@@ -1057,14 +1057,18 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [...statements, refused()];
 	};
 
+	const presenceOf = (arm: PortableBuildArm): readonly Presence[] => arm.when.filter((test): test is Presence => 'absent' in test);
+	const excludes = (path: string, arm: PortableBuildArm, other: PortableBuildArm): boolean =>
+		presenceOf(arm).some(({ absent }) => presenceOf(other).some((test) => neededOf(path, test).some((name) => absent.includes(name))));
+
 	const caseOf = (owner: string, holder: PortableBuildArm, path: string, slot: PortableSlotRoute, skip: number, value: Primary, every: readonly PortableSeat[], shown: Expression = value): Statement[] => {
 		if (fittingOf(path, slot.seats).length === 0) {
 			if (fittingOf(path, every).length === 0) {
-				const others = (rowOf(owner)?.arms ?? []).flatMap((arm) => seatsNamed(arm, slot.name));
+				const placing = (rowOf(owner)?.arms ?? []).filter((arm) => fittingOf(path, seatsNamed(arm, slot.name)).length > 0);
 				const kinds = (rowOf(path)?.arms ?? []).map((arm) => arm.kind);
 				const picked = holder.when.some((test) => 'kinds' in test && test.slot === slot.name && !kinds.some((kind) => test.kinds.includes(kind)));
-				if (fittingOf(path, others).length === 0) found.push([{ code: 'portable-emit-unplaced-path', path: owner, slot: slot.name, message: `${path} has no arm that fits ${slot.name}'s seats` }, scope]);
-				else if (!picked)
+				if (placing.length === 0) found.push([{ code: 'portable-emit-unplaced-path', path: owner, slot: slot.name, message: `${path} has no arm that fits ${slot.name}'s seats` }, scope]);
+				else if (!picked && placing.some((arm) => !excludes(owner, holder, arm) && !excludes(owner, arm, holder)))
 					found.push([
 						{ code: 'portable-emit-unplaced-arm', path: owner, slot: slot.name, message: `${path} is a path the slot's type admits that arm ${holder.kind}'s seats don't place, though another arm of ${owner} does` },
 						scope
