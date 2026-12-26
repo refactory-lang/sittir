@@ -154,6 +154,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly mappedTypeReadonlyToken: Builders['buildMappedTypeReadonlyToken'];
 	readonly mappedTypeQuestionToken: Builders['buildMappedTypeQuestionToken'];
 	readonly mappedType: Builders['buildMappedType'];
+	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
+	readonly constructorSignature: Builders['buildConstructorSignature'];
 	readonly forBinding: Builders['buildForBinding'];
 	readonly objectTypeContent: Builders['buildObjectTypeContent'];
 	readonly numberHex: Builders['buildNumberHex'];
@@ -206,7 +208,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly publicFieldDefinitionAccessorDefinite: Builders['buildPublicFieldDefinitionAccessorDefinite'];
 	readonly objectProperties: Builders['buildObjectProperties'];
 	readonly objectPatternProperties: Builders['buildObjectPatternProperties'];
-	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'];
 	readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
@@ -1219,6 +1220,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		method: classBodyMemberMethod,
 		methodSig: classBodyMemberMethodSig,
 		staticBlock: $at('buildClassStaticBlock'),
+		constructor: $at('buildConstructorDeclaration'),
+		constructorSignature: $at('buildConstructorSignature'),
 		declaration: $at('buildClassBodyMemberDeclaration'),
 		empty: F.buildEmptyMember
 	} as const);
@@ -1632,6 +1635,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		mappedTypeReadonlyToken: $at('buildMappedTypeReadonlyToken'),
 		mappedTypeQuestionToken: $at('buildMappedTypeQuestionToken'),
 		mappedType: $at('buildMappedType'),
+		constructorDeclaration: $at('buildConstructorDeclaration'),
+		constructorSignature: $at('buildConstructorSignature'),
 		forBinding: $at('buildForBinding'),
 		objectTypeContent: $at('buildObjectTypeContent'),
 		numberHex: $at('buildNumberHex'),
@@ -1684,7 +1689,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		publicFieldDefinitionAccessorDefinite: $at('buildPublicFieldDefinitionAccessorDefinite'),
 		objectProperties: $at('buildObjectProperties'),
 		objectPatternProperties: $at('buildObjectPatternProperties'),
-		constructorDeclaration: $at('buildConstructorDeclaration'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		formalParametersElementsReceiver: formalParametersElementsReceiver,
 		qualifiedIdentifier: $at('buildQualifiedIdentifier'),

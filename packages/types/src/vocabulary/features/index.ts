@@ -54,6 +54,7 @@ export type { ConstantParameters } from './constant-parameters/index.ts';
 export type { Constants } from './constants/index.ts';
 export type { ConstrainedTypeParameters } from './parametric-polymorphism/bounded-quantification/constrained-type-parameters/index.ts';
 export type { ConstructorNames } from './constructor-names/index.ts';
+export type { ConstructorSignatures } from './methods/classes/constructor-signatures/index.ts';
 export type { Coroutines } from './coroutines/index.ts';
 export type { CountedLoopLists } from './counted-loops/counted-loop-lists/index.ts';
 export type { CountedLoops } from './counted-loops/index.ts';

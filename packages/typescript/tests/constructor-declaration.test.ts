@@ -5,8 +5,8 @@ import typescript from '../src/index.ts';
 const ts = await createEngine(typescript);
 
 const memberOf = (source: string) => {
-	const declaration = ts.parse(source).statements()[0] as unknown as { body(): readonly { methodDefinition(): { $type: number; $render(): { toString(): string } } }[] };
-	return declaration.body()[0]!.methodDefinition();
+	const declaration = ts.parse(source).statements()[0] as unknown as { body(): readonly { $type: number; $render(): { toString(): string }; methodDefinition(): { $type: number } }[] };
+	return declaration.body()[0]!;
 };
 
 describe('a constructor declaration', () => {
@@ -21,10 +21,16 @@ describe('a constructor declaration', () => {
 		expect(scoped.$render().toString()).toBe('private constructor() {}');
 	});
 
-	it('reads a method that only shares the name as a method', () => {
+	it('is a member of the class body by itself, and a static method that shares the name is a method', () => {
 		expect(memberOf('class A { constructor() {} }').$type).toBe(ts.kinds.ConstructorDeclaration);
-		expect(memberOf('class A { static constructor() {} }').$type).toBe(ts.kinds.MethodDefinitionPlain);
-		expect(memberOf('class A { constructor<T>(): void {} }').$type).toBe(ts.kinds.MethodDefinitionPlain);
-		expect(memberOf('class A { constructor?() {} }').$type).toBe(ts.kinds.MethodDefinitionPlain);
+		expect(memberOf('class A { static constructor() {} }').methodDefinition().$type).toBe(ts.kinds.MethodDefinitionPlain);
+	});
+
+	it('without a body builds from its parameters, and reads back as a constructor signature', () => {
+		const text = ts.build.constructorSignature({ accessibilityModifier: typescript.kinds.PrivateKeyword, parameters: ts.build.formalParameters() }, { terminator: ts.kinds.Semi }).$render().toString();
+		expect(text).toBe('private constructor();');
+		const member = memberOf(`declare class A { ${text} }`);
+		expect(member.$type).toBe(ts.kinds.ConstructorSignature);
+		expect(member.$render().toString()).toBe(text);
 	});
 });

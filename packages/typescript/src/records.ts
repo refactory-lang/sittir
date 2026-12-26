@@ -344,6 +344,18 @@ export const records = {
 		terminator: { word: 7 },
 		members: { word: 8 }
 	},
+	ConstructorDeclarationNode: {
+		words: 5,
+		accessibility_modifier: { word: 2 },
+		parameters: { word: 3 },
+		body: { word: 4 }
+	},
+	ConstructorSignatureNode: {
+		words: 5,
+		accessibility_modifier: { word: 2 },
+		parameters: { word: 3 },
+		terminator: { word: 4 }
+	},
 	ForBindingNode: { words: 3, name: { word: 2 } },
 	ObjectTypeContentNode: { words: 3, item: { word: 2, run: true } },
 	CommentLineNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
@@ -579,12 +591,6 @@ export const records = {
 	HtmlCommentNode: { words: 2 },
 	JsxTextNode: { words: 2 },
 	TemplateCharsNode: { words: 2 },
-	ConstructorDeclarationNode: {
-		words: 5,
-		accessibility_modifier: { word: 2 },
-		parameters: { word: 3 },
-		body: { word: 4 }
-	},
 	ReceiverParameterDeclarationNode: {
 		words: 7,
 		attributes: { word: 3, run: true },

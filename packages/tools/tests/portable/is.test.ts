@@ -544,8 +544,8 @@ describe('portable is: typescript', async () => {
 		}
 	});
 
-	it('reads a constructor as the constructor, and a method, field or overload named constructor as what it is', () => {
-		const SOURCE = 'class A {\n  private constructor(a: number) {}\n  static constructor() {}\n}\ndeclare class B {\n  constructor: Function;\n  constructor(a: string);\n}\n';
+	it('reads a constructor with and without a body as the constructor, and a method or field named constructor as what it is', () => {
+		const SOURCE = 'class A {\n  private constructor(a: number) {}\n  static constructor() {}\n}\ndeclare class B {\n  "constructor": Function;\n  constructor(a: string);\n}\n';
 		const declared = find(SOURCE, 'constructor_declaration');
 		expect(at('declaration.member.constructor')(declared)).toBe(true);
 		expect(at('declaration.member.constructor.private')(declared)).toBe(true);
@@ -554,7 +554,10 @@ describe('portable is: typescript', async () => {
 		expect(at('declaration.member.method')(method)).toBe(true);
 		expect(at('declaration.member.constructor')(method)).toBe(false);
 		expect(at('declaration.member.constructor')(find(SOURCE, 'public_field_definition_plain'))).toBe(false);
-		expect(at('declaration.member.constructor')(find(SOURCE, 'method_signature_plain'))).toBe(false);
+		const signature = find(SOURCE, 'constructor_signature');
+		expect(at('declaration.member.constructor.signature')(signature)).toBe(true);
+		expect(at('declaration.member.constructor')(signature)).toBe(true);
+		expect(at('declaration.member.constructor.signature')(declared)).toBe(false);
 	});
 
 	it('reads a catch clause as the one catch kind, with or without its binding', () => {

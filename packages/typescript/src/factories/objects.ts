@@ -1426,6 +1426,8 @@ export function place23<T>(value: T): T {
 		case TSKindId.StatementBlock:
 		case TSKindId.ClassStaticBlock:
 		case TSKindId.IndexSignature:
+		case TSKindId.ConstructorDeclaration:
+		case TSKindId.ConstructorSignature:
 		case TSKindId.EmptyMember:
 		case TSKindId.ClassBodyMemberMethod:
 		case TSKindId.ClassBodyMemberMethodSig:
@@ -1439,7 +1441,6 @@ export function place23<T>(value: T): T {
 		case TSKindId.PublicFieldDefinitionPlain:
 		case TSKindId.PublicFieldDefinitionAccessor:
 		case TSKindId.PublicFieldDefinitionAccessorDefinite:
-		case TSKindId.ConstructorDeclaration:
 			return (recordBuilders<{ readonly buildClassBody: typeof buildClassBody }>()?.buildClassBody ?? buildClassBody)(
 				placeClassBodyMember(value) as never
 			) as T;
@@ -1895,6 +1896,8 @@ export function place33<T>(value: T): T {
 export function placeClassBodyMember<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ClassStaticBlock:
+		case TSKindId.ConstructorDeclaration:
+		case TSKindId.ConstructorSignature:
 		case TSKindId.EmptyMember:
 		case TSKindId.ClassBodyMemberMethod:
 		case TSKindId.ClassBodyMemberMethodSig:
@@ -1903,7 +1906,6 @@ export function placeClassBodyMember<T>(value: T): T {
 		case TSKindId.MethodDefinitionPlain:
 		case TSKindId.MethodDefinitionGetter:
 		case TSKindId.MethodDefinitionSetter:
-		case TSKindId.ConstructorDeclaration:
 			return (
 				recordBuilders<{ readonly buildClassBodyMemberMethod: typeof buildClassBodyMemberMethod }>()
 					?.buildClassBodyMemberMethod ?? buildClassBodyMemberMethod
@@ -21154,6 +21156,299 @@ export function objectMappedType$with$members(this: WithMembers, ...args: unknow
 	return callSetter(this, 'members', args);
 }
 
+export function buildConstructorDeclaration<
+	ParametersSlot extends T.ConstructorDeclaration.Config['parameters'],
+	BodySlot extends T.ConstructorDeclaration.Config['body']
+>(
+	config?: RefusingConfig<Partial<T.ConstructorDeclaration.Config>, { parameters: ParametersSlot; body: BodySlot }>
+): T.ConstructorDeclaration.Bound;
+export function buildConstructorDeclaration(
+	config: Partial<T.ConstructorDeclaration.Config> = {}
+): T.ConstructorDeclaration.Bound {
+	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
+	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
+		config.accessibilityModifier
+	);
+	const _parameters = orDefault<T.FormalParameters.Bound>(
+		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
+		() => buildFormalParameters()
+	);
+	const _body = orDefault(config.body, () => buildStatementBlock());
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'constructor_declaration', {
+			accessibilityModifier: _accessibility_modifier,
+			parameters: _parameters,
+			body: _body
+		});
+	const node = {
+		$type: TSKindId.ConstructorDeclaration as const,
+		_accessibility_modifier,
+		_parameters,
+		_body,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		accessibilityModifier: objectConstructorDeclaration$accessibilityModifier,
+		parameters: objectConstructorDeclaration$parameters,
+		body: objectConstructorDeclaration$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildConstructorDeclaration$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		accessibilityModifier: objectConstructorDeclaration$with$accessibilityModifier,
+		parameters: objectConstructorDeclaration$with$parameters,
+		body: objectConstructorDeclaration$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ConstructorDeclaration.Bound;
+}
+
+function buildConstructorDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ConstructorDeclaration.Config;
+	switch (setter) {
+		case 'accessibilityModifier':
+			return applySetter(args, (value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['accessibilityModifier']>) =>
+				rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, accessibilityModifier: value }))
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				false,
+				{
+					kind: TSKindId.FormalParametersElements as const,
+					items: 'items',
+					optional: false,
+					empty: () => buildFormalParameters(),
+					make: (...items: never[]) =>
+						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place60)),
+					forms: []
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, parameters: value }))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
+										buildConstructorDeclaration({ ...config, parameters: value }))(
+										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, parameters: value }))
+					),
+				undefined,
+				[TSKindId.FormalParameters],
+				[TSKindId.FormalParametersElements]
+			);
+		case 'body':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'body',
+							kind: TSKindId.StatementBlock as const,
+							items: 'statements',
+							nests: true,
+							optional: false,
+							make: (...items: never[]) =>
+								(buildStatementBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
+						},
+						(value: Admit<T.StatementBlock>) => buildConstructorDeclaration({ ...config, body: place12(value) })
+					)
+				)
+			);
+	}
+	throw new Error(`constructor_declaration has no $with.${setter}`);
+}
+export function objectConstructorDeclaration$accessibilityModifier(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return this._accessibility_modifier;
+}
+const objectConstructorDeclaration$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
+export function objectConstructorDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_parameters'), objectConstructorDeclaration$parameters$hops, true);
+}
+export function objectConstructorDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_body');
+}
+export function objectConstructorDeclaration$with$accessibilityModifier(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'accessibilityModifier', args);
+}
+export function objectConstructorDeclaration$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
+}
+export function objectConstructorDeclaration$with$body(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'body', args);
+}
+
+export function buildConstructorSignature<ParametersSlot extends T.ConstructorSignature.Config['parameters']>(
+	config?: RefusingConfig<Partial<T.ConstructorSignature.Config>, { parameters: ParametersSlot }>,
+	options?: T.ConstructorSignature.Options
+): T.ConstructorSignature.Bound;
+export function buildConstructorSignature(
+	config: Partial<T.ConstructorSignature.Config> = {},
+	options?: T.ConstructorSignature.Options
+): T.ConstructorSignature.Bound {
+	currentHandle()?.admit?.(TSKindId.ConstructorSignature, [config]);
+	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorSignature['_accessibility_modifier']>>(
+		config.accessibilityModifier
+	);
+	const _parameters = orDefault<T.FormalParameters.Bound>(
+		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
+		() => buildFormalParameters()
+	);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ConstructorSignature['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const,
+		['\n', TSKindId.FunctionSignatureAutomaticSemicolon] as const
+	]);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'constructor_signature', {
+			accessibilityModifier: _accessibility_modifier,
+			parameters: _parameters,
+			terminator: _terminator
+		});
+	const node = {
+		$type: TSKindId.ConstructorSignature as const,
+		_accessibility_modifier,
+		_parameters,
+		_terminator,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		accessibilityModifier: objectConstructorSignature$accessibilityModifier,
+		parameters: objectConstructorSignature$parameters,
+		terminator: objectConstructorSignature$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[OPTIONS]: options,
+		[WITH]: buildConstructorSignature$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		accessibilityModifier: objectConstructorSignature$with$accessibilityModifier,
+		parameters: objectConstructorSignature$with$parameters,
+		terminator: objectConstructorSignature$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ConstructorSignature.Bound;
+}
+
+function buildConstructorSignature$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ConstructorSignature.Config;
+	const options = node[OPTIONS] as T.ConstructorSignature.Options;
+	switch (setter) {
+		case 'accessibilityModifier':
+			return applySetter(args, (value?: Admit<NonNullable<T.ConstructorSignature.Config>['accessibilityModifier']>) =>
+				rebuilt(node, handle, () => buildConstructorSignature({ ...config, accessibilityModifier: value }, options))
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				false,
+				{
+					kind: TSKindId.FormalParametersElements as const,
+					items: 'items',
+					optional: false,
+					empty: () => buildFormalParameters(),
+					make: (...items: never[]) =>
+						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place60)),
+					forms: []
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (value: Admit<NonNullable<T.ConstructorSignature.Config>['parameters']>) =>
+								rebuilt(node, handle, () => buildConstructorSignature({ ...config, parameters: value }, options))
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((value: Admit<NonNullable<T.ConstructorSignature.Config>['parameters']>) =>
+										buildConstructorSignature({ ...config, parameters: value }, options))(
+										(list === undefined ? undefined : buildFormalParameters(place83(list))) as never
+									)
+								)
+							),
+				(value) =>
+					applySetter([value], (value: Admit<NonNullable<T.ConstructorSignature.Config>['parameters']>) =>
+						rebuilt(node, handle, () => buildConstructorSignature({ ...config, parameters: value }, options))
+					),
+				undefined,
+				[TSKindId.FormalParameters],
+				[TSKindId.FormalParametersElements]
+			);
+		case 'terminator':
+			return applySetter(
+				args,
+				(spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.FunctionSignatureAutomaticSemicolon) =>
+					rebuilt(node, handle, () => buildConstructorSignature(config, { ...options, terminator: spelling }))
+			);
+	}
+	throw new Error(`constructor_signature has no $with.${setter}`);
+}
+export function objectConstructorSignature$accessibilityModifier(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return this._accessibility_modifier;
+}
+const objectConstructorSignature$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
+export function objectConstructorSignature$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_parameters'), objectConstructorSignature$parameters$hops, true);
+}
+export function objectConstructorSignature$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
+}
+export function objectConstructorSignature$with$accessibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'accessibilityModifier', args);
+}
+export function objectConstructorSignature$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
+}
+export function objectConstructorSignature$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
+}
+
 export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ForBinding, 'name'>>
 ): T.ForBinding.Bound;
@@ -22898,7 +23193,7 @@ function buildClassBodyMemberMethod$with(node: Held, setter: string, args: reado
 				[]
 			);
 		case 'methodDefinition':
-			return applySetter(args, (value: Admit<T.MethodDefinition | T.ConstructorDeclaration>) =>
+			return applySetter(args, (value: Admit<T.MethodDefinition>) =>
 				rebuilt(node, handle, () => buildClassBodyMemberMethod({ ...config, methodDefinition: value }, options))
 			);
 		case 'terminator':
@@ -29921,159 +30216,6 @@ export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
-export function buildConstructorDeclaration<
-	ParametersSlot extends T.ConstructorDeclaration.Config['parameters'],
-	BodySlot extends T.ConstructorDeclaration.Config['body']
->(
-	config?: RefusingConfig<Partial<T.ConstructorDeclaration.Config>, { parameters: ParametersSlot; body: BodySlot }>
-): T.ConstructorDeclaration.Bound;
-export function buildConstructorDeclaration(
-	config: Partial<T.ConstructorDeclaration.Config> = {}
-): T.ConstructorDeclaration.Bound {
-	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
-	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
-		config.accessibilityModifier
-	);
-	const _parameters = orDefault<T.FormalParameters.Bound>(
-		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
-		() => buildFormalParameters()
-	);
-	const _body = orDefault(config.body, () => buildStatementBlock());
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'constructor_declaration', {
-			accessibilityModifier: _accessibility_modifier,
-			parameters: _parameters,
-			body: _body
-		});
-	const node = {
-		$type: TSKindId.ConstructorDeclaration as const,
-		_accessibility_modifier,
-		_parameters,
-		_body,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		accessibilityModifier: objectConstructorDeclaration$accessibilityModifier,
-		parameters: objectConstructorDeclaration$parameters,
-		body: objectConstructorDeclaration$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildConstructorDeclaration$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		accessibilityModifier: objectConstructorDeclaration$with$accessibilityModifier,
-		parameters: objectConstructorDeclaration$with$parameters,
-		body: objectConstructorDeclaration$with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ConstructorDeclaration.Bound;
-}
-
-function buildConstructorDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ConstructorDeclaration.Config;
-	switch (setter) {
-		case 'accessibilityModifier':
-			return applySetter(args, (value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['accessibilityModifier']>) =>
-				rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, accessibilityModifier: value }))
-			);
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'elements',
-				false,
-				false,
-				{
-					kind: TSKindId.FormalParametersElements as const,
-					items: 'items',
-					optional: false,
-					empty: () => buildFormalParameters(),
-					make: (...items: never[]) =>
-						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place60)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
-					place: place34
-				},
-				handle,
-				args,
-				(args) =>
-					args.length === 0
-						? applySetter(args, (value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
-								rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, parameters: value }))
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
-										buildConstructorDeclaration({ ...config, parameters: value }))(
-										(list === undefined ? undefined : buildFormalParameters(place34(list))) as never
-									)
-								)
-							),
-				(value) =>
-					applySetter([value], (value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, parameters: value }))
-					),
-				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
-			);
-		case 'body':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'body',
-							kind: TSKindId.StatementBlock as const,
-							items: 'statements',
-							nests: true,
-							optional: false,
-							make: (...items: never[]) =>
-								(buildStatementBlock as unknown as (...items: never[]) => never)(...placeEach(items, placeStatement))
-						},
-						(value: Admit<T.StatementBlock>) => buildConstructorDeclaration({ ...config, body: place12(value) })
-					)
-				)
-			);
-	}
-	throw new Error(`constructor_declaration has no $with.${setter}`);
-}
-export function objectConstructorDeclaration$accessibilityModifier(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return this._accessibility_modifier;
-}
-const objectConstructorDeclaration$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
-export function objectConstructorDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectConstructorDeclaration$parameters$hops, true);
-}
-export function objectConstructorDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_body');
-}
-export function objectConstructorDeclaration$with$accessibilityModifier(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'accessibilityModifier', args);
-}
-export function objectConstructorDeclaration$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
-}
-export function objectConstructorDeclaration$with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-
 export function buildReceiverParameterDeclaration<
 	AttributesSlot extends T.ReceiverParameterDeclaration.Config['attributes'],
 	TypeSlot extends T.ReceiverParameterDeclaration.Config['type'],
@@ -31337,6 +31479,8 @@ export type FluentKindMap = {
 	mapped_type_readonly_token: T.MappedTypeReadonlyToken.Bound;
 	mapped_type_question_token: T.MappedTypeQuestionToken.Bound;
 	mapped_type: T.MappedType.Bound;
+	constructor_declaration: T.ConstructorDeclaration.Bound;
+	constructor_signature: T.ConstructorSignature.Bound;
 	for_binding: T.ForBinding.Bound;
 	object_type_content: T.ObjectTypeContent.Bound;
 	comment_line: T.CommentLine.Bound;
@@ -31428,7 +31572,6 @@ export type FluentKindMap = {
 	_double_blankline: T.DoubleBlankline;
 	_indent: T.Indent;
 	_dedent: T.Dedent;
-	constructor_declaration: T.ConstructorDeclaration.Bound;
 	receiver_parameter_declaration: T.ReceiverParameterDeclaration.Bound;
 	formal_parameters_elements_receiver: T.FormalParametersElementsReceiver.Bound;
 	formal_parameters_elements_receiver_group: T.FormalParametersElementsReceiverGroup.Bound;
@@ -31611,6 +31754,8 @@ export const _factoryMap = {
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,
 	mapped_type: buildMappedType,
+	constructor_declaration: buildConstructorDeclaration,
+	constructor_signature: buildConstructorSignature,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
@@ -31702,7 +31847,6 @@ export const _factoryMap = {
 	_double_blankline: buildDoubleBlankline,
 	_indent: buildIndent,
 	_dedent: buildDedent,
-	constructor_declaration: buildConstructorDeclaration,
 	receiver_parameter_declaration: buildReceiverParameterDeclaration,
 	formal_parameters_elements_receiver: buildFormalParametersElementsReceiver,
 	formal_parameters_elements_receiver_group: buildFormalParametersElementsReceiverGroup,

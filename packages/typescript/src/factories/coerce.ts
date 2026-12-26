@@ -4532,7 +4532,7 @@ function _resolve63(v: unknown, where: string): any {
 	);
 }
 
-function _resolve64(v: unknown, where: string): any {
+function _resolve_method_definition(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4562,7 +4562,7 @@ function _resolve_method_signature(v: unknown, where: string): any {
 	return _refuse(v, where, 'method_signature');
 }
 
-function _resolve65(v: unknown, where: string): any {
+function _resolve64(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place68(v);
 	switch (typeof v) {
@@ -4718,7 +4718,7 @@ function _resolve_primary_expression(v: unknown, where: string): any {
 	return _refuse(v, where, 'primary_expression');
 }
 
-function _resolve66(v: unknown, where: string): any {
+function _resolve65(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4737,7 +4737,7 @@ function _resolve66(v: unknown, where: string): any {
 	return _refuse(v, where, 'unescaped_double_string_fragment, escape_sequence');
 }
 
-function _resolve67(v: unknown, where: string): any {
+function _resolve66(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4756,7 +4756,7 @@ function _resolve67(v: unknown, where: string): any {
 	return _refuse(v, where, 'unescaped_single_string_fragment, escape_sequence');
 }
 
-function _resolve68(v: unknown, where: string): any {
+function _resolve67(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4887,7 +4887,7 @@ function _resolve_import_clause_group(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_clause_group');
 }
 
-function _resolve69(v: unknown, where: string): any {
+function _resolve68(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place74(v);
 	switch (typeof v) {
@@ -4906,7 +4906,7 @@ function _resolve69(v: unknown, where: string): any {
 	);
 }
 
-function _resolve70(v: unknown, where: string): any {
+function _resolve69(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place75(v);
 	switch (typeof v) {
@@ -4995,7 +4995,7 @@ function _resolve_export_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'export_clause');
 }
 
-function _resolve71(v: unknown, where: string): any {
+function _resolve70(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place78(v);
 	switch (typeof v) {
@@ -5080,7 +5080,7 @@ function _resolve_setter_parameter(v: unknown, where: string): any {
 	return _refuse(v, where, 'setter_parameter');
 }
 
-function _resolve72(v: unknown, where: string): any {
+function _resolve71(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place82(v);
 	switch (typeof v) {
@@ -5139,7 +5139,7 @@ function _resolve_setter_parameters(v: unknown, where: string): any {
 	return _refuse(v, where, 'setter_parameters');
 }
 
-function _resolve73(v: unknown, where: string): any {
+function _resolve72(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5157,7 +5157,7 @@ function _resolve73(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "?", "!"');
 }
 
-function _resolve74(v: unknown, where: string): any {
+function _resolve73(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place85(v);
 	switch (typeof v) {
@@ -5192,7 +5192,7 @@ function _resolve74(v: unknown, where: string): any {
 	return _refuse(v, where, 'pair, spread_element, method_definition, identifier');
 }
 
-function _resolve75(v: unknown, where: string): any {
+function _resolve74(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place86(v);
 	switch (typeof v) {
@@ -5308,7 +5308,7 @@ function _resolve_identifier2(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier');
 }
 
-function _resolve76(v: unknown, where: string): any {
+function _resolve75(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place80(v);
 	switch (typeof v) {
@@ -6770,6 +6770,10 @@ function _tagged58(
 			return coerceToClassStaticBlock(v as never);
 		case TSKindId.IndexSignature:
 			return coerceToIndexSignature(v as never);
+		case TSKindId.ConstructorDeclaration:
+			return coerceToConstructorDeclaration(v as never);
+		case TSKindId.ConstructorSignature:
+			return coerceToConstructorSignature(v as never);
 		case TSKindId.EmptyMember:
 			return _constant(v, ';', TSKindId.EmptyMember, where);
 		case TSKindId.ClassBodyMemberMethod:
@@ -8206,8 +8210,6 @@ function _tagged108(v: { readonly $type?: unknown; readonly text?: unknown }): a
 			return coerceToMethodDefinitionGetter(v as never);
 		case TSKindId.MethodDefinitionSetter:
 			return coerceToMethodDefinitionSetter(v as never);
-		case TSKindId.ConstructorDeclaration:
-			return coerceToConstructorDeclaration(v as never);
 	}
 }
 
@@ -12641,6 +12643,88 @@ export function coerceToMappedType(
 	);
 }
 
+export function coerceToConstructorDeclaration<const I extends T.ConstructorDeclaration.Loose | undefined>(
+	input: RefusingInput<I, T.ConstructorDeclaration.Loose>
+): ReturnType<typeof F.buildConstructorDeclaration>;
+
+export function coerceToConstructorDeclaration(input?: undefined): ReturnType<typeof F.buildConstructorDeclaration>;
+
+export function coerceToConstructorDeclaration(
+	input?: T.ConstructorDeclaration.Loose
+): ReturnType<typeof F.buildConstructorDeclaration> {
+	if (!_isLooseConfig<T.ConstructorDeclaration.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ConstructorDeclaration, input);
+		return input as unknown as ReturnType<typeof F.buildConstructorDeclaration>;
+	}
+	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [input], undefined, true);
+	return F.buildConstructorDeclaration({
+		accessibilityModifier: _resolve_accessibility_modifier(
+			input?.accessibilityModifier,
+			'ConstructorDeclaration.accessibilityModifier'
+		),
+		parameters:
+			Array.isArray(input?.parameters) && input?.parameters.length > 0
+				? F.buildFormalParameters(
+						coerceToFormalParametersElements(
+							...(input?.parameters as unknown as Parameters<typeof coerceToFormalParametersElements>)
+						)
+					)
+				: _resolve_formal_parameters1(
+						taggedContent(input?.parameters, 'elements', TSKindId.FormalParameters, TSKindId.FormalParametersElements),
+						'ConstructorDeclaration.parameters'
+					),
+		body: _resolve_statement_block(input?.body, 'ConstructorDeclaration.body') ?? F.buildStatementBlock()
+	});
+}
+
+export function coerceToConstructorSignature<const I extends T.ConstructorSignature.Loose>(
+	...input: [input?: I, options?: T.ConstructorSignature.Options] & RefuseUndeclared<I, T.ConstructorSignature.Loose>
+): ReturnType<typeof F.buildConstructorSignature>;
+
+export function coerceToConstructorSignature(
+	input?: T.ConstructorSignature.Loose,
+	options?: T.ConstructorSignature.Options
+): ReturnType<typeof F.buildConstructorSignature> {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { terminator: _own0 } = _config;
+		if (_own0 !== undefined && options?.terminator !== undefined)
+			throw new TypeError('constructor_signature: terminator given twice, in the options and in the config');
+		if (_own0 !== undefined)
+			options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
+	}
+	if (!_isLooseConfig<T.ConstructorSignature.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ConstructorSignature, input);
+		return input as unknown as ReturnType<typeof F.buildConstructorSignature>;
+	}
+	currentHandle()?.admit?.(TSKindId.ConstructorSignature, [input], undefined, true);
+	return F.buildConstructorSignature(
+		{
+			accessibilityModifier: _resolve_accessibility_modifier(
+				input?.accessibilityModifier,
+				'ConstructorSignature.accessibilityModifier'
+			),
+			parameters:
+				Array.isArray(input?.parameters) && input?.parameters.length > 0
+					? F.buildFormalParameters(
+							coerceToFormalParametersElements(
+								...(input?.parameters as unknown as Parameters<typeof coerceToFormalParametersElements>)
+							)
+						)
+					: _resolve_formal_parameters1(
+							taggedContent(
+								input?.parameters,
+								'elements',
+								TSKindId.FormalParameters,
+								TSKindId.FormalParametersElements
+							),
+							'ConstructorSignature.parameters'
+						)
+		},
+		options
+	);
+}
+
 export function coerceToForBinding<const I extends T.ForBinding.Loose>(
 	input: RefusingInput<I, T.ForBinding.Loose>
 ): ReturnType<typeof F.buildForBinding>;
@@ -13551,7 +13635,7 @@ export function coerceToClassBodyMemberMethod(
 	return F.buildClassBodyMemberMethod(
 		{
 			decorators: _each(input.decorators, _resolve_decorator, 'ClassBodyMemberMethod.decorators'),
-			methodDefinition: _resolve64(input.methodDefinition, 'ClassBodyMemberMethod.methodDefinition')
+			methodDefinition: _resolve_method_definition(input.methodDefinition, 'ClassBodyMemberMethod.methodDefinition')
 		},
 		options
 	);
@@ -13639,7 +13723,7 @@ export function coerceToClassBodyMemberDeclaration(
 	if (currentHandle()?.admit !== undefined && _wraps)
 		currentHandle()?.admit?.(TSKindId.ClassBodyMemberDeclaration, [input], undefined, true);
 	return F.buildClassBodyMemberDeclaration(
-		_resolve65(_wraps ? _content : input, 'ClassBodyMemberDeclaration.member'),
+		_resolve64(_wraps ? _content : input, 'ClassBodyMemberDeclaration.member'),
 		options
 	);
 }
@@ -13922,7 +14006,7 @@ export function coerceToStringDouble(...input: T.StringDouble.LooseArgs): Return
 			...configArguments(input[0], 'elements')
 		);
 	const _elems = restItems(input);
-	return F.buildStringDouble(..._each(_elems, _resolve66, 'StringDouble.elements'));
+	return F.buildStringDouble(..._each(_elems, _resolve65, 'StringDouble.elements'));
 }
 
 export function coerceToStringSingle<const A extends T.StringSingle.LooseArgs>(
@@ -13938,7 +14022,7 @@ export function coerceToStringSingle(...input: T.StringSingle.LooseArgs): Return
 			...configArguments(input[0], 'elements')
 		);
 	const _elems = restItems(input);
-	return F.buildStringSingle(..._each(_elems, _resolve67, 'StringSingle.elements'));
+	return F.buildStringSingle(..._each(_elems, _resolve66, 'StringSingle.elements'));
 }
 
 export function coerceToUpdateExpressionPostfix<const I extends T.UpdateExpressionPostfix.Loose>(
@@ -13955,7 +14039,7 @@ export function coerceToUpdateExpressionPostfix(
 	currentHandle()?.admit?.(TSKindId.UpdateExpressionPostfix, [input], undefined, true);
 	return F.buildUpdateExpressionPostfix({
 		argument: _resolve_expression(input.argument, 'UpdateExpressionPostfix.argument'),
-		operator: _resolve68(input.operator, 'UpdateExpressionPostfix.operator')
+		operator: _resolve67(input.operator, 'UpdateExpressionPostfix.operator')
 	});
 }
 
@@ -13972,7 +14056,7 @@ export function coerceToUpdateExpressionPrefix(
 	}
 	currentHandle()?.admit?.(TSKindId.UpdateExpressionPrefix, [input], undefined, true);
 	return F.buildUpdateExpressionPrefix({
-		operator: _resolve68(input.operator, 'UpdateExpressionPrefix.operator'),
+		operator: _resolve67(input.operator, 'UpdateExpressionPrefix.operator'),
 		argument: _resolve_expression(input.argument, 'UpdateExpressionPrefix.argument')
 	});
 }
@@ -14070,7 +14154,7 @@ export function coerceToExportStatementDefaultFrom(
 	return F.buildExportStatementDefaultFrom(
 		{
 			typeOnly: typeof input.typeOnly === 'string' ? true : input.typeOnly,
-			content: _resolve69(input.content, 'ExportStatementDefaultFrom.content')
+			content: _resolve68(input.content, 'ExportStatementDefaultFrom.content')
 		},
 		options
 	);
@@ -14090,7 +14174,7 @@ export function coerceToExportStatementDefaultDeclaration(
 	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclaration, [input], undefined, true);
 	return F.buildExportStatementDefaultDeclaration({
 		attributes: _each(input.attributes, _resolve_decorator, 'ExportStatementDefaultDeclaration.attributes'),
-		content: _resolve70(input.content, 'ExportStatementDefaultDeclaration.content')
+		content: _resolve69(input.content, 'ExportStatementDefaultDeclaration.content')
 	});
 }
 
@@ -14182,7 +14266,7 @@ export function coerceToExportStatementDefaultDeclarationDefault(
 	)
 		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclarationDefault, [input], undefined, true);
 	return F.buildExportStatementDefaultDeclarationDefault(
-		_resolve71(
+		_resolve70(
 			configFieldOr(input, 'content', () => input, TSKindId.ExportStatementDefaultDeclarationDefault),
 			'ExportStatementDefaultDeclarationDefault.content'
 		)
@@ -14482,7 +14566,7 @@ export function coerceToSetterParameter(input: T.SetterParameter.Loose): ReturnT
 		),
 		override: typeof input.override === 'string' ? true : input.override,
 		readonly: typeof input.readonly === 'string' ? true : input.readonly,
-		pattern: _resolve72(input.pattern, 'SetterParameter.pattern'),
+		pattern: _resolve71(input.pattern, 'SetterParameter.pattern'),
 		type: _resolve_type_annotation(input.type, 'SetterParameter.type')
 	});
 }
@@ -14850,7 +14934,7 @@ export function coerceToPublicFieldDefinitionPlain(
 		override: typeof input.override === 'string' ? true : input.override,
 		readonly: typeof input.readonly === 'string' ? true : input.readonly,
 		name: _resolve37(input.name, 'PublicFieldDefinitionPlain.name'),
-		operator: _resolve73(input.operator, 'PublicFieldDefinitionPlain.operator'),
+		operator: _resolve72(input.operator, 'PublicFieldDefinitionPlain.operator'),
 		type: _resolve_type_annotation(input.type, 'PublicFieldDefinitionPlain.type'),
 		value: _resolve_expression(input.value, 'PublicFieldDefinitionPlain.value')
 	});
@@ -14943,7 +15027,7 @@ export function coerceToObjectProperties(
 		}
 	}
 	const _elems = restItems(_rest);
-	return F.buildObjectProperties(options, ..._each(_elems, _resolve74, 'ObjectProperties.items'));
+	return F.buildObjectProperties(options, ..._each(_elems, _resolve73, 'ObjectProperties.items'));
 }
 
 export function coerceToObjectPatternProperties<const A extends T.ObjectPatternProperties.LooseArgs>(
@@ -14984,7 +15068,7 @@ export function coerceToObjectPatternProperties(
 		}
 	}
 	const _elems = restItems(_rest);
-	return F.buildObjectPatternProperties(options, ..._each(_elems, _resolve75, 'ObjectPatternProperties.items'));
+	return F.buildObjectPatternProperties(options, ..._each(_elems, _resolve74, 'ObjectPatternProperties.items'));
 }
 
 export function coerceToHtmlComment<const I extends T.HtmlComment.Loose>(
@@ -15067,37 +15151,6 @@ export function coerceToIndent(_input?: T.Indent.Loose): typeof F.buildIndent {
 
 export function coerceToDedent(_input?: T.Dedent.Loose): typeof F.buildDedent {
 	return F.buildDedent;
-}
-
-export function coerceToConstructorDeclaration<const I extends T.ConstructorDeclaration.Loose | undefined>(
-	input: RefusingInput<I, T.ConstructorDeclaration.Loose>
-): ReturnType<typeof F.buildConstructorDeclaration>;
-
-export function coerceToConstructorDeclaration(input?: undefined): ReturnType<typeof F.buildConstructorDeclaration>;
-
-export function coerceToConstructorDeclaration(
-	input?: T.ConstructorDeclaration.Loose
-): ReturnType<typeof F.buildConstructorDeclaration> {
-	if (!_isLooseConfig<T.ConstructorDeclaration.LooseConfig | undefined>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ConstructorDeclaration, input);
-		return input as unknown as ReturnType<typeof F.buildConstructorDeclaration>;
-	}
-	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [input], undefined, true);
-	return F.buildConstructorDeclaration({
-		accessibilityModifier: _resolve_accessibility_modifier(
-			input?.accessibilityModifier,
-			'ConstructorDeclaration.accessibilityModifier'
-		),
-		parameters:
-			Array.isArray(input?.parameters) && input?.parameters.length > 0
-				? F.buildFormalParameters(
-						coerceToFormalParametersElements(
-							...(input?.parameters as unknown as Parameters<typeof coerceToFormalParametersElements>)
-						)
-					)
-				: _resolve_formal_parameters(input?.parameters, 'ConstructorDeclaration.parameters'),
-		body: _resolve_statement_block(input?.body, 'ConstructorDeclaration.body') ?? F.buildStatementBlock()
-	});
 }
 
 export function coerceToReceiverParameterDeclaration<const I extends T.ReceiverParameterDeclaration.Loose | undefined>(
@@ -15277,7 +15330,7 @@ export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs)
 	const _elems = restItems(_rest);
 	return F.buildOrTypeExpression(
 		options,
-		..._each(_elems, _resolve76, 'OrTypeExpression.types')
+		..._each(_elems, _resolve75, 'OrTypeExpression.types')
 	) as unknown as T.OrTypeExpression.Bound;
 }
 

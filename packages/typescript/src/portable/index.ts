@@ -39,8 +39,8 @@ export interface PortableIds {
 	'comment.html': TSKindId.HtmlComment;
 	'comment.line': TSKindId.CommentLine;
 	declaration:
-		| 477
-		| 475
+		| 480
+		| 478
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -52,6 +52,7 @@ export interface PortableIds {
 		| TSKindId.ClassStaticBlock
 		| TSKindId.ConstructSignature
 		| TSKindId.ConstructorDeclaration
+		| TSKindId.ConstructorSignature
 		| TSKindId.EnumAssignment
 		| TSKindId.EnumBodyElementName
 		| TSKindId.EnumDeclaration
@@ -117,7 +118,7 @@ export interface PortableIds {
 	'declaration.import.namespace': TSKindId.NamespaceImport;
 	'declaration.import.specifier': TSKindId.ImportSpecifierName | TSKindId.ImportSpecifierRenamed;
 	'declaration.member':
-		| 477
+		| 480
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
 		| TSKindId.AbstractMethodSignatureSetter
@@ -125,6 +126,7 @@ export interface PortableIds {
 		| TSKindId.ClassStaticBlock
 		| TSKindId.ConstructSignature
 		| TSKindId.ConstructorDeclaration
+		| TSKindId.ConstructorSignature
 		| TSKindId.EnumAssignment
 		| TSKindId.EnumBodyElementName
 		| TSKindId.IndexSignature
@@ -209,10 +211,14 @@ export interface PortableIds {
 	'declaration.member.accessor.setter.signature.public':
 		| TSKindId.AbstractMethodSignatureSetter
 		| TSKindId.MethodSignatureSetter;
-	'declaration.member.constructor': TSKindId.ConstructorDeclaration;
-	'declaration.member.constructor.private': TSKindId.ConstructorDeclaration;
-	'declaration.member.constructor.protected': TSKindId.ConstructorDeclaration;
-	'declaration.member.constructor.public': TSKindId.ConstructorDeclaration;
+	'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.ConstructorSignature;
+	'declaration.member.constructor.private': TSKindId.ConstructorDeclaration | TSKindId.ConstructorSignature;
+	'declaration.member.constructor.protected': TSKindId.ConstructorDeclaration | TSKindId.ConstructorSignature;
+	'declaration.member.constructor.public': TSKindId.ConstructorDeclaration | TSKindId.ConstructorSignature;
+	'declaration.member.constructor.signature': TSKindId.ConstructorSignature;
+	'declaration.member.constructor.signature.private': TSKindId.ConstructorSignature;
+	'declaration.member.constructor.signature.protected': TSKindId.ConstructorSignature;
+	'declaration.member.constructor.signature.public': TSKindId.ConstructorSignature;
 	'declaration.member.enum_member': TSKindId.EnumAssignment | TSKindId.EnumBodyElementName;
 	'declaration.member.field': TSKindId.PropertySignature | TSKindId.PublicFieldDefinitionPlain;
 	'declaration.member.field.definite': TSKindId.PublicFieldDefinitionPlain;
@@ -282,8 +288,8 @@ export interface PortableIds {
 		| TSKindId.PublicFieldDefinitionAccessorDefinite;
 	'declaration.member.property.signature': TSKindId.PublicFieldDefinitionAccessor;
 	'declaration.member.property.signature.abstract': TSKindId.PublicFieldDefinitionAccessor;
-	'declaration.member.signature': 477 | TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
-	'declaration.member.signature.call': 477 | TSKindId.CallSignature;
+	'declaration.member.signature': 480 | TSKindId.CallSignature | TSKindId.ConstructSignature | TSKindId.IndexSignature;
+	'declaration.member.signature.call': 480 | TSKindId.CallSignature;
 	'declaration.member.signature.construct': TSKindId.ConstructSignature;
 	'declaration.member.signature.index': TSKindId.IndexSignature;
 	'declaration.member.static_block': TSKindId.ClassStaticBlock;
@@ -291,30 +297,30 @@ export interface PortableIds {
 	'declaration.module.external': TSKindId.Module;
 	'declaration.module.global': TSKindId.AmbientDeclarationGlobal;
 	'declaration.parameter':
-		| 475
+		| 478
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.private':
-		| 475
+		| 478
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.protected':
-		| 475
+		| 478
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
 	'declaration.parameter.public':
-		| 475
+		| 478
 		| TSKindId.OptionalParameter
 		| TSKindId.ReceiverParameterDeclaration
 		| TSKindId.RequiredParameter
 		| TSKindId.SetterParameter;
-	'declaration.parameter.receiver': 475 | TSKindId.ReceiverParameterDeclaration | TSKindId.RequiredParameter;
+	'declaration.parameter.receiver': 478 | TSKindId.ReceiverParameterDeclaration | TSKindId.RequiredParameter;
 	'declaration.type':
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.ClassDeclaration
@@ -356,13 +362,13 @@ export interface PortableIds {
 		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.VariableDeclaration;
 	element:
-		| 470
+		| 473
 		| TSKindId.OptionalTupleParameter
 		| TSKindId.Pair
 		| TSKindId.SpreadElement
 		| TSKindId.TemplateType
 		| TSKindId.TupleParameter;
-	'element.pair': 470 | TSKindId.Pair;
+	'element.pair': 473 | TSKindId.Pair;
 	'element.spread': TSKindId.SpreadElement;
 	'element.template': TSKindId.TemplateType;
 	'element.template.substitution': TSKindId.TemplateType;
@@ -370,10 +376,10 @@ export interface PortableIds {
 	'element.tuple.member': TSKindId.OptionalTupleParameter | TSKindId.TupleParameter;
 	'element.tuple.member.optional': TSKindId.OptionalTupleParameter;
 	expression:
-		| 480
-		| 472
+		| 483
+		| 475
 		| TSKindId.TemplateChars
-		| 479
+		| 482
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -519,9 +525,9 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
-		| 480
-		| 472
-		| 479
+		| 483
+		| 475
+		| 482
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -581,9 +587,9 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
-		| 480
-		| 472
-		| 479
+		| 483
+		| 475
+		| 482
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -593,9 +599,9 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.qualified':
-		| 480
-		| 472
-		| 479
+		| 483
+		| 475
+		| 482
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
@@ -696,10 +702,10 @@ export interface PortableIds {
 	'modifier.visibility.protected': TSKindId.ProtectedKeyword;
 	'modifier.visibility.public': TSKindId.PublicKeyword;
 	pattern:
-		| 480
-		| 472
+		| 483
+		| 475
 		| TSKindId.TemplateChars
-		| 479
+		| 482
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
 		| TSKindId.DefaultKeyword
@@ -753,9 +759,9 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
-		| 480
-		| 472
-		| 479
+		| 483
+		| 475
+		| 482
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -793,12 +799,12 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
-		| 477
 		| 480
-		| 472
+		| 483
 		| 475
+		| 478
 		| TSKindId.TemplateChars
-		| 479
+		| 482
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -822,6 +828,7 @@ export interface PortableIds {
 		| TSKindId.ClassStaticBlock
 		| TSKindId.ConstructSignature
 		| TSKindId.ConstructorDeclaration
+		| TSKindId.ConstructorSignature
 		| TSKindId.ContinueStatement
 		| TSKindId.DebuggerStatement
 		| TSKindId.DefaultKeyword
@@ -947,8 +954,8 @@ export interface PortableIds {
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.debugger': TSKindId.DebuggerStatement;
 	'statement.declaration':
-		| 477
-		| 475
+		| 480
+		| 478
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -960,6 +967,7 @@ export interface PortableIds {
 		| TSKindId.ClassStaticBlock
 		| TSKindId.ConstructSignature
 		| TSKindId.ConstructorDeclaration
+		| TSKindId.ConstructorSignature
 		| TSKindId.EnumAssignment
 		| TSKindId.EnumBodyElementName
 		| TSKindId.EnumDeclaration
@@ -1015,10 +1023,10 @@ export interface PortableIds {
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 	'statement.expression':
-		| 480
-		| 472
+		| 483
+		| 475
 		| TSKindId.TemplateChars
-		| 479
+		| 482
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -1102,10 +1110,10 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| 480
-		| 472
+		| 483
+		| 475
 		| TSKindId.TemplateChars
-		| 479
+		| 482
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
 		| TSKindId.Asserts
@@ -1228,9 +1236,9 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
-		| 480
-		| 472
-		| 479
+		| 483
+		| 475
+		| 482
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -1371,6 +1379,10 @@ export interface PortableTexts {
 	'declaration.member.constructor.private': never;
 	'declaration.member.constructor.protected': never;
 	'declaration.member.constructor.public': never;
+	'declaration.member.constructor.signature': never;
+	'declaration.member.constructor.signature.private': never;
+	'declaration.member.constructor.signature.protected': never;
+	'declaration.member.constructor.signature.public': never;
 	'declaration.member.enum_member': never;
 	'declaration.member.field': never;
 	'declaration.member.field.definite': never;
@@ -1882,10 +1894,26 @@ export interface PortableKindsAt {
 		readonly private: PortableKindsAt['declaration.member.constructor.private'];
 		readonly protected: PortableKindsAt['declaration.member.constructor.protected'];
 		readonly public: PortableKindsAt['declaration.member.constructor.public'];
+		readonly signature: PortableKindsAt['declaration.member.constructor.signature'];
 	};
 	'declaration.member.constructor.private': { readonly $path: 'declaration.member.constructor.private' };
 	'declaration.member.constructor.protected': { readonly $path: 'declaration.member.constructor.protected' };
 	'declaration.member.constructor.public': { readonly $path: 'declaration.member.constructor.public' };
+	'declaration.member.constructor.signature': {
+		readonly $path: 'declaration.member.constructor.signature';
+		readonly private: PortableKindsAt['declaration.member.constructor.signature.private'];
+		readonly protected: PortableKindsAt['declaration.member.constructor.signature.protected'];
+		readonly public: PortableKindsAt['declaration.member.constructor.signature.public'];
+	};
+	'declaration.member.constructor.signature.private': {
+		readonly $path: 'declaration.member.constructor.signature.private';
+	};
+	'declaration.member.constructor.signature.protected': {
+		readonly $path: 'declaration.member.constructor.signature.protected';
+	};
+	'declaration.member.constructor.signature.public': {
+		readonly $path: 'declaration.member.constructor.signature.public';
+	};
 	'declaration.member.enum_member': { readonly $path: 'declaration.member.enum_member' };
 	'declaration.member.field': {
 		readonly $path: 'declaration.member.field';
@@ -3025,6 +3053,7 @@ export interface PortableIsAt {
 		readonly private: PortableIsAt['declaration.member.constructor.private'];
 		readonly protected: PortableIsAt['declaration.member.constructor.protected'];
 		readonly public: PortableIsAt['declaration.member.constructor.public'];
+		readonly signature: PortableIsAt['declaration.member.constructor.signature'];
 	};
 	'declaration.member.constructor.private': PortableGuard<
 		PortableIds['declaration.member.constructor.private'],
@@ -3043,6 +3072,34 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['declaration.member.constructor.public']
+	> & {};
+	'declaration.member.constructor.signature': PortableGuard<
+		PortableIds['declaration.member.constructor.signature'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.signature']
+	> & {
+		readonly private: PortableIsAt['declaration.member.constructor.signature.private'];
+		readonly protected: PortableIsAt['declaration.member.constructor.signature.protected'];
+		readonly public: PortableIsAt['declaration.member.constructor.signature.public'];
+	};
+	'declaration.member.constructor.signature.private': PortableGuard<
+		PortableIds['declaration.member.constructor.signature.private'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.signature.private']
+	> & {};
+	'declaration.member.constructor.signature.protected': PortableGuard<
+		PortableIds['declaration.member.constructor.signature.protected'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.signature.protected']
+	> & {};
+	'declaration.member.constructor.signature.public': PortableGuard<
+		PortableIds['declaration.member.constructor.signature.public'],
+		TypescriptNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.signature.public']
 	> & {};
 	'declaration.member.enum_member': PortableGuard<
 		PortableIds['declaration.member.enum_member'],

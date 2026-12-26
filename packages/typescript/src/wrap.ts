@@ -14079,6 +14079,290 @@ function wrapMappedType$members$native(this: object) {
 	return hydrateSlot<T.ObjectTypeContent | undefined>(this, '_members', tree);
 }
 
+export function wrapConstructorDeclaration(
+	data: T.ConstructorDeclaration,
+	tree: TreeHandle
+): T.ConstructorDeclaration.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ConstructorDeclaration as const,
+		$with: undefined as unknown as object,
+		accessibilityModifier: O.objectConstructorDeclaration$accessibilityModifier,
+		parameters: O.objectConstructorDeclaration$parameters,
+		body: O.objectConstructorDeclaration$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapConstructorDeclaration$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		accessibilityModifier: O.objectConstructorDeclaration$with$accessibilityModifier,
+		parameters: O.objectConstructorDeclaration$with$parameters,
+		body: O.objectConstructorDeclaration$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ConstructorDeclaration.Parsed;
+}
+function wrapConstructorDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ConstructorDeclaration;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'accessibilityModifier':
+			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>) =>
+				rebuilt(node, handle, () =>
+					wrapConstructorDeclaration(
+						{
+							...$edited(data),
+							_accessibility_modifier: admitSlot(handle, TSKindId.ConstructorDeclaration, 'accessibilityModifier', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				false,
+				{
+					kind: TSKindId.FormalParametersElements as const,
+					items: 'items',
+					optional: false,
+					empty: () => RAW.buildFormalParameters(),
+					make: (...items: never[]) =>
+						(RAW.buildFormalParametersElements as unknown as (...items: never[]) => never)(
+							...RAW.placeEach(items, RAW.place60)
+						),
+					forms: []
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_parameters']>) =>
+								rebuilt(node, handle, () =>
+									wrapConstructorDeclaration(
+										{
+											...$edited(data),
+											_parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'parameters', v)
+										},
+										tree
+									)
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((v: NonNullable<T.ConstructorDeclaration['_parameters']>) =>
+										wrapConstructorDeclaration(
+											{
+												...$edited(data),
+												_parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'parameters', v)
+											},
+											tree
+										))((list === undefined ? undefined : RAW.buildFormalParameters(RAW.place83(list))) as never)
+								)
+							),
+				(value) =>
+					applySetter([value], (v: NonNullable<T.ConstructorDeclaration['_parameters']>) =>
+						rebuilt(node, handle, () =>
+							wrapConstructorDeclaration(
+								{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'parameters', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				[TSKindId.FormalParameters],
+				[TSKindId.FormalParametersElements]
+			);
+		case 'body':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'body',
+							kind: TSKindId.StatementBlock as const,
+							items: 'statements',
+							nests: true,
+							optional: false,
+							make: (...items: never[]) =>
+								(RAW.buildStatementBlock as unknown as (...items: never[]) => never)(
+									...RAW.placeEach(items, RAW.placeStatement)
+								)
+						},
+						(v: NonNullable<T.ConstructorDeclaration['_body']>) =>
+							wrapConstructorDeclaration(
+								{ ...$edited(data), _body: admitSlot(handle, TSKindId.ConstructorDeclaration, 'body', RAW.place12(v)) },
+								tree
+							)
+					)
+				)
+			);
+	}
+	throw new Error(`constructor_declaration has no $with.${setter}`);
+}
+
+function wrapConstructorDeclaration$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<{
+		readonly $type: TSKindId.FormalParameters;
+		readonly elements: () => T.FormalParametersElements | undefined;
+	}>(this, '_parameters', tree);
+}
+
+export function wrapConstructorSignature(
+	data: T.ConstructorSignature,
+	tree: TreeHandle
+): T.ConstructorSignature.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ConstructorSignature as const,
+		$with: undefined as unknown as object,
+		accessibilityModifier: O.objectConstructorSignature$accessibilityModifier,
+		parameters: O.objectConstructorSignature$parameters,
+		terminator: O.objectConstructorSignature$terminator,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapConstructorSignature$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		accessibilityModifier: O.objectConstructorSignature$with$accessibilityModifier,
+		parameters: O.objectConstructorSignature$with$parameters,
+		terminator: O.objectConstructorSignature$with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ConstructorSignature.Parsed;
+}
+function wrapConstructorSignature$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ConstructorSignature;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'accessibilityModifier':
+			return applySetter(args, (v: NonNullable<T.ConstructorSignature['_accessibility_modifier']>) =>
+				rebuilt(node, handle, () =>
+					wrapConstructorSignature(
+						{
+							...$edited(data),
+							_accessibility_modifier: admitSlot(handle, TSKindId.ConstructorSignature, 'accessibilityModifier', v)
+						},
+						tree
+					)
+				)
+			);
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'elements',
+				false,
+				false,
+				{
+					kind: TSKindId.FormalParametersElements as const,
+					items: 'items',
+					optional: false,
+					empty: () => RAW.buildFormalParameters(),
+					make: (...items: never[]) =>
+						(RAW.buildFormalParametersElements as unknown as (...items: never[]) => never)(
+							...RAW.placeEach(items, RAW.place60)
+						),
+					forms: []
+				},
+				handle,
+				args,
+				(args) =>
+					args.length === 0
+						? applySetter(args, (v: NonNullable<T.ConstructorSignature['_parameters']>) =>
+								rebuilt(node, handle, () =>
+									wrapConstructorSignature(
+										{
+											...$edited(data),
+											_parameters: admitSlot(handle, TSKindId.ConstructorSignature, 'parameters', v)
+										},
+										tree
+									)
+								)
+							)
+						: applySetter(args, (list: never) =>
+								rebuilt(node, handle, () =>
+									((v: NonNullable<T.ConstructorSignature['_parameters']>) =>
+										wrapConstructorSignature(
+											{
+												...$edited(data),
+												_parameters: admitSlot(handle, TSKindId.ConstructorSignature, 'parameters', v)
+											},
+											tree
+										))((list === undefined ? undefined : RAW.buildFormalParameters(RAW.place83(list))) as never)
+								)
+							),
+				(value) =>
+					applySetter([value], (v: NonNullable<T.ConstructorSignature['_parameters']>) =>
+						rebuilt(node, handle, () =>
+							wrapConstructorSignature(
+								{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.ConstructorSignature, 'parameters', v) },
+								tree
+							)
+						)
+					),
+				undefined,
+				[TSKindId.FormalParameters],
+				[TSKindId.FormalParametersElements]
+			);
+		case 'terminator':
+			return applySetter(args, (v: NonNullable<T.ConstructorSignature['_terminator']>) =>
+				rebuilt(node, handle, () =>
+					wrapConstructorSignature(
+						{ ...$edited(data), _terminator: admitSlot(handle, TSKindId.ConstructorSignature, 'terminator', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`constructor_signature has no $with.${setter}`);
+}
+
+function wrapConstructorSignature$parameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<{
+		readonly $type: TSKindId.FormalParameters;
+		readonly elements: () => T.FormalParametersElements | undefined;
+	}>(this, '_parameters', tree);
+}
+
 export function wrapForBinding(data: T.ForBinding, tree: TreeHandle): T.ForBinding.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -21134,154 +21418,6 @@ function wrapObjectPatternProperties$with(node: Held, setter: string, args: read
 			);
 	}
 	throw new Error(`object_pattern_properties has no $with.${setter}`);
-}
-
-export function wrapConstructorDeclaration(
-	data: T.ConstructorDeclaration,
-	tree: TreeHandle
-): T.ConstructorDeclaration.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.ConstructorDeclaration as const,
-		$with: undefined as unknown as object,
-		accessibilityModifier: O.objectConstructorDeclaration$accessibilityModifier,
-		parameters: O.objectConstructorDeclaration$parameters,
-		body: O.objectConstructorDeclaration$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapConstructorDeclaration$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		accessibilityModifier: O.objectConstructorDeclaration$with$accessibilityModifier,
-		parameters: O.objectConstructorDeclaration$with$parameters,
-		body: O.objectConstructorDeclaration$with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ConstructorDeclaration.Parsed;
-}
-function wrapConstructorDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.ConstructorDeclaration;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'accessibilityModifier':
-			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>) =>
-				rebuilt(node, handle, () =>
-					wrapConstructorDeclaration(
-						{
-							...$edited(data),
-							_accessibility_modifier: admitSlot(handle, TSKindId.ConstructorDeclaration, 'accessibilityModifier', v)
-						},
-						tree
-					)
-				)
-			);
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'elements',
-				false,
-				false,
-				{
-					kind: TSKindId.FormalParametersElements as const,
-					items: 'items',
-					optional: false,
-					empty: () => RAW.buildFormalParameters(),
-					make: (...items: never[]) =>
-						(RAW.buildFormalParametersElements as unknown as (...items: never[]) => never)(
-							...RAW.placeEach(items, RAW.place60)
-						),
-					forms: [TSKindId.FormalParametersElementsReceiver],
-					place: RAW.place34
-				},
-				handle,
-				args,
-				(args) =>
-					args.length === 0
-						? applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_parameters']>) =>
-								rebuilt(node, handle, () =>
-									wrapConstructorDeclaration(
-										{
-											...$edited(data),
-											_parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'parameters', v)
-										},
-										tree
-									)
-								)
-							)
-						: applySetter(args, (list: never) =>
-								rebuilt(node, handle, () =>
-									((v: NonNullable<T.ConstructorDeclaration['_parameters']>) =>
-										wrapConstructorDeclaration(
-											{
-												...$edited(data),
-												_parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'parameters', v)
-											},
-											tree
-										))((list === undefined ? undefined : RAW.buildFormalParameters(RAW.place34(list))) as never)
-								)
-							),
-				(value) =>
-					applySetter([value], (v: NonNullable<T.ConstructorDeclaration['_parameters']>) =>
-						rebuilt(node, handle, () =>
-							wrapConstructorDeclaration(
-								{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.ConstructorDeclaration, 'parameters', v) },
-								tree
-							)
-						)
-					),
-				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
-			);
-		case 'body':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'body',
-							kind: TSKindId.StatementBlock as const,
-							items: 'statements',
-							nests: true,
-							optional: false,
-							make: (...items: never[]) =>
-								(RAW.buildStatementBlock as unknown as (...items: never[]) => never)(
-									...RAW.placeEach(items, RAW.placeStatement)
-								)
-						},
-						(v: NonNullable<T.ConstructorDeclaration['_body']>) =>
-							wrapConstructorDeclaration(
-								{ ...$edited(data), _body: admitSlot(handle, TSKindId.ConstructorDeclaration, 'body', RAW.place12(v)) },
-								tree
-							)
-					)
-				)
-			);
-	}
-	throw new Error(`constructor_declaration has no $with.${setter}`);
-}
-
-function wrapConstructorDeclaration$parameters$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FormalParameters>(this, '_parameters', tree);
 }
 
 export function wrapReceiverParameterDeclaration(
@@ -28881,6 +29017,122 @@ function viewMappedType(data: RecordPosition, tree: TreeHandle): T.MappedType.Pa
 	return node as unknown as T.MappedType.Parsed;
 }
 
+function viewConstructorDeclaration$accessibilityModifier(this: RecordHandle) {
+	return childSlot(this, 2);
+}
+function viewConstructorDeclaration$parameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<{
+			readonly $type: TSKindId.FormalParameters;
+			readonly elements: () => T.FormalParametersElements | undefined;
+		}>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.FormalParametersElements | T.FormalParametersElementsReceiver | undefined>(this, 2);
+			}
+		],
+		true
+	);
+}
+function viewConstructorDeclaration$body(this: RecordHandle) {
+	return viewSlot<T.StatementBlock>(this, 4);
+}
+function viewConstructorDeclaration$parameters$native(this: RecordHandle) {
+	return viewSlot<{
+		readonly $type: TSKindId.FormalParameters;
+		readonly elements: () => T.FormalParametersElements | undefined;
+	}>(this, 3);
+}
+function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstructorDeclaration.Parsed {
+	const node = {
+		$type: TSKindId.ConstructorDeclaration as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		accessibilityModifier: viewConstructorDeclaration$accessibilityModifier,
+		parameters: viewConstructorDeclaration$parameters,
+		body: viewConstructorDeclaration$body,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		accessibilityModifier: $with$accessibilityModifier,
+		parameters: $with$parameters,
+		body: $with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ConstructorDeclaration.Parsed;
+}
+
+function viewConstructorSignature$accessibilityModifier(this: RecordHandle) {
+	return childSlot(this, 2);
+}
+function viewConstructorSignature$parameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<{
+			readonly $type: TSKindId.FormalParameters;
+			readonly elements: () => T.FormalParametersElements | undefined;
+		}>(this, 3),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.FormalParametersElements | T.FormalParametersElementsReceiver | undefined>(this, 2);
+			}
+		],
+		true
+	);
+}
+function viewConstructorSignature$terminator(this: RecordHandle) {
+	return childSlot(this, 4);
+}
+function viewConstructorSignature$parameters$native(this: RecordHandle) {
+	return viewSlot<{
+		readonly $type: TSKindId.FormalParameters;
+		readonly elements: () => T.FormalParametersElements | undefined;
+	}>(this, 3);
+}
+function viewConstructorSignature(data: RecordPosition, tree: TreeHandle): T.ConstructorSignature.Parsed {
+	const node = {
+		$type: TSKindId.ConstructorSignature as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		accessibilityModifier: viewConstructorSignature$accessibilityModifier,
+		parameters: viewConstructorSignature$parameters,
+		terminator: viewConstructorSignature$terminator,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = {
+		accessibilityModifier: $with$accessibilityModifier,
+		parameters: $with$parameters,
+		terminator: $with$terminator,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ConstructorSignature.Parsed;
+}
+
 function viewForBinding$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.ObjectPattern | T.ArrayPattern>(this, 2);
 }
@@ -29550,7 +29802,7 @@ function viewClassBodyMemberMethod$decorators(this: RecordHandle) {
 	);
 }
 function viewClassBodyMemberMethod$methodDefinition(this: RecordHandle) {
-	return viewSlot<T.MethodDefinition | T.ConstructorDeclaration>(this, 3);
+	return viewSlot<T.MethodDefinition>(this, 3);
 }
 function viewClassBodyMemberMethod$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 4));
@@ -32110,58 +32362,6 @@ function viewObjectPatternProperties(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ObjectPatternProperties.Parsed;
 }
 
-function viewConstructorDeclaration$accessibilityModifier(this: RecordHandle) {
-	return childSlot(this, 2);
-}
-function viewConstructorDeclaration$parameters(this: RecordHandle) {
-	return hoistRead(
-		viewSlot<T.FormalParameters>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.FormalParametersElements | T.FormalParametersElementsReceiver | undefined>(this, 2);
-			}
-		],
-		true
-	);
-}
-function viewConstructorDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.StatementBlock>(this, 4);
-}
-function viewConstructorDeclaration$parameters$native(this: RecordHandle) {
-	return viewSlot<T.FormalParameters>(this, 3);
-}
-function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstructorDeclaration.Parsed {
-	const node = {
-		$type: TSKindId.ConstructorDeclaration as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		accessibilityModifier: viewConstructorDeclaration$accessibilityModifier,
-		parameters: viewConstructorDeclaration$parameters,
-		body: viewConstructorDeclaration$body,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = {
-		accessibilityModifier: $with$accessibilityModifier,
-		parameters: $with$parameters,
-		body: $with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.ConstructorDeclaration.Parsed;
-}
-
 function viewReceiverParameterDeclaration$attributes(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.Decorator>(this, 3, true),
@@ -33061,11 +33261,11 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapDecoratorCallExpression(d as unknown as T.DecoratorCallExpression, t),
 	[TSKindId.ClassBody]: (d, t) => wrapClassBody(d as unknown as T.ClassBody, t),
 	[TSKindId.FormalParameters]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
-	[473]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
+	[476]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
 	[TSKindId.ClassStaticBlock]: (d, t) => wrapClassStaticBlock(d as unknown as T.ClassStaticBlock, t),
 	[TSKindId.RestPattern]: (d, t) => wrapRestPattern(d as unknown as T.RestPattern, t),
 	[TSKindId.Pair]: (d, t) => wrapPair(d as unknown as T.Pair, t),
-	[470]: (d, t) => wrapPair(d as unknown as T.Pair, t),
+	[473]: (d, t) => wrapPair(d as unknown as T.Pair, t),
 	[TSKindId.PairPattern]: (d, t) => wrapPairPattern(d as unknown as T.PairPattern, t),
 	[TSKindId.ComputedPropertyName]: (d, t) => wrapComputedPropertyName(d as unknown as T.ComputedPropertyName, t),
 	[TSKindId.NonNullExpression]: (d, t) => wrapNonNullExpression(d as unknown as T.NonNullExpression, t),
@@ -33090,7 +33290,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.EnumAssignment]: (d, t) => wrapEnumAssignment(d as unknown as T.EnumAssignment, t),
 	[TSKindId.TypeAliasDeclaration]: (d, t) => wrapTypeAliasDeclaration(d as unknown as T.TypeAliasDeclaration, t),
 	[TSKindId.RequiredParameter]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
-	[475]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
+	[478]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
 	[TSKindId.OptionalParameter]: (d, t) => wrapOptionalParameter(d as unknown as T.OptionalParameter, t),
 	[TSKindId.TypeAnnotation]: (d, t) => wrapTypeAnnotation(d as unknown as T.TypeAnnotation, t),
 	[TSKindId.Asserts]: (d, t) => wrapAsserts(d as unknown as T.Asserts, t),
@@ -33122,7 +33322,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.ObjectType]: (d, t) => wrapObjectType(d as unknown as T.ObjectType, t),
 	[TSKindId.CallSignature]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
-	[477]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
+	[480]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
 	[TSKindId.PropertySignature]: (d, t) => wrapPropertySignature(d as unknown as T.PropertySignature, t),
 	[TSKindId.TypeParameters]: (d, t) => wrapTypeParameters(d as unknown as T.TypeParameters, t),
 	[TSKindId.TypeParameter]: (d, t) => wrapTypeParameter(d as unknown as T.TypeParameter, t),
@@ -33138,7 +33338,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ImportSpecifiers]: (d, t) => wrapImportSpecifiers(d as unknown as T.ImportSpecifiers, t),
 	[TSKindId.FormalParametersElements]: (d, t) =>
 		wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
-	[474]: (d, t) => wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
+	[477]: (d, t) => wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
 	[TSKindId.EnumBodyElementName]: (d, t) => wrapEnumBodyElementName(d as unknown as T.EnumBodyElementName, t),
 	[TSKindId.EnumBodyElements]: (d, t) => wrapEnumBodyElements(d as unknown as T.EnumBodyElements, t),
 	[TSKindId.Types]: (d, t) => wrapTypes(d as unknown as T.Types, t),
@@ -33159,6 +33359,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.MappedTypeQuestionToken]: (d, t) =>
 		wrapMappedTypeQuestionToken(d as unknown as T.MappedTypeQuestionToken, t),
 	[TSKindId.MappedType]: (d, t) => wrapMappedType(d as unknown as T.MappedType, t),
+	[TSKindId.ConstructorDeclaration]: (d, t) => wrapConstructorDeclaration(d as unknown as T.ConstructorDeclaration, t),
+	[TSKindId.ConstructorSignature]: (d, t) => wrapConstructorSignature(d as unknown as T.ConstructorSignature, t),
 	[TSKindId.ForBinding]: (d, t) => wrapForBinding(d as unknown as T.ForBinding, t),
 	[TSKindId.ObjectTypeContent]: (d, t) => wrapObjectTypeContent(d as unknown as T.ObjectTypeContent, t),
 	[TSKindId.CommentLine]: (d, t) => wrapCommentLine(d as unknown as T.CommentLine, t),
@@ -33269,7 +33471,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ObjectProperties]: (d, t) => wrapObjectProperties(d as unknown as T.ObjectProperties, t),
 	[TSKindId.ObjectPatternProperties]: (d, t) =>
 		wrapObjectPatternProperties(d as unknown as T.ObjectPatternProperties, t),
-	[TSKindId.ConstructorDeclaration]: (d, t) => wrapConstructorDeclaration(d as unknown as T.ConstructorDeclaration, t),
 	[TSKindId.ReceiverParameterDeclaration]: (d, t) =>
 		wrapReceiverParameterDeclaration(d as unknown as T.ReceiverParameterDeclaration, t),
 	[TSKindId.FormalParametersElementsReceiver]: (d, t) =>
@@ -33278,9 +33479,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapFormalParametersElementsReceiverGroup(d as unknown as T.FormalParametersElementsReceiverGroup, t),
 	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[479]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[472]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[480]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[482]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[475]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[483]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.OrTypeExpression]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
 	[TSKindId.UnionTypePrefix]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
@@ -33371,11 +33572,11 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.DecoratorCallExpression]: viewDecoratorCallExpression,
 	[TSKindId.ClassBody]: viewClassBody,
 	[TSKindId.FormalParameters]: viewFormalParameters,
-	[473]: viewFormalParameters,
+	[476]: viewFormalParameters,
 	[TSKindId.ClassStaticBlock]: viewClassStaticBlock,
 	[TSKindId.RestPattern]: viewRestPattern,
 	[TSKindId.Pair]: viewPair,
-	[470]: viewPair,
+	[473]: viewPair,
 	[TSKindId.PairPattern]: viewPairPattern,
 	[TSKindId.ComputedPropertyName]: viewComputedPropertyName,
 	[TSKindId.NonNullExpression]: viewNonNullExpression,
@@ -33398,7 +33599,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.EnumAssignment]: viewEnumAssignment,
 	[TSKindId.TypeAliasDeclaration]: viewTypeAliasDeclaration,
 	[TSKindId.RequiredParameter]: viewRequiredParameter,
-	[475]: viewRequiredParameter,
+	[478]: viewRequiredParameter,
 	[TSKindId.OptionalParameter]: viewOptionalParameter,
 	[TSKindId.TypeAnnotation]: viewTypeAnnotation,
 	[TSKindId.Asserts]: viewAsserts,
@@ -33426,7 +33627,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.ObjectType]: viewObjectType,
 	[TSKindId.CallSignature]: viewCallSignature,
-	[477]: viewCallSignature,
+	[480]: viewCallSignature,
 	[TSKindId.PropertySignature]: viewPropertySignature,
 	[TSKindId.TypeParameters]: viewTypeParameters,
 	[TSKindId.TypeParameter]: viewTypeParameter,
@@ -33441,7 +33642,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ExportSpecifiers]: viewExportSpecifiers,
 	[TSKindId.ImportSpecifiers]: viewImportSpecifiers,
 	[TSKindId.FormalParametersElements]: viewFormalParametersElements,
-	[474]: viewFormalParametersElements,
+	[477]: viewFormalParametersElements,
 	[TSKindId.EnumBodyElementName]: viewEnumBodyElementName,
 	[TSKindId.EnumBodyElements]: viewEnumBodyElements,
 	[TSKindId.Types]: viewTypes,
@@ -33458,6 +33659,8 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.MappedTypeReadonlyToken]: viewMappedTypeReadonlyToken,
 	[TSKindId.MappedTypeQuestionToken]: viewMappedTypeQuestionToken,
 	[TSKindId.MappedType]: viewMappedType,
+	[TSKindId.ConstructorDeclaration]: viewConstructorDeclaration,
+	[TSKindId.ConstructorSignature]: viewConstructorSignature,
 	[TSKindId.ForBinding]: viewForBinding,
 	[TSKindId.ObjectTypeContent]: viewObjectTypeContent,
 	[TSKindId.CommentLine]: viewCommentLine,
@@ -33529,15 +33732,14 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.PublicFieldDefinitionAccessorDefinite]: viewPublicFieldDefinitionAccessorDefinite,
 	[TSKindId.ObjectProperties]: viewObjectProperties,
 	[TSKindId.ObjectPatternProperties]: viewObjectPatternProperties,
-	[TSKindId.ConstructorDeclaration]: viewConstructorDeclaration,
 	[TSKindId.ReceiverParameterDeclaration]: viewReceiverParameterDeclaration,
 	[TSKindId.FormalParametersElementsReceiver]: viewFormalParametersElementsReceiver,
 	[TSKindId.FormalParametersElementsReceiverGroup]: viewFormalParametersElementsReceiverGroup,
 	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.NestedTypeIdentifier]: viewQualifiedIdentifier,
-	[479]: viewQualifiedIdentifier,
-	[472]: viewQualifiedIdentifier,
-	[480]: viewQualifiedIdentifier,
+	[482]: viewQualifiedIdentifier,
+	[475]: viewQualifiedIdentifier,
+	[483]: viewQualifiedIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody,
 	[TSKindId.OrTypeExpression]: viewOrTypeExpression,
 	[TSKindId.UnionTypePrefix]: viewOrTypeExpression,
@@ -33842,7 +34044,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapRequiredParameter$type$native.call(this);
 		}
 	}),
-	[475]: Object.freeze({
+	[478]: Object.freeze({
 		attributes(this: object) {
 			return isRecordPosition(this)
 				? viewRequiredParameter$attributes$native.call(this as unknown as RecordHandle)
@@ -33932,7 +34134,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapCallSignature$parameters$native.call(this);
 		}
 	}),
-	[477]: Object.freeze({
+	[480]: Object.freeze({
 		typeParameters(this: object) {
 			return isRecordPosition(this)
 				? viewCallSignature$typeParameters$native.call(this as unknown as RecordHandle)
@@ -34039,6 +34241,20 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewMappedType$members$native.call(this as unknown as RecordHandle)
 				: wrapMappedType$members$native.call(this);
+		}
+	}),
+	[TSKindId.ConstructorDeclaration]: Object.freeze({
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewConstructorDeclaration$parameters$native.call(this as unknown as RecordHandle)
+				: wrapConstructorDeclaration$parameters$native.call(this);
+		}
+	}),
+	[TSKindId.ConstructorSignature]: Object.freeze({
+		parameters(this: object) {
+			return isRecordPosition(this)
+				? viewConstructorSignature$parameters$native.call(this as unknown as RecordHandle)
+				: wrapConstructorSignature$parameters$native.call(this);
 		}
 	}),
 	[TSKindId.ClassBodyMemberMethod]: Object.freeze({
@@ -34257,13 +34473,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewPublicFieldDefinitionAccessorDefinite$type$native.call(this as unknown as RecordHandle)
 				: wrapPublicFieldDefinitionAccessorDefinite$type$native.call(this);
-		}
-	}),
-	[TSKindId.ConstructorDeclaration]: Object.freeze({
-		parameters(this: object) {
-			return isRecordPosition(this)
-				? viewConstructorDeclaration$parameters$native.call(this as unknown as RecordHandle)
-				: wrapConstructorDeclaration$parameters$native.call(this);
 		}
 	}),
 	[TSKindId.ReceiverParameterDeclaration]: Object.freeze({

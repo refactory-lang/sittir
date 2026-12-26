@@ -1,5 +1,5 @@
 {
-	"grammarHash": "f38f98a718fa5a866352c60f5ed4c7192787d0ff76e452437434c864c9dc51ec",
+	"grammarHash": "e63f899e92221e12afa0fc40a4901cc8412d89cf2981be4d4dffe17534c6c502",
 	"resolutions": [
 		{"resolution":{"kind":"AddConflict","symbols":["_for_header","primary_expression"]},"step":"upstream-declared","sourceChains":[["_for_header"],["primary_expression"]],"conflict":{"symbolSequence":["'for'","'('","parenthesized_expression"],"lookahead":"'in'","interpretations":["primary_expression","_for_header"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_formal_parameter","_formal_parameter_without_receiver"]},"step":"default","sourceChains":[["_formal_parameter"],["_formal_parameter_without_receiver"]],"conflict":{"symbolSequence":["'<'","'('","'('","'('","optional_parameter"],"lookahead":"','","interpretations":["_formal_parameter","_formal_parameter_without_receiver"]}},
@@ -72,9 +72,8 @@
 		{"resolution":{"kind":"AddConflict","symbols":["using_declaration","primary_expression"]},"step":"default","sourceChains":[["using_declaration"],["primary_expression"]],"conflict":{"symbolSequence":["'using'"],"lookahead":"'['","interpretations":["using_declaration","using_declaration","primary_expression"]}}
 	],
 	"bound": {
-		"grammarHash": "84d6b1889f92be12219ab9ea7c4f5c33e241971df09e605bea3614823581b9f6",
+		"grammarHash": "4c08d59efbffde81e3d5cbd9bbca26414954842107fe73f7a59a781a47469ab2",
 		"resolutions": [
-			{"resolution":{"kind":"AddConflict","symbols":["_property_name","_method_definition_plain_class_body_member_method"]},"step":"default","sourceChains":[["_property_name"],["_method_definition_plain_class_body_member_method","method_definition_plain","method_definition"]],"conflict":{"symbolSequence":["'class'","'{'","'constructor'"],"lookahead":"'('","interpretations":["_property_name","_method_definition_plain_class_body_member_method"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["class","_parameter_name_set_accessor_signature"]},"step":"default","sourceChains":[["class"],["_parameter_name_set_accessor_signature","_parameter_name"]],"conflict":{"symbolSequence":["'{'","'set'","_property_name","'('","decorator"],"lookahead":"'class'","interpretations":["class_repeat1","class_body_member_method_repeat1"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["class_body_member_method","public_field_definition_plain","public_field_definition_accessor","public_field_definition_accessor_definite"]},"step":"default","sourceChains":[["class_body_member_method","_class_body_member"],["public_field_definition_plain","public_field_definition"],["public_field_definition_accessor","public_field_definition"],["public_field_definition_accessor_definite","public_field_definition"]],"conflict":{"symbolSequence":["'class'","'{'","decorator"],"lookahead":"'export'","interpretations":["class_repeat1","class_body_member_method_repeat1"]}},
 			{"resolution":{"kind":"AddConflict","symbols":["primary_expression","_parameter_name_receiver"]},"step":"default","sourceChains":[["primary_expression"],["_parameter_name_receiver"]],"conflict":{"symbolSequence":["'<'","'('","'('","this"],"lookahead":"','","interpretations":["primary_expression","_parameter_name_receiver"]}},

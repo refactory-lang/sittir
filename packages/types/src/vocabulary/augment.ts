@@ -54,6 +54,7 @@ import type * as constantParameters from './features/constant-parameters/index.t
 import type * as constants from './features/constants/index.ts';
 import type * as constrainedTypeParameters from './features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/index.ts';
 import type * as constructorNames from './features/constructor-names/index.ts';
+import type * as constructorSignatures from './features/methods/classes/constructor-signatures/index.ts';
 import type * as coroutines from './features/coroutines/index.ts';
 import type * as countedLoopLists from './features/counted-loops/counted-loop-lists/index.ts';
 import type * as countedLoops from './features/counted-loops/index.ts';
@@ -1343,6 +1344,32 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.constructor.public'> = 'declaration.member.constructor.public'
 				> extends classVisibility.Declaration.Member.Constructor.Public<G, K> {}
+				interface Signature<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.constructor.signature'> = 'declaration.member.constructor.signature'
+				> extends constructorSignatures.Declaration.Member.Constructor.Signature<G, K> {}
+				namespace Signature {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.signature.private'> =
+							'declaration.member.constructor.signature.private'
+					> extends classVisibility.Declaration.Member.Constructor.Signature.Private<G, K> {}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.signature.protected'> =
+							'declaration.member.constructor.signature.protected'
+					> extends classVisibility.Declaration.Member.Constructor.Signature.Protected<G, K> {}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.signature.public'> =
+							'declaration.member.constructor.signature.public'
+					> extends classVisibility.Declaration.Member.Constructor.Signature.Public<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Constructor.Signature<G>
+						| V.Declaration.Member.Constructor.Signature.Private<G>
+						| V.Declaration.Member.Constructor.Signature.Protected<G>
+						| V.Declaration.Member.Constructor.Signature.Public<G>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Constructor<G>
 					| V.Declaration.Member.Constructor.Compact<G>
@@ -1351,7 +1378,11 @@ declare module './declaration.ts' {
 					| V.Declaration.Member.Constructor.Compact.Public<G>
 					| V.Declaration.Member.Constructor.Private<G>
 					| V.Declaration.Member.Constructor.Protected<G>
-					| V.Declaration.Member.Constructor.Public<G>;
+					| V.Declaration.Member.Constructor.Public<G>
+					| V.Declaration.Member.Constructor.Signature<G>
+					| V.Declaration.Member.Constructor.Signature.Private<G>
+					| V.Declaration.Member.Constructor.Signature.Protected<G>
+					| V.Declaration.Member.Constructor.Signature.Public<G>;
 			}
 			interface EnumMember<
 				G extends GrammarMap,
@@ -2366,6 +2397,10 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Constructor.Private<G>
 				| V.Declaration.Member.Constructor.Protected<G>
 				| V.Declaration.Member.Constructor.Public<G>
+				| V.Declaration.Member.Constructor.Signature<G>
+				| V.Declaration.Member.Constructor.Signature.Private<G>
+				| V.Declaration.Member.Constructor.Signature.Protected<G>
+				| V.Declaration.Member.Constructor.Signature.Public<G>
 				| V.Declaration.Member.EnumMember<G>
 				| V.Declaration.Member.EnumMember.Private<G>
 				| V.Declaration.Member.EnumMember.Public<G>
@@ -3565,6 +3600,10 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Constructor.Private<G>
 			| V.Declaration.Member.Constructor.Protected<G>
 			| V.Declaration.Member.Constructor.Public<G>
+			| V.Declaration.Member.Constructor.Signature<G>
+			| V.Declaration.Member.Constructor.Signature.Private<G>
+			| V.Declaration.Member.Constructor.Signature.Protected<G>
+			| V.Declaration.Member.Constructor.Signature.Public<G>
 			| V.Declaration.Member.EnumMember<G>
 			| V.Declaration.Member.EnumMember.Private<G>
 			| V.Declaration.Member.EnumMember.Public<G>
@@ -7088,6 +7127,26 @@ declare module './map.ts' {
 			features.ClassVisibility,
 			V.Declaration.Member.Constructor.Public<G>
 		>;
+		readonly 'declaration.member.constructor.signature': gate.In<
+			G,
+			features.ConstructorSignatures,
+			V.Declaration.Member.Constructor.Signature<G>
+		>;
+		readonly 'declaration.member.constructor.signature.private': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Constructor.Signature.Private<G>
+		>;
+		readonly 'declaration.member.constructor.signature.protected': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Constructor.Signature.Protected<G>
+		>;
+		readonly 'declaration.member.constructor.signature.public': gate.In<
+			G,
+			features.ClassVisibility,
+			V.Declaration.Member.Constructor.Signature.Public<G>
+		>;
 		readonly 'declaration.member.enum_member': gate.In<G, features.Enumerations, V.Declaration.Member.EnumMember<G>>;
 		readonly 'declaration.member.enum_member.private': gate.In<
 			G,
@@ -9028,6 +9087,10 @@ declare module './utils.ts' {
 		readonly 'declaration.member.constructor.private': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.protected': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.public': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.private': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.protected': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.public': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.field': {
 			readonly abstract: features.AbstractClasses;
 			readonly ambient: features.AmbientDeclarations;

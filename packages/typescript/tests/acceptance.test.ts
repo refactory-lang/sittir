@@ -394,3 +394,28 @@ describe('this as a parameter', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('the constructor of a class', () => {
+	it.each([
+		['field named constructor', 'class C { constructor: Function }\n'],
+		['field named constructor with a value', 'class C { constructor = 1 }\n'],
+		['optional constructor', 'class C { constructor?() {} }\n'],
+		['type parameters', 'class C { constructor<T>() {} }\n'],
+		['return type', 'class C { constructor(): void {} }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['parameter properties', 'class C { constructor(private a: string, readonly b?: number) {} }\n'],
+		['overloads', 'class C { constructor(a: string); constructor(a?: string) {} }\n'],
+		['ambient constructor', 'declare class C { private constructor(); }\n'],
+		['parameters on the next line', 'class C {\n  constructor\n  () {}\n}\n'],
+		[
+			'other members named constructor',
+			'interface I { constructor: Function }\nlet o = { constructor: 1 };\nx.constructor = 1;\n'
+		]
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

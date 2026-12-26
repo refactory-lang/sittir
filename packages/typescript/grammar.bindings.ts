@@ -1,8 +1,8 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '98aed9b089840e8f2da0ae6391ade0a6cd8d356af3d40f2585952595dc842266';
+import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+export const hash = 'b7eeeb913d25ac73b10184eda972c03d93b40afcdb77cb2540de238bc07a8056';
 
 export const renames = {
 	program: 'file',
@@ -10,6 +10,7 @@ export const renames = {
 	method_definition_plain: 'method_declaration',
 	method_definition_getter: 'getter_declaration',
 	method_definition_setter: 'setter_declaration',
+	constructor_signature: 'signature_constructor_declaration',
 	method_signature_plain: 'signature_method_declaration',
 	method_signature_getter: 'signature_getter_declaration',
 	method_signature_setter: 'signature_setter_declaration',
@@ -176,10 +177,7 @@ export default grammar(
 			],
 			nested_type_identifier: { '0': field('qualifier') },
 			new_expression: { '1/0': field('callee') },
-			object_assignment_pattern: [
-				{ '0/left:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] }) },
-				{ '0': field('name'), '2': field('default') }
-			],
+			object_assignment_pattern: { '0': field('name'), '2': field('default') },
 			optional_parameter: { '1': field('optional') },
 			program: { '0/0': field('shebang') },
 			public_field_definition_accessor: { '0/0': field('attributes') },
@@ -207,63 +205,6 @@ export default grammar(
 					'receiver',
 					match('required_parameter', { pattern: [match('this')] }, 'receiver_parameter_declaration')
 				)
-			},
-			class_body_member_method: {
-				'(method_definition)/(method_definition_plain)': ($, member) =>
-					choice(
-						member,
-						prec.dynamic(
-							1,
-							alias(
-								edit(copy('method_definition_plain'), {
-									'name:': alias('constructor', $.identifier),
-									'static:': blank(),
-									'override:': blank(),
-									'readonly:': blank(),
-									'async:': blank(),
-									'generator:': blank(),
-									'optional:': blank(),
-									'(_call_signature)': edit(copy('_call_signature'), {
-										'type_parameters:': blank(),
-										'return_type:': blank()
-									})
-								}),
-								$.constructor_declaration
-							)
-						)
-					)
-			},
-			labeled_statement: {
-				'0/label:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			primary_expression: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_lhs_expression: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_augmented_assignment_lhs: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_property_name: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			index_signature: {
-				'2/0/name:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			arrow_function_parameter: {
-				'parameter:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_property_name_import_attribute_elements: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			object_properties: {
-				'0/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] }),
-				'1/0/1/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			object_pattern_properties: {
-				'0/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] }),
-				'1/0/1/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
 			}
 		}
 	})

@@ -16,6 +16,20 @@ export namespace Declaration {
 				// claimed by t
 				readonly $path: K;
 			}
+			export namespace Signature {
+				export interface Private<G extends GrammarMap, K extends Under<'declaration.member.constructor.signature.private'> = 'declaration.member.constructor.signature.private'> extends RefinedBy<V.Declaration.Member.Constructor.Signature<G, K>, V.Modifier.Visibility.Private<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.constructor.signature.protected'> = 'declaration.member.constructor.signature.protected'> extends RefinedBy<V.Declaration.Member.Constructor.Signature<G, K>, V.Modifier.Visibility.Protected<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+				export interface Public<G extends GrammarMap, K extends Under<'declaration.member.constructor.signature.public'> = 'declaration.member.constructor.signature.public'> extends RefinedBy<V.Declaration.Member.Constructor.Signature<G, K>, V.Modifier.Visibility.Public<G>> {
+					// claimed by t
+					readonly $path: K;
+				}
+			}
 		}
 		export namespace Field {
 			export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.field.protected'> = 'declaration.member.field.protected'> extends RefinedBy<V.Declaration.Member.Field<G, K>, V.Modifier.Visibility.Protected<G>> {

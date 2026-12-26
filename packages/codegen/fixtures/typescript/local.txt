@@ -67,12 +67,12 @@ const z = `pre${x}mid\n${y}post`;
           (identifier))
         (string_fragment)))))
 
-==================================
+================================================================================
 Ambient declarations with for-let
-==================================
+================================================================================
 
 declare class Error {
-  constructor: Function
+  ctor: Function
 }
 
 declare var foo: number;
@@ -127,7 +127,7 @@ declare module Foo {
   finally { }
 }
 
----
+--------------------------------------------------------------------------------
 
 (program
   (ambient_declaration
@@ -214,16 +214,15 @@ declare module Foo {
     (class_declaration
       (identifier)
       (class_body
-        (class_body_member_declaration
-          (method_signature_plain
-            (identifier)
-            (formal_parameters
-              (formal_parameters_elements
-                (required_parameter
-                  (lhs_expression
-                    (identifier))
-                  (type_annotation
-                    (predefined_type)))))))
+        (constructor_signature
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type))))))
         (class_body_member_declaration
           (public_field_definition_plain
             (identifier)
@@ -241,7 +240,7 @@ declare module Foo {
       (qualified_identifier
         (identifier)
         (identifier))
-      (statement_block
+      (module_block
         (export_statement_default_declaration
           (variable_declaration
             (variable_declarator_plain
@@ -250,7 +249,7 @@ declare module Foo {
   (ambient_declaration
     (module
       (identifier)
-      (statement_block
+      (module_block
         (break_statement)
         (continue_statement)
         (debugger_statement)
@@ -1833,3 +1832,109 @@ let f = (a: number) => this;
                 (type_annotation
                   (predefined_type))))))
         (this)))))
+
+================================================================================
+Constructors of classes
+================================================================================
+
+class C { constructor(private a: string, readonly b?: number) {} }
+class C { constructor(a: string); constructor(a?: string) {} }
+declare class C { private constructor(); }
+class C {
+  constructor
+  () {}
+}
+interface I { constructor: Function }
+let o = { constructor: 1 };
+x.constructor = 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (required_parameter
+              (accessibility_modifier)
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))
+            (optional_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))))
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_signature
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (required_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type))))))
+      (constructor_declaration
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (optional_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))))
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (ambient_declaration
+    (class_declaration
+      (identifier)
+      (class_body
+        (constructor_signature
+          (accessibility_modifier)
+          (identifier)
+          (formal_parameters)))
+      (automatic_semicolon)))
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (identifier)
+        (formal_parameters)
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (object
+        (object_properties
+          (pair
+            (identifier)
+            (number_decimal))))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (member_expression
+          (identifier)
+          (identifier)))
+      (number_decimal))))

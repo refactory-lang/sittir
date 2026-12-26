@@ -1470,6 +1470,8 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly method: Overlay.Routes<Builders>['classBodyMemberMethod'];
 		readonly methodSig: Overlay.Routes<Builders>['classBodyMemberMethodSig'];
 		readonly staticBlock: Builders['buildClassStaticBlock'];
+		readonly constructor: Builders['buildConstructorDeclaration'];
+		readonly constructorSignature: Builders['buildConstructorSignature'];
 		readonly declaration: Builders['buildClassBodyMemberDeclaration'];
 		readonly empty: typeof F.buildEmptyMember;
 	};

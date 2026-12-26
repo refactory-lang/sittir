@@ -1851,6 +1851,49 @@
 			"field": "constructor_declaration_after"
 		}
 	],
+	"constructor_signature": [
+		{
+			"kind": "seam",
+			"field": "constructor_signature_before"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "accessibility_modifier",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "accessibility_modifier"
+						},
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "text",
+			"text": "constructor"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "parameters"
+		},
+		{
+			"kind": "slot",
+			"name": "terminator"
+		},
+		{
+			"kind": "seam",
+			"field": "constructor_signature_after"
+		}
+	],
 	"constructor_type": [
 		{
 			"kind": "seam",

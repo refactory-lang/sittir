@@ -156,6 +156,14 @@
         "named": true
       },
       {
+        "type": "constructor_declaration",
+        "named": true
+      },
+      {
+        "type": "constructor_signature",
+        "named": true
+      },
+      {
         "type": "empty_member",
         "named": true
       }
@@ -413,28 +421,6 @@
       },
       {
         "type": "with_statement",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_method_definition_class_body_member_method",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "constructor_declaration",
-        "named": true
-      },
-      {
-        "type": "method_definition_getter",
-        "named": true
-      },
-      {
-        "type": "method_definition_plain",
-        "named": true
-      },
-      {
-        "type": "method_definition_setter",
         "named": true
       }
     ]
@@ -2768,7 +2754,7 @@
       "required": true,
       "types": [
         {
-          "type": "_method_definition_class_body_member_method",
+          "type": "method_definition",
           "named": true
         }
       ]
@@ -3105,6 +3091,60 @@
         "types": [
           {
             "type": "formal_parameters",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "constructor_signature",
+    "named": true,
+    "fields": {
+      "accessibility_modifier": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "accessibility_modifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "formal_parameters",
+            "named": true
+          }
+        ]
+      },
+      "terminator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "automatic_semicolon",
+            "named": true
+          },
+          {
+            "type": "function_signature_automatic_semicolon",
             "named": true
           }
         ]

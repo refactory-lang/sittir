@@ -1258,7 +1258,7 @@ What a slot reads as once a value of type `V` was given to it, where the kind's 
 
 ### `packages/types/src/node-surface.ts::FoldGiven`
 
-A builder over one slot takes that slot's value bare or in a config under the slot's name. This puts both as the config, by the generated builder's own test: a value with a `$type` or a text is the slot's value, and an object holding the slot's key is the config. A node or config of the fold itself is given as it is.
+A builder over one slot takes that slot's value bare or in a config under the slot's name. This puts both as the config, by the generated builder's own test: a value with a `$type` or a text is the slot's value, and an object holding the slot's key is the config. A config with no keys leaves the slot out, as the builder does. A node or config of the fold itself is given as it is.
 
 ### `packages/types/src/node-surface.ts::RefusesWords`
 

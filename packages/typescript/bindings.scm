@@ -52,11 +52,14 @@
 (method_definition_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.private
 (method_definition_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.protected
 (method_definition_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.public
-(class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "constructor")))
 (constructor_declaration) @declaration.member.constructor
 ((constructor_declaration (accessibility_modifier "private")) @declaration.member.constructor.private)
 ((constructor_declaration (accessibility_modifier "protected")) @declaration.member.constructor.protected)
 ((constructor_declaration (accessibility_modifier "public")) @declaration.member.constructor.public)
+(constructor_signature) @declaration.member.constructor.signature
+((constructor_signature (accessibility_modifier "private")) @declaration.member.constructor.signature.private)
+((constructor_signature (accessibility_modifier "protected")) @declaration.member.constructor.signature.protected)
+((constructor_signature (accessibility_modifier "public")) @declaration.member.constructor.signature.public)
 (method_signature_plain) @declaration.member.method.signature
 (method_signature_plain accessor_kind: "*" @generator)
 (method_signature_plain name: (private_property_identifier) @name @privateName)
@@ -194,6 +197,7 @@
 (call_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (construct_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (constructor_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
+(constructor_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (constructor_type (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (function_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (function_expression (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
@@ -207,7 +211,6 @@
 (method_signature_setter (setter_parameters parameter: (_) @parameter))
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (call_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
-((constructor_declaration (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @dropped))) (#set! reason "a constructor does not declare a receiver"))
 (function_declaration (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (function_expression (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (function_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))

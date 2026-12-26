@@ -258,6 +258,9 @@ const CONSTRUCT_RECEIVER_WITNESSES = [
 const CONSTRUCTOR_TYPE_RECEIVER_WITNESSES = [
 	{ text: 'type T = new (this: A) => B;\n', form: ['new', { symbol: 'formal_parameters' }, '=>', { symbol: 'type' }], kind: 'constructor_type', production: CONSTRUCTOR_RECEIVER }
 ] as const;
+const CLASS_CONSTRUCTOR_WITNESSES = [
+	{ text: 'class C {\n  constructor\n  () {}\n}\n', form: ['{', { symbol: 'constructor_declaration' }, '}'], kind: 'class_body' }
+] as const;
 const DECLARE_USING = "TypeScript modifiers: a using declaration takes no `declare` (tsc TS1491)";
 const DECLARE_USING_WITNESSES = [{ text: 'declare using y = f();\n', form: ['declare', { symbol: 'using_declaration' }], kind: 'ambient_declaration', production: DECLARE_USING }] as const;
 const FLOW_MODULE_EXPORTS = "Flow's `declare module.exports: T`, a form TypeScript's grammar doesn't have (tsc TS1005)";
@@ -697,6 +700,7 @@ export default grammar(enrich(base), wire({
 		for_declaration_disposable: { 'terminator:': preference('blank') },
 		class_body_member_method: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
+		constructor_signature: { 'terminator:': preference('function_signature_automatic_semicolon') },
 		constraint: { 'operator:': preference('extends') },
 		class_body:{ before: preference('space') },
 		switch_body: { before: preference('space') },
@@ -1411,6 +1415,18 @@ export default grammar(enrich(base), wire({
 						})
 					)
 				)
+		),
+		class_body: reauthored('rejects-valid-syntax', CLASS_CONSTRUCTOR_WITNESSES, ($, original) =>
+			edit(original, { '1/0/2': choice($.class_static_block, $.constructor_declaration, $.constructor_signature) })
+		),
+		constructor_declaration: vocabulary(($) => seq($._constructor_head, field('body', $.statement_block))),
+		constructor_signature: vocabulary(($) => seq($._constructor_head, field('terminator', choice($._semicolon, $._function_signature_automatic_semicolon)))),
+		_constructor_head: vocabulary(($) =>
+			seq(
+				optional(field('accessibility_modifier', $.accessibility_modifier)),
+				field('name', alias('constructor', $.identifier)),
+				field('parameters', alias($._formal_parameters_without_receiver, $.formal_parameters))
+			)
 		),
 		_formal_parameters_without_receiver: vocabulary(($) =>
 			edit(copy('formal_parameters', { name: '_formal_parameters_without_receiver' }), { '1/elements:': alias($._formal_parameters_elements_without_receiver, $.formal_parameters_elements) })

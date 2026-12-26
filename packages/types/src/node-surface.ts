@@ -392,14 +392,16 @@ type FoldSpread<A, Self> = A extends readonly unknown[]
 type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
 export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options, Slot>, Id, Slot, Keyed, SelfHeld>;
-/** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
+/** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; a config with no keys gives nothing; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
 export type FoldGiven<I, Id, Slot extends PropertyKey, SelfHeld extends boolean = false> = I extends FoldSelf<Id, SelfHeld>
 	? I
 	: I extends { readonly $type: unknown } | string
 		? { readonly [P in Slot]: I }
 		: I extends { readonly [P in Slot]: unknown }
 			? I
-			: { readonly [P in Slot]: I };
+			: [keyof I] extends [never]
+				? {}
+				: { readonly [P in Slot]: I };
 /** What a fold builder returns for the slots `Given`: the node of the fold `Id` with each slot read as {@link FoldRead} reads it, `Given` itself when it is already such a node, and any node of the fold when nothing is known of the input. */
 export type FoldBuilt<Given, Id, Facts extends FoldFacts> = [Given] extends [infer Known] ? FoldBuiltFrom<Known, Id, Facts> : never;
 type FoldBuiltFrom<Given, Id, Facts extends FoldFacts> = [Given] extends [never]

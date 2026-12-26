@@ -394,6 +394,12 @@ export const buildMappedTypeQuestionToken = /* @__PURE__ */ dispatched(
 	() => records()?.buildMappedTypeQuestionToken ?? O.buildMappedTypeQuestionToken
 );
 export const buildMappedType = /* @__PURE__ */ dispatched(() => records()?.buildMappedType ?? O.buildMappedType);
+export const buildConstructorDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstructorDeclaration ?? O.buildConstructorDeclaration
+);
+export const buildConstructorSignature = /* @__PURE__ */ dispatched(
+	() => records()?.buildConstructorSignature ?? O.buildConstructorSignature
+);
 export const buildForBinding = /* @__PURE__ */ dispatched(() => records()?.buildForBinding ?? O.buildForBinding);
 export const buildObjectTypeContent = /* @__PURE__ */ dispatched(
 	() => records()?.buildObjectTypeContent ?? O.buildObjectTypeContent
@@ -617,9 +623,6 @@ export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
-export const buildConstructorDeclaration = /* @__PURE__ */ dispatched(
-	() => records()?.buildConstructorDeclaration ?? O.buildConstructorDeclaration
-);
 export const buildReceiverParameterDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildReceiverParameterDeclaration ?? O.buildReceiverParameterDeclaration
 );
@@ -817,6 +820,8 @@ export const _factoryMap = {
 	mapped_type_readonly_token: buildMappedTypeReadonlyToken,
 	mapped_type_question_token: buildMappedTypeQuestionToken,
 	mapped_type: buildMappedType,
+	constructor_declaration: buildConstructorDeclaration,
+	constructor_signature: buildConstructorSignature,
 	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
@@ -908,7 +913,6 @@ export const _factoryMap = {
 	_double_blankline: buildDoubleBlankline,
 	_indent: buildIndent,
 	_dedent: buildDedent,
-	constructor_declaration: buildConstructorDeclaration,
 	receiver_parameter_declaration: buildReceiverParameterDeclaration,
 	formal_parameters_elements_receiver: buildFormalParametersElementsReceiver,
 	formal_parameters_elements_receiver_group: buildFormalParametersElementsReceiverGroup,

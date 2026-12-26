@@ -301,6 +301,8 @@ export interface SubBuilderRowKind {
 	'callExpression.call': TSKindId.CallExpressionCall;
 	'callExpression.member': TSKindId.CallExpressionMember;
 	'callExpression.templateCall': TSKindId.CallExpressionTemplateCall;
+	'classBodyMember.constructor': TSKindId.ConstructorDeclaration;
+	'classBodyMember.constructorSignature': TSKindId.ConstructorSignature;
 	'classBodyMember.declaration': TSKindId.ClassBodyMemberDeclaration;
 	'classBodyMember.empty': TSKindId.EmptyMember;
 	'classBodyMember.method': TSKindId.ClassBodyMemberMethod;
