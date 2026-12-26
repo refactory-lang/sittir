@@ -601,6 +601,7 @@ export default grammar(enrich(base), wire({
 		enum_constants: { '_/separator/","/after': preference('newline') },
 		switch_block_statement_group: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		type_parameters: { '"<"/after': preference('tight'), '">"/before': preference('tight') },
+		ternary_expression: { '"?"/after': preference('space'), '":"/after': preference('space') },
 		binary_expression: { 'operator:/after': preference('space') },
 		variable_declarator: { '"="/after': preference('space') },
 		assignment_expression: { 'operator:/after': preference('space') },
