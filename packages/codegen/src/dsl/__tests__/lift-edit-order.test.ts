@@ -92,12 +92,17 @@ describe("an edit that reaches a lifted rule through the rule that holds it", ()
 		]);
 	});
 
+	it('is refused when what it writes makes the same rule change the lifted rule', async () => {
+		const { refusals } = await evaluated("rules: { left: ($, previous) => edit(previous, { '1/0/3/0/1': () => { edit(previous, { '1/0/3/0/0': field('colon') }); return $.b; } }) }");
+		expect(refusals).toEqual([expect.objectContaining({ code: 'edit-site-conflict', ownerKind: 'left', details: expect.objectContaining({ rule: '_left_optional1', editors: ['left'] }) })]);
+	});
+
 	it('is refused when what it writes changes the lifted rule from another holder', async () => {
 		const held = "seq($.word, '=', $.word, optional(seq(':', $.a)))";
 		const raw = await evaluateTempGrammar(
 			{ ...UPSTREAM, rules: UPSTREAM.rules.replace('other: ($) => $.b', `other: ($) => seq('(', repeat(${held}), ')')`) },
 			"edits: { left: { '1/0/3/0/1': () => copy('other') }, other: { '1/0/3/0/0': field('colon') } }"
 		);
-		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-site-conflict', ownerKind: 'left', details: expect.objectContaining({ rule: '_other_optional1', editors: ['other'] }) })]);
+		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-site-conflict', ownerKind: 'left', details: { rule: '_other_optional1', editors: ['other', 'left'] } })]);
 	});
 });

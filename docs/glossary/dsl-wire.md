@@ -935,13 +935,13 @@ its enriched form stay untouched.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireGetLiftBody`
 
-A lift's current body (`currentBodyOf`): its patched body, else the body its own layer function gives, else the base body. So an edit through the lift's holder applies after the lift's own `rules:` callback and edits entries, as a kind's own entries apply after its callback. Nothing for a name the base has no rule for: a `variant()` may have given the arm's reference the name of a rule it minted, and that rule is no lift.
+A lift's body as the rule whose edits run now has it (`liftVersionFor`): that rule's own version, else the version of the innermost enclosing lift that has one, else the body before any holder edited it. A lift no holder edited gives its current body (`currentBodyOf`): its patched body, else the body its own layer function gives, else the base body. So one holder never edits on top of another's edit, and an edit through the lift's holder applies after the lift's own `rules:` callback and edits entries, as a kind's own entries apply after its callback. Nothing for a name the base has no rule for: a `variant()` may have given the arm's reference the name of a rule it minted, and that rule is no lift.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireSetLiftBody`
 
-Records a patched lift body in the active wire context's patched lift bodies, and as the body its layer function gave, so the rule and every later reader have the edit. It credits the lift to the patch sites applying (`recordLiftClaim`).
+Records a patched lift body in the active wire context's patched lift bodies, and as the body its layer function gave, so the rule and every later reader have the edit. It also records it as the editing rule's version of the lift (`recordLiftVersion`). It credits the lift to the patch sites applying (`recordLiftClaim`).
 
-An edit that would be lost is refused as `edit-site-conflict`, which names the lift. That is one made after another rule has taken the lift's earlier body (`earlierReaderOf`), and one whose replacing function made another holder edit the lift, so that the body it started from (`edited`) is no longer the current one.
+An edit that would be lost is refused as `edit-site-conflict`, which names the lift. That is one made after another rule has taken the lift's earlier body (`earlierReaderOf`), and one whose replacing function made the same rule edit the lift, so that the body it started from (`edited`) is no longer the current one. Edits of one lift by two rules are judged once every rule has run (`divergeSharedLifts`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::earlierReaderOf`
 
@@ -965,7 +965,37 @@ The rule whose layer function is running now, the innermost one where one runs a
 
 ### `packages/codegen/src/dsl/wire/shared-lifts.ts::liftHoldersOf`
 
-For each lift, the rules whose bodies reference it as a lift.
+For each lift, the rules whose bodies reference it as a lift, the lift itself left out.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::LiftVersions`
+
+The bodies each edited lift has: lift → editor → body, where an editor is the rule whose entries edited it. The lift's own name holds its body before any other rule's edit, its own entries included, which is what a rule that did not edit the lift keeps.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::liftVersionFor`
+
+The version of a lift the first of the given editors has, else the body before any edit, or `undefined` for a lift no rule edited. A caller lists the editing rule first and the lifts around the edit after it, so a nested lift is read as its enclosing lift's own entries left it.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::liftEditorsOf`
+
+The rules that edited a lift, in the order of their first edit, without the lift itself.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::SharedLiftSettlement`
+
+What `divergeSharedLifts` needs beside the bodies: the symbol source for names, the lifts that are hidden, and two callbacks. `declare` registers a copy with the lift it is of and the rule that keeps it. `refuse` reports a lift two rules changed differently.
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::divergeSharedLifts`
+
+Settles the lifts that several rules share and some of them edited, once every rule has run. A path that goes through a lift edits the lift in place, so the rules that edited it keep the lift, and every other holder is pointed at a copy of the body it had before those edits.
+
+Two rules that edited one lift must have made the same body of it, nested lifts included (`differingLift`); otherwise the lift is refused, because one name can hold only one body. A rule that another editor holds as a lift is no second editor: its edit is part of the outer one. A variant counts as the rule it was split from.
+
+Lifts are settled from the outside in (`outermostFirst`), so a nested lift finds the copy of the lift around it as a holder of its own, and that copy keeps the version its original had.
+
+A copy of a hidden lift is hidden and named like one (`hiddenCopyName`), because a visible name would add a node to the parse. Any other copy is named as a group of its holder (`visibleGroupSynthName`).
+
+### `packages/codegen/src/dsl/wire/shared-lifts.ts::variantsOf`
+
+The variants an owner's body references, and theirs in turn, read from each reference's `variantOf`.
 
 ### `packages/codegen/src/dsl/wire/shared-lifts.ts::holdsLift`
 
@@ -2312,9 +2342,29 @@ Whether a wire is applied inside a path edit.
 
 Whether a rule is shown under a display name.
 
-### `packages/codegen/src/dsl/wire/wire.ts::WireContext::currentLift`
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::enclosingLifts`
 
-The rule the wire pass is lifting now, or null outside a lift. Under a refused entry it is `'scoped'`.
+The lifts the running edit has entered, outermost first, empty outside a lift. The innermost one owns the fields the edit writes (`wireGetFieldOwner`). Under a refused entry it is `'scoped'`.
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftVersions`
+
+The version of each edited lift that each editing rule has (`LiftVersions`). `recordLiftVersion` is its only writer, and it replaces the inner map on every write, because a refused entry restores the outer map alone (`'undone'`).
+
+### `packages/codegen/src/dsl/wire/wire.ts::WireContext::liftCopies`
+
+Each copy `divergeSharedLifts` made, by name, with the lift it is of and the rule that keeps it (`LiftCopy`). The layer's fixpoint check reads it, so enrich recognises a copy as its own earlier work.
+
+### `packages/codegen/src/dsl/wire/wire.ts::recordLiftVersion`
+
+Stores a lift body as the editing rule's version (`liftEditorOf`). The first edit of a lift also stores `before`, the body it had until then, under the lift's own name.
+
+### `packages/codegen/src/dsl/wire/wire.ts::liftEditorOf`
+
+The rule an edit belongs to: the one whose layer function runs, or the rule it was split from when it is a variant, so a variant and its parent edit a lift as one.
+
+### `packages/codegen/src/dsl/wire/wire.ts::sharedLiftRefusal`
+
+The blocking `edit-site-conflict` for a lift two rules changed differently. It names both rules and the lift, and proposes an edit of the lift itself, which every holder gets.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::wireGetFieldOwner`
 
