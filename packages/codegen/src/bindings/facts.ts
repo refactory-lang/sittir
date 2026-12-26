@@ -68,6 +68,7 @@ export interface ClaimFact {
 	readonly value?: boolean | number;
 	readonly exact?: true;
 	readonly part?: string;
+	readonly place?: string;
 	readonly token?: string;
 }
 

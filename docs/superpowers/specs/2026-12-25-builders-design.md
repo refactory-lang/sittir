@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built. Its text still stands in the [factory surface notes](../../factory-surface-issues.md#the-contract-loose--strict--six-coercions) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -43,9 +43,89 @@ The user decided this for every rule of the kind on 2026-12-25 ("Write it; 'runt
 
 ## 2. What a builder is given
 
-There are two surfaces. The strict one takes nodes: each child is built by its own builder. The loose one is the default, and takes texts, numbers, arrays and plain objects as well. A setter takes what its builder takes in that slot, on both.
+There are two surfaces. The strict one takes nodes: each child is built by its own builder. The loose one is the default, and takes texts, numbers, arrays and plain objects as well. Whatever the strict one takes, the loose one takes too: a built node that fits the slot goes in untouched and is never read again as something else.
 
-The rules for the loose surface are in the [factory surface notes](../../factory-surface-issues.md#the-contract-loose--strict--six-coercions): what a text, an array, a plain object and a node become, and which kind a lone node goes into. They move into this section when the change that lets setters take a lone node is on `master`. Until then that text is the authority.
+The loose surface never chooses a kind by looking at a value's shape. The slot decides, the caller names the kind, or the grammar declares a default.
+
+**What a setter takes** (the user, 2026-12-25: "Right - setters stay strict so that the setter doesn't have to call the builder, but (loose) config and drafts coerce"). A setter takes every node, every kind id and every array of them that its slot's builder takes, an empty array and one of unknown length too, and puts each where the builder puts it. Texts, numbers and configs go to a builder, or to a slot of a draft, which takes what the default builder's config takes there. No rule and no type depends on a slot's name.
+
+### What each input becomes
+
+Comments and tests cite these rules by number, so the numbers stay.
+
+| rule | given | becomes | where |
+| --- | --- | --- | --- |
+| 1 | a string | a text leaf | the slot takes leaves, and the text matches the pattern of one, in the lexer's order |
+| 3 | a plain object | a kind's config, with its options beside its slots | the kind is `$type` (a kind id), else the slot's only kind, else an error |
+| 4 | an array | a list, each item given to the list's item slot | see [Arrays](#arrays) |
+| 5 | a node, a `$type` object or a bare kind id | itself, or a kind that holds it | see [Which kind a node goes into](#which-kind-a-node-goes-into) |
+| 6 | a string, a number, a boolean or an array, with no `$type` | the slot's declared default (`arm.default`) | the slot has one candidate or declares a default, else an error |
+| 7 | nothing | nothing | whatever the strict surface lets you leave out. A builder whose slots can all be left out is called with no argument |
+
+Rule 2 chose a keyword or an enum member from a text or a number. It is gone.
+
+### Enum members, words and numbers
+
+- **An enum member is given by its kind id,** never by its text (the user, 2026-12-15: "take the enum values (kindIds) only - no runtime lookup"), also in a slot that holds nothing else. `typeAnnotation(TSKindId.StringKeyword)` builds the keyword type and `typeAnnotation('string')` doesn't compile. The check in the types is generated from the enum's members and costs nothing at run time (the user, 2026-12-15: "Add the type guard").
+- **A word that is no enum member,** in an operator slot for instance, is given by its text or its kind id (the user, 2026-12-22: "Enum members only", and "Keep both forms"). A text that is both, such as rust's `bool` or typescript's `any`, is the word.
+- **A member's text that gets past the types** goes through rule 1 like any other: it becomes the leaf it matches, which prints the same text. If no leaf of the slot matches, it is refused in every mode, and the error names the slot and the member's kind id. Under `verifyStructure: 'runtime'` it is always refused.
+- **A number that isn't a kind id the slot holds is a number.** Where the slot takes one it builds the literal, so typescript's `arguments(75)` is `(75)`, although 75 is also the id of `super`. Only the types can refuse a kind id there. A member of the caller's own enum is a number.
+- **Where the slot takes no number,** a loose builder refuses it at the call and names the slot. A strict one builds the node, which fails when it is printed, or at the call under `'runtime'`.
+
+### Which kind a node goes into
+
+The first of these that applies decides, in the types and at run time alike:
+
+1. **Its own kind.** The slot holds it: the node goes in as it is.
+2. **The one kind that can hold it.** A kind that writes text of its own gives way to the slot's declared default where both hold some of the same nodes: there the default says which of them stand in the slot, and the others are refused. The arm of a java `switch` that runs statements takes a call, as an expression statement, and refuses `x + 1`, which only a `throw` could hold.
+3. **The one that writes nothing of its own,** all the way down, where several can hold it. What prints is then the node's own text. A comment before the node ends its line. So where that kind stays on the line it opens on, and the slot also holds a list that starts on a new one, the node goes into the list: python's `whileStatement({ condition, body: foo })` is `while a: foo`, and with `# note` before `foo` it is a block that holds both.
+4. **The slot's declared default,** where it is no list and can hold the node. In java, C# and typescript an expression given where a statement goes becomes an expression statement this way (the user, 2026-12-23): typescript's `ifStatement({ condition, consequence: call })` is `if (c) f();`.
+5. **The only item of the list** that an array at the slot builds: `node` means `[node]` (the user, 2026-12-24). Python's `whileStatement({ condition, body: ifStatement })` is a loop with that one statement in it, and go's `returnType: (Map)` is `((Map))`. A slot takes what the list's own builder takes. A kind of the slot that takes one item of its list this way takes every item that no other kind of the slot can hold: go's `ifStatement({ …, alternative: call })` is `else { a() }`, as it is for a name.
+
+Otherwise the types refuse the node, and so does `'runtime'`. By default nothing is checked: the slot keeps the value as it was given and writes its text.
+
+**What "can hold it" means.** The kind's sole required slot takes the node, itself or in a kind of its own.
+
+- Where the slot holds a kind only in a narrower form, what that form's slot takes decides: an embedded go field is `*T` for a type's name, and never `*interface{}`.
+- Optional slots may stand beside the required one if the kind then writes nothing of its own: go's `block(identifier)` is `{ a }`, an expression statement in a statement list, and never the label `a:`, whose kind can hold an identifier too but adds the colon.
+- The members of an enum that the slot reaches count too, so `returnType: TSKindId.StringKeyword` builds the type annotation.
+
+### What a kind may write around it
+
+A kind takes a bare node only in one of these cases (the user, 2026-12-26):
+
+- **Its marks enclose the node, and hold no word:** `( … )`, `{ … }`, `"…"`, `${ … }`.
+- **Everything the slot can hold gets the same text.** A slot of one kind is always such a slot: java's superclass `A` is written `extends A`, and a decorator gets its `@`. A typescript return type gets its `:`.
+- **The grammar declares the kind the slot's default.** An expression becomes C#'s method body `=> x` or the end of a query `select x`, python's `print x`, and rust's statement `x;`. A statement given as the alternative of python's `if` becomes its `else`.
+
+Otherwise the types refuse the node, and the caller names the kind. So rust's `{ ..g() }`, python's `{**x}` and go's `default: a()` are never written for a bare `g()`, `x` or `a()`. A line break or an indent that a kind brings with it is layout, not text.
+
+The generator reads all of this from the grammar; no slot or kind is listed by name. Today the builders hold back only a word that a kind folds into itself: rust's `lineComment` takes no bare doc comment, `visibilityModifier` no bare path, and java's `parenthesizedExpression` no `a.b` for `(a.b.this)` (the user, 2026-11-08: "Approve both", then "Keep it general (Recommended)"). The rest is [being built](https://github.com/refactory-lang/sittir/issues/1710).
+
+### Texts, numbers and booleans
+
+A text goes where a node of the leaf it reads as would go: into the one kind that writes nothing (C#'s `collectionExpression('a', 'b')` is `[a, b]`), else into the default (typescript's `statementBlock('x')` is `{ x; }`). Rule 6 comes first, and otherwise the text is refused, as the node is. A number or a boolean goes where the literal it builds would go: typescript's `statementBlock(1)` is `{ 1; }`. At a slot that holds a name of its own, a text is one of the slot's own leaves or refused (typescript's `typeAnnotation('1')`), so what a built node reads there stays a name.
+
+### Arrays
+
+- **Where one is taken:** the slot's only kind is a list, or the only one beside plain text (a name, a keyword, a `;`), or `arm.default` names a list. At any other slot the types refuse an array and the build throws. A kind of one child takes the arrays its child's slot takes. A `repeat` slot takes its items one by one.
+- **One value alone** is a list of it where the list is the slot's only kind, or where step 5 above says so.
+- **An empty array** at an optional slot builds the kind's empty form where it has one: a place inside it even with nothing there, as between brackets (java's `body: []` is `{ }`), or one where each of its required parts has such a form (typescript's `finalizer: []` is `finally { }`). Anywhere else it is the slot left out: python's `typeParameters: []`, rust's `whereClause: []`, and `ir.arguments([])`, which prints `()`. At a required slot of a list that can't be empty the builder throws and names the slot.
+- **An array whose only item is the list it would build** is that list. Where such a list can hold one of its own kind, itself or in a kind that adds no text, it is an item: java's `body: [block]` is a block in the body, and go's `value: [{3}]` is `{{3}}`.
+- **What a slot's own list gave stays its item.** A filter that leaves one block of java's `void f() { { a(); } }` keeps both pairs of braces. An array set where the slot already holds that list keeps the list's own settings, its trailing comma among them.
+
+### Options
+
+A kind's options sit flat in its own config, beside its slots, at every depth, and each is optional (`ConfigOf<K> & OptionsOf<K>`; the user, 2026-12-01): `{ $type: 'expression_statement', expression: e, terminator: ';' }`. An item of a list carries its own options, and on a slot of several kinds each kind's config takes that kind's. The strict builder keeps its options as the last parameter, `expressionStatement(e, { terminator: ';' })`. An option given in the config and in that parameter is refused as given twice. A list's spread form takes them as a leading object, `args({ delimiter: Delimiter.Trailing }, a, b)`. The node stores each choice, and the writer reads it there.
+
+### What the loose surface never does
+
+- **Guess a kind from an object's keys.** A config names its kind unless the slot has only one, and rule 6 never applies to it.
+- **Choose a form.** The caller names it (`ir.callExpression.call`), on both surfaces alike. A bare call builds the default form the grammar declares.
+
+### It is code
+
+The generated coercers hold all of this as code, never as tables read at run time (the user, 2026-12-23: "I don't like using generated tables at run time", then "Close it, generate code"). Each distinct slot has one function: a `switch` on the kind id, the slot's own texts and patterns, and direct calls to the builders. No kind name is looked up or compared, no option is looked up, and no builder is found by name. Slots with the same answer share a function. The portable builders follow the same rule.
 
 ## 3. Groups sit on their parent
 
@@ -108,7 +188,7 @@ A node of such a kind is typed with the branch or without it (the user, 2026-11-
 
 ### A setter crosses arms
 
-Setting a slot that only another arm holds gives that arm and clears the slots only the old arm held (the user, 2026-11-23): on the `= 1` of rust's `#[a = 1]`, `$with.arguments(x)` gives `(x)`. A slot every arm holds keeps its value. Clearing a slot its arm requires is a type error, unless the choice has an empty arm.
+Setting a slot that only another arm holds gives that arm and clears the slots only the old arm held (the user, 2026-11-23): on the `= 1` of rust's `#[a = 1]`, `$with.arguments(x)` gives `(x)`. A slot every arm holds keeps its value. Clearing a slot its arm requires is a type error, unless the choice has an empty arm. By default a setter checks nothing beyond the types. An edit that gets past them and leaves the node in no arm is written as it is, and `'runtime'` throws (the user, 2026-12-26, on the check that every setter of such a choice ran: "That simply shouldn't be there"). That check is [still in the code](https://github.com/refactory-lang/sittir/issues/1709).
 
 This is not an [exclusion](#9-what-one-node-may-hold-exclusions). An arm says which slots a node has. An exclusion forbids two facts that the arm has room for, and there a setter clears nothing.
 
