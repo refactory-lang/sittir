@@ -136,35 +136,36 @@ static bool scan_template_chars(TSLexer *lexer) {
     }
 }
 
-static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment, bool *line_break) {
+static bool pass_whitespace_and_comments(TSLexer *lexer, void (*pass)(TSLexer *), bool *scanned_comment,
+                                         bool *line_break) {
     for (;;) {
         while (iswspace(lexer->lookahead)) {
             *line_break |= lexer->lookahead == '\n';
-            skip(lexer);
+            pass(lexer);
         }
 
         if (lexer->lookahead == '/') {
-            skip(lexer);
+            pass(lexer);
 
             if (lexer->lookahead == '/') {
-                skip(lexer);
+                pass(lexer);
                 while (lexer->lookahead != 0 && lexer->lookahead != '\n') {
-                    skip(lexer);
+                    pass(lexer);
                 }
                 *scanned_comment = true;
             } else if (lexer->lookahead == '*') {
-                skip(lexer);
+                pass(lexer);
                 *scanned_comment = true;
                 while (lexer->lookahead != 0) {
                     *line_break |= lexer->lookahead == '\n';
                     if (lexer->lookahead == '*') {
-                        skip(lexer);
+                        pass(lexer);
                         if (lexer->lookahead == '/') {
-                            skip(lexer);
+                            pass(lexer);
                             break;
                         }
                     } else {
-                        skip(lexer);
+                        pass(lexer);
                     }
                 }
             } else {
@@ -174,6 +175,10 @@ static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment, 
             return true;
         }
     }
+}
+
+static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment, bool *line_break) {
+    return pass_whitespace_and_comments(lexer, skip, scanned_comment, line_break);
 }
 
 // The words ECMAScript reserves, which no binding can be named.
@@ -424,14 +429,16 @@ static bool scan_out_modifier(TSLexer *lexer) {
     lexer->result_symbol = OUT_MODIFIER;
     bool scanned_comment = false;
     bool line_break = false;
-    if (!scan_whitespace_and_comments(lexer, &scanned_comment, &line_break) || !is_identifier_part(lexer->lookahead)) {
+    // `skip` would move the token's start behind the word.
+    if (!pass_whitespace_and_comments(lexer, advance, &scanned_comment, &line_break) ||
+        !is_identifier_part(lexer->lookahead)) {
         return false;
     }
     for (unsigned i = 0; i < 7; i++) {
         if (lexer->lookahead != "extends"[i]) {
             return true;
         }
-        skip(lexer);
+        advance(lexer);
     }
     return is_identifier_part(lexer->lookahead);
 }

@@ -6362,6 +6362,34 @@
     "wrappedText": "function _f<R>() {}"
   },
   {
+    "expectedOutput": "R",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "R",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nmodule Promise {\n    var on: {}\n    export function resolve<R>(value?: Thenable<R>): Promise<R>;\n}\n\ndeclare module \"example\"\n\ndeclare module \"example\" { }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "R",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "R",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<R>() {}"
+  },
+  {
     "expectedOutput": "(value?: Thenable<R>)",
     "grammar": "typescript",
     "input": {
@@ -12342,6 +12370,62 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nclass Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nclass Foo {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n\n  public readonly async bar?<T>();\n  private static bar();\n  private static async bar(): T;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
     "sourceIn": "T",
     "wrappedOffset": 12,
     "wrappedText": "function _f<T>() {}"
@@ -18947,6 +19031,34 @@
     "wrappedText": "function _f<Bar>() {}"
   },
   {
+    "expectedOutput": "Bar",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "Bar",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nclass Foo<Bar> extends Baz { bar = 5; static one(a) { return a; }; two(b) { return b; } three(c) { return c; } }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "Bar",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "Bar",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<Bar>() {}"
+  },
+  {
     "expectedOutput": "extends Baz",
     "grammar": "typescript",
     "input": {
@@ -24783,6 +24895,62 @@
     "sourceIn": "B,\n  C,",
     "wrappedOffset": 12,
     "wrappedText": "function _f<B, C,>() {}"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "C",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "C",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "C",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "C",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<C>() {}"
   },
   {
     "expectedOutput": "{}",
@@ -39769,6 +39937,207 @@
     "wrappedText": "function _f<const T, const U extends string>() {}"
   },
   {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "U",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "U",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "U",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<U>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "U",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "U",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "U",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<U>() {}"
+  },
+  {
+    "expectedOutput": "const T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": true,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "const T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "const T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<const T>() {}"
+  },
+  {
+    "expectedOutput": "const U extends string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": true,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 19,
+        "_type": 61
+      },
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (predefined_type)))",
+    "expectedSourceOut": "const U extends string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "const U extends string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<const U extends string>() {}"
+  },
+  {
     "expectedOutput": "T[]",
     "grammar": "typescript",
     "input": {
@@ -40014,6 +40383,29 @@
     "sourceIn": "[]",
     "wrappedOffset": 8,
     "wrappedText": "let _ = [];"
+  },
+  {
+    "expectedOutput": "extends string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 19,
+      "_type": 61
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\nfunction greeter(person: string) {\n  return \"Hello, \" + person;\n}\n\nfunction foo<T>(x: T): T {\n\n}\n\nfunction foo<T, U>(a: T[], f: (x: T) => U): U[] {\n\n}\n\nfunction foo<T, U>(this: T[]): U[] {\n  return []\n}\n\nfunction foo<const T, const U extends string>(x: T, y: U) {\n\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (predefined_type))",
+    "expectedSourceOut": "extends string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": "extends string",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U extends string>() {}"
   },
   {
     "expectedOutput": "\nconst lines = new Array<DiffLine>()\n",
@@ -42163,6 +42555,62 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
+    "sourceIn": "A",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<A>() {}"
+  },
+  {
+    "expectedOutput": "A",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\n<A>(amount, interestRate, duration): number => 2\n\nfunction* foo<A>(amount, interestRate, duration): number {\n\tyield amount * interestRate * duration / 12\n}\n\n(module: any): number => 2\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "A",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "A",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<A>() {}"
+  },
+  {
+    "expectedOutput": "A",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\n<A>(amount, interestRate, duration): number => 2\n\nfunction* foo<A>(amount, interestRate, duration): number {\n\tyield amount * interestRate * duration / 12\n}\n\n(module: any): number => 2\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "A",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
     "sourceIn": "A",
     "wrappedOffset": 12,
     "wrappedText": "function _f<A>() {}"
@@ -55033,6 +55481,62 @@
     "wrappedText": "function _f<T1, T2>() {}"
   },
   {
+    "expectedOutput": "T1",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T1",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nlet x: new < T1, T2 > ( p1, p2 ) => R;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T1",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T1",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T1>() {}"
+  },
+  {
+    "expectedOutput": "T2",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T2",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nlet x: new < T1, T2 > ( p1, p2 ) => R;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T2",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T2",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T2>() {}"
+  },
+  {
     "expectedOutput": "(p1, p2)",
     "grammar": "typescript",
     "input": {
@@ -61306,6 +61810,96 @@
     "wrappedText": "function _f<T, U extends B>() {}"
   },
   {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "U extends B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 19,
+        "_type": {
+          "$text": "B",
+          "$type": 1
+        }
+      },
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (identifier)))",
+    "expectedSourceOut": "U extends B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "U extends B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<U extends B>() {}"
+  },
+  {
+    "expectedOutput": "extends B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 19,
+      "_type": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (identifier))",
+    "expectedSourceOut": "extends B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": "extends B",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U extends B>() {}"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(object_type)",
     "expectedSourceOut": "{\n}",
@@ -62409,6 +63003,62 @@
     "sourceIn": "B,\n  C,",
     "wrappedOffset": 12,
     "wrappedText": "function _f<B, C,>() {}"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends G, H<T> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "C",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "C",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nclass A<\n  B,\n  C,\n> {}\n\nclass D extends A<\n  X,\n  Y,\n> {}\n\nclass E extends funThatEvalsToClass()<\n  X,\n  Y,\n> {}\n\nclass F extends G, H<T> {}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "C",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "C",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<C>() {}"
   },
   {
     "expectedOutput": "{}",
@@ -64195,6 +64845,68 @@
     "sourceIn": "T: Element",
     "wrappedOffset": 12,
     "wrappedText": "function _f<T: Element>() {}"
+  },
+  {
+    "expectedOutput": "T: Element",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 73,
+        "_type": {
+          "$text": "Element",
+          "$type": 1
+        }
+      },
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype HandlerFunction<T: Element> = void\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (identifier)))",
+    "expectedSourceOut": "T: Element",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T: Element",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T: Element>() {}"
+  },
+  {
+    "expectedOutput": ": Element",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 73,
+      "_type": {
+        "$text": "Element",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\ntype HandlerFunction<T: Element> = void\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (identifier))",
+    "expectedSourceOut": ": Element",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": ": Element",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U : Element>() {}"
   },
   {
     "expectedOutput": "\ninterface X {\n  x(): Promise<Array<Foo>>;\n}\n\nvar y: Map<number, Promise<Map<bool, Map<Foo, Bar>>>>\n",
@@ -68936,6 +69648,34 @@
     "wrappedText": "function _f<T>() {}"
   },
   {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nexport type NoInfer<T> = T & { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
     "expectedOutput": "T & {\n  [K in keyof T]: T[K]\n}",
     "grammar": "typescript",
     "input": {
@@ -70665,6 +71405,34 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nfunction f(x: any): asserts x is number {\n}\n\nclass Foo<T> {\n  test(): this is T {}\n}\n\nfunction isT(t: T): t is T {\n  return true\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
     "sourceIn": "T",
     "wrappedOffset": 12,
     "wrappedText": "function _f<T>() {}"
@@ -76590,6 +77358,184 @@
     "wrappedText": "function _f<S extends string>() {}"
   },
   {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "C",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "C",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "C",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "C",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<C>() {}"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "C",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "C",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "C",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "C",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<C>() {}"
+  },
+  {
+    "expectedOutput": "S extends string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 19,
+        "_type": 61
+      },
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "S",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (predefined_type)))",
+    "expectedSourceOut": "S extends string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "S extends string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<S extends string>() {}"
+  },
+  {
+    "expectedOutput": "S extends string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 19,
+        "_type": 61
+      },
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "S",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (predefined_type)))",
+    "expectedSourceOut": "S extends string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "S extends string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<S extends string>() {}"
+  },
+  {
     "expectedOutput": "`${B}${C}`",
     "grammar": "typescript",
     "input": {
@@ -78333,6 +79279,52 @@
     "wrappedText": "let _ = \".\";"
   },
   {
+    "expectedOutput": "extends string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 19,
+      "_type": 61
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (predefined_type))",
+    "expectedSourceOut": "extends string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": "extends string",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U extends string>() {}"
+  },
+  {
+    "expectedOutput": "extends string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 19,
+      "_type": 61
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\ntype A<B, C> = `${B}${C}`;\ntype A = `${B[0]}-foo-${C}-bar-${D<U, D>}`\ntype A = `[${'a'}${0}]`\ntype A<B, C> = B extends C\n  ? C extends string\n    ? `${C}${\"\" extends C ? \"\" : \".\"}${B}`\n    : never\n  : never\ntype Trim<S extends string> = S extends `${infer R}` ? Trim<R>  : S;\ntype A = `${true & ('foo' | false)}`;\ntype StringToNumber<S extends string> = S extends `${infer N extends number}` ? N : never;"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (predefined_type))",
+    "expectedSourceOut": "extends string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": "extends string",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U extends string>() {}"
+  },
+  {
     "expectedOutput": "infer R",
     "grammar": "typescript",
     "input": {
@@ -79133,6 +80125,62 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B> = { [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B] };\ntype A<B> = { [B in keyof C & string as `${P}1` | `${P}2`]: A[B] }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype A<B> = { [B in keyof C & string as `get${Capitalize<P>}`]: () => A[B] };\ntype A<B> = { [B in keyof C & string as `${P}1` | `${P}2`]: A[B] }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
     "sourceIn": "B",
     "wrappedOffset": 12,
     "wrappedText": "function _f<B>() {}"
@@ -82751,6 +83799,238 @@
     "wrappedText": "function _f<T extends new (...args: any) => any>() {}"
   },
   {
+    "expectedOutput": "T extends abstract new (...args: any) => any",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 19,
+        "_type": {
+          "$type": 339,
+          "_abstract": true,
+          "_parameters": {
+            "$type": 290,
+            "_elements": {
+              "$type": 377,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 327,
+                  "_attributes": [],
+                  "_name": {
+                    "$type": 293,
+                    "_lhs_expression": {
+                      "$text": "args",
+                      "$type": 1
+                    }
+                  },
+                  "_override": false,
+                  "_readonly": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 58
+                  }
+                }
+              ]
+            }
+          },
+          "_type": 58
+        }
+      },
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype Foo<T extends abstract new (...args: any) => any> = T;\ntype Foo<T extends new (...args: any) => any> = T;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (constructor_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (predefined_type))))) type: (predefined_type))))",
+    "expectedSourceOut": "T extends abstract new (...args: any) => any",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T extends abstract new (...args: any) => any",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T extends abstract new (...args: any) => any>() {}"
+  },
+  {
+    "expectedOutput": "T extends new (...args: any) => any",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 19,
+        "_type": {
+          "$type": 339,
+          "_abstract": false,
+          "_parameters": {
+            "$type": 290,
+            "_elements": {
+              "$type": 377,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 327,
+                  "_attributes": [],
+                  "_name": {
+                    "$type": 293,
+                    "_lhs_expression": {
+                      "$text": "args",
+                      "$type": 1
+                    }
+                  },
+                  "_override": false,
+                  "_readonly": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 58
+                  }
+                }
+              ]
+            }
+          },
+          "_type": 58
+        }
+      },
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype Foo<T extends abstract new (...args: any) => any> = T;\ntype Foo<T extends new (...args: any) => any> = T;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (constructor_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (predefined_type))))) type: (predefined_type))))",
+    "expectedSourceOut": "T extends new (...args: any) => any",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T extends new (...args: any) => any",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T extends new (...args: any) => any>() {}"
+  },
+  {
+    "expectedOutput": "extends abstract new (...args: any) => any",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 19,
+      "_type": {
+        "$type": 339,
+        "_abstract": true,
+        "_parameters": {
+          "$type": 290,
+          "_elements": {
+            "$type": 377,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 327,
+                "_attributes": [],
+                "_name": {
+                  "$type": 293,
+                  "_lhs_expression": {
+                    "$text": "args",
+                    "$type": 1
+                  }
+                },
+                "_override": false,
+                "_readonly": false,
+                "_type": {
+                  "$type": 330,
+                  "_type": 58
+                }
+              }
+            ]
+          }
+        },
+        "_type": 58
+      }
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\ntype Foo<T extends abstract new (...args: any) => any> = T;\ntype Foo<T extends new (...args: any) => any> = T;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (constructor_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (predefined_type))))) type: (predefined_type)))",
+    "expectedSourceOut": "extends abstract new (...args: any) => any",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": "extends abstract new (...args: any) => any",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U extends abstract new (...args: any) => any>() {}"
+  },
+  {
+    "expectedOutput": "extends new (...args: any) => any",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 19,
+      "_type": {
+        "$type": 339,
+        "_abstract": false,
+        "_parameters": {
+          "$type": 290,
+          "_elements": {
+            "$type": 377,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 327,
+                "_attributes": [],
+                "_name": {
+                  "$type": 293,
+                  "_lhs_expression": {
+                    "$text": "args",
+                    "$type": 1
+                  }
+                },
+                "_override": false,
+                "_readonly": false,
+                "_type": {
+                  "$type": 330,
+                  "_type": 58
+                }
+              }
+            ]
+          }
+        },
+        "_type": 58
+      }
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\ntype Foo<T extends abstract new (...args: any) => any> = T;\ntype Foo<T extends new (...args: any) => any> = T;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (constructor_type parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (rest_pattern (identifier)) type: (type_annotation type: (predefined_type))))) type: (predefined_type)))",
+    "expectedSourceOut": "extends new (...args: any) => any",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": "extends new (...args: any) => any",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U extends new (...args: any) => any>() {}"
+  },
+  {
     "expectedOutput": "abstract new (...args: any) => any",
     "grammar": "typescript",
     "input": {
@@ -83367,6 +84647,34 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype Foo<T> = abstract new () => T;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
     "sourceIn": "T",
     "wrappedOffset": 12,
     "wrappedText": "function _f<T>() {}"
@@ -104507,6 +105815,314 @@
     "wrappedText": "function _f<X>() {}"
   },
   {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "X",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "X",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "X",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<X>() {}"
+  },
+  {
+    "expectedOutput": "Y",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "Y",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "Y",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "Y",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<Y>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "X",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "X",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "X",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<X>() {}"
+  },
+  {
+    "expectedOutput": "Y",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "Y",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "Y",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "Y",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<Y>() {}"
+  },
+  {
+    "expectedOutput": "X",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "X",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "X",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<X>() {}"
+  },
+  {
+    "expectedOutput": "Y",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "Y",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "Y",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "Y",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<Y>() {}"
+  },
+  {
+    "expectedOutput": "X",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "X",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "X",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<X>() {}"
+  },
+  {
+    "expectedOutput": "X",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "X",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "X",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<X>() {}"
+  },
+  {
+    "expectedOutput": "X",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "X",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ntype T = X extends Y ? Z : Y\ntype T = X extends Y ? X : Y\ntype F<T, X, Y> = ((t: T) => X extends Y ? X : Y) extends ((t: T) => X extends Y ? Y : X) ? X : Y\ntype F<T, X, Y> = (t: T) => X extends Y ? X : Y extends (t: T) => X extends Y ? Y : X ? X : Y\ntype T<X, Y> = T extends X<infer Y> ? Y : X\ntype T<X> = X extends (infer X)[] ? X : never;\ntype T<X> = T extends { x: infer X } ? X : never;\ntype T<X> = T extends { x: infer X extends number } ? X : never;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "X",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "X",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<X>() {}"
+  },
+  {
     "expectedOutput": "((t: T) => X extends Y ? X : Y)",
     "grammar": "typescript",
     "input": {
@@ -108322,6 +109938,62 @@
     "wrappedText": "function _f<K, V>() {}"
   },
   {
+    "expectedOutput": "K",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "K",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nexport interface Foo {\n  OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "K",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "K",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<K>() {}"
+  },
+  {
+    "expectedOutput": "V",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "V",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\nexport interface Foo {\n  OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "V",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "V",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<V>() {}"
+  },
+  {
     "expectedOutput": "(iter: Iterable.Keyed<K, V>)",
     "grammar": "typescript",
     "input": {
@@ -112022,6 +113694,118 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I {\n  <T>(x: T): T\n  <U>(y: U): U\n}\ntype T = {\n  x: number\n  <B>(y: B): B\n};\ntype T = {\n  new (): Date\n  <B>(y: B): B\n};\nclass C {\n  m\n  (x: number) {}\n}\nx = a\n<b;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
+    "expectedOutput": "U",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I {\n  <T>(x: T): T\n  <U>(y: U): U\n}\ntype T = {\n  x: number\n  <B>(y: B): B\n};\ntype T = {\n  new (): Date\n  <B>(y: B): B\n};\nclass C {\n  m\n  (x: number) {}\n}\nx = a\n<b;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "U",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "U",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<U>() {}"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I {\n  <T>(x: T): T\n  <U>(y: U): U\n}\ntype T = {\n  x: number\n  <B>(y: B): B\n};\ntype T = {\n  new (): Date\n  <B>(y: B): B\n};\nclass C {\n  m\n  (x: number) {}\n}\nx = a\n<b;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<B>() {}"
+  },
+  {
+    "expectedOutput": "B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I {\n  <T>(x: T): T\n  <U>(y: U): U\n}\ntype T = {\n  x: number\n  <B>(y: B): B\n};\ntype T = {\n  new (): Date\n  <B>(y: B): B\n};\nclass C {\n  m\n  (x: number) {}\n}\nx = a\n<b;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
     "sourceIn": "B",
     "wrappedOffset": 12,
     "wrappedText": "function _f<B>() {}"
@@ -118782,6 +120566,336 @@
     "wrappedText": "function _f<T>() {}"
   },
   {
+    "expectedOutput": "in T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": true,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "in T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "in T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<in T>() {}"
+  },
+  {
+    "expectedOutput": "out U",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": true,
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter covariant: (out_modifier) name: (identifier))",
+    "expectedSourceOut": "out U",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "out U",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<out U>() {}"
+  },
+  {
+    "expectedOutput": "in out V",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": true,
+      "_covariant": true,
+      "_name": {
+        "$text": "V",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter covariant: (out_modifier) name: (identifier))",
+    "expectedSourceOut": "in out V",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "in out V",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<in out V>() {}"
+  },
+  {
+    "expectedOutput": "const in T extends A",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": true,
+      "_constraint": {
+        "$type": 365,
+        "_operator": 19,
+        "_type": {
+          "$text": "A",
+          "$type": 1
+        }
+      },
+      "_contravariant": true,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) constraint: (constraint type: (identifier)))",
+    "expectedSourceOut": "const in T extends A",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "const in T extends A",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<const in T extends A>() {}"
+  },
+  {
+    "expectedOutput": "out U = B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": true,
+      "_default": {
+        "$type": 364,
+        "_type": {
+          "$text": "B",
+          "$type": 1
+        }
+      },
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter covariant: (out_modifier) name: (identifier) default: (default_type type: (identifier)))",
+    "expectedSourceOut": "out U = B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "out U = B",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<out U = B>() {}"
+  },
+  {
+    "expectedOutput": "const in T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": true,
+      "_contravariant": true,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "const in T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "in const T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<const in T>() {}"
+  },
+  {
+    "expectedOutput": "const out U",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": true,
+      "_contravariant": false,
+      "_covariant": true,
+      "_name": {
+        "$text": "U",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter covariant: (out_modifier) name: (identifier))",
+    "expectedSourceOut": "const out U",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "const out U",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<const out U>() {}"
+  },
+  {
+    "expectedOutput": "out",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "out",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "out",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "out",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<out>() {}"
+  },
+  {
+    "expectedOutput": "T = out",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_default": {
+        "$type": 364,
+        "_type": {
+          "$text": "out",
+          "$type": 1
+        }
+      },
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier) default: (default_type type: (identifier)))",
+    "expectedSourceOut": "T = out",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T = out",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T = out>() {}"
+  },
+  {
+    "expectedOutput": "in out out",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": true,
+      "_covariant": true,
+      "_name": {
+        "$text": "out",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter covariant: (out_modifier) name: (identifier))",
+    "expectedSourceOut": "in out out",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "in out out",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<in out out>() {}"
+  },
+  {
+    "expectedOutput": "T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 363,
+      "_const": false,
+      "_contravariant": false,
+      "_covariant": false,
+      "_name": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_parameter name: (identifier))",
+    "expectedSourceOut": "T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_parameter",
+    "sourceIn": "T",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f<T>() {}"
+  },
+  {
     "expectedOutput": "{}",
     "grammar": "typescript",
     "input": {
@@ -118978,6 +121092,82 @@
     "sourceIn": "class D<in const T, const out U> {}",
     "wrappedOffset": 0,
     "wrappedText": "class D<const in T, const out U> {}\n"
+  },
+  {
+    "expectedOutput": "extends A",
+    "grammar": "typescript",
+    "input": {
+      "$type": 365,
+      "_operator": 19,
+      "_type": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "constraint",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constraint type: (identifier))",
+    "expectedSourceOut": "extends A",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constraint",
+    "sourceIn": "extends A",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<U extends A>() {}"
+  },
+  {
+    "expectedOutput": "= B",
+    "grammar": "typescript",
+    "input": {
+      "$type": 364,
+      "_type": {
+        "$text": "B",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "default_type",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(default_type type: (identifier))",
+    "expectedSourceOut": "= B",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "default_type",
+    "sourceIn": "= B",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<T = B>() {}"
+  },
+  {
+    "expectedOutput": "= out",
+    "grammar": "typescript",
+    "input": {
+      "$type": 364,
+      "_type": {
+        "$text": "out",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "default_type",
+    "source": "\ninterface I<in T, out U, in out V> {}\nclass C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\ninterface I<out, T = out> {}\ninterface I<in out out> {}\ntype M<T> = { [K in keyof T]: T[K] };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(default_type type: (identifier))",
+    "expectedSourceOut": "= out",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "default_type",
+    "sourceIn": "= out",
+    "wrappedOffset": 14,
+    "wrappedText": "function _f<T = out>() {}"
   },
   {
     "expectedOutput": "{}",

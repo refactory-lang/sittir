@@ -311,6 +311,12 @@ describe('variance of a type parameter', () => {
 	])('accepts the %s', (_, source) => {
 		expect(errorsOf(source)).toEqual([]);
 	});
+
+	it('is part of the parameter it stands on', () => {
+		const query = ts.parse('interface I<in T, out U, in out V, out /* a name follows */ W, out element> {}\n').$query();
+		const parameters = [...query.$descendants.ofType(ts.kinds.TypeParameter)].map((parameter) => String(parameter));
+		expect(parameters).toEqual(['in T', 'out U', 'in out V', 'out /* a name follows */ W', 'out element']);
+	});
 });
 
 describe('global in a declared module', () => {

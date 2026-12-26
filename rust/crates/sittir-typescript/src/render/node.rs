@@ -58032,7 +58032,7 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
         true,
     ],
     char::is_alphanumeric,
-).with_join_pairs(&[(33, 61), (43, 43), (45, 45), (47, 47), (60, 60), (63, 46), (117, 110), (117, 110), (117, 110)]); // "!=" "++" "--" "//" "<<" "?." "undefinedU" "undefinedV" "undefinedo"
+).with_join_pairs(&[(33, 61), (43, 43), (45, 45), (47, 47), (60, 60), (63, 46), (116, 85), (116, 86), (116, 111)]); // "!=" "++" "--" "//" "<<" "?." "tU" "tV" "to"
 
 /// Render a node tree to text. Takes the root's own `SlotValue`
 /// carrier, so the root renders through the SAME single `SpacingWriter`
