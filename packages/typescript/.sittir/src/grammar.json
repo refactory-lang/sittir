@@ -10923,18 +10923,185 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "FIELD",
-              "name": "const",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_kw_const"
-              },
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "const",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_kw_const"
+                      },
+                      "annotations": {
+                        "fieldSource": "enriched"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "contravariant",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_kw_contravariant"
+                      },
+                      "annotations": {
+                        "fieldSource": "override"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "covariant",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_out_modifier"
+                        },
+                        "named": true,
+                        "value": "out_modifier"
+                      },
+                      "annotations": {
+                        "fieldSource": "override"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ],
               "annotations": {
-                "fieldSource": "enriched"
+                "variantOf": "type_parameter",
+                "definedBy": "enrich"
               }
             },
             {
-              "type": "BLANK"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "contravariant",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_kw_contravariant"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "FIELD",
+                  "name": "const",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_kw_const"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "covariant",
+                      "content": {
+                        "type": "ALIAS",
+                        "content": {
+                          "type": "SYMBOL",
+                          "name": "_out_modifier"
+                        },
+                        "named": true,
+                        "value": "out_modifier"
+                      },
+                      "annotations": {
+                        "fieldSource": "override"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ],
+              "annotations": {
+                "variantOf": "type_parameter",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "contravariant",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_kw_contravariant"
+                      },
+                      "annotations": {
+                        "fieldSource": "override"
+                      }
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "FIELD",
+                  "name": "covariant",
+                  "content": {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_out_modifier"
+                    },
+                    "named": true,
+                    "value": "out_modifier"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "FIELD",
+                  "name": "const",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_kw_const"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                }
+              ],
+              "annotations": {
+                "variantOf": "type_parameter",
+                "definedBy": "enrich"
+              }
             }
           ]
         },
@@ -20851,6 +21018,10 @@
         "hoisted": true
       }
     },
+    "_kw_contravariant": {
+      "type": "STRING",
+      "value": "in"
+    },
     "object_properties": {
       "type": "SEQ",
       "members": [
@@ -24425,6 +24596,10 @@
     {
       "type": "SYMBOL",
       "name": "_after_member_name"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_out_modifier"
     }
   ],
   "inline": [
@@ -24455,6 +24630,7 @@
     "_kw_accessor_kind_get",
     "_kw_accessor_kind_set",
     "_kw_type_keyword",
+    "_kw_contravariant",
     "_kw_type",
     "_kw_disposable",
     "_kw_asserts",

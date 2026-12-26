@@ -290,3 +290,25 @@ describe('names spelled type, as and from', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('variance of a type parameter', () => {
+	it.each([
+		['out before in', 'interface I<out in T> {}\n'],
+		['in twice', 'interface I<in in T> {}\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['in, out and both', 'interface I<in T, out U, in out V> {}\n'],
+		[
+			'variance with const, a constraint and a default',
+			'class C<const in T extends A, out U = B> {}\nclass D<in const T, const out U> {}\n'
+		],
+		['type parameter named out', 'interface I<out, T = out> {}\n'],
+		['type parameter named out that is out', 'interface I<in out out> {}\n'],
+		['mapped type', 'type M<T> = { [K in keyof T]: T[K] };\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

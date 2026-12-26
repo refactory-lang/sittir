@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "554aeba548b2a5b4cc4f951ab15ff5437f52b2b4470b0070f36ef9a279f30865",
-		"wasm": "9a6dcbdda7fc74a6e6c610a7ac2c65b2d06abb25ba353786f6a37656cde49f1c"
+		"source": "b08ecf3829d2e9330037febe63ef9611563ada57d28ceee5f7374fdd92337264",
+		"wasm": "bb94e3a771d3f12a9b99f24b8bc4225db9ba276c7cefbf7b354b40176a03b732"
 	},
-	"inputs": "56e226d324675aed58d1cfd3a9950e0cf529df932b5806e4ab50d654ea2ae9bc",
+	"inputs": "df6be1adaaaad6b221971dec83ffa1c90182d649a21c19a4e60e2051b11c7095",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven","ends":"+-"},
 		{"seam":"_expressions:members.1","next":"proven","ends":"+-"},
@@ -17,6 +17,7 @@
 		{"seam":"_parameter_name:members.4","next":"proven","ends":"/"},
 		{"seam":"_parameter_name:members.4/members.0","next":"proven","ends":"/"},
 		{"seam":"_parameter_name_formal_parameter:members.4","next":"proven","ends":"/"},
+		{"seam":"_type_identifier:root","previous":"proven"},
 		{"seam":"_type_query_instantiation_expression:members.1","next":"proven","ends":"<"},
 		{"seam":"arguments:members.1","next":"proven","ends":"+-"},
 		{"seam":"arguments:members.1/members.0","next":"proven","ends":"+-"},
@@ -155,6 +156,7 @@
 		{"seam":"type_arguments:members.1","previous":"proven","next":"proven","ends":"-"},
 		{"seam":"type_assertion:members.0/members.1","previous":"proven"},
 		{"seam":"type_assertion:members.1","next":"proven","ends":"+-"},
+		{"seam":"type_parameter:members.1","previous":"proven"},
 		{"seam":"unary_expression:members.0","next":"proven","ends":"+-"},
 		{"seam":"unary_expression:members.0/members.2","next":"proven","ends":"-"},
 		{"seam":"unary_expression:members.0/members.3","next":"proven","ends":"+"},
@@ -174,7 +176,10 @@
 		{"pair":"//","proof":"proven"},
 		{"pair":"/=","proof":"unproven"},
 		{"pair":"<<","proof":"proven"},
-		{"pair":"?.","proof":"proven"}
+		{"pair":"?.","proof":"proven"},
+		{"pair":"undefinedU","proof":"proven"},
+		{"pair":"undefinedV","proof":"proven"},
+		{"pair":"undefinedo","proof":"proven"}
 	],
 	"joinsNextKinds": [
 		"_augmented_assignment_lhs",
@@ -255,7 +260,7 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [
-		{"seam":"regex:members.1","pair":"/=","states":[39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,102,103,109,110,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,323,324],"reasons":["the tight text does not parse as built"]}
+		{"seam":"regex:members.1","pair":"/=","states":[39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,102,103,104,109,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,323,324],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

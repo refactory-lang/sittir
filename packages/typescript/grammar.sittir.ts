@@ -340,6 +340,12 @@ const FLOW_EXACT_OBJECT_TYPE_WITNESSES = [
 	{ text: 'type A = {| a: 1 |};\n', form: ['{|', { symbol: 'property_signature' }, '|}'], kind: 'object_type', production: FLOW_EXACT_OBJECT_TYPE },
 	{ text: 'let x: {| a: 1 |};\n', form: ['{|', { symbol: 'property_signature' }, '|}'], kind: 'object_type', production: FLOW_EXACT_OBJECT_TYPE }
 ] as const;
+const VARIANCE_WITNESSES = [
+	{ text: 'interface I<in T> {}\n', form: ['in', { symbol: '_type_identifier' }], kind: 'type_parameter' },
+	{ text: 'class C<out T> {}\n', form: ['out', { symbol: '_type_identifier' }], kind: 'type_parameter' },
+	{ text: 'type A<in out T> = { f: (x: T) => T };\n', form: ['in', 'out', { symbol: '_type_identifier' }], kind: 'type_parameter' },
+	{ text: 'class C<const in T extends A, out U = B> {}\n', form: ['const', 'in', { symbol: '_type_identifier' }, { symbol: 'constraint' }], kind: 'type_parameter' }
+] as const;
 const MAPPED_KEY_AS_MEMBER = 'TypeScript MappedType: `[K in T]` opens a mapped type only first in a type literal\'s braces; after another member, or in an interface body, `[` opens a computed property name, and `K in keyof T` is no expression (tsc TS1005)';
 const INDEX_SIGNATURE_SIGN = 'TypeScript IndexSignature: an index signature takes the `readonly` modifier alone, never a `+` or `-` sign before it (tsc TS1131)';
 const INDEX_SIGNATURE_OPTIONALITY = 'TypeScript IndexSignature: an index signature\'s annotation is `:` Type; `?:`, `+?:` and `-?:` belong to a mapped type (tsc TS1005)';
@@ -558,7 +564,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
 	layout: { newline: 'lists' },
-	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel')]),
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -1381,6 +1387,15 @@ export default grammar(enrich(base), wire({
 			)
 		})),
 
+		type_parameter: reauthored('rejects-valid-syntax', VARIANCE_WITNESSES, ($, original) => {
+			const contravariant = field('contravariant', 'in');
+			const covariant = field('covariant', $._out_modifier);
+			const constant = field('const', 'const');
+			return seq(
+				choice(seq(original.members[0], optional(contravariant), optional(covariant)), seq(contravariant, constant, optional(covariant)), seq(optional(contravariant), covariant, constant)),
+				...original.members.slice(1)
+			);
+		}),
 		_property_name: reauthored('rejects-valid-syntax', MEMBER_NAMED_AS_MODIFIER_WITNESSES, (_$, original) => edit(original, { '.': withContextualKeywords })),
 		_identifier_name: vocabulary(($) => reserved('properties', choice($.identifier, ...IDENTIFIER_NAME_WORDS.map((word) => alias(word, $.identifier))))),
 		nested_identifier: reauthored('rejects-valid-syntax', DOTTED_NAME_WITNESSES, ($, original) => edit(original, { 'property:': $._identifier_name })),
@@ -1532,6 +1547,7 @@ export default grammar(enrich(base), wire({
 		jsx_text: /[^{}<>]+/,
 		_template_chars: token.immediate(/(?:[^`\\$]|\$+[^`\\${])+\$*|\$+/),
 		_automatic_semicolon: string('\n'),
+		_out_modifier: alias(string('out'), $.out_modifier),
 		_type_member_automatic_semicolon: alias(string('\n'), $.automatic_semicolon),
 		_function_signature_automatic_semicolon: string('\n')
 	}),

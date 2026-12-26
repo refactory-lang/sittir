@@ -11038,6 +11038,8 @@ const wrapTypeParameters$wrapper = {
 	content: 'name',
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
+		{ accessor: 'contravariant', storage: '_contravariant', many: false },
+		{ accessor: 'covariant', storage: '_covariant', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
 		{ accessor: 'default', storage: '_default', many: false }
 	]
@@ -11178,6 +11180,8 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 		$type: TSKindId.TypeParameter as const,
 		$with: undefined as unknown as object,
 		const: O.objectTypeParameter$const,
+		contravariant: O.objectTypeParameter$contravariant,
+		covariant: O.objectTypeParameter$covariant,
 		name: O.objectTypeParameter$name,
 		constraint: O.objectTypeParameter$constraint,
 		default: O.objectTypeParameter$default,
@@ -11199,6 +11203,8 @@ export function wrapTypeParameter(data: T.TypeParameter, tree: TreeHandle): T.Ty
 	};
 	node.$with = {
 		const: O.objectTypeParameter$with$const,
+		contravariant: O.objectTypeParameter$with$contravariant,
+		covariant: O.objectTypeParameter$with$covariant,
 		name: O.objectTypeParameter$with$name,
 		constraint: O.objectTypeParameter$with$constraint,
 		default: O.objectTypeParameter$with$default,
@@ -11216,6 +11222,24 @@ function wrapTypeParameter$with(node: Held, setter: string, args: readonly unkno
 			return applySetter(args, (v: NonNullable<T.TypeParameter['_const']>) =>
 				rebuilt(node, handle, () =>
 					wrapTypeParameter({ ...$edited(data), _const: admitSlot(handle, TSKindId.TypeParameter, 'const', v) }, tree)
+				)
+			);
+		case 'contravariant':
+			return applySetter(args, (v: NonNullable<T.TypeParameter['_contravariant']>) =>
+				rebuilt(node, handle, () =>
+					wrapTypeParameter(
+						{ ...$edited(data), _contravariant: admitSlot(handle, TSKindId.TypeParameter, 'contravariant', v) },
+						tree
+					)
+				)
+			);
+		case 'covariant':
+			return applySetter(args, (v: NonNullable<T.TypeParameter['_covariant']>) =>
+				rebuilt(node, handle, () =>
+					wrapTypeParameter(
+						{ ...$edited(data), _covariant: admitSlot(handle, TSKindId.TypeParameter, 'covariant', v) },
+						tree
+					)
 				)
 			);
 		case 'name':
@@ -12756,6 +12780,8 @@ const wrapTypeParametersElements$wrapper = {
 	content: 'name',
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
+		{ accessor: 'contravariant', storage: '_contravariant', many: false },
+		{ accessor: 'covariant', storage: '_covariant', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
 		{ accessor: 'default', storage: '_default', many: false }
 	]
@@ -27246,6 +27272,8 @@ const viewTypeParameters$wrapper = {
 	content: 'name',
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
+		{ accessor: 'contravariant', storage: '_contravariant', many: false },
+		{ accessor: 'covariant', storage: '_covariant', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
 		{ accessor: 'default', storage: '_default', many: false }
 	]
@@ -27317,6 +27345,12 @@ function viewTypeParameters(data: RecordPosition, tree: TreeHandle): T.TypeParam
 function viewTypeParameter$const(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
+function viewTypeParameter$contravariant(this: RecordHandle) {
+	return recordFlag(this, 2, 1);
+}
+function viewTypeParameter$covariant(this: RecordHandle) {
+	return recordFlag(this, 2, 2);
+}
 function viewTypeParameter$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
 }
@@ -27346,6 +27380,8 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		const: viewTypeParameter$const,
+		contravariant: viewTypeParameter$contravariant,
+		covariant: viewTypeParameter$covariant,
 		name: viewTypeParameter$name,
 		constraint: viewTypeParameter$constraint,
 		default: viewTypeParameter$default,
@@ -27362,6 +27398,8 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 	};
 	node.$with = {
 		const: $with$const,
+		contravariant: $with$contravariant,
+		covariant: $with$covariant,
 		name: $with$name,
 		constraint: $with$constraint,
 		default: $with$default,
@@ -28114,6 +28152,8 @@ const viewTypeParametersElements$wrapper = {
 	content: 'name',
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
+		{ accessor: 'contravariant', storage: '_contravariant', many: false },
+		{ accessor: 'covariant', storage: '_covariant', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
 		{ accessor: 'default', storage: '_default', many: false }
 	]
@@ -32455,6 +32495,12 @@ function $with$constraint(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$content(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.content'), _wrap, 'content', args);
 }
+function $with$contravariant(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.contravariant'), _wrap, 'contravariant', args);
+}
+function $with$covariant(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.covariant'), _wrap, 'covariant', args);
+}
 function $with$declarators(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.declarators'), _wrap, 'declarators', args);
 }
@@ -32879,7 +32925,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ClassStaticBlock]: (d, t) => wrapClassStaticBlock(d as unknown as T.ClassStaticBlock, t),
 	[TSKindId.RestPattern]: (d, t) => wrapRestPattern(d as unknown as T.RestPattern, t),
 	[TSKindId.Pair]: (d, t) => wrapPair(d as unknown as T.Pair, t),
-	[466]: (d, t) => wrapPair(d as unknown as T.Pair, t),
+	[467]: (d, t) => wrapPair(d as unknown as T.Pair, t),
 	[TSKindId.PairPattern]: (d, t) => wrapPairPattern(d as unknown as T.PairPattern, t),
 	[TSKindId.ComputedPropertyName]: (d, t) => wrapComputedPropertyName(d as unknown as T.ComputedPropertyName, t),
 	[TSKindId.NonNullExpression]: (d, t) => wrapNonNullExpression(d as unknown as T.NonNullExpression, t),
@@ -33088,9 +33134,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapFormalParametersElementsReceiverGroup(d as unknown as T.FormalParametersElementsReceiverGroup, t),
 	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[469]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[468]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[470]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[469]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[471]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.OrTypeExpression]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
 	[TSKindId.UnionTypePrefix]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
@@ -33184,7 +33230,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ClassStaticBlock]: viewClassStaticBlock,
 	[TSKindId.RestPattern]: viewRestPattern,
 	[TSKindId.Pair]: viewPair,
-	[466]: viewPair,
+	[467]: viewPair,
 	[TSKindId.PairPattern]: viewPairPattern,
 	[TSKindId.ComputedPropertyName]: viewComputedPropertyName,
 	[TSKindId.NonNullExpression]: viewNonNullExpression,
@@ -33340,9 +33386,9 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.FormalParametersElementsReceiverGroup]: viewFormalParametersElementsReceiverGroup,
 	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.NestedTypeIdentifier]: viewQualifiedIdentifier,
-	[469]: viewQualifiedIdentifier,
-	[468]: viewQualifiedIdentifier,
 	[470]: viewQualifiedIdentifier,
+	[469]: viewQualifiedIdentifier,
+	[471]: viewQualifiedIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody,
 	[TSKindId.OrTypeExpression]: viewOrTypeExpression,
 	[TSKindId.UnionTypePrefix]: viewOrTypeExpression,

@@ -8854,6 +8854,26 @@
           }
         ]
       },
+      "contravariant": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "in",
+            "named": false
+          }
+        ]
+      },
+      "covariant": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "out_modifier",
+            "named": true
+          }
+        ]
+      },
       "default": {
         "multiple": false,
         "required": false,
@@ -10004,6 +10024,10 @@
   {
     "type": "of",
     "named": false
+  },
+  {
+    "type": "out_modifier",
+    "named": true
   },
   {
     "type": "override",

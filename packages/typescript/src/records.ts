@@ -284,6 +284,8 @@ export const records = {
 	TypeParameterNode: {
 		words: 6,
 		const_: { word: 2, bit: 0 },
+		contravariant: { word: 2, bit: 1 },
+		covariant: { word: 2, bit: 2 },
 		name: { word: 3 },
 		constraint: { word: 4 },
 		default: { word: 5 }

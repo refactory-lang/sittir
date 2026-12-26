@@ -252,6 +252,7 @@ export {
 	buildJsxText,
 	buildTemplateChars,
 	buildAutomaticSemicolon,
+	buildOutModifier,
 	buildFunctionSignatureAutomaticSemicolon,
 	buildTight,
 	buildSpace,

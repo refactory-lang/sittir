@@ -606,6 +606,7 @@ export const buildTemplateChars = /* @__PURE__ */ dispatched(
 	() => records()?.buildTemplateChars ?? O.buildTemplateChars
 );
 export const buildAutomaticSemicolon = O.buildAutomaticSemicolon;
+export const buildOutModifier = O.buildOutModifier;
 export const buildFunctionSignatureAutomaticSemicolon = O.buildFunctionSignatureAutomaticSemicolon;
 export const buildTight = O.buildTight;
 export const buildSpace = O.buildSpace;
@@ -895,6 +896,7 @@ export const _factoryMap = {
 	jsx_text: buildJsxText,
 	_template_chars: buildTemplateChars,
 	_automatic_semicolon: buildAutomaticSemicolon,
+	out_modifier: buildOutModifier,
 	_function_signature_automatic_semicolon: buildFunctionSignatureAutomaticSemicolon,
 	_tight: buildTight,
 	_space: buildSpace,

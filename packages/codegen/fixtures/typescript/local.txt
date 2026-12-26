@@ -1374,3 +1374,92 @@ import type = N.x;
     (qualified_identifier
       (identifier)
       (identifier))))
+
+================================================================================
+Variance annotations on type parameters
+================================================================================
+
+interface I<in T, out U, in out V> {}
+class C<const in T extends A, out U = B> {}
+class D<in const T, const out U> {}
+interface I<out, T = out> {}
+interface I<in out out> {}
+type M<T> = { [K in keyof T]: T[K] };
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (out_modifier)
+          (identifier))
+        (type_parameter
+          (out_modifier)
+          (identifier))))
+    (interface_body))
+  (class_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier)
+          (constraint
+            (identifier)))
+        (type_parameter
+          (out_modifier)
+          (identifier)
+          (default_type
+            (identifier)))))
+    (class_body)
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (out_modifier)
+          (identifier))))
+    (class_body)
+    (automatic_semicolon))
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (identifier)
+          (default_type
+            (identifier)))))
+    (interface_body))
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (out_modifier)
+          (identifier))))
+    (interface_body))
+  (type_alias_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))))
+    (mapped_type
+      (mapped_type_type_parameter
+        (identifier)
+        (index_type_query
+          (identifier)))
+      (type_annotation
+        (lookup_type
+          (identifier)
+          (identifier)))
+      (automatic_semicolon))))

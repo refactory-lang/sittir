@@ -5114,6 +5114,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('out_modifier', () => {
+		it('is the kind id', () => {
+			expect(ir.outModifier).toBe(TSKindId.OutModifier);
+		});
+	});
+
 	describe('_function_signature_automatic_semicolon', () => {
 		it('is the kind id', () => {
 			expect(ir.functionSignatureAutomaticSemicolon).toBe(TSKindId.FunctionSignatureAutomaticSemicolon);

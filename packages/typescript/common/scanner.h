@@ -37,6 +37,10 @@
  *    never-emitted external `_after_member_name` where a member may end after
  *    its name; only there do `<` and `(` continue the member. Elsewhere in a
  *    type both start the next one.
+ *
+ * 6. rejects-valid-syntax, `interface I<out T> {}` (a type_parameter):
+ *    `_out_modifier` is the word `out` with a name after it. Any other `out`
+ *    is the type parameter's own name.
  */
 #include "tree_sitter/parser.h"
 
@@ -70,6 +74,8 @@ enum TokenType {
     TYPE_MEMBER_AUTOMATIC_SEMICOLON,
     // Never emitted: valid only where the parser has just read a member's name.
     AFTER_MEMBER_NAME,
+    // `out` before a type parameter's name.
+    OUT_MODIFIER,
 };
 
 static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
@@ -361,6 +367,37 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
     return true;
 }
 
+// `out` is a variance modifier only where a name follows it: `<out T>`, and
+// not `<out>`, `<out, U>` or `<out = T>`, where it is the name. No parameter
+// is named `extends`, so `<out extends A ? B : C>x` keeps its type `out`.
+static bool scan_out_modifier(TSLexer *lexer) {
+    while (iswspace(lexer->lookahead)) {
+        skip(lexer);
+    }
+    for (unsigned i = 0; i < 3; i++) {
+        if (lexer->lookahead != "out"[i]) {
+            return false;
+        }
+        advance(lexer);
+    }
+    if (is_identifier_part(lexer->lookahead)) {
+        return false;
+    }
+    lexer->mark_end(lexer);
+    lexer->result_symbol = OUT_MODIFIER;
+    bool scanned_comment = false;
+    if (!scan_whitespace_and_comments(lexer, &scanned_comment) || !is_identifier_part(lexer->lookahead)) {
+        return false;
+    }
+    for (unsigned i = 0; i < 7; i++) {
+        if (lexer->lookahead != "extends"[i]) {
+            return true;
+        }
+        skip(lexer);
+    }
+    return is_identifier_part(lexer->lookahead);
+}
+
 static bool scan_ternary_qmark(TSLexer *lexer) {
     for (;;) {
         if (!iswspace(lexer->lookahead)) {
@@ -493,6 +530,10 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
 
     if (valid_symbols[JSX_TEXT] && scan_jsx_text(lexer)) {
         return true;
+    }
+
+    if (valid_symbols[OUT_MODIFIER] && !valid_symbols[ERROR_RECOVERY]) {
+        return scan_out_modifier(lexer);
     }
 
     if (valid_symbols[AUTOMATIC_SEMICOLON] || valid_symbols[FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON] ||

@@ -5998,7 +5998,7 @@ function _tagged30(
 			return coerceToSubscriptExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 530:
+		case 531:
 			return coerceToLhsExpression(v as never);
 		case TSKindId.RestPattern:
 			return coerceToRestPattern(v as never);
@@ -6469,7 +6469,7 @@ function _tagged51(
 			return coerceToParenthesizedExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 530:
+		case 531:
 			return coerceToLhsExpression(v as never);
 		default:
 			return _tagged29(v, where);
@@ -11760,6 +11760,8 @@ export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [input], undefined, true);
 	return F.buildTypeParameter({
 		const: typeof input.const === 'string' ? true : input.const,
+		contravariant: typeof input.contravariant === 'string' ? true : input.contravariant,
+		covariant: typeof input.covariant === 'string' ? true : input.covariant,
 		name: _resolve_identifier(input.name, 'TypeParameter.name'),
 		constraint: _resolve_constraint(input.constraint, 'TypeParameter.constraint'),
 		default: _resolve_default_type(input.default, 'TypeParameter.default')
@@ -14870,6 +14872,10 @@ export function coerceToTemplateChars(input: T.TemplateChars.Loose): ReturnType<
 
 export function coerceToAutomaticSemicolon(_input?: T.AutomaticSemicolon.Loose): typeof F.buildAutomaticSemicolon {
 	return F.buildAutomaticSemicolon;
+}
+
+export function coerceToOutModifier(_input?: T.OutModifier.Loose): typeof F.buildOutModifier {
+	return F.buildOutModifier;
 }
 
 export function coerceToFunctionSignatureAutomaticSemicolon(

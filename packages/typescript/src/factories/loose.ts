@@ -252,6 +252,7 @@ export {
 	coerceToJsxText as buildJsxText,
 	coerceToTemplateChars as buildTemplateChars,
 	coerceToAutomaticSemicolon as buildAutomaticSemicolon,
+	coerceToOutModifier as buildOutModifier,
 	coerceToFunctionSignatureAutomaticSemicolon as buildFunctionSignatureAutomaticSemicolon,
 	coerceToTight as buildTight,
 	coerceToSpace as buildSpace,

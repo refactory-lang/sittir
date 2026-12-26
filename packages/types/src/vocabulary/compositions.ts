@@ -252,6 +252,7 @@ import type {
 	UntaggedUnions,
 	ValuedBlocks,
 	ValuedBreaks,
+	VarianceAnnotations,
 	VariadicTypeParameters,
 	Visibility,
 	VolatileFields,
@@ -468,7 +469,8 @@ export interface TypeScriptFeatures
 		TypeOnlyImports,
 		TypeScriptTypes,
 		TypedReceivers,
-		UnionTypes {}
+		UnionTypes,
+		VarianceAnnotations {}
 
 /** Probe compositions for the feature scrub: every feature, so a probe grammar's claims are measured ungated. */
 export interface ProbeAllFeatures
@@ -719,6 +721,7 @@ export interface ProbeAllFeatures
 		UntaggedUnions,
 		ValuedBlocks,
 		ValuedBreaks,
+		VarianceAnnotations,
 		VariadicTypeParameters,
 		Visibility,
 		VolatileFields,

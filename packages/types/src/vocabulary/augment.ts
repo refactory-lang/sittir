@@ -243,6 +243,7 @@ import type * as untaggedUnions from './features/untagged-unions/index.ts';
 import type * as valuedBlocks from './features/valued-blocks/index.ts';
 import type * as valuedBreaks from './features/valued-breaks/index.ts';
 import type * as variadicTypeParameters from './features/parametric-polymorphism/variadic-type-parameters/index.ts';
+import type * as varianceAnnotations from './features/parametric-polymorphism/variance-annotations/index.ts';
 import type * as visibility from './features/visibility/index.ts';
 import type * as volatileFields from './features/volatile-fields/index.ts';
 import type * as whereClauses from './features/parametric-polymorphism/bounded-quantification/where-clauses/index.ts';
@@ -3322,6 +3323,16 @@ declare module './declaration.ts' {
 				G,
 				features.BoundedQuantification,
 				boundedQuantification.Declaration.TypeParameter<G, K>['bounds']
+			>;
+			readonly contravariant?: gate.In<
+				G,
+				features.VarianceAnnotations,
+				varianceAnnotations.Declaration.TypeParameter<G, K>['contravariant']
+			>;
+			readonly covariant?: gate.In<
+				G,
+				features.VarianceAnnotations,
+				varianceAnnotations.Declaration.TypeParameter<G, K>['covariant']
 			>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.TypeParameter<G, K>['names']>;
 		}
@@ -10110,7 +10121,27 @@ declare module './utils.ts' {
 		readonly 'declaration.type.type_alias.public.internal': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.type.type_alias.public.parent': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.type.type_alias.public.restricted': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type_parameter': { readonly const: object };
+		readonly 'declaration.type_parameter': {
+			readonly const: object;
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.lifetime': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.parameters': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.value': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.variadic': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
 		readonly 'declaration.variable': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;

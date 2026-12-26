@@ -252,6 +252,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly metaPropertyNewTarget: typeof F.buildMetaPropertyNewTarget;
 	readonly metaPropertyImportMeta: typeof F.buildMetaPropertyImportMeta;
 	readonly automaticSemicolon: typeof F.buildAutomaticSemicolon;
+	readonly outModifier: typeof F.buildOutModifier;
 	readonly functionSignatureAutomaticSemicolon: typeof F.buildFunctionSignatureAutomaticSemicolon;
 	readonly thisType: typeof F.buildThisType;
 	readonly hashBangLine: typeof F.buildHashBangLine;
@@ -1728,6 +1729,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		metaPropertyNewTarget: F.buildMetaPropertyNewTarget,
 		metaPropertyImportMeta: F.buildMetaPropertyImportMeta,
 		automaticSemicolon: F.buildAutomaticSemicolon,
+		outModifier: F.buildOutModifier,
 		functionSignatureAutomaticSemicolon: F.buildFunctionSignatureAutomaticSemicolon,
 		thisType: F.buildThisType,
 		hashBangLine: F.buildHashBangLine,

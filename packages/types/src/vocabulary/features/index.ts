@@ -253,6 +253,7 @@ export type { UntaggedUnions } from './untagged-unions/index.ts';
 export type { ValuedBlocks } from './valued-blocks/index.ts';
 export type { ValuedBreaks } from './valued-breaks/index.ts';
 export type { VariadicTypeParameters } from './parametric-polymorphism/variadic-type-parameters/index.ts';
+export type { VarianceAnnotations } from './parametric-polymorphism/variance-annotations/index.ts';
 export type { Visibility } from './visibility/index.ts';
 export type { VolatileFields } from './volatile-fields/index.ts';
 export type { WhereClauses } from './parametric-polymorphism/bounded-quantification/where-clauses/index.ts';

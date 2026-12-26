@@ -349,13 +349,13 @@ export interface PortableIds {
 		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.VariableDeclaration;
 	element:
-		| 466
+		| 467
 		| TSKindId.OptionalTupleParameter
 		| TSKindId.Pair
 		| TSKindId.SpreadElement
 		| TSKindId.TemplateType
 		| TSKindId.TupleParameter;
-	'element.pair': 466 | TSKindId.Pair;
+	'element.pair': 467 | TSKindId.Pair;
 	'element.spread': TSKindId.SpreadElement;
 	'element.template': TSKindId.TemplateType;
 	'element.template.substitution': TSKindId.TemplateType;
@@ -363,10 +363,10 @@ export interface PortableIds {
 	'element.tuple.member': TSKindId.OptionalTupleParameter | TSKindId.TupleParameter;
 	'element.tuple.member.optional': TSKindId.OptionalTupleParameter;
 	expression:
-		| 470
-		| 468
-		| TSKindId.TemplateChars
+		| 471
 		| 469
+		| TSKindId.TemplateChars
+		| 470
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -512,9 +512,9 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
-		| 470
-		| 468
+		| 471
 		| 469
+		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -574,9 +574,9 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
-		| 470
-		| 468
+		| 471
 		| 469
+		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -586,9 +586,9 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.qualified':
-		| 470
-		| 468
+		| 471
 		| 469
+		| 470
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
@@ -689,10 +689,10 @@ export interface PortableIds {
 	'modifier.visibility.protected': TSKindId.ProtectedKeyword;
 	'modifier.visibility.public': TSKindId.PublicKeyword;
 	pattern:
-		| 470
-		| 468
-		| TSKindId.TemplateChars
+		| 471
 		| 469
+		| TSKindId.TemplateChars
+		| 470
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
 		| TSKindId.DefaultKeyword
@@ -746,9 +746,9 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
-		| 470
-		| 468
+		| 471
 		| 469
+		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -786,10 +786,10 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
-		| 470
-		| 468
-		| TSKindId.TemplateChars
+		| 471
 		| 469
+		| TSKindId.TemplateChars
+		| 470
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
 		| TSKindId.AbstractMethodSignaturePlain
@@ -1004,10 +1004,10 @@ export interface PortableIds {
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 	'statement.expression':
-		| 470
-		| 468
-		| TSKindId.TemplateChars
+		| 471
 		| 469
+		| TSKindId.TemplateChars
+		| 470
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
 		| TSKindId.AsExpression
@@ -1091,10 +1091,10 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| 470
-		| 468
-		| TSKindId.TemplateChars
+		| 471
 		| 469
+		| TSKindId.TemplateChars
+		| 470
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
 		| TSKindId.Asserts
@@ -1217,9 +1217,9 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
-		| 470
-		| 468
+		| 471
 		| 469
+		| 470
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -5237,7 +5237,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'optionalChain';
 	}
 	interface TypeParameter {
-		readonly __modifiers__?: 'const';
+		readonly __modifiers__?: 'const' | 'contravariant' | 'covariant';
 	}
 	interface UpdateExpressionPrefix {
 		readonly __modifiers__?: 'prefix';
@@ -5532,7 +5532,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'abstract' };
 	}
 	interface TypeParametersElements {
-		readonly __slotModifiers__?: { readonly items: 'const' };
+		readonly __slotModifiers__?: { readonly items: 'const' | 'contravariant' | 'covariant' };
 	}
 	interface TupleTypeMembers {
 		readonly __slotModifiers__?: { readonly items: 'abstract' };

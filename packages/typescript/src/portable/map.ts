@@ -6,7 +6,7 @@ import type * as T from '../types.js';
 import type { TSKindId } from '../kinds.js';
 import type { PortableTexts } from './index.js';
 
-export type Pair$466 = { readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String };
+export type Pair$467 = { readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String };
 
 export interface TypeScriptMap extends V.GrammarMap {
 	readonly features: V.TypeScriptFeatures;
@@ -901,10 +901,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attributes': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$466'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$467'>;
 		};
 		readonly 'clause.import.attributes.legacy': {
-			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$466'>;
+			readonly elements: V.Read<TypeScriptMap, 'element.pair', 'pair$467'>;
 		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
@@ -1242,7 +1242,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly path:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$471'>;
 			readonly $forms: V.Form<'name' | 'path', 'module'> | V.Form<'module' | 'name', 'path'>;
 		};
 		readonly 'declaration.import.clause': {
@@ -21587,7 +21587,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly pair$466: V.Form<
+				readonly pair$467: V.Form<
 					'value',
 					never,
 					{
@@ -34442,7 +34442,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Unmapped<'typescript:type_query_subscript_expression'>;
 			readonly $forms: V.Form<'name' | 'qualifier'>;
 			readonly $arms: {
-				readonly qualified_identifier$470: V.Form<
+				readonly qualified_identifier$471: V.Form<
 					never,
 					never,
 					{
@@ -34450,18 +34450,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
-					}
-				>;
-				readonly qualified_identifier$468: V.Form<
-					never,
-					never,
-					{
-						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-						readonly qualifier:
-							| V.Read<TypeScriptMap, 'identifier'>
-							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$471'>;
 					}
 				>;
 				readonly qualified_identifier$469: V.Form<
@@ -34473,6 +34462,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
 							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$469'>;
+					}
+				>;
+				readonly qualified_identifier$470: V.Form<
+					never,
+					never,
+					{
+						readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+						readonly qualifier:
+							| V.Read<TypeScriptMap, 'identifier'>
+							| V.Text<TypeScriptMap, 'identifier'>
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
 					}
 				>;
 				readonly nested_identifier: V.Form<
@@ -34494,7 +34494,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						readonly qualifier:
 							| V.Read<TypeScriptMap, 'identifier'>
 							| V.Text<TypeScriptMap, 'identifier'>
-							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$469'>;
+							| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$470'>;
 					}
 				>;
 			};
@@ -37926,7 +37926,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$468'>;
+				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$469'>;
 			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -41571,7 +41571,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.type.enum': 'ambient' | 'const';
 		readonly 'declaration.type.interface': 'ambient';
 		readonly 'declaration.type.type_alias': 'ambient';
-		readonly 'declaration.type_parameter': 'const';
+		readonly 'declaration.type_parameter': 'const' | 'contravariant' | 'covariant';
 		readonly 'declaration.variable': 'async' | 'definite' | 'disposable';
 		readonly 'declaration.variable.constant': 'ambient';
 		readonly 'declaration.variable.pattern': never;
@@ -41978,17 +41978,17 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.import.attributes': {
 			readonly elements: {
 				readonly 'element.pair':
-					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$466['$type'] }>
-					| SupertypeSurface<Pair$466, T.BoundByKindId>
-					| SupertypeSurface<Pair$466, T.ParsedByKindId>;
+					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$467['$type'] }>
+					| SupertypeSurface<Pair$467, T.BoundByKindId>
+					| SupertypeSurface<Pair$467, T.ParsedByKindId>;
 			};
 		};
 		readonly 'clause.import.attributes.legacy': {
 			readonly elements: {
 				readonly 'element.pair':
-					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$466['$type'] }>
-					| SupertypeSurface<Pair$466, T.BoundByKindId>
-					| SupertypeSurface<Pair$466, T.ParsedByKindId>;
+					| Exclude<TypeScriptMap['nodes']['element.pair'], { readonly $type: Pair$467['$type'] }>
+					| SupertypeSurface<Pair$467, T.BoundByKindId>
+					| SupertypeSurface<Pair$467, T.ParsedByKindId>;
 			};
 		};
 	};

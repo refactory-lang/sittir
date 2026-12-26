@@ -40,7 +40,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -1281,7 +1285,11 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "name"
+							"name": "name",
+							"join": {
+								"previous": true,
+								"next": false
+							}
 						}
 					]
 				}
@@ -1445,7 +1453,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -3958,7 +3970,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "type",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "slot",
@@ -4853,7 +4869,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -4974,7 +4994,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -5406,7 +5430,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -9341,7 +9369,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -9519,8 +9551,56 @@
 			]
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "contravariant",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "contravariant_before"
+						},
+						{
+							"kind": "slot",
+							"name": "contravariant"
+						},
+						{
+							"kind": "seam",
+							"field": "contravariant_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "covariant",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "covariant_before"
+						},
+						{
+							"kind": "slot",
+							"name": "covariant"
+						},
+						{
+							"kind": "seam",
+							"field": "covariant_after"
+						}
+					]
+				}
+			]
+		},
+		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",

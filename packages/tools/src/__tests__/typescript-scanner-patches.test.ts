@@ -98,3 +98,17 @@ describe('a line break in a type ends a member, except after its name', () => {
 		expect(read(ours, text).tree.match(/\(expression_statement/g)).toHaveLength(1);
 	});
 });
+
+describe('`out` is a variance modifier only before a name', () => {
+	it.each(['interface I<out T> {}', 'interface I<in out T> {}', 'interface I<out out> {}', 'class C<const out T extends A> {}', 'interface I</* a */ out /* b */ T> {}'])('reads the modifier of %j', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(out_modifier');
+	});
+
+	it.each(['interface I<out> {}', 'interface I<out, T> {}', 'interface I<out = A> {}', 'type A<out> = out;', 'x = f<out>(a);', 'let out = 1;', 'x = <out extends A ? B : C>d;'])('reads the name of %j', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).not.toContain('(out_modifier');
+	});
+});

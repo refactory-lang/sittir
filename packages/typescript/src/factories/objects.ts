@@ -17516,21 +17516,34 @@ export function buildTypeParameter<
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [config]);
 	const _const = strictBooleanStorage(config.const);
+	const _contravariant = strictBooleanStorage(config.contravariant);
+	const _covariant = strictBooleanStorage(config.covariant);
 	const _name = config.name;
 	const _constraint = config.constraint;
 	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'type_parameter', { const: _const, name: _name, constraint: _constraint, default: _default });
+		admitChildren(handle, 'type_parameter', {
+			const: _const,
+			contravariant: _contravariant,
+			covariant: _covariant,
+			name: _name,
+			constraint: _constraint,
+			default: _default
+		});
 	const node = {
 		$type: TSKindId.TypeParameter as const,
 		_const,
+		_contravariant,
+		_covariant,
 		_name,
 		_constraint,
 		_default,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		const: objectTypeParameter$const,
+		contravariant: objectTypeParameter$contravariant,
+		covariant: objectTypeParameter$covariant,
 		name: objectTypeParameter$name,
 		constraint: objectTypeParameter$constraint,
 		default: objectTypeParameter$default,
@@ -17548,6 +17561,8 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 	};
 	node.$with = {
 		const: objectTypeParameter$with$const,
+		contravariant: objectTypeParameter$with$contravariant,
+		covariant: objectTypeParameter$with$covariant,
 		name: objectTypeParameter$with$name,
 		constraint: objectTypeParameter$with$constraint,
 		default: objectTypeParameter$with$default,
@@ -17564,6 +17579,14 @@ function buildTypeParameter$with(node: Held, setter: string, args: readonly unkn
 		case 'const':
 			return applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['const']>) =>
 				rebuilt(node, handle, () => buildTypeParameter({ ...config, const: value }))
+			);
+		case 'contravariant':
+			return applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['contravariant']>) =>
+				rebuilt(node, handle, () => buildTypeParameter({ ...config, contravariant: value }))
+			);
+		case 'covariant':
+			return applySetter(args, (value?: Admit<NonNullable<T.TypeParameter.Config>['covariant']>) =>
+				rebuilt(node, handle, () => buildTypeParameter({ ...config, covariant: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -17600,6 +17623,12 @@ function buildTypeParameter$with(node: Held, setter: string, args: readonly unkn
 export function objectTypeParameter$const(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._const;
 }
+export function objectTypeParameter$contravariant(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._contravariant;
+}
+export function objectTypeParameter$covariant(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._covariant;
+}
 export function objectTypeParameter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
@@ -17612,6 +17641,12 @@ export function objectTypeParameter$default(this: Held & Readonly<Record<string,
 }
 export function objectTypeParameter$with$const(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'const', args);
+}
+export function objectTypeParameter$with$contravariant(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'contravariant', args);
+}
+export function objectTypeParameter$with$covariant(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'covariant', args);
 }
 export function objectTypeParameter$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -19332,6 +19367,8 @@ const buildTypeParametersElements$wrapper = {
 	content: 'name',
 	decorations: [
 		{ accessor: 'const', storage: '_const', many: false },
+		{ accessor: 'contravariant', storage: '_contravariant', many: false },
+		{ accessor: 'covariant', storage: '_covariant', many: false },
 		{ accessor: 'constraint', storage: '_constraint', many: false },
 		{ accessor: 'default', storage: '_default', many: false }
 	]
@@ -29524,6 +29561,8 @@ export function objectTemplateChars$view(literal: Held, holder: Held): T.Templat
 
 export const buildAutomaticSemicolon: TSKindId.AutomaticSemicolon = TSKindId.AutomaticSemicolon;
 
+export const buildOutModifier: TSKindId.OutModifier = TSKindId.OutModifier;
+
 export const buildFunctionSignatureAutomaticSemicolon: TSKindId.FunctionSignatureAutomaticSemicolon =
 	TSKindId.FunctionSignatureAutomaticSemicolon;
 
@@ -31039,6 +31078,7 @@ export type FluentKindMap = {
 	jsx_text: T.JsxText;
 	_template_chars: T.TemplateChars;
 	_automatic_semicolon: T.AutomaticSemicolon;
+	out_modifier: T.OutModifier;
 	_function_signature_automatic_semicolon: T.FunctionSignatureAutomaticSemicolon;
 	_tight: T.Tight;
 	_space: T.Space;
@@ -31311,6 +31351,7 @@ export const _factoryMap = {
 	jsx_text: buildJsxText,
 	_template_chars: buildTemplateChars,
 	_automatic_semicolon: buildAutomaticSemicolon,
+	out_modifier: buildOutModifier,
 	_function_signature_automatic_semicolon: buildFunctionSignatureAutomaticSemicolon,
 	_tight: buildTight,
 	_space: buildSpace,
