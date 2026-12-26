@@ -952,3 +952,115 @@ const range = (document as any).selection.createRange()
           (identifier))
         (arguments)))
     (automatic_semicolon)))
+
+================================================================================
+Interface with a generic method signature, not an export
+================================================================================
+
+export interface Foo {
+  OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_statement_default_declaration
+    (interface_declaration
+      (identifier)
+      (interface_body
+        (object_type_content
+          (method_signature_plain
+            (identifier)
+            (type_parameters
+              (type_parameters_elements
+                (type_parameter
+                  (identifier))
+                (type_parameter
+                  (identifier))))
+            (formal_parameters
+              (formal_parameters_elements
+                (required_parameter
+                  (lhs_expression
+                    (identifier))
+                  (type_annotation
+                    (generic_type
+                      (qualified_identifier
+                        (identifier)
+                        (identifier))
+                      (type_arguments
+                        (types
+                          (identifier)
+                          (identifier))))))))
+            (type_annotation
+              (generic_type
+                (identifier)
+                (type_arguments
+                  (types
+                    (identifier)
+                    (identifier)))))))))))
+
+================================================================================
+Object type with commas, not Flow's exact one
+================================================================================
+
+type BrowserStats = {
+  url: string,
+  ms: number
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (type_alias_declaration
+    (identifier)
+    (object_type
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)))
+    (automatic_semicolon)))
+
+================================================================================
+A minus before a minus in a template, and a negative number in a template type
+================================================================================
+
+x = a < (`${- -b}`);
+class C extends D<`${-1}`> {}
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (template_string
+            (template_substitution
+              (unary_expression
+                (unary_expression
+                  (identifier)))))))))
+  (class_declaration
+    (identifier)
+    (class_heritage
+      (class_heritage_extends_clause
+        (extends_clause
+          (extends_clause_single
+            (identifier)
+            (type_arguments
+              (types
+                (template_literal_type
+                  (template_type
+                    (literal_type
+                      (literal_type_negative_number
+                        (number_decimal)))))))))))
+    (class_body)
+    (automatic_semicolon)))

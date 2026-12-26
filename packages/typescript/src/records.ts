@@ -268,7 +268,7 @@ export const records = {
 	LiteralTypeNode: { words: 3, content: { word: 2 } },
 	ParenthesizedTypeNode: { words: 3, type_: { word: 2 } },
 	TypeArgumentsNode: { words: 3, types: { word: 2 } },
-	ObjectTypeNode: { words: 5, opening: { word: 2 }, members: { word: 3 }, closing: { word: 4 } },
+	ObjectTypeNode: { words: 3, members: { word: 2 } },
 	CallSignatureNode: { words: 5, type_parameters: { word: 2 }, parameters: { word: 3 }, return_type: { word: 4 } },
 	PropertySignatureNode: {
 		words: 6,

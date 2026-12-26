@@ -756,7 +756,6 @@
 			"expression.sequence",
 			"expression.unary.bitwise_not",
 			"expression.unary.delete",
-			"expression.unary.negation",
 			"expression.unary.not",
 			"expression.unary.plus",
 			"expression.unary.void",

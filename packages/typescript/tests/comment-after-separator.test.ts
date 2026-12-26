@@ -33,10 +33,7 @@ describe.each(Object.entries(storages))('a comment after an item`s separator, re
 	function interfaceMembers(root: Root) {
 		const [declaration] = root.statements();
 		if (declaration === undefined || !ts.is.interfaceDeclaration(declaration)) throw new Error('expected an interface');
-		const body = declaration.body();
-		const members = body.members();
-		if (members === undefined) throw new Error('expected members');
-		return { declaration, body, members };
+		return { declaration, members: declaration.body() };
 	}
 
 	describe.each([';', ','])('an interface member followed by `%s`', (separator) => {
@@ -54,17 +51,17 @@ describe.each(Object.entries(storages))('a comment after an item`s separator, re
 
 		it('renders the list rebuilt with its own members as the source', () => {
 			const root = ts.parse(source);
-			const { declaration, body, members } = interfaceMembers(root);
-			rendersAs(root.$with.statements(declaration.$with.body(body.$with.members(members))), source);
+			const { declaration, members } = interfaceMembers(root);
+			rendersAs(root.$with.statements(declaration.$with.body(members)), source);
 		});
 	});
 
 	it('loses the comment when the member after it is replaced, a known gap', () => {
 		const root = ts.parse('interface I {\n  a: string; // c\n  b: number\n}\n');
-		const { declaration, body, members } = interfaceMembers(root);
+		const { declaration, members } = interfaceMembers(root);
 		const [a] = members;
 		const [z] = interfaceMembers(ts.parse('interface J {\n  z: boolean\n}\n')).members;
-		rendersAs(root.$with.statements(declaration.$with.body(body.$with.members(a!, z!))), 'interface I {\n  a: string;\n  z: boolean\n}\n');
+		rendersAs(root.$with.statements(declaration.$with.body([a!, z!])), 'interface I {\n  a: string;\n  z: boolean\n}\n');
 	});
 
 	it('gives a comment past the last member`s automatic semicolon to that member', () => {

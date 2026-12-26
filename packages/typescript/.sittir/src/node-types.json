@@ -5513,20 +5513,6 @@
     "type": "interface_body",
     "named": true,
     "fields": {
-      "closing": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "|}",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
-          }
-        ]
-      },
       "members": {
         "multiple": false,
         "required": false,
@@ -5534,20 +5520,6 @@
           {
             "type": "object_type_content",
             "named": true
-          }
-        ]
-      },
-      "opening": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "{|",
-            "named": false
           }
         ]
       }
@@ -7004,20 +6976,6 @@
     "type": "object_type",
     "named": true,
     "fields": {
-      "closing": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "|}",
-            "named": false
-          },
-          {
-            "type": "}",
-            "named": false
-          }
-        ]
-      },
       "members": {
         "multiple": false,
         "required": false,
@@ -7025,20 +6983,6 @@
           {
             "type": "object_type_content",
             "named": true
-          }
-        ]
-      },
-      "opening": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "{",
-            "named": false
-          },
-          {
-            "type": "{|",
-            "named": false
           }
         ]
       }
@@ -7058,10 +7002,6 @@
           },
           {
             "type": "construct_signature",
-            "named": true
-          },
-          {
-            "type": "export_statement",
             "named": true
           },
           {
@@ -10202,10 +10142,6 @@
     "named": false
   },
   {
-    "type": "{|",
-    "named": false
-  },
-  {
     "type": "|",
     "named": false
   },
@@ -10219,10 +10155,6 @@
   },
   {
     "type": "||=",
-    "named": false
-  },
-  {
-    "type": "|}",
     "named": false
   },
   {

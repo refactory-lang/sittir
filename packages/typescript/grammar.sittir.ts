@@ -298,6 +298,17 @@ const FLOW_TYPE_WITNESSES = [
 	{ text: 'let x: Array<*>;\n', form: [{ symbol: 'existential_type' }], kind: 'primary_type', production: FLOW_EXISTENTIAL_TYPE },
 	{ text: 'let x: ?number;\n', form: [{ symbol: 'flow_maybe_type' }], kind: 'primary_type', production: FLOW_MAYBE_TYPE }
 ] as const;
+const TYPE_MEMBER = 'TypeScript TypeMember: the body of an interface or an object type holds property, call, construct, index and method signatures, and no statement (tsc TS1131, TS1128, TS1005)';
+const EXPORT_MEMBER_WITNESSES = [
+	{ text: 'type T = { export const x = 1 };\n', form: ['{', { symbol: 'export_statement' }, '}'], kind: 'object_type', production: TYPE_MEMBER },
+	{ text: 'type T = { export * from "m"; };\n', form: ['{', { symbol: 'export_statement' }, '}'], kind: 'object_type', production: TYPE_MEMBER },
+	{ text: 'type T = { export default 1; };\n', form: ['{', { symbol: 'export_statement' }, '}'], kind: 'object_type', production: TYPE_MEMBER }
+] as const;
+const FLOW_EXACT_OBJECT_TYPE = "TypeScript ObjectType: an object type and an interface body stand between `{` and `}`; `{| … |}` is Flow's exact object type (tsc TS1131)";
+const FLOW_EXACT_OBJECT_TYPE_WITNESSES = [
+	{ text: 'type A = {| a: 1 |};\n', form: ['{|', { symbol: 'property_signature' }, '|}'], kind: 'object_type', production: FLOW_EXACT_OBJECT_TYPE },
+	{ text: 'let x: {| a: 1 |};\n', form: ['{|', { symbol: 'property_signature' }, '|}'], kind: 'object_type', production: FLOW_EXACT_OBJECT_TYPE }
+] as const;
 const MAPPED_KEY_AS_MEMBER = 'TypeScript MappedType: `[K in T]` opens a mapped type only first in a type literal\'s braces; after another member, or in an interface body, `[` opens a computed property name, and `K in keyof T` is no expression (tsc TS1005)';
 const INDEX_SIGNATURE_SIGN = 'TypeScript IndexSignature: an index signature takes the `readonly` modifier alone, never a `+` or `-` sign before it (tsc TS1131)';
 const INDEX_SIGNATURE_OPTIONALITY = 'TypeScript IndexSignature: an index signature\'s annotation is `:` Type; `?:`, `+?:` and `-?:` belong to a mapped type (tsc TS1005)';
@@ -659,8 +670,8 @@ export default grammar(enrich(base), wire({
 			'switch_body/"}"/before': 'body/after',
 			'enum_body/"{"/after': 'body/before',
 			'enum_body/"}"/before': 'body/after',
-			'object_type/opening:/after': 'body/before',
-			'object_type/closing:/before': 'body/after',
+			'object_type/"{"/after': 'body/before',
+			'object_type/"}"/before': 'body/after',
 			'mapped_type/"{"/after': 'body/before',
 			'mapped_type/"}"/before': 'body/after',
 			'switch_case/body:/start': 'case_body/start',
@@ -1020,7 +1031,6 @@ export default grammar(enrich(base), wire({
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['public_field_definition_plain'],
-		'rule-reauthored-without-cause': ['object_type'],
 		'portable-kind-unclaimed': ['extends_clause_single', 'type_query_subscript_expression']
 	},
 	rules: {
@@ -1439,19 +1449,8 @@ export default grammar(enrich(base), wire({
 				)
 		),
 
-		object_type: reauthored('alias-shape', ($) =>
-			refine(
-				seq(
-					field('opening', choice('{', '{|')),
-					field('members', optional($.object_type_content)),
-					field('closing', choice('}', '|}'))
-				),
-				{
-					curly: { 'opening:': '{', 'closing:': '}' },
-					flow: { 'opening:': '{|', 'closing:': '|}' }
-				},
-				{ default: 'curly' }
-			)
+		object_type: reauthored('accepts-invalid-syntax', [...EXPORT_MEMBER_WITNESSES, ...FLOW_EXACT_OBJECT_TYPE_WITNESSES], ($) =>
+			seq('{', field('members', optional($.object_type_content)), '}')
 		),
 
 		_for_header: reauthored('accepts-invalid-syntax', FOR_BINDING_INITIALIZER_WITNESSES, ($, original) =>
@@ -1471,7 +1470,6 @@ export default grammar(enrich(base), wire({
 			const SEP = () => choice(',', ';', $._automatic_semicolon);
 			const LAST = () => choice(',', ';', $._automatic_semicolon, $._type_member_automatic_semicolon);
 			const member = choice(
-				$.export_statement,
 				$.property_signature,
 				$.call_signature,
 				$.construct_signature,

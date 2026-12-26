@@ -72,12 +72,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "body"
 		},
 		{
 			"kind": "seam",
@@ -460,12 +455,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "types"
 		},
 		{
 			"kind": "seam",
@@ -526,7 +516,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -557,12 +547,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "elements",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "elements"
 		},
 		{
 			"kind": "seam",
@@ -698,12 +683,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -972,7 +952,7 @@
 			"join": {
 				"previous": true,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -1337,12 +1317,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "body"
 		},
 		{
 			"kind": "seam",
@@ -1502,12 +1477,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "body"
 		},
 		{
 			"kind": "if",
@@ -1689,12 +1659,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "extends_type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "extends_type"
 		},
 		{
 			"kind": "seam",
@@ -1717,8 +1682,7 @@
 			"name": "consequence",
 			"join": {
 				"previous": true,
-				"next": true,
-				"ends": "{"
+				"next": false
 			}
 		},
 		{
@@ -1735,12 +1699,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "alternative",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "alternative"
 		},
 		{
 			"kind": "seam",
@@ -1758,12 +1717,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -1957,12 +1911,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -2096,12 +2045,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -2811,7 +2755,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -3118,7 +3062,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -3266,7 +3210,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -3302,7 +3246,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -3343,7 +3287,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "+-{"
+								"ends": "+-"
 							}
 						}
 					]
@@ -3397,12 +3341,7 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "elements",
-							"join": {
-								"previous": false,
-								"next": true,
-								"ends": "{"
-							}
+							"name": "elements"
 						}
 					]
 				}
@@ -3797,12 +3736,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "return_type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "return_type"
 		},
 		{
 			"kind": "seam",
@@ -4113,12 +4047,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -4864,12 +4793,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "index_type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "index_type"
 		},
 		{
 			"kind": "seam",
@@ -4907,12 +4831,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -4962,12 +4881,7 @@
 									"body": [
 										{
 											"kind": "slot",
-											"name": "bounds",
-											"join": {
-												"previous": false,
-												"next": true,
-												"ends": "{"
-											}
+											"name": "bounds"
 										}
 									]
 								}
@@ -5011,17 +4925,12 @@
 			"field": "object_type_before"
 		},
 		{
-			"kind": "slot",
-			"name": "opening",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"kind": "text",
+			"text": "{"
 		},
 		{
 			"kind": "seam",
-			"field": "opening_after"
+			"field": "lbrace_after"
 		},
 		{
 			"kind": "if",
@@ -5039,15 +4948,11 @@
 		},
 		{
 			"kind": "seam",
-			"field": "closing_before"
+			"field": "rbrace_before"
 		},
 		{
-			"kind": "slot",
-			"name": "closing",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"kind": "text",
+			"text": "}"
 		},
 		{
 			"kind": "seam",
@@ -5101,12 +5006,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "body"
 		},
 		{
 			"kind": "seam",
@@ -5261,12 +5161,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "index_type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "index_type"
 		},
 		{
 			"kind": "seam",
@@ -5351,12 +5246,7 @@
 									"body": [
 										{
 											"kind": "slot",
-											"name": "name_type",
-											"join": {
-												"previous": false,
-												"next": true,
-												"ends": "{"
-											}
+											"name": "name_type"
 										}
 									]
 								}
@@ -5532,12 +5422,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "bounds",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "bounds"
 		},
 		{
 			"kind": "seam",
@@ -7066,17 +6951,12 @@
 			"field": "object_type_before"
 		},
 		{
-			"kind": "slot",
-			"name": "opening",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"kind": "text",
+			"text": "{"
 		},
 		{
 			"kind": "seam",
-			"field": "opening_after"
+			"field": "lbrace_after"
 		},
 		{
 			"kind": "if",
@@ -7094,15 +6974,11 @@
 		},
 		{
 			"kind": "seam",
-			"field": "closing_before"
+			"field": "rbrace_before"
 		},
 		{
-			"kind": "slot",
-			"name": "closing",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"kind": "text",
+			"text": "}"
 		},
 		{
 			"kind": "seam",
@@ -7196,7 +7072,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "/{"
+				"ends": "/"
 			}
 		},
 		{
@@ -7342,12 +7218,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "types"
 		},
 		{
 			"kind": "seam",
@@ -7381,7 +7252,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -7412,12 +7283,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "value"
 		},
 		{
 			"kind": "seam",
@@ -7443,7 +7309,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -7478,7 +7344,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "-{"
+				"ends": "-"
 			}
 		},
 		{
@@ -8198,12 +8064,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "-{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -8465,7 +8326,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "/{"
+				"ends": "/"
 			}
 		},
 		{
@@ -8547,12 +8408,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "lhs_expression",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "lhs_expression"
 		},
 		{
 			"kind": "seam",
@@ -8578,7 +8434,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "-{"
+				"ends": "-"
 			}
 		},
 		{
@@ -8611,7 +8467,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "+-{"
+								"ends": "+-"
 							}
 						}
 					]
@@ -8650,12 +8506,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -8834,7 +8685,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -8994,7 +8845,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -9059,7 +8910,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -9218,7 +9069,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -9245,7 +9096,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "-{"
+				"ends": "-"
 			}
 		},
 		{
@@ -9336,7 +9187,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "+-{"
+				"ends": "+-"
 			}
 		},
 		{
@@ -9441,7 +9292,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "-{"
+								"ends": "-"
 							}
 						}
 					]
@@ -9468,12 +9319,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "item",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "item"
 		},
 		{
 			"kind": "seam",
@@ -9525,12 +9371,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "value"
 		},
 		{
 			"kind": "slot",
@@ -9560,7 +9401,7 @@
 			"join": {
 				"previous": false,
 				"next": true,
-				"ends": "-{"
+				"ends": "-"
 			}
 		},
 		{
@@ -9591,7 +9432,7 @@
 			"join": {
 				"previous": true,
 				"next": true,
-				"ends": "-{"
+				"ends": "-"
 			}
 		},
 		{
@@ -9625,8 +9466,7 @@
 			"name": "type",
 			"join": {
 				"previous": true,
-				"next": true,
-				"ends": "{"
+				"next": false
 			}
 		},
 		{
@@ -9782,12 +9622,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -9950,12 +9785,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "item",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "{"
-			}
+			"name": "item"
 		},
 		{
 			"kind": "seam",

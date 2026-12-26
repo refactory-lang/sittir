@@ -10572,24 +10572,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "opening",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "{"
-              },
-              {
-                "type": "STRING",
-                "value": "{|"
-              }
-            ]
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
+          "type": "STRING",
+          "value": "{"
         },
         {
           "type": "FIELD",
@@ -10611,24 +10595,8 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "closing",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "}"
-              },
-              {
-                "type": "STRING",
-                "value": "|}"
-              }
-            ]
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
+          "type": "STRING",
+          "value": "}"
         }
       ]
     },
@@ -13302,10 +13270,6 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "export_statement"
-              },
-              {
-                "type": "SYMBOL",
                 "name": "property_signature"
               },
               {
@@ -13376,10 +13340,6 @@
                 "content": {
                   "type": "CHOICE",
                   "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "export_statement"
-                    },
                     {
                       "type": "SYMBOL",
                       "name": "property_signature"

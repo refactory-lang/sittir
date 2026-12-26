@@ -2067,7 +2067,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('interface builds the parent', () => {
 			const node = ir.ambientDeclaration.interface({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+				body: [
+					{ $type: TSKindId.PropertySignature, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
 			});
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.InterfaceDeclaration);
@@ -2130,7 +2132,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.interfaceDeclaration({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+				body: [
+					{ $type: TSKindId.PropertySignature, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
 			});
 			expect(node.$type).toBe(TSKindId.InterfaceDeclaration);
 			expectBuiltNode(node);
@@ -2138,7 +2142,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.interfaceDeclaration({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+				body: [
+					{ $type: TSKindId.PropertySignature, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2832,35 +2838,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('object_type', () => {
 		it('factory produces correct type', () => {
-			const node = ir.objectType({ opening: '{', closing: '}' });
+			const node = ir.objectType();
 			expect(node.$type).toBe(TSKindId.ObjectType);
 			expectBuiltNode(node);
 		});
-		it('render produces non-empty string', () => {
-			const node = ir.objectType({ opening: '{', closing: '}' });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('object_type sub-factories', () => {
-		it('curly builds the parent', () => {
-			const node = ir.objectType.curly();
-			expect(node.$type).toBe(TSKindId.ObjectType);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('flow builds the parent', () => {
-			const node = ir.objectType.flow();
-			expect(node.$type).toBe(TSKindId.ObjectType);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
+		it('render does not throw on minimal config', () => {
+			const node = ir.objectType();
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 
@@ -4228,7 +4212,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('interface builds the parent', () => {
 			const node = ir.exportStatementDefaultDeclaration.interface({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+				body: [
+					{ $type: TSKindId.PropertySignature, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
 			});
 			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.InterfaceDeclaration);
@@ -4416,7 +4402,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+						body: [
+							{
+								$type: TSKindId.PropertySignature,
+								name: { $type: TSKindId.Identifier, text: 'test' } as never
+							} as never
+						]
 					}
 				]
 			});
@@ -4511,7 +4502,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				content: [
 					{
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+						body: [
+							{
+								$type: TSKindId.PropertySignature,
+								name: { $type: TSKindId.Identifier, text: 'test' } as never
+							} as never
+						]
 					}
 				]
 			});
@@ -5201,35 +5197,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('interface_body', () => {
 		it('factory produces correct type', () => {
-			const node = ir.interfaceBody({ opening: '{', closing: '}' });
+			const node = ir.interfaceBody();
 			expect(node.$type).toBe(TSKindId.InterfaceBody);
 			expectBuiltNode(node);
 		});
-		it('render produces non-empty string', () => {
-			const node = ir.interfaceBody({ opening: '{', closing: '}' });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('interface_body sub-factories', () => {
-		it('curly builds the parent', () => {
-			const node = ir.interfaceBody.curly();
-			expect(node.$type).toBe(TSKindId.InterfaceBody);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('flow builds the parent', () => {
-			const node = ir.interfaceBody.flow();
-			expect(node.$type).toBe(TSKindId.InterfaceBody);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
+		it('render does not throw on minimal config', () => {
+			const node = ir.interfaceBody();
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 

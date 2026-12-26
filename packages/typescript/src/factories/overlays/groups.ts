@@ -56,7 +56,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly identifier: typeof F.buildIdentifier;
 		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly generic: Builders['buildGenericType'];
-		readonly object: Overlay.Routes<Builders>['objectType'];
+		readonly object: Builders['buildObjectType'];
 		readonly array: Builders['buildArrayType'];
 		readonly tuple: Builders['buildTupleType'];
 		readonly query: Builders['buildTypeQuery'];

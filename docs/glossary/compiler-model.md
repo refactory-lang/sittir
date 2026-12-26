@@ -5892,7 +5892,9 @@ The parse states the log shows a token lexed in: those of the events ending at `
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::readsToken`
 
-Whether the log shows a token read that starts at or before `offset` and ends at `end`, in a state that is not the one of error recovery. A check that reached its state and finds no such token for `next`, neither spaced nor tight, is `unread`: the parser takes another token there whatever stands around it, so the two texts never meet and need no space. Rust's `..` followed by `...` is one, since the dots take whatever follows them as the range's end. Such an answer holds for the seam's other states too, when no text built for the same two tokens reads the second one.
+Whether the log shows a token read that starts at or before `offset` and ends at `end`, in a state that is not the one of error recovery. A check that reached its state and finds no such token for `next` is `unread`: the parser takes another token there whatever stands around it, so the two texts never meet and need no space. Rust's `..` followed by `...` is one, since the dots take whatever follows them as the range's end.
+
+A check is `unread` too when every text built for it that reached its state was refused at the seam: TypeScript's `readonly` takes a `-` for a negative number, and no second one after it. Such an answer holds for the seam's other states, when no text built for the same two tokens reads the second one.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::spaceIsPadding`
 

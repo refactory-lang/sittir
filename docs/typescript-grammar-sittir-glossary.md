@@ -894,14 +894,6 @@ grammar-wide `operator:` spacing unless its variant says otherwise.
 
 ### `expectDiagnostics` (`packages/typescript/grammar.sittir.ts`)
 
-The `rule-reauthored-without-cause` floor: `rules:` entries that replace an
-upstream rule whose shape no current diagnostic provokes. Each stays because
-deleting it (so the upstream body stands) makes the output worse; the floor
-only shrinks, and an entry leaves when its detector lands.
-
-- `object_type` (declared `'alias-shape'`, unverified: no detector): without it, generate blocks on
-  `storagename-collision` / `content-collision` on `object_type`. missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
-
 Shape floors (the compiler has no model for these shapes yet; each blocks
 without its entry):
 
@@ -969,7 +961,7 @@ The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or co
 				// unnamed `content` slots (a choice is a nonterminal), so the
 				// renderer emits stray separators (`{ , … , }`).
 				//
-				// Re-express the intent explicitly: a curly/flow brace pair around
+				// Re-express the intent explicitly: a brace pair around
 				// an optional `object_type_content`, where the content is a
 				// comma-delimited OR semicolon-delimited member list. Splitting the
 				// two delimiter forms makes each form's flanking separators BARE
@@ -979,15 +971,9 @@ The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or co
 				// `object_type_content` rule (not a hidden group) gives tree-sitter
 				// real LR states to disambiguate `,` vs `;` at parse time.
 				//
-				// The brace pair is modeled with `refine` curly/flow forms (NOT a
-				// bare `choice(seq(...), seq(...))` and NOT `variant()`): a bare
-				// choice distributes to just the shared `content` slot and DROPS
-				// the `{`/`{|`/`}`/`|}` differentiating literals from the render
-				// template, and `variant()` does not transpile to grammar.js in a
-				// full rule replacement (`Invalid rule: [object Object]`). `refine`
-				// declares two correlated named forms so the opening/closing brace
-				// pair agrees (`{ }` curly, `{| |}` flow) and both literals are
-				// auto-stamped, restoring `ir.objectType.curly()` / `.flow()`.
+				// Upstream's second brace pair, `{| … |}`, is Flow's exact object
+				// type, and its `export_statement` member is no TypeMember. tsc
+				// refuses both, and so does this rule.
 ```
 
 ### `object_type_content` (`packages/typescript/grammar.sittir.ts:1282`)
@@ -1005,9 +991,7 @@ The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or co
 
 `interface_body` is a tree-sitter alias target of `object_type`; it has no base
 rule of its own, so there is nothing an override callback can refine. It
-inherits its parse shape from `object_type`. Per-form factory support for
-`interface_body` would need a codegen pass that mirrors `object_type`'s
-`refineForms` onto the alias-target kind.
+inherits its parse shape from `object_type`.
 
 ### `packages/typescript/grammar.sittir.ts::AccessorPositions`
 

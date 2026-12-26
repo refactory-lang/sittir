@@ -349,13 +349,13 @@ export interface PortableIds {
 		| TSKindId.ForInitializerFunctionScoped
 		| TSKindId.VariableDeclaration;
 	element:
-		| 465
+		| 463
 		| TSKindId.OptionalTupleParameter
 		| TSKindId.Pair
 		| TSKindId.SpreadElement
 		| TSKindId.TemplateType
 		| TSKindId.TupleParameter;
-	'element.pair': 465 | TSKindId.Pair;
+	'element.pair': 463 | TSKindId.Pair;
 	'element.spread': TSKindId.SpreadElement;
 	'element.template': TSKindId.TemplateType;
 	'element.template.substitution': TSKindId.TemplateType;
@@ -363,8 +363,8 @@ export interface PortableIds {
 	'element.tuple.member': TSKindId.OptionalTupleParameter | TSKindId.TupleParameter;
 	'element.tuple.member.optional': TSKindId.OptionalTupleParameter;
 	expression:
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.TemplateChars
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
@@ -511,8 +511,8 @@ export interface PortableIds {
 	'expression.conditional': TSKindId.TernaryExpression;
 	'expression.function': TSKindId.FunctionExpression | TSKindId.GeneratorFunction;
 	'expression.identifier':
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -572,8 +572,8 @@ export interface PortableIds {
 	'expression.yield.delegate': TSKindId.YieldExpression;
 	file: TSKindId.Program;
 	identifier:
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -583,8 +583,8 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.TypeQueryMemberExpression;
 	'identifier.qualified':
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.TypeQueryMemberExpression;
@@ -685,8 +685,8 @@ export interface PortableIds {
 	'modifier.visibility.protected': TSKindId.ProtectedKeyword;
 	'modifier.visibility.public': TSKindId.PublicKeyword;
 	pattern:
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.TemplateChars
 		| TSKindId.ArrayPattern
 		| TSKindId.AssignmentPattern
@@ -741,8 +741,8 @@ export interface PortableIds {
 	'pattern.expression.collection.list': TSKindId.ArrayPattern;
 	'pattern.expression.collection.object': TSKindId.ObjectPattern;
 	'pattern.identifier':
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -780,8 +780,8 @@ export interface PortableIds {
 		| TSKindId.UnescapedDoubleStringFragment
 		| TSKindId.UnescapedSingleStringFragment;
 	statement:
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.TemplateChars
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.AbstractMethodSignatureGetter
@@ -997,8 +997,8 @@ export interface PortableIds {
 	'statement.export.all': TSKindId.ExportStatementDefaultFrom;
 	'statement.export.default': TSKindId.ExportStatementDefaultDeclaration;
 	'statement.expression':
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.TemplateChars
 		| TSKindId.Array
 		| TSKindId.ArrowFunction
@@ -1083,8 +1083,8 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.TemplateChars
 		| TSKindId.AnyKeyword
 		| TSKindId.ArrayType
@@ -1207,8 +1207,8 @@ export interface PortableIds {
 	'type.expression.unary.typeof': TSKindId.TypeQuery;
 	'type.expression.unary.unique': TSKindId.Unique;
 	'type.identifier':
-		| 468
-		| 467
+		| 466
+		| 465
 		| TSKindId.DefaultKeyword
 		| TSKindId.Identifier
 		| TSKindId.QualifiedIdentifier
@@ -5520,8 +5520,7 @@ declare module '../types.js' {
 				| 'override'
 				| 'privateName'
 				| 'readonly'
-				| 'static'
-				| 'typeOnly';
+				| 'static';
 		};
 	}
 	interface BinaryExpressionIn {

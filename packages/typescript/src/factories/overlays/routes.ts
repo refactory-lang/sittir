@@ -298,28 +298,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly numberFloatPoint: Builders['numberFloatPoint$seated'];
 	readonly numberFloatLeadingPoint: Builders['numberFloatLeadingPoint$seated'];
-	readonly objectType$curly: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildObjectType']>[0], 'opening' | 'closing'>,
-			'members',
-			ArgsOf<Builders['buildObjectTypeContent']>,
-			true
-		>,
-		T.ObjectType.Curly.Bound
-	>;
-	readonly objectType$flow: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildObjectType']>[0], 'opening' | 'closing'>,
-			'members',
-			ArgsOf<Builders['buildObjectTypeContent']>,
-			true
-		>,
-		T.ObjectType.Flow.Bound
-	>;
-	readonly objectType: Builders['objectType$seated'] & {
-		readonly curly: Overlay.Routes<Builders>['objectType$curly'];
-		readonly flow: Overlay.Routes<Builders>['objectType$flow'];
-	};
 	readonly constraint$extends: <const V extends ArgsOf<Builders['buildConstraint']>[0]>(
 		arg: V & RefuseUndeclared<V, ArgsOf<Builders['buildConstraint']>[0]>,
 		options?: OptionsArg<Builders['buildConstraint']>
@@ -526,28 +504,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly bang: Overlay.Routes<Builders>['publicFieldDefinitionPlain$bang'];
 	};
 	readonly formalParametersElementsReceiver: Builders['formalParametersElementsReceiver$seated'];
-	readonly interfaceBody$curly: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildInterfaceBody']>[0], 'opening' | 'closing'>,
-			'members',
-			ArgsOf<Builders['buildObjectTypeContent']>,
-			true
-		>,
-		T.InterfaceBody.Curly.Bound
-	>;
-	readonly interfaceBody$flow: Seat<
-		FormArgs<
-			OmitEach<ArgsOf<Builders['buildInterfaceBody']>[0], 'opening' | 'closing'>,
-			'members',
-			ArgsOf<Builders['buildObjectTypeContent']>,
-			true
-		>,
-		T.InterfaceBody.Flow.Bound
-	>;
-	readonly interfaceBody: Builders['interfaceBody$seated'] & {
-		readonly curly: Overlay.Routes<Builders>['interfaceBody$curly'];
-		readonly flow: Overlay.Routes<Builders>['interfaceBody$flow'];
-	};
 	readonly importSpecifier: {
 		readonly name: Builders['buildImportSpecifierName'];
 		readonly renamed: Overlay.Routes<Builders>['importSpecifierRenamed'];
@@ -1971,53 +1927,6 @@ export const numberFloatLeadingPoint$branch =
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);
 
-export const objectType$$default =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, ['opening', 'closing'])
-				? args[0]
-				: { members: formArgument(args, held, _c(child)) }
-		);
-
-export const objectType$curly =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
-				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
-		);
-
-export const objectType$flow =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
-				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
-		);
-
 export const constraint$extends =
 	<PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
 	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -2246,53 +2155,6 @@ export const formalParametersElementsReceiver$formalParametersElementsReceiverGr
 		);
 	};
 };
-
-export const interfaceBody$$default =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, ['opening', 'closing'])
-				? args[0]
-				: { members: formArgument(args, held, _c(child)) }
-		);
-
-export const interfaceBody$curly =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
-				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
-		);
-
-export const interfaceBody$flow =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'members', kind, pins)
-				? { ...formConfig(args[0], kind, pins), opening: pins.opening, closing: pins.closing }
-				: { members: formArgument(args, held, _c(child)), opening: pins.opening, closing: pins.closing }
-		);
 
 export const yieldExpressionDelegate$as =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

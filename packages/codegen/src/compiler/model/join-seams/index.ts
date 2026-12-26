@@ -148,7 +148,10 @@ const PRINTABLE_LAST = 0x7e;
 const MAX_RESPELLINGS = 16;
 const MAX_SIGHTINGS = 16;
 const REFUSED_AT_SEAM = 'spaced text has a parse error at the seam';
+const REFUSED_IN_STATE = 'the state takes the previous token and refuses the next one';
+const LEXED_ELSEWHERE = 'the instance lexed the token in another state';
 const FORK_REASON = 'the target is a fork state; the instance lexed the token in another state';
+const NEVER_IN_STATE: ReadonlySet<string | undefined> = new Set([REFUSED_AT_SEAM, LEXED_ELSEWHERE, FORK_REASON]);
 
 function kindsJoiningNext(view: GrammarView, joining: ReadonlySet<number>, entries: readonly GeneratedKindEntry[]): Set<string> {
 	const joins = (rule: GrammarRule): boolean =>
@@ -411,7 +414,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 				const events = oracle.lexEvents(spaced.text);
 				const nextAt = spaced.seam + SEAM_SPACE.length;
 				const reached = lexStatesOf(events, spaced.seam, undefined, tables.names[check.symbol]!).has(check.state);
-				if (!reached || readsToken(events, nextAt, nextAt + check.next.length)) return fail(check, REFUSED_AT_SEAM);
+				if (!reached || readsToken(events, nextAt, nextAt + check.next.length)) return fail(check, reached ? REFUSED_IN_STATE : REFUSED_AT_SEAM);
 				check.verdict = 'unread';
 				return;
 			}
@@ -449,7 +452,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		if (hits.has(check.state)) check.after = memberBefore(rules, check.seam, before, after);
 		if (hits.has(check.state) || own !== undefined)
 			check.verdict = hits.has(check.state) ? (same ? 'same' : 'differs') : own!;
-		else fail(check, walk.forkStates.has(check.state) ? FORK_REASON : 'the instance lexed the token in another state');
+		else fail(check, walk.forkStates.has(check.state) ? FORK_REASON : LEXED_ELSEWHERE);
 	};
 	for (const check of checks) {
 		const prior = resolved.get(checkKey(check.seam, check.state, check.symbol, check.next));
@@ -466,9 +469,11 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		attempt(check, sighting);
 		if (check.verdict !== 'unbuildable' || check.reason === FORK_REASON) continue;
 		const first = check.reason;
+		const reasons = new Set([first]);
 		for (const context of builder.alternativeContexts(sighting)) {
 			attempt(check, sighting, context);
 			if (check.verdict !== 'unbuildable') break;
+			reasons.add(check.reason);
 		}
 		if (check.verdict === 'unbuildable') {
 			const base = builder.build(sighting, seam.node, check.next);
@@ -485,6 +490,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 				for (const spelling of base.tokens[k]!.spellings) {
 					tries++;
 					attempt(check, sighting, undefined, [k, spelling]);
+					reasons.add(check.reason);
 					if (check.verdict !== 'unbuildable' || tries >= MAX_RESPELLINGS) break;
 				}
 			}
@@ -492,11 +498,14 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		for (const other of others.slice(0, MAX_SIGHTINGS)) {
 			if (check.verdict !== 'unbuildable') break;
 			attempt(check, other);
+			reasons.add(check.reason);
 		}
-		if (check.verdict === 'unbuildable') check.reason = first;
+		if (check.verdict !== 'unbuildable') continue;
+		check.reason = first;
+		if (reasons.delete(REFUSED_IN_STATE) && [...reasons].every((reason) => NEVER_IN_STATE.has(reason))) check.verdict = 'unread';
 	}
 	for (const [, list] of Map.groupBy(checks, ({ seam, symbol, next }) => `${seam}|${symbol}|${next}`))
-		if (list.some(({ verdict }) => verdict === 'unread') && list.every(({ verdict, reason }) => verdict === 'unread' || reason === REFUSED_AT_SEAM))
+		if (list.some(({ verdict }) => verdict === 'unread') && list.every(({ verdict, reason }) => verdict === 'unread' || reason === REFUSED_AT_SEAM || reason === REFUSED_IN_STATE))
 			for (const check of list) check.verdict = 'unread';
 	const leafNames = (leaf: GrammarRule): readonly string[] =>
 		leaf.type === 'SYMBOL'
@@ -545,11 +554,12 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	};
 	const statesOf = new Map(seams.map(({ key, pairs }) => [key, Map.groupBy(pairs, (pair) => walk.symbolOfPair(pair))]));
 	const anyStateKey = ({ seam, symbol, next }: JoinCheck): string => `${seam}|${symbol}|${next}`;
+	const unreadIn = new Set(joinChecks.filter(({ verdict }) => verdict === 'unread').map((check) => `${anyStateKey(check)}|${check.state}`));
 	const inEveryState = new Set(
 		[...Map.groupBy(kept, anyStateKey)].flatMap(([key, checks]) => {
 			const joining = new Set(checks.map((check) => check.state));
 			const { seam, symbol } = checks[0]!;
-			return statesOf.get(seam)!.get(symbol)!.every((pair) => joining.has(walk.sourceOfPair(pair))) ? [key] : [];
+			return statesOf.get(seam)!.get(symbol)!.every((pair) => joining.has(walk.sourceOfPair(pair)) || unreadIn.has(`${key}|${walk.sourceOfPair(pair)}`)) ? [key] : [];
 		})
 	);
 	const firstsOf = (list: readonly JoinCheck[]): (readonly [seam: string, end: string])[] => {

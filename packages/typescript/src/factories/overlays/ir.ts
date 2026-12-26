@@ -125,7 +125,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly literalType: Overlay.Routes<Builders>['literalType'];
 	readonly parenthesizedType: Builders['buildParenthesizedType'];
 	readonly typeArguments: Builders['buildTypeArguments'];
-	readonly objectType: Overlay.Routes<Builders>['objectType'];
+	readonly objectType: Builders['buildObjectType'];
 	readonly callSignature: Builders['buildCallSignature'];
 	readonly propertySignature: Builders['buildPropertySignature'];
 	readonly typeParameters: Builders['buildTypeParameters'];
@@ -209,7 +209,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'];
 	readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
-	readonly interfaceBody: Overlay.Routes<Builders>['interfaceBody'];
+	readonly interfaceBody: Builders['buildInterfaceBody'];
 	readonly orTypeExpression: Builders['buildOrTypeExpression'];
 	readonly andTypeExpression: Builders['buildAndTypeExpression'];
 	readonly importSpecifier: Overlay.Routes<Builders>['importSpecifier'];
@@ -502,25 +502,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const numberFloatLeadingPoint: Overlay.Routes<Builders>['numberFloatLeadingPoint'] = $at(
 		'numberFloatLeadingPoint$seated'
 	);
-	const objectType$curly: Overlay.Routes<Builders>['objectType$curly'] = K.objectType$curly(
-		$at('buildObjectType'),
-		$at('buildObjectTypeContent'),
-		TSKindId.ObjectTypeContent,
-		TSKindId.ObjectType,
-		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace },
-		$loose
-	);
-	const objectType$flow: Overlay.Routes<Builders>['objectType$flow'] = K.objectType$flow(
-		$at('buildObjectType'),
-		$at('buildObjectTypeContent'),
-		TSKindId.ObjectTypeContent,
-		TSKindId.ObjectType,
-		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace },
-		$loose
-	);
-	const objectType: Overlay.Routes<Builders>['objectType'] = Object.freeze(
-		Object.assign(delegate($at('objectType$seated')), { curly: objectType$curly, flow: objectType$flow } as const)
-	);
 	const constraint$extends: Overlay.Routes<Builders>['constraint$extends'] = K.constraint$extends(
 		$at('buildConstraint'),
 		TSKindId.ExtendsKeyword
@@ -675,28 +656,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'] = $at(
 		'formalParametersElementsReceiver$seated'
-	);
-	const interfaceBody$curly: Overlay.Routes<Builders>['interfaceBody$curly'] = K.interfaceBody$curly(
-		$at('buildInterfaceBody'),
-		$at('buildObjectTypeContent'),
-		TSKindId.ObjectTypeContent,
-		TSKindId.InterfaceBody,
-		{ opening: TSKindId.Lbrace, closing: TSKindId.Rbrace },
-		$loose
-	);
-	const interfaceBody$flow: Overlay.Routes<Builders>['interfaceBody$flow'] = K.interfaceBody$flow(
-		$at('buildInterfaceBody'),
-		$at('buildObjectTypeContent'),
-		TSKindId.ObjectTypeContent,
-		TSKindId.InterfaceBody,
-		{ opening: TSKindId.LbracePipe, closing: TSKindId.PipeRbrace },
-		$loose
-	);
-	const interfaceBody: Overlay.Routes<Builders>['interfaceBody'] = Object.freeze(
-		Object.assign(delegate($at('interfaceBody$seated')), {
-			curly: interfaceBody$curly,
-			flow: interfaceBody$flow
-		} as const)
 	);
 	const importSpecifier: Overlay.Routes<Builders>['importSpecifier'] = Object.freeze({
 		name: $at('buildImportSpecifierName'),
@@ -1642,7 +1601,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		literalType: literalType,
 		parenthesizedType: $at('buildParenthesizedType'),
 		typeArguments: $at('buildTypeArguments'),
-		objectType: objectType,
+		objectType: $at('buildObjectType'),
 		callSignature: $at('buildCallSignature'),
 		propertySignature: $at('buildPropertySignature'),
 		typeParameters: $at('buildTypeParameters'),
@@ -1726,7 +1685,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		formalParametersElementsReceiver: formalParametersElementsReceiver,
 		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
-		interfaceBody: interfaceBody,
+		interfaceBody: $at('buildInterfaceBody'),
 		orTypeExpression: $at('buildOrTypeExpression'),
 		andTypeExpression: $at('buildAndTypeExpression'),
 		importSpecifier: importSpecifier,
@@ -1841,7 +1800,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			identifier: F.buildIdentifier,
 			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			generic: $at('buildGenericType'),
-			object: objectType,
+			object: $at('buildObjectType'),
 			array: $at('buildArrayType'),
 			tuple: $at('buildTupleType'),
 			query: $at('buildTypeQuery'),

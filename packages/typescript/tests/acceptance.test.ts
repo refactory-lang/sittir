@@ -209,3 +209,24 @@ describe('declarations in a one-statement body', () => {
 		expect(errorsOf(source)).toEqual([]);
 	});
 });
+
+describe('members of an object type and an interface body', () => {
+	it.each([
+		['export statement in an interface body', 'interface I { export const x = 1 }\n'],
+		['export statement in an object type', 'type T = { export * from "m"; };\n'],
+		['exported default in an object type', 'type T = { export default 1; };\n'],
+		["Flow's exact object type", 'type A = {| a: 1 |};\n'],
+		["Flow's exact interface body", 'interface I {| a: 1 |}\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['member named export', 'interface I { export: number; export(): void }\n'],
+		['accessor named export', 'type T = { get export(): number };\n'],
+		['union of object types', 'type A = { a: 1 }|{ b: 2 };\n'],
+		['exported interface', 'export interface I { x: number }\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

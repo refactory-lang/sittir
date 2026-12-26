@@ -3774,7 +3774,7 @@ The fields a loose config may leave out though the node always holds a value: a 
 
 ### `packages/types/src/index.ts::DefaultFormKeys`
 
-The fields a declared default form pins together, from the interface's `__defaultForm__`: typescript's `object_type` with its two braces. A loose config is a union over them, one arm with all of them and one with none, so one brace alone is refused as the builder refuses it. A default form that pins one field needs no union and goes through `OmittableKeys`: typescript's `member_expression` is held by every expression, and the union there goes past the compiler's depth limit.
+The fields a declared default form pins together, from the interface's `__defaultForm__`, such as the two braces of a body that can stand between two kinds of them. A loose config is a union over them, one arm with all of them and one with none, so one brace alone is refused as the builder refuses it. A default form that pins one field needs no union and goes through `OmittableKeys`: typescript's `member_expression` is held by every expression, and the union there goes past the compiler's depth limit.
 
 ### `packages/types/src/portable.ts::PortableCarry`
 

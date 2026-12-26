@@ -57243,7 +57243,7 @@ fn render_goto_statement<N: GotoStatementFields + ?Sized>(node: &N, w: &mut dyn 
         w.site_at(options::SITE_GOTO_STATEMENT_DEFAULT_KEYWORD_AFTER);
     }
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("!&+-"));
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_GOTO_STATEMENT_SEMI_BEFORE);

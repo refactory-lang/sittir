@@ -3412,7 +3412,7 @@
 							"join": {
 								"previous": false,
 								"next": true,
-								"ends": "!&+-"
+								"ends": "&+-"
 							}
 						}
 					]

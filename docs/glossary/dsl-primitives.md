@@ -463,9 +463,9 @@ What `copy` copies and what the copy is called. `path` selects the part, `.` (th
  *
  * Use case: a rule whose choice positions are correlated — picking one
  * alternative in position A implies picking a specific alternative in
- * position B. TypeScript's `interface_body` is the motivating example:
+ * position B. A body between two kinds of braces is an example:
  *
- *     interface_body: ($, original) => refine(original, {
+ *     body: ($, original) => refine(original, {
  *         curly: { 'opening:': '{',  'closing:': '}'  },
  *         flow:  { 'opening:': '{|', 'closing:': '|}' },
  *     }),
@@ -476,13 +476,13 @@ What `copy` copies and what the copy is called. `path` selects the part, `.` (th
  * inner value picks one branch (numeric index or literal-matching
  * string).
  *
- * Codegen emits per-form namespace-keyed factories — `ir.interfaceBody
- * .curly(config)`, `ir.interfaceBody.flow(config)` — with narrowed
+ * Codegen emits per-form namespace-keyed factories — `ir.body
+ * .curly(config)`, `ir.body.flow(config)` — with narrowed
  * Config types for the refined positions. The auto-stamp rule
  * then collapses the now-single-literal fields to absent Config keys,
  * so callers don't restate the literals that were implied by the form.
  *
- * The bare call `ir.interfaceBody(config)` routes to the
+ * The bare call `ir.body(config)` routes to the
  * **first-declared** form. Authors order entries so the common case
  * comes first.
  *

@@ -148,7 +148,6 @@
 		{"seam":"return_expression:members.0/members.1","next":"proven","ends":"&.<|"},
 		{"seam":"source_file:members.1","next":"proven","ends":"."},
 		{"seam":"source_file:members.1/content","next":"proven","ends":"&.<|"},
-		{"seam":"token_binding_pattern:members.1","next":"unproven","ends":":"},
 		{"seam":"token_repetition:members.2","next":"proven","ends":"!%&'*+-./:<=>^|"},
 		{"seam":"token_repetition:members.2/content","previous":"proven","next":"proven","ends":"!%&'*+-./:<=>^|"},
 		{"seam":"token_repetition_pattern:members.2","next":"proven","ends":"!%&'*+-./:<=>^|"},

@@ -22,7 +22,7 @@
 (abstract_class_declaration (class_heritage (class_heritage_extends_clause (implements_clause type: (_) @implements))))
 (abstract_class_declaration (class_heritage (implements_clause type: (_) @implements)))
 (interface_declaration) @declaration.type.interface
-(interface_declaration (extends_type_clause type: (_) @extends)? body: (interface_body opening: "{" (object_type_content (_) @members)? closing: "}")) @declaration.type.interface
+(interface_declaration (extends_type_clause type: (_) @extends)? body: (interface_body (object_type_content (_) @members)?)) @declaration.type.interface
 (enum_declaration) @declaration.type.enum
 (enum_assignment) @declaration.member.enum_member
 (enum_body_element_name name: (_) @name) @declaration.member.enum_member
