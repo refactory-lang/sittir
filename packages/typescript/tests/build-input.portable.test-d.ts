@@ -96,3 +96,8 @@ export const importedPath: ImportSpecifier = { $path: 'declaration.import.specif
 export const namespaceModule: V.BuildInput<TypeScriptMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: 'm', name: 'ns' };
 // @ts-expect-error a template's interpolation has no format specifier
 export const interpolationFormat: V.BuildInput<TypeScriptMap, 'expression.interpolation'>['formatSpec'] = { $path: 'expression.interpolation.format' };
+
+// @ts-expect-error a docstring is Python's: no other method holds its documentation
+export const methodDoc: V.BuildInput<TypeScriptMap, 'declaration.member.method'>['doc'] = 'x';
+// @ts-expect-error a docstring is Python's: no other class holds its documentation
+export const classDoc: V.BuildInput<TypeScriptMap, 'declaration.type.class'>['doc'] = 'x';

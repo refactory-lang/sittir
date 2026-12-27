@@ -108,6 +108,7 @@ export const TOKEN_INTERIORS = {
 
 /** The kinds whose template renders an inner side, where an empty node of the kind holds its trivia. */
 export const INNER_SITES: ReadonlySet<string> = new Set<string>([
+	'_function_type_parameters',
 	'arguments',
 	'array_expression_list',
 	'block',
@@ -136,6 +137,7 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'token_tree_pattern_paren',
 	'trait_interface_declaration_body',
 	'tuple_pattern',
+	'type_arguments',
 	'use_bounds',
 	'use_list'
 ]);

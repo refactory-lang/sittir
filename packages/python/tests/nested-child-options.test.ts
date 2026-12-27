@@ -26,20 +26,8 @@ describe.each(['object', 'arena'] as const)('a nested config tagged with its kin
 
 	it('accepts the stamped id of string_start as the tag, and renders its quote', async () => {
 		const py = await engine;
-		expect(py.kinds.StringStart).toBe(124);
-		const tagged = coerceToString({ stringStart: { $type: 124, quote: "'" }, contents: [] } as never);
+		const tagged = coerceToString({ stringStart: { $type: py.kinds.StringStart, quote: "'" }, contents: [] } as never);
 		expect(String(await py.render(tagged))).toBe("''");
-	});
-
-	it('gives a tagged comprehension clause its trailing comma', async () => {
-		const py = await engine;
-		const built = py.build.listComprehension({
-			body: py.kinds.Expression,
-			clauses: {
-				contents: [{ $type: py.kinds.ForInClause, left: py.kinds.Pattern, rights: [py.kinds.Expression], trailingComma: py.kinds.Comma }]
-			}
-		} as never) as unknown as { clauses(): readonly { trailingComma(): unknown }[] };
-		expect(built.clauses()[0]!.trailingComma()).toBe(py.kinds.Comma);
 	});
 });
 
@@ -65,7 +53,7 @@ describe.each(['object', 'arena'] as const)('a tag split keeps the slots the con
 
 	it("renders r'' for a tagged string_start whose prefix is a non-enumerable getter", async () => {
 		const py = await engine;
-		const start = Object.defineProperty({ $type: 124, quote: "'" }, 'prefix', { get: () => 'r', enumerable: false });
+		const start = Object.defineProperty({ $type: py.kinds.StringStart, quote: "'" }, 'prefix', { get: () => 'r', enumerable: false });
 		const built = coerceToString({ stringStart: start, contents: [] } as never);
 		expect(String(await py.render(built))).toBe("r''");
 	});

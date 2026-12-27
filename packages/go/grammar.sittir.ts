@@ -8,6 +8,8 @@ import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference,
 
 const PRIMITIVE_TYPES = ['bool', 'string', 'int', 'int8', 'int16', 'int32', 'int64', 'uint', 'uint8', 'uint16', 'uint32', 'uint64', 'uintptr', 'float32', 'float64', 'rune'] as const;
 
+const UPSTREAM_PRIMARY = 7;
+
 const PREDECLARED_NAMES = [...PRIMITIVE_TYPES, 'iota', 'nil', 'true', 'false', 'new', 'make'] as const;
 
 const GENERIC_TYPE_MISREAD = [
@@ -15,6 +17,8 @@ const GENERIC_TYPE_MISREAD = [
 ] as const;
 
 const CONVERSION_MISREAD = [
+	{ text: 'package p\nvar q = errors.AsType[E](err)\n', form: [{ symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'call_expression', read: 'type_conversion_expression' },
+	{ text: 'package p\nvar q = *a[b](c)\n', form: ['*', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '*a[b](c)' },
 	{ text: 'package p\nvar q = *(*[]byte)(b)\n', form: ['*', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '*(*[]byte)(b)' },
 	{ text: 'package p\nvar q = <-chan int(c)\n', form: ['<-', 'chan', { symbol: '_type' }, '(', { symbol: '_expression' }, ')'], kind: 'unary_expression', nodeText: '<-chan int(c)' }
 ] as const;
@@ -147,6 +151,26 @@ const IMAGINARY_GAP = [
 	}
 ] as const;
 
+const METHOD_TYPE_PARAMETERS_WITNESSES = [
+	{
+		text: 'func (r T) m[A any]() {}\n',
+		form: ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'type_parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }],
+		kind: 'method_declaration'
+	}
+] as const;
+
+const ALLOCATION_CALL_WITNESSES = [
+	{ text: 'x := new(42)\n', form: ['new', { symbol: 'argument_list' }], kind: 'call_expression' },
+	{ text: 'x := new(b, c...)\n', form: ['new', { symbol: 'argument_list' }], kind: 'call_expression' },
+	{ text: 'x := make(5)\n', form: ['make', { symbol: 'argument_list' }], kind: 'call_expression' }
+] as const;
+
+const EMPTY_INITIALIZER_WITNESSES = [
+	{ text: 'func f() { if ; x {} }\n', form: ['if', ';', { symbol: '_expression' }, { symbol: 'block' }], kind: 'if_statement' },
+	{ text: 'func f() { switch ; x {} }\n', form: ['switch', ';', { symbol: '_expression' }, '{', '}'], kind: 'expression_switch_statement' },
+	{ text: 'func f() { switch ; x.(type) {} }\n', form: ['switch', ';', { symbol: '_expression' }, '.', '(', 'type', ')', '{', '}'], kind: 'type_switch_statement' }
+] as const;
+
 const ESCAPE_PRODUCTION =
 	'Go spec, Rune literals and String literals: escaped_char is `\\` with one of `a b f n r t v \\ "`, octal_byte_value takes exactly three octal digits and hex_byte_value exactly two hex digits; "all other sequences starting with a backslash are illegal"';
 
@@ -154,6 +178,8 @@ const ESCAPE_WITNESSES = [
 	{ text: 'x := "\\q"\n', form: ['\\', 'q'], kind: 'escape_sequence', production: ESCAPE_PRODUCTION },
 	{ text: 'x := "\\12"\n', form: ['\\', '12'], kind: 'escape_sequence', production: ESCAPE_PRODUCTION }
 ] as const;
+
+const RUNE_ESCAPE_WITNESSES = [{ text: "x := '\\\"' + y\n", form: ["'", '\\', '"', "'"], kind: 'rune_literal', production: ESCAPE_PRODUCTION }] as const;
 
 const DECIMAL_DIGITS = /[0-9](_?[0-9])*/;
 const BINARY_DIGITS = /_?[01](_?[01])*/;
@@ -180,9 +206,16 @@ const withoutVariadic = () =>
 
 const orPredeclared = ($: Symbols, original: unknown) => choice(original as GrammarRule, ...PRIMITIVE_TYPES.map((word) => alias(word, $.identifier)));
 
+const optionalPart = (_$: Symbols, original: unknown) => optional(original as GrammarRule);
+
 const declaredName = ($: Symbols) => choice($.identifier, ...PREDECLARED_NAMES.map((word) => alias(word, $.identifier)));
 
 const unnamedResult = ($: Symbols) => edit(copy('parameter_declaration', { name: '_result_type_parameter' }), { 0: blank(), 'type:': $._simple_type });
+
+const withTypeParameters = ($: Symbols, original: any): GrammarRule => {
+	const [func, receiver, name, ...rest] = original.content.members;
+	return prec.right(1, seq(func, receiver, name, field('type_parameters', optional($.type_parameter_list)), ...rest));
+};
 
 const withResults = ($: Symbols, holder: GrammarRule) =>
 	edit(holder, { 'result:/(parameter_list)': withoutVariadic(), 'result:/(_simple_type)': unnamedResult($) }, { 'result:/(parameter_list)': arm.default });
@@ -325,9 +358,10 @@ export default grammar(enrich(base), wire({
 						variadicResult('func (r ...T) m() {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'method_declaration')
 					]
 				],
-				['semantic-gap', [bareResult('func (r T) m() int {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'method_declaration')]]
+				['semantic-gap', [bareResult('func (r T) m() int {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'method_declaration')]],
+				['rejects-valid-syntax', METHOD_TYPE_PARAMETERS_WITNESSES]
 			],
-			($, original) => edit(withResults($, original), { 'receiver:': withoutVariadic() })
+			($, original) => edit(withResults($, withTypeParameters($, original)), { 'receiver:': withoutVariadic() })
 		),
 		method_elem: reauthored(
 			[
@@ -353,11 +387,12 @@ export default grammar(enrich(base), wire({
 		generic_type: reauthored('misreads-valid-syntax', GENERIC_TYPE_MISREAD, ($, original) =>
 			replace(original, '0', field('type', choice($._type_identifier, $.qualified_type)))
 		),
+		_if_statement_optional1: reauthored('rejects-valid-syntax', EMPTY_INITIALIZER_WITNESSES, ($, original) => edit(original, { 'initializer:': optionalPart })),
 		type_conversion_expression: reauthored('misreads-valid-syntax', CONVERSION_MISREAD, ($, original) =>
 			edit(original, {
 				'type:': choice(
 					prec.dynamic(-1, $._type_identifier),
-					$.generic_type,
+					prec.dynamic(-4, $.generic_type),
 					$.qualified_type,
 					$.struct_type,
 					$.interface_type,
@@ -371,6 +406,12 @@ export default grammar(enrich(base), wire({
 					$.parenthesized_type
 				)
 			})
+		),
+		call_expression: reauthored('rejects-valid-syntax', ALLOCATION_CALL_WITNESSES, ($) =>
+			choice(
+				prec.dynamic(2, seq(field('function', choice(alias('new', $.identifier), alias('make', $.identifier))), field('arguments', $.special_argument_list))),
+				prec(UPSTREAM_PRIMARY, seq(field('function', $._expression), field('type_arguments', optional(prec.dynamic(1, $.type_arguments))), field('arguments', $.argument_list)))
+			)
 		),
 		unary_expression: reauthored('accepts-invalid-syntax', SPLIT_PREFIX_WITNESSES, ($, original) =>
 			replace(original, '0', choice(original.content.members[0], seq(choice('++', '--', '&&', '&^'), $._longest_token)))
@@ -420,6 +461,7 @@ export default grammar(enrich(base), wire({
 				)
 			)
 		),
+		rune_literal: reauthored('accepts-invalid-syntax', RUNE_ESCAPE_WITNESSES, ($, original) => replace(original, '0/1/1/1/4/0', choice(...['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'"]))),
 		primitive_type: vocabulary(() => choice(...PRIMITIVE_TYPES)),
 		escape_sequence: reauthored('accepts-invalid-syntax', ESCAPE_WITNESSES, () =>
 			token.immediate(
@@ -428,7 +470,7 @@ export default grammar(enrich(base), wire({
 		)
 	},
 	edits: {
-		_expression: { '.': orPredeclared },
+		_expression: { '.': ($, original) => choice(original as GrammarRule, ...PRIMITIVE_TYPES.map((word) => prec.dynamic(-3, alias(word, $.identifier)))) },
 		_simple_type: { '.': ($, original) => choice(original as GrammarRule, prec.dynamic(-1, $.primitive_type)) },
 		labeled_statement: { 'label:': orPredeclared },
 		empty_labeled_statement: { 'label:': orPredeclared },

@@ -17,10 +17,9 @@ const ASSIGNED_OPERATOR = 'it assigns to the result of an operator, which no pro
 const POSITIONS = 'a type with parentheses after `is` is a pattern with positions, and only a designation continues it';
 const DESIGNATION = 'a type in parentheses with a name after it is a pattern that declares the name';
 const NEW_ARGUMENTS = 'the type arguments and the parentheses belong to the `new`';
-const NEW_NAME = '`new` is a name here, and the sign after it joins two operands';
+const CONSTRUCTED_NAME = '`await` or `yield` is the name of what `new` makes, and the angle brackets after it are comparisons';
 const TYPE_ARGUMENTS_END = 'the token after the `>` can start an expression, so both signs are comparisons';
 const DECREMENT_AFTER_TYPE = 'no `--` follows a pattern, as in javac, so the parser takes it as two minus signs';
-const RUST_RANGE = "rustc reads the end of the range here; upstream's precedence of `..` cuts it off";
 
 const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 	csharp: [
@@ -46,24 +45,26 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['.. .. a', 'range_expression · range_expression', 1, 'a range takes no range as its end, so the second dots continue the first range'],
 		['* [ T ] = a', '_pointer_indirection_expression · assignment_expression', 13, UNARY_OPERAND]
 	],
+	go: [['a [ T ] ( )', 'index_expression · call_expression_call', 1, 'a name in brackets before a call can be a type, so it is a type argument of the call']],
 	java: [
 		['a instanceof T . T', 'instanceof_expression · field_access', 1, TYPE],
 		['( T ) + a', 'cast_expression · unary_expression', 4, PARENTHESIZED_NAME]
 	],
 	rust: [
-		['a as T < b', 'type_cast_expression · binary_expression', 3, TYPE],
+		['a as T < b', 'type_cast_expression · binary_expression', 2, TYPE],
 		['a as T <<= b', 'type_cast_expression · compound_assignment_expr', 1, TYPE],
 		['a as T ( )', 'type_cast_expression · call_expression', 1, TYPE],
-		['a as T :: T', 'type_cast_expression · scoped_identifier', 1, TYPE],
+		['a as T :: T', 'type_cast_expression · scoped_identifier', 6, TYPE],
 		['a as T ! ( )', 'type_cast_expression · macro_invocation', 1, TYPE],
-		['a :: < T > :: T', 'generic_function · scoped_identifier', 2, 'the type arguments belong to the path that goes on'],
-		['a .. & raw const b', 'range_expression_bounded · reference_expression_raw', 1, RUST_RANGE],
-		['a .. & raw mut b', 'range_expression_bounded · reference_expression_raw_mutable', 1, RUST_RANGE],
-		['a .. & mut b', 'range_expression_bounded · reference_expression_mutable', 1, RUST_RANGE],
-		['a .. | | b', 'range_expression_bounded · closure_expression_expr', 1, RUST_RANGE],
+		['a :: < > :: T', 'generic_function · scoped_identifier', 7, 'the type arguments belong to the path that goes on'],
+		['a .. && b', 'range_expression_lower_bounded · binary_expression', 5, RANGE_END],
+		['a .. <<= b', 'range_expression_lower_bounded · compound_assignment_expr', 1, 'no program can assign to a range, and rustc refuses the text too'],
 		['a .. ( )', 'range_expression_lower_bounded · call_expression', 1, RANGE_END],
-		['a .. :: T', 'range_expression_lower_bounded · scoped_identifier', 2, RANGE_END],
-		['a .. ! ( )', 'range_expression_lower_bounded · macro_invocation', 1, RANGE_END]
+		['a .. :: T', 'range_expression_lower_bounded · scoped_identifier', 7, RANGE_END],
+		['a .. ! ( )', 'range_expression_lower_bounded · macro_invocation', 1, RANGE_END],
+		['a .. [ T ]', 'range_expression_lower_bounded · index_expression', 1, RANGE_END],
+		['a .. ... b', 'range_expression_lower_bounded · range_expression_bounded', 1, RANGE_END],
+		['a .. ..', 'range_expression_lower_bounded · range_expression_lower_bounded', 1, RANGE_END]
 	],
 	typescript: [
 		['a as T < T >', 'as_expression · instantiation_expression', 1, TYPE],
@@ -76,12 +77,10 @@ const PAIRS: Readonly<Record<string, readonly Listed[]>> = {
 		['a satisfies T & b', 'satisfies_expression · binary_expression_default', 3, TYPE],
 		['a < T > [ T ]', 'instantiation_expression · subscript_expression', 1, TYPE_ARGUMENTS_END],
 		['a < T > ( )', 'instantiation_expression · call_expression_call', 1, 'the type arguments belong to the call'],
-		['a < T > + b', 'instantiation_expression · binary_expression_default', 2, TYPE_ARGUMENTS_END],
+		['a < T > >> b', 'instantiation_expression · binary_expression_default', 7, TYPE_ARGUMENTS_END],
 		['< T > ( ) => a', 'type_assertion · arrow_function', 1, 'the angle brackets hold the type parameters of the arrow function'],
 		['new a < T >', 'new_expression · instantiation_expression', 1, NEW_ARGUMENTS],
-		['new < T > a', 'new_expression · type_assertion', 1, NEW_NAME],
-		['new a < T > ( )', 'new_expression · call_expression_call', 2, NEW_ARGUMENTS],
-		['new - a', 'new_expression · unary_expression', 2, NEW_NAME]
+		['new a < T > ( )', 'new_expression · call_expression_call', 2, NEW_ARGUMENTS]
 	]
 };
 
@@ -102,7 +101,6 @@ const RUNS: Readonly<Record<string, readonly Listed[]>> = {
 		['a .. ! [ T ]', 'range_expression · postfix_unary_expression · element_access_expression', 1, POSTFIX_AFTER_DOTS]
 	],
 	java: [['a instanceof T ( ) -- - b', 'instanceof_expression · update_expression_postfix · binary_expression', 1, DECREMENT_AFTER_TYPE]],
-	rust: [['a as T :: super ! ( )', 'type_cast_expression · scoped_identifier · macro_invocation', 1, TYPE]],
 	typescript: [
 		['a < T > ! [ T ]', 'instantiation_expression · non_null_expression · subscript_expression', 1, TYPE_ARGUMENTS_END],
 		['a < T > ! - b', 'instantiation_expression · non_null_expression · binary_expression_default', 1, TYPE_ARGUMENTS_END],
@@ -116,26 +114,20 @@ const RUNS: Readonly<Record<string, readonly Listed[]>> = {
 		['new a ?. ( ) < T > ( )', 'new_expression · call_expression_member · call_expression_call', 2, NEW_ARGUMENTS],
 		['new a ! < T >', 'new_expression · non_null_expression · instantiation_expression', 1, NEW_ARGUMENTS],
 		['new a ! < T > ( )', 'new_expression · non_null_expression · call_expression_call', 2, NEW_ARGUMENTS],
-		['new await < T > a', 'new_expression · await_expression · type_assertion', 1, NEW_NAME],
-		['new -- < T > a', 'new_expression · update_expression_prefix · type_assertion', 1, NEW_NAME],
-		['new yield < T > a', 'new_expression · yield_expression · type_assertion', 1, NEW_NAME]
+		['new await < T > a', 'new_expression · await_expression · type_assertion', 1, CONSTRUCTED_NAME],
+		['new yield < T > a', 'new_expression · yield_expression · type_assertion', 1, CONSTRUCTED_NAME]
 	]
 };
 
 const TAKES_ALL = 'its operand takes everything after it, which is what associating to the right gives an unordered pair';
-const RUSTC_TO_THE_RIGHT = 'rustc groups it to the right; upstream orders none of these and associates them to the left';
 
 const UNORDERED: Readonly<Record<string, readonly (readonly [operators: string, reason: string])[]>> = {
 	rust: [
 		['break_expression', TAKES_ALL],
-		['assignment_expression · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['assignment_expression · compound_assignment_expr', RUSTC_TO_THE_RIGHT],
-		['compound_assignment_expr · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['compound_assignment_expr · compound_assignment_expr', RUSTC_TO_THE_RIGHT],
-		['return_expression · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['return_expression · compound_assignment_expr', RUSTC_TO_THE_RIGHT],
-		['yield_expression · assignment_expression', RUSTC_TO_THE_RIGHT],
-		['yield_expression · compound_assignment_expr', RUSTC_TO_THE_RIGHT]
+		['assignment_expression', TAKES_ALL],
+		['compound_assignment_expr', TAKES_ALL],
+		['return_expression', TAKES_ALL],
+		['yield_expression', TAKES_ALL]
 	],
 	typescript: [
 		['assignment_expression', TAKES_ALL],
@@ -150,7 +142,6 @@ type Node = readonly [kind: string, text: string];
 
 const CHAIN = 'upstream ends the conditional access after the first member. The meaning is the same, and `(a?.b).c` has its own parentheses node, so the tree still tells the two apart';
 const NEVER_VALID = "no valid program has it with the compiler's grouping";
-const RUST_PATCH = "a misread that stays until the grammar patches rust's ranges and assignments";
 
 const READ_APART: Readonly<Record<string, readonly (readonly [text: string, ours: Node, compiler: string, reason: string])[]>> = {
 	csharp: [
@@ -166,11 +157,6 @@ const READ_APART: Readonly<Record<string, readonly (readonly [text: string, ours
 		['a is b..c', ['range_expression', 'b..c'], '(a is b.)(.c)', NEVER_VALID]
 	],
 	java: [['a > b = c', ['assignment_expression', 'b = c'], '(a > b) = c', NEVER_VALID]],
-	rust: [
-		['a..-b', ['range_expression_lower_bounded', 'a..'], 'a..(-b)', RUST_PATCH],
-		['a = b = c', ['assignment_expression', 'a = b'], 'a = (b = c)', RUST_PATCH],
-		['return a = b', ['return_expression', 'return a'], 'return (a = b)', RUST_PATCH]
-	],
 	typescript: [
 		['a ?? b || c', ['binary_expression_default', 'b || c'], '(a ?? b) || c', NEVER_VALID],
 		['a<b>\nc', ['binary_expression_default', 'a<b'], 'a<b>; c', 'TypeScript ends the statement at the line break']

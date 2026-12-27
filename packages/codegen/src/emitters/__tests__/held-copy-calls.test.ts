@@ -134,6 +134,9 @@ describe('a kind that may be empty and that a copy narrows', () => {
 				'buildRecord({ name, parameters });',
 				'const none: EmptyParameters = buildParameters();',
 				'const loose: EmptyParameters = coerceToParameters();',
+				'buildMethod({ name, parameters: none });',
+				'buildRecord({ name, parameters: none });',
+				'none.$with.elements(buildElements(name)).elements()!.$type.toFixed();',
 				'coerceToParameters({ elements: buildElements(name) }).elements().items()[0].toString();'
 			].join('\n')
 		);

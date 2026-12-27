@@ -17,6 +17,7 @@ describe.each(engines)('a file built from its portable read is spaced as Java is
 		['the brackets after a name follow it', inClass('int a[];', 'int b[][];')],
 		['a method’s brackets follow its parameters', inClass('int f()[] {}')],
 		['an annotation keeps its space from what stands before it', inClass('int @A[] a;', 'int @A[] @B[] b;', 'int c @A[] @B[];')],
+		['a parenthesis after `?` and `:` keeps its space', inClass('int a = b ? (c) : (d);', 'int e = f ? (int) g : (h).i;')],
 		['the brackets of a new array follow its element', inClass('Object o = new int[3][];', 'Object p = new int @A[3] @B[];')]
 	])('%s', (_, source) => {
 		expect(String(engine.render(engine.build.file(engine.parse(source))))).toBe(source);

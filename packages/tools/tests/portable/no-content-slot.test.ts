@@ -40,8 +40,8 @@ const leading = (runtime: Runtime, source: string): Read => {
 
 describe('a wrapper around one slot reads as that slot', () => {
 	it.each([
-		['python', '@cache\ndef f():\n    pass\n', 'declaration.function', { decorators: ['cache'] }],
-		['python', '@functools.cache\ndef f():\n    pass\n', 'declaration.function', { decorators: [{ $path: 'expression.member', object: 'functools', property: 'cache' }] }],
+		['python', '@cache\ndef f():\n    pass\n', 'declaration.function', { attributes: [{ $path: 'attribute', path: 'cache' }] }],
+		['python', '@functools.cache\ndef f():\n    pass\n', 'declaration.function', { attributes: [{ $path: 'attribute', path: { $path: 'identifier.qualified', name: 'cache', qualifier: { $path: 'identifier.qualified', name: 'functools' } } }] }],
 		['python', 'def f(x: int) -> int:\n    pass\n', 'declaration.function', { returnType: 'int', parameters: [expect.objectContaining({ type: 'int' })] }],
 		['python', 'x: int\n', 'declaration.variable', { type: 'int' }],
 		['rust', 'struct S {\n    #[a]\n    x: u8,\n}\n', 'declaration.member.field', { attributes: [{ $path: 'attribute', path: 'a' }] }]

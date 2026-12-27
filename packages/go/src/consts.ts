@@ -153,7 +153,7 @@ export const TOKEN_INTERIORS = {
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_escaped_simple: {
-		regex: "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|'|\")'$",
+		regex: "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|')'$",
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
 	rune_literal_escaped_unicode_fixed: {

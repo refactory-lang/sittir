@@ -18,7 +18,7 @@ const attributedConfig = () => {
 	if (donor === undefined || !rs.is.parametersElements(donor)) throw new Error('not an ordinary list');
 	const attributed = donor[0]!;
 	if (typeof attributed === 'number' || attributed.$type !== kinds.AttributedParameter) throw new Error('not attributed');
-	return { attributeItem: attributed.attributeItem(), content: attributed.content() };
+	return { attributes: attributed.attributes(), content: attributed.content() };
 };
 
 describe('a list owner takes the element config objects its config surface takes', () => {

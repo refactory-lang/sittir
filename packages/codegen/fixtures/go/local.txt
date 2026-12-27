@@ -165,3 +165,200 @@ func g() *T {
           (source_file_text))))
     (source_file_text)))
 
+================================================================================
+Methods with type parameters, and allocations of values
+================================================================================
+
+package p
+
+func (r T) m[A any](a A) {
+	x := new(42)
+	y := new(f(x))
+	z := make(5)
+	new, err := g()
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (identifier)
+    (line_break))
+  (source_file_statements
+    (method_declaration
+      (parameter_list
+        (parameter_list_elements
+          (parameter_declaration
+            (identifier)
+            (identifier))))
+      (identifier)
+      (type_parameter_list
+        (type_parameter_declarations
+          (type_parameter_declaration
+            (identifier)
+            (type_constraint
+              (identifier)))))
+      (parameter_list
+        (parameter_list_elements
+          (parameter_declaration
+            (identifier)
+            (identifier))))
+      (block
+        (statement_list
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list
+                  (argument_list_elements
+                    (int_literal_decimal))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list
+                  (argument_list_elements
+                    (call_expression_call
+                      (identifier)
+                      (argument_list
+                        (argument_list_elements
+                          (identifier)))))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list
+                  (argument_list_elements
+                    (int_literal_decimal))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier)
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (argument_list))))
+          (source_file_text))))
+    (source_file_text)))
+
+================================================================================
+Calls with a type or an index in brackets
+================================================================================
+
+package p
+
+func f() {
+	a := reflect.TypeFor[int]()
+	b := errors.AsType[E](err)
+	c := g[int, string](x, y)
+	d := handlers[0](x)
+	e := (*int)(nil)
+	h := *m[k](x)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (identifier)
+    (line_break))
+  (source_file_statements
+    (function_declaration
+      (identifier)
+      (parameter_list)
+      (block
+        (statement_list
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (selector_expression
+                  (identifier)
+                  (identifier))
+                (type_arguments
+                  (type_elems
+                    (type_elem
+                      (primitive_type))))
+                (argument_list))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (selector_expression
+                  (identifier)
+                  (identifier))
+                (type_arguments
+                  (type_elems
+                    (type_elem
+                      (identifier))))
+                (argument_list
+                  (argument_list_elements
+                    (identifier))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (identifier)
+                (type_arguments
+                  (type_elems
+                    (type_elem
+                      (primitive_type))
+                    (type_elem
+                      (primitive_type))))
+                (argument_list
+                  (argument_list_elements
+                    (identifier)
+                    (identifier))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (call_expression_call
+                (index_expression
+                  (identifier)
+                  (int_literal_decimal))
+                (argument_list
+                  (argument_list_elements
+                    (identifier))))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (type_conversion_expression
+                (parenthesized_type
+                  (pointer_type
+                    (primitive_type)))
+                (nil))))
+          (source_file_text)
+          (short_var_declaration
+            (identifier_list
+              (identifier))
+            (expression_list
+              (unary_expression
+                (call_expression_call
+                  (identifier)
+                  (type_arguments
+                    (type_elems
+                      (type_elem
+                        (identifier))))
+                  (argument_list
+                    (argument_list_elements
+                      (identifier)))))))
+          (source_file_text))))
+    (source_file_text)))

@@ -7,14 +7,14 @@ export function rebuildFormatLoose() {
 			ts.build.importStatement.clause({
 				typeOnly: true,
 				importClause: ts.build.namedImports(
-					ts.build.importSpecifierName({ name: 'FormatRecord' }),
-					ts.build.importSpecifierName({ name: 'FormatTrivia' })
+					ts.build.importSpecifier({ name: 'FormatRecord' }),
+					ts.build.importSpecifier({ name: 'FormatTrivia' })
 				),
 				source: ts.build.stringSingle('@sittir/types')
 			}),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: 'applyFormat',
 							parameters: ts.build.formalParametersElements(
@@ -260,8 +260,8 @@ export function rebuildFormatLoose() {
 					)
 				),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: 'rebaseTrivia',
 							parameters: ts.build.formalParametersElements(

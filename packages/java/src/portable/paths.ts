@@ -486,7 +486,7 @@ export const pathOf179 = (node: any): any => {
 export const pathOf187 = (node: any): any => {
 	const node_callee = node.callee();
 	const node_callee_items = presentItems(node_callee);
-	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 327);
+	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 328);
 	if (held0) return 'expression.call.member';
 	return 'expression.call';
 };
@@ -712,7 +712,7 @@ export const pathOf297 = (node: any): any => {
 	return 'declaration.member.constructor.compact.private';
 };
 
-export const pathOf316 = (node: any): any => {
+export const pathOf317 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds7(node_modifiers_items);
@@ -720,7 +720,7 @@ export const pathOf316 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf332 = (node: any): any => {
+export const pathOf333 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds7(node_modifiers_items);
@@ -728,7 +728,7 @@ export const pathOf332 = (node: any): any => {
 	return 'declaration.variable';
 };
 
-export const pathOf337 = (node: any): any => {
+export const pathOf338 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds13(node_operator_items);
@@ -738,7 +738,7 @@ export const pathOf337 = (node: any): any => {
 	return 'expression.update';
 };
 
-export const pathOf338 = (node: any): any => {
+export const pathOf339 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds13(node_operator_items);

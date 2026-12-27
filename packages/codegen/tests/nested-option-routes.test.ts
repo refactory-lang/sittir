@@ -109,7 +109,7 @@ function refSample(
 		config[slot.propertyName] = slot.multiple ? [value] : value;
 	}
 	if (node.modelType === 'list') return Object.values(config).flat();
-	return { $type: engine.kinds[pascal(node.kind)], ...config };
+	return { $type: engine.kinds[pascal(ref.parseKind ?? node.kind)], ...config };
 }
 
 function fillerFor(slot: Slot, engine: Engine, byKind: ReadonlyMap<string, ModelNode>): Sample {

@@ -31,10 +31,12 @@ describe.each(engines)('a form named after a keyword takes the slot it leaves ($
 		expect(String(build.keyValuePattern.none({ value: build.casePattern(one) }))).toBe('None: 1');
 	});
 
-	it('import_from_statement takes the module', () => {
+	it('import_from_statement takes a config, since it leaves two slots: the module, and whether the import is lazy', () => {
 		const module = build.dottedName({ name: 'a' });
-		expect(String(build.importFromStatement.wildcardImport(module))).toBe('from a import *');
 		expect(String(build.importFromStatement.wildcardImport({ module }))).toBe('from a import *');
-		expect(String(strict.build.importFromStatement.wildcardImport(strict.build.dottedName({ name: strict.build.identifier('a') })))).toBe('from a import *');
+		expect(String(build.importFromStatement.wildcardImport({ module, lazy: true }))).toBe('lazy from a import *');
+		// @ts-expect-error the module alone is no config
+		void (() => build.importFromStatement.wildcardImport(module));
+		expect(String(strict.build.importFromStatement.wildcardImport({ module: strict.build.dottedName({ name: strict.build.identifier('a') }) }))).toBe('from a import *');
 	});
 });

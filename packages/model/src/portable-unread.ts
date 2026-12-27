@@ -28,15 +28,17 @@ export interface SeatFacts {
 	readonly kindsIn: (kind: number, accessor: string) => readonly number[];
 	readonly single: (kind: number, accessor: string) => boolean;
 	readonly numberOf: (kind: number, accessor: string) => number | undefined;
+	readonly shownIn: (kind: number, accessor: string, held: number) => number;
 	readonly claimsOf: (kind: number) => readonly SlotClaim[];
 	readonly tellsText: (kind: number) => boolean;
 	readonly readWhole: (kind: number) => boolean;
 }
 
-export const slotFactsOf = (slots: PortableBuildTable['slots'] = {}): Pick<SeatFacts, 'slotsOf' | 'kindsIn' | 'numberOf' | 'single'> => ({
+export const slotFactsOf = (slots: PortableBuildTable['slots'] = {}): Pick<SeatFacts, 'slotsOf' | 'kindsIn' | 'numberOf' | 'shownIn' | 'single'> => ({
 	slotsOf: (kind) => Object.keys(slots[kind] ?? {}),
 	kindsIn: (kind, accessor) => slots[kind]?.[accessor]?.kinds ?? [],
 	numberOf: (kind, accessor) => slots[kind]?.[accessor]?.number,
+	shownIn: (kind, accessor, held) => slots[kind]?.[accessor]?.shows?.[held] ?? held,
 	single: (kind, accessor) => slots[kind]?.[accessor] !== undefined && slots[kind][accessor].many !== true
 });
 
@@ -124,13 +126,14 @@ export interface SeatReads {
 }
 
 export function seatReadsOf(facts: SeatFacts): SeatReads {
-	const { folds, slotsOf, kindsIn, numberOf, single, claimsOf, tellsText, readWhole } = facts;
+	const { folds, slotsOf, kindsIn, numberOf, shownIn, single, claimsOf, tellsText, readWhole } = facts;
 	const armed = new Set(facts.arms.map((arm) => arm.kind));
 	const builtBy = Map.groupBy(facts.arms, (arm) => arm.builder);
-	const { isAmong } = foldedKindsOf(folds);
+	const { isAmong, membersOf } = foldedKindsOf(folds);
+	const holdsUnopened = ({ kinds, refined = [] }: PortableSeat, kind: number): boolean => membersOf(kind).some((member) => kinds.includes(member) && !refined.includes(member));
 	const heldIn: SeatReads['heldIn'] = (pending, kind) => {
 		const seats = directSeatsOf(pending).filter((seat) => isAmong(kind, seat.kinds) && !pending.some((other) => other.seat === seat && other.containers[0]?.sets?.kind === kind));
-		if (seats.some((seat) => seat.refined?.includes(kind) !== true)) return 'always';
+		if (seats.some((seat) => holdsUnopened(seat, kind))) return 'always';
 		return seats.length > 0 && claimsOf(kind).length > 0 ? 'claimed' : undefined;
 	};
 	const keysIn: SeatReads['keysIn'] = (pending, kind) => {
@@ -138,7 +141,7 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 		return seatKeysOf(pending).filter((key) => slots.includes(key));
 	};
 	const enteredBy: SeatReads['enteredBy'] = (pending, kind, key) => pending.flatMap(({ seat, containers }) => (containers[0]?.key === key ? enterable(seat, containers.slice(1), !single(kind, key)) : []));
-	const passesWhole: SeatReads['passesWhole'] = (pending, kind, key) => readWhole(kind) && pending.some(({ seat, containers }) => containers.length === 1 && containers[0]!.key === key && seat.at[0] === kind);
+	const passesWhole: SeatReads['passesWhole'] = (pending, kind, key) => readWhole(kind) && pending.some(({ seat, containers }) => containers.length === 1 && containers[0]!.key === key && isAmong(kind, [seat.at[0]]));
 	const kindsReached: SeatReads['kindsReached'] = (root, steps) =>
 		steps.reduce<readonly number[]>(
 			(from, step) => [...new Set(from.flatMap((kind) => (slotsOf(kind).includes(step.key) ? kindsIn(kind, step.key) : [])))].filter((kind) => step.kinds === undefined || isAmong(kind, step.kinds)).sort((a, b) => a - b),
@@ -244,17 +247,17 @@ export function seatReadsOf(facts: SeatFacts): SeatReads {
 			...severalChecks(accessor, takings, items),
 			...places.flatMap((place): readonly UnreadCheck[] => {
 				const here = place === undefined ? takings : takings.filter(({ steps }) => steps[0]!.anchor === undefined || steps[0]!.anchor === place);
-				const within = here.length === 0 ? [] : items.kinds.flatMap((held) => unreadCase(held, here, (unclaimed) => knownIn(known, kind, accessor, held, unclaimed)));
+				const within = here.length === 0 ? [] : items.kinds.flatMap((held) => unreadCase(held, shownIn(kind, accessor, held), here, (unclaimed) => knownIn(known, kind, accessor, held, unclaimed)));
 				return within.length === 0 ? [] : [{ accessor, within, ...(place === undefined ? {} : { anchor: place }) }];
 			})
 		];
 	};
-	const unreadCase = (kind: number, takings: readonly Taking[], knownHere: (unclaimed: boolean) => Known): readonly UnreadCase[] => {
+	const unreadCase = (kind: number, shown: number, takings: readonly Taking[], knownHere: (unclaimed: boolean) => Known): readonly UnreadCase[] => {
 		const taken = takings.flatMap((taking) => takenFrom(kind, taking) ?? []);
 		if (taken.length === 0) return tellsText(kind) ? [{ kind }] : [];
 		if (taken.some(({ enters, unlessClaimed }) => enters.length === 0 && unlessClaimed !== true)) return [];
 		const unlessClaimed = taken.some((one) => one.unlessClaimed === true);
-		const checks = nodeChecks(kind, taken.flatMap(({ enters }) => enters), knownHere(unlessClaimed));
+		const checks = nodeChecks(shown, taken.flatMap(({ enters }) => enters), knownHere(unlessClaimed));
 		return checks.length === 0 ? [] : [{ kind, checks, ...(unlessClaimed ? { unlessClaimed: true as const } : {}) }];
 	};
 	const nodeChecks = (kind: number, enters: readonly Taking[], known: Known): readonly UnreadCheck[] => {

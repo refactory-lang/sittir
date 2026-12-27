@@ -4,7 +4,7 @@ import { featureGuard, guardRows, heldBy, holdsSlot, UNHELD_SLOTS } from '../src
 import type { GrammarName } from '@sittir/model/grammars';
 import { plan, type Plan } from '../src/vocabulary/plan.ts';
 
-const CEILINGS: Readonly<Record<string, number>> = { go: 170, java: 194, python: 0, rust: 0, typescript: 0 };
+const CEILINGS: Readonly<Record<string, number>> = { go: 159, java: 185, python: 0, rust: 0, typescript: 0 };
 
 describe('feature guard', () => {
 	let p: Plan;

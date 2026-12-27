@@ -1,8 +1,8 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'cdde7f3fc3528b7086b1d4c65ca3bbea0f17dd82ed2998d906716c8bc5b3f200';
+import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+export const hash = 'a2b8507dc280b54b0f2b7dad119182fc6b94ee93885d138eaec6d551458fb13e';
 
 export const renames = {
 	program: 'file',
@@ -10,6 +10,7 @@ export const renames = {
 	method_definition_plain: 'method_declaration',
 	method_definition_getter: 'getter_declaration',
 	method_definition_setter: 'setter_declaration',
+	constructor_signature: 'signature_constructor_declaration',
 	method_signature_plain: 'signature_method_declaration',
 	method_signature_getter: 'signature_getter_declaration',
 	method_signature_setter: 'signature_setter_declaration',
@@ -23,7 +24,6 @@ export const renames = {
 	variable_declaration: 'function_scoped_reassignable_variable_declaration',
 	required_parameter: 'parameter_declaration',
 	type_parameter: 'type_parameter_declaration',
-	ambient_declaration_global: 'global_module_declaration',
 	internal_module: 'module_declaration',
 	module: 'external_module_declaration',
 	class_static_block: 'static_block_declaration',
@@ -36,6 +36,8 @@ export const renames = {
 	for_in_statement: 'for_each_loop_statement',
 	while_statement: 'while_loop_statement',
 	do_statement: 'do_while_loop_statement',
+	exported_declaration_default: 'default_export_statement',
+	export_assignment: 'assignment_export_statement',
 	with_statement: 'scope_statement',
 	switch_case: 'switch_case_clause',
 	extends_type_clause: 'type_extends_clause',
@@ -43,11 +45,11 @@ export const renames = {
 	namespace_import: 'namespace_import_declaration',
 	import_specifier: 'specifier_import_declaration',
 	import_alias: 'alias_import_declaration',
-	namespace_export: 'namespace_export_clause',
-	export_specifier: 'specifier_export_clause',
+	namespace_export: 'namespace_export_declaration',
+	export_specifier: 'specifier_export_declaration',
 	pair: 'pair_element',
-	tuple_parameter: 'member_tuple_element',
-	optional_tuple_parameter: 'optional_member_tuple_element',
+	tuple_parameter: 'member_tuple_type',
+	optional_tuple_parameter: 'optional_member_tuple_type',
 	template_type: 'substitution_template_element',
 	call_expression_template_call: 'template_call_expression',
 	new_expression: 'construct_call_expression',
@@ -81,6 +83,7 @@ export const renames = {
 	import_type_attributes: 'attributes_import_clause',
 	type_predicate: 'predicate_type',
 	readonly_type: 'readonly_unary_type_expression',
+	rest_type: 'spread_type',
 	parenthesized_type: 'parenthesized_type_expression',
 	template_literal_type: 'template_type',
 	index_type_query: 'keyof_unary_type_expression',
@@ -133,6 +136,8 @@ export default grammar(
 			_import_type_nested_identifier: { '0': field('qualifier'), '2': field('name') },
 			_number: { '1': field('value') },
 			_parameter_name: { '0/0': field('attributes'), '4': field('name') },
+			_parameter_name_without_receiver: { '0/0': field('attributes'), '4': field('name') },
+			_type_nested_identifier: { '0': field('qualifier'), '2': field('name') },
 			abstract_class_declaration: { '0/0': field('attributes'), '1': field('abstract') },
 			abstract_method_signature_plain: { '3/0': field('generator') },
 			as_expression: { '2': field('type') },
@@ -144,10 +149,17 @@ export default grammar(
 			class: { '0/0': field('attributes') },
 			class_declaration: { '0/0': field('attributes') },
 			conditional_type: { '0': field('check_type'), '2': field('extends_type') },
+			constructor_declaration: { '0/0': field('attributes') },
+			constructor_signature: { '0/0': field('attributes') },
+			export_assignment_default: { '0/0': field('attributes') },
+			export_assignment_equals: { '1': field('equals') },
+			export_declaration_all: { '1/0': field('type_only') },
+			export_declaration_from: { '1/0': field('type_only') },
+			export_declaration_named: { '1/0': field('type_only') },
+			export_declaration_namespace: { '1/0': field('type_only'), '2/0': field('names') },
 			export_specifier: { '0/0': field('type_only') },
-			export_statement_assignment: { '2': field('value') },
-			export_statement_default_declaration: { '0/0': field('attributes') },
-			export_statement_default_from: { '1': field('type_only') },
+			exported_declaration_default: { '0/0': field('attributes') },
+			exported_declaration_plain: { '0/0': field('attributes') },
 			for_in_statement: { '1/0': field('async') },
 			for_initializer_disposable: { '0/0': field('async'), '1': field('disposable') },
 			generator_function: { '2': field('generator') },
@@ -155,8 +167,7 @@ export default grammar(
 			generic_type: { '0': field('type') },
 			import_alias_entity_name: { '3': field('path') },
 			import_alias_external_module_reference: { '1/0': field('type_only'), '6': field('module') },
-			import_specifier_name: { '0/0': field('type_only') },
-			import_specifier_renamed: { '0/0': field('type_only'), '1/0': field('export'), '1/2': field('name') },
+			import_specifier: { '0/0': field('type_only') },
 			import_statement: { '1': field('type_only'), '3/0': field('attributes') },
 			infer_type: { '2/0/1': field('bounds') },
 			instantiation_expression: { '0': field('function') },
@@ -174,10 +185,7 @@ export default grammar(
 			],
 			nested_type_identifier: { '0': field('qualifier') },
 			new_expression: { '1/0': field('callee') },
-			object_assignment_pattern: [
-				{ '0/left:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] }) },
-				{ '0': field('name'), '2': field('default') }
-			],
+			object_assignment_pattern: { '0': field('name'), '2': field('default') },
 			optional_parameter: { '1': field('optional') },
 			program: { '0/0': field('shebang') },
 			public_field_definition_accessor: { '0/0': field('attributes') },
@@ -187,6 +195,7 @@ export default grammar(
 				'1/0/0/0': field('ambient'),
 				'1/0/1/1/0': field('ambient')
 			},
+			reexport_specifier: { '0/0': field('type_only') },
 			satisfies_expression: { '2': field('type') },
 			switch_case: { '1': field('labels'), '3': field('statements') },
 			switch_default: { '2': field('statements') },
@@ -205,63 +214,6 @@ export default grammar(
 					'receiver',
 					match('required_parameter', { pattern: [match('this')] }, 'receiver_parameter_declaration')
 				)
-			},
-			class_body_member_method: {
-				'(method_definition)/(method_definition_plain)': ($, member) =>
-					choice(
-						member,
-						prec.dynamic(
-							1,
-							alias(
-								edit(copy('method_definition_plain'), {
-									'name:': alias('constructor', $.identifier),
-									'static:': blank(),
-									'override:': blank(),
-									'readonly:': blank(),
-									'async:': blank(),
-									'generator:': blank(),
-									'optional:': blank(),
-									'(_call_signature)': edit(copy('_call_signature'), {
-										'type_parameters:': blank(),
-										'return_type:': blank()
-									})
-								}),
-								$.constructor_declaration
-							)
-						)
-					)
-			},
-			labeled_statement: {
-				'0/label:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			primary_expression: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_lhs_expression: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_augmented_assignment_lhs: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_property_name: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			index_signature: {
-				'2/0/name:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			arrow_function_parameter: {
-				'parameter:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			_property_name_import_attribute_elements: {
-				'.': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			object_properties: {
-				'0/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] }),
-				'1/0/1/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
-			},
-			object_pattern_properties: {
-				'0/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] }),
-				'1/0/1/item:': ($, member) => ({ ...member, members: [...member.members, alias('constructor', $.identifier)] })
 			}
 		}
 	})

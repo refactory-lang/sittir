@@ -1997,6 +1997,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.private': {
@@ -2114,6 +2115,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.public': {
@@ -2231,6 +2233,7 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
 		};
 		readonly 'declaration.member.method.signature': {
@@ -2348,8 +2351,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
-			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements'> };
+			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements' | 'typeParameters'> };
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
@@ -2466,8 +2470,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
-			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements'> };
+			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements' | 'typeParameters'> };
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly name: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
@@ -2584,8 +2589,9 @@ export interface GoMap extends V.GrammarMap {
 				| T.ImaginaryLiteralFloatLeadingPoint.Parsed
 				| T.ImaginaryLiteralFloatPoint.Parsed
 				| T.ImaginaryLiteralFloatScientific.Parsed;
+			readonly typeParameters: V.Read<GoMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<'name'>;
-			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements'> };
+			readonly $arms: { readonly method_elem: V.Form<'name', 'receiver' | 'statements' | 'typeParameters'> };
 		};
 		readonly 'declaration.parameter': {
 			readonly names: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'>;
@@ -11261,7 +11267,6 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'literal.character': {
 			readonly content:
 				| V.Read<GoMap, 'literal.string.escape'>
-				| '"'
 				| "'"
 				| '\\'
 				| 'a'
@@ -14907,26 +14912,32 @@ export interface GoMap extends V.GrammarMap {
 		readonly 'declaration.member.method': {
 			readonly receiver: 'declaration.parameter';
 			readonly results: 'declaration.parameter';
+			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.private': {
 			readonly receiver: 'declaration.parameter';
 			readonly results: 'declaration.parameter';
+			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.public': {
 			readonly receiver: 'declaration.parameter';
 			readonly results: 'declaration.parameter';
+			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly receiver: 'declaration.parameter';
 			readonly results: 'declaration.parameter';
+			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly receiver: 'declaration.parameter';
 			readonly results: 'declaration.parameter';
+			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly receiver: 'declaration.parameter';
 			readonly results: 'declaration.parameter';
+			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.type.definition': { readonly typeParameters: 'declaration.type_parameter' };
 		readonly 'declaration.type.definition.private': { readonly typeParameters: 'declaration.type_parameter' };

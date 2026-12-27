@@ -21,8 +21,8 @@ const stamp: JoinStamp = { parser: { source: 's1', wasm: 'w1' }, inputs: 'i1' };
 
 const file = joinSeamsFileOf(stamp, {
 	seams: [
-		{ seam: 'b:members.1', next: 'unproven' },
-		{ seam: 'a:members.0', previous: 'proven', next: 'proven' }
+		{ seam: 'b:members.1', next: 'unproven', ends: '.<' },
+		{ seam: 'a:members.0', previous: 'proven', next: 'proven', ends: '!' }
 	],
 	pairs: [
 		{ pair: '<<', proof: 'unproven' },
@@ -55,8 +55,8 @@ describe('the join seams file', () => {
 				'\t},',
 				'\t"inputs": "i1",',
 				'\t"seams": [',
-				'\t\t{"seam":"a:members.0","previous":"proven","next":"proven"},',
-				'\t\t{"seam":"b:members.1","next":"unproven"}',
+				'\t\t{"seam":"a:members.0","previous":"proven","next":"proven","ends":"!"},',
+				'\t\t{"seam":"b:members.1","next":"unproven","ends":".<"}',
 				'\t],',
 				'\t"pairs": [',
 				'\t\t{"pair":"!=","proof":"proven"},',
@@ -113,6 +113,11 @@ describe('settleJoinSeams', () => {
 	it('counts a saved file that predates the tight seams as stale', () => {
 		const { tight: _, ...older } = file;
 		expect(settleJoinSeams(older as JoinSeamsFile, stamp, false, refuse)).toEqual({ stale: ['tight seams'] });
+	});
+
+	it('counts a saved file whose joining arms do not say after which characters they join as stale', () => {
+		const older = { ...file, seams: file.seams.map(({ ends: _, ...record }) => record) };
+		expect(settleJoinSeams(older, stamp, false, refuse)).toEqual({ stale: ['token ends'] });
 	});
 
 	it('re-derives a stale file when the caller may', () => {

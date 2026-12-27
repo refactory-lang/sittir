@@ -200,7 +200,7 @@ export function heldListItems(nodeMap: NodeMap, chain: WrapperChain): { readonly
 
 export function readThroughSlots(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): readonly AssembledNonterminal[] {
 	const held = chainHeldBy(nodeMap, chain, slot);
-	const items = heldListItems(nodeMap, held);
+	const items = heldListItems(nodeMap, chain) === undefined ? undefined : heldListItems(nodeMap, held);
 	return [slot, ...held.slots, ...(items === undefined ? [] : [items.itemSlot])];
 }
 

@@ -2191,6 +2191,10 @@ ordinary union.
  *   already handled structurally via the alias-form mechanism (`name` the storage
  *   kind, `aliasedTo` the display name), so only visible sources need this union —
  *   hence the split.
+ *   A copy shown as its own source (`copyBaseOf`) is left out: it only narrows that
+ *   source (`alias-envelopes.ts::decideCopyFolds` refuses it otherwise), so the source's
+ *   slot holds nothing for it. The parser counts such a copy visible where every
+ *   reference to it is aliased, though its name is hidden.
  *
  * @param rawRules - The EVALUATED (pre-resolveRule) rules map, alias nodes present.
  */
@@ -7392,6 +7396,8 @@ What a slot holds, as `shapeOf` names it for `MergeShape.slotKinds`: a text valu
 The shown copies that fold whole: each has its source's shape exactly, a slot it requires that its source leaves optional included, and neither rule admits anything the other doesn't (`copy-narrowing.ts::wideningOf`, asked both ways). Only its words may differ, which are the parser's to refuse. Such a copy has no narrowing to write, so it may hold itself.
 
 Every shown copy starts in the set, and while it is there it counts as its source wherever a slot holds it. A copy that then differs leaves the set, which may make a copy holding it differ, so the check repeats until none leaves. A copy that holds itself, or two that hold each other, so stay together when none of them admits fewer kinds.
+
+A copy that left the set and narrows its source on its own counts as its source where a copy still in the set holds it. So a copy that holds itself beside a narrower one folds whole: the two together admit what the source does. The first name of python's decorator path is such a pair, a dotted name or one contextual keyword.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::comparedShapes`
 

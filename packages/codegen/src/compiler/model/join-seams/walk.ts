@@ -1,4 +1,5 @@
 import type { GrammarRule } from '@sittir/model/grammar-json';
+import { needsSentinel } from '../../../dsl/primitives/role.ts';
 import { type GrammarView, type Token, unwrap } from './grammar-view.ts';
 import { NO_STATE } from './parser-tables.ts';
 import { Continuations, EMPTY, NIL, NONE, Witnesses } from './witnesses.ts';
@@ -526,7 +527,7 @@ export class SeamWalk {
 			}
 			case 'CHOICE': {
 				const out: Position[] = [];
-				for (const member of rule.members) out.push(...this.walk(member, positions, cont));
+				for (const member of rule.members) if (member.type === 'SYMBOL' || !needsSentinel(member, view.sentinels)) out.push(...this.walk(member, positions, cont));
 				return merge(this.witnesses, out);
 			}
 			case 'REPEAT':

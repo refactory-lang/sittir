@@ -82,14 +82,14 @@ export const TOKEN_INTERIORS = {
 		]
 	},
 	integer_decimal_imaginary: {
-		regex: '^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>j|J)$',
+		regex: '^(?<content>(?:[0-9](?:_?[0-9])*))(?<marker>j|J)$',
 		slots: [
 			{ name: 'content', propertyName: 'content' },
 			{ name: 'marker', propertyName: 'marker' }
 		]
 	},
 	integer_decimal_long: {
-		regex: '^(?<content>[0-9](?:_?[0-9])*_?)(?<marker>L|l)$',
+		regex: '^(?<content>(?:[1-9](?:_?[0-9])*|0(?:_?0)*))(?<marker>L|l)$',
 		slots: [
 			{ name: 'content', propertyName: 'content' },
 			{ name: 'marker', propertyName: 'marker' }

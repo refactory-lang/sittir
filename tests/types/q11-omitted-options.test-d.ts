@@ -11,10 +11,10 @@ typescript.buildFinallyClause(undefined);
 // @ts-expect-error the value form of a finally clause takes no options
 typescript.buildFinallyClause(undefined, {});
 
-typescript.buildAmbientDeclarationGlobal();
-typescript.buildAmbientDeclarationGlobal(undefined);
+typescript.buildGlobalModuleDeclaration();
+typescript.buildGlobalModuleDeclaration(undefined);
 // @ts-expect-error an ambient declaration global takes no options
-typescript.buildAmbientDeclarationGlobal(undefined, {});
+typescript.buildGlobalModuleDeclaration(undefined, {});
 
 python.buildSuiteBlock();
 python.buildSuiteBlock(undefined);

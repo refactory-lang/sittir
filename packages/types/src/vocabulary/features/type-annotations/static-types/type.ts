@@ -12,7 +12,7 @@ export namespace Type {
 			export interface Tuple<G extends GrammarMap, K extends Under<'type.expression.collection.tuple'> = 'type.expression.collection.tuple'> extends SubKindOf<V.Type.Expression<G, K>> {
 				// claimed by rt
 				readonly $path: K;
-				readonly elements?: Slot<G, K, 'elements', V.Element.Tuple.Member.Any<G> | V.Identifier.Any<G> | V.Type.Any<G>>[];
+				readonly elements?: Slot<G, K, 'elements', V.Identifier.Any<G> | V.Type.Any<G>>[];
 			}
 		}
 		export interface Function<G extends GrammarMap, K extends Under<'type.expression.function'> = 'type.expression.function'> extends SubKindOf<V.Type.Expression<G, K>> {

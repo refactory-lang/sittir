@@ -18,6 +18,7 @@ export interface JoinSeamRecord {
 	readonly seam: string;
 	readonly previous?: JoinProof;
 	readonly next?: JoinProof;
+	readonly ends?: string;
 }
 
 export interface JoinPairRecord {
@@ -120,7 +121,8 @@ export function settleJoinSeams(
 	if (saved !== undefined) {
 		const stale = [
 			...STAMP_PARTS.filter(([, part]) => part(saved) !== part(stamp)).map(([name]) => name),
-			...(saved.tight === undefined || saved.disagreeing === undefined ? ['tight seams'] : [])
+			...(saved.tight === undefined || saved.disagreeing === undefined ? ['tight seams'] : []),
+			...(saved.seams.some((record) => record.next !== undefined && record.ends === undefined) ? ['token ends'] : [])
 		];
 		if (stale.length === 0) return { file: saved, derived: false };
 		if (!rederive) return { stale };

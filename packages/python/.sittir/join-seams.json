@@ -1,14 +1,14 @@
 {
 	"parser": {
-		"source": "e92afab85d0f6741cf098d70a5f36c13c6c588d8eea7d0abf64fcbc64ba544ec",
-		"wasm": "f3494df27e971e5cd08c7b79bd4b159eb157b91561b7f4e0adb7381c8604586c"
+		"source": "336fceee0c343e0298859c83a92735b9cfa1e3a5630b3b990c92f1e7b37ed1e5",
+		"wasm": "62f59770a93a864868551e6583b6009c5325525b062a9f041a9adbdb6be9ee7e"
 	},
-	"inputs": "e03607b7302e55adee9a0128c25c21b446963738876c1a588f3ee0567902457b",
+	"inputs": "1ca1cc74feada5890edf9eb81a70abf111611774a0a18e477ca93dfed8707962",
 	"seams": [
-		{"seam":"interpolation:members.0","next":"proven"},
+		{"seam":"interpolation:members.0","next":"proven","ends":"{"},
 		{"seam":"interpolation:members.1","previous":"proven"},
-		{"seam":"string:members.1","next":"proven"},
-		{"seam":"string:members.1/content","next":"proven"}
+		{"seam":"string:members.1","next":"proven","ends":"{"},
+		{"seam":"string:members.1/content","next":"proven","ends":"{"}
 	],
 	"pairs": [
 		{"pair":"{{","proof":"proven"}

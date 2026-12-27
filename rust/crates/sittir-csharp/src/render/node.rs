@@ -54819,13 +54819,13 @@ fn render_compilation_unit<N: CompilationUnitFields + ?Sized>(node: &N, w: &mut 
         head: Some(options::SITE_COMPILATION_UNIT_TOP_LEVEL_ITEMS_START),
         tail: Some(options::SITE_COMPILATION_UNIT_TOP_LEVEL_ITEMS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_top_level_items"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("&+-"),
     };
     w.root_edge(::sittir_core::types::KindId(253), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before, false);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_shebang_directive", ::sittir_core::types::ItemIndex(0), w, |w| shebang_directive.render(w))?;
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if top_level_items.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     top_level_items.render(w)?;
     w.root_edge(::sittir_core::types::KindId(253), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after, false);
@@ -54934,14 +54934,14 @@ fn render_attribute_argument_list<N: AttributeArgumentListFields + ?Sized>(node:
         head: Some(options::SITE_ATTRIBUTE_ARGUMENT_LIST_ATTRIBUTE_ARGUMENT_START),
         tail: Some(options::SITE_ATTRIBUTE_ARGUMENT_LIST_ATTRIBUTE_ARGUMENT_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_attribute_argument"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(260), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_ATTRIBUTE_ARGUMENT_LIST_LPAREN_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if attribute_argument.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     attribute_argument.render(w)?;
     w.site_at(options::SITE_ATTRIBUTE_ARGUMENT_LIST_RPAREN_BEFORE);
@@ -54955,7 +54955,7 @@ fn render_attribute_argument<N: AttributeArgumentFields + ?Sized>(node: &N, w: &
     let expression = node.expression();
     w.edge(::sittir_core::types::KindId(261), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_attribute_argument_arm", ::sittir_core::types::ItemIndex(0), w, |w| attribute_argument_arm.render(w))?;
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(261), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -55189,7 +55189,7 @@ fn render_enum_member_declaration<N: EnumMemberDeclarationFields + ?Sized>(node:
         w.text("=")?;
         w.site_at(options::SITE_ENUM_MEMBER_DECLARATION_EQ_AFTER);
         if value.is_present() {
-            w.join_arm(::sittir_core::render::JoinArm::NEXT);
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
         }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
     }
@@ -56305,7 +56305,7 @@ fn render_parameter<N: ParameterFields + ?Sized>(node: &N, w: &mut dyn ::sittir_
         w.text("=")?;
         w.site_at(options::SITE_PARAMETER_EQ_AFTER);
         if expression.is_present() {
-            w.join_arm(::sittir_core::render::JoinArm::NEXT);
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
         }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     }
@@ -56376,14 +56376,14 @@ fn render_argument_list<N: ArgumentListFields + ?Sized>(node: &N, w: &mut dyn ::
         head: Some(options::SITE_ARGUMENT_LIST_ARGUMENT_START),
         tail: Some(options::SITE_ARGUMENT_LIST_ARGUMENT_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_argument"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(313), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_ARGUMENT_LIST_LPAREN_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if argument.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     argument.render(w)?;
     w.site_at(options::SITE_ARGUMENT_LIST_RPAREN_BEFORE);
@@ -56446,7 +56446,7 @@ fn render_argument<N: ArgumentFields + ?Sized>(node: &N, w: &mut dyn ::sittir_co
     if modifier.kind_in(&*w, &[::sittir_core::types::KindId(52)]) {
         w.site_at(options::SITE_ARGUMENT_IN_KEYWORD_AFTER);
     }
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.edge(::sittir_core::types::KindId(315), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -56464,14 +56464,14 @@ fn render_block<N: BlockFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::re
         head: Some(options::SITE_BLOCK_STATEMENTS_START),
         tail: Some(options::SITE_BLOCK_STATEMENTS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_statements"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("&+-"),
     };
     w.edge(::sittir_core::types::KindId(316), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("{")?;
     w.site_at(options::SITE_BLOCK_LBRACE_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if statements.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     statements.render(w)?;
     w.site_at(options::SITE_BLOCK_RBRACE_BEFORE);
@@ -56485,7 +56485,7 @@ fn render_arrow_expression_clause<N: ArrowExpressionClauseFields + ?Sized>(node:
     w.edge(::sittir_core::types::KindId(317), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("=>")?;
     w.site_at(options::SITE_ARROW_EXPRESSION_CLAUSE_EQ_GT_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(317), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -56548,7 +56548,7 @@ fn render_variable_declarator<N: VariableDeclaratorFields + ?Sized>(node: &N, w:
         if expression.is_present() {
             w.site_at(options::SITE_VARIABLE_DECLARATOR_EQ_AFTER);
             if expression.is_present() {
-                w.join_arm(::sittir_core::render::JoinArm::NEXT);
+                w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
             }
             ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
         }
@@ -56567,7 +56567,7 @@ fn render_using_variable_declarator<N: UsingVariableDeclaratorFields + ?Sized>(n
         w.text("=")?;
         w.site_at(options::SITE_USING_VARIABLE_DECLARATOR_EQ_AFTER);
         if expression.is_present() {
-            w.join_arm(::sittir_core::render::JoinArm::NEXT);
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
         }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     }
@@ -56580,7 +56580,7 @@ fn render_bracketed_argument_list<N: BracketedArgumentListFields + ?Sized>(node:
     w.edge(::sittir_core::types::KindId(323), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("[")?;
     w.site_at(options::SITE_BRACKETED_ARGUMENT_LIST_LBRACK_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.site_at(options::SITE_BRACKETED_ARGUMENT_LIST_RBRACK_BEFORE);
     w.text("]")?;
@@ -56646,14 +56646,14 @@ fn render_array_rank_specifier<N: ArrayRankSpecifierFields + ?Sized>(node: &N, w
         head: Some(options::SITE_ARRAY_RANK_SPECIFIER_EXPRESSIONS_START),
         tail: Some(options::SITE_ARRAY_RANK_SPECIFIER_EXPRESSIONS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_expressions"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(334), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("[")?;
     w.site_at(options::SITE_ARRAY_RANK_SPECIFIER_LBRACK_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if expressions.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     expressions.render(w)?;
     w.site_at(options::SITE_ARRAY_RANK_SPECIFIER_RBRACK_BEFORE);
@@ -56831,7 +56831,7 @@ fn render_do_statement<N: DoStatementFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.edge(::sittir_core::types::KindId(352), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("do")?;
     w.site_at(options::SITE_DO_STATEMENT_DO_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.site_at(options::SITE_DO_STATEMENT_WHILE_KEYWORD_BEFORE);
     w.text("while")?;
@@ -56839,7 +56839,7 @@ fn render_do_statement<N: DoStatementFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.site_at(options::SITE_DO_STATEMENT_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_DO_STATEMENT_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_DO_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
@@ -56873,7 +56873,7 @@ fn render_fixed_statement<N: FixedStatementFields + ?Sized>(node: &N, w: &mut dy
     w.site_at(options::SITE_FIXED_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_FIXED_STATEMENT_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_statement", ::sittir_core::types::ItemIndex(0), w, |w| statement.render(w))?;
     w.edge(::sittir_core::types::KindId(355), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -56894,7 +56894,7 @@ fn render_for_statement<N: ForStatementFields + ?Sized>(node: &N, w: &mut dyn ::
         head: Some(options::SITE_FOR_STATEMENT_UPDATE_START),
         tail: Some(options::SITE_FOR_STATEMENT_UPDATE_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_update"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(356), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("for")?;
@@ -56903,27 +56903,27 @@ fn render_for_statement<N: ForStatementFields + ?Sized>(node: &N, w: &mut dyn ::
     w.text("(")?;
     w.site_at(options::SITE_FOR_STATEMENT_LPAREN_AFTER);
     if initializer.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_initializer", ::sittir_core::types::ItemIndex(0), w, |w| initializer.render(w))?;
     w.site_at(options::SITE_FOR_STATEMENT_SEMI_BEFORE);
     w.text(";")?;
     w.site_at(options::SITE_FOR_STATEMENT_SEMI_AFTER);
     if condition.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_FOR_STATEMENT_SEMI_BEFORE);
     w.text(";")?;
     w.site_at(options::SITE_FOR_STATEMENT_SEMI_AFTER);
     if update.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     update.render(w)?;
     w.site_at(options::SITE_FOR_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_FOR_STATEMENT_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(356), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -56937,7 +56937,7 @@ fn render_return_statement<N: ReturnStatementFields + ?Sized>(node: &N, w: &mut 
         w.site_at(options::SITE_RETURN_STATEMENT_RETURN_KEYWORD_AFTER);
         ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
         if expression.is_present() {
-            w.join_arm(::sittir_core::render::JoinArm::NEXT);
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
         }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     }
@@ -56956,12 +56956,12 @@ fn render_lock_statement<N: LockStatementFields + ?Sized>(node: &N, w: &mut dyn 
     w.site_at(options::SITE_LOCK_STATEMENT_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_LOCK_STATEMENT_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_LOCK_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_LOCK_STATEMENT_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_statement", ::sittir_core::types::ItemIndex(0), w, |w| statement.render(w))?;
     w.edge(::sittir_core::types::KindId(359), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -56978,7 +56978,7 @@ fn render_yield_statement<N: YieldStatementFields + ?Sized>(node: &N, w: &mut dy
         w.text("return")?;
         w.site_at(options::SITE_YIELD_STATEMENT_RETURN_KEYWORD_AFTER);
         if expression.is_present() {
-            w.join_arm(::sittir_core::render::JoinArm::NEXT);
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
         }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     } else {
@@ -57029,7 +57029,7 @@ fn render_switch_section<N: SwitchSectionFields + ?Sized>(node: &N, w: &mut dyn 
         head: Some(options::SITE_SWITCH_SECTION_STATEMENTS_START),
         tail: Some(options::SITE_SWITCH_SECTION_STATEMENTS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_statements"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("&+-"),
     };
     let switch_section_case = node.switch_section_case();
     w.edge(::sittir_core::types::KindId(363), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
@@ -57041,7 +57041,7 @@ fn render_switch_section<N: SwitchSectionFields + ?Sized>(node: &N, w: &mut dyn 
     w.text(":")?;
     w.site_at(options::SITE_SWITCH_SECTION_COLON_AFTER);
     if statements.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     statements.render(w)?;
     w.edge(::sittir_core::types::KindId(363), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -57055,7 +57055,7 @@ fn render_throw_statement<N: ThrowStatementFields + ?Sized>(node: &N, w: &mut dy
     w.site_at(options::SITE_THROW_STATEMENT_THROW_KEYWORD_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_THROW_STATEMENT_SEMI_BEFORE);
@@ -57136,7 +57136,7 @@ fn render_catch_filter_clause<N: CatchFilterClauseFields + ?Sized>(node: &N, w: 
     w.site_at(options::SITE_CATCH_FILTER_CLAUSE_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_CATCH_FILTER_CLAUSE_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_CATCH_FILTER_CLAUSE_RPAREN_BEFORE);
     w.text(")")?;
@@ -57179,12 +57179,12 @@ fn render_using_statement<N: UsingStatementFields + ?Sized>(node: &N, w: &mut dy
     w.site_at(options::SITE_USING_STATEMENT_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_USING_STATEMENT_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.site_at(options::SITE_USING_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_USING_STATEMENT_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(371), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57206,17 +57206,17 @@ fn render_foreach_statement<N: ForeachStatementFields + ?Sized>(node: &N, w: &mu
     w.site_at(options::SITE_FOREACH_STATEMENT_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_FOREACH_STATEMENT_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.site_at(options::SITE_FOREACH_STATEMENT_IN_KEYWORD_BEFORE);
     w.text("in")?;
     w.site_at(options::SITE_FOREACH_STATEMENT_IN_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
     w.site_at(options::SITE_FOREACH_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_FOREACH_STATEMENT_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(372), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57243,7 +57243,7 @@ fn render_goto_statement<N: GotoStatementFields + ?Sized>(node: &N, w: &mut dyn 
         w.site_at(options::SITE_GOTO_STATEMENT_DEFAULT_KEYWORD_AFTER);
     }
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_GOTO_STATEMENT_SEMI_BEFORE);
@@ -57260,7 +57260,7 @@ fn render_labeled_statement<N: LabeledStatementFields + ?Sized>(node: &N, w: &mu
     w.site_at(options::SITE_LABELED_STATEMENT_COLON_BEFORE);
     w.text(":")?;
     w.site_at(options::SITE_LABELED_STATEMENT_COLON_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_statement", ::sittir_core::types::ItemIndex(0), w, |w| statement.render(w))?;
     w.edge(::sittir_core::types::KindId(375), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57276,19 +57276,19 @@ fn render_if_statement<N: IfStatementFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.site_at(options::SITE_IF_STATEMENT_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_IF_STATEMENT_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_IF_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_IF_STATEMENT_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_consequence", ::sittir_core::types::ItemIndex(0), w, |w| consequence.render(w))?;
     if alternative.is_present() {
         w.site_at(options::SITE_IF_STATEMENT_ELSE_KEYWORD_BEFORE);
         w.text("else")?;
         w.site_at(options::SITE_IF_STATEMENT_ELSE_KEYWORD_AFTER);
         if alternative.is_present() {
-            w.join_arm(::sittir_core::render::JoinArm::NEXT);
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
         }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_alternative", ::sittir_core::types::ItemIndex(0), w, |w| alternative.render(w))?;
     }
@@ -57305,12 +57305,12 @@ fn render_while_statement<N: WhileStatementFields + ?Sized>(node: &N, w: &mut dy
     w.site_at(options::SITE_WHILE_STATEMENT_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_WHILE_STATEMENT_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_WHILE_STATEMENT_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_WHILE_STATEMENT_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(377), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57424,7 +57424,7 @@ fn render_parenthesized_pattern_with_designation<N: ParenthesizedPatternWithDesi
     w.edge(::sittir_core::types::KindId(382), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_PARENTHESIZED_PATTERN_WITH_DESIGNATION_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.site_at(options::SITE_PARENTHESIZED_PATTERN_WITH_DESIGNATION_RPAREN_BEFORE);
     w.text(")")?;
@@ -57445,7 +57445,7 @@ fn render_parenthesized_pattern<N: ParenthesizedPatternFields + ?Sized>(node: &N
     w.edge(::sittir_core::types::KindId(384), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_PARENTHESIZED_PATTERN_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.site_at(options::SITE_PARENTHESIZED_PATTERN_RPAREN_BEFORE);
     w.text(")")?;
@@ -57477,7 +57477,7 @@ fn render_list_pattern<N: ListPatternFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.site_at(options::SITE_LIST_PATTERN_LBRACK_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if elements.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::sittir_core::types::ItemIndex(0), w, |w| elements.render(w))?;
     w.site_at(options::SITE_LIST_PATTERN_RBRACK_BEFORE);
@@ -57512,14 +57512,14 @@ fn render_positional_pattern_clause<N: PositionalPatternClauseFields + ?Sized>(n
         head: Some(options::SITE_POSITIONAL_PATTERN_CLAUSE_SUBPATTERN_START),
         tail: Some(options::SITE_POSITIONAL_PATTERN_CLAUSE_SUBPATTERN_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_subpattern"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(389), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_POSITIONAL_PATTERN_CLAUSE_LPAREN_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if subpattern.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     subpattern.render(w)?;
     w.site_at(options::SITE_POSITIONAL_PATTERN_CLAUSE_RPAREN_BEFORE);
@@ -57535,7 +57535,7 @@ fn render_property_pattern_clause<N: PropertyPatternClauseFields + ?Sized>(node:
     w.site_at(options::SITE_PROPERTY_PATTERN_CLAUSE_LBRACE_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if subpatterns.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_subpatterns", ::sittir_core::types::ItemIndex(0), w, |w| subpatterns.render(w))?;
     w.site_at(options::SITE_PROPERTY_PATTERN_CLAUSE_RBRACE_BEFORE);
@@ -57549,7 +57549,7 @@ fn render_subpattern<N: SubpatternFields + ?Sized>(node: &N, w: &mut dyn ::sitti
     let subpattern_arm = View::new(node.subpattern_arm(), "{}");
     w.edge(::sittir_core::types::KindId(391), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_subpattern_arm", ::sittir_core::types::ItemIndex(0), w, |w| subpattern_arm.render(w))?;
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.edge(::sittir_core::types::KindId(391), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57584,7 +57584,7 @@ fn render_relational_pattern<N: RelationalPatternFields + ?Sized>(node: &N, w: &
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(115)]) {
         w.site_at(options::SITE_RELATIONAL_PATTERN_GT_EQ_AFTER);
     }
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(392), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57595,7 +57595,7 @@ fn render_negated_pattern<N: NegatedPatternFields + ?Sized>(node: &N, w: &mut dy
     w.edge(::sittir_core::types::KindId(393), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("not")?;
     w.site_at(options::SITE_NEGATED_PATTERN_NOT_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.edge(::sittir_core::types::KindId(393), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57609,7 +57609,7 @@ fn render_and_pattern<N: AndPatternFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     w.site_at(options::SITE_AND_PATTERN_OPERATOR_BEFORE);
     w.text("and")?;
     w.site_at(options::SITE_AND_PATTERN_OPERATOR_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
     w.edge(::sittir_core::types::KindId(394), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57623,7 +57623,7 @@ fn render_or_pattern<N: OrPatternFields + ?Sized>(node: &N, w: &mut dyn ::sittir
     w.site_at(options::SITE_OR_PATTERN_OPERATOR_BEFORE);
     w.text("or")?;
     w.site_at(options::SITE_OR_PATTERN_OPERATOR_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
     w.edge(::sittir_core::types::KindId(395), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57675,13 +57675,13 @@ fn render_assignment_expression<N: AssignmentExpressionFields + ?Sized>(node: &N
     let operator = node.operator();
     let right = node.right();
     w.edge(::sittir_core::types::KindId(403), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("!*?"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_ASSIGNMENT_EXPRESSION_OPERATOR_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.site_at(options::SITE_ASSIGNMENT_EXPRESSION_OPERATOR_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
     w.edge(::sittir_core::types::KindId(403), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57694,10 +57694,10 @@ fn render_binary_expression<N: BinaryExpressionFields + ?Sized>(node: &N, w: &mu
     w.edge(::sittir_core::types::KindId(404), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_BINARY_EXPRESSION_OPERATOR_BEFORE);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH);
+    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("&*+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_operator", ::sittir_core::types::ItemIndex(0), w, |w| operator.render(w))?;
     w.site_at(options::SITE_BINARY_EXPRESSION_OPERATOR_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::BOTH);
+    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
     w.edge(::sittir_core::types::KindId(404), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57714,7 +57714,7 @@ fn render_postfix_unary_expression<N: PostfixUnaryExpressionFields + ?Sized>(nod
     if expression.kind_in(&*w, &[::sittir_core::types::KindId(64)]) {
         w.site_at(options::SITE_POSTFIX_UNARY_EXPRESSION_THIS_KEYWORD_AFTER);
     }
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("!"));
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(134)]) {
         w.site_at(options::SITE_POSTFIX_UNARY_EXPRESSION_PLUS_PLUS_BEFORE);
     }
@@ -57742,7 +57742,7 @@ fn render_prefix_unary_expression<N: PrefixUnaryExpressionFields + ?Sized>(node:
     let expression = node.expression();
     let operator = node.operator();
     w.edge(::sittir_core::types::KindId(406), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(134)]) {
         w.site_at(options::SITE_PREFIX_UNARY_EXPRESSION_PLUS_PLUS_BEFORE);
     }
@@ -57792,7 +57792,7 @@ fn render_prefix_unary_expression<N: PrefixUnaryExpressionFields + ?Sized>(node:
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(125)]) {
         w.site_at(options::SITE_PREFIX_UNARY_EXPRESSION_CARET_AFTER);
     }
-    w.join_arm(::sittir_core::render::JoinArm::BOTH);
+    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(406), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57803,7 +57803,7 @@ fn render_pointer_indirection_expression<N: PointerIndirectionExpressionFields +
     w.edge(::sittir_core::types::KindId(407), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("*")?;
     w.site_at(options::SITE_POINTER_INDIRECTION_EXPRESSION_STAR_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     if expression.kind_in(&*w, &[::sittir_core::types::KindId(69)]) {
         w.site_at(options::SITE_POINTER_INDIRECTION_EXPRESSION_BASE_KEYWORD_BEFORE);
     }
@@ -57865,7 +57865,7 @@ fn render_from_clause<N: FromClauseFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     w.site_at(options::SITE_FROM_CLAUSE_IN_KEYWORD_BEFORE);
     w.text("in")?;
     w.site_at(options::SITE_FROM_CLAUSE_IN_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(409), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57886,17 +57886,17 @@ fn render_join_clause<N: JoinClauseFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     w.site_at(options::SITE_JOIN_CLAUSE_IN_KEYWORD_BEFORE);
     w.text("in")?;
     w.site_at(options::SITE_JOIN_CLAUSE_IN_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::sittir_core::types::ItemIndex(0), w, |w| source.render(w))?;
     w.site_at(options::SITE_JOIN_CLAUSE_ON_KEYWORD_BEFORE);
     w.text("on")?;
     w.site_at(options::SITE_JOIN_CLAUSE_ON_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_left", ::sittir_core::types::ItemIndex(0), w, |w| left.render(w))?;
     w.site_at(options::SITE_JOIN_CLAUSE_EQUALS_KEYWORD_BEFORE);
     w.text("equals")?;
     w.site_at(options::SITE_JOIN_CLAUSE_EQUALS_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_right", ::sittir_core::types::ItemIndex(0), w, |w| right.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_join_into_clause", ::sittir_core::types::ItemIndex(0), w, |w| join_into_clause.render(w))?;
     w.edge(::sittir_core::types::KindId(412), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -57923,7 +57923,7 @@ fn render_let_clause<N: LetClauseFields + ?Sized>(node: &N, w: &mut dyn ::sittir
     w.site_at(options::SITE_LET_CLAUSE_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_LET_CLAUSE_EQ_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(416), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57941,12 +57941,12 @@ fn render_order_by_clause<N: OrderByClauseFields + ?Sized>(node: &N, w: &mut dyn
         head: Some(options::SITE_ORDER_BY_CLAUSE_ORDERINGS_START),
         tail: Some(options::SITE_ORDER_BY_CLAUSE_ORDERINGS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_orderings"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(417), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("orderby")?;
     w.site_at(options::SITE_ORDER_BY_CLAUSE_ORDERBY_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     orderings.render(w)?;
     w.edge(::sittir_core::types::KindId(417), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57957,7 +57957,7 @@ fn render_where_clause<N: WhereClauseFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.edge(::sittir_core::types::KindId(418), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("where")?;
     w.site_at(options::SITE_WHERE_CLAUSE_WHERE_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(418), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57969,12 +57969,12 @@ fn render_group_clause<N: GroupClauseFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.edge(::sittir_core::types::KindId(420), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("group")?;
     w.site_at(options::SITE_GROUP_CLAUSE_GROUP_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression1", ::sittir_core::types::ItemIndex(0), w, |w| expression1.render(w))?;
     w.site_at(options::SITE_GROUP_CLAUSE_BY_KEYWORD_BEFORE);
     w.text("by")?;
     w.site_at(options::SITE_GROUP_CLAUSE_BY_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression2", ::sittir_core::types::ItemIndex(0), w, |w| expression2.render(w))?;
     w.edge(::sittir_core::types::KindId(420), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57985,7 +57985,7 @@ fn render_select_clause<N: SelectClauseFields + ?Sized>(node: &N, w: &mut dyn ::
     w.edge(::sittir_core::types::KindId(421), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("select")?;
     w.site_at(options::SITE_SELECT_CLAUSE_SELECT_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(421), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -57996,18 +57996,18 @@ fn render_conditional_expression<N: ConditionalExpressionFields + ?Sized>(node: 
     let condition = node.condition();
     let consequence = node.consequence();
     w.edge(::sittir_core::types::KindId(422), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("?"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     w.site_at(options::SITE_CONDITIONAL_EXPRESSION_QMARK_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::BOTH);
     w.text("?")?;
     w.site_at(options::SITE_CONDITIONAL_EXPRESSION_QMARK_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_consequence", ::sittir_core::types::ItemIndex(0), w, |w| consequence.render(w))?;
     w.site_at(options::SITE_CONDITIONAL_EXPRESSION_COLON_BEFORE);
     w.text(":")?;
     w.site_at(options::SITE_CONDITIONAL_EXPRESSION_COLON_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_alternative", ::sittir_core::types::ItemIndex(0), w, |w| alternative.render(w))?;
     w.edge(::sittir_core::types::KindId(422), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58017,7 +58017,7 @@ fn render_conditional_access_expression<N: ConditionalAccessExpressionFields + ?
     let condition = node.condition();
     let content = node.content();
     w.edge(::sittir_core::types::KindId(423), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("?"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     if condition.kind_in(&*w, &[::sittir_core::types::KindId(69)]) {
         w.site_at(options::SITE_CONDITIONAL_ACCESS_EXPRESSION_BASE_KEYWORD_AFTER);
@@ -58068,7 +58068,7 @@ fn render_is_pattern_expression<N: IsPatternExpressionFields + ?Sized>(node: &N,
     w.site_at(options::SITE_IS_PATTERN_EXPRESSION_IS_KEYWORD_BEFORE);
     w.text("is")?;
     w.site_at(options::SITE_IS_PATTERN_EXPRESSION_IS_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.edge(::sittir_core::types::KindId(426), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58084,7 +58084,7 @@ fn render_cast_expression<N: CastExpressionFields + ?Sized>(node: &N, w: &mut dy
     w.site_at(options::SITE_CAST_EXPRESSION_RPAREN_BEFORE);
     w.text(")")?;
     w.site_at(options::SITE_CAST_EXPRESSION_RPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("!&+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
     w.edge(::sittir_core::types::KindId(427), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58110,7 +58110,7 @@ fn render_checked_expression<N: CheckedExpressionFields + ?Sized>(node: &N, w: &
     w.site_at(options::SITE_CHECKED_EXPRESSION_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_CHECKED_EXPRESSION_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_CHECKED_EXPRESSION_RPAREN_BEFORE);
     w.text(")")?;
@@ -58146,7 +58146,7 @@ fn render_switch_expression<N: SwitchExpressionFields + ?Sized>(node: &N, w: &mu
     w.text("{")?;
     w.site_at(options::SITE_SWITCH_EXPRESSION_LBRACE_AFTER);
     if switch_expression_arms.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_switch_expression_arms", ::sittir_core::types::ItemIndex(0), w, |w| switch_expression_arms.render(w))?;
     w.site_at(options::SITE_SWITCH_EXPRESSION_RBRACE_BEFORE);
@@ -58160,17 +58160,17 @@ fn render_switch_expression_arm<N: SwitchExpressionArmFields + ?Sized>(node: &N,
     let pattern = node.pattern();
     let when_clause = View::new(node.when_clause(), "{}");
     w.edge(::sittir_core::types::KindId(432), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("!*"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     if when_clause.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("!*"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_when_clause", ::sittir_core::types::ItemIndex(0), w, |w| when_clause.render(w))?;
     w.site_at(options::SITE_SWITCH_EXPRESSION_ARM_EQ_GT_BEFORE);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text("=>")?;
     w.site_at(options::SITE_SWITCH_EXPRESSION_ARM_EQ_GT_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(432), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58181,7 +58181,7 @@ fn render_when_clause<N: WhenClauseFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     w.edge(::sittir_core::types::KindId(433), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("when")?;
     w.site_at(options::SITE_WHEN_CLAUSE_WHEN_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(433), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58192,7 +58192,7 @@ fn render_await_expression<N: AwaitExpressionFields + ?Sized>(node: &N, w: &mut 
     w.edge(::sittir_core::types::KindId(434), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("await")?;
     w.site_at(options::SITE_AWAIT_EXPRESSION_AWAIT_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(434), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58203,7 +58203,7 @@ fn render_throw_expression<N: ThrowExpressionFields + ?Sized>(node: &N, w: &mut 
     w.edge(::sittir_core::types::KindId(435), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("throw")?;
     w.site_at(options::SITE_THROW_EXPRESSION_THROW_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(435), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58307,11 +58307,11 @@ fn render_interpolation<N: InterpolationFields + ?Sized>(node: &N, w: &mut dyn :
     let interpolation_format_clause = View::new(node.interpolation_format_clause(), "{}");
     let interpolation_open_brace = node.interpolation_open_brace();
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_open_brace", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_open_brace.render(w))?;
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_alignment_clause", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_alignment_clause.render(w))?;
     if interpolation_format_clause.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending(":"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_format_clause", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_format_clause.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_close_brace", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_close_brace.render(w))?;
@@ -58323,7 +58323,7 @@ fn render_interpolation_alignment_clause<N: InterpolationAlignmentClauseFields +
     w.edge(::sittir_core::types::KindId(442), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text(",")?;
     w.site_at(options::SITE_INTERPOLATION_ALIGNMENT_CLAUSE_COMMA_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(442), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58393,7 +58393,7 @@ fn render_parenthesized_expression<N: ParenthesizedExpressionFields + ?Sized>(no
     w.edge(::sittir_core::types::KindId(447), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_PARENTHESIZED_EXPRESSION_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_non_lvalue_expression", ::sittir_core::types::ItemIndex(0), w, |w| non_lvalue_expression.render(w))?;
     w.site_at(options::SITE_PARENTHESIZED_EXPRESSION_RPAREN_BEFORE);
     w.text(")")?;
@@ -58449,7 +58449,7 @@ fn render_lambda_expression<N: LambdaExpressionFields + ?Sized>(node: &N, w: &mu
     w.site_at(options::SITE_LAMBDA_EXPRESSION_EQ_GT_BEFORE);
     w.text("=>")?;
     w.site_at(options::SITE_LAMBDA_EXPRESSION_EQ_GT_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(449), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58501,7 +58501,7 @@ fn render_anonymous_object_creation_expression<N: AnonymousObjectCreationExpress
     w.site_at(options::SITE_ANONYMOUS_OBJECT_CREATION_EXPRESSION_LBRACE_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if anonymous_object_member_declarators.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_anonymous_object_member_declarators", ::sittir_core::types::ItemIndex(0), w, |w| anonymous_object_member_declarators.render(w))?;
     w.site_at(options::SITE_ANONYMOUS_OBJECT_CREATION_EXPRESSION_RBRACE_BEFORE);
@@ -58567,7 +58567,7 @@ fn render_collection_expression<N: CollectionExpressionFields + ?Sized>(node: &N
     w.site_at(options::SITE_COLLECTION_EXPRESSION_LBRACK_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if collection_elements.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_collection_elements", ::sittir_core::types::ItemIndex(0), w, |w| collection_elements.render(w))?;
     w.site_at(options::SITE_COLLECTION_EXPRESSION_RBRACK_BEFORE);
@@ -58593,7 +58593,7 @@ fn render_spread_element<N: SpreadElementFields + ?Sized>(node: &N, w: &mut dyn 
     w.edge(::sittir_core::types::KindId(462), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("..")?;
     w.site_at(options::SITE_SPREAD_ELEMENT_DOT_DOT_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(462), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58606,7 +58606,7 @@ fn render_initializer_expression<N: InitializerExpressionFields + ?Sized>(node: 
     w.site_at(options::SITE_INITIALIZER_EXPRESSION_LBRACE_AFTER);
     ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if expressions.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expressions", ::sittir_core::types::ItemIndex(0), w, |w| expressions.render(w))?;
     w.site_at(options::SITE_INITIALIZER_EXPRESSION_RBRACE_BEFORE);
@@ -58668,7 +58668,7 @@ fn render_with_initializer<N: WithInitializerFields + ?Sized>(node: &N, w: &mut 
     w.site_at(options::SITE_WITH_INITIALIZER_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_WITH_INITIALIZER_EQ_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(468), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58712,7 +58712,7 @@ fn render_makeref_expression<N: MakerefExpressionFields + ?Sized>(node: &N, w: &
     w.site_at(options::SITE_MAKEREF_EXPRESSION_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_MAKEREF_EXPRESSION_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_MAKEREF_EXPRESSION_RPAREN_BEFORE);
     w.text(")")?;
@@ -58725,7 +58725,7 @@ fn render_ref_expression<N: RefExpressionFields + ?Sized>(node: &N, w: &mut dyn 
     w.edge(::sittir_core::types::KindId(472), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("ref")?;
     w.site_at(options::SITE_REF_EXPRESSION_REF_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(472), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -58739,7 +58739,7 @@ fn render_reftype_expression<N: ReftypeExpressionFields + ?Sized>(node: &N, w: &
     w.site_at(options::SITE_REFTYPE_EXPRESSION_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_REFTYPE_EXPRESSION_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_REFTYPE_EXPRESSION_RPAREN_BEFORE);
     w.text(")")?;
@@ -58756,7 +58756,7 @@ fn render_refvalue_expression<N: RefvalueExpressionFields + ?Sized>(node: &N, w:
     w.site_at(options::SITE_REFVALUE_EXPRESSION_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_REFVALUE_EXPRESSION_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
     w.site_at(options::SITE_REFVALUE_EXPRESSION_COMMA_BEFORE);
     w.text(",")?;
@@ -58789,7 +58789,7 @@ fn render_range_expression<N: RangeExpressionFields + ?Sized>(node: &N, w: &mut 
     w.text("..")?;
     w.site_at(options::SITE_RANGE_EXPRESSION_DOT_DOT_AFTER);
     if expression2.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     if expression2.kind_in(&*w, &[::sittir_core::types::KindId(69)]) {
         w.site_at(options::SITE_RANGE_EXPRESSION_BASE_KEYWORD_BEFORE);
@@ -58814,12 +58814,12 @@ fn render_tuple_expression<N: TupleExpressionFields + ?Sized>(node: &N, w: &mut 
         head: Some(options::SITE_TUPLE_EXPRESSION_ARGUMENT_START),
         tail: Some(options::SITE_TUPLE_EXPRESSION_ARGUMENT_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_argument"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(477), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("(")?;
     w.site_at(options::SITE_TUPLE_EXPRESSION_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     argument.render(w)?;
     w.site_at(options::SITE_TUPLE_EXPRESSION_RPAREN_BEFORE);
     w.text(")")?;
@@ -59021,7 +59021,7 @@ fn render_preproc_if_in_top_level<N: PreprocIfInTopLevelFields + ?Sized>(node: &
         head: Some(options::SITE_PREPROC_IF_IN_TOP_LEVEL_ELEMENTS_START),
         tail: Some(options::SITE_PREPROC_IF_IN_TOP_LEVEL_ELEMENTS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("&+-"),
     };
     let preproc_if_text2 = node.preproc_if_text2();
     w.edge(::sittir_core::types::KindId(489), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
@@ -59030,7 +59030,7 @@ fn render_preproc_if_in_top_level<N: PreprocIfInTopLevelFields + ?Sized>(node: &
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_preproc_if_text2", ::sittir_core::types::ItemIndex(0), w, |w| preproc_if_text2.render(w))?;
     if elements.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     elements.render(w)?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_alternative", ::sittir_core::types::ItemIndex(0), w, |w| alternative.render(w))?;
@@ -59052,13 +59052,13 @@ fn render_preproc_else_in_top_level<N: PreprocElseInTopLevelFields + ?Sized>(nod
         head: Some(options::SITE_PREPROC_ELSE_IN_TOP_LEVEL_ELEMENTS_START),
         tail: Some(options::SITE_PREPROC_ELSE_IN_TOP_LEVEL_ELEMENTS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("&+-"),
     };
     w.edge(::sittir_core::types::KindId(490), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("#else")?;
     w.site_at(options::SITE_PREPROC_ELSE_IN_TOP_LEVEL_PREPROC_ELSE_TEXT_AFTER);
     if elements.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     elements.render(w)?;
     w.edge(::sittir_core::types::KindId(490), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -59079,7 +59079,7 @@ fn render_preproc_elif_in_top_level<N: PreprocElifInTopLevelFields + ?Sized>(nod
         head: Some(options::SITE_PREPROC_ELIF_IN_TOP_LEVEL_ELEMENTS_START),
         tail: Some(options::SITE_PREPROC_ELIF_IN_TOP_LEVEL_ELEMENTS_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_elements"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("&+-"),
     };
     let preproc_if_text2 = node.preproc_if_text2();
     w.edge(::sittir_core::types::KindId(491), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
@@ -59088,7 +59088,7 @@ fn render_preproc_elif_in_top_level<N: PreprocElifInTopLevelFields + ?Sized>(nod
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_preproc_if_text2", ::sittir_core::types::ItemIndex(0), w, |w| preproc_if_text2.render(w))?;
     if elements.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
     elements.render(w)?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_alternative", ::sittir_core::types::ItemIndex(0), w, |w| alternative.render(w))?;
@@ -59107,7 +59107,7 @@ fn render_preproc_if_in_expression<N: PreprocIfInExpressionFields + ?Sized>(node
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_preproc_if_text2", ::sittir_core::types::ItemIndex(0), w, |w| preproc_if_text2.render(w))?;
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_alternative", ::sittir_core::types::ItemIndex(0), w, |w| alternative.render(w))?;
@@ -59123,7 +59123,7 @@ fn render_preproc_else_in_expression<N: PreprocElseInExpressionFields + ?Sized>(
     w.text("#else")?;
     w.site_at(options::SITE_PREPROC_ELSE_IN_EXPRESSION_PREPROC_ELSE_TEXT_AFTER);
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.edge(::sittir_core::types::KindId(493), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -59141,7 +59141,7 @@ fn render_preproc_elif_in_expression<N: PreprocElifInExpressionFields + ?Sized>(
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_condition", ::sittir_core::types::ItemIndex(0), w, |w| condition.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_preproc_if_text2", ::sittir_core::types::ItemIndex(0), w, |w| preproc_if_text2.render(w))?;
     if expression.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT);
+        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_alternative", ::sittir_core::types::ItemIndex(0), w, |w| alternative.render(w))?;
@@ -59573,10 +59573,10 @@ fn render_arguments<N: ArgumentsFields + ?Sized>(node: &N, w: &mut dyn ::sittir_
         head: Some(options::SITE_ARGUMENTS_ITEM_START),
         tail: Some(options::SITE_ARGUMENTS_ITEM_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(517), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     item.render(w)?;
     w.edge(::sittir_core::types::KindId(517), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59594,7 +59594,7 @@ fn render_for_statement_conditions_initializer<N: ForStatementConditionsInitiali
         head: Some(options::SITE_FOR_STATEMENT_CONDITIONS_INITIALIZER_CONTENT_START),
         tail: Some(options::SITE_FOR_STATEMENT_CONDITIONS_INITIALIZER_CONTENT_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_content"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     content.render(w)?;
     Ok(())
@@ -59612,10 +59612,10 @@ fn render_list_pattern_elements<N: ListPatternElementsFields + ?Sized>(node: &N,
         head: Some(options::SITE_LIST_PATTERN_ELEMENTS_ITEM_START),
         tail: Some(options::SITE_LIST_PATTERN_ELEMENTS_ITEM_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(519), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     item.render(w)?;
     w.edge(::sittir_core::types::KindId(519), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59633,10 +59633,10 @@ fn render_subpatterns<N: SubpatternsFields + ?Sized>(node: &N, w: &mut dyn ::sit
         head: Some(options::SITE_SUBPATTERNS_ITEM_START),
         tail: Some(options::SITE_SUBPATTERNS_ITEM_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(520), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     item.render(w)?;
     w.edge(::sittir_core::types::KindId(520), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59654,10 +59654,10 @@ fn render_switch_expression_arms<N: SwitchExpressionArmsFields + ?Sized>(node: &
         head: Some(options::SITE_SWITCH_EXPRESSION_ARMS_ITEM_START),
         tail: Some(options::SITE_SWITCH_EXPRESSION_ARMS_ITEM_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(521), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     item.render(w)?;
     w.edge(::sittir_core::types::KindId(521), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59675,10 +59675,10 @@ fn render_anonymous_object_member_declarators<N: AnonymousObjectMemberDeclarator
         head: Some(options::SITE_ANONYMOUS_OBJECT_MEMBER_DECLARATORS_ITEM_START),
         tail: Some(options::SITE_ANONYMOUS_OBJECT_MEMBER_DECLARATORS_ITEM_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(522), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     item.render(w)?;
     w.edge(::sittir_core::types::KindId(522), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59696,10 +59696,10 @@ fn render_collection_elements<N: CollectionElementsFields + ?Sized>(node: &N, w:
         head: Some(options::SITE_COLLECTION_ELEMENTS_ITEM_START),
         tail: Some(options::SITE_COLLECTION_ELEMENTS_ITEM_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(523), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     item.render(w)?;
     w.edge(::sittir_core::types::KindId(523), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59717,10 +59717,10 @@ fn render_expressions<N: ExpressionsFields + ?Sized>(node: &N, w: &mut dyn ::sit
         head: Some(options::SITE_EXPRESSIONS_ITEM_START),
         tail: Some(options::SITE_EXPRESSIONS_ITEM_END),
         units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_item"),
-        join: ::sittir_core::render::JoinArm::NEXT,
+        join: ::sittir_core::render::JoinArm::NEXT.ending("+-"),
     };
     w.edge(::sittir_core::types::KindId(524), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     item.render(w)?;
     w.edge(::sittir_core::types::KindId(524), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59840,7 +59840,7 @@ fn render_property_declaration_arm<N: PropertyDeclarationArmFields + ?Sized>(nod
         w.text("=")?;
         w.site_at(options::SITE_PROPERTY_DECLARATION_ARM_EQ_AFTER);
         if value.is_present() {
-            w.join_arm(::sittir_core::render::JoinArm::NEXT);
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
         }
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
         w.site_at(options::SITE_PROPERTY_DECLARATION_ARM_SEMI_BEFORE);
@@ -59935,7 +59935,7 @@ fn render_anonymous_object_member_declarator_arm<N: AnonymousObjectMemberDeclara
     w.site_at(options::SITE_ANONYMOUS_OBJECT_MEMBER_DECLARATOR_ARM_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_ANONYMOUS_OBJECT_MEMBER_DECLARATOR_ARM_EQ_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
     w.edge(::sittir_core::types::KindId(536), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59946,7 +59946,7 @@ fn render_slice_pattern<N: SlicePatternFields + ?Sized>(node: &N, w: &mut dyn ::
     w.edge(::sittir_core::types::KindId(540), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("..")?;
     w.site_at(options::SITE_SLICE_PATTERN_DOT_DOT_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.edge(::sittir_core::types::KindId(540), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -59977,7 +59977,7 @@ fn render_switch_statement_parenthesized<N: SwitchStatementParenthesizedFields +
     w.site_at(options::SITE_SWITCH_STATEMENT_PARENTHESIZED_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_SWITCH_STATEMENT_PARENTHESIZED_LPAREN_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
     w.site_at(options::SITE_SWITCH_STATEMENT_PARENTHESIZED_RPAREN_BEFORE);
     w.text(")")?;
@@ -60218,7 +60218,7 @@ fn render_switch_section_case<N: SwitchSectionCaseFields + ?Sized>(node: &N, w: 
     w.edge(::sittir_core::types::KindId(561), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("case")?;
     w.site_at(options::SITE_SWITCH_SECTION_CASE_CASE_KEYWORD_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_when_clause", ::sittir_core::types::ItemIndex(0), w, |w| when_clause.render(w))?;
     w.edge(::sittir_core::types::KindId(561), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);

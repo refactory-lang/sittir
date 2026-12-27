@@ -50,7 +50,7 @@ import {
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
 import type { KindEntryLike } from '@sittir/model/symbol-table';
-import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, edgeChar, equalBodies, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, weight, writesTokenSeam, withJoinArm, withSlotArms, withoutSlotArms, armTests } from './render-body.ts';
+import { ADJACENT, adjacentInto, DEDENT as DEDENT_BODY, DYNAMIC_EDGE, INDENT as INDENT_BODY, MARKER_EDGE, SPACE, branches, edgeChar, equalBodies, sharedBody, repeat, gateOptionalSlotSeams, gateKeywordSlotSeams, isExpression, mentions, dropSlotSeams, duplicateSlots, literalBody, seam, weight, writesTokenSeam, withJoinArm, withSlotArms, withoutSlotArms, armTests } from './render-body.ts';
 import { EMPTY, concat, gate, slot as slotRef, text } from '@sittir/model/render-body';
 import { type Body, type BodyNode, type IfArm } from '@sittir/model/render-body';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
@@ -1451,10 +1451,10 @@ function bodyOfPartition(
 	ctx: EmitCtx
 ): { readonly body: Body; readonly requires?: readonly string[] } {
 	if ('group' in tree) {
-		const [first, ...rest] = tree.group.map((index) => bodies[index]!);
-		if (rest.some((body) => !equalBodies(first!, body))) throw new Error(`emitRule: arms ${tree.group.join(', ')} of a choice in kind '${ctx.ownerKind ?? '(unknown)'}' (${rule.id ?? 'no id'}) share a partition group but render differently.`);
+		const body = sharedBody(tree.group.map((index) => bodies[index]!) as [Body, ...Body[]]);
+		if (body === undefined) throw new Error(`emitRule: arms ${tree.group.join(', ')} of a choice in kind '${ctx.ownerKind ?? '(unknown)'}' (${rule.id ?? 'no id'}) share a partition group but render differently.`);
 		const requires = armRequires(partition, tree.group, ctx);
-		return requires === undefined ? { body: first! } : { body: first!, requires };
+		return requires === undefined ? { body } : { body, requires };
 	}
 	const present = bodyOfPartition(tree.present, bodies, rule, partition, ctx);
 	const absent = bodyOfPartition(tree.absent, bodies, rule, partition, ctx);

@@ -1,3 +1,4 @@
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import type { AnyRule, Rule } from '@sittir/model/rule';
 import { CHOICE, OPTIONAL, REPEAT, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { ExternalRole } from '../../types/ir.ts';
@@ -28,9 +29,9 @@ export function sentinelNamesOf(roles: ReadonlyMap<string, ExternalRole> | undef
 	return new Set([...(roles ?? [])].filter(([, { role }]) => role === 'sentinel').map(([name]) => name));
 }
 
-export function needsSentinel(rule: AnyRule, sentinels: ReadonlySet<string>): boolean {
+export function needsSentinel(rule: AnyRule | GrammarRule, sentinels: ReadonlySet<string>): boolean {
 	if (sentinels.size === 0) return false;
-	const needs = (node: AnyRule): boolean => {
+	const needs = (node: AnyRule | GrammarRule): boolean => {
 		switch (node.type) {
 			case SYMBOL:
 				return sentinels.has(node.name);
@@ -42,7 +43,7 @@ export function needsSentinel(rule: AnyRule, sentinels: ReadonlySet<string>): bo
 			case REPEAT:
 				return false;
 			default:
-				return 'content' in node && typeof node.content === 'object' && needs(node.content as AnyRule);
+				return 'content' in node && typeof node.content === 'object' && needs(node.content as AnyRule | GrammarRule);
 		}
 	};
 	return needs(rule);

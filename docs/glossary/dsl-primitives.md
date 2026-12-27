@@ -463,9 +463,9 @@ What `copy` copies and what the copy is called. `path` selects the part, `.` (th
  *
  * Use case: a rule whose choice positions are correlated — picking one
  * alternative in position A implies picking a specific alternative in
- * position B. TypeScript's `interface_body` is the motivating example:
+ * position B. A body between two kinds of braces is an example:
  *
- *     interface_body: ($, original) => refine(original, {
+ *     body: ($, original) => refine(original, {
  *         curly: { 'opening:': '{',  'closing:': '}'  },
  *         flow:  { 'opening:': '{|', 'closing:': '|}' },
  *     }),
@@ -476,13 +476,13 @@ What `copy` copies and what the copy is called. `path` selects the part, `.` (th
  * inner value picks one branch (numeric index or literal-matching
  * string).
  *
- * Codegen emits per-form namespace-keyed factories — `ir.interfaceBody
- * .curly(config)`, `ir.interfaceBody.flow(config)` — with narrowed
+ * Codegen emits per-form namespace-keyed factories — `ir.body
+ * .curly(config)`, `ir.body.flow(config)` — with narrowed
  * Config types for the refined positions. The auto-stamp rule
  * then collapses the now-single-literal fields to absent Config keys,
  * so callers don't restate the literals that were implied by the form.
  *
- * The bare call `ir.interfaceBody(config)` routes to the
+ * The bare call `ir.body(config)` routes to the
  * **first-declared** form. Authors order entries so the common case
  * comes first.
  *
@@ -523,10 +523,12 @@ The options object of a refine form. `default` names the refine form the emitted
  * `externalRoles`. Link reads them from `raw.externalRoles` to drive
  * its symbol-resolution behavior.
  *
- * `sentinel` marks a zero-width external the scanner never emits: it is
- * placed in a rule so that the scanner can see, from whether the token is
- * valid, where the parser is. Link drops every reference to it and mints no
- * kind for it, so it reaches tree-sitter's grammar only.
+ * `sentinel` marks a zero-width external that stands for nothing in the
+ * tree. Either the scanner never emits it: it is placed in a rule so that the
+ * scanner can see, from whether the token is valid, where the parser is. Or
+ * the scanner emits it, always optional in its rule, to tell the parser what
+ * stands next (rust's `_range_before_operand`). Link drops every reference to
+ * it and mints no kind for it, so it reaches tree-sitter's grammar only.
  *
  * The accumulator is scoped to one layer pass via a save/restore
  * pattern (see `withRoleScope`), so nested layer passes don't leak
@@ -540,7 +542,7 @@ The options object of a refine form. `default` names the refine form the emitted
 
 ### `packages/codegen/src/dsl/primitives/role.ts::role`
 
-Declares what an external is for. A `sentinel` is a token the scanner never emits, read only for where it is valid. An arm that needs a sentinel is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it.
+Declares what an external is for. A `sentinel` is a token of no width that no node holds: one the scanner never emits, read only for where it is valid, or an optional one it emits to tell the parser what stands next. An arm that needs a sentinel is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it.
 
 #### body
 
@@ -556,7 +558,7 @@ The externals declared `sentinel` among the given roles.
 
 ### `packages/codegen/src/dsl/primitives/role.ts::needsSentinel`
 
-Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written and link drops it whole, so both read this one answer.
+Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written, link drops it whole, and the walk that finds the join seams passes by a choice's arm that needs one beside other content, so all three read this one answer.
 
 ### `packages/codegen/src/dsl/primitives/arm.ts::arm`
 

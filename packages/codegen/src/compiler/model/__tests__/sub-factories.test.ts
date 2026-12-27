@@ -200,6 +200,21 @@ describe('sub-factories — subFactoriesOf', () => {
 		expect(armConfigKeys(set.entries[0]!, nodeMap)).toEqual([]);
 	});
 
+	it('a choice between two flags yields no arm: a flag is a modifier of the node, not a form of it', () => {
+		const flag = (name: string): Rule<'evaluate'> => ({ type: FIELD, name, content: { type: STRING, value: name }, ...label('item', name) });
+		const { nodeMap } = buildNodeMap({
+			item: {
+				type: SEQ,
+				members: [
+					{ type: OPTIONAL, content: { type: CHOICE, members: [flag('unsafe'), flag('safe')] } },
+					{ type: FIELD, name: 'name', content: { type: SYMBOL, name: 'identifier' } }
+				]
+			},
+			identifier: { type: PATTERN, value: '[a-z]+' }
+		});
+		expect(subFactoriesOf(nodeMap.nodes.get('item')!, nodeMap).entries).toEqual([]);
+	});
+
 	it('an unlabelled choice yields no arms', () => {
 		const { nodeMap } = logicNodeMap(false);
 		expect(subFactoriesOf(nodeMap.nodes.get('logic')!, nodeMap).entries).toEqual([]);

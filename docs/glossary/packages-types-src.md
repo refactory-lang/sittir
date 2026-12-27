@@ -920,9 +920,9 @@ The synonym that stands for the canonical `int8` in this vocabulary: 'byte'.
 
 The synonym that stands for the canonical `reference` in this vocabulary: 'borrow'.
 
-### `packages/types/src/vocabulary/type.ts::TypeSynonyms::rest`
+### `packages/types/src/vocabulary/type.ts::TypeSynonyms::spread`
 
-The synonym that stands for the canonical `rest` in this vocabulary: 'splat' | 'unpack'.
+The synonym that stands for the canonical `spread` in this vocabulary: 'splat' | 'unpack'.
 
 ### `packages/types/src/vocabulary/type.ts::TypeSynonyms::string`
 
@@ -1158,6 +1158,16 @@ What text and scalars build depends on the grammar and not on the builder, so it
 
 A slot whose read is a list goes to `FoldList`, any other to `FoldValue`, through `FoldThrough` for a slot that reads through a wrapper. Some node types are list-like, so `ListIn` counts only the members with no `$type`. A value typed `any` reads as `any`, so it passes in a narrower place as it does everywhere.
 
+A slot that holds a list as a node, beside nodes of other kinds, names the list an array builds there (`Slot.list`), and an array goes to `FoldListed`.
+
+### `packages/types/src/node-surface.ts::FoldListed`
+
+What a slot that names a list kind reads from an array: the list node the array builds, read as a config of that kind with the array as its items. An array with no items builds no node, so it reads as what the slot reads when left empty (`EmptyIn`), and so may an array of unknown length.
+
+### `packages/types/src/node-surface.ts::EmptyIn`
+
+What a slot's read says of an empty slot: `undefined`, or the empty list an accessor gives that reads through a wrapper.
+
 ### `packages/types/src/node-surface.ts::FoldThrough`
 
 What a slot that reads through a wrapper reads from the wrapper passed whole: what the wrapper's own accessor gives, so a list built one step before keeps what it was given. `Slot.through` names that accessor by the wrapper's kind id. Any other value reads as `Otherwise`.
@@ -1276,7 +1286,7 @@ What a slot reads as once a value of type `V` was given to it, where the kind's 
 
 ### `packages/types/src/node-surface.ts::FoldGiven`
 
-A builder over one slot takes that slot's value bare or in a config under the slot's name. This puts both as the config, by the generated builder's own test: a value with a `$type` or a text is the slot's value, and an object holding the slot's key is the config. A node or config of the fold itself is given as it is.
+A builder over one slot takes that slot's value bare or in a config under the slot's name. This puts both as the config, by the generated builder's own test: a value with a `$type` or a text is the slot's value, and an object holding the slot's key is the config. A config with no keys leaves the slot out, as the builder does. A node or config of the fold itself is given as it is.
 
 ### `packages/types/src/node-surface.ts::RefusesWords`
 
@@ -1524,10 +1534,6 @@ The string member of the unicode literal.
 
 The attribute node: an annotation on a declaration, read through its `content` slot.
 
-### `packages/types/src/vocabulary/attribute.ts::Attribute::AnyWithExpression`
-
-A union slots share: `Attribute.Any` and `Expression.Any`. It is ungated, as a level is, and the decorator slots, which typescript reads as attribute kinds and python as expressions, name it.
-
 ### `packages/types/src/vocabulary/comment.ts::Comment`
 
 The comment node: a comment in the source, read through its `content` slot.
@@ -1702,7 +1708,7 @@ The feature of an attribute whose content is an expression that is no name, whic
 
 ### `packages/types/src/vocabulary/features/decorators/attribute.ts::Attribute`
 
-An attribute's `expression`, held where the content is no name. A build writes typescript's parenthesized form.
+An attribute's `expression`, held where the content is no name. Typescript writes it in parentheses, and python as it stands.
 
 ### `packages/types/src/vocabulary/features/typescript-types/index.ts::TypeScriptTypes`
 
@@ -1718,11 +1724,11 @@ A method called on its class, which receives the class (`declaration.member.meth
 
 ### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Function`
 
-Python's function declaration: its `decorators` until its attributes take the shared shape, and its `doc`.
+Python's function declaration: its `attributes`, which python writes as decorators, and its `doc`.
 
 ### `packages/types/src/vocabulary/features/python-declarations/declaration.ts::Declaration::Type`
 
-Python's class declaration: its `decorators` until its attributes take the shared shape.
+Python's class declaration: its `doc`. Its `attributes` are the class attributes feature's.
 
 ### `packages/types/src/vocabulary/features/block-comments/index.ts::BlockComments`
 
@@ -1895,6 +1901,10 @@ The async-blocks statement of the vocabulary.
 ### `packages/types/src/vocabulary/features/async-await/async-blocks/statement.ts::Statement::Block`
 
 The block async-blocks adds beneath `statement.block`.
+
+### `packages/types/src/vocabulary/features/rust-declarations/pattern.ts::Pattern`
+
+The marks rust sets on a pattern: a binding taken by reference, exclusively or mutably, and the attributes it lets stand before a field of a struct pattern, as in `S { #[cfg(all())] x, .. }`.
 
 ### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement`
 
@@ -2168,6 +2178,10 @@ The alias associated-types adds beneath `declaration.member`: an associated type
 
 The union a python annotation takes: a type, or, where the map composes python type forms, an expression, since a python annotation is an expression. Elsewhere the expression arm is `Missing`, so the other languages' annotations stay types. A type parameter's bounds and a generic's type arguments take it too.
 
+### `packages/types/src/vocabulary/features/unsafe-code/declaration.ts::Declaration`
+
+The marks unsafe-code sets on declarations. `unsafe`: its use, or for a trait or an `extern` block its implementation or its items, needs an unsafe block. `safe`: an item of an `unsafe extern` block that code may use without one. Only a function or method without a body and a variable take `safe`, since only those stand in such a block.
+
 ### `packages/types/src/vocabulary/features/unsafe-code/statement.ts::Statement`
 
 The unsafe-code statement of the vocabulary.
@@ -2186,9 +2200,15 @@ A path's input as a structure: the input of what reads as that path (`FormsRead`
 
 ### `packages/types/src/vocabulary/input.ts::MemberInput`
 
-What a place takes, from what it reads as: for a structure the read itself, its input (`Inputs`), and the shorter forms the place allows, down to its bare text and its nodes. A list becomes the list of its items' inputs.
+What a place takes, from what it reads as: for a structure the read itself, its input (`_Inputs`), and the shorter forms the place allows, down to its bare text and its nodes. A list becomes the list of its items' inputs.
 
 The read adds no value, since every read fits its own input, and leaving it out changes no answer in principle. It is named so that a read given back to its place is found in the union as the same type. Otherwise the compiler compares the two structures, level by level. In a program that has compared nothing yet, that can take more type instantiations than one statement may use. And three levels down it stops comparing, answers that the two fit, and keeps that answer for the rest of the program, also where they don't.
+
+### `packages/types/src/vocabulary/input.ts::_Inputs`
+
+A read type's members, each as its input (`Member`).
+
+The underscore is part of how it works. TypeScript 7 keeps the members of a union in the order of their names and gives a value to them in that order, and `_` sorts after every capital letter. In `MemberInput`'s union the read therefore stands ahead of its input, and a read given back is taken as the same type. Under a name such as `Inputs`, which sorts ahead of `Sequence` or `Throw`, the compiler compares the structures first, and the first line of a program can exceed the limit of type instantiations.
 
 ### `packages/types/src/vocabulary/input.ts::AtSlot`
 
@@ -3116,6 +3136,10 @@ The map-types type of the vocabulary.
 
 The `Expression` namespace of map types, beneath `type.expression`. Its `Collection.Map` kind is a map type (Go's `map[K]V`), its `key` and `value` types, as go/ast's `MapType`.
 
+### `packages/types/src/vocabulary/features/methods/specialization/declaration.ts::Declaration::Member::Method`
+
+`default` on a method: an implementation that another may replace. Rust writes it on an item of an impl (specialization), Java on a method of an interface. Neither language has it on a free function.
+
 ### `packages/types/src/vocabulary/features/methods/declaration.ts::Declaration::Member::Method::Static`
 
 A method that receives neither an instance nor its class (`declaration.member.method.static`): python's `@staticmethod`, typescript's `static` method, and rust's function with no receiver in an impl or a trait. Its `parameters` are every parameter it declares.
@@ -3158,7 +3182,11 @@ The `Module` namespace of Java's modules, beneath `clause.module`: the directive
 
 ### `packages/types/src/vocabulary/features/modules/java-modules/index.ts::JavaModules`
 
-The java-modules feature: the directives of Java's module declarations. It extends modules and gates the paths `clause.module.requires`, `.exports`, `.opens`, `.uses` and `.provides`.
+The java-modules feature: the directives of Java's module declarations, and the import of a whole module. It extends modules and gates the paths `clause.module.requires`, `.exports`, `.opens`, `.uses` and `.provides`, and `statement.import.module`.
+
+### `packages/types/src/vocabulary/features/modules/java-modules/statement.ts::Statement`
+
+The java-modules statement of the vocabulary: `Import.Module`, Java's `import module java.base;`, which imports every package the module named in `argument` exports.
 
 ### `packages/types/src/vocabulary/features/package-clauses/file.ts::File`
 
@@ -3400,6 +3428,18 @@ The `pattern.element.pair` node: one entry of a pattern that matches by key, bin
 
 The `clause.import.attributes.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attributes`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
 
+### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Export`
+
+The `declaration.export` node: a name a module exports. It is a kind of its own, so the generated names of its two refinements keep the word: a specifier of an export is `specifier_export_declaration`, one of an import `specifier_import_declaration`.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Export::Namespace`
+
+The `declaration.export.namespace` node: `* as ns` in `export * as ns from "m"`, one exported `name` for everything the other module exports.
+
+### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Export::Specifier`
+
+The `declaration.export.specifier` node: one name between the braces of an export. `name` is the name it exports. What stands before `as` is `local` where the name is this module's own, `export { a as b }`, and `export` where it is a name the other module exports, `export { a as b } from "m"`; both are absent when the name isn't changed.
+
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/declaration.ts::Declaration::Import::Alias`
 
 Typescript's `import x = …`, tsc's `ImportEqualsDeclaration`: it declares `name` in the file. `import x = A.B` holds what `A.B` reaches in `path`, a namespace, a class, an enum or a value, so its kind varies. `import x = require('m')` holds the module it loads in `module`, and may be type-only.
@@ -3456,9 +3496,21 @@ The import statement's `argument` under import trees: the one tree a rust `use` 
 
 The specifier's `path` under import trees: the item a qualified path reaches, set where the source renames it, as in rust's `use a::b as c`.
 
+### `packages/types/src/vocabulary/features/modules/javascript-modules/statement.ts::Statement::Export::Assignment`
+
+The `statement.export.assignment` node: a statement that exports a value, `export default x;` or, with `equals`, `export = x;`. It is one kind, as tsc's `ExportAssignment` is.
+
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/statement.ts::Statement::Import`
 
 The import statement's slots under javascript modules: `importClause`, the names it declares, and `attributes`, the import attributes after its module.
+
+### `packages/types/src/vocabulary/features/modules/lazy-imports/statement.ts::Statement::Import`
+
+The `lazy` mark on python's `lazy import json` and `lazy from json import dumps`: the module is loaded when one of the names is first used. Python's compiler takes it at the top level of a module only, and not before `import *`; its parser, and so our grammar, takes it at every import.
+
+### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Export::Specifier`
+
+`typeOnly` on an export specifier, `export { type T }`: the name is exported as a type alone.
 
 ### `packages/types/src/vocabulary/features/modules/type-only-imports/declaration.ts::Declaration::Import::Alias`
 
@@ -3580,37 +3632,61 @@ The `type.expression.parenthesized` node: a type in parentheses, which means the
 
 The `type.declaration.type_parameter` node: the key a mapped type iterates, `K in T` in `{ [K in T]: V }`. It holds the `name` it binds and the `bounds` it ranges over. It is a declaration inside a type, as tsc's mapped type holds a type parameter declaration whose constraint is the keys' type.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Element::Tuple`
 
-The `type.mapped.mutable` node: a mapped type whose members drop `readonly`, `{ -readonly [K in T]: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier, as it does for every mapped refinement. Its `Optional` and `Required` refinements also set the members' optionality. The two axes are the two modifiers tsc keeps on a mapped type, its readonly token and its question token.
+The `type.element.tuple` node: an element of a tuple type that is more than a type. It is a kind of its own, so the generated names of its refinements keep the word `tuple`.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable::Optional`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Element::Tuple::Member`
 
-The `type.mapped.mutable.optional` node: a mapped type whose members drop `readonly` and become optional, `{ -readonly [K in T]?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+The `type.element.tuple.member` node: a named member of a tuple type, `a: A` in `[a: A]`. Its `name` is optional because its `Optional` refinement also covers the unnamed form.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Mutable::Required`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Element::Tuple::Member::Optional`
 
-The `type.mapped.mutable.required` node: a mapped type whose members drop both `readonly` and optionality, `{ -readonly [K in T]-?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+The `type.element.tuple.member.optional` node: a member a tuple may lack, `b?: B` with its `name` and `B?` without one.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/index.ts::MappedTypes`
 
-The `type.mapped.readonly` node: a mapped type whose members become readonly, `{ readonly [K in T]: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier. Its `Optional` and `Required` refinements also set the members' optionality.
+Mapped types, `{ [K in T]: V }`: the paths of `type.expression.comprehension`. A feature of its own beside `TypeAlgebra`, whose other forms a language can have without it: Java has intersections of types, Go has type assertions, and neither has a mapped type.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly::Optional`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension`
 
-The `type.mapped.readonly.optional` node: a mapped type whose members become readonly and optional, `{ readonly [K in T]?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+The `type.expression.comprehension` node: a type computed once for each key of another type.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Readonly::Required`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map`
 
-The `type.mapped.readonly.required` node: a mapped type whose members become readonly and drop optionality, `{ readonly [K in T]-?: V }`. It holds what `type.mapped` holds; the path tells both modifiers.
+The `type.expression.comprehension.map` node: a mapped type, `{ [K in T]: V }`. It holds the `typeParameter` it iterates, the member `type`, and the `nameType` an `as` clause gives the members. It is the type-level counterpart of a map comprehension: one entry per key. `Type.Mapped` is another name for it, after tsc's `MappedType`.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Optional`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Mutable`
 
-The `type.mapped.optional` node: a mapped type whose members become optional, `{ [K in T]?: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier.
+The `type.expression.comprehension.map.mutable` node: a mapped type whose members drop `readonly`, `{ -readonly [K in T]: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier, as it does for every mapped refinement. Its `Optional` and `Required` refinements also set the members' optionality. The two axes are the two modifiers tsc keeps on a mapped type, its readonly token and its question token.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Mapped::Required`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Mutable::Optional`
 
-The `type.mapped.required` node: a mapped type whose members drop optionality, `{ [K in T]-?: V }`. It holds what `type.mapped` holds; the path, not a slot, tells the modifier.
+The `type.expression.comprehension.map.mutable.optional` node: a mapped type whose members drop `readonly` and become optional, `{ -readonly [K in T]?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Mutable::Required`
+
+The `type.expression.comprehension.map.mutable.required` node: a mapped type whose members drop both `readonly` and optionality, `{ -readonly [K in T]-?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Readonly`
+
+The `type.expression.comprehension.map.readonly` node: a mapped type whose members become readonly, `{ readonly [K in T]: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier. Its `Optional` and `Required` refinements also set the members' optionality.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Readonly::Optional`
+
+The `type.expression.comprehension.map.readonly.optional` node: a mapped type whose members become readonly and optional, `{ readonly [K in T]?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Readonly::Required`
+
+The `type.expression.comprehension.map.readonly.required` node: a mapped type whose members become readonly and drop optionality, `{ readonly [K in T]-?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Optional`
+
+The `type.expression.comprehension.map.optional` node: a mapped type whose members become optional, `{ [K in T]?: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Required`
+
+The `type.expression.comprehension.map.required` node: a mapped type whose members drop optionality, `{ [K in T]-?: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier.
 
 ### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Unary::Keyof`
 
@@ -3740,6 +3816,10 @@ The input of a narrowing's slot without the kinds the narrowing leaves out: of e
 
 The texts of the kind ids a kind reads at a slot and its narrowing does not, less any text a kept id has too. A loose builder makes the kind id from such a text, so the slot refuses it as a literal (`ShadowsTexts`): `'super'` as the name of a type path, `'_'` as the pattern of a rest parameter. A value typed `string` is not refused; `verifyStructure: 'runtime'` finds the kind it built.
 
+### `packages/types/src/index.ts::LoneWrapperKeys`
+
+The slots whose wrapper stands for the whole value. A wrapper is the container of a list (`body: block`), or it surrounds each item of one, as a `type` node surrounds each member of python's `A | B`; the stored type tells the two apart, since it is an array of the wrappers in the second case. There one wrapped item stands for a list of one, which a slot that needs two items refuses.
+
 ### `packages/types/src/index.ts::WrapperLooseValue`
 
 What a hoisted slot takes for its wrapper beside its items: the wrapper node, and the wrapper's own loose forms other than a list, which is the items. A slot of a kind and a slot of its narrowing take the same.
@@ -3804,7 +3884,7 @@ The fields a loose config may leave out though the node always holds a value: a 
 
 ### `packages/types/src/index.ts::DefaultFormKeys`
 
-The fields a declared default form pins together, from the interface's `__defaultForm__`: typescript's `object_type` with its two braces. A loose config is a union over them, one arm with all of them and one with none, so one brace alone is refused as the builder refuses it. A default form that pins one field needs no union and goes through `OmittableKeys`: typescript's `member_expression` is held by every expression, and the union there goes past the compiler's depth limit.
+The fields a declared default form pins together, from the interface's `__defaultForm__`, such as the two braces of a body that can stand between two kinds of them. A loose config is a union over them, one arm with all of them and one with none, so one brace alone is refused as the builder refuses it. A default form that pins one field needs no union and goes through `OmittableKeys`: typescript's `member_expression` is held by every expression, and the union there goes past the compiler's depth limit.
 
 ### `packages/types/src/portable.ts::PortableCarry`
 

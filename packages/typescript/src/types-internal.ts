@@ -6,17 +6,21 @@ import type {
 	ArrayPattern,
 	MemberExpression,
 	SubscriptExpression,
+	LhsExpression,
 	PrivatePropertyIdentifier,
 	ComputedPropertyName,
 	NonNullExpression,
 	RequiredParameter,
 	OptionalParameter,
+	TypeAnnotation,
 	TupleParameter,
 	OptionalTupleParameter,
 	OptionalType,
 	RestType,
 	InferType,
+	TypeParameter,
 	ReadonlyType,
+	FormalParametersElements,
 	NumberHex,
 	NumberFloatPoint,
 	NumberFloatLeadingPoint,
@@ -57,6 +61,10 @@ export type UnionTypeMember = IntersectionType | PrimaryType | ReadonlyType | In
 
 export type IntersectionTypeMember = PrimaryType | ReadonlyType | InferType;
 
+export type FormalParameterWithoutReceiver = RequiredParameter | OptionalParameter;
+
+export type MemberTypeAnnotation = TypeAnnotation;
+
 export type ForBindingName = Identifier | ObjectPattern | ArrayPattern;
 
 export namespace ModuleExportName {
@@ -91,6 +99,14 @@ export namespace IntersectionTypeMember {
 	export type Kind = '_intersection_type_member';
 }
 
+export namespace FormalParameterWithoutReceiver {
+	export type Kind = '_formal_parameter_without_receiver';
+}
+
+export namespace MemberTypeAnnotation {
+	export type Kind = '_member_type_annotation';
+}
+
 export namespace ForBindingName {
 	export type Kind = '_for_binding_name';
 }
@@ -99,6 +115,13 @@ export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
+		readonly [TSKindId.FormalParameters]: {
+			readonly elements: {
+				readonly texts: {};
+				readonly leaf: FormalParametersElements;
+				readonly list: TSKindId.FormalParametersElements;
+			};
+		};
 		readonly [TSKindId.Pair]: {
 			readonly key: {
 				readonly texts: {};
@@ -111,6 +134,7 @@ export interface FoldFacts {
 					| NumberFloatScientific
 					| NumberBinary
 					| NumberOctal;
+				readonly list: TSKindId.StringDouble;
 			};
 			readonly value: {
 				readonly texts: {
@@ -133,6 +157,88 @@ export interface FoldFacts {
 					| NumberFloatScientific
 					| NumberBinary
 					| NumberOctal;
+			};
+		};
+		readonly [TSKindId.RequiredParameter]: {
+			readonly attributes: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.Decorator]: 'expression';
+				};
+			};
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: LhsExpression;
+			};
+			readonly type: {
+				readonly texts: {
+					readonly any: TSKindId.AnyKeyword;
+					readonly number: TSKindId.NumberKeyword;
+					readonly boolean: TSKindId.BooleanKeyword;
+					readonly string: TSKindId.StringKeyword;
+					readonly symbol: TSKindId.SymbolKeyword;
+					readonly 'unique symbol': TSKindId.Unique;
+					readonly void: TSKindId.VoidKeyword;
+					readonly unknown: TSKindId.UnknownKeyword;
+					readonly never: TSKindId.NeverKeyword;
+					readonly object: TSKindId.ObjectKeyword;
+					readonly bigint: TSKindId.BigintKeyword;
+					readonly this: TSKindId.ThisType;
+				};
+				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.TypeAnnotation]: 'type';
+				};
+			};
+			readonly value: {
+				readonly texts: {
+					readonly yield: YieldExpression;
+					readonly undefined: TSKindId.Undefined;
+					readonly this: TSKindId.This;
+					readonly super: TSKindId.Super;
+					readonly true: TSKindId.True;
+					readonly false: TSKindId.False;
+					readonly null: TSKindId.Null;
+					readonly 'new.target': TSKindId.MetaPropertyNewTarget;
+					readonly 'import.meta': TSKindId.MetaPropertyImportMeta;
+				};
+				readonly leaf:
+					| Identifier
+					| NumberDecimal
+					| NumberHex
+					| NumberFloatPoint
+					| NumberFloatLeadingPoint
+					| NumberFloatScientific
+					| NumberBinary
+					| NumberOctal;
+			};
+		};
+		readonly [TSKindId.CallSignature]: {
+			readonly typeParameters: {
+				readonly texts: {};
+				readonly leaf: TypeParameter;
+				readonly through: {
+					readonly [TSKindId.TypeParameters]: 'elements';
+				};
+			};
+			readonly parameters: {
+				readonly texts: {};
+				readonly leaf: FormalParametersElements;
+				readonly through: {
+					readonly [TSKindId.FormalParameters]: 'elements';
+				};
+				readonly list: TSKindId.FormalParametersElements;
+			};
+			readonly returnType: {
+				readonly texts: {};
+				readonly leaf: never;
+			};
+		};
+		readonly [TSKindId.FormalParametersElements]: {
+			readonly items: {
+				readonly texts: {};
+				readonly leaf: RequiredParameter;
 			};
 		};
 		readonly [TSKindId.QualifiedIdentifier]: {
@@ -158,6 +264,7 @@ export interface FoldFacts {
 					readonly unknown: TSKindId.UnknownKeyword;
 					readonly never: TSKindId.NeverKeyword;
 					readonly object: TSKindId.ObjectKeyword;
+					readonly bigint: TSKindId.BigintKeyword;
 					readonly this: TSKindId.ThisType;
 				};
 				readonly leaf: Identifier;
@@ -176,6 +283,7 @@ export interface FoldFacts {
 					readonly unknown: TSKindId.UnknownKeyword;
 					readonly never: TSKindId.NeverKeyword;
 					readonly object: TSKindId.ObjectKeyword;
+					readonly bigint: TSKindId.BigintKeyword;
 					readonly this: TSKindId.ThisType;
 				};
 				readonly leaf: Identifier;
@@ -193,6 +301,8 @@ export interface SubBuilderRowKind {
 	'callExpression.call': TSKindId.CallExpressionCall;
 	'callExpression.member': TSKindId.CallExpressionMember;
 	'callExpression.templateCall': TSKindId.CallExpressionTemplateCall;
+	'classBodyMember.constructor': TSKindId.ConstructorDeclaration;
+	'classBodyMember.constructorSignature': TSKindId.ConstructorSignature;
 	'classBodyMember.declaration': TSKindId.ClassBodyMemberDeclaration;
 	'classBodyMember.empty': TSKindId.EmptyMember;
 	'classBodyMember.method': TSKindId.ClassBodyMemberMethod;
@@ -219,12 +329,27 @@ export interface SubBuilderRowKind {
 	'declaration.variable': TSKindId.VariableDeclaration;
 	'enumBodyElement.assignment': TSKindId.EnumAssignment;
 	'enumBodyElement.name': TSKindId.EnumBodyElementName;
-	'exportStatement.assignment': TSKindId.ExportStatementAssignment;
-	'exportStatement.default.declaration': TSKindId.ExportStatementDefaultDeclaration;
-	'exportStatement.default.from': TSKindId.ExportStatementDefaultFrom;
+	exportAssignment: TSKindId.ExportAssignmentDefault;
+	'exportAssignment.default': TSKindId.ExportAssignmentDefault;
+	'exportAssignment.equals': TSKindId.ExportAssignmentEquals;
+	'exportDeclaration.all': TSKindId.ExportDeclarationAll;
+	'exportDeclaration.from': TSKindId.ExportDeclarationFrom;
+	'exportDeclaration.named': TSKindId.ExportDeclarationNamed;
+	'exportDeclaration.namespace': TSKindId.ExportDeclarationNamespace;
+	'exportStatement.assignment': TSKindId.ExportAssignmentDefault;
+	'exportStatement.assignment.default': TSKindId.ExportAssignmentDefault;
+	'exportStatement.assignment.equals': TSKindId.ExportAssignmentEquals;
+	'exportStatement.declaration.all': TSKindId.ExportDeclarationAll;
+	'exportStatement.declaration.from': TSKindId.ExportDeclarationFrom;
+	'exportStatement.declaration.named': TSKindId.ExportDeclarationNamed;
+	'exportStatement.declaration.namespace': TSKindId.ExportDeclarationNamespace;
+	'exportStatement.exported': TSKindId.ExportedDeclarationPlain;
+	'exportStatement.exported.default': TSKindId.ExportedDeclarationDefault;
+	'exportStatement.exported.plain': TSKindId.ExportedDeclarationPlain;
 	'exportStatement.namespaceExport': TSKindId.ExportStatementNamespaceExport;
-	'exportStatementDefault.declaration': TSKindId.ExportStatementDefaultDeclaration;
-	'exportStatementDefault.from': TSKindId.ExportStatementDefaultFrom;
+	exportedDeclaration: TSKindId.ExportedDeclarationPlain;
+	'exportedDeclaration.default': TSKindId.ExportedDeclarationDefault;
+	'exportedDeclaration.plain': TSKindId.ExportedDeclarationPlain;
 	'forDeclaration.blockScoped': TSKindId.ForDeclarationBlockScoped;
 	'forDeclaration.disposable': TSKindId.ForDeclarationDisposable;
 	'forDeclaration.functionScoped': TSKindId.ForDeclarationFunctionScoped;
@@ -233,8 +358,6 @@ export interface SubBuilderRowKind {
 	'forInitializer.functionScoped': TSKindId.ForInitializerFunctionScoped;
 	'importAlias.entityName': TSKindId.ImportAliasEntityName;
 	'importAlias.externalModuleReference': TSKindId.ImportAliasExternalModuleReference;
-	'importSpecifier.name': TSKindId.ImportSpecifierName;
-	'importSpecifier.renamed': TSKindId.ImportSpecifierRenamed;
 	'metaProperty.importMeta': TSKindId.MetaPropertyImportMeta;
 	'metaProperty.newTarget': TSKindId.MetaPropertyNewTarget;
 	'methodDefinition.getter': TSKindId.MethodDefinitionGetter;
@@ -290,9 +413,16 @@ export interface SubBuilderRowKind {
 	'statement.declaration.variable': TSKindId.VariableDeclaration;
 	'statement.do': TSKindId.DoStatement;
 	'statement.empty': TSKindId.EmptyStatement;
-	'statement.export.assignment': TSKindId.ExportStatementAssignment;
-	'statement.export.default.declaration': TSKindId.ExportStatementDefaultDeclaration;
-	'statement.export.default.from': TSKindId.ExportStatementDefaultFrom;
+	'statement.export.assignment': TSKindId.ExportAssignmentDefault;
+	'statement.export.assignment.default': TSKindId.ExportAssignmentDefault;
+	'statement.export.assignment.equals': TSKindId.ExportAssignmentEquals;
+	'statement.export.declaration.all': TSKindId.ExportDeclarationAll;
+	'statement.export.declaration.from': TSKindId.ExportDeclarationFrom;
+	'statement.export.declaration.named': TSKindId.ExportDeclarationNamed;
+	'statement.export.declaration.namespace': TSKindId.ExportDeclarationNamespace;
+	'statement.export.exported': TSKindId.ExportedDeclarationPlain;
+	'statement.export.exported.default': TSKindId.ExportedDeclarationDefault;
+	'statement.export.exported.plain': TSKindId.ExportedDeclarationPlain;
 	'statement.export.namespaceExport': TSKindId.ExportStatementNamespaceExport;
 	'statement.expression': TSKindId.ExpressionStatement;
 	'statement.for': TSKindId.ForStatement;

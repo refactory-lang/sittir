@@ -524,7 +524,10 @@ type InputHintsOf<T> = T extends { readonly __inputHints__?: infer H } ? H : {};
 type WrapperHintsOf<T> = T extends { readonly __wrapperHints__?: infer H } ? H : {};
 
 /** @internal — the wrapper node a hoisted slot `K` admits beside its hoisted input, never widened into loose forms. */
-type WrapperInput<T, K extends keyof FieldsOf<T>> = K extends keyof WrapperHintsOf<T> ? Admit<WrapperHintsOf<T>[K]> : never;
+type WrapperInput<T, K extends keyof FieldsOf<T>> = K extends LoneWrapperKeys<T> ? Admit<WrapperHintsOf<T>[K]> : never;
+
+/** @internal — the slots whose wrapper stands for the whole value: every wrapped slot but a list of wrapped items that needs two of them. */
+type LoneWrapperKeys<T> = { [K in keyof WrapperHintsOf<T> & keyof FieldsOf<T>]: NonNullable<FieldsOf<T>[K]> extends TwoOrMoreArray<unknown> ? never : K }[keyof WrapperHintsOf<T> & keyof FieldsOf<T>];
 
 /** @internal — field input type prefers generator hints over storage type. */
 type FieldInputType<T, K extends keyof FieldsOf<T>> = K extends keyof InputHintsOf<T>
@@ -555,7 +558,7 @@ type OmittableKeys<T> = LooseHintsOf<T> extends infer H ? { [K in keyof H]-?: {}
 
 type WrapperLooseValue<T, K extends keyof FieldsOf<T>, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> =
 	| WrapperInput<T, K>
-	| (K extends keyof WrapperHintsOf<T> ? Exclude<WidenSlotValue<WrapperHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]> : never);
+	| (K extends LoneWrapperKeys<T> ? Exclude<WidenSlotValue<WrapperHintsOf<T>[K], Scalars, Strings, Depth, NsMap, Visited>, readonly unknown[]> : never);
 
 /** @internal — from()-side field input: a from-hint ADDS accepted shapes to
  *  the config surface, it never removes them. The loose surface is a

@@ -5,6 +5,7 @@ import type { AliasPlaceholder } from '../dsl/primitives/alias.ts';
 import type { RulePlaceholder } from '../dsl/primitives/rule.ts';
 import type { ArmDefaultPlaceholder } from '../dsl/primitives/arm.ts';
 import type { FlattenPlaceholder } from '../dsl/primitives/flatten.ts';
+import type { GroupPlaceholder } from '../dsl/primitives/group.ts';
 import type { RegexPlaceholder } from '../dsl/primitives/regex.ts';
 import type { LeadPlaceholder } from '../dsl/primitives/lead.ts';
 import type { NarrowPlaceholder } from '../dsl/primitives/narrow.ts';
@@ -180,6 +181,7 @@ export type TransformPatchValue =
 	| RulePlaceholder
 	| ArmDefaultPlaceholder
 	| FlattenPlaceholder
+	| GroupPlaceholder
 	| RegexPlaceholder
 	| NarrowPlaceholder
 	| LeadPlaceholder

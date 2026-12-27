@@ -19,6 +19,7 @@ import {
 	variant,
 	arm,
 	flatten,
+	group,
 	regex,
 	prec,
 	token,
@@ -27,6 +28,7 @@ import {
 	reauthored,
 	refine,
 	reserved,
+	role,
 	replace,
 	edit,
 	copy,
@@ -345,7 +347,10 @@ const TYPE_PARAMETER_METAVARIABLE_WITNESSES = [
 const RANGE_END_MISREAD = [
 	{ text: 'fn f() { a[..*n]; }\n', form: ['*', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' },
 	{ text: 'fn f() { a[..-1]; }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
-	{ text: 'fn f() { a[..&n]; }\n', form: ['&', { symbol: 'identifier' }], kind: 'reference_expression', read: 'binary_expression' }
+	{ text: 'fn f() { a[..&n]; }\n', form: ['&', { symbol: 'identifier' }], kind: 'reference_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[0..*n]; }\n', form: ['*', { symbol: 'identifier' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[0..-1]; }\n', form: ['-', { symbol: 'integer_literal' }], kind: 'unary_expression', read: 'binary_expression' },
+	{ text: 'fn f() { a[..=n]; }\n', form: ['..=', { symbol: 'identifier' }], kind: 'range_expression', read: 'assignment_expression' }
 ] as const;
 
 const FUNCTION_QUALIFIERS_PRODUCTION =
@@ -403,19 +408,119 @@ const IMPL_BODY_WITNESSES = [
 	{ text: 'impl<T> X where T: Copy;\n', form: ['impl', { symbol: 'type_parameters' }, { symbol: '_type' }, { symbol: 'where_clause' }, ';'], kind: 'impl_item', production: IMPLEMENTATION_PRODUCTION }
 ] as const;
 
-const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
-	[optional(field('unsafe', 'unsafe')), optional(field('extern', $.extern_modifier))] as const;
+const SAFE_FUNCTION_WITNESSES = [
+	{ text: 'unsafe extern "C" { safe fn f(); }\n', form: ['safe', 'fn', { symbol: 'identifier' }, { symbol: 'parameters' }, ';'], kind: 'function_signature_item' },
+	{ text: 'unsafe extern "C" { pub safe fn f(); }\n', form: [{ symbol: 'visibility_modifier' }, 'safe', 'fn', { symbol: 'identifier' }, { symbol: 'parameters' }, ';'], kind: 'function_signature_item' }
+] as const;
 
-const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>) =>
-	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($)] as const;
+const STATIC_SAFETY_WITNESSES = [
+	{ text: 'unsafe extern "C" { safe static X: i32; }\n', form: ['safe', 'static', { symbol: 'identifier' }, ':', { symbol: '_type' }, ';'], kind: 'static_item' },
+	{ text: 'unsafe extern "C" { unsafe static X: i32; }\n', form: ['unsafe', 'static', { symbol: 'identifier' }, ':', { symbol: '_type' }, ';'], kind: 'static_item' }
+] as const;
+
+const CLOSURE_TRAILING_COMMA_WITNESSES = [
+	{ text: 'fn f() { let _ = |a: u8, b: u8,| a; }\n', form: ['|', { symbol: 'parameter' }, ',', { symbol: 'parameter' }, ',', '|'], kind: 'closure_parameters' },
+	{ text: 'fn f() { let g = |a,| a; g(1); }\n', form: ['|', { symbol: 'identifier' }, ',', '|'], kind: 'closure_parameters' }
+] as const;
+
+const CLOSURE_BODY_BAR_MISREAD = [
+	{ text: 'fn f(b: u8) { let _ = |a: u8, | b | 0; }\n', form: [{ symbol: 'identifier' }, '|', { symbol: 'integer_literal' }], kind: 'binary_expression', read: 'or_pattern' }
+] as const;
+
+const UNIT_STRUCT_WHERE_WITNESSES = [
+	{ text: 'struct S<T> where T: Copy;\n', form: ['struct', { symbol: '_type_identifier' }, { symbol: 'type_parameters' }, { symbol: 'where_clause' }, ';'], kind: 'struct_item' },
+	{ text: 'struct S where u8: Copy;\n', form: ['struct', { symbol: '_type_identifier' }, { symbol: 'where_clause' }, ';'], kind: 'struct_item' }
+] as const;
+
+const FIELD_PATTERN_ATTRIBUTE_WITNESSES = [
+	{ text: 'fn f(s: S) { let S { #[a] x: y } = s; }\n', form: [{ symbol: 'attribute_item' }, { symbol: '_field_identifier' }, ':', { symbol: '_pattern' }], kind: 'field_pattern' },
+	{ text: 'fn f(s: S) { let S { #[a] x } = s; }\n', form: [{ symbol: '_type_identifier' }, '{', { symbol: 'attribute_item' }, { symbol: 'identifier' }, '}'], kind: 'struct_pattern' }
+] as const;
+
+const EMPTY_TYPE_ARGUMENTS_WITNESSES = [
+	{ text: 'fn f() { g::<>(); }\n', form: ['<', '>'], kind: 'type_arguments' },
+	{ text: 'impl T<> for S<> {}\n', form: ['<', '>'], kind: 'type_arguments' }
+] as const;
+
+const BLOCK_EXPRESSION =
+	'BlockExpression: `{` InnerAttribute* Statements? `}`, and BlockExpressionNoInnerAttributes: `{` Statements? `}`, take no label. A LoopLabel goes only before a loop or a block used as an expression (LoopExpression: LoopLabel? ( InfiniteLoopExpression | PredicateLoopExpression | IteratorLoopExpression | LabelBlockExpression )) and, as rustc accepts, before a const parameter default';
+
+const labelledBody = (text: string, production: string) => ({ text, form: [{ symbol: 'label' }, ':', '{', '}'], kind: 'block', production: `${production}. ${BLOCK_EXPRESSION}` }) as const;
+
+const BLOCK_LABEL_WITNESSES = [
+	labelledBody("fn f() 'a: {}\n", 'Rust reference Function: FunctionQualifiers `fn` IDENTIFIER GenericParams? `(` FunctionParameters? `)` FunctionReturnType? WhereClause? ( BlockExpression | `;` )'),
+	labelledBody("impl S { fn f() 'a: {} fn g() {} }\n", 'Rust reference AssociatedItem: Function, whose body is ( BlockExpression | `;` )'),
+	labelledBody("fn f() { if x 'a: {} }\n", 'Rust reference IfExpression: `if` Conditions BlockExpressionNoInnerAttributes ( `else` ( BlockExpressionNoInnerAttributes | IfExpression ) )?'),
+	labelledBody("fn f() { if x {} else 'a: {} }\n", 'Rust reference IfExpression: `if` Conditions BlockExpressionNoInnerAttributes ( `else` ( BlockExpressionNoInnerAttributes | IfExpression ) )?'),
+	labelledBody("fn f() { while x 'a: {} }\n", 'Rust reference PredicateLoopExpression: `while` Conditions BlockExpression'),
+	labelledBody("fn f() { loop 'a: {} }\n", 'Rust reference InfiniteLoopExpression: `loop` BlockExpression'),
+	labelledBody("fn f() { let _ = const 'a: {}; }\n", 'Rust reference ConstBlockExpression: `const` BlockExpression'),
+	labelledBody("fn f() { unsafe 'a: {} }\n", 'Rust reference UnsafeBlockExpression: `unsafe` BlockExpression'),
+	labelledBody("fn f() { let _ = async 'a: {}; }\n", 'Rust reference AsyncBlockExpression: `async` `move`? BlockExpression'),
+	labelledBody("fn f() { let _ = gen 'a: {}; }\n", 'rustc parses a gen block, unstable and outside the reference, as `gen` `move`? BlockExpression'),
+	labelledBody("fn f() { let _ = try 'a: {}; }\n", 'rustc parses a try block, unstable and outside the reference, as `try` BlockExpression'),
+	labelledBody("fn f() { let Some(x) = y else 'a: { return; }; }\n", 'Rust reference LetStatement: OuterAttribute* `let` PatternNoTopAlt ( `:` Type )? ( `=` Expression | `=` Expression `else` BlockExpressionNoInnerAttributes )? `;`')
+] as const;
+
+const PARAMETER_ATTRIBUTES_WITNESSES = [
+	{ text: 'fn f(#[a] #[b] x: u8) {}\n', form: ['(', { symbol: 'attribute_item' }, { symbol: 'attribute_item' }, { symbol: 'parameter' }, ')'], kind: 'parameters' },
+	{ text: 'impl S { fn f(#[a] #[b] &self) {} }\n', form: ['(', { symbol: 'attribute_item' }, { symbol: 'attribute_item' }, { symbol: 'self_parameter' }, ')'], kind: 'parameters' }
+] as const;
+
+const FUNCTION_TYPE_PARAMETERS_PRODUCTION =
+	'Rust reference MaybeNamedParam: OuterAttribute* ( ( IDENTIFIER | `_` ) `:` )? Type, a parameter of a BareFunctionType, and GenericArgs: `(` TypeList? `)` ( `->` TypeNoBounds )?, the parameters of a trait written as a function. `self` is a receiver, which only an associated function takes; rustc refuses `fn(self)`, `fn(&self)` and `fn(self: X)` with "`self` parameter is only allowed in associated functions"';
+
+const FUNCTION_TYPE_RECEIVER_WITNESSES = [
+	{ text: 'type F = fn(self);\n', form: ['fn', { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION },
+	{ text: 'type F = fn(&self);\n', form: ['fn', { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION },
+	{ text: 'type F = fn(self: u8);\n', form: ['fn', { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION },
+	{ text: 'type F = Box<dyn Fn(&self)>;\n', form: [{ symbol: '_type_identifier' }, { symbol: 'parameters' }], kind: 'function_type', production: FUNCTION_TYPE_PARAMETERS_PRODUCTION }
+] as const;
+
+const ASSIGNMENT_MISREAD = [
+	{ text: 'fn f() { a = b = c; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'b = c' },
+	{ text: 'fn f() { a += b = c; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'b = c' }
+] as const;
+
+const COMPOUND_ASSIGNMENT_MISREAD = [
+	{ text: 'fn f() { a += b -= c; }\n', form: [{ symbol: 'identifier' }, '-=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'b -= c' },
+	{ text: 'fn f() { a = b -= c; }\n', form: [{ symbol: 'identifier' }, '-=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'b -= c' }
+] as const;
+
+const RETURN_OPERAND_MISREAD = [
+	{ text: 'fn f() { return a = b; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'a = b' },
+	{ text: 'fn f() { return a += b; }\n', form: [{ symbol: 'identifier' }, '+=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'a += b' }
+] as const;
+
+const YIELD_OPERAND_MISREAD = [
+	{ text: 'fn f() { yield a = b; }\n', form: [{ symbol: 'identifier' }, '=', { symbol: 'identifier' }], kind: 'assignment_expression', nodeText: 'a = b' },
+	{ text: 'fn f() { yield a += b; }\n', form: [{ symbol: 'identifier' }, '+=', { symbol: 'identifier' }], kind: 'compound_assignment_expr', nodeText: 'a += b' }
+] as const;
+
+const CAST_COMPARISON_WITNESSES = [{ text: 'fn f() { a as T <= b; }\n', form: [{ symbol: 'type_cast_expression' }, '<=', { symbol: 'identifier' }], kind: 'binary_expression' }] as const;
+
+const atMost = () => token(prec(1, '<='));
+
+const itemSafety = () => optional(choice(field('unsafe', 'unsafe'), field('safe', 'safe')));
+
+const fnPointerQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety: AuthoringRule = optional(field('unsafe', 'unsafe'))) =>
+	[safety, optional(field('extern', $.extern_modifier))] as const;
+
+const functionQualifiers = ($: Readonly<Record<string, SymbolRule<string>>>, safety?: AuthoringRule) =>
+	[optional(field('defaultness', 'default')), optional(field('const', 'const')), optional(field('async', 'async')), ...fnPointerQualifiers($, safety)] as const;
 
 const traitPaths = ($: Readonly<Record<string, SymbolRule<string>>>, sugar: (form: SymbolRule<string>) => any = (form) => form) =>
 	[$._type_identifier, alias($.scoped_type_identifier, $.qualified_identifier), $.generic_type, sugar($.function_type_trait)] as const;
 
-const orKeyword =
-	(word: (typeof STRICT_KEYWORDS)[number]) =>
+const orArm =
+	(arm: ($: Readonly<Record<string, SymbolRule<string>>>) => AuthoringRule) =>
 	($: Readonly<Record<string, SymbolRule<string>>>, member: any): any =>
-		choice(member, alias(word, $.identifier));
+		choice(...(member.type === 'CHOICE' ? member.members : [member]), arm($));
+
+const orKeyword = (word: (typeof STRICT_KEYWORDS)[number] | 'safe') => orArm(($) => alias(word, $.identifier));
+
+const WEAK_KEYWORDS = ['default', 'gen', 'raw', 'safe', 'union'] as const;
+const orWeakKeyword = orArm(($) => choice(...WEAK_KEYWORDS.map((word) => alias(word, $.identifier))));
 
 const traitObjectBounds = ($: Readonly<Record<string, SymbolRule<string>>>, more: (rule: AuthoringRule) => AuthoringRule = repeat) => {
 	const item = field('item', $._trait_object_bound);
@@ -436,9 +541,6 @@ export default grammar(enrich(base), wire({
 
 		attributed_enum_variant: ($) => seq(repeat($.attribute_item), $.enum_variant),
 
-		attributed_parameter: ($) =>
-			seq(optional($.attribute_item), choice($.parameter, $.self_parameter, $.variadic_parameter, '_', $._type)),
-
 		attributed_type_parameter: ($) =>
 			seq(
 				repeat($.attribute_item),
@@ -456,6 +558,7 @@ export default grammar(enrich(base), wire({
 		match_block_arms: ($) => seq(field('arms', repeat($.match_arm)), field('arms', $.last_match_arm))
 	},
 	layout: { newline: 'lists' },
+	externals: ($, previous) => previous.concat([role($._range_before_operand, 'sentinel')]),
 	options: {
 		indent: preference('    '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -471,6 +574,8 @@ export default grammar(enrich(base), wire({
 		// One element is a parenthesized pattern, and a comma after it makes a
 		// tuple.
 		tuple_pattern_elements: { 'item:/delimiter': preference('Delimiter.None') },
+		// rustfmt breaks a closure's parameters without a comma after the last.
+		closure_parameters_elements: { 'item:/delimiter': preference('Delimiter.None') },
 		// rustc refuses a comma after a struct literal's base and after a struct
 		// pattern's rest, which are the last element of these lists.
 		field_initializer_list_elements: { 'item:/delimiter': preference('Delimiter.None') },
@@ -584,8 +689,9 @@ export default grammar(enrich(base), wire({
 		last_match_arm: { before: preference('newline'), 'trailing_comma:': preference('blank') },
 
 		range_expression_bounded: { 'operator:/before': preference('tight'), 'operator:/after': preference('tight') },
-		range_expression_upper_bounded: { 'operator:/after': preference('tight') },
+		range_expression_upper_bounded: { '".."/before': preference('space'), '"..="/before': preference('space'), 'operator:/after': preference('tight') },
 		range_expression_lower_bounded: { 'operator:/before': preference('tight') },
+		range_pattern_upper_bounded: { '".."/before': preference('space'), '"..="/before': preference('space') },
 		unary_expression: { 'operator:/after': preference('tight') },
 		token_tree_punctuation: {
 			'"!"/before': preference('tight'),
@@ -613,10 +719,13 @@ export default grammar(enrich(base), wire({
 			'attributed_enum_variant/attribute_item:/separator': 'gap/separator',
 			'attributed_field_declaration/attribute_item:/separator': 'gap/separator',
 			'attributed_ordered_field/attribute_item:/separator': 'gap/separator',
+			'attributed_parameter/attribute_item:/separator': 'gap/separator',
 			'attributed_type_parameter/attribute_item:/separator': 'gap/separator',
 			'block/statements:/separator': 'gap/separator',
 			'declaration_list/declarations:/separator': 'gap/separator',
 			'field_initializer/attribute_item:/separator': 'gap/separator',
+			'field_pattern_named/attribute_item:/separator': 'gap/separator',
+			'field_pattern_shorthand/attribute_item:/separator': 'gap/separator',
 			'last_match_arm/attributes:/separator': 'gap/separator',
 			'match_arm/attributes:/separator': 'gap/separator',
 			'match_block_arms/arms:/separator': 'gap/separator',
@@ -627,7 +736,8 @@ export default grammar(enrich(base), wire({
 	edits: {
 		comment: { 0: arm.default },
 		else_clause: { 1: field('body') },
-		generic_pattern: { 0: field('name') },
+		attributed_parameter: { '.': group() },
+		generic_pattern: [{ 0: orWeakKeyword }, { 0: field('name') }],
 		integer_literal: {
 			0: variant('decimal', { default: true }),
 			1: variant('hex'),
@@ -687,15 +797,6 @@ export default grammar(enrich(base), wire({
 			1: field('initializers')
 		},
 
-		// A closure's untyped parameter is a pattern, which says nothing of its
-		// role; the alias names it as a parameter where it stands, at both of
-		// the list's occurrences of it. It comes before the field, since a
-		// kind-match passes over a symbol already inside a named field. The
-		// typed arm, `parameter`, is a parameter kind already.
-		closure_parameters: [
-			{ '(_pattern)': alias('closure_parameter') },
-			{ 1: field('parameters') }
-		],
 		struct_pattern: {
 			2: field('fields')
 		},
@@ -723,9 +824,9 @@ export default grammar(enrich(base), wire({
 
 		attribute: [{ 0: field('path') }, { 'path:': orKeyword('unsafe') }, { '1/0': variant('input') }, { 1: field('input') }],
 
-		block: {
-			3: field('trailing_expression')
-		},
+		_expression_ending_with_block: { '.': orArm(($) => $.labeled_block) },
+
+		const_parameter: { '4/0/1/0': orArm(($) => $.labeled_block) },
 
 		_let_chain: {
 			'0/0': field('left'),
@@ -785,6 +886,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		macro_invocation: {
+			'macro:': orKeyword('safe'),
 			2: field('arguments')
 		},
 
@@ -830,11 +932,11 @@ export default grammar(enrich(base), wire({
 			{
 				'0/0': field('start'),
 				'0/1': field('operator'),
-				'0/2': field('end'),
+				'0/3': field('end'),
 				'1/0': field('start'),
 				'1/1': field('operator'),
 				'2/0': field('operator'),
-				'2/1': field('end')
+				'2/2': field('end')
 			},
 			{
 				'0': variant('bounded'),
@@ -844,13 +946,14 @@ export default grammar(enrich(base), wire({
 			}
 		],
 		range_expression_bounded: { '.': refine({ exclusive: { 'operator:': '..' }, inclusive: { 'operator:': '..=' }, legacy: { 'operator:': '...' } }, { default: 'exclusive' }) },
+		range_expression_upper_bounded: { '.': refine({ exclusive: { 'operator:': '..' }, inclusive: { 'operator:': '..=' } }, { default: 'exclusive' }) },
 
 		self_parameter: {
 			0: field('reference'),
 			'2/0': field('mutable')
 		},
 		variadic_parameter: { '0/0': field('mutable') },
-		static_item: { '3/0': field('mutable') },
+		static_item: { '4/0': field('mutable') },
 		let_declaration: { '1/0': field('mutable') },
 		reference_type: { '2/0': field('mutable') },
 		reference_pattern: { '1/0': field('mutable') },
@@ -877,7 +980,7 @@ export default grammar(enrich(base), wire({
 		extern_modifier: { '1/0': field('abi') },
 		lifetime: [{ 1: field('name') }, { 'name:': orKeyword('static') }],
 		label: { 1: field('name') },
-		captured_pattern: { 0: field('name') },
+		captured_pattern: [{ 0: orWeakKeyword }, { 0: field('name') }],
 		base_field_initializer: { 1: field('value') },
 		unsafe_block: { 1: field('body') },
 		try_block: { 1: field('body') },
@@ -922,9 +1025,9 @@ export default grammar(enrich(base), wire({
 		token_tree: { 0: variant('paren', { default: true }), 1: variant('bracket'), 2: variant('brace') },
 		delim_token_tree: { 0: variant('paren', { default: true }), 1: variant('bracket'), 2: variant('brace') },
 
-		field_pattern: { '1/0': field('mutable'), '2/0': variant('shorthand'), '2/1': variant('named') },
+		field_pattern: { '2/0': field('mutable'), '3/0': variant('shorthand'), '3/1': variant('named') },
 
-		macro_definition: { '2/0': variant('paren', { default: true }), '2/1': variant('bracket'), '2/2': variant('brace') },
+		macro_definition: { 'name:': orKeyword('safe'), '2/0': variant('paren', { default: true }), '2/1': variant('bracket'), '2/2': variant('brace') },
 
 		range_pattern: [
 			{
@@ -941,13 +1044,22 @@ export default grammar(enrich(base), wire({
 		range_pattern_bounded: { '.': refine({ exclusive: { 1: '..' }, inclusive: { 1: '..=' }, legacy: { 1: '...' } }, { default: 'exclusive' }) },
 		range_pattern_upper_bounded: { '.': refine({ exclusive: { 0: '..' }, inclusive: { 0: '..=' } }, { default: 'exclusive' }) },
 
-		struct_item: { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') },
-
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
-		_path: { '0': alias('self_module') },
+		_path: [{ '0': alias('self_module') }, { '.': orKeyword('safe') }],
 
-		_type: { '(macro_invocation)': alias('macro_type') }
+		_type: { '(macro_invocation)': alias('macro_type') },
+
+		// `default`, `gen`, `raw`, `safe` and `union` are words of their own
+		// where a rule names them and names everywhere else: each place that
+		// takes a path, a type or a pattern takes them as an identifier. Where
+		// upstream lists the other four itself, only `safe` is added.
+		_type_identifier: { '.': orWeakKeyword },
+		_expression_except_range: { '.': orArm(($) => prec.left(alias('safe', $.identifier))) },
+		generic_function: { 'function:': orWeakKeyword },
+		tuple_struct_pattern: { 'type:': orWeakKeyword },
+		scoped_identifier: { 'name:': orWeakKeyword },
+		const_item: { 'name:': orWeakKeyword }
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['_let_chain'],
@@ -1088,7 +1200,7 @@ export default grammar(enrich(base), wire({
 				},
 				{
 					'.': ($, member) =>
-						choice(member, alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern_without_rest) }), $.parenthesized_pattern))
+						choice(member, alias('safe', $.identifier), alias(edit(copy.base('tuple_pattern', { name: 'parenthesized_pattern' }), { 1: ($$) => field('pattern', $$._pattern_without_rest) }), $.parenthesized_pattern))
 				}
 			)
 		),
@@ -1149,18 +1261,26 @@ export default grammar(enrich(base), wire({
 
 		function_type: reauthored(
 			[
-				['accepts-invalid-syntax', FUNCTION_TYPE_QUALIFIER_WITNESSES],
+				['accepts-invalid-syntax', [...FUNCTION_TYPE_QUALIFIER_WITNESSES, ...FUNCTION_TYPE_RECEIVER_WITNESSES]],
 				['rejects-valid-syntax', FUNCTION_TYPE_BINDER_WITNESSES],
 				['semantic-gap', FUNCTION_TYPE_BINDER_GAP]
 			],
 			($) => {
-				const signature = (head: AuthoringRule) => seq(prec(15, seq(head, field('parameters', $.parameters))), optional($._function_item_optional1));
+				const parameters = edit(copy('parameters', { name: '_function_type_parameters' }), {
+					'elements:': () =>
+						edit(copy('parameters_elements', { name: '_function_type_parameters_elements' }), {
+							'item:': () => edit(copy('attributed_parameter', { name: '_function_type_parameter' }), { 'content:': narrow.except(match('self_parameter')) })
+						})
+				});
+				const signature = (head: AuthoringRule) => seq(prec(15, seq(head, field('parameters', parameters))), optional($._function_item_optional1));
 				return choice(
 					signature(field('trait', choice($._type_identifier, $.scoped_type_identifier))),
 					seq(optional($._function_type_pointer_optional1), signature(prec(15, seq(...fnPointerQualifiers($), 'fn'))))
 				);
 			}
 		),
+
+		field_pattern: reauthored('rejects-valid-syntax', FIELD_PATTERN_ATTRIBUTE_WITNESSES, ($, original) => seq(repeat($.attribute_item), ...original.members)),
 
 		struct_pattern: reauthored(
 			[
@@ -1206,7 +1326,7 @@ export default grammar(enrich(base), wire({
 				'>',
 				'<',
 				'>=',
-				'<=',
+				atMost(),
 				'@',
 				'_',
 				'.',
@@ -1220,7 +1340,8 @@ export default grammar(enrich(base), wire({
 				'->',
 				'=>',
 				'#',
-				'?'
+				'?',
+				'~'
 			)
 		),
 
@@ -1274,16 +1395,50 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
+		// A closure's untyped parameter is a pattern, which says nothing of its
+		// role; the alias names it as a parameter where it stands. The typed
+		// arm, `parameter`, is a parameter kind already.
+		_closure_parameters_elements: vocabulary(($) => {
+			const item = field('item', choice(alias($._pattern_no_top_alt, $.closure_parameter), $.parameter));
+			return seq(item, repeat(seq(',', item)), optional(','));
+		}),
+		closure_parameters: reauthored(
+			[
+				['rejects-valid-syntax', CLOSURE_TRAILING_COMMA_WITNESSES],
+				['misreads-valid-syntax', CLOSURE_BODY_BAR_MISREAD]
+			],
+			($) => seq('|', optional(field('parameters', alias($._closure_parameters_elements, $.closure_parameters_elements))), '|')
+		),
+
+		block: reauthored('accepts-invalid-syntax', BLOCK_LABEL_WITNESSES, ($) =>
+			seq('{', field('statements', repeat($._statement)), field('trailing_expression', optional($._expression)), '}')
+		),
+		labeled_block: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
+
+		// The `<` that opens type arguments outranks a longer token, so `<=`
+		// after a type needs the same rank to be read whole.
+		binary_expression: reauthored('rejects-valid-syntax', CAST_COMPARISON_WITNESSES, ($, original) => edit(original, { '5/operator:/3': atMost() })),
+		// An assignment groups to the right, and what `return` and `yield` give
+		// back takes one whole.
+		assignment_expression: reauthored('misreads-valid-syntax', ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
+		compound_assignment_expr: reauthored('misreads-valid-syntax', COMPOUND_ASSIGNMENT_MISREAD, ($, original) => prec.right(original.content)),
+		return_expression: reauthored('misreads-valid-syntax', RETURN_OPERAND_MISREAD, ($) => choice(prec.right(seq('return', field('expression', $._expression))), prec(-1, 'return'))),
+		yield_expression: reauthored('misreads-valid-syntax', YIELD_OPERAND_MISREAD, ($) => choice(prec.right(seq('yield', field('expression', $._expression))), prec(-1, 'yield'))),
 		break_expression: reauthored('misreads-valid-syntax', BREAK_OPERAND_MISREAD, ($) => prec.right(seq('break', optional(field('label', $.label)), optional($._expression)))),
 
-		range_expression: reauthored('misreads-valid-syntax', RANGE_END_MISREAD, ($) =>
-			choice(
-				prec.left(1, seq($._expression, choice('..', '...', '..='), $._expression)),
+		// What follows the dots is the range's end wherever it can begin an
+		// expression. The scanner says so before an operand that starts like an
+		// operator, and the arm that starts with the dots gives way before `{`,
+		// so a bare `..` stands before a block.
+		range_expression: reauthored('misreads-valid-syntax', RANGE_END_MISREAD, ($) => {
+			const beforeOperand = optional($._range_before_operand);
+			return choice(
+				prec.left(1, seq($._expression, choice('..', '...', '..='), beforeOperand, $._expression)),
 				prec.left(1, seq($._expression, '..')),
-				prec.left(1, seq('..', $._expression)),
+				prec(-1, seq(choice('..', '..='), beforeOperand, prec.left(1, $._expression))),
 				'..'
-			)
-		),
+			);
+		}),
 
 		attributed_element: vocabulary(($) => seq(repeat1($.attribute_item), field('expression', $._expression))),
 
@@ -1330,12 +1485,26 @@ export default grammar(enrich(base), wire({
 		),
 		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
 		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		_fn_signature: vocabulary(() =>
+			edit(copy.base('function_signature_item', { name: '_fn_signature' }), { 0: blank(), 1: blank(), '-1': blank(), 'name:': narrow.except(match('metavariable')) })
+		),
 		function_item: reauthored('accepts-invalid-syntax', [...FUNCTION_QUALIFIER_WITNESSES, ...FUNCTION_NAME_METAVARIABLE_WITNESSES], ($, original) =>
-			edit(seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2)), { 'name:': narrow.except(match('metavariable')) })
+			seq(original.members[0], ...functionQualifiers($), $._fn_signature, original.members.at(-1)!)
 		),
-		function_signature_item: reauthored('accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES], ($, original) =>
-			edit(seq(original.members[0], ...functionQualifiers($), ...original.members.slice(2)), { 'name:': narrow.except(match('metavariable')) })
+		function_signature_item: reauthored(
+			[
+				['accepts-invalid-syntax', [...FUNCTION_SIGNATURE_QUALIFIER_WITNESSES, ...SIGNATURE_NAME_METAVARIABLE_WITNESSES]],
+				['rejects-valid-syntax', SAFE_FUNCTION_WITNESSES]
+			],
+			($, original) => seq(original.members[0], ...functionQualifiers($, itemSafety()), $._fn_signature, ';')
 		),
+		static_item: reauthored('rejects-valid-syntax', STATIC_SAFETY_WITNESSES, ($, original) => seq(original.members[0], itemSafety(), ...original.members.slice(1))),
+		struct_item: reauthored('rejects-valid-syntax', UNIT_STRUCT_WHERE_WITNESSES, ($, original) =>
+			edit(original, { '4/2': ($$) => seq(optional($$.where_clause), ';') }, { '4/0': variant('named'), '4/1': variant('tuple'), '4/2': variant('unit') })
+		),
+		type_arguments: reauthored('rejects-valid-syntax', EMPTY_TYPE_ARGUMENTS_WITNESSES, ($, original) => edit(original, { 1: optional(original.members[1]) })),
+		attributed_parameter: vocabulary(($) => seq(repeat($.attribute_item), field('content', choice($.parameter, $.self_parameter, $.variadic_parameter, '_', $._type)))),
+		parameters: reauthored('rejects-valid-syntax', PARAMETER_ATTRIBUTES_WITNESSES, ($, original) => edit(original, { 'elements:/item:': $.attributed_parameter })),
 		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) =>
 			edit(original, { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) })
 		),

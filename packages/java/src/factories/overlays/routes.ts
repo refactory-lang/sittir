@@ -146,6 +146,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly interface: Builders['buildInterfaceDeclaration'];
 		readonly annotationType: Builders['buildAnnotationTypeDeclaration'];
 		readonly enum: Builders['buildEnumDeclaration'];
+		readonly moduleImport: Builders['buildModuleImportDeclaration'];
 	};
 	readonly moduleDirective: {
 		readonly requires: Builders['buildRequiresModuleDirective'];

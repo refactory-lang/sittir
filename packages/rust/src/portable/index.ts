@@ -52,6 +52,7 @@ export interface PortableIds {
 		| TSKindId.LineCommentExtraSlashes
 		| TSKindId.LineCommentRegular;
 	declaration:
+		| 449
 		| TSKindId.AssociatedType
 		| TSKindId.Attribute
 		| TSKindId.AttributedOrderedField
@@ -194,6 +195,7 @@ export interface PortableIds {
 	'declaration.module.public.parent': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	'declaration.module.public.restricted': TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	'declaration.parameter':
+		| 449
 		| TSKindId.AttributedParameter
 		| TSKindId.ClosureParameter
 		| TSKindId.Parameter
@@ -330,6 +332,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
 		| TSKindId.Label
+		| TSKindId.LabeledBlock
 		| TSKindId.Lifetime
 		| TSKindId.LoopExpression
 		| TSKindId.MacroInvocation
@@ -408,6 +411,7 @@ export interface PortableIds {
 		| TSKindId.Block
 		| TSKindId.ConstBlock
 		| TSKindId.GenBlock
+		| TSKindId.LabeledBlock
 		| TSKindId.TryBlock
 		| TSKindId.UnsafeBlock;
 	'expression.break': TSKindId.BreakExpression;
@@ -479,7 +483,7 @@ export interface PortableIds {
 		| TSKindId.RangeExpressionLowerBounded
 		| TSKindId.RangeExpressionUnbounded
 		| TSKindId.RangeExpressionUpperBounded;
-	'expression.range.inclusive': TSKindId.RangeExpressionBounded;
+	'expression.range.inclusive': TSKindId.RangeExpressionBounded | TSKindId.RangeExpressionUpperBounded;
 	'expression.range.inclusive.legacy': TSKindId.RangeExpressionBounded;
 	'expression.reference':
 		| TSKindId.ReferenceExpressionBare
@@ -781,6 +785,7 @@ export interface PortableIds {
 	'pattern.statement.block.const': TSKindId.ConstPattern;
 	'pattern.wildcard': TSKindId.WildcardPattern;
 	statement:
+		| 449
 		| TSKindId.ArrayExpressionList
 		| TSKindId.ArrayExpressionRepeat
 		| TSKindId.AssignmentExpression
@@ -836,6 +841,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
 		| TSKindId.Label
+		| TSKindId.LabeledBlock
 		| TSKindId.LetDeclaration
 		| TSKindId.Lifetime
 		| TSKindId.LifetimeParameter
@@ -901,6 +907,7 @@ export interface PortableIds {
 		| TSKindId.Block
 		| TSKindId.ConstBlock
 		| TSKindId.GenBlock
+		| TSKindId.LabeledBlock
 		| TSKindId.TryBlock
 		| TSKindId.UnsafeBlock;
 	'statement.block.async': TSKindId.AsyncBlock;
@@ -911,6 +918,7 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakExpression;
 	'statement.continue': TSKindId.ContinueExpression;
 	'statement.declaration':
+		| 449
 		| TSKindId.AssociatedType
 		| TSKindId.Attribute
 		| TSKindId.AttributedOrderedField
@@ -990,6 +998,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
 		| TSKindId.Label
+		| TSKindId.LabeledBlock
 		| TSKindId.Lifetime
 		| TSKindId.LoopExpression
 		| TSKindId.MacroInvocation
@@ -1112,6 +1121,7 @@ export interface PortableIds {
 	'type.dynamic.bare': TSKindId.BoundedType;
 	'type.expression':
 		| TSKindId.ArrayType
+		| TSKindId.BracketedType
 		| TSKindId.FunctionTypePointer
 		| TSKindId.FunctionTypeTrait
 		| TSKindId.GenericType
@@ -1134,6 +1144,7 @@ export interface PortableIds {
 	'type.expression.function': TSKindId.FunctionTypePointer | TSKindId.FunctionTypeTrait;
 	'type.expression.instantiation': TSKindId.GenericType | TSKindId.GenericTypeWithTurbofish;
 	'type.expression.instantiation.turbofish': TSKindId.GenericTypeWithTurbofish;
+	'type.expression.member': TSKindId.BracketedType;
 	'type.expression.parenthesized': TSKindId.ParenthesizedTraitBound | TSKindId.ParenthesizedType;
 	'type.expression.reference': TSKindId.PointerTypeImmutable | TSKindId.PointerTypeMutable | TSKindId.ReferenceType;
 	'type.expression.reference.raw': TSKindId.PointerTypeImmutable | TSKindId.PointerTypeMutable;
@@ -1217,7 +1228,6 @@ export interface PortableIds {
 	'type.primitive.integral.size': TSKindId.IsizeKeyword | TSKindId.UsizeKeyword;
 	'type.primitive.never': TSKindId.NeverType;
 	'type.primitive.string': TSKindId.StrKeyword;
-	'type.qualified': TSKindId.BracketedType;
 }
 
 export interface PortableTexts {
@@ -1636,6 +1646,7 @@ export interface PortableTexts {
 	'type.expression.function': never;
 	'type.expression.instantiation': never;
 	'type.expression.instantiation.turbofish': never;
+	'type.expression.member': never;
 	'type.expression.parenthesized': never;
 	'type.expression.reference': never;
 	'type.expression.reference.raw': never;
@@ -1687,7 +1698,6 @@ export interface PortableTexts {
 	'type.primitive.integral.size': 'isize' | 'usize';
 	'type.primitive.never': '!';
 	'type.primitive.string': 'str';
-	'type.qualified': never;
 }
 
 export interface PortableKindsAt {
@@ -2714,7 +2724,6 @@ export interface PortableKindsAt {
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly literal: PortableKindsAt['type.literal'];
 		readonly primitive: PortableKindsAt['type.primitive'];
-		readonly qualified: PortableKindsAt['type.qualified'];
 	};
 	'type.abstract': { readonly $path: 'type.abstract' };
 	'type.dynamic': { readonly $path: 'type.dynamic'; readonly bare: PortableKindsAt['type.dynamic.bare'] };
@@ -2725,6 +2734,7 @@ export interface PortableKindsAt {
 		readonly collection: PortableKindsAt['type.expression.collection'];
 		readonly function: PortableKindsAt['type.expression.function'];
 		readonly instantiation: PortableKindsAt['type.expression.instantiation'];
+		readonly member: PortableKindsAt['type.expression.member'];
 		readonly parenthesized: PortableKindsAt['type.expression.parenthesized'];
 		readonly reference: PortableKindsAt['type.expression.reference'];
 		readonly unit: PortableKindsAt['type.expression.unit'];
@@ -2751,6 +2761,7 @@ export interface PortableKindsAt {
 		readonly turbofish: PortableKindsAt['type.expression.instantiation.turbofish'];
 	};
 	'type.expression.instantiation.turbofish': { readonly $path: 'type.expression.instantiation.turbofish' };
+	'type.expression.member': { readonly $path: 'type.expression.member' };
 	'type.expression.parenthesized': { readonly $path: 'type.expression.parenthesized' };
 	'type.expression.reference': {
 		readonly $path: 'type.expression.reference';
@@ -2795,7 +2806,6 @@ export interface PortableKindsAt {
 	'type.primitive.integral.size': { readonly $path: 'type.primitive.integral.size' };
 	'type.primitive.never': { readonly $path: 'type.primitive.never' };
 	'type.primitive.string': { readonly $path: 'type.primitive.string' };
-	'type.qualified': { readonly $path: 'type.qualified' };
 }
 
 export interface PortableIsAt {
@@ -5384,7 +5394,6 @@ export interface PortableIsAt {
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly literal: PortableIsAt['type.literal'];
 		readonly primitive: PortableIsAt['type.primitive'];
-		readonly qualified: PortableIsAt['type.qualified'];
 	};
 	'type.abstract': PortableGuard<PortableIds['type.abstract'], RustNode, TSKindId, PortableTexts['type.abstract']> & {};
 	'type.dynamic': PortableGuard<PortableIds['type.dynamic'], RustNode, TSKindId, PortableTexts['type.dynamic']> & {
@@ -5406,6 +5415,7 @@ export interface PortableIsAt {
 		readonly collection: PortableIsAt['type.expression.collection'];
 		readonly function: PortableIsAt['type.expression.function'];
 		readonly instantiation: PortableIsAt['type.expression.instantiation'];
+		readonly member: PortableIsAt['type.expression.member'];
 		readonly parenthesized: PortableIsAt['type.expression.parenthesized'];
 		readonly reference: PortableIsAt['type.expression.reference'];
 		readonly unit: PortableIsAt['type.expression.unit'];
@@ -5466,6 +5476,12 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['type.expression.instantiation.turbofish']
+	> & {};
+	'type.expression.member': PortableGuard<
+		PortableIds['type.expression.member'],
+		RustNode,
+		TSKindId,
+		PortableTexts['type.expression.member']
 	> & {};
 	'type.expression.parenthesized': PortableGuard<
 		PortableIds['type.expression.parenthesized'],
@@ -5605,12 +5621,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.primitive.string']
 	> & {};
-	'type.qualified': PortableGuard<
-		PortableIds['type.qualified'],
-		RustNode,
-		TSKindId,
-		PortableTexts['type.qualified']
-	> & {};
 }
 
 export interface PortableKinds {
@@ -5685,10 +5695,10 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'unsafe';
 	}
 	interface FunctionItem {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe';
 	}
 	interface FunctionSignatureItem {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'safe';
 	}
 	interface FunctionTypePointer {
 		readonly __modifiers__?: 'unsafe';
@@ -5703,7 +5713,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'mutable';
 	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'default';
 	}
 	interface MutPattern {
 		readonly __modifiers__?: 'mutable';
@@ -5739,10 +5749,10 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'reference' | 'mutable';
 	}
 	interface SignatureMethodDeclaration {
-		readonly __modifiers__?: 'default' | 'const' | 'async' | 'unsafe';
+		readonly __modifiers__?: 'const' | 'async' | 'unsafe' | 'safe' | 'default';
 	}
 	interface StaticItem {
-		readonly __modifiers__?: 'mutable' | 'byReference' | 'static';
+		readonly __modifiers__?: 'unsafe' | 'safe' | 'mutable' | 'byReference' | 'static';
 	}
 	interface TraitItem {
 		readonly __modifiers__?: 'unsafe';
@@ -5752,7 +5762,7 @@ declare module '../types.js' {
 	}
 	interface SourceFile {
 		readonly __slotModifiers__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly statements: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 		};
 	}
 	interface ExpressionStatement {
@@ -5763,20 +5773,12 @@ declare module '../types.js' {
 	}
 	interface ForeignModItem {
 		readonly __slotModifiers__?: {
-			readonly body: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly body: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 		};
 	}
 	interface DeclarationList {
 		readonly __slotModifiers__?: {
-			readonly declarations:
-				| 'async'
-				| 'byReference'
-				| 'const'
-				| 'default'
-				| 'mutable'
-				| 'negative'
-				| 'static'
-				| 'unsafe';
+			readonly declarations: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 		};
 	}
 	interface EnumVariant {
@@ -5811,13 +5813,31 @@ declare module '../types.js' {
 	interface ImplItem {
 		readonly __slotModifiers__?: {
 			readonly type: 'exclusive' | 'unsafe' | 'unsigned' | 'writable';
-			readonly body: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly body:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'default'
+				| 'mutable'
+				| 'negative'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface TraitItem {
 		readonly __slotModifiers__?: {
 			readonly bounds: 'exclusive' | 'unsigned' | 'writable';
-			readonly body: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly body:
+				| 'async'
+				| 'byReference'
+				| 'const'
+				| 'default'
+				| 'mutable'
+				| 'negative'
+				| 'safe'
+				| 'static'
+				| 'unsafe';
 		};
 	}
 	interface AssociatedType {
@@ -6020,7 +6040,7 @@ declare module '../types.js' {
 	}
 	interface Block {
 		readonly __slotModifiers__?: {
-			readonly statements: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly statements: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 			readonly trailingExpression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
 	}
@@ -6066,6 +6086,9 @@ declare module '../types.js' {
 	interface SliceType {
 		readonly __slotModifiers__?: { readonly element: 'exclusive' | 'unsafe' | 'unsigned' | 'writable' };
 	}
+	interface ClosureParametersElements {
+		readonly __slotModifiers__?: { readonly items: 'mutable' };
+	}
 	interface AttributedElement {
 		readonly __slotModifiers__?: {
 			readonly expression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
@@ -6080,6 +6103,9 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: {
 			readonly items: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
 		};
+	}
+	interface AttributedParameter {
+		readonly __slotModifiers__?: { readonly content: 'exclusive' | 'mutable' | 'unsafe' | 'unsigned' | 'writable' };
 	}
 	interface AttributeInput {
 		readonly __slotModifiers__?: {
@@ -6135,7 +6161,7 @@ declare module '../types.js' {
 	}
 	interface ModItemInline {
 		readonly __slotModifiers__?: {
-			readonly body: 'async' | 'byReference' | 'const' | 'default' | 'mutable' | 'negative' | 'static' | 'unsafe';
+			readonly body: 'async' | 'byReference' | 'const' | 'mutable' | 'negative' | 'safe' | 'static' | 'unsafe';
 		};
 	}
 	interface PointerTypeImmutable {
@@ -6185,9 +6211,6 @@ declare module '../types.js' {
 	interface RangePatternLowerBounded {
 		readonly __slotModifiers__?: { readonly start: 'byte' };
 	}
-	interface AttributedParameter {
-		readonly __slotModifiers__?: { readonly content: 'exclusive' | 'mutable' | 'unsafe' | 'unsigned' | 'writable' };
-	}
 	interface Argument {
 		readonly __slotModifiers__?: {
 			readonly expression: 'async' | 'byte' | 'exclusive' | 'move' | 'raw' | 'static' | 'writable';
@@ -6234,6 +6257,7 @@ declare module '../types.js' {
 				| 'default'
 				| 'mutable'
 				| 'negative'
+				| 'safe'
 				| 'static'
 				| 'unsafe';
 		};
@@ -6247,6 +6271,7 @@ declare module '../types.js' {
 				| 'default'
 				| 'mutable'
 				| 'negative'
+				| 'safe'
 				| 'static'
 				| 'unsafe';
 		};

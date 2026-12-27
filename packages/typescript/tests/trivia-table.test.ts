@@ -147,11 +147,13 @@ describe("an interface body's line break, held with no inner gap", () => {
 		expect(iface.$with.name(baz.name()).$render()).toBe('interface Baz {\n  x: number;\n}');
 	});
 
-	it('renders between the braces when the body moves into another tree', () => {
-		const target = engine.parse('interface Foo {}\n');
-		const foo = target.statements()[0];
-		if (foo === undefined || !engine.is.interfaceDeclaration(foo)) throw new Error('expected an interface');
-		expect(foo.$with.body(bar().iface.body()).$render()).toBe('interface Foo {\n  }');
+	it('renders between the braces when an object type moves into another tree', () => {
+		const alias = (source: string) => {
+			const [found] = engine.parse(source).statements();
+			if (found === undefined || !engine.is.typeAliasDeclaration(found)) throw new Error('expected a type alias');
+			return found;
+		};
+		expect(alias('type Foo = {};\n').$with.value(alias('type Bar = {\n  };\n').value()).$render()).toBe('type Foo = {\n  };');
 	});
 });
 

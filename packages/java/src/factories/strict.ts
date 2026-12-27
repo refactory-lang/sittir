@@ -140,6 +140,7 @@ export {
 	buildSwitchExpressionRule,
 	buildSwitchStatementRule,
 	buildDefaultCaseLabel,
+	buildModuleImportDeclaration,
 	buildWildcardBound,
 	buildNativeModifier,
 	buildQualifiedSuperConstructor,

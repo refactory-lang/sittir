@@ -5,7 +5,7 @@ import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
 import { REPO_ROOT } from '../../grammars.ts';
 
 const Q11 = [
-	{ lang: 'typescript', names: ['buildClassStaticBlock', 'buildFinallyClause', 'buildAmbientDeclarationGlobal'] },
+	{ lang: 'typescript', names: ['buildClassStaticBlock', 'buildFinallyClause', 'buildGlobalModuleDeclaration'] },
 	{ lang: 'python', names: ['buildSuiteBlock', 'buildSuiteBlockClassDeclaration'] },
 	{ lang: 'rust', names: ['buildConstBlock', 'buildUnsafeBlock', 'buildTryBlock'] }
 ] as const;

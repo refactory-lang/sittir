@@ -86,6 +86,28 @@ const containedTwice = (): BuildInput => {
 	);
 };
 
+const twoForms = (absent: readonly string[]): BuildInput => {
+	const [ALONE, FROM, NOTE, MARK, MODULE] = [1, 2, 3, 4, 5];
+	return inputOf(
+		{
+			builders: { alone: 'config', from: 'config', note: 'nullary', mark: 'nullary', module: 'nullary' },
+			paths: {
+				item: {
+					root: true,
+					arms: [
+						{ ...armOf(ALONE, 'alone', slotOf(ALONE, 'note', NOTE)), when: [{ absent, required: ['note'] }] },
+						{ ...armOf(FROM, 'from', slotOf(FROM, 'note', MARK), slotOf(FROM, 'module', MODULE)), when: [{ absent: [], required: ['note', 'module'] }] }
+					]
+				},
+				note: { root: true, arms: [armOf(NOTE, 'note')] },
+				mark: { root: true, arms: [armOf(MARK, 'mark')] },
+				module: { root: true, arms: [armOf(MODULE, 'module')] }
+			}
+		},
+		{ item: { note: { ...exactOf('note', 'mark'), optional: true }, module: { ...exactOf('module'), optional: true } } }
+	);
+};
+
 const counting = (builder: string, condition: string): string => `
 const build = EMITTERS['src/portable/build.ts'];
 let times = 0;
@@ -134,6 +156,12 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the functions of paths that ho
 			"case 'mark':\n      return unbuilt('item.note', value);"
 		]);
 		expect(diagnostics).toEqual([expect.objectContaining({ code: 'portable-emit-unplaced-arm', path: 'item', slot: 'note', message: expect.stringMatching(/^mark /) })]);
+	}, 150_000);
+
+	it("say nothing of a path that only an arm for other members takes: the one is picked where a member is absent that the other requires", () => {
+		const unplaced = (input: BuildInput) => runThroughPin(emitProbe('src/portable/build.ts', input)).diagnostics.map(({ code, message }) => [code, message.split(' ')[0]]);
+		expect(unplaced(twoForms([]))).toContainEqual(['portable-emit-unplaced-arm', 'mark']);
+		expect(unplaced(twoForms(['module']))).toEqual([]);
 	}, 150_000);
 
 	it('write each case of a wide slot once, though each case stops its function until the arm it names is written', () => {

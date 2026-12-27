@@ -35,10 +35,11 @@ describe.each(['arena', 'object'] as const)('the python hoist reads through its 
 		bare.e[Symbol.dispose]();
 	});
 
-	it('reads a list of wrappers as a list of what they hold', async () => {
-		const { e, item } = await firstStatement('@one\n@two.three\ndef f():\n    pass\n');
+	it('reads each decorator of a decorated definition as the form it takes', async () => {
+		const { e, item } = await firstStatement('@one\n@two.three(4)\n@(five)\ndef f():\n    pass\n');
 		if (!e.is.decoratedDefinition(item)) throw new Error('expected a decorated definition');
-		expect(item.decorators().map((decorator) => String(e.render(decorator)))).toEqual(['one', 'two.three']);
+		expect(item.decorators().map(({ $type }) => $type)).toEqual([python.kinds.DecoratorPlain, python.kinds.DecoratorCall, python.kinds.DecoratorExpression]);
+		expect(item.decorators().map((decorator) => String(e.render(decorator)).trimEnd())).toEqual(['@one', '@two.three(4)', '@(five)']);
 		e[Symbol.dispose]();
 	});
 

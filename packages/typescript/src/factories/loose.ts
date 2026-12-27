@@ -2,7 +2,6 @@
 import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
-import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
 export {
 	coerceToProgram as buildProgram,
@@ -15,6 +14,7 @@ export {
 	coerceToImportClause as buildImportClause,
 	coerceToNamespaceImport as buildNamespaceImport,
 	coerceToNamedImports as buildNamedImports,
+	coerceToImportSpecifier as buildImportSpecifier,
 	coerceToImportAttribute as buildImportAttribute,
 	coerceToExpressionStatement as buildExpressionStatement,
 	coerceToVariableDeclaration as buildVariableDeclaration,
@@ -165,13 +165,20 @@ export {
 	coerceToTupleTypeMembers as buildTupleTypeMembers,
 	coerceToImportClauseGroup as buildImportClauseGroup,
 	coerceToCatchClauseGroup as buildCatchClauseGroup,
+	coerceToGlobalModuleDeclaration as buildGlobalModuleDeclaration,
+	coerceToModuleBlock as buildModuleBlock,
 	coerceToImportAttributeElements as buildImportAttributeElements,
+	coerceToReexportSpecifier as buildReexportSpecifier,
+	coerceToReexportSpecifiers as buildReexportSpecifiers,
+	coerceToReexportClause as buildReexportClause,
 	coerceToImportTypeAttributes as buildImportTypeAttributes,
 	coerceToImportType as buildImportType,
 	coerceToMappedTypeTypeParameter as buildMappedTypeTypeParameter,
 	coerceToMappedTypeReadonlyToken as buildMappedTypeReadonlyToken,
 	coerceToMappedTypeQuestionToken as buildMappedTypeQuestionToken,
 	coerceToMappedType as buildMappedType,
+	coerceToConstructorDeclaration as buildConstructorDeclaration,
+	coerceToConstructorSignature as buildConstructorSignature,
 	coerceToForBinding as buildForBinding,
 	coerceToObjectTypeContent as buildObjectTypeContent,
 	coerceToCommentLine as buildCommentLine,
@@ -196,13 +203,9 @@ export {
 	coerceToClassBodyMemberMethod as buildClassBodyMemberMethod,
 	coerceToClassBodyMemberMethodSig as buildClassBodyMemberMethodSig,
 	coerceToClassBodyMemberDeclaration as buildClassBodyMemberDeclaration,
-	coerceToAmbientDeclarationGlobal as buildAmbientDeclarationGlobal,
 	coerceToImportStatementClause as buildImportStatementClause,
 	coerceToYieldExpressionDelegate as buildYieldExpressionDelegate,
 	coerceToOptionalChainMarker as buildOptionalChainMarker,
-	coerceToImportSpecifierName as buildImportSpecifierName,
-	coerceToImportSpecifierRenamed as buildImportSpecifierRenamed,
-	coerceToExportStatementAssignment as buildExportStatementAssignment,
 	coerceToExportStatementNamespaceExport as buildExportStatementNamespaceExport,
 	coerceToCallExpressionCall as buildCallExpressionCall,
 	coerceToCallExpressionTemplateCall as buildCallExpressionTemplateCall,
@@ -214,13 +217,6 @@ export {
 	coerceToArrowFunctionParameter as buildArrowFunctionParameter,
 	coerceToClassHeritageExtendsClause as buildClassHeritageExtendsClause,
 	coerceToImportClauseDefaultImport as buildImportClauseDefaultImport,
-	coerceToExportStatementDefaultFrom as buildExportStatementDefaultFrom,
-	coerceToExportStatementDefaultDeclaration as buildExportStatementDefaultDeclaration,
-	coerceToExportStatementDefaultFromAll as buildExportStatementDefaultFromAll,
-	coerceToExportStatementDefaultFromNamespace as buildExportStatementDefaultFromNamespace,
-	coerceToExportStatementDefaultFromNamed as buildExportStatementDefaultFromNamed,
-	coerceToExportStatementDefaultDeclarationDefault as buildExportStatementDefaultDeclarationDefault,
-	coerceToExportStatementDefaultDeclarationDefaultValue as buildExportStatementDefaultDeclarationDefaultValue,
 	coerceToVariableDeclaratorPlain as buildVariableDeclaratorPlain,
 	coerceToVariableDeclaratorDefinite as buildVariableDeclaratorDefinite,
 	coerceToMetaPropertyNewTarget as buildMetaPropertyNewTarget,
@@ -249,10 +245,19 @@ export {
 	coerceToPublicFieldDefinitionAccessorDefinite as buildPublicFieldDefinitionAccessorDefinite,
 	coerceToObjectProperties as buildObjectProperties,
 	coerceToObjectPatternProperties as buildObjectPatternProperties,
+	coerceToExportDeclarationNamed as buildExportDeclarationNamed,
+	coerceToExportDeclarationFrom as buildExportDeclarationFrom,
+	coerceToExportDeclarationNamespace as buildExportDeclarationNamespace,
+	coerceToExportDeclarationAll as buildExportDeclarationAll,
+	coerceToExportAssignmentDefault as buildExportAssignmentDefault,
+	coerceToExportAssignmentEquals as buildExportAssignmentEquals,
+	coerceToExportedDeclarationPlain as buildExportedDeclarationPlain,
+	coerceToExportedDeclarationDefault as buildExportedDeclarationDefault,
 	coerceToHtmlComment as buildHtmlComment,
 	coerceToJsxText as buildJsxText,
 	coerceToTemplateChars as buildTemplateChars,
 	coerceToAutomaticSemicolon as buildAutomaticSemicolon,
+	coerceToOutModifier as buildOutModifier,
 	coerceToFunctionSignatureAutomaticSemicolon as buildFunctionSignatureAutomaticSemicolon,
 	coerceToTight as buildTight,
 	coerceToSpace as buildSpace,
@@ -262,7 +267,6 @@ export {
 	coerceToDoubleBlankline as buildDoubleBlankline,
 	coerceToIndent as buildIndent,
 	coerceToDedent as buildDedent,
-	coerceToConstructorDeclaration as buildConstructorDeclaration,
 	coerceToReceiverParameterDeclaration as buildReceiverParameterDeclaration,
 	coerceToFormalParametersElementsReceiver as buildFormalParametersElementsReceiver,
 	coerceToFormalParametersElementsReceiverGroup as buildFormalParametersElementsReceiverGroup,
@@ -295,32 +299,10 @@ export const numberFloatLeadingPoint$seated: Seat<
 	'exponent'
 > = K.numberFloatLeadingPoint$branch(C.coerceToNumberFloatLeadingPoint);
 
-export const objectType$seated: Seat<
-	T.ObjectType.LooseArgs,
-	ReturnType<typeof C.coerceToObjectType>
-> = K.objectType$$default(
-	C.coerceToObjectType,
-	C.coerceToObjectTypeContent,
-	TSKindId.ObjectTypeContent,
-	TSKindId.ObjectType,
-	{}
-);
-
 export const formalParametersElementsReceiver$seated: Seat<
 	T.FormalParametersElementsReceiver.LooseArgs,
 	ReturnType<typeof C.coerceToFormalParametersElementsReceiver>
 > = K.formalParametersElementsReceiver$formalParametersElementsReceiverGroup(
 	C.coerceToFormalParametersElementsReceiver,
 	C.coerceToFormalParametersElementsReceiverGroup
-);
-
-export const interfaceBody$seated: Seat<
-	T.InterfaceBody.LooseArgs,
-	ReturnType<typeof C.coerceToInterfaceBody>
-> = K.interfaceBody$$default(
-	C.coerceToInterfaceBody,
-	C.coerceToObjectTypeContent,
-	TSKindId.ObjectTypeContent,
-	TSKindId.InterfaceBody,
-	{}
 );

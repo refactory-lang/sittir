@@ -2450,6 +2450,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('module_import_declaration', () => {
+		it('factory produces correct type', () => {
+			const node = ir.moduleImportDeclaration({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.ModuleImportDeclaration);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.moduleImportDeclaration({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('wildcard_bound', () => {
 		it('factory produces correct type', () => {
 			const node = ir.wildcardBound({ upperBound: TSKindId.BooleanType as never });

@@ -46,7 +46,9 @@ export const triviaFacts = Object.freeze({
 		[295, ['_elements']],
 		[298, ['_elements']]
 	]),
-	namedUnits: new Set<number>([7, 89, 149, 189, 200, 246, 247, 248, 249, 279]),
+	namedUnits: new Set<number>([
+		7, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 89, 149, 189, 200, 246, 247, 248, 249, 279
+	]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20]))+)$/u,
 		kindIdByText: Object.freeze({ '': 136, ' ': 137, '\t': 138, '\n': 139, '\n\n': 140, '\n\n\n': 141 })
@@ -207,8 +209,24 @@ export const querySlots: QuerySlots = Object.freeze({
 		],
 		['name', 1, undefined, '_name'],
 		[
-			'parameters',
+			'typeParameters',
 			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[159, 0],
+					[251, 0]
+				],
+				items: 2
+			}
+		],
+		[
+			'parameters',
+			3,
 			undefined,
 			'_parameters',
 			undefined,
@@ -222,8 +240,8 @@ export const querySlots: QuerySlots = Object.freeze({
 				items: 2
 			}
 		],
-		['results', 3, undefined, '_results'],
-		['body', 4, undefined, '_body']
+		['results', 4, undefined, '_results'],
+		['body', 5, undefined, '_body']
 	],
 	159: [
 		[
@@ -1078,7 +1096,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'rune_literal_escaped_simple',
 		required: [['_content', 'content']],
 		single: [['_content', 'RuneLiteralEscapedSimple.content']],
-		texts: [['_content', 'RuneLiteralEscapedSimple.content', ['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'", '"']]],
+		texts: [['_content', 'RuneLiteralEscapedSimple.content', ['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'"]]],
 		config: ['content']
 	},
 	145: {
@@ -1216,6 +1234,7 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_receiver', 'MethodDeclaration.receiver'],
 			['_name', 'MethodDeclaration.name'],
+			['_type_parameters', 'MethodDeclaration.typeParameters'],
 			['_parameters', 'MethodDeclaration.parameters'],
 			['_results', 'MethodDeclaration.results'],
 			['_body', 'MethodDeclaration.body']
@@ -1223,10 +1242,12 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_receiver', 'MethodDeclaration.receiver', 'a built ParameterList', [161]],
 			['_name', 'MethodDeclaration.name', 'buildIdentifier(\u2026)', [1]],
+			['_type_parameters', 'MethodDeclaration.typeParameters', 'a built TypeParameterList', [159]],
 			['_parameters', 'MethodDeclaration.parameters', 'a built ParameterList', [161]],
 			['_results', 'MethodDeclaration.results', 'a built ParameterList / ParameterDeclaration', [161, 162]],
 			['_body', 'MethodDeclaration.body', 'a built Block', [186]]
 		],
+		hoisted: [['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParameterList', [159, 160, 251]]],
 		folds: [
 			[
 				'_receiver',
@@ -1253,7 +1274,7 @@ export const structure: StructureTable = Object.freeze({
 				]
 			]
 		],
-		config: ['receiver', 'name', 'parameters', 'results', 'body']
+		config: ['receiver', 'name', 'typeParameters', 'parameters', 'results', 'body']
 	},
 	159: {
 		kind: 'type_parameter_list',

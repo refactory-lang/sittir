@@ -244,6 +244,10 @@
         "named": true
       },
       {
+        "type": "module_import_declaration",
+        "named": true
+      },
+      {
         "type": "record_declaration",
         "named": true
       }
@@ -1074,6 +1078,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           }
         ]
@@ -3483,6 +3491,26 @@
           {
             "type": "open",
             "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "module_import_declaration",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "scoped_identifier",
+            "named": true
           }
         ]
       }

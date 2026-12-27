@@ -312,6 +312,18 @@ describe('applyPath()', () => {
 			expect(applyPath(rule, parsePath('value:'), sym('c'))).toEqual({ type: 'PREC_DYNAMIC', value: 1, content: seq(fld('value', sym('c')), blankChoice(fld('value', sym('c')))) });
 		});
 
+		it.each([
+			['the precedence a replacement states stands in place of the one there', { type: 'PREC', value: 1, content: sym('a') }, { type: 'PREC', value: 0, content: sym('b') }, { type: 'PREC', value: 0, content: sym('b') }],
+			['an associativity too', { type: 'PREC_LEFT', value: 1, content: sym('a') }, { type: 'PREC', value: 2, content: sym('b') }, { type: 'PREC', value: 2, content: sym('b') }],
+			['every precedence nested there gives way', { type: 'PREC', value: 1, content: { type: 'PREC', value: 3, content: sym('a') } }, { type: 'PREC', value: 0, content: sym('b') }, { type: 'PREC', value: 0, content: sym('b') }],
+			['a dynamic one stands beside a static one', { type: 'PREC', value: 1, content: sym('a') }, { type: 'PREC_DYNAMIC', value: 2, content: sym('b') }, { type: 'PREC', value: 1, content: { type: 'PREC_DYNAMIC', value: 2, content: sym('b') } }],
+			['a replacement that states none keeps the one there', { type: 'PREC', value: 1, content: sym('a') }, sym('b'), { type: 'PREC', value: 1, content: sym('b') }]
+		])('%s', (_what, rule: any, patch: any, expected) => {
+			expect(applyPath(rule, parsePath('.'), patch)).toEqual(expected);
+			expect(applyPath(rule, parsePath('.'), () => patch)).toEqual(expected);
+			expect(applyPath(seq(str('x'), rule), parsePath('1'), patch)).toEqual(seq(str('x'), expected));
+		});
+
 		it('does not reach a field of the name under a field of another name or behind a symbol', () => {
 			expect(() => applyPath(seq(fld('outer', fld('value', sym('a')))), parsePath('value:'), sym('c'))).toThrow(/path segment 'value:' names no field of this subtree/);
 			expect(() => applyPath(seq(sym('holder')), parsePath('value:'), sym('c'))).toThrow(/path segment 'value:' names no field of this subtree/);

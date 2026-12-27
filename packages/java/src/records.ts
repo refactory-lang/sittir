@@ -248,6 +248,7 @@ export const records = {
 	VariableInitializersNode: { words: 3, item: { word: 2, run: true } },
 	SwitchExpressionRuleNode: { words: 4, switch_label: { word: 2 }, body: { word: 3 } },
 	SwitchStatementRuleNode: { words: 4, switch_label: { word: 2 }, body: { word: 3 } },
+	ModuleImportDeclarationNode: { words: 3, argument: { word: 2 } },
 	WildcardBoundNode: { words: 4, upper_bound: { word: 2 }, lower_bound: { word: 3 } },
 	QualifiedSuperConstructorNode: { words: 4, object: { word: 2 }, type_arguments: { word: 3 } },
 	FormalParametersElementsNode: { words: 3, item: { word: 2, run: true } },

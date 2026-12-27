@@ -10,6 +10,26 @@ export namespace Type {
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 		}
 	}
+	export namespace Element {
+		export interface Tuple<G extends GrammarMap, K extends Under<'type.element.tuple'> = 'type.element.tuple'> extends SubKindOf<V.Type<G, K>> {
+			readonly $path: K;
+		}
+		export namespace Tuple {
+			export interface Member<G extends GrammarMap, K extends Under<'type.element.tuple.member'> = 'type.element.tuple.member'> extends SubKindOf<V.Type.Element.Tuple<G, K>> {
+				// claimed by t
+				readonly $path: K;
+				readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Element.Spread<G>>;
+				readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+			}
+			export namespace Member {
+				export interface Optional<G extends GrammarMap, K extends Under<'type.element.tuple.member.optional'> = 'type.element.tuple.member.optional'> extends SubKindOf<V.Type.Element.Tuple.Member<G, K>, 'name'> {
+					// claimed by t
+					readonly $path: K;
+					readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
+				}
+			}
+		}
+	}
 	export namespace Expression {
 		export namespace Binary {
 			export namespace Logical {
@@ -24,9 +44,7 @@ export namespace Type {
 			export interface Object<G extends GrammarMap, K extends Under<'type.expression.collection.object'> = 'type.expression.collection.object'> extends SubKindOf<V.Type.Expression<G, K>> {
 				// claimed by t
 				readonly $path: K;
-				readonly closing?: Slot<G, K, 'closing', string>;
-				readonly members?: Slot<G, K, 'members', V.Declaration.Any<G> | V.Statement.Export.Any<G>>[];
-				readonly opening?: Slot<G, K, 'opening', string>;
+				readonly members?: Slot<G, K, 'members', V.Declaration.Any<G>>[];
 			}
 		}
 		export interface Conditional<G extends GrammarMap, K extends Under<'type.expression.conditional'> = 'type.expression.conditional'> extends SubKindOf<V.Type.Expression<G, K>> {
@@ -87,56 +105,6 @@ export namespace Type {
 		}
 	}
 	export type Intersection<G extends GrammarMap> = V.Type.Expression.Binary.Logical.And<G>;
-	export interface Mapped<G extends GrammarMap, K extends Under<'type.mapped'> = 'type.mapped'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly nameType?: Slot<G, K, 'nameType', V.Identifier.Any<G> | V.Type.Any<G>>;
-		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-		readonly typeParameter: Slot<G, K, 'typeParameter', V.Type.Declaration.TypeParameter<G>>;
-	}
-	export namespace Mapped {
-		export interface Mutable<G extends GrammarMap, K extends Under<'type.mapped.mutable'> = 'type.mapped.mutable'> extends SubKindOf<V.Type.Mapped<G, K>> {
-			// claimed by t
-			readonly $path: K;
-		}
-		export namespace Mutable {
-			export interface Optional<G extends GrammarMap, K extends Under<'type.mapped.mutable.optional'> = 'type.mapped.mutable.optional'> extends SubKindOf<V.Type.Mapped.Mutable<G, K>> {
-				// claimed by t
-				readonly $path: K;
-			}
-			export interface Required<G extends GrammarMap, K extends Under<'type.mapped.mutable.required'> = 'type.mapped.mutable.required'> extends SubKindOf<V.Type.Mapped.Mutable<G, K>> {
-				// claimed by t
-				readonly $path: K;
-			}
-		}
-		export interface Readonly<G extends GrammarMap, K extends Under<'type.mapped.readonly'> = 'type.mapped.readonly'> extends SubKindOf<V.Type.Mapped<G, K>> {
-			// claimed by t
-			readonly $path: K;
-		}
-		export namespace Readonly {
-			export interface Optional<G extends GrammarMap, K extends Under<'type.mapped.readonly.optional'> = 'type.mapped.readonly.optional'> extends SubKindOf<V.Type.Mapped.Readonly<G, K>> {
-				// claimed by t
-				readonly $path: K;
-			}
-			export interface Required<G extends GrammarMap, K extends Under<'type.mapped.readonly.required'> = 'type.mapped.readonly.required'> extends SubKindOf<V.Type.Mapped.Readonly<G, K>> {
-				// claimed by t
-				readonly $path: K;
-			}
-		}
-		export interface Optional<G extends GrammarMap, K extends Under<'type.mapped.optional'> = 'type.mapped.optional'> extends SubKindOf<V.Type.Mapped<G, K>> {
-			// claimed by t
-			readonly $path: K;
-		}
-		export interface Required<G extends GrammarMap, K extends Under<'type.mapped.required'> = 'type.mapped.required'> extends SubKindOf<V.Type.Mapped<G, K>> {
-			// claimed by t
-			readonly $path: K;
-		}
-	}
-	export interface Optional<G extends GrammarMap, K extends Under<'type.optional'> = 'type.optional'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-	}
 	export interface Predicate<G extends GrammarMap, K extends Under<'type.predicate'> = 'type.predicate'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;
@@ -145,6 +113,10 @@ export namespace Type {
 		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	export namespace Primitive {
+		export namespace Integral {
+			// claimed by t
+			export type Big<G extends GrammarMap> = Text<G, 'type.primitive.integral.big'>;
+		}
 		// claimed by t
 		export type Object<G extends GrammarMap> = Text<G, 'type.primitive.object'>;
 		// claimed by t

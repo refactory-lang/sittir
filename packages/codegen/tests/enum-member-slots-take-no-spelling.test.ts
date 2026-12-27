@@ -14,6 +14,7 @@ interface ModelNode {
 	readonly kind: string;
 	readonly typeName?: string;
 	readonly modelType: string;
+	readonly shownAs?: unknown;
 	readonly slots?: readonly Slot[];
 }
 
@@ -30,7 +31,7 @@ interface MemberSlot {
 }
 
 function memberSlotsOf(grammar: string): MemberSlot[] {
-	const nodes = nodesOf(grammar);
+	const nodes = nodesOf(grammar).filter((node) => node.shownAs === undefined);
 	const enums = new Set(nodes.filter((node) => node.modelType === 'enum').map((node) => node.kind));
 	return nodes.flatMap((node) =>
 		(node.slots ?? [])
@@ -75,6 +76,6 @@ describe.each(allGrammars())('%s: a slot that holds only enum members', (grammar
 	});
 
 	it('finds the slots the grammar holds', () => {
-		expect(slots.length).toBe({ rust: 1, typescript: 18, java: 1, csharp: 19, scm: 2 }[grammar] ?? 0);
+		expect(slots.length).toBe({ rust: 1, typescript: 19, java: 1, csharp: 19, scm: 2 }[grammar] ?? 0);
 	});
 });

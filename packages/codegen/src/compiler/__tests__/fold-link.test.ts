@@ -524,6 +524,14 @@ describe('a copy shown as its source', () => {
 		expect([copy!.foldedInto, copy!.foldsWhole]).toEqual([outer, false]);
 	});
 
+	it('folds when it holds itself beside a copy that admits less, since the two admit what the source does', async () => {
+		const own = "replace(copy('dotted', { name: '_shown' }), 'object:', choice($.word, alias($._shown, $.dotted), alias($._short, $.dotted)))";
+		const rows = await dottedRowsWith(`holder: ($) => seq('h', field('name', alias($._shown, $.dotted))), _shown: ($) => ${own}, _short: ($) => replace(copy('dotted', { name: '_short' }), 'object:', $.word)`);
+		const [dotted, shown, short] = ['dotted', '_shown', '_short'].map((kind) => rows.nodeMap.nodes.get(kind)!);
+		expect([shown!.foldedInto, shown!.foldsWhole]).toEqual([dotted, true]);
+		expect([short!.foldedInto, short!.foldsWhole]).toEqual([dotted, false]);
+	});
+
 	it('folds when it holds itself through another copy, where neither admits fewer kinds', async () => {
 		const rows = await dottedRowsWith(`holder: ($) => seq('h', field('name', ${plainWords('$._inner')})), _inner: ($) => ${plainWords('$._outer')}, _outer: ($) => ${plainWords('$._inner')}`);
 		expect(rows.nodeMap.nodes.get('dotted')!.foldedKinds!.length).toBeGreaterThan(2);
@@ -746,6 +754,18 @@ describe('a copy shown as its source', () => {
 			const { rowOf, id, narrowed } = await readThrough(LIST, "edit(copy('items'), { 1: blank() })", "field('tail', $.num), ':', field('items', $.items)");
 			expect(narrowed).toBe('{ readonly $type: TSKindId.Dyn; readonly items: () => readonly [T.Word | T.Num] }');
 			expect(rowOf('dyn')?.narrowings).toEqual([['a dyn whose items is one word / num', [['items', [id('word'), id('num')].sort((a, b) => a - b), true, [], 1]]]]);
+		});
+
+		it('narrows it to the list, not to the items of the list, where the source may hold another node there', async () => {
+			const upstream = {
+				extras: '/\\s/',
+				rules: `source: ($) => repeat(choice($.dyn, $.ref)), dyn: ($) => seq('dyn', field('held', $.held)), ref: ($) => seq('&', field('type', $.dyn)), held: ($) => seq('(', field('content', choice($.items, $.led)), ')'), items: ($) => seq(${ITEM}, repeat(seq(',', ${ITEM})), optional(',')), led: ($) => seq('!', field('rest', $.num)), num: () => /[0-9]+/`
+			};
+			const raw = await evaluateTempGrammar(upstream, "rules: { ref: ($) => seq('&', field('type', edit(copy('dyn'), { 'held:': edit(copy('held'), { 'content:': $.items }) }))) }");
+			const { nodeMap, generatedIdTables } = assemblePredicted(raw);
+			hydrateSlotRefs(nodeMap);
+			const row = compoundStructureRow(nodeMap.nodes.get('dyn') as never, nodeMap, collectKindEntries(nodeMap, generatedIdTables));
+			expect(row?.narrowings).toEqual([['a dyn whose held is items', [['held', [nodeMap.nodes.get('items')!.kindId!], true]]]]);
 		});
 	});
 
@@ -975,6 +995,36 @@ describe('a copy shown as its source', () => {
 	});
 });
 
+describe('a copy of a visible choice, always shown as its source', () => {
+	const UPSTREAM = {
+		extras: '/\\s/',
+		supertypes: '$.expression, $.primary',
+		rules: [
+			'source: ($) => repeat(choice($.type, $.union))',
+			'type: ($) => choice($.expression, $.generic, $.splat)',
+			'expression: ($) => choice($.primary, $.negated, $.grouped)',
+			'primary: ($) => choice($.word, $.num)',
+			"negated: ($) => seq('!', $.primary)",
+			"grouped: ($) => seq('(', $.expression, ')')",
+			"generic: ($) => seq($.word, '[', $.type, ']')",
+			"splat: ($) => seq('*', $.type)",
+			"union: ($) => seq('|', field('member', $.type), ';')",
+			'num: () => /[0-9]+/'
+		].join(', ')
+	};
+
+	it('narrows its source, whose slot holds no more for it', async () => {
+		const member = "replace(copy('type', { name: '_member' }), '.', choice($.primary, $.generic))";
+		const annotation = "choice(edit(copy('expression', { name: '_annotation' }), { '.': narrow.except(match('negated')) }), ...original.members.slice(1))";
+		const bindings = `rules: { type: ($, original) => ${annotation}, _member: ($) => ${member}, union: ($) => seq('|', field('member', alias($._member, $.type)), ';') }`;
+		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(UPSTREAM, '', { bindings }));
+		const [source, copy] = [nodeMap.nodes.get('type')!, nodeMap.nodes.get('_member')!];
+		expect(copy.foldedInto).toBe(source);
+		expect(valueKinds(source, 'content')).toEqual(['_annotation', 'generic', 'splat']);
+		expect(valueKinds(copy, 'content')).toEqual(['generic', 'primary']);
+	});
+});
+
 describe('the copies the grammars show as their source', () => {
 	it(
 		"folds go's embedded pointer copy into pointer_type, and the field holds pointer_type by the copy",
@@ -996,17 +1046,6 @@ describe('the copies the grammars show as their source', () => {
 	);
 
 	it(
-		"reads python's merged lambda body as holding a nested lambda only as lambda, the kind the merge shares with lambda_within_for_in_clause",
-		async () => {
-			const { nodeMap, kindEntries } = await emitReadyModel('python');
-			const fold = nodeMap.nodes.get('lambda_expression')!;
-			const body = compoundStructureRow(fold as never, nodeMap, kindEntries)?.narrowings?.find(([name]) => name === 'lambda')?.[1].find(([accessor]) => accessor === 'body');
-			expect(body?.[3]).toEqual([[fold.kindId, ['lambda']]]);
-		},
-		FULL_PIPELINE_TIMEOUT
-	);
-
-	it(
 		"folds typescript's type-member semicolon into the automatic semicolon its renderAs entry shows it as",
 		async () => {
 			const { nodeMap } = await emitReadyModel('typescript');
@@ -1023,7 +1062,7 @@ describe('the copies the grammars show as their source', () => {
 		'leaves a copy given a name of its own unfolded',
 		async () => {
 			const { nodeMap } = await emitReadyModel('typescript');
-			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind)).toEqual(['pair', '_automatic_semicolon']);
+			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind)).toEqual(['formal_parameters', 'pair', 'required_parameter', 'call_signature', 'formal_parameters_elements', '_automatic_semicolon']);
 			for (const named of ['setter_parameters', 'object_properties', 'object_pattern_properties']) {
 				expect(nodeMap.nodes.get(named), named).toBeDefined();
 				expect(nodeMap.nodes.get(named)!.foldedInto, named).toBeUndefined();

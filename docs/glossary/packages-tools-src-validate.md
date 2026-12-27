@@ -265,8 +265,8 @@ so a kind both sources list keeps the parser's order.
 // An alias-source occurrence sits in its alias TARGET's grammar
 // position, so the target's supertype context is an equally valid
 // reparse context — reach it when the source kind has no supertype
-// edges of its own (e.g. python's `lambda_within_for_in_clause`,
-// whose display `lambda` is the name the supertype graph knows).
+// edges of its own, and its display is the name the supertype graph
+// knows.
 ```
 
 The wrapper is chosen by the kind being rendered when it is visible, else by the parse kind the fixture targets —
@@ -650,6 +650,8 @@ One child of a node as the config takes it. A scalar passes through. Given no tr
 ### `packages/tools/src/validate/common.ts::materializeDetached`
 
 A wrapped tree as plain data with no coordinates: `materialize` resolves every accessor, then `detachCoordinates` drops what would tie the data to the tree it was read from. It is the input for a render that must not slice that tree: the probe's trace, read-render-parse's deep mode and the detached-render tests.
+
+A node whose kind has slots is detached also where none of them holds anything, as an empty interface body `{ }`: it is a structure, and renders its template. Its copy keeps the keys of its slots with nothing in them, so the one test of a structure (`holdsSlots`) holds for it too. Only a kind without slots, and a node that states its text, is its text.
 
 Detaching removes the hold on the tree with the coordinates, and a leaf whose slots are projected from its text keeps a text-only coordinate that a render still slices. The result is therefore given the tree of the root it was made from (`holdingTreeOf`), so it renders for as long as it is held.
 
