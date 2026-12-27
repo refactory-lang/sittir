@@ -6,6 +6,7 @@ import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
+import { camel } from '../../../bindings/names.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { storageNodeOf } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
@@ -88,8 +89,8 @@ type PlanOn = (subject: QuerySubject) => QueryPlan<QuerySubject>;
 
 const comparesText = (predicate: PredicateFact): boolean => predicate.operator === 'eq' || predicate.operator === 'match';
 
-export const capturesTestedPresent = (entry: ReadEntry): ReadonlySet<string> =>
-	new Set(guardedOf(entry).claim.predicates.flatMap((predicate) => (predicate.capture !== null && (comparesText(predicate) || predicate.operator === 'kind-eq') ? [predicate.capture] : [])));
+export const slotsTestedPresent = (entry: ReadEntry): ReadonlySet<string> =>
+	new Set(guardedOf(entry).claim.predicates.flatMap((predicate) => (predicate.capture !== null && (comparesText(predicate) || predicate.operator === 'kind-eq') ? [camel(predicate.capture)] : [])));
 
 const readAs = (model: SlotModel, kind: string): readonly string[] => [kind, ...(model.get(kind)?.enumMembers ?? []).map((member) => member.kind)];
 
