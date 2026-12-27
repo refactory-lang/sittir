@@ -1981,7 +1981,7 @@ export const objectType$$default =
 	) =>
 	(...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, ['opening', 'closing'])
+			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, (key) => key === 'opening' || key === 'closing')
 				? args[0]
 				: { members: formArgument(args, held, _c(child)) }
 		);
@@ -2257,7 +2257,7 @@ export const interfaceBody$$default =
 	) =>
 	(...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, ['opening', 'closing'])
+			args.length === 1 && isFormConfig(args[0], 'members', kind, pins, (key) => key === 'opening' || key === 'closing')
 				? args[0]
 				: { members: formArgument(args, held, _c(child)) }
 		);

@@ -13,8 +13,8 @@ const spec = {
 	items: 'items',
 	optional: true,
 	make: (...items: unknown[]) => ({ $type: LIST, items }),
-	forms: [STORED, 71, NODE_BACKED],
-	units: [STORED, 71]
+	forms: (kind: number) => kind === STORED || kind === 71 || kind === NODE_BACKED,
+	units: (kind: number) => kind === STORED || kind === 71
 };
 
 const set = (value: unknown): unknown => value;

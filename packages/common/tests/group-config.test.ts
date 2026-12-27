@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { isGroupConfig } from '../src/utils.ts';
 
 describe('isGroupConfig', () => {
-	const keys = ['operators', 'primaryExpression'];
+	const keys = (key: string): boolean => key === 'operators' || key === 'primaryExpression';
 
 	it('takes a plain object naming only the group keys', () => {
 		expect(isGroupConfig({ operators: '>', primaryExpression: {} }, keys)).toBe(true);
