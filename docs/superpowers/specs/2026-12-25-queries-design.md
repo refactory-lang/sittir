@@ -31,7 +31,7 @@ ids.where(/^get/).some();               // is there a name that begins with get?
 const definitions = moduleRoot.$query(py.kinds.FunctionDefinition);
 definitions.where(f => f.name.match(/^test_/)).map(f => f.name());
 
-fn.$query().parameters.filter(isTyped).find(hasDefault);
+fn.$query().parameters.filter(isTyped).find(hasDefault);   // in python
 ```
 
 - **An accessor returns a value, a view describes a selection.** `fn.parameters()` is the array it always was. `ids` and `xs` read nothing. `find`, `count` and a loop do, each time from the start.
@@ -90,7 +90,7 @@ Rules:
 ids.where('x');                                       // the whole text
 ids.where(/^get/);
 functions.where(f => f.name.match(/^_/).and(f.name.match(/^__/).not()));
-functions.where(f => f.parameters.some(p => p.name.eq('x')));
+functions.where(f => f.parameters.some(p => p.name.eq('x')));   // in python
 classes.where(c => c.members.count().gt(3));
 calls.where(c => c.arguments.at(0).eq('x'));
 ```
@@ -263,6 +263,8 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
 - a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right. For a word the parser adds to repair broken code, Rust reads an empty text in both storages;
 - a word the grammar spells in more than one way, as the prefix of python's `UR'a'`: JavaScript reads the one spelling its accessor returns, `ur`, and Rust the text as it is written, which is right.
+
+In one case both differ from the getter: **a hole in a list,** as in typescript's `[a, , b]`. The getter gives `null` for it, so it is an item, and counts and places should include it. Both evaluators skip it. It concerns `Array.elements` in typescript, `ArrayRankSpecifier.expressions` and `ArrayType.rank` in C#, and `Alternation.terms` in regex.
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 

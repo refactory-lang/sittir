@@ -14,7 +14,7 @@ import { slotSubjects } from './support/slot-subjects.ts';
 const [pythonRows, rustRows, typescriptRows] = [readRowsOf('python', pythonHooks.querySlots), readRowsOf('rust', rustHooks.querySlots), readRowsOf('typescript', typescriptHooks.querySlots)];
 
 // The cases where the native evaluator and the JavaScript one answer a plan
-// differently today. Each test states today's answers, so the change that
+// differently today, and the one where both differ from the slot's getter. Each test states today's answers, so the change that
 // settles a case fails here and moves it to the results all must meet.
 
 type Walked = { $query(): { readonly $descendants: { ofType(kind: number): Iterable<{ readonly $type: number }> } } };
@@ -61,5 +61,15 @@ describe.each(['arena', 'object'] as const)('where the evaluators still differ, 
 		const empty = nodeStorage === 'object';
 		expect(answersOf(typescriptRows, node, { op: 'eq', ...terminator, text: '\n' })).toEqual({ native: !empty, javascript: true });
 		expect(answersOf(typescriptRows, node, { op: 'eq', ...terminator, text: '' })).toEqual({ native: empty, javascript: false });
+	});
+
+	it("a hole in a list is an item of the getter's, and neither evaluator counts it", () => {
+		const node = firstOf(ts.parse('[a, , b]\n'), ts.kinds.Array) as { readonly $type: number; elements(): readonly unknown[] };
+		const elements = slotSubjects(typescriptHooks.querySlots)(ts.kinds.Array, 'elements');
+		expect(node.elements()).toHaveLength(3);
+		expect(node.elements()[1]).toBeNull();
+		expect(answersOf(typescriptRows, node, { op: 'count', min: 3, below: 4, ...elements })).toEqual({ native: false, javascript: false });
+		expect(answersOf(typescriptRows, node, { op: 'count', min: 2, below: 3, ...elements })).toEqual({ native: true, javascript: true });
+		expect(answersOf(typescriptRows, node, { op: 'eq', at: 1, ...elements, text: 'b' })).toEqual({ native: true, javascript: true });
 	});
 });
