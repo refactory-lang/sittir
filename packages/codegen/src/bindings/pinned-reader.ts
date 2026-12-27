@@ -721,7 +721,8 @@ function emptySlotOf(nodes: readonly Visit[], predicates: readonly Predicate.Par
 	const [, name, ...more] = stated[0] ?? [];
 	if (stated.length !== 1 || more.length > 0 || name?.$type !== K.Identifier) refuse(origin, '#set! empty names the one slot of the kind that is always an empty list');
 	const [only, ...others] = nodes.filter((v) => !isGroup(v));
-	const owner = only === undefined || others.length > 0 || nodes.some((v) => captures(v).length > 0) ? null : kindOf(only);
+	const bare = nodes.every((v) => captures(v).length === 0 && v.negated.length === 0 && v.alternation === null && !mayBeAbsent(v) && !quantified(v));
+	const owner = only?.node.$type !== K.NamedNodePlain || others.length > 0 || !bare || predicates.length > 1 ? null : kindOf(only);
 	if (owner === null || owner === WILDCARD) refuse(origin, '#set! empty stands on a pattern of one kind and nothing else, beside the claim of that kind');
 	return { owner, name: leafText(name), line: origin.line };
 }

@@ -627,7 +627,7 @@ describe('the value directive', () => {
 		]);
 		expect(facts.claims).toHaveLength(1);
 		for (const directive of ['#set! empty', '#set! empty a b', '#set! empty "a"']) await expect(readBindings(`((element) (${directive}))`)).rejects.toThrow(/#set! empty names the one slot of the kind that is always an empty list/);
-		for (const pattern of ['(element) @declaration.member.method.signature', '(element name: (_))', '(_)']) await expect(readBindings(`(${pattern} (#set! empty parameters))`)).rejects.toThrow(/#set! empty stands on a pattern of one kind and nothing else/);
+		for (const pattern of ['(element) @declaration.member.method.signature', '(element name: (_))', '(_)', '(element !name)', '(element)?', '(element)+', '[(element) (other)]', '(element) (other)', '(element) (#set! reason "x")']) await expect(readBindings(`(${pattern} (#set! empty parameters))`)).rejects.toThrow(/#set! empty stands on a pattern of one kind and nothing else/);
 		await expect(readBindings('((element) (#set! empty parameters))\n((element) (#set! empty parameters))')).rejects.toThrow(/#set! empty names parameters of element, which line 1 states already/);
 	});
 	it('says that a number is read by its exact value, and states no value then', async () => {

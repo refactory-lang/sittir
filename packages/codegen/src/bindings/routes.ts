@@ -2503,7 +2503,7 @@ export const undeclaredSlotText = ({ kind, slot, line }: { readonly kind: string
 	`the claim on ${kind} at bindings.scm line ${line} reads the slot ${slot}, which the vocabulary does not declare on this path in the features the language composes, so no type shows it. Declare it, compose its feature, or capture it under a name the path has`;
 
 export const unreadSlotText = ({ kind, slot, line }: { readonly kind: string; readonly slot: string; readonly line: number }): string =>
-	`the vocabulary requires the slot ${slot} on this path, and the claim on ${kind} at bindings.scm line ${line} does not read it, so a read of ${kind} lacks what its type promises. Capture it, state it with #set! empty where the kind never holds the list, or declare it optional`;
+	`the vocabulary requires the slot ${slot} on this path, and the claim on ${kind} at bindings.scm line ${line} does not read it from every ${kind}, so a read can lack what its type promises. Capture it, state it with #set! empty where the kind never holds the list, or declare it optional`;
 
 export function unenteredForms(input: GrammarInput, routes: GrammarRoutes): string[] {
 	return input.bindings.claims.flatMap((claim, index) => {

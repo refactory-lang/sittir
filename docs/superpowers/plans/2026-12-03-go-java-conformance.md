@@ -540,7 +540,7 @@ A flattened slot (R1, J15, J38) holds kinds that read raw today: Go's `go_statem
 - typescript's `src/portable/*`: E2's switch read;
 - the renames-plan rows on the branch: `packages/{typescript,python,rust}/**` and their native crates, at those rows' kinds and at the parse-tree fields of their grammar edits.
 
-The follow-up's Task 1 changes no generated file.
+The follow-up's Task 1 changes five generated Java files, all for the annotation element's `parameters`: `packages/java/.sittir/portable-build-table.json`, `packages/java/grammar.bindings.ts`, and `build.ts`, `map.ts` and `project.ts` in `packages/java/src/portable/`. It changes no generated file of another language.
 
 Anything else is stop 5.
 
@@ -556,7 +556,7 @@ Anything else is stop 5.
 
 - [x] **Step 1: Write the failing tests**, on a fixture grammar: a claim or a wrapper that reads a slot the vocabulary lacks, or one of a feature the language doesn't compose, is `portable-slot-undeclared`; a required slot that one of the path's claims neither reads nor states empty is `portable-slot-unread`, unless its feature is left out or it is optional.
 - [x] **Step 2: Implement** both as diagnostics that stop generation.
-- [x] **Step 3: Regenerate.** No slot is undeclared. Each claim is asked by itself for the slots its path requires, and a wrapper's slots don't count: 1,099 required slots over 1,483 claims. Python, rust, typescript and go lack none, and none of their files changes. Java lacked one: an annotation element (`int value() default 1;`) read without `parameters`, on four paths. Its claim now states the list empty (`#set! empty parameters`, the user, 2026-12-26), so the read gives `parameters: []`.
+- [x] **Step 3: Regenerate.** No slot is undeclared. Each claim is asked by itself for the slots its path requires, and a wrapper's slots don't count: 1,099 required slots over 1,483 claims. Python, rust, typescript and go lack none, and none of their files changes. A required single value has to be there on every node of the kind, too: of 765 such slots, none is read from content a node may lack. Java lacked one: an annotation element (`int value() default 1;`) read without `parameters`, on four paths. Its claim now states the list empty (`#set! empty parameters`, the user, 2026-12-26), so the read gives `parameters: []`.
 - [x] **Step 4: The feature guard covers Go and Java**, at 179 and 233 rows as ceilings that only fall. C# has no bindings, so it can't be measured yet.
 
 ### Task 2: Census at the base

@@ -67,8 +67,15 @@ describe("a path's slots against the vocabulary's", () => {
 	it('are refused on the one claim that lacks a required slot, though another kind of the path or a wrapper reads it', async () => {
 		const required = variable({ name: false, value: false, of: false, label: { optional: false } });
 		const unread = { code: 'portable-slot-unread', path: 'declaration.variable', kinds: ['item'], slot: 'label', line: 1 };
-		expect(checked(await emit(required, claims, '(marked) @declaration.variable', '(marked mark: (_) @label)'))).toEqual([unread]);
+		expect(checked(await emit(variable({ name: false, value: false, mark: false, of: { optional: false } }), claims, '(marked) @declaration.variable', '(marked of: (_) @of)'))).toEqual([{ ...unread, slot: 'of' }]);
 		expect(checked(await emit(required, claims, '(marked mark: (_) @label of: (_) @element)'))).toEqual([unread]);
+	});
+
+	it('are refused where a claim reads a required slot from content the kind may lack', async () => {
+		const marked = (label: Partial<VocabularySlot>) =>
+			emit(declaredVocabulary({ 'declaration.variable': { name: false, value: false }, 'declaration.function': { of: { optional: false }, label }, identifier: {} }), claims, '(marked) @declaration.function', '(marked mark: (_) @label of: (_) @of)');
+		expect(checked(await marked({ optional: false }))).toEqual([{ code: 'portable-slot-unread', path: 'declaration.function', kinds: ['marked'], slot: 'label', line: 4 }]);
+		expect(checked(await marked({ optional: true }))).toEqual([]);
 	});
 
 	it('agree where a claim states empty the required list its kind lacks', async () => {
