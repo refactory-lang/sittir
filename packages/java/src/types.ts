@@ -4777,13 +4777,10 @@ export interface ModuleBody {
 		readonly _module_directives: 'moduleDirectives';
 	};
 	readonly __bareNodes__?: {
-		readonly module_directives: _N0;
+		readonly module_directives: never;
 	};
 	readonly __slotHints__?: {
 		readonly moduleDirectives: SlotHint<T.ModuleDirective[], false, true>;
-		readonly $placed: {
-			readonly moduleDirectives: PlacedHint<T.ModuleBody.LooseConfig['moduleDirectives'], never, never>;
-		};
 	};
 	readonly moduleDirectives: () => readonly ModuleDirective[];
 }
@@ -8317,7 +8314,7 @@ export interface SwitchStatementRule {
 	};
 	readonly __bareNodes__?: {
 		readonly switch_label: never;
-		readonly body: _N40;
+		readonly body: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly switchLabel: SlotHint<NonNullable<T.SwitchStatementRule.Config>['switchLabel']>;
@@ -8948,7 +8945,7 @@ export interface CaseLabelPattern {
 		readonly labels: NonEmptyArray<TypePattern | RecordPattern | Pattern>;
 	};
 	readonly __bareNodes__?: {
-		readonly labels: _N41;
+		readonly labels: _N40;
 		readonly guard: _N14;
 	};
 	readonly __placedIds__?: {
@@ -9848,7 +9845,7 @@ export interface UpdateExpressionPostfix {
 		readonly operator: KindEnum<'++' | '--', TSKindId.PlusPlus | TSKindId.DashDash>;
 	};
 	readonly __bareNodes__?: {
-		readonly argument: _N42;
+		readonly argument: _N41;
 	};
 	readonly __refusedWords__?: {
 		readonly argument: _W0;
@@ -9919,7 +9916,7 @@ export interface SwitchStatement {
 	};
 	readonly __bareNodes__?: {
 		readonly value: _N14;
-		readonly body: _N43;
+		readonly body: _N42;
 	};
 	readonly __placedIds__?: {
 		readonly value: _N5;
@@ -9987,8 +9984,8 @@ export interface FormalParametersElementsReceiver {
 		readonly formal_parameters_elements_receiver_group?: NonEmptyArray<FormalParameter | SpreadParameter>;
 	};
 	readonly __bareNodes__?: {
-		readonly receiver: _N44;
-		readonly formal_parameters_elements_receiver_group: _N45;
+		readonly receiver: _N43;
+		readonly formal_parameters_elements_receiver_group: _N44;
 	};
 	readonly __shadowedTexts__?: {
 		readonly receiver: _W1;
@@ -10038,7 +10035,7 @@ export interface FormalParametersElementsReceiverGroup {
 		readonly elements: NonEmptyArray<FormalParameter | SpreadParameter>;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N45;
+		readonly elements: _N44;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<NonNullable<T.FormalParametersElements>>;
@@ -10164,7 +10161,6 @@ type _N1 =
 	| TSKindId.ObjectCreationExpression
 	| TSKindId.UnqualifiedObjectCreationExpression
 	| TSKindId.MethodInvocation
-	| TSKindId.ScopedIdentifier
 	| TSKindId.ObjectCreationExpressionQualified
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix;
@@ -10371,7 +10367,6 @@ type _N19 =
 	| TSKindId.ImportDeclaration
 	| TSKindId.EnumDeclaration
 	| TSKindId.ClassDeclaration
-	| TSKindId.ScopedIdentifier
 	| TSKindId.RecordDeclaration
 	| TSKindId.AnnotationTypeDeclaration
 	| TSKindId.InterfaceDeclaration
@@ -10407,7 +10402,6 @@ type _N23 =
 	| TSKindId.UnqualifiedObjectCreationExpression
 	| TSKindId.MethodInvocation
 	| TSKindId.Block
-	| TSKindId.ScopedIdentifier
 	| TSKindId.ObjectCreationExpressionQualified
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix;
@@ -10513,13 +10507,11 @@ type _N26 =
 	| TSKindId.UpdateExpressionPostfix
 	| TSKindId.UpdateExpressionPrefix;
 type _N27 =
-	| TSKindId.Identifier
 	| TSKindId.RequiresModuleDirective
 	| TSKindId.ExportsModuleDirective
 	| TSKindId.OpensModuleDirective
 	| TSKindId.UsesModuleDirective
-	| TSKindId.ProvidesModuleDirective
-	| TSKindId.ScopedIdentifier;
+	| TSKindId.ProvidesModuleDirective;
 type _N28 =
 	| TSKindId.Identifier
 	| TSKindId.ByteKeyword
@@ -10579,7 +10571,6 @@ type _N32 =
 	| TSKindId.ImportDeclaration
 	| TSKindId.EnumDeclaration
 	| TSKindId.ClassDeclaration
-	| TSKindId.ScopedIdentifier
 	| TSKindId.RecordDeclaration
 	| TSKindId.AnnotationTypeDeclaration
 	| TSKindId.InterfaceDeclaration
@@ -10678,16 +10669,8 @@ type _N38 =
 	| TSKindId.GenericType
 	| TSKindId.ArrayType;
 type _N39 = TSKindId.FormalParameter | TSKindId.ReceiverParameter | TSKindId.SpreadParameter;
-type _N40 =
-	| TSKindId.AssignmentExpression
-	| TSKindId.ObjectCreationExpression
-	| TSKindId.UnqualifiedObjectCreationExpression
-	| TSKindId.MethodInvocation
-	| TSKindId.ObjectCreationExpressionQualified
-	| TSKindId.UpdateExpressionPostfix
-	| TSKindId.UpdateExpressionPrefix;
-type _N41 = TSKindId.TypePattern | TSKindId.RecordPattern;
-type _N42 =
+type _N40 = TSKindId.TypePattern | TSKindId.RecordPattern;
+type _N41 =
 	| TSKindId.CastExpression
 	| TSKindId.AssignmentExpression
 	| TSKindId.BinaryExpression
@@ -10699,8 +10682,8 @@ type _N42 =
 	| TSKindId.SwitchExpression
 	| TSKindId.ObjectCreationExpressionQualified
 	| TSKindId.UpdateExpressionPrefix;
-type _N43 = TSKindId.SwitchBlockStatementGroup | TSKindId.SwitchStatementRule;
-type _N44 =
+type _N42 = TSKindId.SwitchBlockStatementGroup | TSKindId.SwitchStatementRule;
+type _N43 =
 	| TSKindId.Identifier
 	| TSKindId.ByteKeyword
 	| TSKindId.ShortKeyword
@@ -10713,7 +10696,7 @@ type _N44 =
 	| TSKindId.ScopedTypeIdentifier
 	| TSKindId.GenericType
 	| TSKindId.ArrayType;
-type _N45 = TSKindId.FormalParameter | TSKindId.SpreadParameter;
+type _N44 = TSKindId.FormalParameter | TSKindId.SpreadParameter;
 // Leaf node types
 export type True = TSKindId.True;
 
