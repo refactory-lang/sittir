@@ -742,7 +742,7 @@ function flattenShape(
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
-			`		if (config === undefined || isNodeValue(config)) return ${CALL_PO('config')};`,
+			`		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
 			`		let seated = false;`,
@@ -1055,8 +1055,12 @@ function formMethod(name: string, { given, pins, options: preset, optional, besi
 	const key = given.slot.propertyName;
 	const read = `${asciiJson(key)}, kind, pins${beside.length === 0 ? '' : `, ${keyTest(beside)}`}`;
 	const mounted = takesConfig ? mount : `${mount}, loose: boolean`;
-	const taken = (value: string, held: string): string =>
-		`${takesConfig ? '' : 'loose && '}isFormConfig(${value}, ${read}) ? ${merged(value)} : ${record(`${quoteKey(key)}: ${held}`, ...pinned)}`;
+	const asIs = (value: string): string => {
+		const isConfig = `isFormConfig(${value}, ${read})`;
+		if (!takesConfig) return `loose && ${isConfig}`;
+		return given.shape === 'direct' ? `${isConfig} || isNodeOfKind(${value}, kind)` : isConfig;
+	};
+	const taken = (value: string, held: string): string => `${asIs(value)} ? ${merged(value)} : ${record(`${quoteKey(key)}: ${held}`, ...pinned)}`;
 	switch (given.shape) {
 		case 'direct':
 			return [

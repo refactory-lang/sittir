@@ -3,6 +3,7 @@ import type {
 	ConfigOf,
 	LooseValue,
 	ArrayArgs,
+	DirectValue,
 	BareNodesAt,
 	NodeNs,
 	KeywordNs,
@@ -2477,7 +2478,7 @@ export namespace List {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.List['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.List>;
+	export type Loose = LooseFor<TSKindId.List> | DirectValue<LooseConfig['definitions']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.List>;
 	export type BuildArgs = [config: ConfigOf<T.List>];
 	export type LooseArgs = [config: T.List.Loose];
@@ -2503,7 +2504,7 @@ export namespace Grouping {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Grouping['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.Grouping>;
+	export type Loose = LooseFor<TSKindId.Grouping> | DirectValue<LooseConfig['groupingGroups']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Grouping>;
 	export type BuildArgs = [
 		config:
@@ -2578,7 +2579,7 @@ export namespace AnonymousNode {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AnonymousNode['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AnonymousNode>;
+	export type Loose = LooseFor<TSKindId.AnonymousNode> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AnonymousNode>;
 	export type BuildArgs = [config: ConfigOf<T.AnonymousNode>];
 	export type LooseArgs = [config: T.AnonymousNode.Loose];
@@ -2714,7 +2715,7 @@ export namespace GroupingGroup {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.GroupingGroup['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.GroupingGroup>;
+	export type Loose = LooseFor<TSKindId.GroupingGroup> | DirectValue<LooseConfig['groupExpression']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.GroupingGroup>;
 	export type BuildArgs = [config: ConfigOf<T.GroupingGroup>];
 	export type LooseArgs = [config: T.GroupingGroup.Loose];
@@ -2733,7 +2734,7 @@ export namespace NamedNodePlain {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.NamedNodePlain['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.NamedNodePlain>;
+	export type Loose = LooseFor<TSKindId.NamedNodePlain> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.NamedNodePlain>;
 	export type BuildArgs = [config: ConfigOf<T.NamedNodePlain>];
 	export type LooseArgs = [config: T.NamedNodePlain.Loose];
@@ -2773,7 +2774,7 @@ export namespace NamedNodeGroupChildren {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.NamedNodeGroupChildren['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.NamedNodeGroupChildren>;
+	export type Loose = LooseFor<TSKindId.NamedNodeGroupChildren> | DirectValue<LooseConfig['namedNodeExpressions']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.NamedNodeGroupChildren>;
 	export type BuildArgs = [
 		config:
@@ -2830,7 +2831,7 @@ export namespace NamedNodeGroupAnchoredLast {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.NamedNodeGroupAnchoredLast['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.NamedNodeGroupAnchoredLast>;
+	export type Loose = LooseFor<TSKindId.NamedNodeGroupAnchoredLast> | DirectValue<LooseConfig['last']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.NamedNodeGroupAnchoredLast>;
 	export type BuildArgs = [
 		config:

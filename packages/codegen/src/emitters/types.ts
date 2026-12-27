@@ -57,7 +57,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { placedIdsAt } from './place.ts';
-import { arrayFormAt, arrayKindAt, defaultArrayKind, heldContentSlot } from '../compiler/model/from.ts';
+import { arrayFormAt, arrayKindAt, defaultArrayKind, directSlotOf, heldContentSlot } from '../compiler/model/from.ts';
 import { fromBareInput, bareValueSlot, soleSlotFacts } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -391,6 +391,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'LooseValue',
 	'ArrayArgs',
 	'BareArray',
+	'DirectValue',
 	'BareNodesAt',
 	'NodeNs',
 	'KeywordNs',
@@ -1681,6 +1682,7 @@ function namespaceSugarOf(
 	const widenedLooseConfig = widenSlotInputsType(looseConfig, node, nodeMap, kindEntries);
 	const bareShape = kindNumberShape(kind, node);
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
+	const directSlot = directSlotOf(node, nodeMap);
 	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeTypeExpression(bareSlot, nodeMap, kindEntries);
 	members.push(
 		alias(
@@ -1690,7 +1692,8 @@ function namespaceSugarOf(
 				...(widenedLooseConfig === heldConfig ? [] : [widenedLooseConfig]),
 				...(bareInteriorText(kind, node) === undefined ? [] : [predefinedType('string')]),
 				...(bareShape === undefined ? [] : [numberInputTypeOf(bareShape)]),
-				...(bareEnvelope === undefined ? [] : [bareEnvelope])
+				...(bareEnvelope === undefined ? [] : [bareEnvelope]),
+				...(directSlot === undefined ? [] : [genericType('DirectValue', lookupType(typeIdentifier('LooseConfig'), literalType(directSlot.propertyName)))])
 			])
 		)
 	);

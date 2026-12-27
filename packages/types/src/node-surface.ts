@@ -470,6 +470,13 @@ type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
 
 type NodeMarker = HoldsSource | HoldsTree;
 
+/**
+ * What a slot's loose input `V` admits when a builder takes it directly, in place of its config: a text, a number, a
+ * boolean, a node, a kind id or an array. A plain object is always the builder's own config, so the configs `V` admits
+ * stay under the slot's name.
+ */
+export type DirectValue<V> = V extends string | number | bigint | boolean | NodeMarker | readonly unknown[] ? V : never;
+
 type IsOneOf<V, U> = true extends (U extends unknown ? IsExactly<V, U> : never) ? true : false;
 
 type Refusals<V, Declared, Signed extends boolean, Depth extends readonly 0[] = [], Path extends string = ''> = 0 extends 1 & V

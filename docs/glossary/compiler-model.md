@@ -4897,6 +4897,8 @@ Stamps `delimited` on every compound whose render sequence opens and closes with
 
 `excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
+It also stamps `delimiterSlots`, the slots that hold the opening or the closing token of such a kind (rust `string_literal`'s `string_open`), on every compound, whether or not its content can end it early.
+
 ### `packages/codegen/src/compiler/model/delimited.ts::delimitedLeafVerdicts`
 
 One verdict per text leaf of every delimited composite the stamp skips (it opens and closes with a token around free text, and no arm is hazardous or the closer is word-shaped). A composite is judged by its free-text arms only: an arm that holds node content is left to that node, while a referenced compound that is wholly text counts as the composite's own text, so its leaves are judged here as well as at that compound if it is itself delimited. The verdict says why the skipped composite is safe for that leaf, in this order:
@@ -8224,6 +8226,12 @@ The slot a holder fills through a kind whose own builder takes no bare value: th
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByContent`
 
 What the content slot of such a kind (`heldContentSlot`) takes beyond `kindsTakenAlone`: nodes that a kind further in writes something around. It counts only where the kind is all a slot holds, since the node then has nowhere else to go: C#'s `positionalPatternClause(call)` puts the call into a subpattern, whose pattern takes it as a constant in parentheses. A content slot that holds one kind takes what that kind takes in turn: go's `import_spec_list_group` holds only `import_specs`, so the text of a raw string goes through it into a quoted import.
+
+### `packages/codegen/src/compiler/model/from.ts::directSlotOf`
+
+The slot whose value a config-shaped kind's loose builder takes in place of the config: the one slot the grammar requires. A slot of fixed text doesn't count, nor does one the kind's default form pins. A kind that requires more slots has none, also where defaults fill the others, since the config's type asks for them. A slot that holds the token the kind opens or closes with is never it (`delimiterSlots`), and neither is one of a kind that reads its own text, where a text already means the whole literal.
+
+It is no part of `bareSlotOf`: that names what a slot holding the kind takes for it, and this is about a call of the builder alone. The loose emitter and the types emitter both read it, so the builder and its `Loose` type agree.
 
 ### `packages/codegen/src/compiler/model/from.ts::bareContentSlot`
 

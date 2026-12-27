@@ -3,6 +3,7 @@ import type {
 	NumberBeside,
 	ConfigOf,
 	LooseValue,
+	DirectValue,
 	BareNodesAt,
 	NodeNs,
 	KeywordNs,
@@ -2717,7 +2718,7 @@ export namespace CountQuantifier {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CountQuantifier['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.CountQuantifier>;
+	export type Loose = LooseFor<TSKindId.CountQuantifier> | DirectValue<LooseConfig['content']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CountQuantifier>;
 	export type BuildArgs = [config: ConfigOf<T.CountQuantifier>];
 	export type LooseArgs = [config: T.CountQuantifier.Loose];
@@ -2799,7 +2800,9 @@ export namespace UnicodePropertyValueExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UnicodePropertyValueExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.UnicodePropertyValueExpression>;
+	export type Loose =
+		| LooseFor<TSKindId.UnicodePropertyValueExpression>
+		| DirectValue<LooseConfig['unicodePropertyValue']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UnicodePropertyValueExpression>;
 	export type BuildArgs = [config: ConfigOf<T.UnicodePropertyValueExpression>];
 	export type LooseArgs = [config: T.UnicodePropertyValueExpression.Loose];
@@ -2837,7 +2840,7 @@ export namespace TermGroup {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TermGroup['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TermGroup>;
+	export type Loose = LooseFor<TSKindId.TermGroup> | DirectValue<LooseConfig['content']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TermGroup>;
 	export type BuildArgs = [config: ConfigOf<T.TermGroup>];
 	export type LooseArgs = [config: T.TermGroup.Loose];
@@ -2877,7 +2880,7 @@ export namespace CountQuantifierArm {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CountQuantifierArm['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.CountQuantifierArm>;
+	export type Loose = LooseFor<TSKindId.CountQuantifierArm> | DirectValue<LooseConfig['decimalDigits']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CountQuantifierArm>;
 	export type BuildArgs = [config: ConfigOf<T.CountQuantifierArm>];
 	export type LooseArgs = [config: T.CountQuantifierArm.Loose];
@@ -2938,7 +2941,7 @@ export namespace InlineFlagsGroupEnable {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.InlineFlagsGroupEnable['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.InlineFlagsGroupEnable>;
+	export type Loose = LooseFor<TSKindId.InlineFlagsGroupEnable> | DirectValue<LooseConfig['enabled']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.InlineFlagsGroupEnable>;
 	export type BuildArgs = [config: ConfigOf<T.InlineFlagsGroupEnable>];
 	export type LooseArgs = [config: T.InlineFlagsGroupEnable.Loose];
@@ -2978,7 +2981,7 @@ export namespace InlineFlagsGroupDisable {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.InlineFlagsGroupDisable['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.InlineFlagsGroupDisable>;
+	export type Loose = LooseFor<TSKindId.InlineFlagsGroupDisable> | DirectValue<LooseConfig['disabled']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.InlineFlagsGroupDisable>;
 	export type BuildArgs = [config: ConfigOf<T.InlineFlagsGroupDisable>];
 	export type LooseArgs = [config: T.InlineFlagsGroupDisable.Loose];

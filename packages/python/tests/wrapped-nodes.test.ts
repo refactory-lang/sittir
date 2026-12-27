@@ -43,8 +43,7 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		expect(structure(build.caseClause({ pattern: name, body: 'pass' }))).toEqual(structure(build.caseClause({ pattern: dotted, body: 'pass' })));
 		expect(structure(build.importStatement(name))).toEqual(structure(build.importStatement(dotted)));
 		expect(structure(build.caseListPattern(name))).toEqual(structure(build.caseListPattern(dotted)));
-		// @ts-expect-error the builder of a dotted name takes its config
-		void (() => build.dottedName(name));
+		expect(structure(build.dottedName(name))).toEqual(structure(dotted));
 	});
 
 	it('reads a text as its leaf, and puts it where a node of that leaf goes', () => {

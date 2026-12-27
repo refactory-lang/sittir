@@ -1820,7 +1820,8 @@ export const importAttribute$assert =
 export const catchClause$flatten$catchClauseGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;
