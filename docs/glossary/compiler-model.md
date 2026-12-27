@@ -5871,7 +5871,7 @@ A text of a token that can go on into a longer token, with the ids of the tokens
 
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::joiningTexts`
 
-The texts of `symbol`'s token that go on into another token's text when `next` is written right after them, each with the tokens whose pattern reads on past it. The texts tried are the shortest for each character the token's pattern can end in (`shortestEndings`), and the other tokens are the grammar rules with a pattern that some parse state admits beside `symbol`. A token with no pattern, as a scanner's, gives none; its one known text is judged by the punctuation it ends in.
+The texts of `symbol`'s token that go on into another token's text when `next` is written right after them, each with the tokens whose pattern reads on past it. The texts tried are the shortest for each character the token's pattern can end in (`shortestEndings`); the derivation has the parser read each of them, since one can join where another doesn't. The other tokens are the grammar rules with a pattern that some parse state admits beside `symbol`. A token with no pattern, as a scanner's, gives none; its one known text is judged by the punctuation it ends in.
 
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::joinsPunctuation`
 

@@ -720,9 +720,9 @@ pub trait RenderSink {
     /// (`KindFlags::JOINS_NEXT`) calls this after its last write.
     /// `JoinArm::next` can't say it for text that ends in a word character:
     /// the first write takes the arm, and that can be a name inside what
-    /// stands at the place. A sink that puts no space between tokens has
-    /// nothing to keep.
-    fn joins_next(&mut self) {}
+    /// stands at the place. An empty body is right only for a sink that puts
+    /// no space between tokens.
+    fn joins_next(&mut self);
     /// Text that keeps its source adjacency on both sides, an `ERROR`
     /// region's: `text` with the source's runs `before` and `after` it, each
     /// `Some` where the source spells that side in-line (empty where the

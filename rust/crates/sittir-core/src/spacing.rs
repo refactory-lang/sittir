@@ -431,6 +431,8 @@ struct DeferredRun {
 /// own and put back after.
 struct HeldContext {
     last: Option<char>,
+    join_pending: crate::render::JoinArm,
+    joins_next: crate::render::TokenEnds,
     line_breaks: u8,
     indent_pending: bool,
     indent_armed: bool,
@@ -1191,6 +1193,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     fn hold_context(&mut self) -> HeldContext {
         HeldContext {
             last: self.last.take(),
+            join_pending: std::mem::take(&mut self.join_pending),
+            joins_next: std::mem::take(&mut self.joins_next),
             line_breaks: std::mem::take(&mut self.line_breaks),
             indent_pending: std::mem::replace(&mut self.indent_pending, false),
             indent_armed: self.depth.levels(self.sources).arm(false),
@@ -1211,6 +1215,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
 
     fn restore_context(&mut self, held: HeldContext) {
         self.last = held.last;
+        self.join_pending = held.join_pending;
+        self.joins_next = held.joins_next;
         self.line_breaks = held.line_breaks;
         self.indent_pending = held.indent_pending;
         self.depth.levels(self.sources).arm(held.indent_armed);
@@ -2483,6 +2489,26 @@ mod word_matcher_tests {
         };
         assert_eq!(before_a_dot("a1", false), "a1.");
         assert_eq!(before_a_dot("1", true), "1 .");
+    }
+
+    #[test]
+    fn a_trailing_run_written_later_leaves_the_token_before_it_joining_what_follows() {
+        use crate::render::JoinArm;
+        let word = WordMatcher::new(default_ascii_table(), char::is_alphanumeric).with_join_pairs(&[(b'1', b'.'), (b'+', b'+')]);
+        let written = |token: &str, next: &str| {
+            let mut out = Vec::new();
+            let mut w = SpacingWriter::new(&mut out, &word);
+            w.text(token).unwrap();
+            w.joins_next();
+            w.defer_trailing(&mut |w| w.text("/*c*/")).unwrap();
+            w.join_arm(JoinArm::PREVIOUS);
+            w.text(next).unwrap();
+            w.seat_trailing().unwrap();
+            w.finish().unwrap();
+            String::from_utf8(out).unwrap()
+        };
+        assert_eq!(written("1", "."), "1 . /*c*/");
+        assert_eq!(written("+", "+"), "+ + /*c*/");
     }
 
     #[test]

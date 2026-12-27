@@ -64,7 +64,6 @@ interface JoinCheck {
 	readonly symbol: number;
 	readonly previous: string;
 	readonly next: string;
-	readonly texts?: readonly string[];
 	readonly whitespace?: true;
 	verdict: JoinVerdict;
 	reason?: string;
@@ -324,11 +323,11 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 			const state = walk.sourceOfPair(pair);
 			const symbol = walk.symbolOfPair(pair);
 			for (const next of nexts) {
-				const texts = joiningTexts(state, symbol, next);
-				if (texts.length === 0) continue;
-				const check: JoinCheck = { seam: seam.key, state, symbol, previous: texts[0]!, next, texts, verdict: 'unbuildable' };
-				checks.push(check);
-				bySeam.set(check, seam);
+				for (const previous of joiningTexts(state, symbol, next)) {
+					const check: JoinCheck = { seam: seam.key, state, symbol, previous, next, verdict: 'unbuildable' };
+					checks.push(check);
+					bySeam.set(check, seam);
+				}
 			}
 		}
 	}
@@ -374,8 +373,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		return k < 0 || next === undefined || next.startIndex !== at ? undefined : memberBefore(rules, seam, leaves[k]!, next);
 	};
 	const resolved = new Map<string, 'differs' | 'same'>();
-	const checkKey = (seam: string, state: number, symbol: number, next: string): string =>
-		`${seam}|${state}|${symbol}|${next}`;
+	const checkKey = ({ seam, symbol, previous, next }: JoinCheck, state: number): string => `${seam}|${state}|${symbol}|${previous}|${next}`;
 	const attempt = (
 		check: JoinCheck,
 		sighting: ConcreteSighting,
@@ -449,17 +447,17 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		const hits = lexStatesOf(events, before.endIndex, undefined, tables.names[check.symbol]!);
 		hits.add(before.parseState);
 		for (const hit of hits) {
-			const key = checkKey(check.seam, hit, check.symbol, check.next);
+			const key = checkKey(check, hit);
 			if (!resolved.has(key)) resolved.set(key, same ? 'same' : 'differs');
 		}
-		const own = resolved.get(checkKey(check.seam, check.state, check.symbol, check.next));
+		const own = resolved.get(checkKey(check, check.state));
 		if (hits.has(check.state)) check.after = memberBefore(rules, check.seam, before, after);
 		if (hits.has(check.state) || own !== undefined)
 			check.verdict = hits.has(check.state) ? (same ? 'same' : 'differs') : own!;
 		else fail(check, walk.forkStates.has(check.state) ? FORK_REASON : LEXED_ELSEWHERE);
 	};
 	for (const check of checks) {
-		const prior = resolved.get(checkKey(check.seam, check.state, check.symbol, check.next));
+		const prior = resolved.get(checkKey(check, check.state));
 		if (prior !== undefined) {
 			check.verdict = prior;
 			continue;
@@ -531,7 +529,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		...corpus.merged
 	];
 	const { tight, disagreeing } = tightSeamsOf(witnesses);
-	const pairsOf = ({ previous, next, texts = [previous] }: JoinCheck): string[] => texts.map((text) => `${text.at(-1)}${next[0]}`);
+	const pairOf = ({ previous, next }: JoinCheck): string => `${previous.at(-1)}${next[0]}`;
 	const joinChecks: JoinCheck[] = [
 		...checks.filter((check) => check.whitespace !== true),
 		...corpus.merged.flatMap(({ seam, state, symbol, previous, next, verdict, after }): JoinCheck[] =>
@@ -586,7 +584,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		return {
 			joinsNext: endsPerSeam([...joinsNextOf(pairKeys(list)), ...byPlace.flatMap((check) => (check.after === undefined ? [] : [[check.after, check.previous.at(-1)!] as const])), ...firstsOf(byPlace)]),
 			joinsPrevious: new Set(list.map((check) => check.seam)),
-			pairs: new Set(list.flatMap(pairsOf))
+			pairs: new Set(list.map(pairOf))
 		};
 	};
 	const tokensOf = (list: readonly JoinCheck[]): Set<string> => {
@@ -609,18 +607,17 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	const unproven = unprovenArms({ seams: armed, pairs, tokens });
 	const unprovenPrevious = new Set(unproven.previous);
 	const unprovenPairs = new Set(unproven.pairs);
-	const seamPairsOf = (check: JoinCheck): (readonly [string, string])[] => pairsOf(check).map((pair) => [`${check.seam}|${pair}`, pair]);
-	const decided = new Set(joinChecks.filter((check) => check.verdict !== 'unbuildable').flatMap((check) => seamPairsOf(check).map(([key]) => key)));
+	const seamPairOf = (check: JoinCheck): string => `${check.seam}|${pairOf(check)}`;
+	const decided = new Set(joinChecks.filter((check) => check.verdict !== 'unbuildable').map(seamPairOf));
 	const blockedBy = new Map<string, { readonly seam: string; readonly pair: string; readonly states: Set<number>; readonly reasons: Set<string> }>();
 	for (const check of joinChecks) {
 		if (tightSeams.has(check.seam) || check.verdict !== 'unbuildable') continue;
-		for (const [key, pair] of seamPairsOf(check)) {
-			if (decided.has(key) || (!unprovenPrevious.has(check.seam) && !unprovenPairs.has(pair))) continue;
-			let gap = blockedBy.get(key);
-			if (gap === undefined) blockedBy.set(key, (gap = { seam: check.seam, pair, states: new Set(), reasons: new Set() }));
-			gap.states.add(check.state);
-			if (check.reason !== undefined) gap.reasons.add(check.reason);
-		}
+		const [key, pair] = [seamPairOf(check), pairOf(check)];
+		if (decided.has(key) || (!unprovenPrevious.has(check.seam) && !unprovenPairs.has(pair))) continue;
+		let gap = blockedBy.get(key);
+		if (gap === undefined) blockedBy.set(key, (gap = { seam: check.seam, pair, states: new Set(), reasons: new Set() }));
+		gap.states.add(check.state);
+		if (check.reason !== undefined) gap.reasons.add(check.reason);
 	}
 	const blocked = [...blockedBy.values()].map(
 		({ seam, pair, states, reasons }): BlockedJoinCheck => ({
