@@ -26,10 +26,11 @@ import type {
 	AttributeItem,
 	DeclarationList,
 	ExpressionStatement,
-	Identifier
+	Identifier,
+	TypeParameter
 } from '../src/index.ts';
 import type { buildParametersElements } from '../src/factories/raw.ts';
-import type { Admit } from '@sittir/types';
+import type { Admit, DirectValue } from '@sittir/types';
 
 type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 
@@ -112,5 +113,9 @@ describe('rust NamespaceMap access-path convergence', () => {
 		// built node of the kind, never the storage shape.
 		expectTrue<Equals<FunctionItem.Loose, FunctionItem.LooseConfig | Admit<FunctionItem>>>();
 		expectTrue<Equals<FunctionItem.LooseConfig, LooseConfigFor<TSKindId.FunctionItem>>>();
+	});
+
+	it("Loose also holds the one slot's value where the builder takes it directly", () => {
+		expectTrue<Equals<TypeParameter.Loose, TypeParameter.LooseConfig | Admit<TypeParameter> | DirectValue<TypeParameter.LooseConfig['name']>>>();
 	});
 });

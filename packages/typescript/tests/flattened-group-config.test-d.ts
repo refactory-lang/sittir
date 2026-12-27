@@ -16,7 +16,7 @@ const body = engine.build.statementBlock({});
 const parameter = engine.build.identifier('e');
 declare const type: T.TypeAnnotation.Parsed;
 declare const group: T.CatchClauseGroup.Parsed;
-declare const looseGroup: T.CatchClauseGroup.Loose;
+declare const looseGroup: T.CatchClauseGroup.LooseConfig;
 
 export function wholeGroupOrNoneCompiles(): void {
 	engine.build.catchClause({ body });

@@ -223,6 +223,11 @@ function delimitedVerdictOf(
 	return { delimited: { open, close, excluded: excluded.ranges, nodeKinds, varying: open.slot !== undefined || close.slot !== undefined } };
 }
 
+function delimiterSlotsOf(node: AbstractAssembledCompound, facts: DelimitedFacts, nodes: ReadonlyMap<string, AssembledNode>): readonly string[] {
+	const content = contentArmsOf(node, facts, nodes);
+	return content === undefined ? [] : [content.open.slot, content.close.slot].flatMap((slot) => (slot === undefined ? [] : [slot]));
+}
+
 function acceptsAlone(pattern: string | undefined, chars: CharSet): boolean {
 	const dfa = pattern === undefined ? undefined : patternDfa(pattern);
 	if (dfa === undefined || chars.size() > WORD_PROBE_LIMIT) return true;
@@ -304,7 +309,9 @@ export function stampDelimited({ nodes, rules }: ModelTrees, wordMatcher: RegExp
 	const isWordChar = wordCharPredicate(wordMatcher);
 	const derived = delimiterOwners(nodes);
 	for (const node of nodes.values()) {
-		if (node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound) || derived.has(node.kind)) continue;
+		if (node.modelType === 'alias' || !(node instanceof AbstractAssembledCompound)) continue;
+		node.delimiterSlots = delimiterSlotsOf(node, facts, nodes);
+		if (derived.has(node.kind)) continue;
 		const delimited = delimitedVerdictOf(node, facts, nodes, isWordChar)?.delimited;
 		node.delimited = delimited && { ...delimited, excluded: CharSet.of(delimited.excluded).union(lineBreaks).ranges };
 		if (delimited !== undefined) node.delimiterSamples = delimiterSamplesOf(facts.rules[node.kind]!, nodes);

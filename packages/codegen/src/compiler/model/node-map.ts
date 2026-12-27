@@ -2455,6 +2455,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 	readonly variantChildKinds: readonly VariantChild[];
 	fullForm?: FullForm;
 	delimited?: Delimited;
+	delimiterSlots?: readonly string[];
 	delimiterSamples?: ReadonlyMap<string, string>;
 	delimiterFacets?: DelimiterFacets;
 	delimiterPreference?: DelimiterPreference;

@@ -5,14 +5,15 @@ import type { RenderRule } from '@sittir/model/rule';
 import { AbstractAssembledCompound, AssembledSupertype, foldedKindOf, canonicalSeparatedListField, isFixedTextLeaf, isFoldedCopy, isMultiple, nodeOfRef, isRequired, ownedSlotsOf, slotWrittenAt, type NodeBackedRef } from './node-map.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import { isOwnText } from './interior.ts';
+import { bareInteriorText, isOwnText } from './interior.ts';
+import { defaultFormOf, pinnedPropertiesOf } from './refine-forms.ts';
 import { heldSlotOf, onlyNodeKind } from './wrapper-chain.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
 import { constructorHolderOf } from './factories.ts';
-import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentContentKindNames, transparentWrapperContentSlot, classifyKindsForResolver } from './shared.ts';
+import { bareValueSlot, classifyChildFactorySurface, classifyFactoryShape, fromBareInput, isSlotBearingCompound, lexedContentSlot, soleSlotFacts, transparentContentKindNames, transparentWrapperContentSlot, classifyKindsForResolver } from './shared.ts';
 import { classifyFromEmission } from './shared.ts';
-import { AssembledList, AssembledEnvelope, AssembledEnum, isNodeRef, isTerminalValue, storageKindIdByNameOf, storageKindOfRef, storageNodeOf } from './node-map.ts';
+import { AssembledList, AssembledEnvelope, AssembledEnum, holdsFixedText, isNodeRef, isTerminalValue, storageKindIdByNameOf, storageKindOfRef, storageNodeOf } from './node-map.ts';
 import type { NodeOrTerminal } from './node-map.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from './slot-kinds.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
@@ -458,6 +459,16 @@ export function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNont
 		case null:
 			return undefined;
 	}
+}
+
+export function directSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	const storage = storageNodeOf(node);
+	if (!(storage instanceof AbstractAssembledCompound) || storage.configSlots.length < 2 || classifyFactoryShape(node, nodeMap) !== 'config') return undefined;
+	if (lexedContentSlot(node) !== undefined || bareInteriorText(node.kind, node) !== undefined) return undefined;
+	const form = defaultFormOf(node, nodeMap);
+	const pinned = new Set(form === undefined ? [] : pinnedPropertiesOf(form));
+	const [slot, ...others] = storage.configSlots.filter((held) => isRequired(held) && !holdsFixedText(held) && !pinned.has(held.propertyName));
+	return slot === undefined || others.length > 0 || storage.delimiterSlots?.includes(slot.fieldName ?? slot.name) === true ? undefined : slot;
 }
 
 export function bareContentSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {

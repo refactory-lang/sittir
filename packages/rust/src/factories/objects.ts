@@ -8791,7 +8791,7 @@ function buildHigherRankedTraitBound$with(node: Held, setter: string, args: read
 		case 'type':
 			return applySetter(
 				args,
-				(value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait>) =>
+				(value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType | T.FunctionTypeTrait>) =>
 					rebuilt(node, handle, () => buildHigherRankedTraitBound({ ...config, type: value }))
 			);
 	}
@@ -9766,7 +9766,7 @@ export function buildUseList<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -9784,7 +9784,7 @@ export function buildUseList<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -9800,7 +9800,7 @@ export function buildUseList<
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifierInExpression
+				| T.QualifiedIdentifier.Path
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -9820,7 +9820,7 @@ export function buildUseList<
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifierInExpression
+				| T.QualifiedIdentifier.Path
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -10041,9 +10041,7 @@ export function buildUseWildcard<V extends Admit<T.UseWildcardGroup>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildUseWildcard>;
 export function buildUseWildcard<
-	V extends Admit<
-		TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
-	>
+	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 >(
 	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.UseWildcardGroup, 'path'>>
 ): ReturnType<typeof _buildUseWildcard>;
@@ -10963,7 +10961,7 @@ function buildGenericFunction$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.GenericFunction.Config;
 	switch (setter) {
 		case 'function':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifierInExpression | T.FieldExpression>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.Path | T.FieldExpression>) =>
 				rebuilt(node, handle, () => buildGenericFunction({ ...config, function: value }))
 			);
 		case 'typeArguments':
@@ -11093,7 +11091,7 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 	const config = node[INPUT] as T.GenericType.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifierInType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath>) =>
 				rebuilt(node, handle, () => buildGenericType({ ...config, type: value }))
 			);
 		case 'typeArguments':
@@ -11230,7 +11228,7 @@ function buildGenericTypeWithTurbofish$with(node: Held, setter: string, args: re
 	const config = node[INPUT] as T.GenericTypeWithTurbofish.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifierInExpression>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.Path>) =>
 				rebuilt(node, handle, () => buildGenericTypeWithTurbofish({ ...config, type: value }))
 			);
 		case 'typeArguments':
@@ -11316,7 +11314,7 @@ export function buildBoundedType<
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -11334,7 +11332,7 @@ export function buildBoundedType<
 				| T.HigherRankedTraitBound
 				| T.RemovedTraitBound
 				| T.Identifier
-				| T.QualifiedIdentifierInType
+				| T.QualifiedIdentifier.TypePath
 				| T.GenericType
 				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
@@ -12047,7 +12045,7 @@ export function buildAbstractType<
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -12065,7 +12063,7 @@ export function buildAbstractType<
 				| T.HigherRankedTraitBound
 				| T.RemovedTraitBound
 				| T.Identifier
-				| T.QualifiedIdentifierInType
+				| T.QualifiedIdentifier.TypePath
 				| T.GenericType
 				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
@@ -12197,7 +12195,7 @@ export function buildDynamicType<
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -12215,7 +12213,7 @@ export function buildDynamicType<
 				| T.HigherRankedTraitBound
 				| T.RemovedTraitBound
 				| T.Identifier
-				| T.QualifiedIdentifierInType
+				| T.QualifiedIdentifier.TypePath
 				| T.GenericType
 				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
@@ -12384,7 +12382,7 @@ function buildMacroInvocation$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.MacroInvocation.Config;
 	switch (setter) {
 		case 'callee':
-			return applySetter(args, (value: Admit<T.QualifiedIdentifierInExpression | T.Identifier>) =>
+			return applySetter(args, (value: Admit<T.QualifiedIdentifier.Path | T.Identifier>) =>
 				rebuilt(node, handle, () => buildMacroInvocation({ ...config, callee: value }))
 			);
 		case 'arguments':
@@ -13520,7 +13518,7 @@ function buildStructExpression$with(node: Held, setter: string, args: readonly u
 		case 'type':
 			return applySetter(
 				args,
-				(value: Admit<T.Identifier | T.QualifiedIdentifierInStruct | T.GenericTypeWithTurbofish>) =>
+				(value: Admit<T.Identifier | T.QualifiedIdentifier.StructPath | T.GenericTypeWithTurbofish>) =>
 					rebuilt(node, handle, () => buildStructExpression({ ...config, type: value }))
 			);
 		case 'body':
@@ -16037,7 +16035,7 @@ function buildGenericPattern$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.GenericPattern.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifierInExpression>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.Path>) =>
 				rebuilt(node, handle, () => buildGenericPattern({ ...config, type: value }))
 			);
 		case 'typeArguments':
@@ -16499,10 +16497,8 @@ function buildTupleStructPattern$with(node: Held, setter: string, args: readonly
 	const config = node[INPUT] as T.TupleStructPattern.Config;
 	switch (setter) {
 		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.Identifier | T.QualifiedIdentifierInExpression | T.GenericTypeWithTurbofish>) =>
-					rebuilt(node, handle, () => buildTupleStructPattern({ ...config, type: value }))
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.Path | T.GenericTypeWithTurbofish>) =>
+				rebuilt(node, handle, () => buildTupleStructPattern({ ...config, type: value }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -16619,7 +16615,7 @@ function buildStructPattern$with(node: Held, setter: string, args: readonly unkn
 		case 'type':
 			return applySetter(
 				args,
-				(value: Admit<T.Identifier | T.QualifiedIdentifierInStruct | T.GenericTypeWithTurbofish>) =>
+				(value: Admit<T.Identifier | T.QualifiedIdentifier.StructPath | T.GenericTypeWithTurbofish>) =>
 					rebuilt(node, handle, () => buildStructPattern({ ...config, type: value }))
 			);
 		case 'fields':
@@ -18444,7 +18440,7 @@ export function buildUseClauses<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -18460,7 +18456,7 @@ export function buildUseClauses<
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifierInExpression
+				| T.QualifiedIdentifier.Path
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -18476,7 +18472,7 @@ export function buildUseClauses<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -18495,7 +18491,7 @@ export function buildUseClauses<
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.QualifiedIdentifierInExpression
+				| T.QualifiedIdentifier.Path
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -18524,7 +18520,7 @@ export function buildUseClauses(...args: unknown[]) {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -18540,7 +18536,7 @@ function _buildUseClauses(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -18621,7 +18617,7 @@ function buildUseClauses$with(node: Held, setter: string, args: readonly unknown
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -18640,7 +18636,7 @@ function buildUseClauses$with(node: Held, setter: string, args: readonly unknown
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.QualifiedIdentifierInExpression
+							| T.QualifiedIdentifier.Path
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -19763,14 +19759,10 @@ export function objectStructPatternElements$with$delimiter(this: WithMembers, ..
 }
 
 export function buildUseWildcardGroup<
-	V extends Admit<
-		TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
-	>
+	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 >(...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.UseWildcardGroup, 'path'>>): T.UseWildcardGroup.Bound;
 export function buildUseWildcardGroup(
-	value?: Admit<
-		TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
-	>
+	value?: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 ): T.UseWildcardGroup.Bound {
 	const _path = kindIdStorage<NonNullable<T.UseWildcardGroup['_path']>>(value);
 	const handle = currentHandle();
@@ -19806,7 +19798,7 @@ function buildUseWildcardGroup$with(node: Held, setter: string, args: readonly u
 				(
 					value?: Admit<
 						NonNullable<
-							TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
+							TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path
 						>
 					>
 				) => rebuilt(node, handle, () => buildUseWildcardGroup(value))
@@ -19880,7 +19872,7 @@ export function buildDynamicTypeElements<
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -19896,7 +19888,7 @@ export function buildDynamicTypeElements<
 				| T.HigherRankedTraitBound
 				| T.RemovedTraitBound
 				| T.Identifier
-				| T.QualifiedIdentifierInType
+				| T.QualifiedIdentifier.TypePath
 				| T.GenericType
 				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
@@ -19912,7 +19904,7 @@ export function buildDynamicTypeElements(...args: unknown[]): T.DynamicTypeEleme
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -19966,7 +19958,7 @@ function buildDynamicTypeElements$with(node: Held, setter: string, args: readonl
 									| T.HigherRankedTraitBound
 									| T.RemovedTraitBound
 									| T.Identifier
-									| T.QualifiedIdentifierInType
+									| T.QualifiedIdentifier.TypePath
 									| T.GenericType
 									| T.FunctionTypeTrait
 									| T.ParenthesizedTraitBound
@@ -19994,7 +19986,7 @@ export function buildAbstractTypeElements<
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -20010,7 +20002,7 @@ export function buildAbstractTypeElements<
 				| T.HigherRankedTraitBound
 				| T.RemovedTraitBound
 				| T.Identifier
-				| T.QualifiedIdentifierInType
+				| T.QualifiedIdentifier.TypePath
 				| T.GenericType
 				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
@@ -20026,7 +20018,7 @@ export function buildAbstractTypeElements(...args: unknown[]): T.AbstractTypeEle
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -20080,7 +20072,7 @@ function buildAbstractTypeElements$with(node: Held, setter: string, args: readon
 									| T.HigherRankedTraitBound
 									| T.RemovedTraitBound
 									| T.Identifier
-									| T.QualifiedIdentifierInType
+									| T.QualifiedIdentifier.TypePath
 									| T.GenericType
 									| T.FunctionTypeTrait
 									| T.ParenthesizedTraitBound
@@ -20108,7 +20100,7 @@ export function buildBoundedTypeElements<
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -20124,7 +20116,7 @@ export function buildBoundedTypeElements<
 				| T.HigherRankedTraitBound
 				| T.RemovedTraitBound
 				| T.Identifier
-				| T.QualifiedIdentifierInType
+				| T.QualifiedIdentifier.TypePath
 				| T.GenericType
 				| T.FunctionTypeTrait
 				| T.ParenthesizedTraitBound
@@ -20140,7 +20132,7 @@ export function buildBoundedTypeElements(...args: unknown[]): T.BoundedTypeEleme
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -20194,7 +20186,7 @@ function buildBoundedTypeElements$with(node: Held, setter: string, args: readonl
 									| T.HigherRankedTraitBound
 									| T.RemovedTraitBound
 									| T.Identifier
-									| T.QualifiedIdentifierInType
+									| T.QualifiedIdentifier.TypePath
 									| T.GenericType
 									| T.FunctionTypeTrait
 									| T.ParenthesizedTraitBound
@@ -22547,10 +22539,10 @@ export function objectReferenceExpressionBare$with$argument(this: WithMembers, .
 }
 
 export function buildImplItemPositiveClause<
-	V extends Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	V extends Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ImplItemPositiveClause, 'trait'>>): T.ImplItemPositiveClause.Bound;
 export function buildImplItemPositiveClause(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -22581,7 +22573,7 @@ function buildImplItemPositiveClause$with(node: Held, setter: string, args: read
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemPositiveClause(value))
 			);
 	}
@@ -22595,10 +22587,10 @@ export function objectImplItemPositiveClause$with$trait(this: WithMembers, ...ar
 }
 
 export function buildImplItemNegativeClause<
-	V extends Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	V extends Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ImplItemNegativeClause, 'trait'>>): T.ImplItemNegativeClause.Bound;
 export function buildImplItemNegativeClause(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -22629,7 +22621,7 @@ function buildImplItemNegativeClause$with(node: Held, setter: string, args: read
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemNegativeClause(value))
 			);
 	}
@@ -22643,14 +22635,12 @@ export function objectImplItemNegativeClause$with$trait(this: WithMembers, ...ar
 }
 
 export function buildVisibilityModifierPublicScopePath<
-	V extends Admit<
-		TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
-	>
+	V extends Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 >(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.VisibilityModifierPublicScopePath, 'path'>>
 ): T.VisibilityModifierPublicScopePath.Bound;
 export function buildVisibilityModifierPublicScopePath(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression>
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 ): T.VisibilityModifierPublicScopePath.Bound {
 	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPublicScopePath['_path']>>(value);
 	const handle = currentHandle();
@@ -22686,7 +22676,7 @@ function buildVisibilityModifierPublicScopePath$with(node: Held, setter: string,
 				(
 					value: Admit<
 						NonNullable<
-							TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
+							TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path
 						>
 					>
 				) => rebuilt(node, handle, () => buildVisibilityModifierPublicScopePath(value))
@@ -22929,7 +22919,7 @@ function buildFunctionTypeTrait$with(node: Held, setter: string, args: readonly 
 	const config = node[INPUT] as T.FunctionTypeTrait.Config;
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifierInType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath>) =>
 				rebuilt(node, handle, () => buildFunctionTypeTrait({ ...config, trait: value }))
 			);
 		case 'parameters':
@@ -25578,24 +25568,14 @@ export function objectRangePatternBounded$with$end(this: WithMembers, ...args: u
 
 export function buildRangePatternLowerBounded<
 	V extends Admit<
-		| T.LiteralPattern
-		| TSKindId.SelfModule
-		| TSKindId.Super
-		| TSKindId.Crate
-		| T.Identifier
-		| T.QualifiedIdentifierInExpression
+		T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path
 	>
 >(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.RangePatternLowerBounded, 'start'>>
 ): T.RangePatternLowerBounded.Bound;
 export function buildRangePatternLowerBounded(
 	value: Admit<
-		| T.LiteralPattern
-		| TSKindId.SelfModule
-		| TSKindId.Super
-		| TSKindId.Crate
-		| T.Identifier
-		| T.QualifiedIdentifierInExpression
+		T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path
 	>
 ): T.RangePatternLowerBounded.Bound {
 	const _start = kindIdStorage<NonNullable<T.RangePatternLowerBounded['_start']>>(value);
@@ -25637,7 +25617,7 @@ function buildRangePatternLowerBounded$with(node: Held, setter: string, args: re
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.QualifiedIdentifierInExpression
+							| T.QualifiedIdentifier.Path
 						>
 					>
 				) => rebuilt(node, handle, () => buildRangePatternLowerBounded(value))
@@ -27199,10 +27179,10 @@ export function objectMatchBlockArms$with$arms(this: WithMembers, ...args: unkno
 }
 
 export function buildParenthesizedTraitBound<
-	V extends Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
+	V extends Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 >(value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedTraitBound, 'type'>>): T.ParenthesizedTraitBound.Bound;
 export function buildParenthesizedTraitBound(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): T.ParenthesizedTraitBound.Bound {
 	const _type = value;
 	const handle = currentHandle();
@@ -27236,7 +27216,9 @@ function buildParenthesizedTraitBound$with(node: Held, setter: string, args: rea
 			return applySetter(
 				args,
 				(
-					value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
+					value: Admit<
+						T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType | T.FunctionTypeTrait | T.BoundedType
+					>
 				) => rebuilt(node, handle, () => buildParenthesizedTraitBound(place67(value)))
 			);
 	}
@@ -29445,7 +29427,7 @@ function buildMacroType$with(node: Held, setter: string, args: readonly unknown[
 	const config = node[INPUT] as T.MacroType.Config;
 	switch (setter) {
 		case 'callee':
-			return applySetter(args, (value: Admit<T.QualifiedIdentifierInExpression | T.Identifier>) =>
+			return applySetter(args, (value: Admit<T.QualifiedIdentifier.Path | T.Identifier>) =>
 				rebuilt(node, handle, () => buildMacroType({ ...config, callee: value }))
 			);
 		case 'arguments':
@@ -29660,7 +29642,7 @@ function buildMacroPattern$with(node: Held, setter: string, args: readonly unkno
 	const config = node[INPUT] as T.MacroPattern.Config;
 	switch (setter) {
 		case 'callee':
-			return applySetter(args, (value: Admit<T.QualifiedIdentifierInExpression | T.Identifier>) =>
+			return applySetter(args, (value: Admit<T.QualifiedIdentifier.Path | T.Identifier>) =>
 				rebuilt(node, handle, () => buildMacroPattern({ ...config, callee: value }))
 			);
 		case 'arguments':

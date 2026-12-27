@@ -13,15 +13,15 @@ import type { RustMap } from './map.js';
 import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
-	BraceTokenTreeMacroInMatcher,
-	BraceTokenTreeMacroInTranscriber,
-	BracketTokenTreeMacroInMatcher,
-	BracketTokenTreeMacroInTranscriber,
-	ParenTokenTreeMacroInMatcher,
-	ParenTokenTreeMacroInTranscriber,
-	QualifiedIdentifierInExpression,
-	QualifiedIdentifierInStruct,
-	QualifiedIdentifierInType
+	ScopedIdentifier,
+	ScopedTypeIdentifier,
+	ScopedTypeIdentifierInExpressionPosition,
+	TokenTreeBrace,
+	TokenTreeBracket,
+	TokenTreeParen,
+	TokenTreePatternBrace,
+	TokenTreePatternBracket,
+	TokenTreePatternParen
 } from '../types-internal.js';
 import {
 	admittedStructure,
@@ -134729,10 +134729,10 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifierInExpression.name'));
+					return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifier.name'));
 				}
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifierInExpression.name'));
+				return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifier.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134748,7 +134748,7 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 			if (value.$value === 'super') return identifier$129(value);
 			return statesOnly(value, 'super')
 				? 129
-				: identifier$1(admittedStructure(value, refusedWords3, 'QualifiedIdentifierInExpression.name'));
+				: identifier$1(admittedStructure(value, refusedWords3, 'QualifiedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134770,12 +134770,12 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInExpression.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInExpression.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134797,7 +134797,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifierInExpression.qualifier'));
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -134813,8 +134813,8 @@ type identifier_qualified$261_name$Item = _I52;
 const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInStruct.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInStruct.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -134826,7 +134826,7 @@ const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifierInStruct.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134848,12 +134848,12 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInStruct.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInStruct.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134875,7 +134875,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifierInStruct.qualifier'));
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -134891,8 +134891,8 @@ type identifier_qualified$262_name$Item = _I52;
 const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInType.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifierInType.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -134904,7 +134904,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifierInType.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134926,12 +134926,12 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInType.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifierInType.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134953,7 +134953,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifierInType.qualifier'));
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'instantiation':
@@ -175141,7 +175141,7 @@ const identifier_lifetime$237 = (
 };
 const identifier_qualified$260 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260_261$Slots>
-): SupertypeSurface<QualifiedIdentifierInExpression, BoundByKindId> => {
+): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$260_qualifier(input.qualifier),
@@ -175150,7 +175150,7 @@ const identifier_qualified$260 = (
 };
 const identifier_qualified$261 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$260_261$Slots>
-): SupertypeSurface<QualifiedIdentifierInStruct, BoundByKindId> => {
+): SupertypeSurface<ScopedTypeIdentifierInExpressionPosition, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$261_qualifier(input.qualifier),
@@ -175159,7 +175159,7 @@ const identifier_qualified$261 = (
 };
 const identifier_qualified$262 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$262$Slots>
-): SupertypeSurface<QualifiedIdentifierInType, BoundByKindId> => {
+): SupertypeSurface<ScopedTypeIdentifier, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$262_qualifier(input.qualifier),
@@ -175594,37 +175594,37 @@ const macro_repetition_zero_or_one$188 = (
 };
 const macro_token_tree_brace$410 = (
 	input: PathInput<RustMap, 'macro.token_tree.brace', 'brace'>
-): SupertypeSurface<BraceTokenTreeMacroInMatcher, BoundByKindId> => {
+): SupertypeSurface<TokenTreePatternBrace, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$410_tokens));
 };
 const macro_token_tree_brace$413 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$413$Slots>
-): SupertypeSurface<BraceTokenTreeMacroInTranscriber, BoundByKindId> => {
+): SupertypeSurface<TokenTreeBrace, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$413_tokens));
 };
 const macro_token_tree_bracket$409 = (
 	input: PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
-): SupertypeSurface<BracketTokenTreeMacroInMatcher, BoundByKindId> => {
+): SupertypeSurface<TokenTreePatternBracket, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$409_tokens));
 };
 const macro_token_tree_bracket$412 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$412$Slots>
-): SupertypeSurface<BracketTokenTreeMacroInTranscriber, BoundByKindId> => {
+): SupertypeSurface<TokenTreeBracket, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$412_tokens));
 };
 const macro_token_tree_paren$408 = (
 	input: PathInput<RustMap, 'macro.token_tree.paren', 'paren'>
-): SupertypeSurface<ParenTokenTreeMacroInMatcher, BoundByKindId> => {
+): SupertypeSurface<TokenTreePatternParen, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$408_tokens));
 };
 const macro_token_tree_paren$411 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$411$Slots>
-): SupertypeSurface<ParenTokenTreeMacroInTranscriber, BoundByKindId> => {
+): SupertypeSurface<TokenTreeParen, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$411_tokens));
 };
