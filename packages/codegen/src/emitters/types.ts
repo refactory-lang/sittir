@@ -1083,6 +1083,7 @@ function emitFoldNarrowings(lines: TypesLines, internalLines: TypesLines, nodeMa
 		const owner = member.foldedInto!.typeName;
 		const name = member.foldPlace;
 		const full = `${owner}.${name}`;
+		if (name === owner) throw emitShapeFailure({ code: 'fold-name-collision', ownerKind: member.kind, message: `the narrowing '${full}' has the name of its own kind, which it would hide inside that namespace` });
 		if (taken.has(full)) throw emitShapeFailure({ code: 'fold-name-collision', ownerKind: member.kind, message: `the narrowing '${full}' collides with another member of '${owner}'` });
 		taken.add(full);
 		if (generatedTypes.has(member.typeName)) throw new Error(`types: the narrowing of '${member.kind}' under its fold collides with the type '${member.typeName}'.`);

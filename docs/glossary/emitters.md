@@ -12157,7 +12157,7 @@ The fold's kind discriminant and each narrowed accessor's read type. `emitFoldNa
 
 ### `packages/codegen/src/emitters/types.ts::emitFoldNarrowings`
 
-Declares a named narrowing under its kind, together with its bound and parsed surfaces. The portable map can refer to it through an internal alias under the grammar production's name. A name already used in that namespace stops generation.
+Declares a named narrowing under its kind, together with its bound and parsed surfaces. The portable map can refer to it through an internal alias under the grammar production's name. A name already used in that namespace stops generation, and so does the kind's own name, which would hide the kind inside it.
 
 ### `packages/codegen/src/emitters/types.ts::foldPlaceDiagnostics`
 

@@ -39,6 +39,10 @@ describe('the type of a kind that reads narrower than the kind it shows as', () 
 		await expect(emitted(", { scoped_type: 'Bound' }")).rejects.toThrow(/Path.Bound/);
 	});
 
+	it("refuses a narrowing with its kind's own name, which would hide the kind inside its namespace", async () => {
+		await expect(emitted(", { scoped_type: 'Path' }")).rejects.toThrow(/'Path\.Path' has the name of its own kind/);
+	});
+
 	it("leaves the kind's id under the kind's own name", async () => {
 		const { kinds } = await emitted(", { scoped: 'Call', scoped_type: 'TypePath' }");
 		expect(kinds.filter((name) => /^(Path|Scoped)/.test(name))).toEqual((await emitted('')).kinds.filter((name) => /^(Path|Scoped)/.test(name)));
