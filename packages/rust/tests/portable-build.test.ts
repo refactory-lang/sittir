@@ -109,7 +109,8 @@ describe('the portable build through the strict table', () => {
 	it("builds a function type with no trait through the fn form, which its sibling arm presets", () => {
 		expect(render(runtime.build({ $path: 'type.expression.function', parameters: [], returnType: 'u8' }))).toBe('fn() -> u8');
 		expect(render(runtime.build({ $path: 'type.expression.function', $modifiers: ['unsafe'], parameters: [] }))).toBe('unsafe fn()');
-		expect(() => runtime.build({ $path: 'type.expression.function', trait: 'Fn', extern: 'x', parameters: [] })).toThrow('type.expression.function has no slot trait');
+		expect(() => runtime.build({ $path: 'type.expression.function', trait: 'Fn', $modifiers: ['unsafe'], parameters: [] })).toThrow('type.expression.function builds no modifier unsafe');
+		expect(() => runtime.build({ $path: 'type.expression.function.extern', trait: 'Fn', parameters: [] })).toThrow('type.expression.function.extern has no slot trait');
 	});
 
 	it("writes a fn form's `fn` tight to its parameters whatever precedes it, and leaves a trait form's spacing as it was", () => {
@@ -119,10 +120,16 @@ describe('the portable build through the strict table', () => {
 		}
 	});
 
-	it("builds parent visibility as `pub(super)`, and a restricted visibility's path through its path form, a keyword path included", () => {
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.parent' }))).toBe('pub(super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', path: 'super' }))).toBe('pub(in super)');
-		expect(render(runtime.build({ $path: 'modifier.visibility.public.restricted', path: 'a' }))).toBe('pub(in a)');
+	it("builds a restricted level's `super` without `in`, and any other path through the path form", () => {
+		const restricted = { ...fn, $path: 'declaration.function.public.restricted' };
+		expect(render(runtime.build({ ...restricted, path: 'super' }))).toBe('pub(super) fn f() {}');
+		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier', $value: 'super' } }))).toBe('pub(super) fn f() {}');
+		expect(render(runtime.build({ ...restricted, path: 'a' }))).toBe('pub(in a) fn f() {}');
+		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier.qualified', qualifier: 'super', name: 'a' } }))).toBe('pub(in super::a) fn f() {}');
+	});
+
+	it.each(['crate', 'self'])('refuses %s as the path of a restricted level, since it reads as a level of its own', (path) => {
+		expect(() => runtime.build({ ...fn, $path: 'declaration.function.public.restricted', path })).toThrow('the stated path does not read as declaration.function.public.restricted');
 	});
 
 	it("seats an attribute's group as its tokens, and refuses a token tree the slot does not hold", () => {

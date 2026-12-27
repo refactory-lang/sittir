@@ -138,5 +138,6 @@ export function portableSpellingOf(entry: ReadEntry, model: SlotModel, routes: G
 }
 
 export function portableSpelledFactOf(fact: PortableFactRecord, entries: readonly ReadEntry[], model: SlotModel, routes: GrammarRoutes, bodyOf: (kind: string) => Body | undefined): PortableSpelledFact {
-	return { name: fact.name, ...(fact.modifier === undefined ? {} : { modifier: fact.modifier }), slot: fact.slot, spellings: entries.map((entry) => portableSpellingOf(entry, model, routes, bodyOf)) };
+	const spellings = new Map(entries.map((entry) => portableSpellingOf(entry, model, routes, bodyOf)).map((spelling) => [JSON.stringify(spelling), spelling]));
+	return { name: fact.name, ...(fact.modifier === undefined ? {} : { modifier: fact.modifier }), slot: fact.slot, spellings: [...spellings.values()] };
 }

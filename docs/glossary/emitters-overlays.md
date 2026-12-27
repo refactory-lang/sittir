@@ -432,7 +432,7 @@ For each build arm of a path and each of its forms, the slots that take a list a
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapArmsOf`
 
-The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, or as `V.Structure` where the slot reads no bare text (`ExactSet::structured`), a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the slot holds some of the path's arms and not all, and the map states a form for each of them. `held` collects those reads by their text, and `namesOf` gives the same names per path a slot takes, which the build's item types use.
+The type of each thing a slot's exact set holds: a path as `V.Read`, `V.Text` or both, or as `V.Structure` where the slot reads no bare text (`ExactSet::structured`), a text, a scalar, `null` for a hole, an unmapped kind, and the low-level nodes a raw arm keeps. A path is read with a third argument, the kinds of the arms the slot holds, where the map states a form for each of them and the slot holds only some of the path's arms, or an arm of the path is picked by its holder. A builder takes such an arm apart from the path's others, so a slot that holds them all reads them apart too: a java constructor's body holds method calls (`f(x)`) and constructor calls (`<T>this(x)`), and one record of both would not say which of them takes type arguments, nor be the builder's input. `held` collects those reads by their text, and `namesOf` gives the same names per path a slot takes, which the build's item types use.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapArms::held`
 
@@ -440,7 +440,7 @@ Each read type written with arm names, by its text, with the path and the kinds 
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapArms::namesOf`
 
-For each path a slot takes only some arms of, the names of those arms.
+For each path a slot reads by its arms, the names of those arms.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::namedArmsOf`
 
@@ -448,7 +448,7 @@ The arms the map has to state: those the read types in it name, and those the fo
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::GrammarMapOutput::slotArms`
 
-Per path and slot, the arm names of each path the slot holds only some arms of (`MapArms::namesOf`). The build emitter writes them into its item types (`PortableEmitSlot`), so a builder's items and the read at the same place name the same arms.
+Per path and slot, the arm names of each path the slot reads by its arms (`MapArms::namesOf`). The build emitter writes them into its item types (`PortableEmitSlot`), so a builder's items and the read at the same place name the same arms.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::tailsOf`
 

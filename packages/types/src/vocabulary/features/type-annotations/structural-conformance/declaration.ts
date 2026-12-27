@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Declaration {
 	export namespace Member {
@@ -42,7 +42,7 @@ export namespace Declaration {
 				readonly $path: K;
 				readonly indexType?: Slot<G, K, 'indexType', V.Identifier.Any<G> | V.Type.Any<G>>;
 				readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | string>;
-				readonly readonly?: Flag;
+				readonly readonly?: Modifier;
 				readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 			}
 		}

@@ -1,7 +1,6 @@
 export type * from './expression.ts';
-export type * from './literal.ts';
 
-/** String interpolation: string literals that embed expressions. */
+/** String interpolation: an expression stands inside a string. */
 export interface StringInterpolation {
 	readonly 'string-interpolation': true;
 }

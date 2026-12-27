@@ -1661,6 +1661,10 @@ Stores a count slot's input as the whole number its record word holds. Absent (`
 
 The input a build reads once the flags that spell a slot's text are applied, in the one reading every generated build shares. For each flag with a template (python's `privateName`, `__${string}` on the name): where the structure sets it, the slot is spelled from the template's holes, which are dropped, and the spelled text must match the template's `match`; where it does not set it, a slot text that already matches is refused, since it would read back with the flag. It returns a copy and leaves the structure alone.
 
+### `packages/common/src/portable/structures.ts::spelledFrom`
+
+The input of a build whose path spells a slot by a template: the slot's text written from the parts the structure states, which are left out in its place. Python's `declaration.member.method.private_name` states the name `a`, and the method is built with `__a`. A text the template doesn't spell is refused.
+
 ### `packages/common/src/portable/structures.ts::noFormBuildsError`
 
 The refusal of a structure that no form of a path builds, in the one wording every generated build raises: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$modifiers`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The build passes each arm's presence test. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`). A generated arm that builds one of several forms raises it with no presence tests, where no one form holds every slot stated.

@@ -74,7 +74,7 @@ class NamesUnwritten extends Error {
 const sameSlots = (a: NarrowedSlots, b: NarrowedSlots): boolean =>
 	a.size === b.size && [...a].every(([key, slots]) => b.get(key)?.size === slots.size && [...slots].every((slot) => b.get(key)!.has(slot)));
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -528,7 +528,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const [first, second] = [liveSeats(leading), liveSeats(trailing)];
 		const named = ([['trailing', trailing, second], ['leading', leading, first]] as const).filter(([, route, seats]) => namesItems(route, seats));
 		const tested = (named.find(([, , seats]) => tokensOf(seats).length === 0) ?? named[0])?.[0];
-		if (tested === undefined || !takesList(leading) || !takesList(trailing) || !(holdsList(leading) || holdsList(trailing)) || !seatedApart(first, second)) return arm;
+		if (tested === undefined || !takesList(leading) || !takesList(trailing) || !(holdsList(leading) || holdsList(trailing)) || !seatedApart(first, second, () => false)) return arm;
 		const inTested = sitsIn(path, trailing.name, tested === 'trailing' ? second : first, id('item'));
 		const kept = (at: 'leading' | 'trailing'): readonly [string, Expression] => [at, call(dot(items, 'filter'), lambda(at === tested ? inTested : not(inTested), 'item'))];
 		return partedRoutes(arm, leading, trailing, obj([kept('leading'), kept('trailing')]));
@@ -1721,26 +1721,42 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const seatedPaths = (seats: readonly PortableSeat[]): readonly string[] => Object.keys(table.paths).filter((at) => fittingOf(at, seats).length > 0).sort();
 	const seatsNameItems = (seats: readonly PortableSeat[]): boolean =>
 		seats.every((seat) => seat.leaf === undefined && seat.text !== true && seat.texts === undefined && seat.pattern === undefined && seat.count !== true && seat.contents === undefined);
-	const seatedApart = (left: readonly PortableSeat[], right: readonly PortableSeat[]): boolean => {
+	const pickedTexts = (at: string, seats: readonly PortableSeat[]): readonly string[] | undefined => {
+		const tests = fittingOf(at, seats).map(({ arm }) => arm.when.flatMap((test) => ('text' in test ? [test.text] : [])));
+		return tests.length > 0 && tests.every((texts) => texts.length > 0) ? tests.flat() : undefined;
+	};
+	const seatedApart = (left: readonly PortableSeat[], right: readonly PortableSeat[], picked: (at: string) => boolean): boolean => {
 		const kinds = new Set(left.flatMap((seat) => seat.kinds));
 		const paths = new Set(seatedPaths(left));
-		return !right.some((seat) => seat.kinds.some((kind) => kinds.has(kind))) && !seatedPaths(right).some((at) => paths.has(at));
+		return !right.some((seat) => seat.kinds.some((kind) => kinds.has(kind))) && !seatedPaths(right).some((at) => paths.has(at) && !picked(at));
 	};
-	const sitsIn = (path: string, name: string, seats: readonly PortableSeat[], value: Primary): Operand => {
-		const paths = seatedPaths(seats);
+	const sitsIn = (path: string, name: string, seats: readonly PortableSeat[], value: Primary, against: readonly PortableSeat[] = []): Operand => {
+		const shared = new Set(seatedPaths(against));
+		const all = seatedPaths(seats);
+		const byText = all.filter((at) => shared.has(at) && pickedTexts(at, seats) !== undefined);
+		const paths = all.filter((at) => !byText.includes(at));
 		const tails = input.tails?.[path]?.[name] ?? {};
-		const spellings = [...paths, ...paths.flatMap((at) => tails[at] ?? [])];
 		const decided = input.decided[path]?.[name];
+		const spelled = (among: readonly string[]): Argument[] => [
+			...[...among, ...among.flatMap((at) => tails[at] ?? [])].map(str),
+			...(decided !== undefined && among.includes(decided) ? [id('undefined')] : [])
+		];
 		const kinds = [...new Set(seatsOfBuilt(seats).flatMap((seat) => seat.kinds))].sort((a, b) => a - b);
-		const placed = call(id(uses('sitsIn')), value, t.array(...spellings.map(str), ...(decided !== undefined && paths.includes(decided) ? [id('undefined')] : [])), t.array(...kinds.map(num)));
-		const spelled = tokensOf(seats).map(([text]) => binary(value, '===', str(text)));
-		return spelled.length === 0 ? placed : paren(or([...spelled, placed])!);
+		const placed = call(id(uses('sitsIn')), value, t.array(...spelled(paths)), t.array(...kinds.map(num)));
+		const texts = [...new Set(byText.flatMap((at) => pickedTexts(at, seats)!))];
+		const tests = [
+			...tokensOf(seats).map(([text]) => binary(value, '===', str(text))),
+			...(byText.length === 0 ? [] : [paren(and([call(id(uses('sitsIn')), value, t.array(...spelled(byText)), t.array()), call(id(uses('textIsOneOf')), value, t.array(...texts.map(str)))])!)])
+		];
+		return tests.length === 0 ? placed : paren(or([...tests, placed])!);
 	};
 	const singleSeats = (route: PortableSlotRoute): readonly PortableSeat[] => (isListed(route) ? [] : liveSeats(route).filter((seat) => seat.many !== true));
 	const namesItems = (route: PortableSlotRoute, seats: readonly PortableSeat[]): boolean => seatsNameItems(seats) && !Object.values(route.takers ?? {}).some((at) => fittingOf(at, seats).length > 0);
 	const itemsApart = (left: PortableSlotRoute, right: PortableSlotRoute, seatsOf: (route: PortableSlotRoute) => readonly PortableSeat[]): boolean => {
 		const [one, other] = [seatsOf(left), seatsOf(right)];
-		return seatedApart(one, other) && (namesItems(left, one) || namesItems(right, other));
+		const [named, alsoNamed] = [namesItems(left, one), namesItems(right, other)];
+		const picked = (at: string): boolean => named !== alsoNamed && pickedTexts(at, named ? one : other) !== undefined;
+		return seatedApart(one, other, picked) && (named || alsoNamed);
 	};
 	const routesApart = (left: PortableSlotRoute, right: PortableSlotRoute): boolean =>
 		itemsApart(left, right, singleSeats) && (!takesList(left) || !takesList(right) || ((neverEmpty(left) || neverEmpty(right)) && itemsApart(left, right, liveSeats)));
@@ -1749,16 +1765,16 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const lists = others.filter((other) => takesList(route) && takesList(other));
 		const listItem = (item: Primary): Operand => {
 			const seats = liveSeats(route);
-			return namesItems(route, seats) ? sitsIn(path, route.name, seats, item) : and(lists.map((other) => not(sitsIn(path, route.name, liveSeats(other), item))))!;
+			return namesItems(route, seats) ? sitsIn(path, route.name, seats, item, lists.flatMap(liveSeats)) : and(lists.map((other) => not(sitsIn(path, route.name, liveSeats(other), item, seats))))!;
 		};
 		const list = (): Operand => call(id(uses('listed')), value);
 		const heldList = (): Operand =>
 			lists.length === 0 ? list() : and([list(), ...(neverEmpty(route) ? [binary(length(value), '>', num(0))] : []), call(dot(value, 'every'), lambda(listItem(id('item')), 'item'))])!;
 		const elsewhere = others.flatMap((other) => {
 			const seats = singleSeats(other);
-			return seats.length > 0 && namesItems(other, seats) ? [not(sitsIn(path, route.name, seats, value))] : [];
+			return seats.length > 0 && namesItems(other, seats) ? [not(sitsIn(path, route.name, seats, value, singles))] : [];
 		});
-		const single = singles.length === 0 ? [] : namesItems(route, singles) ? [sitsIn(path, route.name, singles, value)] : [paren(and([not(list()), ...elsewhere])!)];
+		const single = singles.length === 0 ? [] : namesItems(route, singles) ? [sitsIn(path, route.name, singles, value, others.flatMap(singleSeats))] : [paren(and([not(list()), ...elsewhere])!)];
 		return or([...(takesList(route) ? [single.length === 0 || lists.length === 0 ? heldList() : paren(heldList())] : []), ...single])!;
 	};
 	const formChoiceOf = (path: string, arm: PortableBuildArm): { readonly undecided?: string; readonly tested: ReadonlyMap<PortableSlotRoute, ReadonlySet<PortableSlotRoute>> } => {
@@ -1879,19 +1895,20 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const ownText = ownTextClaims[path]?.[arm.kind];
 		if (ownText !== undefined && (arm.content === undefined || ownText.fixed === undefined || ownText.pattern === undefined)) return fail(`${path} tests the text of ${ownText.kind} in a form the generated build cannot check`);
 		if (arm.mounted !== undefined && (arm.mounted.call !== 'child' || arm.mounted.outer !== undefined)) return fail(`arm ${arm.kind} mounts into its holder`);
-		const templates = Object.entries(arm.modifiers).flatMap(([flag, step]) => (step.template === undefined ? [] : [[flag, step.template] as const]));
-		if (templates.length > 0) {
-			const literal = (template: PortableTemplate) =>
-				obj([['slot', str(template.slot)], ['pattern', str(template.pattern)], ['holes', t.array(...template.holes.map(str))], ['match', str(template.match)]]);
-			if (preludeNames.has('spelled')) return fail(`arm ${arm.kind} spells flagged slots in a function that spells them already`);
-			prelude.push(constant('spelled', call(id(uses('respelled')), str(path), input(), obj(templates.map(([flag, template]) => [flag, literal(template)])))));
-			preludeNames.add('spelled');
-			const modifiers = Object.fromEntries(Object.entries(arm.modifiers).map(([flag, { template: _, ...step }]) => [flag, step]));
-			return armBody(path, derivedArm(arm, { modifiers }), () => id('spelled') as Built<B['identifier']>);
-		}
-		if (arm.template !== undefined) {
+		if (arm.template !== undefined && !arm.template.holes.includes(arm.template.slot)) {
 			const { slot, match } = arm.template;
 			return armBody(path, derivedArm(arm, { template: undefined, readTexts: { own: [{ slot, pattern: match }, ...(arm.readTexts?.own ?? [])], others: arm.readTexts?.others ?? [] } }), input);
+		}
+		const templates = Object.entries(arm.modifiers).flatMap(([flag, step]) => (step.template === undefined ? [] : [[flag, step.template] as const]));
+		if (templates.length > 0 || arm.template !== undefined) {
+			const literal = (template: PortableTemplate) =>
+				obj([['slot', str(template.slot)], ['pattern', str(template.pattern)], ['holes', t.array(...template.holes.map(str))], ['match', str(template.match)]]);
+			if (preludeNames.has('spelled') || (templates.length > 0 && arm.template !== undefined)) return fail(`arm ${arm.kind} spells slots in a function that spells them already`);
+			const spelling = arm.template === undefined ? call(id(uses('respelled')), str(path), input(), obj(templates.map(([flag, template]) => [flag, literal(template)]))) : call(id(uses('spelledFrom')), str(path), input(), literal(arm.template));
+			prelude.push(constant('spelled', spelling));
+			preludeNames.add('spelled');
+			const modifiers = Object.fromEntries(Object.entries(arm.modifiers).map(([flag, { template: _, ...step }]) => [flag, step]));
+			return armBody(path, derivedArm(arm, { modifiers, template: undefined }), () => id('spelled') as Built<B['identifier']>);
 		}
 		if (arm.readTexts !== undefined) return [...readTextGuards(path, arm, arm.readTexts, input()), ...armBody(path, derivedArm(arm, { readTexts: undefined }), input)];
 		if (arm.scalar !== undefined) return numberBody(path, arm, input);

@@ -13,32 +13,6 @@ export namespace Declaration {
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> {
 			}
 		}
-	}
-	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
-		readonly returnType?: Slot<
-			G,
-			K,
-			'returnType',
-			| V.Identifier.Any<G>
-			| V.Literal.Any<G>
-			| V.Type.AnyWithExpression<G>
-		>;
-	}
-	export namespace Function {
-		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
-		}
-	}
-	export namespace Member {
-		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
-			readonly returnType?: Slot<
-				G,
-				K,
-				'returnType',
-				| V.Identifier.Any<G>
-				| V.Literal.Any<G>
-				| V.Type.AnyWithExpression<G>
-			>;
-		}
 		export namespace Method {
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
 			}
@@ -47,18 +21,6 @@ export namespace Declaration {
 				}
 			}
 		}
-	}
-	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
-		readonly type?: Slot<
-			G,
-			K,
-			'type',
-			| V.Identifier.Any<G>
-			| V.Literal.Any<G>
-			| V.Type.AnyWithExpression<G>
-		>;
-	}
-	export namespace Member {
 		export interface Property<G extends GrammarMap, K extends Under<'declaration.member.property'> = 'declaration.member.property'> {
 		}
 		export namespace Accessor {
@@ -73,6 +35,20 @@ export namespace Declaration {
 				}
 			}
 		}
+	}
+	export namespace Function {
+		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
+		}
+	}
+	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
+		readonly type?: Slot<
+			G,
+			K,
+			'type',
+			| V.Identifier.Any<G>
+			| V.Literal.Any<G>
+			| V.Type.AnyWithExpression<G>
+		>;
 	}
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
 		readonly type?: Slot<

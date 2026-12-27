@@ -382,7 +382,7 @@ describe.each(Object.entries(engines))('a modifier beside a flag the read sets i
 		const runtime = await portableOn(engine);
 		const descendants = engine.parse('class C { native void f(); }').$query().$descendants;
 		const [method] = [...descendants.ofType(kinds.MethodDeclaration as never)];
-		expect(runtime.read(method as never)).toMatchObject({ $path: 'declaration.member.method.signature', extern: 'native', name: 'f' });
+		expect(runtime.read(method as never)).toMatchObject({ $path: 'declaration.member.method.signature.extern', name: 'f' });
 		expect([...descendants.ofType(engine.kinds.portable.declaration.member.method.signature)]).toHaveLength(1);
 	});
 });

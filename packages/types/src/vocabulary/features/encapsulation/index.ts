@@ -1,3 +1,4 @@
+export type * from './access-level.ts';
 export type * from './declaration.ts';
 export type * from './expression.ts';
 

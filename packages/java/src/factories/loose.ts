@@ -142,7 +142,6 @@ export {
 	coerceToDefaultCaseLabel as buildDefaultCaseLabel,
 	coerceToModuleImportDeclaration as buildModuleImportDeclaration,
 	coerceToWildcardBound as buildWildcardBound,
-	coerceToNativeModifier as buildNativeModifier,
 	coerceToQualifiedSuperConstructor as buildQualifiedSuperConstructor,
 	coerceToFormalParametersElements as buildFormalParametersElements,
 	coerceToDimension as buildDimension,
