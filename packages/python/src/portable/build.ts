@@ -92562,13 +92562,7 @@ const declaration_parameter = (
 };
 function declaration_type_class<const I>(
 	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>>
-): WrappedBuild<
-	I,
-	'decorators',
-	never,
-	WrappedBuild<I, 'decorators', never, ReturnType<typeof b.classDefinition>, ReturnType<typeof b.decoratedDefinition>>,
-	ReturnType<typeof b.decoratedDefinitionClassDeclaration>
->;
+): WrappedBuild<I, 'decorators', never, ReturnType<typeof b.classDefinition>, ReturnType<typeof b.decoratedDefinition>>;
 function declaration_type_class(
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 ) {

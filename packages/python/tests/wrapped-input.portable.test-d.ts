@@ -67,3 +67,9 @@ export type ReturnedMethods = [
 build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorator: ['d'] });
 // @ts-expect-error a slot refuses what it does not hold, beside a decorator too
 build.declaration.function({ name: 'f', parameters: [], statements: [{ $path: 'clause.catch' }], decorators: ['d'] });
+
+const decoratedClass = build.declaration.type.class({ name: 'A', members: [], decorators: ['d'] });
+export type ReturnedClass = Expect<Equal<typeof decoratedClass, T.DecoratedDefinition.Bound>>;
+export const classInFile: Statement = decoratedClass;
+// @ts-expect-error a decorated class built by itself is the definition a file holds, which a class refuses at run time too
+export const classInClass: Member = decoratedClass;
