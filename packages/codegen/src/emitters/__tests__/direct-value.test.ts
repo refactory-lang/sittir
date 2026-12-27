@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { looseModule, type LooseModule } from '../../__tests__/helpers/loose-module.ts';
@@ -63,6 +64,29 @@ describe.each(GRAMMARS)('%s: a builder given one slot\'s value', (grammar) => {
 		for (const { coercer, member } of directBuildersOf(model)) {
 			const own = module.node(member);
 			expect(module.loose[coercer]!(own), coercer).toBe(own);
+		}
+	}, 120_000);
+});
+
+describe.each(GRAMMARS)("%s: a builder of the engine given one slot's value", (grammar) => {
+	it.each(['object', 'arena'] as const)('builds what its config with that slot builds, and gives back a node of its own kind (%s storage)', async (nodeStorage) => {
+		const { model } = await loaded(grammar);
+		const language = ((await import(`../../../../${grammar}/src/index.ts`)) as { default: Parameters<typeof createEngine>[0] }).default;
+		using engine = await createEngine(language, { nodeStorage });
+		const build = engine.build as unknown as Readonly<Record<string, ((input: unknown) => Readonly<Record<string, () => unknown>>) | undefined>>;
+		const rendered = (call: () => unknown): unknown => outcomeOf(() => String(engine.render(call() as never)));
+		for (const { member, key } of directBuildersOf(model)) {
+			const name = member[0]!.toLowerCase() + member.slice(1);
+			const builder = build[name];
+			if (typeof builder !== 'function') continue;
+			for (const value of ['work', '1', ['work'], 1]) {
+				expect(rendered(() => builder(value)), `${name}(${JSON.stringify(value)})`).toEqual(rendered(() => builder({ [key]: value })));
+				const built = outcomeOf(() => builder({ [key]: value })) as { readonly built?: ReturnType<typeof builder> };
+				if (built.built === undefined || 'refused' in (rendered(() => built.built) as object)) continue;
+				expect(builder(built.built), `${name} of its own node`).toBe(built.built);
+				const held = built.built[key]!();
+				expect(rendered(() => builder(held)), `${name} of a node`).toEqual(rendered(() => builder({ [key]: held })));
+			}
 		}
 	}, 120_000);
 });
