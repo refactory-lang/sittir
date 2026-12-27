@@ -31,11 +31,6 @@
 				"statement.import.from.names, a list of two": [
 					"statement.import.from.names has no route that seats the text \"*\""
 				]
-			},
-			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": {
-				"declaration.type.class, a read": [
-					"declaration.type.class has no slot decorators"
-				]
 			}
 		},
 		"onlyBuild": {
@@ -528,11 +523,6 @@
 				],
 				"type.predicate.type, left out": [
 					"type.predicate.type is required"
-				]
-			},
-			"the read holds the attributes or decorators its wrapper writes, and the path's own function builds no wrapper": {
-				"declaration.member.method, a read": [
-					"declaration.member.method has no slot attributes"
 				]
 			},
 			"what one slot holds decides what another takes": {

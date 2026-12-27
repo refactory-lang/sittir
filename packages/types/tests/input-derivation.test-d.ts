@@ -153,6 +153,7 @@ interface Parted extends V.GrammarMap {
 	readonly inputs: { readonly identifier: string };
 	readonly nodes: { readonly 'statement.block': BlockNode; readonly 'statement.return': ReturnNode };
 	readonly narrowings: { readonly 'statement.block': { readonly statements: { readonly 'statement.block': never } } };
+	readonly wrappers: {};
 }
 
 type PartedBlock = V.InputOf<V.Statement.Block<Parted>, Parted>;
