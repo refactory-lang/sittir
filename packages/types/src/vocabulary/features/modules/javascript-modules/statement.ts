@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Statement {
 	export interface Import<G extends GrammarMap, K extends Under<'statement.import'> = 'statement.import'> {
@@ -20,7 +20,7 @@ export namespace Statement {
 			// claimed by t
 			readonly $path: K;
 			readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
-			readonly equals?: Flag;
+			readonly equals?: Modifier;
 			readonly value: Slot<G, K, 'value', V.Expression.Any<G>>;
 		}
 		export interface Default<G extends GrammarMap, K extends Under<'statement.export.default'> = 'statement.export.default'> extends SubKindOf<V.Statement.Export<G, K>> {

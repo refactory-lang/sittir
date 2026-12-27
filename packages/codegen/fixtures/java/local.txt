@@ -1529,3 +1529,69 @@ module m {
         (scoped_identifier
           (identifier)
           (identifier))))))
+
+================================================================================
+Native methods, at every access level
+================================================================================
+
+class A {
+  native void a();
+  public native int b(int x);
+  protected native void c();
+  private native void d();
+  static native void e();
+  public static native void f();
+  protected static native void g();
+  private static native void h();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (integral_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (formal_parameter
+              (integral_type)
+              (identifier)))))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters)))))

@@ -14,7 +14,7 @@ import type {
 	OrTypeExpression
 } from '@sittir/typescript';
 import { isNode, parsedTypescript, type Kinds, type Span, type Statement, type TypescriptSource } from './pinned-typescript.ts';
-import { ANY_WITH, type Declared, type FeatureIndex, FLAG, FLAGGED, GATED, type DeclaredSlot, type SlotArity, REFINED_BY, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
+import { ANY_WITH, type Declared, EXCLUDE, type FeatureIndex, MODIFIED, MODIFIER, GATED, type DeclaredSlot, type SlotArity, PATH_FACTS, SLOT, SUB_KIND_OF, TEXT } from './vocabulary.ts';
 
 interface Source extends Omit<TypescriptSource, 'spelled'> {
 	readonly text: (item: object | number) => string;
@@ -130,7 +130,7 @@ function flagNames(type: AliasType | undefined, source: Source): string[] {
 	const { K } = source;
 	if (isNode(type) && type.$type === K.OrTypeExpression) return type.types().flatMap((member) => flagNames(member, source));
 	const name = stringIndex(type, source);
-	if (name === undefined) throw new Error(`vocabulary: ${FLAGGED} names its modifiers as a union of string literals`);
+	if (name === undefined) throw new Error(`vocabulary: ${MODIFIED} names its modifiers as a union of string literals`);
 	return [name];
 }
 
@@ -147,15 +147,19 @@ function declareText(declaration: TypeAliasDeclaration.Parsed, scope: readonly s
 	const { K, text } = source;
 	const value = declaration.value();
 	if (text(declaration.name()).startsWith(ANY_WITH)) {
-		out.push({ qname: [...scope, text(declaration.name())].join('.'), path: undefined, parent: undefined, refines: undefined, heritage: [], restated: [], slots: [], shared: true });
+		out.push({ qname: [...scope, text(declaration.name())].join('.'), path: undefined, parent: undefined, heritage: [], restated: [], slots: [], shared: true });
+		return;
+	}
+	if (scope.length === 0 && text(declaration.name()) === PATH_FACTS) {
+		out.push({ qname: PATH_FACTS, path: undefined, parent: undefined, heritage: [], restated: [], slots: [], facts: isNode(value) ? stringsWithin(value, source) : [] });
 		return;
 	}
 	const target = aliasTarget(value, source);
 	if (target !== undefined) {
-		out.push({ qname: [...scope, text(declaration.name())].join('.'), path: undefined, parent: undefined, refines: undefined, heritage: [], restated: [], slots: [], target });
+		out.push({ qname: [...scope, text(declaration.name())].join('.'), path: undefined, parent: undefined, heritage: [], restated: [], slots: [], target });
 		return;
 	}
-	const flagged = isNode(value) && value.$type === K.GenericType && text(value.type()) === FLAGGED ? value : undefined;
+	const flagged = isNode(value) && value.$type === K.GenericType && text(value.type()) === MODIFIED ? value : undefined;
 	const [looked, named] = flagged === undefined ? [value, undefined] : flagged.typeArguments();
 	const path = textsPath(looked, source);
 	if (path === undefined) return;
@@ -164,10 +168,9 @@ function declareText(declaration: TypeAliasDeclaration.Parsed, scope: readonly s
 		qname: [...scope, text(declaration.name())].join('.'),
 		path,
 		parent: scope.length === 0 ? undefined : scope.join('.'),
-		refines: undefined,
 		heritage: [],
 		restated: [],
-		slots: flags.map((name) => ({ name, optional: true, type: FLAG, modifier: true, references: [], literals: [] })),
+		slots: flags.map((name) => ({ name, optional: true, type: MODIFIER, modifier: true, references: [], literals: [] })),
 		text: true
 	});
 }
@@ -190,7 +193,8 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 			optional: member.optional(),
 			type: annotation === undefined ? 'any' : text(annotation),
 			...arityOf(annotation, source),
-			modifier: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === FLAG,
+			modifier: isNode(annotation) && annotation.$type === K.Identifier && text(annotation) === MODIFIER,
+			...(isNode(annotation) && annotation.$type === K.GenericType && text(annotation.type()) === MODIFIER ? { fact: true as const } : {}),
 			references: typed === undefined ? [] : references(typed, source),
 			...(typed !== undefined && slotted(typed, source) ? { slotted: true as const } : {}),
 			...(typed !== undefined && slotAdmitsNull(typed, source) ? { admitsNull: true as const } : {}),
@@ -200,15 +204,14 @@ function declare(declaration: InterfaceDeclaration.Parsed, scope: readonly strin
 	}
 	const heritage = declaration.extendsTypeClause();
 	const parent = heritage === undefined ? undefined : vocabularyReference(heritage, source);
-	const refines = heritage === undefined ? undefined : refinedValue(heritage, source);
 	out.push({
 		qname: [...scope, text(declaration.name())].join('.'),
 		path,
 		parent,
-		refines,
 		heritage: heritageNames(heritage, source),
 		restated: restatedKeys(heritage, source),
-		slots
+		slots,
+		...(path === undefined ? boundPaths(declaration, source) : {})
 	});
 }
 
@@ -223,6 +226,21 @@ function kindPath(declaration: InterfaceDeclaration.Parsed, annotation: Annotati
 	const path = stringIndex(declared?.default(), source);
 	if (path === undefined) throw new Error(`vocabulary: ${name} declares $path as ${parameter}, which is no type parameter whose default is its path`);
 	return path;
+}
+
+const stringsWithin = (node: Parameters<Source['engine']['query']>[0], source: Source): string[] =>
+	[...source.engine.query(node).$descendants.ofType(source.K.LiteralType)].flatMap((literal) => stringLiterals(literal, source) ?? []);
+
+function boundPaths(declaration: InterfaceDeclaration.Parsed, source: Source): { readonly within: readonly string[]; readonly without: readonly string[] } {
+	const { K, text, engine } = source;
+	const constraints = (declaration.typeParameters() ?? []).flatMap((parameter) => parameter.constraint() ?? []).filter(isNode);
+	const without = constraints.flatMap((constraint) =>
+		[...engine.query(constraint).$descendants.ofType(K.GenericType)].flatMap((generic) => {
+			const [, excluded] = text(generic.type()) === EXCLUDE ? generic.typeArguments() : [];
+			return isNode(excluded) ? stringsWithin(excluded, source) : [];
+		})
+	);
+	return { within: constraints.flatMap((constraint) => stringsWithin(constraint, source)).filter((path) => !without.includes(path)), without };
 }
 
 function propertyName(member: PropertySignature.Parsed, source: Source): string {
@@ -287,17 +305,6 @@ function stringLiterals(type: AliasType, source: Source): string[] | undefined {
 type Heritage = NonNullable<ReturnType<InterfaceDeclaration.Parsed['extendsTypeClause']>>;
 
 type HeritageType = Heritage[number];
-
-function refinedValue(heritage: Heritage, source: Source): string | undefined {
-	const { K, text } = source;
-	for (const type of heritage) {
-		if (!isNode(type) || type.$type !== K.GenericType || text(type.type()) !== REFINED_BY) continue;
-		const value = type.typeArguments()[1];
-		const within = isNode(value) ? source.span(value) : undefined;
-		return within === undefined ? undefined : vocabularyReference(heritage, source, within);
-	}
-	return undefined;
-}
 
 function restatedKeys(heritage: Heritage | undefined, source: Source): string[] {
 	const { K, text } = source;

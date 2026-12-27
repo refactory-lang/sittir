@@ -229717,5 +229717,1837 @@
     "sourceIn": "1, 10",
     "wrappedOffset": 3,
     "wrappedText": "_f(1, 10)"
+  },
+  {
+    "expectedOutput": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n",
+    "grammar": "python",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 134,
+      "_statements": [
+        {
+          "$type": 180,
+          "_body": {
+            "$type": 338,
+            "_block_class_declaration": {
+              "$type": 337,
+              "_statements": [
+                {
+                  "$_layout": {
+                    "trivia": {
+                      "trailing": [
+                        132
+                      ]
+                    }
+                  },
+                  "$type": 380,
+                  "_async": false,
+                  "_body": {
+                    "$type": 309,
+                    "_block": {
+                      "$type": 186,
+                      "_statements": [
+                        {
+                          "$type": 136,
+                          "_statements": {
+                            "$_layout": {
+                              "trailing": false
+                            },
+                            "$type": 263,
+                            "_delimiter": 0,
+                            "_item": [
+                              154
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "_name": {
+                    "$text": "__a",
+                    "$type": 1
+                  },
+                  "_parameters": {
+                    "$type": 172,
+                    "_elements": {
+                      "$_layout": {
+                        "trailing": false
+                      },
+                      "$type": 198,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$text": "self",
+                          "$type": 1
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "$_layout": {
+                    "trivia": {
+                      "trailing": [
+                        132
+                      ]
+                    }
+                  },
+                  "$type": 339,
+                  "_decorators": [
+                    {
+                      "$type": 326,
+                      "_path": {
+                        "$text": "staticmethod",
+                        "$type": 1
+                      }
+                    }
+                  ],
+                  "_definition": {
+                    "$type": 380,
+                    "_async": false,
+                    "_body": {
+                      "$type": 309,
+                      "_block": {
+                        "$type": 186,
+                        "_statements": [
+                          {
+                            "$type": 136,
+                            "_statements": {
+                              "$_layout": {
+                                "trailing": false
+                              },
+                              "$type": 263,
+                              "_delimiter": 0,
+                              "_item": [
+                                154
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "_name": {
+                      "$text": "__b",
+                      "$type": 1
+                    },
+                    "_parameters": {
+                      "$type": 172,
+                      "_elements": {
+                        "$_layout": {
+                          "trailing": false
+                        },
+                        "$type": 198,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$text": "x",
+                            "$type": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "$type": 339,
+                  "_decorators": [
+                    {
+                      "$type": 326,
+                      "_path": {
+                        "$text": "classmethod",
+                        "$type": 1
+                      }
+                    }
+                  ],
+                  "_definition": {
+                    "$type": 380,
+                    "_async": false,
+                    "_body": {
+                      "$type": 309,
+                      "_block": {
+                        "$type": 186,
+                        "_statements": [
+                          {
+                            "$type": 136,
+                            "_statements": {
+                              "$_layout": {
+                                "trailing": false
+                              },
+                              "$type": 263,
+                              "_delimiter": 0,
+                              "_item": [
+                                154
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "_name": {
+                      "$text": "__c",
+                      "$type": 1
+                    },
+                    "_parameters": {
+                      "$type": 172,
+                      "_elements": {
+                        "$_layout": {
+                          "trailing": false
+                        },
+                        "$type": 198,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$text": "cls",
+                            "$type": 1
+                          },
+                          {
+                            "$text": "x",
+                            "$type": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "A",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "module",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(module statements: (class_definition name: (identifier) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) (dedent)))))",
+    "expectedSourceOut": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "module",
+    "sourceIn": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "expectedOutput": "class A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 180,
+      "_body": {
+        "$type": 338,
+        "_block_class_declaration": {
+          "$type": 337,
+          "_statements": [
+            {
+              "$_layout": {
+                "trivia": {
+                  "trailing": [
+                    132
+                  ]
+                }
+              },
+              "$type": 380,
+              "_async": false,
+              "_body": {
+                "$type": 309,
+                "_block": {
+                  "$type": 186,
+                  "_statements": [
+                    {
+                      "$type": 136,
+                      "_statements": {
+                        "$_layout": {
+                          "trailing": false
+                        },
+                        "$type": 263,
+                        "_delimiter": 0,
+                        "_item": [
+                          154
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "_name": {
+                "$text": "__a",
+                "$type": 1
+              },
+              "_parameters": {
+                "$type": 172,
+                "_elements": {
+                  "$_layout": {
+                    "trailing": false
+                  },
+                  "$type": 198,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$text": "self",
+                      "$type": 1
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "$_layout": {
+                "trivia": {
+                  "trailing": [
+                    132
+                  ]
+                }
+              },
+              "$type": 339,
+              "_decorators": [
+                {
+                  "$type": 326,
+                  "_path": {
+                    "$text": "staticmethod",
+                    "$type": 1
+                  }
+                }
+              ],
+              "_definition": {
+                "$type": 380,
+                "_async": false,
+                "_body": {
+                  "$type": 309,
+                  "_block": {
+                    "$type": 186,
+                    "_statements": [
+                      {
+                        "$type": 136,
+                        "_statements": {
+                          "$_layout": {
+                            "trailing": false
+                          },
+                          "$type": 263,
+                          "_delimiter": 0,
+                          "_item": [
+                            154
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "_name": {
+                  "$text": "__b",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 172,
+                  "_elements": {
+                    "$_layout": {
+                      "trailing": false
+                    },
+                    "$type": 198,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$text": "x",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "$type": 339,
+              "_decorators": [
+                {
+                  "$type": 326,
+                  "_path": {
+                    "$text": "classmethod",
+                    "$type": 1
+                  }
+                }
+              ],
+              "_definition": {
+                "$type": 380,
+                "_async": false,
+                "_body": {
+                  "$type": 309,
+                  "_block": {
+                    "$type": 186,
+                    "_statements": [
+                      {
+                        "$type": 136,
+                        "_statements": {
+                          "$_layout": {
+                            "trailing": false
+                          },
+                          "$type": 263,
+                          "_delimiter": 0,
+                          "_item": [
+                            154
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                "_name": {
+                  "$text": "__c",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 172,
+                  "_elements": {
+                    "$_layout": {
+                      "trailing": false
+                    },
+                    "$type": 198,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$text": "cls",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "x",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "class_definition",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_definition name: (identifier) body: (suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) (dedent))))",
+    "expectedSourceOut": "class A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "class_definition",
+    "sourceIn": "class A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass",
+    "wrappedOffset": 0,
+    "wrappedText": "class A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "expectedOutput": "def __a(self):\n    pass\n\n@staticmethod\ndef __b(x):\n    pass\n\n@classmethod\ndef __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 338,
+      "_block_class_declaration": {
+        "$type": 337,
+        "_statements": [
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  132
+                ]
+              }
+            },
+            "$type": 380,
+            "_async": false,
+            "_body": {
+              "$type": 309,
+              "_block": {
+                "$type": 186,
+                "_statements": [
+                  {
+                    "$type": 136,
+                    "_statements": {
+                      "$_layout": {
+                        "trailing": false
+                      },
+                      "$type": 263,
+                      "_delimiter": 0,
+                      "_item": [
+                        154
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "_name": {
+              "$text": "__a",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 172,
+              "_elements": {
+                "$_layout": {
+                  "trailing": false
+                },
+                "$type": 198,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "self",
+                    "$type": 1
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  132
+                ]
+              }
+            },
+            "$type": 339,
+            "_decorators": [
+              {
+                "$type": 326,
+                "_path": {
+                  "$text": "staticmethod",
+                  "$type": 1
+                }
+              }
+            ],
+            "_definition": {
+              "$type": 380,
+              "_async": false,
+              "_body": {
+                "$type": 309,
+                "_block": {
+                  "$type": 186,
+                  "_statements": [
+                    {
+                      "$type": 136,
+                      "_statements": {
+                        "$_layout": {
+                          "trailing": false
+                        },
+                        "$type": 263,
+                        "_delimiter": 0,
+                        "_item": [
+                          154
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "_name": {
+                "$text": "__b",
+                "$type": 1
+              },
+              "_parameters": {
+                "$type": 172,
+                "_elements": {
+                  "$_layout": {
+                    "trailing": false
+                  },
+                  "$type": 198,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$text": "x",
+                      "$type": 1
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "$type": 339,
+            "_decorators": [
+              {
+                "$type": 326,
+                "_path": {
+                  "$text": "classmethod",
+                  "$type": 1
+                }
+              }
+            ],
+            "_definition": {
+              "$type": 380,
+              "_async": false,
+              "_body": {
+                "$type": 309,
+                "_block": {
+                  "$type": 186,
+                  "_statements": [
+                    {
+                      "$type": 136,
+                      "_statements": {
+                        "$_layout": {
+                          "trailing": false
+                        },
+                        "$type": 263,
+                        "_delimiter": 0,
+                        "_item": [
+                          154
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "_name": {
+                "$text": "__c",
+                "$type": 1
+              },
+              "_parameters": {
+                "$type": 172,
+                "_elements": {
+                  "$_layout": {
+                    "trailing": false
+                  },
+                  "$type": 198,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$text": "cls",
+                      "$type": 1
+                    },
+                    {
+                      "$text": "x",
+                      "$type": 1
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "suite_block_class_declaration",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(suite_block_class_declaration (indent) (block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) (dedent)))",
+    "expectedSourceOut": "def __a(self):\n    pass\n\n@staticmethod\ndef __b(x):\n    pass\n\n@classmethod\ndef __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "suite_block_class_declaration",
+    "sourceIn": "\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass",
+    "wrappedOffset": 11,
+    "wrappedText": "class A:\n  def __a(self):\n      pass\n  \n  @staticmethod\n  def __b(x):\n      pass\n  \n  @classmethod\n  def __c(cls, x):\n      pass\n  "
+  },
+  {
+    "expectedOutput": "def __a(self):\n    pass\n\n@staticmethod\ndef __b(x):\n    pass\n\n@classmethod\ndef __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 337,
+      "_statements": [
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                132
+              ]
+            }
+          },
+          "$type": 380,
+          "_async": false,
+          "_body": {
+            "$type": 309,
+            "_block": {
+              "$type": 186,
+              "_statements": [
+                {
+                  "$type": 136,
+                  "_statements": {
+                    "$_layout": {
+                      "trailing": false
+                    },
+                    "$type": 263,
+                    "_delimiter": 0,
+                    "_item": [
+                      154
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "__a",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 172,
+            "_elements": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 198,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "self",
+                  "$type": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                132
+              ]
+            }
+          },
+          "$type": 339,
+          "_decorators": [
+            {
+              "$type": 326,
+              "_path": {
+                "$text": "staticmethod",
+                "$type": 1
+              }
+            }
+          ],
+          "_definition": {
+            "$type": 380,
+            "_async": false,
+            "_body": {
+              "$type": 309,
+              "_block": {
+                "$type": 186,
+                "_statements": [
+                  {
+                    "$type": 136,
+                    "_statements": {
+                      "$_layout": {
+                        "trailing": false
+                      },
+                      "$type": 263,
+                      "_delimiter": 0,
+                      "_item": [
+                        154
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "_name": {
+              "$text": "__b",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 172,
+              "_elements": {
+                "$_layout": {
+                  "trailing": false
+                },
+                "$type": 198,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "x",
+                    "$type": 1
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "$type": 339,
+          "_decorators": [
+            {
+              "$type": 326,
+              "_path": {
+                "$text": "classmethod",
+                "$type": 1
+              }
+            }
+          ],
+          "_definition": {
+            "$type": 380,
+            "_async": false,
+            "_body": {
+              "$type": 309,
+              "_block": {
+                "$type": 186,
+                "_statements": [
+                  {
+                    "$type": 136,
+                    "_statements": {
+                      "$_layout": {
+                        "trailing": false
+                      },
+                      "$type": 263,
+                      "_delimiter": 0,
+                      "_item": [
+                        154
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            "_name": {
+              "$text": "__c",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 172,
+              "_elements": {
+                "$_layout": {
+                  "trailing": false
+                },
+                "$type": 198,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "cls",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "x",
+                    "$type": 1
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block_class_declaration",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block_class_declaration statements: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) statements: (decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))) (dedent))",
+    "expectedSourceOut": "def __a(self):\n    pass\n\n@staticmethod\ndef __b(x):\n    pass\n\n@classmethod\ndef __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "block_class_declaration",
+    "sourceIn": "def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass",
+    "wrappedOffset": 14,
+    "wrappedText": "class A:\n  \n  def __a(self):\n      pass\n  \n  @staticmethod\n  def __b(x):\n      pass\n  \n  @classmethod\n  def __c(cls, x):\n      pass\n  "
+  },
+  {
+    "expectedOutput": "def __a(self):\n    pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 380,
+      "_async": false,
+      "_body": {
+        "$type": 309,
+        "_block": {
+          "$type": 186,
+          "_statements": [
+            {
+              "$type": 136,
+              "_statements": {
+                "$_layout": {
+                  "trailing": false
+                },
+                "$type": 263,
+                "_delimiter": 0,
+                "_item": [
+                  154
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "__a",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 172,
+        "_elements": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 198,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "self",
+              "$type": 1
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedSourceOut": "def __a(self):\n    pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "def __a(self):\n        pass",
+    "wrappedOffset": 14,
+    "wrappedText": "class A:\n  \n  def __a(self):\n      pass\n  "
+  },
+  {
+    "expectedOutput": "def __b(x):\n    pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 380,
+      "_async": false,
+      "_body": {
+        "$type": 309,
+        "_block": {
+          "$type": 186,
+          "_statements": [
+            {
+              "$type": 136,
+              "_statements": {
+                "$_layout": {
+                  "trailing": false
+                },
+                "$type": 263,
+                "_delimiter": 0,
+                "_item": [
+                  154
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "__b",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 172,
+        "_elements": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 198,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "x",
+              "$type": 1
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedSourceOut": "def __b(x):\n    pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "def __b(x):\n        pass",
+    "wrappedOffset": 14,
+    "wrappedText": "class A:\n  \n  def __b(x):\n      pass\n  "
+  },
+  {
+    "expectedOutput": "def __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 380,
+      "_async": false,
+      "_body": {
+        "$type": 309,
+        "_block": {
+          "$type": 186,
+          "_statements": [
+            {
+              "$type": 136,
+              "_statements": {
+                "$_layout": {
+                  "trailing": false
+                },
+                "$type": 263,
+                "_delimiter": 0,
+                "_item": [
+                  154
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "__c",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 172,
+        "_elements": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 198,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "cls",
+              "$type": 1
+            },
+            {
+              "$text": "x",
+              "$type": 1
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedSourceOut": "def __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "def __c(cls, x):\n        pass",
+    "wrappedOffset": 14,
+    "wrappedText": "class A:\n  \n  def __c(cls, x):\n      pass\n  "
+  },
+  {
+    "expectedOutput": "(self)",
+    "grammar": "python",
+    "input": {
+      "$type": 172,
+      "_elements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 198,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "self",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (identifier)))",
+    "expectedSourceOut": "(self)",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "(self)",
+    "wrappedOffset": 6,
+    "wrappedText": "def _f(self):\n    pass"
+  },
+  {
+    "expectedOutput": "(x)",
+    "grammar": "python",
+    "input": {
+      "$type": 172,
+      "_elements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 198,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "x",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (identifier)))",
+    "expectedSourceOut": "(x)",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "(x)",
+    "wrappedOffset": 6,
+    "wrappedText": "def _f(x):\n    pass"
+  },
+  {
+    "expectedOutput": "(cls, x)",
+    "grammar": "python",
+    "input": {
+      "$type": 172,
+      "_elements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 198,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "cls",
+            "$type": 1
+          },
+          {
+            "$text": "x",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "parameters",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters elements: (parameters_elements item: (identifier) item: (identifier)))",
+    "expectedSourceOut": "(cls, x)",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "parameters",
+    "sourceIn": "(cls, x)",
+    "wrappedOffset": 6,
+    "wrappedText": "def _f(cls, x):\n    pass"
+  },
+  {
+    "expectedOutput": "self",
+    "grammar": "python",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 198,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "self",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "parameters_elements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters_elements item: (identifier))",
+    "expectedSourceOut": "self",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "parameters_elements",
+    "sourceIn": "self",
+    "wrappedOffset": 7,
+    "wrappedText": "def _f(self):\n    pass"
+  },
+  {
+    "expectedOutput": "x",
+    "grammar": "python",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 198,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "x",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "parameters_elements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters_elements item: (identifier))",
+    "expectedSourceOut": "x",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "parameters_elements",
+    "sourceIn": "x",
+    "wrappedOffset": 7,
+    "wrappedText": "def _f(x):\n    pass"
+  },
+  {
+    "expectedOutput": "cls, x",
+    "grammar": "python",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 198,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "cls",
+          "$type": 1
+        },
+        {
+          "$text": "x",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "parameters_elements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(parameters_elements item: (identifier) item: (identifier))",
+    "expectedSourceOut": "cls, x",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "parameters_elements",
+    "sourceIn": "cls, x",
+    "wrappedOffset": 7,
+    "wrappedText": "def _f(cls, x):\n    pass"
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 309,
+      "_block": {
+        "$type": 186,
+        "_statements": [
+          {
+            "$type": 136,
+            "_statements": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 263,
+              "_delimiter": 0,
+              "_item": [
+                154
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "suite_block",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "suite_block",
+    "sourceIn": "\n        pass",
+    "wrappedOffset": 8,
+    "wrappedText": "if a:\n  pass\n  "
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 309,
+      "_block": {
+        "$type": 186,
+        "_statements": [
+          {
+            "$type": 136,
+            "_statements": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 263,
+              "_delimiter": 0,
+              "_item": [
+                154
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "suite_block",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "suite_block",
+    "sourceIn": "\n        pass",
+    "wrappedOffset": 8,
+    "wrappedText": "if a:\n  pass\n  "
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 309,
+      "_block": {
+        "$type": 186,
+        "_statements": [
+          {
+            "$type": 136,
+            "_statements": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 263,
+              "_delimiter": 0,
+              "_item": [
+                154
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "suite_block",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "suite_block",
+    "sourceIn": "\n        pass",
+    "wrappedOffset": 8,
+    "wrappedText": "if a:\n  pass\n  "
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 186,
+      "_statements": [
+        {
+          "$type": 136,
+          "_statements": {
+            "$_layout": {
+              "trailing": false
+            },
+            "$type": 263,
+            "_delimiter": 0,
+            "_item": [
+              154
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "pass",
+    "wrappedOffset": 11,
+    "wrappedText": "if a:\n  \n  pass\n  "
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 186,
+      "_statements": [
+        {
+          "$type": 136,
+          "_statements": {
+            "$_layout": {
+              "trailing": false
+            },
+            "$type": 263,
+            "_delimiter": 0,
+            "_item": [
+              154
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "pass",
+    "wrappedOffset": 11,
+    "wrappedText": "if a:\n  \n  pass\n  "
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 186,
+      "_statements": [
+        {
+          "$type": 136,
+          "_statements": {
+            "$_layout": {
+              "trailing": false
+            },
+            "$type": 263,
+            "_delimiter": 0,
+            "_item": [
+              154
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "block",
+    "sourceIn": "pass",
+    "wrappedOffset": 11,
+    "wrappedText": "if a:\n  \n  pass\n  "
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 136,
+      "_statements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 263,
+        "_delimiter": 0,
+        "_item": [
+          154
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "pass",
+    "wrappedOffset": 0,
+    "wrappedText": "pass\n\n"
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 136,
+      "_statements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 263,
+        "_delimiter": 0,
+        "_item": [
+          154
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "pass",
+    "wrappedOffset": 0,
+    "wrappedText": "pass\n\n"
+  },
+  {
+    "expectedOutput": "pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 136,
+      "_statements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 263,
+        "_delimiter": 0,
+        "_item": [
+          154
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline))",
+    "expectedSourceOut": "pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "pass",
+    "wrappedOffset": 0,
+    "wrappedText": "pass\n\n"
+  },
+  {
+    "expectedOutput": "pass",
+    "grammar": "python",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 263,
+      "_delimiter": 0,
+      "_item": [
+        154
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (pass_statement))",
+    "expectedSourceOut": "pass",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "pass",
+    "wrappedOffset": 0,
+    "wrappedText": "pass\n"
+  },
+  {
+    "expectedOutput": "pass",
+    "grammar": "python",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 263,
+      "_delimiter": 0,
+      "_item": [
+        154
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (pass_statement))",
+    "expectedSourceOut": "pass",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "pass",
+    "wrappedOffset": 0,
+    "wrappedText": "pass\n"
+  },
+  {
+    "expectedOutput": "pass",
+    "grammar": "python",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 263,
+      "_delimiter": 0,
+      "_item": [
+        154
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (pass_statement))",
+    "expectedSourceOut": "pass",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "pass",
+    "wrappedOffset": 0,
+    "wrappedText": "pass\n"
+  },
+  {
+    "expectedOutput": "@staticmethod\ndef __b(x):\n    pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 339,
+      "_decorators": [
+        {
+          "$type": 326,
+          "_path": {
+            "$text": "staticmethod",
+            "$type": 1
+          }
+        }
+      ],
+      "_definition": {
+        "$type": 380,
+        "_async": false,
+        "_body": {
+          "$type": 309,
+          "_block": {
+            "$type": 186,
+            "_statements": [
+              {
+                "$type": 136,
+                "_statements": {
+                  "$_layout": {
+                    "trailing": false
+                  },
+                  "$type": 263,
+                  "_delimiter": 0,
+                  "_item": [
+                    154
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "_name": {
+          "$text": "__b",
+          "$type": 1
+        },
+        "_parameters": {
+          "$type": 172,
+          "_elements": {
+            "$_layout": {
+              "trailing": false
+            },
+            "$type": 198,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$text": "x",
+                "$type": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "decorated_definition_class_declaration",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))))",
+    "expectedSourceOut": "@staticmethod\ndef __b(x):\n    pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "decorated_definition_class_declaration",
+    "sourceIn": "@staticmethod\n    def __b(x):\n        pass",
+    "wrappedOffset": 14,
+    "wrappedText": "class A:\n  \n  @staticmethod\n  def __b(x):\n      pass\n  \n\n  @f()\n  async def f():\n    g"
+  },
+  {
+    "expectedOutput": "@classmethod\ndef __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "input": {
+      "$type": 339,
+      "_decorators": [
+        {
+          "$type": 326,
+          "_path": {
+            "$text": "classmethod",
+            "$type": 1
+          }
+        }
+      ],
+      "_definition": {
+        "$type": 380,
+        "_async": false,
+        "_body": {
+          "$type": 309,
+          "_block": {
+            "$type": 186,
+            "_statements": [
+              {
+                "$type": 136,
+                "_statements": {
+                  "$_layout": {
+                    "trailing": false
+                  },
+                  "$type": 263,
+                  "_delimiter": 0,
+                  "_item": [
+                    154
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "_name": {
+          "$text": "__c",
+          "$type": 1
+        },
+        "_parameters": {
+          "$type": 172,
+          "_elements": {
+            "$_layout": {
+              "trailing": false
+            },
+            "$type": 198,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$text": "cls",
+                "$type": 1
+              },
+              {
+                "$text": "x",
+                "$type": 1
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "decorated_definition_class_declaration",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorated_definition_class_declaration decorators: (decorator_plain path: (identifier) newline: (newline)) definition: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements item: (identifier) item: (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))))",
+    "expectedSourceOut": "@classmethod\ndef __c(cls, x):\n    pass\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "decorated_definition_class_declaration",
+    "sourceIn": "@classmethod\n    def __c(cls, x):\n        pass",
+    "wrappedOffset": 14,
+    "wrappedText": "class A:\n  \n  @classmethod\n  def __c(cls, x):\n      pass\n  \n\n  @f()\n  async def f():\n    g"
+  },
+  {
+    "expectedOutput": "@staticmethod\n",
+    "grammar": "python",
+    "input": {
+      "$type": 326,
+      "_path": {
+        "$text": "staticmethod",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "decorator_plain",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorator_plain path: (identifier) newline: (newline))",
+    "expectedSourceOut": "@staticmethod\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "decorator_plain",
+    "sourceIn": "@staticmethod",
+    "wrappedOffset": 0,
+    "wrappedText": "@staticmethod\n\nclass C:\n  @d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g"
+  },
+  {
+    "expectedOutput": "@classmethod\n",
+    "grammar": "python",
+    "input": {
+      "$type": 326,
+      "_path": {
+        "$text": "classmethod",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "decorator_plain",
+    "source": "\nclass A:\n    def __a(self):\n        pass\n\n    @staticmethod\n    def __b(x):\n        pass\n\n    @classmethod\n    def __c(cls, x):\n        pass\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorator_plain path: (identifier) newline: (newline))",
+    "expectedSourceOut": "@classmethod\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "decorator_plain",
+    "sourceIn": "@classmethod",
+    "wrappedOffset": 0,
+    "wrappedText": "@classmethod\n\nclass C:\n  @d(1)\n  @e[2].f.g\n  def f():\n    g\n\n  @f()\n  async def f():\n    g"
   }
 ]

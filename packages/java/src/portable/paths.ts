@@ -233,13 +233,13 @@ export const fixedText = (kind: number): any => {
 		case 126:
 			return 'strictfp';
 		case 127:
-			return 'transient';
-		case 128:
-			return 'volatile';
-		case 129:
-			return 'non-sealed';
-		case 130:
 			return 'native';
+		case 128:
+			return 'transient';
+		case 129:
+			return 'volatile';
+		case 130:
+			return 'non-sealed';
 		case 133:
 			return 'case';
 		case 146:
@@ -636,12 +636,48 @@ export const pathOf296 = (node: any): any => {
 	const held1 = holds8(node_modifiers_items) && holds9(node_body_items);
 	const held2 = holds10(node_modifiers_items) && holds9(node_body_items);
 	const held3 = holds11(node_modifiers_items) && holds9(node_body_items);
-	const held4 = holds12(node_modifiers_items) && holds9(node_body_items);
-	const held5 = holds2(node_modifiers_items) && holds9(node_body_items);
-	const held6 = holds3(node_modifiers_items) && holds9(node_body_items);
-	const held7 = holds4(node_modifiers_items) && holds9(node_body_items);
-	const held8 = holds5(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held9 =
+	const held4 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'public') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held5 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held6 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held7 = holds12(node_modifiers_items) && holds9(node_body_items);
+	const held8 = holds2(node_modifiers_items) && holds9(node_body_items);
+	const held9 = holds3(node_modifiers_items) && holds9(node_body_items);
+	const held10 = holds4(node_modifiers_items) && holds9(node_body_items);
+	const held11 = holds5(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held12 =
 		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
 		node_modifiers_items
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
@@ -650,15 +686,57 @@ export const pathOf296 = (node: any): any => {
 			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		presentItems(node_body).length === 0;
-	const held10 = holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held11 = holds10(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held12 = holds11(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held13 = holds6(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held14 = holds12(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held15 = holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held16 = holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held17 = holds4(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held18 = presentItems(node_body).length === 0;
+	const held13 = holds8(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held14 = holds10(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held15 = holds11(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held16 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held17 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'public') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held18 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held19 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held20 = holds6(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held21 = holds12(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held22 = holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held23 = holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held24 = holds4(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held25 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 251) &&
+		node_modifiers_items
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 251 ? presentItems(item.elements()) : []) : []))
+			.some((item0: any) => valueText(item0, fixedText) === 'native') &&
+		presentItems(node_body).length === 0;
+	const held26 = presentItems(node_body).length === 0;
 	if (
 		!held1 &&
 		!held2 &&
@@ -677,26 +755,42 @@ export const pathOf296 = (node: any): any => {
 		!held15 &&
 		!held16 &&
 		!held17 &&
-		!held18
+		!held18 &&
+		!held19 &&
+		!held20 &&
+		!held21 &&
+		!held22 &&
+		!held23 &&
+		!held24 &&
+		!held25 &&
+		!held26
 	)
 		return 'declaration.member.method';
-	if (held1 && !held10) return 'declaration.member.method.static.public';
-	if (held2 && !held11) return 'declaration.member.method.static.protected';
-	if (held3 && !held12) return 'declaration.member.method.static.private';
-	if (held4 && !held10 && !held11 && !held12 && !held14) return 'declaration.member.method.static';
-	if (held5 && !held8 && !held10 && !held15) return 'declaration.member.method.public';
-	if (held6 && !held9 && !held11 && !held16) return 'declaration.member.method.protected';
-	if (held7 && !held12 && !held17) return 'declaration.member.method.private';
-	if (held8) return 'declaration.member.method.signature.abstract.public';
-	if (held9) return 'declaration.member.method.signature.abstract.protected';
-	if (held10) return 'declaration.member.method.signature.static.public';
-	if (held11) return 'declaration.member.method.signature.static.protected';
-	if (held12) return 'declaration.member.method.signature.static.private';
-	if (held13) return 'declaration.member.method.signature.abstract';
-	if (held14) return 'declaration.member.method.signature.static';
-	if (held15) return 'declaration.member.method.signature.public';
-	if (held16) return 'declaration.member.method.signature.protected';
-	if (held17) return 'declaration.member.method.signature.private';
+	if (held1 && !held4 && !held13) return 'declaration.member.method.static.public';
+	if (held2 && !held5 && !held14) return 'declaration.member.method.static.protected';
+	if (held3 && !held6 && !held15) return 'declaration.member.method.static.private';
+	if (held4) return 'declaration.member.method.signature.static.extern.public';
+	if (held5) return 'declaration.member.method.signature.static.extern.protected';
+	if (held6) return 'declaration.member.method.signature.static.extern.private';
+	if (held7 && !held13 && !held14 && !held15 && !held16 && !held21) return 'declaration.member.method.static';
+	if (held8 && !held11 && !held13 && !held17 && !held22) return 'declaration.member.method.public';
+	if (held9 && !held12 && !held14 && !held18 && !held23) return 'declaration.member.method.protected';
+	if (held10 && !held15 && !held19 && !held24) return 'declaration.member.method.private';
+	if (held11) return 'declaration.member.method.signature.abstract.public';
+	if (held12) return 'declaration.member.method.signature.abstract.protected';
+	if (held13) return 'declaration.member.method.signature.static.public';
+	if (held14) return 'declaration.member.method.signature.static.protected';
+	if (held15) return 'declaration.member.method.signature.static.private';
+	if (held16) return 'declaration.member.method.signature.static.extern';
+	if (held17) return 'declaration.member.method.signature.extern.public';
+	if (held18) return 'declaration.member.method.signature.extern.protected';
+	if (held19) return 'declaration.member.method.signature.extern.private';
+	if (held20) return 'declaration.member.method.signature.abstract';
+	if (held21) return 'declaration.member.method.signature.static';
+	if (held22) return 'declaration.member.method.signature.public';
+	if (held23) return 'declaration.member.method.signature.protected';
+	if (held24) return 'declaration.member.method.signature.private';
+	if (held25) return 'declaration.member.method.signature.extern';
 	return 'declaration.member.method.signature';
 };
 

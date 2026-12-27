@@ -1,6 +1,6 @@
 export type * from './pattern.ts';
 
-/** Struct patterns: destructuring a value by naming its type, as its construction names it, and its fields or positional patterns. */
+/** Struct patterns: a struct value is taken apart by the names of its fields. */
 export interface StructPatterns {
 	readonly 'struct-patterns': true;
 }

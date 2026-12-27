@@ -2886,6 +2886,538 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
+		readonly 'declaration.member.method.class.private_name': {
+			readonly attributes: V.Read<PythonMap, 'attribute'>;
+			readonly doc:
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| T.String.Parsed;
+			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<PythonMap, 'declaration.parameter'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.element.spread.map'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| '*'
+				| '/';
+			readonly returnType:
+				| V.Read<PythonMap, 'expression.assignment'>
+				| V.Read<PythonMap, 'expression.await'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+				| V.Read<PythonMap, 'expression.binary.identity.is'>
+				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+				| V.Read<PythonMap, 'expression.binary.logical.and'>
+				| V.Read<PythonMap, 'expression.binary.logical.or'>
+				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.binary.membership.in'>
+				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+				| V.Read<PythonMap, 'expression.binary.shift.left'>
+				| V.Read<PythonMap, 'expression.binary.shift.right'>
+				| V.Read<PythonMap, 'expression.call'>
+				| V.Read<PythonMap, 'expression.call.member'>
+				| V.Read<PythonMap, 'expression.collection.list'>
+				| V.Read<PythonMap, 'expression.collection.map'>
+				| V.Read<PythonMap, 'expression.collection.set'>
+				| V.Read<PythonMap, 'expression.collection.tuple'>
+				| V.Read<PythonMap, 'expression.comprehension.generator'>
+				| V.Read<PythonMap, 'expression.comprehension.list'>
+				| V.Read<PythonMap, 'expression.comprehension.map'>
+				| V.Read<PythonMap, 'expression.comprehension.set'>
+				| V.Read<PythonMap, 'expression.conditional'>
+				| V.Read<PythonMap, 'expression.lambda'>
+				| V.Read<PythonMap, 'expression.member'>
+				| V.Read<PythonMap, 'expression.parenthesized'>
+				| V.Read<PythonMap, 'expression.subscript'>
+				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+				| V.Read<PythonMap, 'expression.unary.negation'>
+				| V.Read<PythonMap, 'expression.unary.not'>
+				| V.Read<PythonMap, 'expression.unary.plus'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'literal.boolean.false'>
+				| V.Read<PythonMap, 'literal.boolean.true'>
+				| V.Read<PythonMap, 'literal.ellipsis'>
+				| V.Read<PythonMap, 'literal.null'>
+				| V.Read<PythonMap, 'literal.number.float'>
+				| V.Read<PythonMap, 'literal.number.float.leading_point'>
+				| V.Read<PythonMap, 'literal.number.float.scientific'>
+				| V.Read<PythonMap, 'literal.number.integer'>
+				| V.Read<PythonMap, 'literal.number.integer.big'>
+				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+				| V.Read<PythonMap, 'literal.number.integer.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+				| V.Read<PythonMap, 'literal.number.integer.octal'>
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.concatenated'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| V.Read<PythonMap, 'type.constrained'>
+				| V.Read<PythonMap, 'type.element.spread'>
+				| V.Read<PythonMap, 'type.expression.binary.logical.or'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
+				| V.Text<PythonMap, 'type.primitive.boolean'>
+				| V.Text<PythonMap, 'type.primitive.floating.float64'>
+				| V.Text<PythonMap, 'type.primitive.integral'>
+				| V.Text<PythonMap, 'type.primitive.string'>
+				| T.FloatLeadingPoint.Parsed
+				| T.FloatPoint.Parsed
+				| T.FloatScientific.Parsed
+				| T.String.Parsed;
+			readonly statements:
+				| V.Read<PythonMap, 'declaration.constant'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.class'>
+				| V.Read<PythonMap, 'declaration.type.type_alias'>
+				| V.Read<PythonMap, 'declaration.variable'>
+				| V.Read<PythonMap, 'expression.assignment'>
+				| V.Read<PythonMap, 'expression.assignment.compound.add'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<PythonMap, 'expression.assignment.compound.divide'>
+				| V.Read<PythonMap, 'expression.assignment.compound.exponent'>
+				| V.Read<PythonMap, 'expression.assignment.compound.floor_divide'>
+				| V.Read<PythonMap, 'expression.assignment.compound.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.assignment.compound.modulo'>
+				| V.Read<PythonMap, 'expression.assignment.compound.multiply'>
+				| V.Read<PythonMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<PythonMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<PythonMap, 'expression.assignment.compound.subtract'>
+				| V.Read<PythonMap, 'expression.await'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+				| V.Read<PythonMap, 'expression.binary.identity.is'>
+				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+				| V.Read<PythonMap, 'expression.binary.logical.and'>
+				| V.Read<PythonMap, 'expression.binary.logical.or'>
+				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.binary.membership.in'>
+				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+				| V.Read<PythonMap, 'expression.binary.shift.left'>
+				| V.Read<PythonMap, 'expression.binary.shift.right'>
+				| V.Read<PythonMap, 'expression.call'>
+				| V.Read<PythonMap, 'expression.call.member'>
+				| V.Read<PythonMap, 'expression.collection.list'>
+				| V.Read<PythonMap, 'expression.collection.map'>
+				| V.Read<PythonMap, 'expression.collection.set'>
+				| V.Read<PythonMap, 'expression.collection.tuple'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
+				| V.Read<PythonMap, 'expression.comprehension.generator'>
+				| V.Read<PythonMap, 'expression.comprehension.list'>
+				| V.Read<PythonMap, 'expression.comprehension.map'>
+				| V.Read<PythonMap, 'expression.comprehension.set'>
+				| V.Read<PythonMap, 'expression.conditional'>
+				| V.Read<PythonMap, 'expression.lambda'>
+				| V.Read<PythonMap, 'expression.member'>
+				| V.Read<PythonMap, 'expression.parenthesized'>
+				| V.Read<PythonMap, 'expression.subscript'>
+				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+				| V.Read<PythonMap, 'expression.unary.negation'>
+				| V.Read<PythonMap, 'expression.unary.not'>
+				| V.Read<PythonMap, 'expression.unary.plus'>
+				| V.Read<PythonMap, 'expression.yield'>
+				| V.Read<PythonMap, 'expression.yield.delegate'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'literal.boolean.false'>
+				| V.Read<PythonMap, 'literal.boolean.true'>
+				| V.Read<PythonMap, 'literal.ellipsis'>
+				| V.Read<PythonMap, 'literal.null'>
+				| V.Read<PythonMap, 'literal.number.float'>
+				| V.Read<PythonMap, 'literal.number.float.leading_point'>
+				| V.Read<PythonMap, 'literal.number.float.scientific'>
+				| V.Read<PythonMap, 'literal.number.integer'>
+				| V.Read<PythonMap, 'literal.number.integer.big'>
+				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+				| V.Read<PythonMap, 'literal.number.integer.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+				| V.Read<PythonMap, 'literal.number.integer.octal'>
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.concatenated'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| V.Read<PythonMap, 'statement.assert'>
+				| V.Text<PythonMap, 'statement.break'>
+				| V.Text<PythonMap, 'statement.continue'>
+				| V.Read<PythonMap, 'statement.delete'>
+				| V.Text<PythonMap, 'statement.empty'>
+				| V.Read<PythonMap, 'statement.exec'>
+				| V.Read<PythonMap, 'statement.global'>
+				| V.Read<PythonMap, 'statement.if'>
+				| V.Read<PythonMap, 'statement.import'>
+				| V.Read<PythonMap, 'statement.import.from'>
+				| V.Read<PythonMap, 'statement.import.future'>
+				| V.Read<PythonMap, 'statement.loop.for_each'>
+				| V.Read<PythonMap, 'statement.loop.while'>
+				| V.Read<PythonMap, 'statement.match'>
+				| V.Read<PythonMap, 'statement.nonlocal'>
+				| V.Read<PythonMap, 'statement.print'>
+				| V.Read<PythonMap, 'statement.resource'>
+				| V.Read<PythonMap, 'statement.return'>
+				| V.Read<PythonMap, 'statement.throw'>
+				| V.Read<PythonMap, 'statement.try'>
+				| 'break'
+				| 'continue'
+				| 'pass'
+				| T.FloatLeadingPoint.Parsed
+				| T.FloatPoint.Parsed
+				| T.FloatScientific.Parsed
+				| T.String.Parsed;
+			readonly typeParameters:
+				| V.Read<PythonMap, 'declaration.type_parameter'>
+				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
+				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
+			readonly $forms: V.Form<'name' | 'parameters'>;
+		};
+		readonly 'declaration.member.method.private_name': {
+			readonly attributes: V.Read<PythonMap, 'attribute'>;
+			readonly doc:
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| T.String.Parsed;
+			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<PythonMap, 'declaration.parameter'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.element.spread.map'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| '*'
+				| '/';
+			readonly returnType:
+				| V.Read<PythonMap, 'expression.assignment'>
+				| V.Read<PythonMap, 'expression.await'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+				| V.Read<PythonMap, 'expression.binary.identity.is'>
+				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+				| V.Read<PythonMap, 'expression.binary.logical.and'>
+				| V.Read<PythonMap, 'expression.binary.logical.or'>
+				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.binary.membership.in'>
+				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+				| V.Read<PythonMap, 'expression.binary.shift.left'>
+				| V.Read<PythonMap, 'expression.binary.shift.right'>
+				| V.Read<PythonMap, 'expression.call'>
+				| V.Read<PythonMap, 'expression.call.member'>
+				| V.Read<PythonMap, 'expression.collection.list'>
+				| V.Read<PythonMap, 'expression.collection.map'>
+				| V.Read<PythonMap, 'expression.collection.set'>
+				| V.Read<PythonMap, 'expression.collection.tuple'>
+				| V.Read<PythonMap, 'expression.comprehension.generator'>
+				| V.Read<PythonMap, 'expression.comprehension.list'>
+				| V.Read<PythonMap, 'expression.comprehension.map'>
+				| V.Read<PythonMap, 'expression.comprehension.set'>
+				| V.Read<PythonMap, 'expression.conditional'>
+				| V.Read<PythonMap, 'expression.lambda'>
+				| V.Read<PythonMap, 'expression.member'>
+				| V.Read<PythonMap, 'expression.parenthesized'>
+				| V.Read<PythonMap, 'expression.subscript'>
+				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+				| V.Read<PythonMap, 'expression.unary.negation'>
+				| V.Read<PythonMap, 'expression.unary.not'>
+				| V.Read<PythonMap, 'expression.unary.plus'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'literal.boolean.false'>
+				| V.Read<PythonMap, 'literal.boolean.true'>
+				| V.Read<PythonMap, 'literal.ellipsis'>
+				| V.Read<PythonMap, 'literal.null'>
+				| V.Read<PythonMap, 'literal.number.float'>
+				| V.Read<PythonMap, 'literal.number.float.leading_point'>
+				| V.Read<PythonMap, 'literal.number.float.scientific'>
+				| V.Read<PythonMap, 'literal.number.integer'>
+				| V.Read<PythonMap, 'literal.number.integer.big'>
+				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+				| V.Read<PythonMap, 'literal.number.integer.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+				| V.Read<PythonMap, 'literal.number.integer.octal'>
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.concatenated'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| V.Read<PythonMap, 'type.constrained'>
+				| V.Read<PythonMap, 'type.element.spread'>
+				| V.Read<PythonMap, 'type.expression.binary.logical.or'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
+				| V.Text<PythonMap, 'type.primitive.boolean'>
+				| V.Text<PythonMap, 'type.primitive.floating.float64'>
+				| V.Text<PythonMap, 'type.primitive.integral'>
+				| V.Text<PythonMap, 'type.primitive.string'>
+				| T.FloatLeadingPoint.Parsed
+				| T.FloatPoint.Parsed
+				| T.FloatScientific.Parsed
+				| T.String.Parsed;
+			readonly statements:
+				| V.Read<PythonMap, 'declaration.constant'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.class'>
+				| V.Read<PythonMap, 'declaration.type.type_alias'>
+				| V.Read<PythonMap, 'declaration.variable'>
+				| V.Read<PythonMap, 'expression.assignment'>
+				| V.Read<PythonMap, 'expression.assignment.compound.add'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<PythonMap, 'expression.assignment.compound.divide'>
+				| V.Read<PythonMap, 'expression.assignment.compound.exponent'>
+				| V.Read<PythonMap, 'expression.assignment.compound.floor_divide'>
+				| V.Read<PythonMap, 'expression.assignment.compound.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.assignment.compound.modulo'>
+				| V.Read<PythonMap, 'expression.assignment.compound.multiply'>
+				| V.Read<PythonMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<PythonMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<PythonMap, 'expression.assignment.compound.subtract'>
+				| V.Read<PythonMap, 'expression.await'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+				| V.Read<PythonMap, 'expression.binary.identity.is'>
+				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+				| V.Read<PythonMap, 'expression.binary.logical.and'>
+				| V.Read<PythonMap, 'expression.binary.logical.or'>
+				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.binary.membership.in'>
+				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+				| V.Read<PythonMap, 'expression.binary.shift.left'>
+				| V.Read<PythonMap, 'expression.binary.shift.right'>
+				| V.Read<PythonMap, 'expression.call'>
+				| V.Read<PythonMap, 'expression.call.member'>
+				| V.Read<PythonMap, 'expression.collection.list'>
+				| V.Read<PythonMap, 'expression.collection.map'>
+				| V.Read<PythonMap, 'expression.collection.set'>
+				| V.Read<PythonMap, 'expression.collection.tuple'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
+				| V.Read<PythonMap, 'expression.comprehension.generator'>
+				| V.Read<PythonMap, 'expression.comprehension.list'>
+				| V.Read<PythonMap, 'expression.comprehension.map'>
+				| V.Read<PythonMap, 'expression.comprehension.set'>
+				| V.Read<PythonMap, 'expression.conditional'>
+				| V.Read<PythonMap, 'expression.lambda'>
+				| V.Read<PythonMap, 'expression.member'>
+				| V.Read<PythonMap, 'expression.parenthesized'>
+				| V.Read<PythonMap, 'expression.subscript'>
+				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+				| V.Read<PythonMap, 'expression.unary.negation'>
+				| V.Read<PythonMap, 'expression.unary.not'>
+				| V.Read<PythonMap, 'expression.unary.plus'>
+				| V.Read<PythonMap, 'expression.yield'>
+				| V.Read<PythonMap, 'expression.yield.delegate'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'literal.boolean.false'>
+				| V.Read<PythonMap, 'literal.boolean.true'>
+				| V.Read<PythonMap, 'literal.ellipsis'>
+				| V.Read<PythonMap, 'literal.null'>
+				| V.Read<PythonMap, 'literal.number.float'>
+				| V.Read<PythonMap, 'literal.number.float.leading_point'>
+				| V.Read<PythonMap, 'literal.number.float.scientific'>
+				| V.Read<PythonMap, 'literal.number.integer'>
+				| V.Read<PythonMap, 'literal.number.integer.big'>
+				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+				| V.Read<PythonMap, 'literal.number.integer.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+				| V.Read<PythonMap, 'literal.number.integer.octal'>
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.concatenated'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| V.Read<PythonMap, 'statement.assert'>
+				| V.Text<PythonMap, 'statement.break'>
+				| V.Text<PythonMap, 'statement.continue'>
+				| V.Read<PythonMap, 'statement.delete'>
+				| V.Text<PythonMap, 'statement.empty'>
+				| V.Read<PythonMap, 'statement.exec'>
+				| V.Read<PythonMap, 'statement.global'>
+				| V.Read<PythonMap, 'statement.if'>
+				| V.Read<PythonMap, 'statement.import'>
+				| V.Read<PythonMap, 'statement.import.from'>
+				| V.Read<PythonMap, 'statement.import.future'>
+				| V.Read<PythonMap, 'statement.loop.for_each'>
+				| V.Read<PythonMap, 'statement.loop.while'>
+				| V.Read<PythonMap, 'statement.match'>
+				| V.Read<PythonMap, 'statement.nonlocal'>
+				| V.Read<PythonMap, 'statement.print'>
+				| V.Read<PythonMap, 'statement.resource'>
+				| V.Read<PythonMap, 'statement.return'>
+				| V.Read<PythonMap, 'statement.throw'>
+				| V.Read<PythonMap, 'statement.try'>
+				| 'break'
+				| 'continue'
+				| 'pass'
+				| T.FloatLeadingPoint.Parsed
+				| T.FloatPoint.Parsed
+				| T.FloatScientific.Parsed
+				| T.String.Parsed;
+			readonly typeParameters:
+				| V.Read<PythonMap, 'declaration.type_parameter'>
+				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
+				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
+			readonly $forms: V.Form<'name'>;
+		};
 		readonly 'declaration.member.method.special': {
 			readonly attributes: V.Read<PythonMap, 'attribute'>;
 			readonly doc:
@@ -3152,6 +3684,272 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.method.static': {
+			readonly attributes: V.Read<PythonMap, 'attribute'>;
+			readonly doc:
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| T.String.Parsed;
+			readonly name: V.Read<PythonMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<PythonMap, 'declaration.parameter'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern'>
+				| V.Read<PythonMap, 'pattern.element.spread.map'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'tuple_pattern'>
+				| '*'
+				| '/';
+			readonly returnType:
+				| V.Read<PythonMap, 'expression.assignment'>
+				| V.Read<PythonMap, 'expression.await'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+				| V.Read<PythonMap, 'expression.binary.identity.is'>
+				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+				| V.Read<PythonMap, 'expression.binary.logical.and'>
+				| V.Read<PythonMap, 'expression.binary.logical.or'>
+				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.binary.membership.in'>
+				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+				| V.Read<PythonMap, 'expression.binary.shift.left'>
+				| V.Read<PythonMap, 'expression.binary.shift.right'>
+				| V.Read<PythonMap, 'expression.call'>
+				| V.Read<PythonMap, 'expression.call.member'>
+				| V.Read<PythonMap, 'expression.collection.list'>
+				| V.Read<PythonMap, 'expression.collection.map'>
+				| V.Read<PythonMap, 'expression.collection.set'>
+				| V.Read<PythonMap, 'expression.collection.tuple'>
+				| V.Read<PythonMap, 'expression.comprehension.generator'>
+				| V.Read<PythonMap, 'expression.comprehension.list'>
+				| V.Read<PythonMap, 'expression.comprehension.map'>
+				| V.Read<PythonMap, 'expression.comprehension.set'>
+				| V.Read<PythonMap, 'expression.conditional'>
+				| V.Read<PythonMap, 'expression.lambda'>
+				| V.Read<PythonMap, 'expression.member'>
+				| V.Read<PythonMap, 'expression.parenthesized'>
+				| V.Read<PythonMap, 'expression.subscript'>
+				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+				| V.Read<PythonMap, 'expression.unary.negation'>
+				| V.Read<PythonMap, 'expression.unary.not'>
+				| V.Read<PythonMap, 'expression.unary.plus'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'literal.boolean.false'>
+				| V.Read<PythonMap, 'literal.boolean.true'>
+				| V.Read<PythonMap, 'literal.ellipsis'>
+				| V.Read<PythonMap, 'literal.null'>
+				| V.Read<PythonMap, 'literal.number.float'>
+				| V.Read<PythonMap, 'literal.number.float.leading_point'>
+				| V.Read<PythonMap, 'literal.number.float.scientific'>
+				| V.Read<PythonMap, 'literal.number.integer'>
+				| V.Read<PythonMap, 'literal.number.integer.big'>
+				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+				| V.Read<PythonMap, 'literal.number.integer.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+				| V.Read<PythonMap, 'literal.number.integer.octal'>
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.concatenated'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| V.Read<PythonMap, 'type.constrained'>
+				| V.Read<PythonMap, 'type.element.spread'>
+				| V.Read<PythonMap, 'type.expression.binary.logical.or'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
+				| V.Text<PythonMap, 'type.primitive.boolean'>
+				| V.Text<PythonMap, 'type.primitive.floating.float64'>
+				| V.Text<PythonMap, 'type.primitive.integral'>
+				| V.Text<PythonMap, 'type.primitive.string'>
+				| T.FloatLeadingPoint.Parsed
+				| T.FloatPoint.Parsed
+				| T.FloatScientific.Parsed
+				| T.String.Parsed;
+			readonly statements:
+				| V.Read<PythonMap, 'declaration.constant'>
+				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.class'>
+				| V.Read<PythonMap, 'declaration.type.type_alias'>
+				| V.Read<PythonMap, 'declaration.variable'>
+				| V.Read<PythonMap, 'expression.assignment'>
+				| V.Read<PythonMap, 'expression.assignment.compound.add'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<PythonMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<PythonMap, 'expression.assignment.compound.divide'>
+				| V.Read<PythonMap, 'expression.assignment.compound.exponent'>
+				| V.Read<PythonMap, 'expression.assignment.compound.floor_divide'>
+				| V.Read<PythonMap, 'expression.assignment.compound.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.assignment.compound.modulo'>
+				| V.Read<PythonMap, 'expression.assignment.compound.multiply'>
+				| V.Read<PythonMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<PythonMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<PythonMap, 'expression.assignment.compound.subtract'>
+				| V.Read<PythonMap, 'expression.await'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+				| V.Read<PythonMap, 'expression.binary.identity.is'>
+				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+				| V.Read<PythonMap, 'expression.binary.logical.and'>
+				| V.Read<PythonMap, 'expression.binary.logical.or'>
+				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.binary.membership.in'>
+				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+				| V.Read<PythonMap, 'expression.binary.shift.left'>
+				| V.Read<PythonMap, 'expression.binary.shift.right'>
+				| V.Read<PythonMap, 'expression.call'>
+				| V.Read<PythonMap, 'expression.call.member'>
+				| V.Read<PythonMap, 'expression.collection.list'>
+				| V.Read<PythonMap, 'expression.collection.map'>
+				| V.Read<PythonMap, 'expression.collection.set'>
+				| V.Read<PythonMap, 'expression.collection.tuple'>
+				| V.Read<PythonMap, 'expression.collection.tuple.bare', 'expression_statement_tuple'>
+				| V.Read<PythonMap, 'expression.comprehension.generator'>
+				| V.Read<PythonMap, 'expression.comprehension.list'>
+				| V.Read<PythonMap, 'expression.comprehension.map'>
+				| V.Read<PythonMap, 'expression.comprehension.set'>
+				| V.Read<PythonMap, 'expression.conditional'>
+				| V.Read<PythonMap, 'expression.lambda'>
+				| V.Read<PythonMap, 'expression.member'>
+				| V.Read<PythonMap, 'expression.parenthesized'>
+				| V.Read<PythonMap, 'expression.subscript'>
+				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+				| V.Read<PythonMap, 'expression.unary.negation'>
+				| V.Read<PythonMap, 'expression.unary.not'>
+				| V.Read<PythonMap, 'expression.unary.plus'>
+				| V.Read<PythonMap, 'expression.yield'>
+				| V.Read<PythonMap, 'expression.yield.delegate'>
+				| V.Read<PythonMap, 'identifier'>
+				| V.Read<PythonMap, 'literal.boolean.false'>
+				| V.Read<PythonMap, 'literal.boolean.true'>
+				| V.Read<PythonMap, 'literal.ellipsis'>
+				| V.Read<PythonMap, 'literal.null'>
+				| V.Read<PythonMap, 'literal.number.float'>
+				| V.Read<PythonMap, 'literal.number.float.leading_point'>
+				| V.Read<PythonMap, 'literal.number.float.scientific'>
+				| V.Read<PythonMap, 'literal.number.integer'>
+				| V.Read<PythonMap, 'literal.number.integer.big'>
+				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+				| V.Read<PythonMap, 'literal.number.integer.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+				| V.Read<PythonMap, 'literal.number.integer.octal'>
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.concatenated'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| V.Read<PythonMap, 'statement.assert'>
+				| V.Text<PythonMap, 'statement.break'>
+				| V.Text<PythonMap, 'statement.continue'>
+				| V.Read<PythonMap, 'statement.delete'>
+				| V.Text<PythonMap, 'statement.empty'>
+				| V.Read<PythonMap, 'statement.exec'>
+				| V.Read<PythonMap, 'statement.global'>
+				| V.Read<PythonMap, 'statement.if'>
+				| V.Read<PythonMap, 'statement.import'>
+				| V.Read<PythonMap, 'statement.import.from'>
+				| V.Read<PythonMap, 'statement.import.future'>
+				| V.Read<PythonMap, 'statement.loop.for_each'>
+				| V.Read<PythonMap, 'statement.loop.while'>
+				| V.Read<PythonMap, 'statement.match'>
+				| V.Read<PythonMap, 'statement.nonlocal'>
+				| V.Read<PythonMap, 'statement.print'>
+				| V.Read<PythonMap, 'statement.resource'>
+				| V.Read<PythonMap, 'statement.return'>
+				| V.Read<PythonMap, 'statement.throw'>
+				| V.Read<PythonMap, 'statement.try'>
+				| 'break'
+				| 'continue'
+				| 'pass'
+				| T.FloatLeadingPoint.Parsed
+				| T.FloatPoint.Parsed
+				| T.FloatScientific.Parsed
+				| T.String.Parsed;
+			readonly typeParameters:
+				| V.Read<PythonMap, 'declaration.type_parameter'>
+				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
+				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
+			readonly $forms: V.Form<'name' | 'parameters'>;
+		};
+		readonly 'declaration.member.method.static.private_name': {
 			readonly attributes: V.Read<PythonMap, 'attribute'>;
 			readonly doc:
 				| V.Read<PythonMap, 'literal.string'>
@@ -3732,8 +4530,11 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.member.constructor'>
 				| V.Read<PythonMap, 'declaration.member.method'>
 				| V.Read<PythonMap, 'declaration.member.method.class'>
+				| V.Read<PythonMap, 'declaration.member.method.class.private_name'>
+				| V.Read<PythonMap, 'declaration.member.method.private_name'>
 				| V.Read<PythonMap, 'declaration.member.method.special'>
 				| V.Read<PythonMap, 'declaration.member.method.static'>
+				| V.Read<PythonMap, 'declaration.member.method.static.private_name'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -15738,15 +16539,15 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.declaration.variable'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
@@ -15952,15 +16753,15 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.declaration.variable'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
@@ -16161,15 +16962,15 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'literal.string.raw.multiline'>
 				| V.Read<PythonMap, 'literal.string.unicode'>
 				| V.Read<PythonMap, 'pattern.declaration.variable'>
-				| V.Read<PythonMap, 'pattern.element.spread'>
+				| V.Read<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>
 				| V.Read<PythonMap, 'pattern.element.struct.field'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.add'>
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
@@ -16379,9 +17180,9 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				| V.Read<PythonMap, 'pattern.expression.binary.logical.or'>
 				| V.Read<PythonMap, 'pattern.expression.call.construct'>
-				| V.Read<PythonMap, 'pattern.expression.collection.list'>
+				| V.Read<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.collection.map'>
-				| V.Read<PythonMap, 'pattern.expression.collection.tuple'>
+				| V.Read<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>
 				| V.Read<PythonMap, 'pattern.expression.parenthesized'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
@@ -16718,14 +17519,21 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'statement.block': {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
-				| V.Read<PythonMap, 'declaration.function'>
+				| V.Read<
+						PythonMap,
+						'declaration.function',
+						'constructor_declaration' | 'function_definition' | 'method_declaration'
+				  >
 				| V.Read<PythonMap, 'declaration.member.accessor.getter'>
 				| V.Read<PythonMap, 'declaration.member.accessor.setter'>
 				| V.Read<PythonMap, 'declaration.member.constructor'>
 				| V.Read<PythonMap, 'declaration.member.method'>
 				| V.Read<PythonMap, 'declaration.member.method.class'>
+				| V.Read<PythonMap, 'declaration.member.method.class.private_name'>
+				| V.Read<PythonMap, 'declaration.member.method.private_name'>
 				| V.Read<PythonMap, 'declaration.member.method.special'>
 				| V.Read<PythonMap, 'declaration.member.method.static'>
+				| V.Read<PythonMap, 'declaration.member.method.static.private_name'>
 				| V.Read<PythonMap, 'declaration.type.class'>
 				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
@@ -19956,8 +20764,11 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.class': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.class.private_name': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.private_name': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.special': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.static': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.static.private_name': TSKindId.MethodDeclaration;
 			readonly 'declaration.parameter':
 				| TSKindId.DefaultParameter
 				| TSKindId.TypedDefaultParameter
@@ -20176,10 +20987,13 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'declaration.member.accessor.getter': 'async' | 'override';
 		readonly 'declaration.member.accessor.setter': 'async' | 'override';
 		readonly 'declaration.member.constructor': 'async';
-		readonly 'declaration.member.method': 'async' | 'override' | 'privateName';
+		readonly 'declaration.member.method': 'async' | 'override';
 		readonly 'declaration.member.method.class': 'async' | 'override';
+		readonly 'declaration.member.method.class.private_name': 'async' | 'override';
+		readonly 'declaration.member.method.private_name': 'async' | 'override';
 		readonly 'declaration.member.method.special': 'async' | 'override';
 		readonly 'declaration.member.method.static': 'async' | 'override';
+		readonly 'declaration.member.method.static.private_name': 'async' | 'override';
 		readonly 'declaration.parameter': never;
 		readonly 'declaration.type.class': never;
 		readonly 'declaration.type.type_alias': never;
@@ -20377,8 +21191,17 @@ export interface PythonMap extends V.GrammarMap {
 			readonly class: 'classmethod';
 			readonly override: 'override' | 'typing.override';
 		};
+		readonly 'declaration.member.method.class.private_name': {
+			readonly class: 'classmethod';
+			readonly override: 'override' | 'typing.override';
+		};
+		readonly 'declaration.member.method.private_name': { readonly override: 'override' | 'typing.override' };
 		readonly 'declaration.member.method.special': { readonly override: 'override' | 'typing.override' };
 		readonly 'declaration.member.method.static': {
+			readonly override: 'override' | 'typing.override';
+			readonly static: 'staticmethod';
+		};
+		readonly 'declaration.member.method.static.private_name': {
 			readonly override: 'override' | 'typing.override';
 			readonly static: 'staticmethod';
 		};
@@ -20394,8 +21217,11 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'declaration.member.constructor': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.method': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.method.class': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.method.class.private_name': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.method.private_name': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.method.special': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.method.static': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.method.static.private_name': { readonly attributes: 'attribute' };
 		readonly 'declaration.type.class': { readonly attributes: 'attribute' };
 		readonly 'expression.call.member': { readonly callee: 'expression.member' };
 		readonly 'expression.interpolation': { readonly formatSpec: 'expression.interpolation.format' };
@@ -20502,6 +21328,22 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
 		};
+		readonly 'declaration.member.method.class.private_name': {
+			readonly parameters: {
+				readonly 'pattern.element.spread':
+					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
+					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
+					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.member.method.private_name': {
+			readonly parameters: {
+				readonly 'pattern.element.spread':
+					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
+					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
+					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
+			};
+		};
 		readonly 'declaration.member.method.special': {
 			readonly parameters: {
 				readonly 'pattern.element.spread':
@@ -20511,6 +21353,14 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.static': {
+			readonly parameters: {
+				readonly 'pattern.element.spread':
+					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
+					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
+					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.member.method.static.private_name': {
 			readonly parameters: {
 				readonly 'pattern.element.spread':
 					| Exclude<PythonMap['nodes']['pattern.element.spread'], { readonly $type: ListSplatPattern['$type'] }>
@@ -21079,12 +21929,27 @@ export interface PythonMap extends V.GrammarMap {
 			T.BoundByKindId,
 			T.ParsedByKindId
 		>;
+		readonly 'declaration.member.method.class.private_name': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.private_name': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
 		readonly 'declaration.member.method.special': V.NodesOf<
 			{ readonly statements: TSKindId.DecoratedDefinition },
 			T.BoundByKindId,
 			T.ParsedByKindId
 		>;
 		readonly 'declaration.member.method.static': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.private_name': V.NodesOf<
 			{ readonly statements: TSKindId.DecoratedDefinition },
 			T.BoundByKindId,
 			T.ParsedByKindId
@@ -23717,6 +24582,486 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.variadic': 'variadic';
 			};
 		};
+		readonly 'declaration.member.method.class.private_name': {
+			readonly doc: {
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'pattern.element.spread': 'spread';
+				readonly 'pattern.element.spread.map': 'map';
+				readonly 'pattern.expression.collection.tuple': 'tuple';
+			};
+			readonly returnType: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'add';
+				readonly 'expression.binary.arithmetic.divide': 'divide';
+				readonly 'expression.binary.arithmetic.exponent': 'exponent';
+				readonly 'expression.binary.arithmetic.floor_divide': 'floor_divide';
+				readonly 'expression.binary.arithmetic.modulo': 'modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.chain': 'chain';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
+				readonly 'expression.binary.identity.is': 'is';
+				readonly 'expression.binary.identity.is_not': 'is_not';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.matrix_multiply': 'matrix_multiply';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.not_in': 'not_in';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.collection.list': 'collection.list';
+				readonly 'expression.collection.map': 'collection.map';
+				readonly 'expression.collection.set': 'collection.set';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.comprehension.generator': 'generator';
+				readonly 'expression.comprehension.list': 'comprehension.list';
+				readonly 'expression.comprehension.map': 'comprehension.map';
+				readonly 'expression.comprehension.set': 'comprehension.set';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.ellipsis': 'ellipsis';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.concatenated': 'concatenated';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+				readonly 'type.constrained': 'constrained';
+				readonly 'type.element.spread': 'spread';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
+			};
+			readonly statements: {
+				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.floor_divide': 'compound.floor_divide';
+				readonly 'expression.assignment.compound.matrix_multiply': 'compound.matrix_multiply';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.floor_divide': 'arithmetic.floor_divide';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.chain': 'chain';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
+				readonly 'expression.binary.identity.is': 'is';
+				readonly 'expression.binary.identity.is_not': 'is_not';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.matrix_multiply': 'binary.matrix_multiply';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.not_in': 'not_in';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.collection.list': 'collection.list';
+				readonly 'expression.collection.map': 'collection.map';
+				readonly 'expression.collection.set': 'collection.set';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.collection.tuple.bare': 'bare';
+				readonly 'expression.comprehension.generator': 'generator';
+				readonly 'expression.comprehension.list': 'comprehension.list';
+				readonly 'expression.comprehension.map': 'comprehension.map';
+				readonly 'expression.comprehension.set': 'comprehension.set';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.ellipsis': 'ellipsis';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.concatenated': 'concatenated';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.delete': 'delete';
+				readonly 'statement.exec': 'exec';
+				readonly 'statement.global': 'global';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.from': 'from';
+				readonly 'statement.import.future': 'future';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.match': 'match';
+				readonly 'statement.nonlocal': 'nonlocal';
+				readonly 'statement.print': 'print';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.parameters': 'parameters';
+				readonly 'declaration.type_parameter.variadic': 'variadic';
+			};
+		};
+		readonly 'declaration.member.method.private_name': {
+			readonly doc: {
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'pattern.element.spread': 'spread';
+				readonly 'pattern.element.spread.map': 'map';
+				readonly 'pattern.expression.collection.tuple': 'tuple';
+			};
+			readonly returnType: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'add';
+				readonly 'expression.binary.arithmetic.divide': 'divide';
+				readonly 'expression.binary.arithmetic.exponent': 'exponent';
+				readonly 'expression.binary.arithmetic.floor_divide': 'floor_divide';
+				readonly 'expression.binary.arithmetic.modulo': 'modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.chain': 'chain';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
+				readonly 'expression.binary.identity.is': 'is';
+				readonly 'expression.binary.identity.is_not': 'is_not';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.matrix_multiply': 'matrix_multiply';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.not_in': 'not_in';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.collection.list': 'collection.list';
+				readonly 'expression.collection.map': 'collection.map';
+				readonly 'expression.collection.set': 'collection.set';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.comprehension.generator': 'generator';
+				readonly 'expression.comprehension.list': 'comprehension.list';
+				readonly 'expression.comprehension.map': 'comprehension.map';
+				readonly 'expression.comprehension.set': 'comprehension.set';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.ellipsis': 'ellipsis';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.concatenated': 'concatenated';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+				readonly 'type.constrained': 'constrained';
+				readonly 'type.element.spread': 'spread';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
+			};
+			readonly statements: {
+				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.floor_divide': 'compound.floor_divide';
+				readonly 'expression.assignment.compound.matrix_multiply': 'compound.matrix_multiply';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.floor_divide': 'arithmetic.floor_divide';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.chain': 'chain';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
+				readonly 'expression.binary.identity.is': 'is';
+				readonly 'expression.binary.identity.is_not': 'is_not';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.matrix_multiply': 'binary.matrix_multiply';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.not_in': 'not_in';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.collection.list': 'collection.list';
+				readonly 'expression.collection.map': 'collection.map';
+				readonly 'expression.collection.set': 'collection.set';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.collection.tuple.bare': 'bare';
+				readonly 'expression.comprehension.generator': 'generator';
+				readonly 'expression.comprehension.list': 'comprehension.list';
+				readonly 'expression.comprehension.map': 'comprehension.map';
+				readonly 'expression.comprehension.set': 'comprehension.set';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.ellipsis': 'ellipsis';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.concatenated': 'concatenated';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.delete': 'delete';
+				readonly 'statement.exec': 'exec';
+				readonly 'statement.global': 'global';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.from': 'from';
+				readonly 'statement.import.future': 'future';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.match': 'match';
+				readonly 'statement.nonlocal': 'nonlocal';
+				readonly 'statement.print': 'print';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.parameters': 'parameters';
+				readonly 'declaration.type_parameter.variadic': 'variadic';
+			};
+		};
 		readonly 'declaration.member.method.special': {
 			readonly doc: {
 				readonly 'literal.string': 'string';
@@ -23958,6 +25303,246 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.static': {
+			readonly doc: {
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+			};
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'pattern.element.spread': 'spread';
+				readonly 'pattern.element.spread.map': 'map';
+				readonly 'pattern.expression.collection.tuple': 'tuple';
+			};
+			readonly returnType: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'add';
+				readonly 'expression.binary.arithmetic.divide': 'divide';
+				readonly 'expression.binary.arithmetic.exponent': 'exponent';
+				readonly 'expression.binary.arithmetic.floor_divide': 'floor_divide';
+				readonly 'expression.binary.arithmetic.modulo': 'modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.chain': 'chain';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
+				readonly 'expression.binary.identity.is': 'is';
+				readonly 'expression.binary.identity.is_not': 'is_not';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.matrix_multiply': 'matrix_multiply';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.not_in': 'not_in';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.collection.list': 'collection.list';
+				readonly 'expression.collection.map': 'collection.map';
+				readonly 'expression.collection.set': 'collection.set';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.comprehension.generator': 'generator';
+				readonly 'expression.comprehension.list': 'comprehension.list';
+				readonly 'expression.comprehension.map': 'comprehension.map';
+				readonly 'expression.comprehension.set': 'comprehension.set';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.ellipsis': 'ellipsis';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.concatenated': 'concatenated';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+				readonly 'type.constrained': 'constrained';
+				readonly 'type.element.spread': 'spread';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
+			};
+			readonly statements: {
+				readonly 'declaration.constant': 'constant';
+				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.type_alias': 'type_alias';
+				readonly 'declaration.variable': 'variable';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.exponent': 'compound.exponent';
+				readonly 'expression.assignment.compound.floor_divide': 'compound.floor_divide';
+				readonly 'expression.assignment.compound.matrix_multiply': 'compound.matrix_multiply';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.exponent': 'arithmetic.exponent';
+				readonly 'expression.binary.arithmetic.floor_divide': 'arithmetic.floor_divide';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.chain': 'chain';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
+				readonly 'expression.binary.identity.is': 'is';
+				readonly 'expression.binary.identity.is_not': 'is_not';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.matrix_multiply': 'binary.matrix_multiply';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.not_in': 'not_in';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.collection.list': 'collection.list';
+				readonly 'expression.collection.map': 'collection.map';
+				readonly 'expression.collection.set': 'collection.set';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.collection.tuple.bare': 'bare';
+				readonly 'expression.comprehension.generator': 'generator';
+				readonly 'expression.comprehension.list': 'comprehension.list';
+				readonly 'expression.comprehension.map': 'comprehension.map';
+				readonly 'expression.comprehension.set': 'comprehension.set';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.yield': 'yield';
+				readonly 'expression.yield.delegate': 'delegate';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.ellipsis': 'ellipsis';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.concatenated': 'concatenated';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.delete': 'delete';
+				readonly 'statement.exec': 'exec';
+				readonly 'statement.global': 'global';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.from': 'from';
+				readonly 'statement.import.future': 'future';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.match': 'match';
+				readonly 'statement.nonlocal': 'nonlocal';
+				readonly 'statement.print': 'print';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.parameters': 'parameters';
+				readonly 'declaration.type_parameter.variadic': 'variadic';
+			};
+		};
+		readonly 'declaration.member.method.static.private_name': {
 			readonly doc: {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
@@ -24488,8 +26073,11 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'declaration.member.constructor': 'constructor';
 				readonly 'declaration.member.method': 'method';
 				readonly 'declaration.member.method.class': 'method.class';
+				readonly 'declaration.member.method.class.private_name': 'class.private_name';
+				readonly 'declaration.member.method.private_name': 'method.private_name';
 				readonly 'declaration.member.method.special': 'special';
 				readonly 'declaration.member.method.static': 'static';
+				readonly 'declaration.member.method.static.private_name': 'static.private_name';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
@@ -35314,8 +36902,11 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'declaration.member.constructor': 'constructor';
 				readonly 'declaration.member.method': 'method';
 				readonly 'declaration.member.method.class': 'method.class';
+				readonly 'declaration.member.method.class.private_name': 'class.private_name';
+				readonly 'declaration.member.method.private_name': 'method.private_name';
 				readonly 'declaration.member.method.special': 'special';
 				readonly 'declaration.member.method.static': 'static';
+				readonly 'declaration.member.method.static.private_name': 'static.private_name';
 				readonly 'declaration.type.class': 'type.class';
 				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';

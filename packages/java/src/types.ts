@@ -81,7 +81,6 @@ export type LeafStringMap = {
 	[TSKindId.Super]: 'super';
 	[TSKindId.EmptyStatement]: ';';
 	[TSKindId.DefaultCaseLabel]: 'default';
-	[TSKindId.NativeModifier]: 'native';
 	[TSKindId.BslashLbrace]: '\\{';
 	[TSKindId.Rbrace]: '}';
 	[TSKindId.Lparen]: '(';
@@ -170,6 +169,7 @@ export type LeafStringMap = {
 	[TSKindId.AbstractKeyword]: 'abstract';
 	[TSKindId.StrictfpKeyword]: 'strictfp';
 	[TSKindId.DefaultKeyword]: 'default';
+	[TSKindId.NativeKeyword]: 'native';
 	[TSKindId.TransientKeyword]: 'transient';
 	[TSKindId.VolatileKeyword]: 'volatile';
 	[TSKindId.SealedKeyword]: 'sealed';
@@ -328,10 +328,10 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[124, 'private_keyword'],
 	[125, 'abstract_keyword'],
 	[126, 'strictfp_keyword'],
-	[127, 'transient_keyword'],
-	[128, 'volatile_keyword'],
-	[129, 'non_dashsealed'],
-	[130, 'native_modifier'],
+	[127, 'native_keyword'],
+	[128, 'transient_keyword'],
+	[129, 'volatile_keyword'],
+	[130, 'non_dashsealed'],
 	[131, 'text_block_white_space'],
 	[132, '_line_terminator'],
 	[133, 'case_keyword'],
@@ -720,10 +720,10 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[124, 'private'],
 	[125, 'abstract'],
 	[126, 'strictfp'],
-	[127, 'transient'],
-	[128, 'volatile'],
-	[129, 'non-sealed'],
-	[130, 'native_modifier'],
+	[127, 'native'],
+	[128, 'transient'],
+	[129, 'volatile'],
+	[130, 'non-sealed'],
 	[131, 'text_block_white_space'],
 	[132, '\n'],
 	[133, 'case'],
@@ -1241,14 +1241,14 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.AbstractKeyword;
 		case 'strictfp_keyword':
 			return TSKindId.StrictfpKeyword;
+		case 'native_keyword':
+			return TSKindId.NativeKeyword;
 		case 'transient_keyword':
 			return TSKindId.TransientKeyword;
 		case 'volatile_keyword':
 			return TSKindId.VolatileKeyword;
 		case 'non_dashsealed':
 			return TSKindId.NonDashsealed;
-		case 'native_modifier':
-			return TSKindId.NativeModifier;
 		case 'text_block_white_space':
 			return TSKindId.TextBlockWhiteSpace;
 		case '_line_terminator':
@@ -1969,6 +1969,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.AbstractKeyword;
 		case 'strictfp':
 			return TSKindId.StrictfpKeyword;
+		case 'native':
+			return TSKindId.NativeKeyword;
 		case 'transient':
 			return TSKindId.TransientKeyword;
 		case 'volatile':
@@ -4185,7 +4187,7 @@ export interface CatchFormalParameter {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -5104,7 +5106,7 @@ export interface EnumDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -5338,7 +5340,7 @@ export interface EnumConstant {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -5476,7 +5478,7 @@ export interface ClassDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -5624,7 +5626,7 @@ export interface Modifiers {
 		| TSKindId.StrictfpKeyword
 		| TSKindId.DefaultKeyword
 		| TSKindId.SynchronizedKeyword
-		| TSKindId.NativeModifier
+		| TSKindId.NativeKeyword
 		| TSKindId.TransientKeyword
 		| TSKindId.VolatileKeyword
 		| TSKindId.SealedKeyword
@@ -5659,7 +5661,7 @@ export interface Modifiers {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -5686,7 +5688,7 @@ export interface Modifiers {
 				| TSKindId.StrictfpKeyword
 				| TSKindId.DefaultKeyword
 				| TSKindId.SynchronizedKeyword
-				| TSKindId.NativeModifier
+				| TSKindId.NativeKeyword
 				| TSKindId.TransientKeyword
 				| TSKindId.VolatileKeyword
 				| TSKindId.SealedKeyword
@@ -5712,7 +5714,7 @@ export interface Modifiers {
 		| TSKindId.StrictfpKeyword
 		| TSKindId.DefaultKeyword
 		| TSKindId.SynchronizedKeyword
-		| TSKindId.NativeModifier
+		| TSKindId.NativeKeyword
 		| TSKindId.TransientKeyword
 		| TSKindId.VolatileKeyword
 		| TSKindId.SealedKeyword
@@ -6179,7 +6181,7 @@ export interface ConstructorDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -6363,7 +6365,7 @@ export interface FieldDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -6483,7 +6485,7 @@ export interface RecordDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -6642,7 +6644,7 @@ export interface AnnotationTypeDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -6822,7 +6824,7 @@ export interface AnnotationTypeElementDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -6942,7 +6944,7 @@ export interface InterfaceDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -7222,7 +7224,7 @@ export interface ConstantDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -7651,7 +7653,7 @@ export interface FormalParameter {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -7806,7 +7808,7 @@ export interface SpreadParameter {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -7940,7 +7942,7 @@ export interface LocalVariableDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -8057,7 +8059,7 @@ export interface MethodDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -8200,7 +8202,7 @@ export interface CompactConstructorDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -8724,7 +8726,7 @@ export interface EnhancedForVariable {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -9809,7 +9811,7 @@ export interface ResourceDeclaration {
 					| TSKindId.StrictfpKeyword
 					| TSKindId.DefaultKeyword
 					| TSKindId.SynchronizedKeyword
-					| TSKindId.NativeModifier
+					| TSKindId.NativeKeyword
 					| TSKindId.TransientKeyword
 					| TSKindId.VolatileKeyword
 					| TSKindId.SealedKeyword
@@ -10594,10 +10596,10 @@ type _N21 =
 	| TSKindId.PrivateKeyword
 	| TSKindId.AbstractKeyword
 	| TSKindId.StrictfpKeyword
+	| TSKindId.NativeKeyword
 	| TSKindId.TransientKeyword
 	| TSKindId.VolatileKeyword
-	| TSKindId.NonDashsealed
-	| TSKindId.NativeModifier;
+	| TSKindId.NonDashsealed;
 type _N22 = TSKindId.Identifier | TSKindId.FieldAccess | TSKindId.ResourceDeclaration;
 type _N23 =
 	| TSKindId.AssignmentExpression
@@ -10937,8 +10939,6 @@ export type Identifier = Terminal<TSKindId.Identifier, string>;
 export type EmptyStatement = TSKindId.EmptyStatement;
 
 export type DefaultCaseLabel = TSKindId.DefaultCaseLabel;
-
-export type NativeModifier = TSKindId.NativeModifier;
 
 export type TextBlockWhiteSpace = Terminal<TSKindId.TextBlockWhiteSpace, string>;
 
@@ -13127,9 +13127,6 @@ export namespace Modifiers {
 				};
 				readonly end?: LayoutKindId;
 				readonly markerAnnotation?: {
-					readonly after?: LayoutKindId;
-				};
-				readonly nativeModifier?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly separator?: WhitespaceKindId;
@@ -17466,8 +17463,6 @@ export interface DefaultCaseLabelNs extends KeywordNs<
 	TSKindId.DefaultCaseLabel
 > {}
 
-export interface NativeModifierNs extends KeywordNs<TSKindId.NativeModifier, 'native', TSKindId.NativeModifier> {}
-
 export interface TightNs extends LayoutNs<TSKindId.Tight, TSKindId.Tight> {}
 
 export interface SpaceNs extends LayoutNs<TSKindId.Space, TSKindId.Space> {}
@@ -17683,7 +17678,6 @@ export interface NamespaceMap {
 	[TSKindId.Super]: SuperNs;
 	[TSKindId.EmptyStatement]: EmptyStatementNs;
 	[TSKindId.DefaultCaseLabel]: DefaultCaseLabelNs;
-	[TSKindId.NativeModifier]: NativeModifierNs;
 	[TSKindId.Tight]: TightNs;
 	[TSKindId.Space]: SpaceNs;
 	[TSKindId.Tab]: TabNs;
@@ -18055,7 +18049,6 @@ export type FixedTextKindId =
 	| TSKindId.Super
 	| TSKindId.EmptyStatement
 	| TSKindId.DefaultCaseLabel
-	| TSKindId.NativeModifier
 	| TSKindId.Space
 	| TSKindId.Tab
 	| TSKindId.Newline
@@ -18149,6 +18142,7 @@ export type FixedTextKindId =
 	| TSKindId.AbstractKeyword
 	| TSKindId.StrictfpKeyword
 	| TSKindId.DefaultKeyword
+	| TSKindId.NativeKeyword
 	| TSKindId.TransientKeyword
 	| TSKindId.VolatileKeyword
 	| TSKindId.SealedKeyword
@@ -18352,7 +18346,6 @@ export interface TypeKeyOf {
 	[TSKindId.Super]: 'super';
 	[TSKindId.EmptyStatement]: 'emptyStatement';
 	[TSKindId.DefaultCaseLabel]: 'defaultCaseLabel';
-	[TSKindId.NativeModifier]: 'nativeModifier';
 	[TSKindId.Tight]: 'tight';
 	[TSKindId.Space]: 'space';
 	[TSKindId.Tab]: 'tab';
@@ -20328,7 +20321,7 @@ export namespace Modifiers {
 						| TSKindId.StrictfpKeyword
 						| TSKindId.DefaultKeyword
 						| TSKindId.SynchronizedKeyword
-						| TSKindId.NativeModifier
+						| TSKindId.NativeKeyword
 						| TSKindId.TransientKeyword
 						| TSKindId.VolatileKeyword
 						| TSKindId.SealedKeyword
@@ -20351,7 +20344,7 @@ export namespace Modifiers {
 							| TSKindId.StrictfpKeyword
 							| TSKindId.DefaultKeyword
 							| TSKindId.SynchronizedKeyword
-							| TSKindId.NativeModifier
+							| TSKindId.NativeKeyword
 							| TSKindId.TransientKeyword
 							| TSKindId.VolatileKeyword
 							| TSKindId.SealedKeyword
@@ -20376,7 +20369,7 @@ export namespace Modifiers {
 								| TSKindId.StrictfpKeyword
 								| TSKindId.DefaultKeyword
 								| TSKindId.SynchronizedKeyword
-								| TSKindId.NativeModifier
+								| TSKindId.NativeKeyword
 								| TSKindId.TransientKeyword
 								| TSKindId.VolatileKeyword
 								| TSKindId.SealedKeyword
@@ -20404,7 +20397,7 @@ export namespace Modifiers {
 							| TSKindId.StrictfpKeyword
 							| TSKindId.DefaultKeyword
 							| TSKindId.SynchronizedKeyword
-							| TSKindId.NativeModifier
+							| TSKindId.NativeKeyword
 							| TSKindId.TransientKeyword
 							| TSKindId.VolatileKeyword
 							| TSKindId.SealedKeyword
@@ -23304,17 +23297,6 @@ export namespace DefaultCaseLabel {
 	export type BuildArgs = DefaultCaseLabelNs['BuildArgs'];
 	export type LooseArgs = DefaultCaseLabelNs['LooseArgs'];
 	export type Kind = TSKindId.DefaultCaseLabel;
-}
-
-export namespace NativeModifier {
-	export type Config = NativeModifierNs['Config'];
-	export type Bound = NativeModifierNs['Bound'];
-	export type Parsed = NativeModifierNs['Bound'];
-	export type Loose = NativeModifierNs['Loose'];
-	export type LooseConfig = NativeModifierNs['LooseConfig'];
-	export type BuildArgs = NativeModifierNs['BuildArgs'];
-	export type LooseArgs = NativeModifierNs['LooseArgs'];
-	export type Kind = TSKindId.NativeModifier;
 }
 
 export namespace Tight {

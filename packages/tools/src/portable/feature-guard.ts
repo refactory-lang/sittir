@@ -1,4 +1,4 @@
-import { byCodepoint, compositionOf, declaredModifiers, derive, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, VOCABULARY_DIR, type Vocabulary, wrappedSlots } from '@sittir/codegen/bindings';
+import { byCodepoint, compositionOf, declaredModifiers, derive, lineageOf, readVocabulary, readVocabularySource, resolveRoutes, snake, VOCABULARY_DIR, type Vocabulary, wrappedSlots } from '@sittir/codegen/bindings';
 import { readPortableTable } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
@@ -52,13 +52,20 @@ export function guardRows(p: Plan, vocabulary: Pick<Vocabulary, 'slots'>, compos
 		if (feature !== undefined && !composed.has(feature)) rows.push({ feature, path, slot, side: 'claimed-not-composed' });
 	}
 	const reached = (path: string): boolean => composes(composed, p.kinds.get(path));
+	const derived = (path: string): boolean => p.kinds.get(path)?.value !== undefined;
+	const given = p.facts.derived.filter(({ path }) => holdsPath(held, path));
+	const [valuesHeld, linesHeld] = [new Set(given.map(({ value }) => value)), new Set(given.map(({ line }) => line))];
 	for (const feature of [...composed].sort(byCodepoint)) {
 		for (const kind of p.kinds.values())
-			if (kind.feature?.name === feature && reached(kind.path) && !holdsPath(held, kind.path)) rows.push({ feature, path: kind.path, side: 'composed-not-claimed' });
+			if (kind.feature?.name === feature && reached(kind.path) && !derived(kind.path) && !holdsPath(held, kind.path)) rows.push({ feature, path: kind.path, side: 'composed-not-claimed' });
 		for (const alias of p.aliases) if (alias.feature === feature && !holdsPath(held, alias.target)) rows.push({ feature, path: alias.path, side: 'composed-not-claimed' });
+		for (const value of p.facts.values)
+			if (value.feature === feature && !valuesHeld.has(value.qname)) rows.push({ feature, path: value.qname.split('.').map(snake).join('.'), side: 'composed-not-claimed' });
+		for (const line of p.facts.lines)
+			if (line.takes && line.feature === feature && reached(line.path) && !linesHeld.has(line)) rows.push({ feature, path: line.path, slot: line.fact, side: 'composed-not-claimed' });
 		for (const [path, slots] of p.owned)
 			for (const [slot, o] of slots)
-				if (o.feature.name === feature && reached(path) && vocabulary.slots(path).has(slot) && !UNHELD_SLOTS.includes(slotKey(path, slot)) && !holdsSlot(held, path, slot))
+				if (o.feature.name === feature && reached(path) && !derived(path) && vocabulary.slots(path).has(slot) && !UNHELD_SLOTS.includes(slotKey(path, slot)) && !holdsSlot(held, path, slot))
 					rows.push({ feature, path, slot, side: 'composed-not-claimed' });
 	}
 	return rows;

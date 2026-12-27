@@ -7,4 +7,4 @@
 // (packages/java/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "e4ab9fc3351440ce14deeb6d4f7af97034641a98ff0d53085b0c62af7042c836";
+pub const RENDER_MODULE_HASH: &str = "d30e0c661de974463e0bd09c4799a40e6a4b3c7cf6c25a415759c4e0bbaaba32";

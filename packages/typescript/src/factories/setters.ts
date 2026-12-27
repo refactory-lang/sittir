@@ -146,8 +146,9 @@ import {
 	place78,
 	place79,
 	place8,
-	place83,
+	place81,
 	place84,
+	place85,
 	placeClassBodyMember,
 	placeEach,
 	placeEnumBodyElement,
@@ -21483,8 +21484,8 @@ function withAbstractMethodSignaturePlain(node: object, setter: string, args: re
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignaturePlain$set(node, 'name', { name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignaturePlain$set(node, 'name', { name: place81(value) })
 					)
 				)
 			);
@@ -21731,8 +21732,8 @@ function withAbstractMethodSignatureGetter(node: object, setter: string, args: r
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignatureGetter$set(node, 'name', { name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureGetter$set(node, 'name', { name: place81(value) })
 					)
 				)
 			);
@@ -21887,8 +21888,8 @@ function withAbstractMethodSignatureSetter(node: object, setter: string, args: r
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignatureSetter$set(node, 'name', { name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureSetter$set(node, 'name', { name: place81(value) })
 					)
 				)
 			);
@@ -23529,7 +23530,7 @@ function withExportDeclarationNamespace(node: object, setter: string, args: read
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.NamespaceExport>) =>
-							buildExportDeclarationNamespace$set(node, 'names', { names: place83(value) })
+							buildExportDeclarationNamespace$set(node, 'names', { names: place84(value) })
 					)
 				)
 			);
@@ -24448,7 +24449,7 @@ function withFormalParametersElementsReceiver(node: object, setter: string, args
 						},
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver$set(node, 'formalParametersElementsReceiverGroup', {
-								formalParametersElementsReceiverGroup: place84(value)
+								formalParametersElementsReceiverGroup: place85(value)
 							})
 					)
 				)
@@ -25194,65 +25195,65 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withOrTypeExpression(node, setter, args);
 		case 455 /* AndTypeExpression */:
 			return withAndTypeExpression(node, setter, args);
-		case 459 /* SetterParameters */:
+		case 460 /* SetterParameters */:
 			return withSetterParameters(node, setter, args);
-		case 460 /* SetterParameter */:
+		case 461 /* SetterParameter */:
 			return withSetterParameter(node, setter, args);
-		case 483 /* MethodDefinitionPlain */:
+		case 484 /* MethodDefinitionPlain */:
 			return withMethodDefinitionPlain(node, setter, args);
-		case 484 /* MethodDefinitionGetter */:
+		case 485 /* MethodDefinitionGetter */:
 			return withMethodDefinitionGetter(node, setter, args);
-		case 485 /* MethodDefinitionSetter */:
+		case 486 /* MethodDefinitionSetter */:
 			return withMethodDefinitionSetter(node, setter, args);
-		case 486 /* MethodSignaturePlain */:
+		case 487 /* MethodSignaturePlain */:
 			return withMethodSignaturePlain(node, setter, args);
-		case 487 /* MethodSignatureGetter */:
+		case 488 /* MethodSignatureGetter */:
 			return withMethodSignatureGetter(node, setter, args);
-		case 488 /* MethodSignatureSetter */:
+		case 489 /* MethodSignatureSetter */:
 			return withMethodSignatureSetter(node, setter, args);
-		case 490 /* ImportAliasEntityName */:
+		case 491 /* ImportAliasEntityName */:
 			return withImportAliasEntityName(node, setter, args);
-		case 491 /* ImportAliasExternalModuleReference */:
+		case 492 /* ImportAliasExternalModuleReference */:
 			return withImportAliasExternalModuleReference(node, setter, args);
-		case 492 /* AbstractMethodSignaturePlain */:
+		case 493 /* AbstractMethodSignaturePlain */:
 			return withAbstractMethodSignaturePlain(node, setter, args);
-		case 493 /* AbstractMethodSignatureGetter */:
+		case 494 /* AbstractMethodSignatureGetter */:
 			return withAbstractMethodSignatureGetter(node, setter, args);
-		case 494 /* AbstractMethodSignatureSetter */:
+		case 495 /* AbstractMethodSignatureSetter */:
 			return withAbstractMethodSignatureSetter(node, setter, args);
-		case 495 /* PublicFieldDefinitionPlain */:
+		case 496 /* PublicFieldDefinitionPlain */:
 			return withPublicFieldDefinitionPlain(node, setter, args);
-		case 496 /* PublicFieldDefinitionAccessor */:
+		case 497 /* PublicFieldDefinitionAccessor */:
 			return withPublicFieldDefinitionAccessor(node, setter, args);
-		case 497 /* PublicFieldDefinitionAccessorDefinite */:
+		case 498 /* PublicFieldDefinitionAccessorDefinite */:
 			return withPublicFieldDefinitionAccessorDefinite(node, setter, args);
-		case 498 /* ObjectProperties */:
+		case 499 /* ObjectProperties */:
 			return withObjectProperties(node, setter, args);
-		case 499 /* ObjectPatternProperties */:
+		case 500 /* ObjectPatternProperties */:
 			return withObjectPatternProperties(node, setter, args);
-		case 500 /* ExportDeclarationNamed */:
+		case 501 /* ExportDeclarationNamed */:
 			return withExportDeclarationNamed(node, setter, args);
-		case 501 /* ExportDeclarationFrom */:
+		case 502 /* ExportDeclarationFrom */:
 			return withExportDeclarationFrom(node, setter, args);
-		case 502 /* ExportDeclarationNamespace */:
+		case 503 /* ExportDeclarationNamespace */:
 			return withExportDeclarationNamespace(node, setter, args);
-		case 503 /* ExportDeclarationAll */:
+		case 504 /* ExportDeclarationAll */:
 			return withExportDeclarationAll(node, setter, args);
-		case 504 /* ExportAssignmentDefault */:
+		case 505 /* ExportAssignmentDefault */:
 			return withExportAssignmentDefault(node, setter, args);
-		case 505 /* ExportAssignmentEquals */:
+		case 506 /* ExportAssignmentEquals */:
 			return withExportAssignmentEquals(node, setter, args);
-		case 506 /* ExportedDeclarationPlain */:
+		case 507 /* ExportedDeclarationPlain */:
 			return withExportedDeclarationPlain(node, setter, args);
-		case 507 /* ExportedDeclarationDefault */:
+		case 508 /* ExportedDeclarationDefault */:
 			return withExportedDeclarationDefault(node, setter, args);
-		case 513 /* ReceiverParameterDeclaration */:
+		case 514 /* ReceiverParameterDeclaration */:
 			return withReceiverParameterDeclaration(node, setter, args);
-		case 514 /* FormalParametersElementsReceiver */:
+		case 515 /* FormalParametersElementsReceiver */:
 			return withFormalParametersElementsReceiver(node, setter, args);
-		case 515 /* FormalParametersElementsReceiverGroup */:
+		case 516 /* FormalParametersElementsReceiverGroup */:
 			return withFormalParametersElementsReceiverGroup(node, setter, args);
-		case 549 /* InterfaceBody */:
+		case 550 /* InterfaceBody */:
 			return withInterfaceBody(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);

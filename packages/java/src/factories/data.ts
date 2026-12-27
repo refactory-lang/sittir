@@ -1161,7 +1161,7 @@ export function buildModifiers$data(
 			| TSKindId.StrictfpKeyword
 			| TSKindId.DefaultKeyword
 			| TSKindId.SynchronizedKeyword
-			| TSKindId.NativeModifier
+			| TSKindId.NativeKeyword
 			| TSKindId.TransientKeyword
 			| TSKindId.VolatileKeyword
 			| TSKindId.SealedKeyword

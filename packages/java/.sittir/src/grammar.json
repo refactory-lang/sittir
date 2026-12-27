@@ -5354,7 +5354,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "native_modifier"
+              "name": "_kw_native"
             },
             {
               "type": "SYMBOL",
@@ -8316,6 +8316,10 @@
       "type": "STRING",
       "value": "synchronized"
     },
+    "_kw_native": {
+      "type": "STRING",
+      "value": "native"
+    },
     "_kw_transient": {
       "type": "STRING",
       "value": "transient"
@@ -8621,10 +8625,6 @@
           }
         }
       ]
-    },
-    "native_modifier": {
-      "type": "STRING",
-      "value": "native"
     },
     "qualified_super_constructor": {
       "type": "SEQ",
@@ -11093,6 +11093,7 @@
     "_kw_strictfp",
     "_kw_default",
     "_kw_synchronized",
+    "_kw_native",
     "_kw_transient",
     "_kw_volatile",
     "_kw_sealed",

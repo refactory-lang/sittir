@@ -334,7 +334,6 @@ export const buildModuleImportDeclaration = /* @__PURE__ */ dispatched(
 export const buildWildcardBound = /* @__PURE__ */ dispatched(
 	() => records()?.buildWildcardBound ?? O.buildWildcardBound
 );
-export const buildNativeModifier = O.buildNativeModifier;
 export const buildQualifiedSuperConstructor = /* @__PURE__ */ dispatched(
 	() => records()?.buildQualifiedSuperConstructor ?? O.buildQualifiedSuperConstructor
 );
@@ -788,7 +787,7 @@ export function placeStringLiteral<T>(value: T): T {
 		case TSKindId.ObjectCreationExpressionQualified:
 		case TSKindId.UpdateExpressionPostfix:
 		case TSKindId.UpdateExpressionPrefix:
-			return buildStringLiteralLine(place57(value) as never) as T;
+			return buildStringLiteralLine(place56(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1002,14 +1001,14 @@ export function place17<T>(value: T): T {
 		case TSKindId.PrivateKeyword:
 		case TSKindId.AbstractKeyword:
 		case TSKindId.StrictfpKeyword:
+		case TSKindId.NativeKeyword:
 		case TSKindId.TransientKeyword:
 		case TSKindId.VolatileKeyword:
 		case TSKindId.NonDashsealed:
-		case TSKindId.NativeModifier:
 		case TSKindId.MarkerAnnotation:
 		case TSKindId.Annotation:
 		case TSKindId.ScopedIdentifier:
-			return buildModifiers(place33(value) as never) as T;
+			return buildModifiers(place5(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1099,7 +1098,7 @@ export function place21<T>(value: T): T {
 		case TSKindId.FieldAccess:
 		case TSKindId.Resource:
 		case TSKindId.ResourceDeclaration:
-			return buildResources(place50(value) as never) as T;
+			return buildResources(place49(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1276,7 +1275,7 @@ export function place27<T>(value: T): T {
 		case TSKindId.ScopedTypeIdentifier:
 		case TSKindId.GenericType:
 		case TSKindId.ArrayType:
-			return buildSuperInterfaces(place36(value) as never) as T;
+			return buildSuperInterfaces(place35(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1288,7 +1287,7 @@ export function place28<T>(value: T): T {
 			return value;
 		case TSKindId.Identifier:
 		case TSKindId.EnumConstant:
-			return buildEnumConstants(place51(value) as never) as T;
+			return buildEnumConstants(place50(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1322,7 +1321,7 @@ export function place30<T>(value: T): T {
 			return value;
 		case TSKindId.Identifier:
 		case TSKindId.TypeParameter:
-			return buildTypeParameters(place34(value) as never) as T;
+			return buildTypeParameters(place33(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1369,7 +1368,7 @@ export function place32<T>(value: T): T {
 		case TSKindId.ScopedTypeIdentifier:
 		case TSKindId.GenericType:
 		case TSKindId.ArrayType:
-			return buildPermits(place36(value) as never) as T;
+			return buildPermits(place35(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1378,23 +1377,13 @@ export function place32<T>(value: T): T {
 export function place33<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
-		case TSKindId.ScopedIdentifier:
-			return buildMarkerAnnotation(value as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place34<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.Identifier:
 			return buildTypeParameter({ name: value } as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place35<T>(value: T): T {
+export function place34<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TypeBound:
 			return value;
@@ -1417,7 +1406,7 @@ export function place35<T>(value: T): T {
 	}
 }
 
-export function place36<T>(value: T): T {
+export function place35<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TypeList:
 			return value;
@@ -1440,7 +1429,7 @@ export function place36<T>(value: T): T {
 	}
 }
 
-export function place37<T>(value: T): T {
+export function place36<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParameters:
 			return value;
@@ -1449,13 +1438,13 @@ export function place37<T>(value: T): T {
 		case TSKindId.SpreadParameter:
 		case TSKindId.FormalParametersElements:
 		case TSKindId.FormalParametersElementsReceiver:
-			return buildFormalParameters(place49(value) as never) as T;
+			return buildFormalParameters(place48(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place38<T>(value: T): T {
+export function place37<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Throws:
 			return value;
@@ -1478,7 +1467,7 @@ export function place38<T>(value: T): T {
 	}
 }
 
-export function place39<T>(value: T): T {
+export function place38<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ConstructorBody:
 			return value;
@@ -1520,13 +1509,13 @@ export function place39<T>(value: T): T {
 		case TSKindId.UpdateExpressionPostfix:
 		case TSKindId.UpdateExpressionPrefix:
 		case TSKindId.SwitchStatement:
-			return buildConstructorBody(place40(value) as never) as T;
+			return buildConstructorBody(place39(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place40<T>(value: T): T {
+export function place39<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.AssignmentExpression:
 		case TSKindId.ObjectCreationExpression:
@@ -1541,7 +1530,7 @@ export function place40<T>(value: T): T {
 	}
 }
 
-export function place41<T>(value: T): T {
+export function place40<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.VariableDeclarator:
 			return value;
@@ -1553,20 +1542,20 @@ export function place41<T>(value: T): T {
 	}
 }
 
-export function place42<T>(value: T): T {
+export function place41<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParameters:
 			return value;
 		case TSKindId.FormalParameter:
 		case TSKindId.SpreadParameter:
 		case TSKindId.FormalParametersElements:
-			return buildFormalParameters(place61(value) as never) as T;
+			return buildFormalParameters(place60(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place43<T>(value: T): T {
+export function place42<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.AnnotationTypeBody:
 			return value;
@@ -1583,7 +1572,7 @@ export function place43<T>(value: T): T {
 	}
 }
 
-export function place44<T>(value: T): T {
+export function place43<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ExtendsInterfaces:
 			return value;
@@ -1601,13 +1590,13 @@ export function place44<T>(value: T): T {
 		case TSKindId.ScopedTypeIdentifier:
 		case TSKindId.GenericType:
 		case TSKindId.ArrayType:
-			return buildExtendsInterfaces(place36(value) as never) as T;
+			return buildExtendsInterfaces(place35(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place45<T>(value: T): T {
+export function place44<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.InterfaceBody:
 			return value;
@@ -1625,7 +1614,7 @@ export function place45<T>(value: T): T {
 	}
 }
 
-export function place46<T>(value: T): T {
+export function place45<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.UnqualifiedObjectCreationExpression:
 		case TSKindId.ObjectCreationExpressionQualified:
@@ -1637,7 +1626,7 @@ export function place46<T>(value: T): T {
 	}
 }
 
-export function place47<T>(value: T): T {
+export function place46<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.VariableInitializers:
 			return value;
@@ -1685,13 +1674,13 @@ export function place47<T>(value: T): T {
 		case TSKindId.StringLiteralTextBlock:
 		case TSKindId.UpdateExpressionPostfix:
 		case TSKindId.UpdateExpressionPrefix:
-			return buildVariableInitializers(place46(value) as never) as T;
+			return buildVariableInitializers(place45(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place48<T>(value: T): T {
+export function place47<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TypeArguments:
 			return value;
@@ -1715,7 +1704,7 @@ export function place48<T>(value: T): T {
 	}
 }
 
-export function place49<T>(value: T, itemsOf?: number): T {
+export function place48<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElements:
 		case TSKindId.FormalParametersElementsReceiver:
@@ -1732,7 +1721,7 @@ export function place49<T>(value: T, itemsOf?: number): T {
 	}
 }
 
-export function place50<T>(value: T): T {
+export function place49<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Resource:
 			return value;
@@ -1745,7 +1734,7 @@ export function place50<T>(value: T): T {
 	}
 }
 
-export function place51<T>(value: T): T {
+export function place50<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 			return buildEnumConstant({ name: value } as never) as T;
@@ -1754,7 +1743,7 @@ export function place51<T>(value: T): T {
 	}
 }
 
-export function place52<T>(value: T): T {
+export function place51<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.UnqualifiedObjectCreationExpression:
 		case TSKindId.ObjectCreationExpressionQualified:
@@ -1764,7 +1753,7 @@ export function place52<T>(value: T): T {
 	}
 }
 
-export function place53<T>(value: T): T {
+export function place52<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Block:
 		case TSKindId.ExpressionStatement:
@@ -1783,7 +1772,7 @@ export function place53<T>(value: T): T {
 	}
 }
 
-export function place54<T>(value: T): T {
+export function place53<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ArrayInitializer:
 			return value;
@@ -1831,13 +1820,13 @@ export function place54<T>(value: T): T {
 		case TSKindId.StringLiteralTextBlock:
 		case TSKindId.UpdateExpressionPostfix:
 		case TSKindId.UpdateExpressionPrefix:
-			return buildArrayInitializer(place47(value) as never) as T;
+			return buildArrayInitializer(place46(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place55<T>(value: T): T {
+export function place54<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Pattern:
 			return value;
@@ -1849,7 +1838,7 @@ export function place55<T>(value: T): T {
 	}
 }
 
-export function place56<T>(value: T): T {
+export function place55<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Guard:
 			return value;
@@ -1902,7 +1891,7 @@ export function place56<T>(value: T): T {
 	}
 }
 
-export function place57<T>(value: T): T {
+export function place56<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.StringFragment:
 		case TSKindId.EscapeSequenceSimple:
@@ -1959,7 +1948,7 @@ export function place57<T>(value: T): T {
 	}
 }
 
-export function place58<T>(value: T): T {
+export function place57<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.EscapeSequenceSimple:
 		case TSKindId.EscapeSequenceOctal:
@@ -2017,7 +2006,7 @@ export function place58<T>(value: T): T {
 	}
 }
 
-export function place59<T>(value: T): T {
+export function place58<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.CastExpression:
 		case TSKindId.AssignmentExpression:
@@ -2037,7 +2026,7 @@ export function place59<T>(value: T): T {
 	}
 }
 
-export function place60<T>(value: T): T {
+export function place59<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.SwitchStatementBlock:
 			return value;
@@ -2049,7 +2038,7 @@ export function place60<T>(value: T): T {
 	}
 }
 
-export function place61<T>(value: T): T {
+export function place60<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElements:
 			return value;
@@ -2061,14 +2050,14 @@ export function place61<T>(value: T): T {
 	}
 }
 
-export function place62<T>(value: T): T {
+export function place61<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElementsReceiverGroup:
 			return value;
 		case TSKindId.FormalParameter:
 		case TSKindId.SpreadParameter:
 		case TSKindId.FormalParametersElements:
-			return buildFormalParametersElementsReceiverGroup(place61(value) as never) as T;
+			return buildFormalParametersElementsReceiverGroup(place60(value) as never) as T;
 		default:
 			return value;
 	}
@@ -2212,7 +2201,6 @@ export const _factoryMap = {
 	default_case_label: buildDefaultCaseLabel,
 	module_import_declaration: buildModuleImportDeclaration,
 	wildcard_bound: buildWildcardBound,
-	native_modifier: buildNativeModifier,
 	qualified_super_constructor: buildQualifiedSuperConstructor,
 	formal_parameters_elements: buildFormalParametersElements,
 	dimension: buildDimension,

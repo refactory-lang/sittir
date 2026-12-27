@@ -212,10 +212,10 @@ describe('the portable build table', () => {
 	});
 
 	it("keys an arm built through its holder's mount by its own kind, and names the holder", () => {
-		const pub = armsOf('rust', 'modifier.visibility.public')[0]!;
-		expect(pub.kind).toBe(rust.kinds.VisibilityModifierPublic);
-		expect(pub.builder).toBe('visibilityModifier.public');
-		expect(pub.mounted).toEqual({ call: 'child', key: 'content', holder: rust.kinds.VisibilityModifier });
+		const negative = armsOf('typescript', 'literal.number.negative')[0]!;
+		expect(negative.kind).toBe(typescript.kinds.LiteralTypeNegativeNumber);
+		expect(negative.builder).toBe('literalType.negativeNumber');
+		expect(negative.mounted).toEqual({ call: 'child', key: 'content', holder: typescript.kinds.LiteralType });
 	});
 
 	it('builds a kind mounted in several holders once per mount a seat reaches, and never at the root', () => {
@@ -268,7 +268,7 @@ describe('the portable build table', () => {
 		const [traitForm, fnForm] = armsOf('rust', 'type.expression.function');
 		expect([traitForm!.kind, fnForm!.kind]).toEqual([rust.kinds.FunctionTypeTrait, rust.kinds.FunctionTypePointer]);
 		expect([traitForm!.presets, fnForm!.presets]).toEqual([[], []]);
-		expect(traitForm!.when).toEqual([{ absent: ['extern', 'typeParameters'], required: ['trait'] }]);
+		expect(traitForm!.when).toEqual([{ absent: ['typeParameters'], required: ['trait'] }]);
 		expect(fnForm!.when).toEqual([{ absent: ['trait'], required: [] }]);
 	});
 

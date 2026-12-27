@@ -9,7 +9,7 @@ const runtimes = {
 	object: await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage: 'object' }))),
 	arena: await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage: 'arena' })))
 };
-const extern = { $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } };
+const abi = { $path: 'literal.string', elements: ['C'] };
 const fn = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };
 const method = { $path: 'declaration.member.method.static', name: 'f', parameters: [], statements: [] };
 
@@ -17,8 +17,8 @@ const builds: readonly (readonly [string, Read, string])[] = [
 	['a function, unsafe before async', { ...fn, $modifiers: ['unsafe', 'async'] }, 'async unsafe fn f() {}'],
 	['a method, async before default', { ...method, $modifiers: ['async', 'default'] }, 'default async fn f() {}'],
 	['a function, const before unsafe', { ...fn, $modifiers: ['const', 'unsafe'] }, 'const unsafe fn f() {}'],
-	['a function, unsafe and extern', { ...fn, $modifiers: ['unsafe'], extern }, 'unsafe extern "C" fn f() {}'],
-	['an fn pointer type, unsafe and extern', { $path: 'type.expression.function', $modifiers: ['unsafe'], extern, typeParameters: [], parameters: [] }, 'unsafe extern "C" fn()']
+	['a function, unsafe and extern', { ...fn, $path: 'declaration.function.extern', $modifiers: ['unsafe'], abi }, 'unsafe extern "C" fn f() {}'],
+	['an fn pointer type, unsafe and extern', { $path: 'type.expression.function.extern', $modifiers: ['unsafe'], abi, typeParameters: [], parameters: [] }, 'unsafe extern "C" fn()']
 ];
 
 const flagsOf = (value: Read): readonly string[] => [...((value.$modifiers as readonly string[] | undefined) ?? [])].sort();
@@ -31,11 +31,11 @@ describe.each(Object.entries(runtimes))('function modifiers in %s storage', (_st
 		expect(render(runtime.build(value as never))).toBe(text);
 	});
 
-	it.each(builds.filter(([, value]) => value.$path === 'declaration.function'))('reads %s back from its render with the same flags', (_label, value) => {
+	it.each(builds.filter(([, value]) => (value.$path as string).startsWith('declaration.function')))('reads %s back from its render with the same flags', (_label, value) => {
 		const read = statementOf(render(runtime.build(value as never)));
 		expect(read).toMatchObject({ $path: value.$path });
 		expect(flagsOf(read)).toEqual(flagsOf(value));
-		expect(read.extern !== undefined).toBe(value.extern !== undefined);
+		expect(read.abi).toEqual(value.abi);
 	});
 
 	it('rebuilds a default async method as the source wrote it', () => {

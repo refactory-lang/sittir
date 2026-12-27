@@ -1079,7 +1079,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// Has the line end that is held (`hold_line_end`) keep the blank lines of
     /// `gap`, the blank space it takes the place of.
     fn widen_line_end(&mut self, gap: &[u8]) {
-        let breaks = gap.iter().filter(|&&byte| byte == b'\n').count();
+        let breaks = crate::line_endings::logical_breaks(gap);
         if self.line_end_held.is_some() && breaks > 1 {
             self.merge_seam_with(crate::classify::GeometryGap { breaks: crate::types::narrow(breaks), spaces: 0 }.kind(), SeamStrength::Trivia);
         }

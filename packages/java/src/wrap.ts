@@ -3484,7 +3484,7 @@ function viewModifiers$elements(this: RecordHandle) {
 		| TSKindId.StrictfpKeyword
 		| TSKindId.DefaultKeyword
 		| TSKindId.SynchronizedKeyword
-		| TSKindId.NativeModifier
+		| TSKindId.NativeKeyword
 		| TSKindId.TransientKeyword
 		| TSKindId.VolatileKeyword
 		| TSKindId.SealedKeyword

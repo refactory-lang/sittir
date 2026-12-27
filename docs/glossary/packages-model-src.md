@@ -2631,7 +2631,7 @@ One test on the text a slot holds, or on the text of its first item (`first`): e
 
 ### `packages/model/src/portable-table.ts::PortableReadTexts`
 
-The slot texts that decide whether a node an arm builds reads as the arm's path. The bindings tell some paths of one kind apart only by a text: a Python assignment is `declaration.constant` when its name is in capitals and `declaration.variable` when it is not, and a method whose first parameter is `self` is no `declaration.function`. No type states that, so the build tests the texts and refuses. `own` holds the patterns of the arm's own claim; a text it compares whole picks the arm or is a preset, so it is not repeated here. `others` holds, for each claim that would be read before the arm's, the tests that must not all hold.
+The slot texts that decide whether a node an arm builds reads as the arm's path. The bindings tell some paths of one kind apart only by a text: a Python assignment is `declaration.constant` when its name is in capitals and `declaration.variable` when it is not, and a method whose first parameter is `self` is no `declaration.function`. No type states that, so the build tests the texts and refuses. `own` holds the patterns of the arm's own claim; a text it compares whole picks the arm or is a preset, so it is not repeated here. `others` holds, for each claim that would be read before the arm's, the tests that must not all hold. A test that the arm's own claim makes too is left out, since its build always meets it. A claim of a path beneath the arm's is no other reading, unless that path spells a slot by a template: the text `__a` as the name of a Python method would read back as the name `a` of `declaration.member.method.private_name`.
 
 ### `packages/model/src/portable-table.ts::PortableSlotRoute`
 
@@ -3036,6 +3036,10 @@ A pick test that holds when every listed slot is empty.
 ### `packages/model/src/portable-table.ts::PortablePreset::among`
 
 The kinds a preset is chosen among, when the preset names a set of kinds rather than one.
+
+### `packages/model/src/portable-table.ts::PortablePreset::amongKinds`
+
+The other kinds a read finds in the place of the kind a preset builds, where the path has two spellings and a build writes one. Rust's `pub(crate)` and `pub(in crate)` are both `declaration.function.public.internal`: the build writes the first, and a read of either is that path's own node.
 
 ### `packages/model/src/portable-table.ts::PortableSeat::contents`
 

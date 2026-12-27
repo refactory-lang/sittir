@@ -744,7 +744,7 @@ export function buildModifiers(...args: unknown[]): T.Modifiers.Bound {
 			| TSKindId.StrictfpKeyword
 			| TSKindId.DefaultKeyword
 			| TSKindId.SynchronizedKeyword
-			| TSKindId.NativeModifier
+			| TSKindId.NativeKeyword
 			| TSKindId.TransientKeyword
 			| TSKindId.VolatileKeyword
 			| TSKindId.SealedKeyword
@@ -1393,8 +1393,6 @@ export function buildWildcardBound(config: Partial<T.WildcardBound.Config> = {})
 	const { _upper_bound, _lower_bound } = D.buildWildcardBound$data(config);
 	return stageNode(TSKindId.WildcardBound as const, { _upper_bound, _lower_bound }) as unknown as T.WildcardBound.Bound;
 }
-
-export const buildNativeModifier: TSKindId.NativeModifier = TSKindId.NativeModifier;
 
 export function buildQualifiedSuperConstructor(
 	config: T.QualifiedSuperConstructor.Config

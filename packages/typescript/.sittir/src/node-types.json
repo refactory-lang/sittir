@@ -1504,10 +1504,6 @@
             "named": true
           },
           {
-            "type": "private_property_identifier",
-            "named": true
-          },
-          {
             "type": "string",
             "named": true
           }
@@ -1591,10 +1587,6 @@
           },
           {
             "type": "number",
-            "named": true
-          },
-          {
-            "type": "private_property_identifier",
             "named": true
           },
           {
@@ -1701,10 +1693,6 @@
           },
           {
             "type": "number",
-            "named": true
-          },
-          {
-            "type": "private_property_identifier",
             "named": true
           },
           {

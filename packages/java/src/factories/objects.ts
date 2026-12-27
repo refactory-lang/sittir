@@ -5398,7 +5398,7 @@ export function buildModifiers<
 			| TSKindId.StrictfpKeyword
 			| TSKindId.DefaultKeyword
 			| TSKindId.SynchronizedKeyword
-			| TSKindId.NativeModifier
+			| TSKindId.NativeKeyword
 			| TSKindId.TransientKeyword
 			| TSKindId.VolatileKeyword
 			| TSKindId.SealedKeyword
@@ -5421,7 +5421,7 @@ export function buildModifiers<
 				| TSKindId.StrictfpKeyword
 				| TSKindId.DefaultKeyword
 				| TSKindId.SynchronizedKeyword
-				| TSKindId.NativeModifier
+				| TSKindId.NativeKeyword
 				| TSKindId.TransientKeyword
 				| TSKindId.VolatileKeyword
 				| TSKindId.SealedKeyword
@@ -5444,7 +5444,7 @@ export function buildModifiers(...args: unknown[]): T.Modifiers.Bound {
 			| TSKindId.StrictfpKeyword
 			| TSKindId.DefaultKeyword
 			| TSKindId.SynchronizedKeyword
-			| TSKindId.NativeModifier
+			| TSKindId.NativeKeyword
 			| TSKindId.TransientKeyword
 			| TSKindId.VolatileKeyword
 			| TSKindId.SealedKeyword
@@ -9243,8 +9243,6 @@ function objectWildcardBound$view(data: NodeData, handle: EngineHandle | undefin
 	return node;
 }
 
-export const buildNativeModifier: TSKindId.NativeModifier = TSKindId.NativeModifier;
-
 export function buildQualifiedSuperConstructor<
 	ObjectSlot extends T.QualifiedSuperConstructor.Config['object'],
 	TypeArgumentsSlot extends T.QualifiedSuperConstructor.Config['typeArguments']
@@ -12425,7 +12423,6 @@ export type FluentKindMap = {
 	default_case_label: T.DefaultCaseLabel;
 	module_import_declaration: T.ModuleImportDeclaration.Bound;
 	wildcard_bound: T.WildcardBound.Bound;
-	native_modifier: T.NativeModifier;
 	qualified_super_constructor: T.QualifiedSuperConstructor.Bound;
 	formal_parameters_elements: T.FormalParametersElements.Bound;
 	dimension: T.Dimension.Bound;
@@ -12616,7 +12613,6 @@ export const _factoryMap = {
 	default_case_label: buildDefaultCaseLabel,
 	module_import_declaration: buildModuleImportDeclaration,
 	wildcard_bound: buildWildcardBound,
-	native_modifier: buildNativeModifier,
 	qualified_super_constructor: buildQualifiedSuperConstructor,
 	formal_parameters_elements: buildFormalParametersElements,
 	dimension: buildDimension,

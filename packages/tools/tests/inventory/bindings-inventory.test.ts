@@ -102,7 +102,6 @@ describe('deriveVocabulary', () => {
 			'type',
 			'literal',
 			'identifier',
-			'modifier',
 			'attribute',
 			'comment'
 		]) {
@@ -356,7 +355,7 @@ describe('readVocabulary over feature folders', () => {
 		'export namespace Declaration {',
 		'\texport interface Function<G> {',
 		'\t\treadonly body: string;',
-		'\t\treadonly arrow?: Flag;',
+		'\t\treadonly arrow?: Modifier;',
 		'\t}',
 		'\texport namespace Function {',
 		'\t\texport interface Lambda<G, K = "declaration.function.lambda"> extends SubKindOf<V.Declaration.Function<G>> {',
@@ -392,72 +391,41 @@ describe('readVocabulary over feature folders', () => {
 	});
 });
 
-describe('readVocabulary over an owner refined by a value', () => {
+describe('readVocabulary over a kind that takes a fact its path keeps', () => {
 	const dir = mkdtempSync(join(tmpdir(), 'vocabulary-'));
 	const write = (file: string, lines: readonly string[]): void => {
 		mkdirSync(dirname(join(dir, file)), { recursive: true });
 		writeFileSync(join(dir, file), [...lines, ''].join('\n'));
 	};
-	write('decl.ts', [
-		'export interface Declaration<G, K = "declaration"> {',
-		"\treadonly $path: K;",
-		'\treadonly name: string;',
-		'}',
-		'export namespace Declaration {',
-		'\texport interface Function<G, K = "declaration.function"> extends SubKindOf<V.Declaration<G>> {',
-		"\t\treadonly $path: K;",
-		'\t}',
-		'\texport interface Public<G, K = "declaration.public"> extends RefinedBy<V.Declaration<G>, V.Modifier.Public<G>> {',
-		"\t\treadonly $path: K;",
-		'\t}',
+	write('utils.ts', ["export type PathFacts = readonly ['accessLevel'];"]);
+	write('decl.ts', ['export interface Declaration<G, K = "declaration"> {', '\treadonly $path: K;', '\treadonly name: string;', '\treadonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;', '}']);
+	write('features/levels/index.ts', ["export type * from './access-level.ts';", 'export interface Levels {', '\treadonly levels: true;', '}']);
+	write('features/levels/access-level.ts', ['export namespace AccessLevel {', '\texport interface Public<G, K = string> {}', '}']);
+	write('features/levels/scoped/index.ts', ["export type * from './access-level.ts';", 'export interface Scoped extends Levels {', '\treadonly scoped: true;', '}']);
+	write('features/levels/scoped/access-level.ts', [
+		'export namespace AccessLevel {',
 		'\texport namespace Public {',
-		'\t\texport interface Restricted<G, K = "declaration.public.restricted"> extends RefinedBy<V.Declaration.Public<G>, V.Modifier.Public.Restricted<G>> {',
-		"\t\t\treadonly $path: K;",
-		'\t\t}',
-		'\t}',
-		'}'
-	]);
-	write('modifier.ts', [
-		'export interface Modifier<G, K = "modifier"> {',
-		"\treadonly $path: K;",
-		'}',
-		'export namespace Modifier {',
-		'\texport interface Public<G, K = "modifier.public"> extends SubKindOf<V.Modifier<G>> {',
-		"\t\treadonly $path: K;",
-		'\t}',
-		'\texport namespace Public {',
-		'\t\texport interface Restricted<G, K = "modifier.public.restricted"> extends SubKindOf<V.Modifier.Public<G>> {',
-		"\t\t\treadonly $path: K;",
-		'\t\t}',
-		'\t}',
-		'}'
-	]);
-	write('features/scoped/index.ts', ["export type * from './modifier.ts';", 'export interface Scoped {', '\treadonly scoped: true;', '}']);
-	write('features/scoped/modifier.ts', [
-		'export namespace Modifier {',
-		'\texport namespace Public {',
-		'\t\texport interface Restricted<G> {',
+		'\t\texport interface Restricted<G, K = string> {',
 		'\t\t\treadonly scope: string;',
 		'\t\t}',
 		'\t}',
 		'}'
 	]);
-	write('compositions.ts', ['export interface ScopedFeatures extends Scoped {}']);
+	write('compositions.ts', ['export interface ScopedFeatures extends Levels, Scoped {}']);
 	let vocabulary: Vocabulary;
 	beforeAll(async () => {
 		vocabulary = await readVocabulary(dir);
 		rmSync(dir, { recursive: true, force: true });
 	});
 
-	it('keeps the owner as the parent and records the value the kind is refined by', () => {
-		expect(vocabulary.kinds.get('declaration.public.restricted')).toMatchObject({ parent: 'declaration.public', refines: 'modifier.public.restricted' });
+	it('holds a kind for each value, beneath the kind of the value above it, with the kind that takes the value as its owner', () => {
+		expect(vocabulary.kinds.get('declaration.public')).toMatchObject({ parent: 'declaration', owner: 'declaration' });
+		expect(vocabulary.kinds.get('declaration.public.restricted')).toMatchObject({ parent: 'declaration.public', owner: 'declaration', feature: 'Scoped' });
 	});
 
-	it("gives an owner's refinement the slots its value adds, beside the owner's", () => {
-		expect(Object.fromEntries(vocabulary.slots('declaration.public.restricted'))).toEqual({
-			name: { optional: false, modifier: false },
-			scope: { optional: false, modifier: false, features: ['Scoped'] }
-		});
+	it("gives such a kind the slots its value adds, beside the owner's, where the features have the value", () => {
+		expect([...vocabulary.slots('declaration.public.restricted').keys()].sort()).toEqual(['name', 'scope']);
+		expect(vocabularySlots(vocabulary.composedAs('ScopedFeatures')).get('declaration.public.restricted')).toEqual(new Set(['name', 'scope']));
 		expect(vocabularySlots(vocabulary.composedAs('ScopedFeatures')).get('declaration.public')).toEqual(new Set(['name']));
 	});
 });

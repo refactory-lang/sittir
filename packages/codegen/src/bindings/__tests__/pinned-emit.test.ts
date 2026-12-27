@@ -1836,11 +1836,12 @@ describe('the generated build of a slot spelled from holes', () => {
 			paths: {
 				'declaration.method': { root: true, arms: [arm({ modifiers: { hidden: { presets: [], template: hidden } } })] },
 				'declaration.special': { root: true, arms: [arm({ template: dunder })] },
+				'declaration.hidden': { root: true, arms: [arm({ template: hidden })] },
 				identifier: { root: true, arms: [{ kind: 2, builder: 'identifier', when: [], slots: [], presets: [], modifiers: {} }] }
 			}
 		},
-		slots: { 'declaration.method': { name: exact, generics: exact }, 'declaration.special': { name: exact, generics: exact } },
-		viewed: ['declaration.method', 'declaration.special', 'identifier'],
+		slots: { 'declaration.method': { name: exact, generics: exact }, 'declaration.special': { name: exact, generics: exact }, 'declaration.hidden': { name: exact, generics: exact } },
+		viewed: ['declaration.method', 'declaration.special', 'declaration.hidden', 'identifier'],
 		textPaths: ['identifier'],
 		textInputs: [],
 		textValues: ['identifier'],
@@ -1849,11 +1850,15 @@ describe('the generated build of a slot spelled from holes', () => {
 		decided: {},
 		narrowings: {}
 	};
-	const paths = async (): Promise<Record<'method' | 'special', (given: object) => unknown>> => {
+	const paths = async (): Promise<Record<'method' | 'special' | 'hidden', (given: object) => unknown>> => {
 		const { text, diagnostics } = await emitBuild(input);
 		expect(diagnostics).toEqual([]);
-		const { declaration } = (await imported(text)) as { readonly declaration: Record<'method' | 'special', (input: object) => unknown> };
-		return { method: (given) => declaration.method({ $path: 'declaration.method', ...given }), special: (given) => declaration.special({ $path: 'declaration.special', ...given }) };
+		const { declaration } = (await imported(text)) as { readonly declaration: Record<'method' | 'special' | 'hidden', (input: object) => unknown> };
+		return {
+			method: (given) => declaration.method({ $path: 'declaration.method', ...given }),
+			special: (given) => declaration.special({ $path: 'declaration.special', ...given }),
+			hidden: (given) => declaration.hidden({ $path: 'declaration.hidden', ...given })
+		};
 	};
 
 	it("spells the slot a flag's template names, and refuses a text that already reads as the flag", async () => {
@@ -1868,6 +1873,14 @@ describe('the generated build of a slot spelled from holes', () => {
 		for (const given of [{ name: '__len__' }, { name: '__len__', stem: 'len' }]) expect(special(given)).toEqual({ method: { name: { identifier: '__len__' }, generics: undefined } });
 		expect(() => special({ name: 'len' })).toThrow(/does not read as declaration\.special/);
 		expect(() => special({ stem: 'len' })).toThrow(/declaration\.special\.name is required/);
+	}, 60_000);
+
+	it('spells a slot whose template has the slot itself as its hole, and refuses a text or a missing one the template does not spell', async () => {
+		const { hidden: spelled } = await paths();
+		expect(spelled({ name: 'a', generics: ['T'] })).toEqual({ method: { name: { identifier: '__a' }, generics: { generics: { identifier: 'T' } } } });
+		expect(spelled({ name: { $path: 'identifier', $value: 'a' } })).toEqual({ method: { name: { identifier: '__a' }, generics: undefined } });
+		expect(() => spelled({ name: '' })).toThrow(/spells name "__", which .* does not match/);
+		expect(() => spelled({})).toThrow(/spells name from name, which is missing/);
 	}, 60_000);
 
 	const reading = async (readTexts: PortableReadTexts, more: Partial<PortableBuildArm> = {}) => {

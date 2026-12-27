@@ -29,8 +29,8 @@ describe("a spelled fact's stamped text", () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableOn(engine);
 		const readAt = (path: string, fact: string, text: string): unknown => {
-			const def = path.includes('getter') ? 'def x(self) -> int:' : `def f(${path.endsWith('.class') ? 'cls' : 'self'}):`;
-			const decorators = (path.endsWith('.class') && fact !== 'class' ? ['classmethod', text] : [text]).map((decorator) => `    @${decorator}\n`).join('');
+			const def = path.includes('getter') ? 'def x(self) -> int:' : `def f(${path.includes('.class') ? 'cls' : 'self'}):`;
+			const decorators = (path.includes('.class') && fact !== 'class' ? ['classmethod', text] : [text]).map((decorator) => `    @${decorator}\n`).join('');
 			const read = runtime.read(engine.parse(`class A:\n${decorators}    ${def}\n        pass\n`)) as { readonly statements: readonly { readonly members: readonly { readonly $at?: Readonly<Record<string, { readonly spelling?: string }>> }[] }[] };
 			return read.statements[0]!.members[0]!.$at?.[fact]?.spelling;
 		};
@@ -47,10 +47,15 @@ describe("a spelled fact's stamped text", () => {
 			...both('declaration.member.method'),
 			'declaration.member.method.class class classmethod',
 			...both('declaration.member.method.class'),
+			'declaration.member.method.class.private_name class classmethod',
+			...both('declaration.member.method.class.private_name'),
+			...both('declaration.member.method.private_name'),
 			...both('declaration.member.method.special'),
 			...both('declaration.member.method.special'),
 			'declaration.member.method.static static staticmethod',
-			...both('declaration.member.method.static')
+			...both('declaration.member.method.static'),
+			'declaration.member.method.static.private_name static staticmethod',
+			...both('declaration.member.method.static.private_name')
 		]);
 	});
 

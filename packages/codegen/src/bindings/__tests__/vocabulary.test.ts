@@ -242,7 +242,7 @@ describe('readVocabulary', () => {
 	});
 
 	it('reads a slot named by a keyword like any other', async () => {
-		const vocabulary = await vocabularyIn('export interface Declaration<G, K = "declaration"> {', "\treadonly $path: K;", '\treadonly static?: Flag;', '\treadonly type: string;', '}');
+		const vocabulary = await vocabularyIn('export interface Declaration<G, K = "declaration"> {', "\treadonly $path: K;", '\treadonly static?: Modifier;', '\treadonly type: string;', '}');
 		expect([...vocabulary.slots('declaration')]).toEqual([
 			['static', { optional: true, modifier: true }],
 			['type', { optional: false, modifier: false }]
@@ -251,8 +251,8 @@ describe('readVocabulary', () => {
 
 	it('refuses a slot not named by a plain identifier', async () => {
 		const declaration = (slot: string) => ['export interface Declaration<G, K = "declaration"> {', "\treadonly $path: K;", `\t${slot}`, '}'];
-		await expect(vocabularyIn(...declaration("readonly 'async'?: Flag;"))).rejects.toThrow(/'async'.*identifier/);
-		await expect(vocabularyIn(...declaration('readonly [key]?: Flag;'))).rejects.toThrow(/\[key\].*identifier/);
+		await expect(vocabularyIn(...declaration("readonly 'async'?: Modifier;"))).rejects.toThrow(/'async'.*identifier/);
+		await expect(vocabularyIn(...declaration('readonly [key]?: Modifier;'))).rejects.toThrow(/\[key\].*identifier/);
 	});
 
 	it('reads past a module augmentation named by a string: it augments another file and names no namespace', async () => {
@@ -271,9 +271,9 @@ describe('readVocabulary', () => {
 
 	it('reads an interface as a kind only when its $path is a type parameter, its path that parameter\'s default', async () => {
 		const vocabulary = await vocabularyIn(
-			"export interface Declaration<G, K = 'declaration'> { readonly $path: K; readonly static?: Flag; }",
-			'export interface Options { readonly $path: true; readonly aaa?: Flag; }',
-			'export interface Numbered { readonly $path: -1; readonly bbb?: Flag; }'
+			"export interface Declaration<G, K = 'declaration'> { readonly $path: K; readonly static?: Modifier; }",
+			'export interface Options { readonly $path: true; readonly aaa?: Modifier; }',
+			'export interface Numbered { readonly $path: -1; readonly bbb?: Modifier; }'
 		);
 		expect([...vocabulary.kinds.keys()]).toEqual(['declaration']);
 		expect([...vocabulary.modifiers]).toEqual(['static']);
@@ -297,8 +297,8 @@ const vocabularyOf = async (...extra: readonly string[]): Promise<Vocabulary> =>
 			'\texport interface Method<G, K = "declaration.method"> extends SubKindOf<V.Declaration<G>> {',
 			"\t\treadonly $path: K;",
 			'\t\treadonly name: string;',
-			'\t\treadonly static?: Flag;',
-			'\t\treadonly privateName?: Flag;',
+			'\t\treadonly static?: Modifier;',
+			'\t\treadonly privateName?: Modifier;',
 			'\t\treadonly body?: string;',
 			'\t}',
 			...extra,
@@ -328,7 +328,7 @@ const claim = (vocab: string): ClaimFact => ({
 });
 
 describe('modifierSegment', () => {
-	it('reads a claim path whose last segment is a Flag of its parent path as the parent and the modifier', async () => {
+	it('reads a claim path whose last segment is a Modifier of its parent path as the parent and the modifier', async () => {
 		const vocabulary = await vocabularyOf();
 		expect(modifierSegment(vocabulary, 'declaration.method.static')).toEqual({ parent: 'declaration.method', modifier: 'static' });
 		expect(modifierSegment(vocabulary, 'declaration.method.private_name')).toEqual({ parent: 'declaration.method', modifier: 'privateName' });
@@ -342,7 +342,7 @@ describe('modifierSegment', () => {
 		expect(modifierSegment(vocabulary, 'declaration')).toBeUndefined();
 	});
 
-	it('refuses a path that is both a vocabulary kind and a Flag of its parent: one name names one thing', async () => {
+	it('refuses a path that is both a vocabulary kind and a Modifier of its parent: one name names one thing', async () => {
 		const vocabulary = await vocabularyOf(
 			'\texport namespace Method {',
 			'\t\texport interface Static<G, K = "declaration.method.static"> extends SubKindOf<V.Declaration.Method<G>> {',
@@ -383,7 +383,7 @@ const SYNONYM_KINDS = [
 	'\texport interface Parameter<G, K = "declaration.parameter"> extends SubKindOf<V.Declaration<G>> {',
 	"\t\treadonly $path: K;",
 	'\t\treadonly name?: string;',
-	'\t\treadonly mutable?: Flag;',
+	'\t\treadonly mutable?: Modifier;',
 	'\t}',
 	'\texport namespace Parameter {',
 	'\t\texport interface Receiver<G, K = "declaration.parameter.receiver"> extends SubKindOf<V.Declaration.Parameter<G>> {',
@@ -402,11 +402,11 @@ const SYNONYM_KINDS = [
 const synonymVocabulary = (table: readonly string[] = ["\treadonly receiver: 'self' | 'this';"], flags: readonly string[] = ["\treadonly mutable: 'mut';"]) =>
 	vocabularyFiles({
 		'declaration.ts': [...SYNONYM_KINDS, 'export interface DeclarationSynonyms {', ...table, '}'],
-		'utils.ts': ['export interface FlagSynonyms {', ...flags, '}']
+		'utils.ts': ['export interface ModifierSynonyms {', ...flags, '}']
 	});
 
 describe('synonym tables', () => {
-	it("reads each level's table beside its level kind, and the modifiers' table beside Flag", async () => {
+	it("reads each level's table beside its level kind, and the modifiers' table beside Modifier", async () => {
 		const vocabulary = await vocabularyFiles({
 			'declaration.ts': [
 				...SYNONYM_KINDS,
@@ -416,7 +416,7 @@ describe('synonym tables', () => {
 				'}',
 				"export interface ExpressionSynonyms { readonly member: 'field'; }"
 			],
-			'utils.ts': ["export interface FlagSynonyms { readonly mutable: 'mut'; }"]
+			'utils.ts': ["export interface ModifierSynonyms { readonly mutable: 'mut'; }"]
 		});
 		expect([...vocabulary.synonyms.levels].map(([level, table]) => [level, [...table]])).toEqual([
 			[
@@ -446,8 +446,8 @@ describe('synonym tables', () => {
 
 	it("refuses a second modifiers' table", async () => {
 		await expect(
-			vocabularyFiles({ 'declaration.ts': [...SYNONYM_KINDS, 'export interface FlagSynonyms {}'], 'utils.ts': ['export interface FlagSynonyms {}'] })
-		).rejects.toThrow(/FlagSynonyms is declared 2 times/);
+			vocabularyFiles({ 'declaration.ts': [...SYNONYM_KINDS, 'export interface ModifierSynonyms {}'], 'utils.ts': ['export interface ModifierSynonyms {}'] })
+		).rejects.toThrow(/ModifierSynonyms is declared 2 times/);
 	});
 });
 

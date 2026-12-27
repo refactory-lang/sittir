@@ -110,8 +110,12 @@ const METHOD_SIGNATURE_WITNESSES = [
 	{ text: 'export interface I { get x(a: number): number }\n', form: ['get', { symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'type_annotation' }], kind: 'method_signature', production: "the class form's production (ECMAScript 15.4) in a signature" },
 	{ text: 'export interface I { set x(...a: number[]); }\n', form: ['set', { symbol: 'identifier' }, { symbol: 'formal_parameters' }], kind: 'method_signature', production: 'ECMAScript 15.4 PropertySetParameterList: FormalParameter, not FunctionRestParameter, in a signature' }
 ] as const;
+const ABSTRACT_PRIVATE_NAME = 'TypeScript modifiers: `abstract` never stands with a private identifier (tsc TS18019)';
 const ABSTRACT_METHOD_SIGNATURE_WITNESSES = [
-	{ text: 'export abstract class A { abstract set x(a, b); }\n', form: ['abstract', 'set', { symbol: 'identifier' }, { symbol: 'formal_parameters' }], kind: 'abstract_method_signature', production: 'ECMAScript 15.4 PropertySetParameterList: FormalParameter, in an abstract signature' }
+	{ text: 'export abstract class A { abstract set x(a, b); }\n', form: ['abstract', 'set', { symbol: 'identifier' }, { symbol: 'formal_parameters' }], kind: 'abstract_method_signature', production: 'ECMAScript 15.4 PropertySetParameterList: FormalParameter, in an abstract signature' },
+	{ text: 'export abstract class A { abstract #m(): void; }\n', form: ['abstract', { symbol: 'private_property_identifier' }, { symbol: 'formal_parameters' }, { symbol: 'type_annotation' }], kind: 'abstract_method_signature', production: ABSTRACT_PRIVATE_NAME },
+	{ text: 'export abstract class A { abstract get #x(): number; }\n', form: ['abstract', 'get', { symbol: 'private_property_identifier' }, { symbol: 'formal_parameters' }, { symbol: 'type_annotation' }], kind: 'abstract_method_signature', production: ABSTRACT_PRIVATE_NAME },
+	{ text: 'export abstract class A { abstract set #x(a); }\n', form: ['abstract', 'set', { symbol: 'private_property_identifier' }, { symbol: 'formal_parameters' }], kind: 'abstract_method_signature', production: ABSTRACT_PRIVATE_NAME }
 ] as const;
 const USING_IDENTIFIER_WITNESSES = [
 	{ text: 'x = using / b;\n', form: ['using'], kind: 'primary_expression' },
@@ -1087,6 +1091,7 @@ export default grammar(enrich(base), wire({
 		'portable-kind-unclaimed': ['extends_clause_single', 'type_query_subscript_expression']
 	},
 	rules: {
+		_abstract_property_name: vocabulary(() => edit(copy('_property_name', { name: '_abstract_property_name' }), { '.': narrow.except(match('private_property_identifier')) })),
 		_get_accessor_signature: vocabulary(() => edit(copy('_call_signature'), { 0: blank(), 'parameters:': replace(copy('formal_parameters'), '1', blank()) })),
 		_set_accessor_signature: vocabulary(($) =>
 			field(
@@ -1364,7 +1369,7 @@ export default grammar(enrich(base), wire({
 			edit(original, { 'function:': narrow.except(match('import')) })
 		),
 		abstract_method_signature: reauthored('accepts-invalid-syntax', ABSTRACT_METHOD_SIGNATURE_WITNESSES, ($, original) =>
-			accessorArms($, original, { override: 2, dropped: [], kind: 3, optional: 5, signature: 6 })
+			accessorArms($, edit(original, { 'name:': $._abstract_property_name }), { override: 2, dropped: [], kind: 3, optional: 5, signature: 6 })
 		),
 		public_field_definition: reauthored(
 			[
