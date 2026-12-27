@@ -42,7 +42,7 @@ describe.each(['arena', 'object'] as const)('the rust hoist sets through its wra
 		const { e, root } = await open('extern "C" {}\n');
 		const item = root.statements()[0]!;
 		if (!e.is.foreignModItem(item)) throw new Error('expected a foreign mod item');
-		const edited = item.$with.externModifier(undefined);
+		const edited = item.$with.extern(undefined);
 		expect(String(e.render(edited))).toBe('extern {}');
 		e[Symbol.dispose]();
 	});

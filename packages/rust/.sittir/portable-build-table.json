@@ -51518,8 +51518,8 @@
 							"name": "extern",
 							"steps": [
 								{
-									"key": "externModifier",
-									"stored": "_extern_modifier"
+									"key": "extern",
+									"stored": "_extern"
 								}
 							],
 							"multiple": false,
@@ -51528,7 +51528,7 @@
 								{
 									"at": [
 										194,
-										"externModifier"
+										"extern"
 									],
 									"kinds": [
 										233
@@ -110212,7 +110212,7 @@
 					31
 				]
 			},
-			"externModifier": {
+			"extern": {
 				"number": 1,
 				"kinds": [
 					233

@@ -152,7 +152,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	194: [
 		['unsafe', 0, 'unsafe', '_unsafe', 31],
-		['externModifier', 1, undefined, '_extern_modifier'],
+		['extern', 1, undefined, '_extern'],
 		['body', 2, undefined, '_body']
 	],
 	195: [['declarations', 0, undefined, '_declarations']],
@@ -1139,21 +1139,21 @@ export const structure: StructureTable = Object.freeze({
 	194: {
 		kind: 'foreign_mod_item',
 		required: [
-			['_extern_modifier', 'externModifier'],
+			['_extern', 'extern'],
 			['_body', 'body']
 		],
 		single: [
 			['_unsafe', 'ForeignModItem.unsafe'],
-			['_extern_modifier', 'ForeignModItem.externModifier'],
+			['_extern', 'ForeignModItem.extern'],
 			['_body', 'ForeignModItem.body']
 		],
 		nodeOnly: [
-			['_extern_modifier', 'ForeignModItem.externModifier', 'a built ExternModifier', [233]],
+			['_extern', 'ForeignModItem.extern', 'a built ExternModifier', [233]],
 			['_body', 'ForeignModItem.body', 'a built DeclarationList', [195]]
 		],
 		booleans: [['_unsafe', 'ForeignModItem.unsafe']],
-		hoisted: [['externModifier', 'ForeignModItem.externModifier', 'a built ExternModifier', [117, 233, 329]]],
-		config: ['unsafe', 'externModifier', 'body']
+		hoisted: [['extern', 'ForeignModItem.extern', 'a built ExternModifier', [117, 233, 329]]],
+		config: ['unsafe', 'extern', 'body']
 	},
 	195: {
 		kind: 'declaration_list',

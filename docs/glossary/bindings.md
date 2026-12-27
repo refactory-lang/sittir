@@ -1166,7 +1166,7 @@ The slot that holds a kind: the first slot naming it, else the first slot naming
 
 ### `packages/codegen/src/bindings/routes.ts::modelNode`
 
-A kind's model node, falling back to its hidden `_` spelling.
+The model node of a kind, named as the grammar names it or as the parser shows it: rust's `let_chain` is the hidden rule `_let_chain`, which the model stamps with the name it is shown as (`ModelNode.shownAs`). Where several rules are shown under one name, it is the one the others are folded into (`foldedInto`), and none where they are apart, as typescript's three rules shown as `string_fragment` are.
 
 ### `packages/codegen/src/bindings/routes.ts::SlotNames`
 
@@ -1174,7 +1174,7 @@ The names the bindings give a kind's slots, by slot name: a capture's name, or `
 
 ### `packages/codegen/src/bindings/routes.ts::slotNameOf`
 
-A slot's member name: the capture that renames it, else its property name without a trailing `_` or a `Modifier` suffix, in camel case.
+A slot's member name: the capture that renames it, else its property name, in camel case. A slot that reads under another name is captured under it: rust's `(foreign_mod_item (extern_modifier) @extern)`.
 
 ### `packages/codegen/src/bindings/routes.ts::isLayout`
 

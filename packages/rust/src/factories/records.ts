@@ -1507,16 +1507,16 @@ function withAttribute(node: object, setter: string, args: readonly unknown[]): 
 }
 
 export function buildForeignModItem<
-	ExternModifierSlot extends T.ForeignModItem.Config['externModifier'],
+	ExternSlot extends T.ForeignModItem.Config['extern'],
 	BodySlot extends T.ForeignModItem.Config['body']
 >(
-	config?: RefusingConfig<Partial<T.ForeignModItem.Config>, { externModifier: ExternModifierSlot; body: BodySlot }>
+	config?: RefusingConfig<Partial<T.ForeignModItem.Config>, { extern: ExternSlot; body: BodySlot }>
 ): T.ForeignModItem.Bound;
 export function buildForeignModItem(config: Partial<T.ForeignModItem.Config> = {}): T.ForeignModItem.Bound {
 	currentHandle()?.admit?.(TSKindId.ForeignModItem, [config]);
 	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _extern_modifier = orDefault(
-		wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
+	const _extern = orDefault(
+		wrapHoisted(config.extern, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
 		() => buildExternModifier()
 	);
 	const _body = orDefault(
@@ -1532,13 +1532,13 @@ export function buildForeignModItem(config: Partial<T.ForeignModItem.Config> = {
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'foreign_mod_item', { unsafe: _unsafe, externModifier: _extern_modifier, body: _body });
+		admitChildren(handle, 'foreign_mod_item', { unsafe: _unsafe, extern: _extern, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForeignModItem as const, { _unsafe, _extern_modifier, _body });
+	handle?.verifyStored?.(TSKindId.ForeignModItem as const, { _unsafe, _extern, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForeignModItem as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _extern_modifier);
+		storeCell(arena, record, 3, _extern);
 		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItem.Bound;
@@ -1551,8 +1551,8 @@ function buildForeignModItem$patch(
 ): T.ForeignModItem.Bound {
 	currentHandle()?.admit?.(TSKindId.ForeignModItem, [config]);
 	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _extern_modifier = orDefault(
-		wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
+	const _extern = orDefault(
+		wrapHoisted(config.extern, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
 		() => buildExternModifier()
 	);
 	const _body = orDefault(
@@ -1568,13 +1568,13 @@ function buildForeignModItem$patch(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'foreign_mod_item', { unsafe: _unsafe, externModifier: _extern_modifier, body: _body });
+		admitChildren(handle, 'foreign_mod_item', { unsafe: _unsafe, extern: _extern, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForeignModItem as const, { _unsafe, _extern_modifier, _body });
+	handle?.verifyStored?.(TSKindId.ForeignModItem as const, { _unsafe, _extern, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForeignModItem as const);
 		patchFlag(record, 2, 1, _unsafe);
-		patchCell(arena, record, 3, carriedSlot(source, 'externModifier', _extern_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'extern', _extern));
 		patchCell(arena, record, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItem.Bound;
@@ -1584,14 +1584,14 @@ function buildForeignModItem$set(
 	source: object,
 	...[slot, input]:
 		| ['unsafe', Partial<T.ForeignModItem.Config>]
-		| ['externModifier', Partial<T.ForeignModItem.Config>]
+		| ['extern', Partial<T.ForeignModItem.Config>]
 		| ['body', Partial<T.ForeignModItem.Config>]
 ): T.ForeignModItem.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'unsafe':
-			case 'externModifier':
+			case 'extern':
 			case 'body':
 				return buildForeignModItem$patch(source, { ...(inputs.config as T.ForeignModItem.Config), ...input });
 		}
@@ -1609,10 +1609,10 @@ function buildForeignModItem$set(
 				_unsafe
 			) as unknown as T.ForeignModItem.Bound;
 		}
-		case 'externModifier': {
+		case 'extern': {
 			const config = input;
-			const _extern_modifier = orDefault(
-				wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
+			const _extern = orDefault(
+				wrapHoisted(config.extern, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
 				() => buildExternModifier()
 			);
 			return setSlot(
@@ -1620,8 +1620,8 @@ function buildForeignModItem$set(
 				TSKindId.ForeignModItem as const,
 				'foreign_mod_item',
 				1,
-				'externModifier',
-				_extern_modifier
+				'extern',
+				_extern
 			) as unknown as T.ForeignModItem.Bound;
 		}
 		case 'body': {
@@ -1655,11 +1655,11 @@ function withForeignModItem(node: object, setter: string, args: readonly unknown
 			return applySetter(args, (value?: Admit<NonNullable<T.ForeignModItem.Config>['unsafe']>) =>
 				rebuilt(node, handle, () => buildForeignModItem$set(node, 'unsafe', { unsafe: value }))
 			);
-		case 'externModifier':
+		case 'extern':
 			return hoistedWith(
 				node,
-				'externModifier',
-				'_extern_modifier',
+				'extern',
+				'_extern',
 				'abi',
 				false,
 				false,
@@ -1667,8 +1667,8 @@ function withForeignModItem(node: object, setter: string, args: readonly unknown
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ForeignModItem.Config>['externModifier']>) =>
-						rebuilt(node, handle, () => buildForeignModItem$set(node, 'externModifier', { externModifier: value }))
+					applySetter(args, (value: Admit<NonNullable<T.ForeignModItem.Config>['extern']>) =>
+						rebuilt(node, handle, () => buildForeignModItem$set(node, 'extern', { extern: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -33992,7 +33992,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		194: [
 			[2, 0, '_unsafe'],
-			[3, false, '_extern_modifier'],
+			[3, false, '_extern'],
 			[4, false, '_body']
 		],
 		195: [[2, true, '_declarations']],

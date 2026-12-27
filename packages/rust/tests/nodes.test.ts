@@ -374,7 +374,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('foreign_mod_item', () => {
 		it('factory produces correct type', () => {
 			const node = ir.foreignModItem({
-				externModifier: {
+				extern: {
 					$type: TSKindId.StringLiteral,
 					stringOpen: { $type: TSKindId.StringOpen, text: '"' } as never,
 					elements: []
@@ -386,7 +386,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.foreignModItem({
-				externModifier: {
+				extern: {
 					$type: TSKindId.StringLiteral,
 					stringOpen: { $type: TSKindId.StringOpen, text: '"' } as never,
 					elements: []

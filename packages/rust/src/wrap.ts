@@ -732,7 +732,7 @@ export function wrapForeignModItem(data: T.ForeignModItem, tree: TreeHandle): T.
 		$type: TSKindId.ForeignModItem as const,
 		$with: undefined as unknown as object,
 		unsafe: O.objectForeignModItem$unsafe,
-		externModifier: O.objectForeignModItem$externModifier,
+		extern: O.objectForeignModItem$extern,
 		body: O.objectForeignModItem$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -752,7 +752,7 @@ export function wrapForeignModItem(data: T.ForeignModItem, tree: TreeHandle): T.
 	};
 	node.$with = {
 		unsafe: O.objectForeignModItem$with$unsafe,
-		externModifier: O.objectForeignModItem$with$externModifier,
+		extern: O.objectForeignModItem$with$extern,
 		body: O.objectForeignModItem$with$body,
 		[RECEIVER]: node
 	};
@@ -773,11 +773,11 @@ function wrapForeignModItem$with(node: Held, setter: string, args: readonly unkn
 					)
 				)
 			);
-		case 'externModifier':
+		case 'extern':
 			return hoistedWith(
 				node,
-				'externModifier',
-				'_extern_modifier',
+				'extern',
+				'_extern',
 				'abi',
 				false,
 				false,
@@ -785,10 +785,10 @@ function wrapForeignModItem$with(node: Held, setter: string, args: readonly unkn
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.ForeignModItem['_extern_modifier']>) =>
+					applySetter(args, (v: NonNullable<T.ForeignModItem['_extern']>) =>
 						rebuilt(node, handle, () =>
 							wrapForeignModItem(
-								{ ...$edited(data), _extern_modifier: admitSlot(handle, TSKindId.ForeignModItem, 'externModifier', v) },
+								{ ...$edited(data), _extern: admitSlot(handle, TSKindId.ForeignModItem, 'extern', v) },
 								tree
 							)
 						)
@@ -844,9 +844,9 @@ function wrapForeignModItem$with(node: Held, setter: string, args: readonly unkn
 	throw new Error(`foreign_mod_item has no $with.${setter}`);
 }
 
-function wrapForeignModItem$externModifier$native(this: object) {
+function wrapForeignModItem$extern$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ExternModifier>(this, '_extern_modifier', tree);
+	return hydrateSlot<T.ExternModifier>(this, '_extern', tree);
 }
 
 function wrapForeignModItem$body$native(this: object) {
@@ -21577,7 +21577,7 @@ function viewAttribute(data: RecordPosition, tree: TreeHandle): T.Attribute.Pars
 function viewForeignModItem$unsafe(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewForeignModItem$externModifier(this: RecordHandle) {
+function viewForeignModItem$extern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExternModifier>(this, 3),
 		function (this: RecordHandle): unknown {
@@ -21595,7 +21595,7 @@ function viewForeignModItem$body(this: RecordHandle) {
 		true
 	);
 }
-function viewForeignModItem$externModifier$native(this: RecordHandle) {
+function viewForeignModItem$extern$native(this: RecordHandle) {
 	return viewSlot<T.ExternModifier>(this, 3);
 }
 function viewForeignModItem$body$native(this: RecordHandle) {
@@ -21610,7 +21610,7 @@ function viewForeignModItem(data: RecordPosition, tree: TreeHandle): T.ForeignMo
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		unsafe: viewForeignModItem$unsafe,
-		externModifier: viewForeignModItem$externModifier,
+		extern: viewForeignModItem$extern,
 		body: viewForeignModItem$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -21623,7 +21623,7 @@ function viewForeignModItem(data: RecordPosition, tree: TreeHandle): T.ForeignMo
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { unsafe: $with$unsafe, externModifier: $with$externModifier, body: $with$body, [RECEIVER]: node };
+	node.$with = { unsafe: $with$unsafe, extern: $with$extern, body: $with$body, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ForeignModItem.Parsed;
 }
@@ -31982,9 +31982,6 @@ function $with$expression(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$extern(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.extern'), _wrap, 'extern', args);
 }
-function $with$externModifier(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.externModifier'), _wrap, 'externModifier', args);
-}
 function $with$fieldDeclaration(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.fieldDeclaration'), _wrap, 'fieldDeclaration', args);
 }
@@ -32807,10 +32804,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 
 export const nativeSlots: NativeSlots = Object.freeze({
 	[TSKindId.ForeignModItem]: Object.freeze({
-		externModifier(this: object) {
+		extern(this: object) {
 			return isRecordPosition(this)
-				? viewForeignModItem$externModifier$native.call(this as unknown as RecordHandle)
-				: wrapForeignModItem$externModifier$native.call(this);
+				? viewForeignModItem$extern$native.call(this as unknown as RecordHandle)
+				: wrapForeignModItem$extern$native.call(this);
 		},
 		body(this: object) {
 			return isRecordPosition(this)

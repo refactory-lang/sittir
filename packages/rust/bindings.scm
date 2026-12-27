@@ -161,6 +161,7 @@
 (mod_item_inline (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (super))))) @declaration.mod.public.parent
 (mod_item_inline (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @path))))) @declaration.mod.public.restricted
 (foreign_mod_item) @declaration.mod.foreign
+(foreign_mod_item (extern_modifier) @extern)
 (foreign_mod_item body: (declaration_list declarations: (_) @statements))
 (foreign_mod_item "unsafe" @unsafe)
 (const_item) @declaration.constant

@@ -3035,7 +3035,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "extern_modifier"
+			"name": "extern"
 		},
 		{
 			"kind": "slot",

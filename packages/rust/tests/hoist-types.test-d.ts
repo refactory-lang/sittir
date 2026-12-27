@@ -22,8 +22,8 @@ export function polymorphWrapperReadsAsItsForm(): void {
 	expectTrue<Equals<Extract<ReturnType<T.FunctionItem['visibilityModifier']>, T.VisibilityModifier>, never>>();
 }
 
-export function externModifierReadsItsAbi(): void {
-	expectTrue<Equals<ReturnType<T.ForeignModItem['externModifier']>, T.StringLiteral | undefined>>();
+export function externReadsItsAbi(): void {
+	expectTrue<Equals<ReturnType<T.ForeignModItem['extern']>, T.StringLiteral | undefined>>();
 }
 
 export function wrapperWithAReceiverFormKeepsTheForm(): void {

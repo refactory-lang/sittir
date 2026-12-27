@@ -1704,8 +1704,8 @@ const route90 = (node: any): any => {
 	return statements_seated;
 };
 const route91 = (node: any): any => {
-	const node_externModifier = storedRead(node, nativeSlots[194]!.externModifier!, 'externModifier', '_extern_modifier');
-	const extern0_0 = node_externModifier;
+	const node_extern = storedRead(node, nativeSlots[194]!.extern!, 'extern', '_extern');
+	const extern0_0 = node_extern;
 	const extern_value = presentValue(extern0_0);
 	const extern_seated = extern_value === undefined ? undefined : slotValue(extern_value, seat80, false, false, false);
 	return extern_seated;

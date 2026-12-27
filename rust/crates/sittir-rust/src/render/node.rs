@@ -18575,7 +18575,7 @@ fn prepare_attribute<N: AttributePrepare + ?Sized>(node: &mut N, overlay: &mut N
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FOREIGN_MOD_ITEM, words = 5, order = [unsafe_, extern_modifier, body], edges =([slot(unsafe_), slot(extern_modifier)], [slot(body)]), fields = ForeignModItemFields, prepare = ForeignModItemPrepare, view = ForeignModItemNodeRecord, prepare_fn = prepare_foreign_mod_item)]
+#[node(kind = kind::FOREIGN_MOD_ITEM, words = 5, order = [unsafe_, extern_, body], edges =([slot(unsafe_), slot(extern_)], [slot(body)]), fields = ForeignModItemFields, prepare = ForeignModItemPrepare, view = ForeignModItemNodeRecord, prepare_fn = prepare_foreign_mod_item)]
 pub struct ForeignModItemNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18585,9 +18585,9 @@ pub struct ForeignModItemNode {
     #[wire(key = "_unsafe")]
     #[slot(field = field::UNSAFE, presence = kind::UNSAFE_KEYWORD, word = 2, bit = 0)]
     pub unsafe_: bool,
-    #[wire(key = "_extern_modifier")]
-    #[slot(field = field::EXTERN_MODIFIER, word = 3)]
-    pub extern_modifier: ::sittir_core::SlotValue<ExternModifierNode>,
+    #[wire(key = "_extern")]
+    #[slot(field = field::EXTERN, word = 3)]
+    pub extern_: ::sittir_core::SlotValue<ExternModifierNode>,
     #[wire(key = "_body")]
     #[slot(field = field::BODY, word = 4)]
     pub body: ::sittir_core::SlotValue<DeclarationListNode>,
@@ -18656,7 +18656,7 @@ fn prepare_foreign_mod_item<N: ForeignModItemPrepare + ?Sized>(node: &mut N, ove
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(194), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.extern_modifier, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.extern_, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
     Ok(())
 }
@@ -47845,14 +47845,14 @@ fn render_attribute<N: AttributeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_
 
 fn render_foreign_mod_item<N: ForeignModItemFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let body = node.body();
-    let extern_modifier = node.extern_modifier();
+    let extern_ = node.extern_();
     let unsafe_ = View::new(node.unsafe_(), "unsafe");
     w.edge(::sittir_core::types::KindId(194), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if unsafe_.is_present() {
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_unsafe", ::sittir_core::types::ItemIndex(0), w, |w| unsafe_.render(w))?;
         w.site_at(options::SITE_FOREIGN_MOD_ITEM_UNSAFE_AFTER);
     }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_extern_modifier", ::sittir_core::types::ItemIndex(0), w, |w| extern_modifier.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_extern", ::sittir_core::types::ItemIndex(0), w, |w| extern_.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(194), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())

@@ -9949,7 +9949,7 @@ export function coerceToForeignModItem(input?: T.ForeignModItem.Loose): ReturnTy
 	currentHandle()?.admit?.(TSKindId.ForeignModItem, [input], undefined, true);
 	return F.buildForeignModItem({
 		unsafe: typeof input?.unsafe === 'string' ? true : input?.unsafe,
-		externModifier: _resolve_extern_modifier(input?.externModifier, 'ForeignModItem.externModifier'),
+		extern: _resolve_extern_modifier(input?.extern, 'ForeignModItem.extern'),
 		body:
 			Array.isArray(input?.body) && input?.body.length > 0
 				? coerceToDeclarationList(...(input?.body as unknown as Parameters<typeof coerceToDeclarationList>))

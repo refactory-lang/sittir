@@ -315,7 +315,7 @@ The model decides the rule once per holder slot and stamps the slot with its cha
 | | `f(this: T, a)` | the form with a receiver: `receiver()`, and the group with the rest | the same |
 | typescript's setter `set x(v) {}` | `(v)` or `(v,)` | `parameter()` is `v` | replaces `v` and keeps the comma (the user, 2026-12-08) |
 | rust's `parameters` | `f()`, `f(a: u8)`, `f(&self, a: u8)` | as typescript's | the same |
-| rust's `externModifier` at an extern block | `extern "C" {}` | the text `"C"` | replaces the ABI |
+| rust's `extern` at an extern block | `extern "C" {}` | the text `"C"` | replaces the ABI |
 | | `extern {}` | `undefined` | `undefined` removes the ABI and keeps `extern` |
 | typescript's `arguments` at a tagged call | `` tag`a${b}` `` | the parts of the template | replaces them inside the backticks |
 | typescript's `elements` at an import's attributes | `with { type: "json" }` | the properties | replaces them inside the braces |

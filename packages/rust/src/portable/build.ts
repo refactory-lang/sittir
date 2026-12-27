@@ -171300,7 +171300,7 @@ const declaration_module_foreign$194 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.foreignModItem({
-		externModifier: declaration_module_foreign$194_extern(input.extern),
+		extern: declaration_module_foreign$194_extern(input.extern),
 		body: holdsNone('declaration.module.foreign.statements', statements$first, input.statements ?? [])
 			? b.declarationList()
 			: b.declarationList(

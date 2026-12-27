@@ -8420,11 +8420,11 @@
         {
           "name": "extern",
           "route": "slot",
-          "slot": "extern_modifier",
+          "slot": "extern",
           "path": [
             {
               "owner": "foreign_mod_item",
-              "slot": "extern_modifier"
+              "slot": "extern"
             }
           ]
         },

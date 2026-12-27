@@ -17,7 +17,7 @@ export const records = {
 	AttributeItemNode: { words: 3, attribute: { word: 2 } },
 	InnerAttributeItemNode: { words: 3, attribute: { word: 2 } },
 	AttributeNode: { words: 4, path: { word: 2 }, input: { word: 3 } },
-	ForeignModItemNode: { words: 5, unsafe_: { word: 2, bit: 0 }, extern_modifier: { word: 3 }, body: { word: 4 } },
+	ForeignModItemNode: { words: 5, unsafe_: { word: 2, bit: 0 }, extern_: { word: 3 }, body: { word: 4 } },
 	DeclarationListNode: { words: 3, declarations: { word: 2, run: true } },
 	UnionItemNode: {
 		words: 7,
