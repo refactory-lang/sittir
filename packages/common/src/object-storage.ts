@@ -252,7 +252,7 @@ export class ObjectStorage {
 				if (this.#notedLeafCount > notedLeaves) this.#settleNotedLeaves(notedLeaves, true);
 				this.#publish(built, claims, moved);
 			}
-			if (this.#scopes === 1) for (const { table, holder, from } of this.#staged.splice(0)) table.settle(holder, from, holder);
+			if (this.#scopes === 1 && this.#staged.length > 0) for (const { table, holder, from } of this.#staged.splice(0)) table.settle(holder, from, holder);
 			return built;
 		} catch (error) {
 			for (const { table, holder } of this.#staged.splice(staged)) table.drop(holder);

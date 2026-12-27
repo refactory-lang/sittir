@@ -1145,9 +1145,10 @@ export class Arena {
 
 	#closeTable(): void {
 		const table = this.#table;
+		if (table === undefined) return;
 		this.#table = undefined;
 		this.#found.clear();
-		if (table !== undefined && this.#isHeld(table)) this.drop(table, this.format.held.table, false);
+		if (this.#isHeld(table)) this.drop(table, this.format.held.table, false);
 	}
 
 	#newTable(): number {
