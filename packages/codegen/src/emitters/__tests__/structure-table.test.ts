@@ -25,9 +25,9 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'decorated_definition',
 			required: [['_definition', 'definition']],
 			single: [['_definition', 'DecoratedDefinition.definition']],
-			nonEmpty: [['_decorator', 'decorated_definition.decorators']],
+			nonEmpty: [['_decorators', 'decorated_definition.decorators']],
 			nodeOnly: [
-				['_decorator', 'DecoratedDefinition.decorators', 'a built Decorator', [node('decorator').kindId!]],
+				['_decorators', 'DecoratedDefinition.decorators', 'a built Decorator', [node('decorator').kindId!]],
 				[
 					'_definition',
 					'DecoratedDefinition.definition',
@@ -35,9 +35,11 @@ describe('the structure table: what a built node of each kind must hold', () => 
 					[node('class_definition').kindId!, node('function_definition').kindId!].sort((a, b) => a - b)
 				]
 			],
-			hoisted: [['decorators', 'DecoratedDefinition.decorators', 'a built Decorator', [node('decorator').kindId!, node('expression').kindId!].sort((a, b) => a - b)]],
 			config: ['decorators', 'definition'],
 			lists: [['decorators', false, 'key']]
+		});
+		expect(compoundStructureRow(node('case_clause') as never, nodeMap, kindEntries)).toMatchObject({
+			hoisted: [['guard', 'CaseClause.guard', 'a built IfClause', [node('if_clause').kindId!, node('expression').kindId!].sort((a, b) => a - b)]]
 		});
 	});
 

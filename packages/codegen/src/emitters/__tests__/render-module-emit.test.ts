@@ -1138,7 +1138,7 @@ describe('list storage', () => {
 		const rust = await getNodeRsForGrammar('python');
 		expect(rust).toContain('pub handlers: Vec<::sittir_core::SlotValue<ExceptClauseNode>>');
 		expect(rust).not.toMatch(/Option<Vec</);
-		expect(rust).toContain('pub decorator: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<DecoratorNode>>');
+		expect(rust).toContain('pub decorators: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<DecoratorNode>>');
 	}, 120_000);
 });
 

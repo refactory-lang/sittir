@@ -138,8 +138,8 @@ describe('a line break after `return` ends the statement', () => {
 
 describe('a line break after `export` or `new`', () => {
 	it.each([
-		['export\nfunction f() {}', '(export_statement_default_declaration'],
-		['export /*\n*/ const x = 1;', '(export_statement_default_declaration'],
+		['export\nfunction f() {}', '(exported_declaration_plain'],
+		['export /*\n*/ const x = 1;', '(exported_declaration_plain'],
 		['x = new\nA();', '(new_expression']
 	])('leaves %j one statement', (text, read_as) => {
 		const branch = read(ours, text);
