@@ -2005,7 +2005,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const listed = new Set(arms.flatMap(listSlotsOf));
 		const missingOf = (arm: Arm): string[] => [...stated].filter((name) => !slotNames(arm).includes(name)).sort();
 		const shows = (copy: Arm, arm: Arm): boolean => copy !== arm && modelNode(model, copy.kind)?.shownAs.includes(arm.kind) === true;
-		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && (arm.entry.empty === true || arms.some((other) => shows(arm, other))) ? missingOf(arm).filter((name) => listed.has(name)) : []);
+		const emptyLayout = (arm: Arm): string[] => (arm.text === undefined && (arm.entry.empty === true || arms.some((other) => shows(arm, other))) ? missingOf(arm).filter((name) => listed.has(name)) : []);
+		const emptyOf = (arm: Arm): string[] => [...new Set([...emptyLayout(arm), ...(arm.entry.emptySlots ?? [])])].sort();
 		const decidedOrder = decide(arms);
 		for (const arm of decidedOrder) {
 			const chosen = tests.get(arm)!.find((test) => 'variant' in test && test.default === true);
