@@ -29,6 +29,16 @@ describe.each(engines)("a builder given its one slot's value ($nodeStorage stora
 		expect(String(build.loopExpression())).toBe(String(build.loopExpression({} as never)));
 	});
 
+	it('gives back a range pattern of its own kind, also through its default form', () => {
+		const range = build.rangePatternUpperBounded('9');
+		expect(String(range)).toBe('..9');
+		expect(build.rangePatternUpperBounded(range)).toBe(range);
+	});
+
+	it('hands the value on where the keys of a group stand on the builder', () => {
+		expect(() => build.parametersElementsReceiver('work' as never)).toThrow(/content: takes .*self_parameter, not "work"/);
+	});
+
 	it('goes on reading the text of a literal whole', () => {
 		expect(String(build.floatLiteral('1.5f32'))).toBe('1.5f32');
 	});
