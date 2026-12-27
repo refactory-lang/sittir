@@ -111834,7 +111834,7 @@
     "wrappedText": "let _: number;"
   },
   {
-    "expectedOutput": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n",
+    "expectedOutput": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n",
     "grammar": "typescript",
     "input": {
       "$errors": [],
@@ -111886,79 +111886,63 @@
           "_terminator": 48
         },
         {
-          "$type": 248,
-          "_attributes": [],
-          "_body": {
-            "$type": 289,
-            "_members": []
+          "$type": 324,
+          "_name": {
+            "$text": "T",
+            "$type": 1
           },
-          "_heritage": {
-            "$type": 249,
-            "_content": {
-              "$type": 441,
-              "_extends_clause": {
-                "$type": 309,
-                "_types": [
+          "_terminator": 48,
+          "_value": {
+            "$type": 345,
+            "_type": {
+              "$text": "D",
+              "$type": 1
+            },
+            "_type_arguments": {
+              "$type": 358,
+              "_types": {
+                "$type": 381,
+                "_delimiter": 0,
+                "_item": [
                   {
-                    "$type": 310,
-                    "_type_arguments": {
-                      "$type": 358,
-                      "_types": {
-                        "$type": 381,
-                        "_delimiter": 0,
-                        "_item": [
-                          {
-                            "$type": 342,
-                            "_elements": [
-                              {
-                                "$type": 341,
-                                "_type": {
-                                  "$type": 354,
-                                  "_content": {
-                                    "$type": 420,
-                                    "_value": {
-                                      "$text": "1",
-                                      "$type": 139
-                                    }
-                                  }
-                                }
-                              }
-                            ]
+                    "$type": 342,
+                    "_elements": [
+                      {
+                        "$type": 341,
+                        "_type": {
+                          "$type": 354,
+                          "_content": {
+                            "$type": 420,
+                            "_value": {
+                              "$text": "1",
+                              "$type": 139
+                            }
                           }
-                        ]
+                        }
                       }
-                    },
-                    "_value": {
-                      "$text": "D",
-                      "$type": 1
-                    }
+                    ]
                   }
                 ]
               }
             }
-          },
-          "_name": {
-            "$text": "C",
-            "$type": 1
-          },
-          "_terminator": 170
+          }
         }
       ]
     },
     "kind": "render",
     "pattern": "program",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (expression_statement expression: (assignment_expression left: (lhs_expression (identifier)) right: (binary_expression_default left: (identifier) right: (parenthesized_expression expression: (template_string elements: (template_substitution expression: (unary_expression argument: (unary_expression argument: (identifier))))))))) statements: (class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal))))))))))) body: (class_body) terminator: (automatic_semicolon)))",
-    "expectedSourceOut": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n",
+    "expectedReparseTree": "(program statements: (expression_statement expression: (assignment_expression left: (lhs_expression (identifier)) right: (binary_expression_default left: (identifier) right: (parenthesized_expression expression: (template_string elements: (template_substitution expression: (unary_expression argument: (unary_expression argument: (identifier))))))))) statements: (type_alias_declaration name: (identifier) value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal))))))))))",
+    "expectedSourceOut": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
-    "sourceIn": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n",
+    "sourceIn": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "wrappedText": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "expectedOutput": "x = a < (`${- -b}`);",
@@ -112010,7 +111994,7 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112069,7 +112053,7 @@
     },
     "kind": "render",
     "pattern": "assignment_expression",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112094,7 +112078,7 @@
     },
     "kind": "render",
     "pattern": "_lhs_expression",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112143,7 +112127,7 @@
     },
     "kind": "render",
     "pattern": "binary_expression_default",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112184,7 +112168,7 @@
     },
     "kind": "render",
     "pattern": "parenthesized_expression",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112222,7 +112206,7 @@
     },
     "kind": "render",
     "pattern": "template_string",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112255,7 +112239,7 @@
     },
     "kind": "render",
     "pattern": "template_substitution",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112285,7 +112269,7 @@
     },
     "kind": "render",
     "pattern": "unary_expression",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112311,7 +112295,7 @@
     },
     "kind": "render",
     "pattern": "unary_expression",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112325,266 +112309,74 @@
     "wrappedText": "let _ = -b;"
   },
   {
-    "expectedOutput": "class C extends D<`${-1}`> {}\n",
+    "expectedOutput": "type T = D<`${-1}`>;",
     "grammar": "typescript",
     "input": {
-      "$type": 248,
-      "_attributes": [],
-      "_body": {
-        "$type": 289,
-        "_members": []
+      "$type": 324,
+      "_name": {
+        "$text": "T",
+        "$type": 1
       },
-      "_heritage": {
-        "$type": 249,
-        "_content": {
-          "$type": 441,
-          "_extends_clause": {
-            "$type": 309,
-            "_types": [
+      "_terminator": 48,
+      "_value": {
+        "$type": 345,
+        "_type": {
+          "$text": "D",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 358,
+          "_types": {
+            "$type": 381,
+            "_delimiter": 0,
+            "_item": [
               {
-                "$type": 310,
-                "_type_arguments": {
-                  "$type": 358,
-                  "_types": {
-                    "$type": 381,
-                    "_delimiter": 0,
-                    "_item": [
-                      {
-                        "$type": 342,
-                        "_elements": [
-                          {
-                            "$type": 341,
-                            "_type": {
-                              "$type": 354,
-                              "_content": {
-                                "$type": 420,
-                                "_value": {
-                                  "$text": "1",
-                                  "$type": 139
-                                }
-                              }
-                            }
-                          }
-                        ]
+                "$type": 342,
+                "_elements": [
+                  {
+                    "$type": 341,
+                    "_type": {
+                      "$type": 354,
+                      "_content": {
+                        "$type": 420,
+                        "_value": {
+                          "$text": "1",
+                          "$type": 139
+                        }
                       }
-                    ]
+                    }
                   }
-                },
-                "_value": {
-                  "$text": "D",
-                  "$type": 1
-                }
+                ]
               }
             ]
           }
         }
-      },
-      "_name": {
-        "$text": "C",
-        "$type": 1
-      },
-      "_terminator": 170
+      }
     },
     "kind": "render",
-    "pattern": "class_declaration",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "pattern": "type_alias_declaration",
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) heritage: (class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal))))))))))) body: (class_body) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "class C extends D<`${-1}`> {}\n",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal)))))))))",
+    "expectedSourceOut": "type T = D<`${-1}`>;",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "class_declaration",
-    "sourceIn": "class C extends D<`${-1}`> {}",
+    "pattern": "type_alias_declaration",
+    "sourceIn": "type T = D<`${-1}`>;",
     "wrappedOffset": 0,
-    "wrappedText": "class C extends D<`${-1}`> {}\n"
-  },
-  {
-    "expectedOutput": "extends D<`${-1}`>",
-    "grammar": "typescript",
-    "input": {
-      "$type": 249,
-      "_content": {
-        "$type": 441,
-        "_extends_clause": {
-          "$type": 309,
-          "_types": [
-            {
-              "$type": 310,
-              "_type_arguments": {
-                "$type": 358,
-                "_types": {
-                  "$type": 381,
-                  "_delimiter": 0,
-                  "_item": [
-                    {
-                      "$type": 342,
-                      "_elements": [
-                        {
-                          "$type": 341,
-                          "_type": {
-                            "$type": 354,
-                            "_content": {
-                              "$type": 420,
-                              "_value": {
-                                "$text": "1",
-                                "$type": 139
-                              }
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
-              },
-              "_value": {
-                "$text": "D",
-                "$type": 1
-              }
-            }
-          ]
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "class_heritage",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(class_heritage (class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal)))))))))))",
-    "expectedSourceOut": "extends D<`${-1}`>",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "class_heritage",
-    "sourceIn": "extends D<`${-1}`>",
-    "wrappedOffset": 8,
-    "wrappedText": "class D extends D<`${-1}`> {}"
-  },
-  {
-    "expectedOutput": "extends D<`${-1}`>",
-    "grammar": "typescript",
-    "input": {
-      "$type": 441,
-      "_extends_clause": {
-        "$type": 309,
-        "_types": [
-          {
-            "$type": 310,
-            "_type_arguments": {
-              "$type": 358,
-              "_types": {
-                "$type": 381,
-                "_delimiter": 0,
-                "_item": [
-                  {
-                    "$type": 342,
-                    "_elements": [
-                      {
-                        "$type": 341,
-                        "_type": {
-                          "$type": 354,
-                          "_content": {
-                            "$type": 420,
-                            "_value": {
-                              "$text": "1",
-                              "$type": 139
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "_value": {
-              "$text": "D",
-              "$type": 1
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "class_heritage_extends_clause",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(class_heritage_extends_clause extends_clause: (extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal))))))))))",
-    "expectedSourceOut": "extends D<`${-1}`>",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "class_heritage_extends_clause",
-    "sourceIn": "extends D<`${-1}`>",
-    "wrappedOffset": 8,
-    "wrappedText": "class D extends D<`${-1}`> {}"
-  },
-  {
-    "expectedOutput": "extends D<`${-1}`>",
-    "grammar": "typescript",
-    "input": {
-      "$type": 309,
-      "_types": [
-        {
-          "$type": 310,
-          "_type_arguments": {
-            "$type": 358,
-            "_types": {
-              "$type": 381,
-              "_delimiter": 0,
-              "_item": [
-                {
-                  "$type": 342,
-                  "_elements": [
-                    {
-                      "$type": 341,
-                      "_type": {
-                        "$type": 354,
-                        "_content": {
-                          "$type": 420,
-                          "_value": {
-                            "$text": "1",
-                            "$type": 139
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          },
-          "_value": {
-            "$text": "D",
-            "$type": 1
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "extends_clause",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(extends_clause types: (extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal)))))))))",
-    "expectedSourceOut": "extends D<`${-1}`>",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "extends_clause",
-    "sourceIn": "extends D<`${-1}`>",
-    "wrappedOffset": 8,
-    "wrappedText": "class D extends D<`${-1}`> {}"
+    "wrappedText": "type T = D<`${-1}`>;"
   },
   {
     "expectedOutput": "D<`${-1}`>",
     "grammar": "typescript",
     "input": {
-      "$type": 310,
+      "$type": 345,
+      "_type": {
+        "$text": "D",
+        "$type": 1
+      },
       "_type_arguments": {
         "$type": 358,
         "_types": {
@@ -112611,26 +112403,22 @@
             }
           ]
         }
-      },
-      "_value": {
-        "$text": "D",
-        "$type": 1
       }
     },
     "kind": "render",
-    "pattern": "extends_clause_single",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "pattern": "generic_type",
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(extends_clause_single value: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal))))))))",
+    "expectedReparseTree": "(generic_type type: (identifier) type_arguments: (type_arguments (types item: (template_literal_type elements: (template_type type: (literal_type (literal_type_negative_number value: (number_decimal))))))))",
     "expectedSourceOut": "D<`${-1}`>",
     "grammar": "typescript",
     "kind": "roundtrip",
-    "pattern": "extends_clause_single",
+    "pattern": "generic_type",
     "sourceIn": "D<`${-1}`>",
-    "wrappedOffset": 16,
-    "wrappedText": "class D extends D<`${-1}`> {}"
+    "wrappedOffset": 10,
+    "wrappedText": "type _X = D<`${-1}`>;"
   },
   {
     "expectedOutput": "<`${-1}`>",
@@ -112664,7 +112452,7 @@
     },
     "kind": "render",
     "pattern": "type_arguments",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112706,7 +112494,7 @@
     },
     "kind": "render",
     "pattern": "types",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112742,7 +112530,7 @@
     },
     "kind": "render",
     "pattern": "template_literal_type",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112773,7 +112561,7 @@
     },
     "kind": "render",
     "pattern": "template_type",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112801,7 +112589,7 @@
     },
     "kind": "render",
     "pattern": "literal_type",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112826,7 +112614,7 @@
     },
     "kind": "render",
     "pattern": "literal_type_negative_number",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
+    "source": "\nx = a < (`${- -b}`);\ntype T = D<`${-1}`>;\n"
   },
   {
     "edits": [],
@@ -112838,28 +112626,6 @@
     "sourceIn": "-1",
     "wrappedOffset": 10,
     "wrappedText": "type _X = -1;"
-  },
-  {
-    "expectedOutput": "{}",
-    "grammar": "typescript",
-    "input": {
-      "$type": 289,
-      "_members": []
-    },
-    "kind": "render",
-    "pattern": "class_body",
-    "source": "\nx = a < (`${- -b}`);\nclass C extends D<`${-1}`> {}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(class_body)",
-    "expectedSourceOut": "{}",
-    "grammar": "typescript",
-    "kind": "roundtrip",
-    "pattern": "class_body",
-    "sourceIn": "{}",
-    "wrappedOffset": 9,
-    "wrappedText": "class _C {}"
   },
   {
     "expectedOutput": "\ninterface I {\n  <T>(x: T): T\n  <U>(y: U): U\n}\n\ntype T = {\n  x: number\n  <B>(y: B): B\n};\ntype T = {\n  new (): Date\n  <B>(y: B): B\n};\nclass C {\n  m(x: number) {}\n}\n\nx = a < b;\n",

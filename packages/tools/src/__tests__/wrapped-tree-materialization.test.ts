@@ -162,13 +162,9 @@ describe('wrapped tree materialization', () => {
 			const handle = await buildReadHandle('typescript', source);
 			const readNode = await readNodeOf('typescript');
 			const root = readNode(handle) as {
-				statements: () => Array<{ content: () => unknown }>;
+				statements: () => Array<{ declaration: () => unknown }>;
 			};
-			// export_statement and export_statement_default are flattened into
-			// their variants, so the statement read is the
-			// export_statement_default_declaration node, whose `content` slot
-			// holds the declaration.
-			const declarationArm = root.statements()[0]!;
+			const exported = root.statements()[0]!;
 
 			// The core claim: reading a function signature whose trailing
 			// semicolon is ASI-derived (no real `;` byte in the source) must
@@ -177,11 +173,11 @@ describe('wrapped tree materialization', () => {
 			// needed for round-trip fidelity — so its absence there isn't
 			// something to assert; `renderAs` (grammar.sittir.ts) only
 			// affects RENDER output, not this structural layer.
-			expect(() => declarationArm.content()).not.toThrow();
+			expect(() => exported.declaration()).not.toThrow();
 
 			// A read leaf materializes as itself — its text and the coordinate
 			// it was read at — not as bare text.
-			const declaration = asRecord(materialize(declarationArm.content(), await loadSlotAccessorOf('typescript')));
+			const declaration = asRecord(materialize(exported.declaration(), await loadSlotAccessorOf('typescript')));
 			expect(asRecord(declaration._name).$text).toBe('readFile');
 		}
 	);

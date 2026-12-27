@@ -3784,6 +3784,10 @@ The input of a narrowing's slot without the kinds the narrowing leaves out: of e
 
 The texts of the kind ids a kind reads at a slot and its narrowing does not, less any text a kept id has too. A loose builder makes the kind id from such a text, so the slot refuses it as a literal (`ShadowsTexts`): `'super'` as the name of a type path, `'_'` as the pattern of a rest parameter. A value typed `string` is not refused; `verifyStructure: 'runtime'` finds the kind it built.
 
+### `packages/types/src/index.ts::LoneWrapperKeys`
+
+The slots whose wrapper stands for the whole value. A wrapper is the container of a list (`body: block`), or it surrounds each item of one, as a `type` node surrounds each member of python's `A | B`; the stored type tells the two apart, since it is an array of the wrappers in the second case. There one wrapped item stands for a list of one, which a slot that needs two items refuses.
+
 ### `packages/types/src/index.ts::WrapperLooseValue`
 
 What a hoisted slot takes for its wrapper beside its items: the wrapper node, and the wrapper's own loose forms other than a list, which is the items. A slot of a kind and a slot of its narrowing take the same.

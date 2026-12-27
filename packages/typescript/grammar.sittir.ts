@@ -72,13 +72,12 @@ const MEMBER_NAMED_AS_MODIFIER_WITNESSES = [
 
 const MODULE_EXPORT_NAME_WITNESSES = [
 	{ text: 'export { a as class };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
-	{ text: 'export { class } from "m";\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
 	{ text: 'import { class as b } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' },
 	{ text: 'export * as class from "m";\n', form: ['*', 'as', { symbol: 'identifier' }], kind: 'namespace_export' },
-	{ text: 'export { type } from "m";\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
-	{ text: 'export { type as x } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
-	{ text: 'export { type as as } from "m";\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
-	{ text: 'export type { type } from "m";\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export { type };\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export { type as x };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export { type as as };\n', form: [{ symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'export_specifier' },
+	{ text: 'export type { type };\n', form: [{ symbol: 'identifier' }], kind: 'export_specifier' },
 	{ text: 'import { type as as x } from "m";\n', form: ['type', { symbol: 'identifier' }, 'as', { symbol: 'identifier' }], kind: 'import_specifier' }
 ] as const;
 

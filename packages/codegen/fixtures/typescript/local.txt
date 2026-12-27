@@ -1027,7 +1027,7 @@ A minus before a minus in a template, and a negative number in a template type
 ================================================================================
 
 x = a < (`${- -b}`);
-class C extends D<`${-1}`> {}
+type T = D<`${-1}`>;
 
 --------------------------------------------------------------------------------
 
@@ -1044,22 +1044,17 @@ class C extends D<`${-1}`> {}
               (unary_expression
                 (unary_expression
                   (identifier)))))))))
-  (class_declaration
+  (type_alias_declaration
     (identifier)
-    (class_heritage
-      (class_heritage_extends_clause
-        (extends_clause
-          (extends_clause_single
-            (identifier)
-            (type_arguments
-              (types
-                (template_literal_type
-                  (template_type
-                    (literal_type
-                      (literal_type_negative_number
-                        (number_decimal)))))))))))
-    (class_body)
-    (automatic_semicolon)))
+    (generic_type
+      (identifier)
+      (type_arguments
+        (types
+          (template_literal_type
+            (template_type
+              (literal_type
+                (literal_type_negative_number
+                  (number_decimal))))))))))
 
 ================================================================================
 Type members on their own lines
