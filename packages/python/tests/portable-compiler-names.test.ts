@@ -116,7 +116,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['R1', 'class A:\n    def m(self, /, a):\n        pass\n', 'declaration.member.method', { name: 'm', parameters: ['/', 'a'] }, []],
 	['R1', 'class A:\n    def __init__(self, x):\n        pass\n', 'declaration.member.constructor', { parameters: ['x'] }, ['name']],
 	['R1', 'class A:\n    def __eq__(self, o):\n        pass\n', 'declaration.member.method.special', { name: '__eq__', parameters: ['o'] }, []],
-	['R1', 'class A:\n    def __m(self, a):\n        pass\n', 'declaration.member.method', { $modifiers: ['privateName'], name: 'm', parameters: ['a'] }, []],
+	['R1', 'class A:\n    def __m(self, a):\n        pass\n', 'declaration.member.method.private_name', { name: 'm', parameters: ['a'] }, []],
 	['R1', 'class A:\n    @override\n    def f(self, a):\n        pass\n', 'declaration.member.method', { $modifiers: ['override'], name: 'f', parameters: ['a'], attributes: [] }, []],
 	['R2', 'class A:\n    def _make(op):\n        pass\n', 'declaration.function', { name: '_make', parameters: ['op'] }, []],
 	['R2', 'class A:\n    def register(cls, sub):\n        pass\n', 'declaration.function', { name: 'register', parameters: ['cls', 'sub'] }, []],

@@ -12,18 +12,18 @@ describe.each(['arena', 'object'] as const)('a python name read for its text, ho
 		['built node', (text: string): unknown => runtime.build({ $path: 'identifier', $value: text })]
 	] as const;
 	const cases = [
-		['declaration.member.method', 'name', { parameters: [], statements: ['pass'] }, (name: string) => `def ${name}(self):\n    pass\n`],
-		['expression.member', 'property', { object: 'self' }, (name: string) => `self.${name}`]
+		['declaration.member.method', 'name', { $path: 'declaration.member.method.private_name' }, /name does not read as declaration\.member\.method/, { parameters: [], statements: ['pass'] }, (name: string) => `def ${name}(self):\n    pass\n`],
+		['expression.member', 'property', { $path: 'expression.member', $modifiers: ['privateName'] }, /reads as privateName/, { object: 'self' }, (name: string) => `self.${name}`]
 	] as const;
 	const rendered = (node: unknown): string => String(engine.render(node as never));
 
-	describe.each(cases)('%s', (path, slot, rest, written) => {
-		it.each(forms)('refuses a mangled name given as %s without privateName', (_form, given) => {
-			expect(() => runtime.build({ $path: path, ...rest, [slot]: given('__a') })).toThrow(/reads as privateName/);
+	describe.each(cases)('%s', (path, slot, hidden, refusal, rest, written) => {
+		it.each(forms)('refuses a mangled name given as %s where nothing says it is private', (_form, given) => {
+			expect(() => runtime.build({ $path: path, ...rest, [slot]: given('__a') })).toThrow(refusal);
 		});
 
-		it.each(forms)('spells __ before a name given as %s with privateName', (_form, given) => {
-			expect(rendered(runtime.build({ $path: path, $modifiers: ['privateName'], ...rest, [slot]: given('a') }))).toBe(written('__a'));
+		it.each(forms)('spells __ before a private name given as %s', (_form, given) => {
+			expect(rendered(runtime.build({ ...hidden, ...rest, [slot]: given('a') }))).toBe(written('__a'));
 		});
 	});
 

@@ -80,7 +80,7 @@ describe.each(['off', 'runtime'] as const)('a slot refuses what it does not take
 		['rust', { $path: 'statement.break', label: { $path: 'declaration.module', name: 'm' } }, 'statement.break.label takes no declaration.module'],
 		['go', { $path: 'clause.import.wildcard', module: true }, 'clause.import.wildcard.module takes no boolean'],
 		['typescript', { $path: 'statement.import', module: [] }, 'statement.import.module takes no list'],
-		['rust', { $path: 'declaration.function', name: 'f', parameters: [], statements: [], extern: [] }, 'declaration.function.extern takes no list'],
+		['rust', { $path: 'declaration.function.extern', name: 'f', parameters: [], statements: [], abi: [] }, 'declaration.function.extern.abi takes no list'],
 		['rust', { $path: 'declaration.member.method', name: 'walk', receiver: 'a', parameters: [], statements: [] }, 'declaration.member.method.receiver has no route that seats the text "a"'],
 		['python', { $path: 'literal.string.interpolated', elements: ['a b'] }, 'literal.string.interpolated.elements has no route that seats the text "a b"']
 	])('%s: %o', async (grammar, structure, message) => {

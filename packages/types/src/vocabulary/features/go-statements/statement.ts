@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Statement {
 	export namespace Switch {
@@ -13,7 +13,7 @@ export namespace Statement {
 	}
 	export namespace Loop {
 		export interface ForEach<G extends GrammarMap, K extends Under<'statement.loop.for_each'> = 'statement.loop.for_each'> {
-			readonly define?: Flag;
+			readonly define?: Modifier;
 			readonly key?: Slot<G, K, 'key', V.Expression.Any<G>>;
 			readonly value?: Slot<G, K, 'value', V.Expression.Any<G>>;
 		}

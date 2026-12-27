@@ -4569,16 +4569,16 @@ export function objectAttribute$with$input(this: WithMembers, ...args: unknown[]
 }
 
 export function buildForeignModItem<
-	ExternSlot extends T.ForeignModItem.Config['extern'],
+	ExternModifierSlot extends T.ForeignModItem.Config['externModifier'],
 	BodySlot extends T.ForeignModItem.Config['body']
 >(
-	config?: RefusingConfig<Partial<T.ForeignModItem.Config>, { extern: ExternSlot; body: BodySlot }>
+	config?: RefusingConfig<Partial<T.ForeignModItem.Config>, { externModifier: ExternModifierSlot; body: BodySlot }>
 ): T.ForeignModItem.Bound;
 export function buildForeignModItem(config: Partial<T.ForeignModItem.Config> = {}): T.ForeignModItem.Bound {
 	currentHandle()?.admit?.(TSKindId.ForeignModItem, [config]);
 	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _extern = orDefault(
-		wrapHoisted(config.extern, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
+	const _extern_modifier = orDefault(
+		wrapHoisted(config.externModifier, (v: never) => buildExternModifier(v), TSKindId.ExternModifier),
 		() => buildExternModifier()
 	);
 	const _body = orDefault(
@@ -4594,16 +4594,16 @@ export function buildForeignModItem(config: Partial<T.ForeignModItem.Config> = {
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'foreign_mod_item', { unsafe: _unsafe, extern: _extern, body: _body });
+		admitChildren(handle, 'foreign_mod_item', { unsafe: _unsafe, externModifier: _extern_modifier, body: _body });
 	const node = {
 		$type: TSKindId.ForeignModItem as const,
 		_unsafe,
-		_extern,
+		_extern_modifier,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		unsafe: objectForeignModItem$unsafe,
-		extern: objectForeignModItem$extern,
+		externModifier: objectForeignModItem$externModifier,
 		body: objectForeignModItem$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -4619,7 +4619,7 @@ export function buildForeignModItem(config: Partial<T.ForeignModItem.Config> = {
 	};
 	node.$with = {
 		unsafe: objectForeignModItem$with$unsafe,
-		extern: objectForeignModItem$with$extern,
+		externModifier: objectForeignModItem$with$externModifier,
 		body: objectForeignModItem$with$body,
 		[RECEIVER]: node
 	};
@@ -4635,11 +4635,11 @@ function buildForeignModItem$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (value?: Admit<NonNullable<T.ForeignModItem.Config>['unsafe']>) =>
 				rebuilt(node, handle, () => buildForeignModItem({ ...config, unsafe: value }))
 			);
-		case 'extern':
+		case 'externModifier':
 			return hoistedWith(
 				node,
-				'extern',
-				'_extern',
+				'externModifier',
+				'_extern_modifier',
 				'abi',
 				false,
 				false,
@@ -4647,8 +4647,8 @@ function buildForeignModItem$with(node: Held, setter: string, args: readonly unk
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.ForeignModItem.Config>['extern']>) =>
-						rebuilt(node, handle, () => buildForeignModItem({ ...config, extern: value }))
+					applySetter(args, (value: Admit<NonNullable<T.ForeignModItem.Config>['externModifier']>) =>
+						rebuilt(node, handle, () => buildForeignModItem({ ...config, externModifier: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
@@ -4700,9 +4700,9 @@ function buildForeignModItem$with(node: Held, setter: string, args: readonly unk
 export function objectForeignModItem$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._unsafe;
 }
-export function objectForeignModItem$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectForeignModItem$externModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(
-		objectSlot(this, '_extern'),
+		objectSlot(this, '_extern_modifier'),
 		function (this: Held): unknown {
 			return storedSlotRead(this, 'abi', '_abi', false);
 		},
@@ -4721,8 +4721,8 @@ export function objectForeignModItem$body(this: Held & Readonly<Record<string, u
 export function objectForeignModItem$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'unsafe', args);
 }
-export function objectForeignModItem$with$extern(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'extern', args);
+export function objectForeignModItem$with$externModifier(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'externModifier', args);
 }
 export function objectForeignModItem$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);

@@ -3130,7 +3130,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "extern"
+			"name": "extern_modifier"
 		},
 		{
 			"kind": "slot",

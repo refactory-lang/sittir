@@ -6966,6 +6966,124 @@
           ]
         },
         {
+          "vocab": "declaration.member.method.class.private_name",
+          "toplevel": false,
+          "within": [
+            "decorated_definition_class_declaration"
+          ],
+          "pins": [],
+          "test": [
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "339": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "classmethod",
+                "slots": {
+                  "326": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "380": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "172": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "198": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "cls",
+                "self": true
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^__(?<name>.*[^_]_?)$",
+                "slots": {
+                  "380": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "380": 3
+                  }
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  198
+                ],
+                "slots": {
+                  "172": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "380": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "172": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "198": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "is",
+                "types": [
+                  1
+                ],
+                "self": true
+              }
+            }
+          ],
+          "template": {
+            "target": "name",
+            "template": "__${string}",
+            "holes": [
+              "name"
+            ]
+          }
+        },
+        {
           "vocab": "declaration.member.accessor.getter",
           "toplevel": false,
           "within": [
@@ -7166,6 +7284,51 @@
           ]
         },
         {
+          "vocab": "declaration.member.method.static.private_name",
+          "toplevel": false,
+          "within": [
+            "decorated_definition_class_declaration"
+          ],
+          "pins": [],
+          "test": [
+            {
+              "up": 1,
+              "via": [
+                {
+                  "slots": {
+                    "339": 0
+                  }
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "staticmethod",
+                "slots": {
+                  "326": 0
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^__(?<name>.*[^_]_?)$",
+                "slots": {
+                  "380": 1
+                }
+              }
+            }
+          ],
+          "template": {
+            "target": "name",
+            "template": "__${string}",
+            "holes": [
+              "name"
+            ]
+          }
+        },
+        {
           "vocab": "declaration.member.method.static",
           "toplevel": false,
           "within": [
@@ -7272,58 +7435,6 @@
               }
             }
           ]
-        },
-        {
-          "vocab": "declaration.member.method",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "match",
-                "pattern": "^__(?<name>.*[^_]_?)$",
-                "slots": {
-                  "380": 1
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [
-                {
-                  "slots": {
-                    "380": 3
-                  }
-                },
-                {
-                  "slots": {
-                    "172": 0
-                  }
-                },
-                {
-                  "slots": {
-                    "198": 0
-                  },
-                  "anchor": "first"
-                }
-              ],
-              "plan": {
-                "op": "eq",
-                "text": "self",
-                "self": true
-              }
-            }
-          ],
-          "template": {
-            "target": "name",
-            "template": "__${string}",
-            "holes": [
-              "name"
-            ]
-          }
         },
         {
           "vocab": "declaration.member.method.special",
@@ -7473,6 +7584,58 @@
               }
             }
           ]
+        },
+        {
+          "vocab": "declaration.member.method.private_name",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "match",
+                "pattern": "^__(?<name>.*[^_]_?)$",
+                "slots": {
+                  "380": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [
+                {
+                  "slots": {
+                    "380": 3
+                  }
+                },
+                {
+                  "slots": {
+                    "172": 0
+                  }
+                },
+                {
+                  "slots": {
+                    "198": 0
+                  },
+                  "anchor": "first"
+                }
+              ],
+              "plan": {
+                "op": "eq",
+                "text": "self",
+                "self": true
+              }
+            }
+          ],
+          "template": {
+            "target": "name",
+            "template": "__${string}",
+            "holes": [
+              "name"
+            ]
+          }
         },
         {
           "vocab": "declaration.member.constructor",
@@ -10868,15 +11031,15 @@
       },
       {
         "depth": 4,
-        "paths": 78,
+        "paths": 79,
         "kinds": 31,
-        "refinements": 34
+        "refinements": 35
       },
       {
         "depth": 5,
-        "paths": 14,
-        "kinds": 12,
-        "refinements": 12
+        "paths": 16,
+        "kinds": 13,
+        "refinements": 14
       },
       {
         "depth": 6,

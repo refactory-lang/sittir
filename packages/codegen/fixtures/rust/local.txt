@@ -1371,3 +1371,245 @@ fn f() { a <= b; a < b; let x: A<B>= c; }
               (type_argument
                 (identifier)))))
         (identifier)))))
+
+================================================================================
+Functions with an ABI, at every access level
+================================================================================
+
+extern "C" fn a() {}
+pub extern fn b() {}
+pub(crate) extern "system" fn c(x: i32) -> i32 { x }
+pub(super) extern "C" fn d() {}
+pub(self) extern "C" fn e() {}
+
+impl S {
+    extern "C" fn a() {}
+    pub extern "C" fn b() {}
+    pub(crate) extern "C" fn c() {}
+    pub(super) extern "C" fn d() {}
+    pub(self) extern "C" fn e() {}
+    extern "C" fn f(&self) {}
+    pub extern "C" fn g(&self) {}
+    pub(crate) extern "C" fn h(&self) {}
+    pub(super) extern "C" fn i(&self) {}
+    pub(self) extern "C" fn j(&self) {}
+}
+
+trait T {
+    extern "C" fn a();
+    extern "C" fn b(&self);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (extern_modifier
+      (string_literal
+        (string_open)
+        (string_content)))
+    (identifier)
+    (parameters)
+    (block))
+  (function_item
+    (visibility_modifier
+      (visibility_modifier_public))
+    (extern_modifier)
+    (identifier)
+    (parameters)
+    (block))
+  (function_item
+    (visibility_modifier
+      (visibility_modifier_public
+        (visibility_modifier_public_scope
+          (crate))))
+    (extern_modifier
+      (string_literal
+        (string_open)
+        (string_content)))
+    (identifier)
+    (parameters
+      (parameters_elements
+        (attributed_parameter
+          (parameter
+            (identifier)
+            (primitive_type)))))
+    (primitive_type)
+    (block
+      (identifier)))
+  (function_item
+    (visibility_modifier
+      (visibility_modifier_public
+        (visibility_modifier_public_scope
+          (super))))
+    (extern_modifier
+      (string_literal
+        (string_open)
+        (string_content)))
+    (identifier)
+    (parameters)
+    (block))
+  (function_item
+    (visibility_modifier
+      (visibility_modifier_public
+        (visibility_modifier_public_scope
+          (self_module))))
+    (extern_modifier
+      (string_literal
+        (string_open)
+        (string_content)))
+    (identifier)
+    (parameters)
+    (block))
+  (impl_item
+    (identifier)
+    (extension_declaration_body
+      (method_declaration
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters)
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters)
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public
+            (visibility_modifier_public_scope
+              (crate))))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters)
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public
+            (visibility_modifier_public_scope
+              (super))))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters)
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public
+            (visibility_modifier_public_scope
+              (self_module))))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters)
+        (block))
+      (method_declaration
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (self_parameter
+                (self)))))
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (self_parameter
+                (self)))))
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public
+            (visibility_modifier_public_scope
+              (crate))))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (self_parameter
+                (self)))))
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public
+            (visibility_modifier_public_scope
+              (super))))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (self_parameter
+                (self)))))
+        (block))
+      (method_declaration
+        (visibility_modifier
+          (visibility_modifier_public
+            (visibility_modifier_public_scope
+              (self_module))))
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (self_parameter
+                (self)))))
+        (block))))
+  (trait_item
+    (identifier)
+    (trait_interface_declaration_body
+      (signature_method_declaration
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters))
+      (signature_method_declaration
+        (extern_modifier
+          (string_literal
+            (string_open)
+            (string_content)))
+        (identifier)
+        (parameters
+          (parameters_elements_receiver
+            (attributed_parameter_receiver
+              (self_parameter
+                (self)))))))))

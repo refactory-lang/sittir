@@ -2,18 +2,6 @@ import type { GrammarMap, Slot } from '../../../map.ts';
 import type { Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Declaration {
-	export namespace Function {
-		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
-			readonly typeParameters?: Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Declaration.TypeParameter<G>
-				| V.Declaration.TypeParameter.Lifetime<G>
-				| V.Declaration.TypeParameter.Value<G>
-			>[];
-		}
-	}
 	export namespace Type {
 		export interface Interface<G extends GrammarMap, K extends Under<'declaration.type.interface'> = 'declaration.type.interface'> {
 			readonly typeParameters?: Slot<
@@ -38,6 +26,11 @@ export namespace Declaration {
 					| V.Declaration.TypeParameter.Lifetime<G>
 					| V.Declaration.TypeParameter.Value<G>
 				>[];
+			}
+			export namespace Signature {
+				export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.method.signature.abstract'> = 'declaration.member.method.signature.abstract'> {
+					readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter<G>>[];
+				}
 			}
 		}
 	}

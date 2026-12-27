@@ -973,7 +973,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1090,7 +1090,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1207,7 +1207,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1324,7 +1324,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1441,7 +1441,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1558,7 +1558,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -1697,7 +1697,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'type.expression.function'>
 				| V.Read<GoMap, 'type.expression.instantiation'>
 				| V.Read<GoMap, 'type.expression.parenthesized'>
-				| V.Read<GoMap, 'type.expression.reference'>
+				| V.Read<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>
 				| V.Read<GoMap, 'type.expression.unary.underlying'>
 				| V.Text<GoMap, 'type.primitive.boolean'>
 				| V.Text<GoMap, 'type.primitive.character'>
@@ -1888,7 +1888,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2006,7 +2006,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2124,7 +2124,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2242,7 +2242,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2361,7 +2361,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2480,7 +2480,7 @@ export interface GoMap extends V.GrammarMap {
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
 			readonly receiver: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -2743,6 +2743,56 @@ export interface GoMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
+				readonly parameter_declaration$297: V.Form<
+					never,
+					'names',
+					{
+						readonly type:
+							| V.Read<GoMap, 'identifier'>
+							| V.Text<GoMap, 'identifier'>
+							| V.Read<GoMap, 'identifier.qualified'>
+							| V.Read<GoMap, 'type.channel'>
+							| V.Read<GoMap, 'type.channel.receive_only'>
+							| V.Read<GoMap, 'type.channel.send_only'>
+							| V.Read<GoMap, 'type.declaration.interface'>
+							| V.Read<GoMap, 'type.expression.collection.list'>
+							| V.Read<GoMap, 'type.expression.collection.list.sized', 'array_type'>
+							| V.Read<GoMap, 'type.expression.collection.map'>
+							| V.Read<GoMap, 'type.expression.collection.object'>
+							| V.Read<GoMap, 'type.expression.function'>
+							| V.Read<GoMap, 'type.expression.instantiation'>
+							| V.Read<GoMap, 'type.expression.reference', 'pointer_type'>
+							| V.Read<GoMap, 'type.expression.unary.underlying'>
+							| V.Text<GoMap, 'type.primitive.boolean'>
+							| V.Text<GoMap, 'type.primitive.character'>
+							| V.Text<GoMap, 'type.primitive.floating.float32'>
+							| V.Text<GoMap, 'type.primitive.floating.float64'>
+							| V.Text<GoMap, 'type.primitive.integral'>
+							| V.Text<GoMap, 'type.primitive.integral.int16'>
+							| V.Text<GoMap, 'type.primitive.integral.int32'>
+							| V.Text<GoMap, 'type.primitive.integral.int64'>
+							| V.Text<GoMap, 'type.primitive.integral.int8'>
+							| V.Text<GoMap, 'type.primitive.integral.size'>
+							| V.Text<GoMap, 'type.primitive.string'>
+							| 'bool'
+							| 'float32'
+							| 'float64'
+							| 'int'
+							| 'int16'
+							| 'int32'
+							| 'int64'
+							| 'int8'
+							| 'rune'
+							| 'string'
+							| 'uint'
+							| 'uint16'
+							| 'uint32'
+							| 'uint64'
+							| 'uint8'
+							| 'uintptr'
+							| T.FunctionType.Parsed;
+					}
+				>;
 				readonly parameter_declaration: V.Form<
 					never,
 					never,
@@ -9624,7 +9674,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 			readonly statements:
 				| V.Read<GoMap, 'declaration.constant', 'const_declaration'>
 				| V.Read<GoMap, 'declaration.type.list'>
@@ -14113,7 +14163,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly parameters:
 				| V.Read<GoMap, 'declaration.parameter', 'parameter_declaration'>
 				| V.Read<GoMap, 'declaration.parameter.variadic'>;
-			readonly results: V.Read<GoMap, 'declaration.parameter'>;
+			readonly results: V.Read<GoMap, 'declaration.parameter', 'parameter_declaration$297' | 'parameter_declaration'>;
 		};
 		readonly 'type.expression.instantiation': {
 			readonly type: V.Read<GoMap, 'identifier'> | V.Text<GoMap, 'identifier'> | V.Read<GoMap, 'identifier.qualified'>;
@@ -14350,6 +14400,44 @@ export interface GoMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
+				readonly pointer_type$303: V.Form<
+					never,
+					never,
+					{
+						readonly type:
+							| V.Read<GoMap, 'identifier'>
+							| V.Text<GoMap, 'identifier'>
+							| V.Read<GoMap, 'identifier.qualified'>
+							| V.Read<GoMap, 'type.expression.instantiation'>
+							| V.Text<GoMap, 'type.primitive.boolean'>
+							| V.Text<GoMap, 'type.primitive.character'>
+							| V.Text<GoMap, 'type.primitive.floating.float32'>
+							| V.Text<GoMap, 'type.primitive.floating.float64'>
+							| V.Text<GoMap, 'type.primitive.integral'>
+							| V.Text<GoMap, 'type.primitive.integral.int16'>
+							| V.Text<GoMap, 'type.primitive.integral.int32'>
+							| V.Text<GoMap, 'type.primitive.integral.int64'>
+							| V.Text<GoMap, 'type.primitive.integral.int8'>
+							| V.Text<GoMap, 'type.primitive.integral.size'>
+							| V.Text<GoMap, 'type.primitive.string'>
+							| 'bool'
+							| 'float32'
+							| 'float64'
+							| 'int'
+							| 'int16'
+							| 'int32'
+							| 'int64'
+							| 'int8'
+							| 'rune'
+							| 'string'
+							| 'uint'
+							| 'uint16'
+							| 'uint32'
+							| 'uint64'
+							| 'uint8'
+							| 'uintptr';
+					}
+				>;
 				readonly pointer_type: V.Form<
 					never,
 					never,

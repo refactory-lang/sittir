@@ -1,5 +1,5 @@
 import type { GrammarMap } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Declaration {
 	export namespace Member {
@@ -9,27 +9,27 @@ export namespace Declaration {
 				readonly $path: K;
 			}
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> {
-				readonly optional?: Flag;
+				readonly optional?: Modifier;
 			}
 		}
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
-			readonly optional?: Flag;
+			readonly optional?: Modifier;
 			// t only
 		}
 		export namespace Method {
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
-				readonly optional?: Flag;
+				readonly optional?: Modifier;
 				// t only
 			}
 			export namespace Signature {
 				export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.method.signature.abstract'> = 'declaration.member.method.signature.abstract'> {
-					readonly optional?: Flag;
+					readonly optional?: Modifier;
 				}
 			}
 		}
 	}
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
-		readonly optional?: Flag;
+		readonly optional?: Modifier;
 		// t only
 	}
 }

@@ -393,9 +393,6 @@ pub enum AnyNode {
     EmptyStatement(::sittir_core::options::Edges),
     #[kind(kind::DEFAULT_CASE_LABEL)]
     DefaultCaseLabel,
-    #[kind(kind::NATIVE_MODIFIER)]
-    #[node(edged)]
-    NativeModifier(::sittir_core::options::Edges),
     #[kind(kind::_TIGHT)]
     Tight,
     #[kind(kind::_SPACE)]
@@ -588,6 +585,8 @@ pub enum AnyNode {
     StrictfpKeyword,
     #[kind(kind::DEFAULT_KEYWORD)]
     DefaultKeyword,
+    #[kind(kind::NATIVE_KEYWORD)]
+    NativeKeyword,
     #[kind(kind::TRANSIENT_KEYWORD)]
     TransientKeyword,
     #[kind(kind::VOLATILE_KEYWORD)]
@@ -829,7 +828,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Super => Ok(()),
             AnyNode::EmptyStatement(_) => Ok(()),
             AnyNode::DefaultCaseLabel => Ok(()),
-            AnyNode::NativeModifier(_) => Ok(()),
             AnyNode::Tight => Ok(()),
             AnyNode::Space => Ok(()),
             AnyNode::Tab => Ok(()),
@@ -926,6 +924,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::AbstractKeyword => Ok(()),
             AnyNode::StrictfpKeyword => Ok(()),
             AnyNode::DefaultKeyword => Ok(()),
+            AnyNode::NativeKeyword => Ok(()),
             AnyNode::TransientKeyword => Ok(()),
             AnyNode::VolatileKeyword => Ok(()),
             AnyNode::SealedKeyword => Ok(()),
@@ -1139,7 +1138,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Super => None,
             AnyNode::EmptyStatement(edges) => Some(edges),
             AnyNode::DefaultCaseLabel => None,
-            AnyNode::NativeModifier(edges) => Some(edges),
             AnyNode::Tight => None,
             AnyNode::Space => None,
             AnyNode::Tab => None,
@@ -1236,6 +1234,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::AbstractKeyword => None,
             AnyNode::StrictfpKeyword => None,
             AnyNode::DefaultKeyword => None,
+            AnyNode::NativeKeyword => None,
             AnyNode::TransientKeyword => None,
             AnyNode::VolatileKeyword => None,
             AnyNode::SealedKeyword => None,
@@ -1449,7 +1448,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Super => None,
             AnyNode::EmptyStatement(_) => None,
             AnyNode::DefaultCaseLabel => None,
-            AnyNode::NativeModifier(_) => None,
             AnyNode::Tight => None,
             AnyNode::Space => None,
             AnyNode::Tab => None,
@@ -1546,6 +1544,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::AbstractKeyword => None,
             AnyNode::StrictfpKeyword => None,
             AnyNode::DefaultKeyword => None,
+            AnyNode::NativeKeyword => None,
             AnyNode::TransientKeyword => None,
             AnyNode::VolatileKeyword => None,
             AnyNode::SealedKeyword => None,
@@ -1759,7 +1758,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Super => None,
             AnyNode::EmptyStatement(_) => None,
             AnyNode::DefaultCaseLabel => None,
-            AnyNode::NativeModifier(_) => None,
             AnyNode::Tight => None,
             AnyNode::Space => None,
             AnyNode::Tab => None,
@@ -1856,6 +1854,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::AbstractKeyword => None,
             AnyNode::StrictfpKeyword => None,
             AnyNode::DefaultKeyword => None,
+            AnyNode::NativeKeyword => None,
             AnyNode::TransientKeyword => None,
             AnyNode::VolatileKeyword => None,
             AnyNode::SealedKeyword => None,
@@ -9799,9 +9798,8 @@ pub enum ModifiersElementsNodeSlot {
     DefaultKeyword,
     #[kind(kind::SYNCHRONIZED_KEYWORD)]
     SynchronizedKeyword,
-    #[kind(kind::NATIVE_MODIFIER)]
-    #[node(edged)]
-    NativeModifier(::sittir_core::options::Edges),
+    #[kind(kind::NATIVE_KEYWORD)]
+    NativeKeyword,
     #[kind(kind::TRANSIENT_KEYWORD)]
     TransientKeyword,
     #[kind(kind::VOLATILE_KEYWORD)]
@@ -9826,7 +9824,7 @@ impl ::sittir_core::prepare::Prepare for ModifiersElementsNodeSlot {
             ModifiersElementsNodeSlot::StrictfpKeyword => Ok(()),
             ModifiersElementsNodeSlot::DefaultKeyword => Ok(()),
             ModifiersElementsNodeSlot::SynchronizedKeyword => Ok(()),
-            ModifiersElementsNodeSlot::NativeModifier(_) => Ok(()),
+            ModifiersElementsNodeSlot::NativeKeyword => Ok(()),
             ModifiersElementsNodeSlot::TransientKeyword => Ok(()),
             ModifiersElementsNodeSlot::VolatileKeyword => Ok(()),
             ModifiersElementsNodeSlot::SealedKeyword => Ok(()),
@@ -9846,7 +9844,7 @@ impl ::sittir_core::prepare::Prepare for ModifiersElementsNodeSlot {
             ModifiersElementsNodeSlot::StrictfpKeyword => None,
             ModifiersElementsNodeSlot::DefaultKeyword => None,
             ModifiersElementsNodeSlot::SynchronizedKeyword => None,
-            ModifiersElementsNodeSlot::NativeModifier(edges) => Some(edges),
+            ModifiersElementsNodeSlot::NativeKeyword => None,
             ModifiersElementsNodeSlot::TransientKeyword => None,
             ModifiersElementsNodeSlot::VolatileKeyword => None,
             ModifiersElementsNodeSlot::SealedKeyword => None,
@@ -9866,7 +9864,7 @@ impl ::sittir_core::prepare::Prepare for ModifiersElementsNodeSlot {
             ModifiersElementsNodeSlot::StrictfpKeyword => None,
             ModifiersElementsNodeSlot::DefaultKeyword => None,
             ModifiersElementsNodeSlot::SynchronizedKeyword => None,
-            ModifiersElementsNodeSlot::NativeModifier(_) => None,
+            ModifiersElementsNodeSlot::NativeKeyword => None,
             ModifiersElementsNodeSlot::TransientKeyword => None,
             ModifiersElementsNodeSlot::VolatileKeyword => None,
             ModifiersElementsNodeSlot::SealedKeyword => None,
@@ -9886,7 +9884,7 @@ impl ::sittir_core::prepare::Prepare for ModifiersElementsNodeSlot {
             ModifiersElementsNodeSlot::StrictfpKeyword => None,
             ModifiersElementsNodeSlot::DefaultKeyword => None,
             ModifiersElementsNodeSlot::SynchronizedKeyword => None,
-            ModifiersElementsNodeSlot::NativeModifier(_) => None,
+            ModifiersElementsNodeSlot::NativeKeyword => None,
             ModifiersElementsNodeSlot::TransientKeyword => None,
             ModifiersElementsNodeSlot::VolatileKeyword => None,
             ModifiersElementsNodeSlot::SealedKeyword => None,
@@ -9915,11 +9913,11 @@ impl ::sittir_core::view::KindOf for ModifiersElementsNodeSlot {
             Self::StrictfpKeyword => [::sittir_core::types::KindId(126)].iter().any(|k| kinds.contains(k)),
             Self::DefaultKeyword => [::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
             Self::SynchronizedKeyword => [::sittir_core::types::KindId(75)].iter().any(|k| kinds.contains(k)),
-            Self::NativeModifier(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
-            Self::TransientKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
-            Self::VolatileKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::NativeKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
+            Self::TransientKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::VolatileKeyword => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::SealedKeyword => [::sittir_core::types::KindId(114)].iter().any(|k| kinds.contains(k)),
-            Self::NonDashsealed => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
+            Self::NonDashsealed => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9938,7 +9936,7 @@ impl ::sittir_core::render::Render for ModifiersElementsNodeSlot {
             ModifiersElementsNodeSlot::StrictfpKeyword => render_strictfp_keyword(w),
             ModifiersElementsNodeSlot::DefaultKeyword => render_default_keyword(w),
             ModifiersElementsNodeSlot::SynchronizedKeyword => render_synchronized_keyword(w),
-            ModifiersElementsNodeSlot::NativeModifier(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(130), edges, w, render_native_modifier),
+            ModifiersElementsNodeSlot::NativeKeyword => render_native_keyword(w),
             ModifiersElementsNodeSlot::TransientKeyword => render_transient_keyword(w),
             ModifiersElementsNodeSlot::VolatileKeyword => render_volatile_keyword(w),
             ModifiersElementsNodeSlot::SealedKeyword => render_sealed_keyword(w),
@@ -9962,11 +9960,11 @@ impl ::sittir_core::view::KindOf for ModifiersElementsNodeSlotRecord<'_> {
             Self::StrictfpKeyword => [::sittir_core::types::KindId(126)].iter().any(|k| kinds.contains(k)),
             Self::DefaultKeyword => [::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
             Self::SynchronizedKeyword => [::sittir_core::types::KindId(75)].iter().any(|k| kinds.contains(k)),
-            Self::NativeModifier(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
-            Self::TransientKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
-            Self::VolatileKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::NativeKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
+            Self::TransientKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::VolatileKeyword => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::SealedKeyword => [::sittir_core::types::KindId(114)].iter().any(|k| kinds.contains(k)),
-            Self::NonDashsealed => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
+            Self::NonDashsealed => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
         }
     }
 }
@@ -9985,7 +9983,7 @@ impl ::sittir_core::render::Render for ModifiersElementsNodeSlotRecord<'_> {
             ModifiersElementsNodeSlotRecord::StrictfpKeyword => render_strictfp_keyword(w),
             ModifiersElementsNodeSlotRecord::DefaultKeyword => render_default_keyword(w),
             ModifiersElementsNodeSlotRecord::SynchronizedKeyword => render_synchronized_keyword(w),
-            ModifiersElementsNodeSlotRecord::NativeModifier(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(130), edges, w, render_native_modifier),
+            ModifiersElementsNodeSlotRecord::NativeKeyword => render_native_keyword(w),
             ModifiersElementsNodeSlotRecord::TransientKeyword => render_transient_keyword(w),
             ModifiersElementsNodeSlotRecord::VolatileKeyword => render_volatile_keyword(w),
             ModifiersElementsNodeSlotRecord::SealedKeyword => render_sealed_keyword(w),
@@ -25028,57 +25026,6 @@ fn prepare_wildcard_bound<N: WildcardBoundPrepare + ?Sized>(node: &mut N, overla
     Ok(())
 }
 
-#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind)]
-pub enum NativeModifierNode {
-    #[kind(kind::NATIVE_MODIFIER)]
-    #[node(edged)]
-    NativeModifier(::sittir_core::options::Edges),
-}
-
-impl ::sittir_core::view::KindOf for NativeModifierNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::prepare::Prepare for NativeModifierNode {
-    fn prepare(&mut self, _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            NativeModifierNode::NativeModifier(_) => Ok(()),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            NativeModifierNode::NativeModifier(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NativeModifierNode::NativeModifier(_) => None,
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            NativeModifierNode::NativeModifier(_) => None,
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::render::Render for NativeModifierNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            Self::NativeModifier(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(130), edges, w, render_native_modifier),
-        }
-    }
-}
-
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::QUALIFIED_SUPER_CONSTRUCTOR, layout = [kind::DOT, kind::SUPER], words = 4, order = [object, type_arguments], edges =([slot(object)], [token(kind::SUPER)]), fields = QualifiedSuperConstructorFields, prepare = QualifiedSuperConstructorPrepare, view = QualifiedSuperConstructorNodeRecord, prepare_fn = prepare_qualified_super_constructor)]
 pub struct QualifiedSuperConstructorNode {
@@ -31796,6 +31743,37 @@ impl ::sittir_core::render::Render for DefaultKeywordNode {
 
 #[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
+pub enum NativeKeywordNode {
+    #[kind(kind::NATIVE_KEYWORD)]
+    NativeKeyword,
+}
+
+impl ::sittir_core::view::KindOf for NativeKeywordNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::prepare::Prepare for NativeKeywordNode {
+    fn prepare(&mut self, _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        Ok(())
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::render::Render for NativeKeywordNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        render_native_keyword(w)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq,::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind)]
 pub enum TransientKeywordNode {
     #[kind(kind::TRANSIENT_KEYWORD)]
     TransientKeyword,
@@ -31803,7 +31781,7 @@ pub enum TransientKeywordNode {
 
 impl ::sittir_core::view::KindOf for TransientKeywordNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -31834,7 +31812,7 @@ pub enum VolatileKeywordNode {
 
 impl ::sittir_core::view::KindOf for VolatileKeywordNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -31896,7 +31874,7 @@ pub enum NonDashsealedNode {
 
 impl ::sittir_core::view::KindOf for NonDashsealedNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k))
     }
 }
 
@@ -33407,14 +33385,6 @@ impl ::sittir_core::prepare::SeatTarget for WildcardBoundNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for NativeModifierNode {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        match self {
-            Self::NativeModifier(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(130)).map(|site| (edges, site)),
-        }
-    }
-}
-
 impl ::sittir_core::prepare::SeatTarget for DimensionNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(316)) {
@@ -34296,7 +34266,6 @@ impl ::sittir_core::prepare::SeatTarget for ModifiersElementsNodeSlot {
         match self {
             Self::MarkerAnnotation(t) => t.seat_target(table, ctx),
             Self::Annotation(t) => t.seat_target(table, ctx),
-            Self::NativeModifier(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(130)).map(|site| (edges, site)),
                 Self::PublicKeyword { .. } |
                 Self::ProtectedKeyword { .. } |
                 Self::PrivateKeyword { .. } |
@@ -34306,6 +34275,7 @@ impl ::sittir_core::prepare::SeatTarget for ModifiersElementsNodeSlot {
                 Self::StrictfpKeyword { .. } |
                 Self::DefaultKeyword { .. } |
                 Self::SynchronizedKeyword { .. } |
+                Self::NativeKeyword { .. } |
                 Self::TransientKeyword { .. } |
                 Self::VolatileKeyword { .. } |
                 Self::SealedKeyword { .. } |
@@ -34715,7 +34685,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::SwitchStatementRule(t) => t.seat_target(table, ctx),
             Self::ModuleImportDeclaration(t) => t.seat_target(table, ctx),
             Self::WildcardBound(t) => t.seat_target(table, ctx),
-            Self::NativeModifier(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(130)).map(|site| (edges, site)),
             Self::Dimension(t) => t.seat_target(table, ctx),
             Self::QualifiedThis(t) => t.seat_target(table, ctx),
             Self::ArrayCreationExpressionSized(t) => t.seat_target(table, ctx),
@@ -34907,6 +34876,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
                 Self::AbstractKeyword { .. } |
                 Self::StrictfpKeyword { .. } |
                 Self::DefaultKeyword { .. } |
+                Self::NativeKeyword { .. } |
                 Self::TransientKeyword { .. } |
                 Self::VolatileKeyword { .. } |
                 Self::SealedKeyword { .. } |
@@ -38061,10 +38031,6 @@ fn render_default_case_label(w: &mut dyn ::sittir_core::render::RenderSink) -> :
     NodeLayout::render(None, Some(::sittir_core::types::KindId(310)), ::sittir_core::layout::TriviaRole::Owner, w, |w| w.text("default"))
 }
 
-fn render_native_modifier(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(130)), ::sittir_core::layout::TriviaRole::Owner, w, |w| w.text("native"))
-}
-
 fn render_tight(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     NodeLayout::render(None, Some(::sittir_core::types::KindId(148)), ::sittir_core::layout::TriviaRole::Owner, w, |w| {
         w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
@@ -38480,12 +38446,16 @@ fn render_default_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::si
     NodeLayout::render(None, Some(::sittir_core::types::KindId(100)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("default"))
 }
 
+fn render_native_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(127)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("native"))
+}
+
 fn render_transient_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(127)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("transient"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(128)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("transient"))
 }
 
 fn render_volatile_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(128)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("volatile"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(129)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("volatile"))
 }
 
 fn render_sealed_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -38493,7 +38463,7 @@ fn render_sealed_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sit
 }
 
 fn render_non_dashsealed(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    NodeLayout::render(None, Some(::sittir_core::types::KindId(129)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("non-sealed"))
+    NodeLayout::render(None, Some(::sittir_core::types::KindId(130)), ::sittir_core::layout::TriviaRole::Token, w, |w| w.text("non-sealed"))
 }
 
 fn render_extends_keyword(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -39446,7 +39416,6 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::Super => [::sittir_core::types::KindId(299)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::sittir_core::types::KindId(305)].iter().any(|k| kinds.contains(k)),
             Self::DefaultCaseLabel => [::sittir_core::types::KindId(310)].iter().any(|k| kinds.contains(k)),
-            Self::NativeModifier(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
             Self::Tight => [::sittir_core::types::KindId(148)].iter().any(|k| kinds.contains(k)),
             Self::Space => [::sittir_core::types::KindId(149)].iter().any(|k| kinds.contains(k)),
             Self::Tab => [::sittir_core::types::KindId(150)].iter().any(|k| kinds.contains(k)),
@@ -39543,10 +39512,11 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::AbstractKeyword => [::sittir_core::types::KindId(125)].iter().any(|k| kinds.contains(k)),
             Self::StrictfpKeyword => [::sittir_core::types::KindId(126)].iter().any(|k| kinds.contains(k)),
             Self::DefaultKeyword => [::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
-            Self::TransientKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
-            Self::VolatileKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::NativeKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
+            Self::TransientKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::VolatileKeyword => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::SealedKeyword => [::sittir_core::types::KindId(114)].iter().any(|k| kinds.contains(k)),
-            Self::NonDashsealed => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
+            Self::NonDashsealed => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
             Self::ExtendsKeyword => [::sittir_core::types::KindId(95)].iter().any(|k| kinds.contains(k)),
             Self::ImplementsKeyword => [::sittir_core::types::KindId(96)].iter().any(|k| kinds.contains(k)),
             Self::PermitsKeyword => [::sittir_core::types::KindId(97)].iter().any(|k| kinds.contains(k)),
@@ -39759,7 +39729,6 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::Super => render_super(w),
             AnyNode::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(305), edges, w, render_empty_statement),
             AnyNode::DefaultCaseLabel => render_default_case_label(w),
-            AnyNode::NativeModifier(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(130), edges, w, render_native_modifier),
             AnyNode::Tight => render_tight(w),
             AnyNode::Space => render_space(w),
             AnyNode::Tab => render_tab(w),
@@ -39856,6 +39825,7 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::AbstractKeyword => render_abstract_keyword(w),
             AnyNode::StrictfpKeyword => render_strictfp_keyword(w),
             AnyNode::DefaultKeyword => render_default_keyword(w),
+            AnyNode::NativeKeyword => render_native_keyword(w),
             AnyNode::TransientKeyword => render_transient_keyword(w),
             AnyNode::VolatileKeyword => render_volatile_keyword(w),
             AnyNode::SealedKeyword => render_sealed_keyword(w),
@@ -40073,7 +40043,6 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::Super => [::sittir_core::types::KindId(299)].iter().any(|k| kinds.contains(k)),
             Self::EmptyStatement(_) => [::sittir_core::types::KindId(305)].iter().any(|k| kinds.contains(k)),
             Self::DefaultCaseLabel => [::sittir_core::types::KindId(310)].iter().any(|k| kinds.contains(k)),
-            Self::NativeModifier(_) => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
             Self::Tight => [::sittir_core::types::KindId(148)].iter().any(|k| kinds.contains(k)),
             Self::Space => [::sittir_core::types::KindId(149)].iter().any(|k| kinds.contains(k)),
             Self::Tab => [::sittir_core::types::KindId(150)].iter().any(|k| kinds.contains(k)),
@@ -40170,10 +40139,11 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::AbstractKeyword => [::sittir_core::types::KindId(125)].iter().any(|k| kinds.contains(k)),
             Self::StrictfpKeyword => [::sittir_core::types::KindId(126)].iter().any(|k| kinds.contains(k)),
             Self::DefaultKeyword => [::sittir_core::types::KindId(100)].iter().any(|k| kinds.contains(k)),
-            Self::TransientKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
-            Self::VolatileKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::NativeKeyword => [::sittir_core::types::KindId(127)].iter().any(|k| kinds.contains(k)),
+            Self::TransientKeyword => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
+            Self::VolatileKeyword => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
             Self::SealedKeyword => [::sittir_core::types::KindId(114)].iter().any(|k| kinds.contains(k)),
-            Self::NonDashsealed => [::sittir_core::types::KindId(129)].iter().any(|k| kinds.contains(k)),
+            Self::NonDashsealed => [::sittir_core::types::KindId(130)].iter().any(|k| kinds.contains(k)),
             Self::ExtendsKeyword => [::sittir_core::types::KindId(95)].iter().any(|k| kinds.contains(k)),
             Self::ImplementsKeyword => [::sittir_core::types::KindId(96)].iter().any(|k| kinds.contains(k)),
             Self::PermitsKeyword => [::sittir_core::types::KindId(97)].iter().any(|k| kinds.contains(k)),
@@ -40386,7 +40356,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::Super => render_super(w),
             AnyNodeRecord::EmptyStatement(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(305), edges, w, render_empty_statement),
             AnyNodeRecord::DefaultCaseLabel => render_default_case_label(w),
-            AnyNodeRecord::NativeModifier(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(130), edges, w, render_native_modifier),
             AnyNodeRecord::Tight => render_tight(w),
             AnyNodeRecord::Space => render_space(w),
             AnyNodeRecord::Tab => render_tab(w),
@@ -40483,6 +40452,7 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::AbstractKeyword => render_abstract_keyword(w),
             AnyNodeRecord::StrictfpKeyword => render_strictfp_keyword(w),
             AnyNodeRecord::DefaultKeyword => render_default_keyword(w),
+            AnyNodeRecord::NativeKeyword => render_native_keyword(w),
             AnyNodeRecord::TransientKeyword => render_transient_keyword(w),
             AnyNodeRecord::VolatileKeyword => render_volatile_keyword(w),
             AnyNodeRecord::SealedKeyword => render_sealed_keyword(w),
@@ -40717,7 +40687,7 @@ const _: () = assert!(::core::mem::size_of::<WildcardBoundNode>() <= 256, "Wildc
 const _: () = assert!(::core::mem::size_of::<WildcardNode>()> 256, "WildcardNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>()> 256, "YieldStatementNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalFloatingPointLiteralNode, CharacterLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, ArrayCreationExpressionNode, SwitchLabelNode, StatementNode, TryStatementNode, CatchTypeNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, StatementExpressionNode, CaseLabelNode, CharacterLiteralEscapedNode, ProgramStatementsNodeSlot, CastExpressionTypeNodeSlot, CastExpressionExpressionNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, DimensionsExprAttributesNodeSlot, ClassLiteralTypeNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationCalleeNodeSlot, MethodReferenceObjectNodeSlot, MethodReferenceMethodNodeSlot, TypeArgumentsElementNodeSlot, PatternContentNodeSlot, RecordPatternTypeNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementInitializersNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ConstructorBodyStatementsNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, ScopedTypeIdentifierNameNodeSlot, GenericTypeTypeNodeSlot, FormalParametersElementsNodeSlot, SwitchExpressionRuleBodyNodeSlot, SwitchStatementRuleBodyNodeSlot, FormalParametersElementsItemNodeSlot, ExplicitConstructorInvocationUnqualifiedCalleeNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixArgumentNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, SwitchExpressionBlockContentNodeSlot, SwitchStatementBlockContentNodeSlot, ProgramNode, DecimalIntegerLiteralNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, HexFloatingPointLiteralNode, TrueNode, FalseNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, DimensionsNode, SwitchExpressionNode, SwitchBlockStatementGroupNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParametersNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, ResourcesNode, ElementValuesNode, EnumConstantsNode, VariableInitializersNode, EmptyStatementNode, SwitchExpressionRuleNode, SwitchStatementRuleNode, DefaultCaseLabelNode, ModuleImportDeclarationNode, WildcardBoundNode, NativeModifierNode, QualifiedSuperConstructorNode, FormalParametersElementsNode, DimensionNode, EnhancedForVariableNode, IntersectionTypeNode, UnionTypeNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, ArrayCreationExpressionSizedNode, ArrayCreationExpressionInitializedNode, CaseLabelConstantNode, CaseLabelPatternNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedOctalNode, CharacterLiteralEscapedUnicodeFixedNode, MethodInvocationMemberNode, ExplicitConstructorInvocationUnqualifiedNode, ExplicitConstructorInvocationQualifiedNode, DecimalFloatingPointLiteralPointNode, DecimalFloatingPointLiteralLeadingPointNode, DecimalFloatingPointLiteralScientificNode, DecimalFloatingPointLiteralSuffixedNode, EscapeSequenceSimpleNode, EscapeSequenceOctalNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceLineBreakNode, ForStatementExpressionsNode, ObjectCreationExpressionQualifiedNode, ResourceDeclarationNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, SwitchStatementNode, SwitchExpressionBlockNode, SwitchStatementBlockNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, NewKeywordNode, ColonColonNode, SwitchKeywordNode, FinalKeywordNode, WhenKeywordNode, LbraceNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, DefaultKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ExtendsKeywordNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, SuperKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, DecimalFloatingPointLiteralNode, CharacterLiteralNode, StringLiteralNode, ExpressionNode, UpdateExpressionNode, PrimaryExpressionNode, ArrayCreationExpressionNode, SwitchLabelNode, StatementNode, TryStatementNode, CatchTypeNode, DeclarationNode, ModuleDirectiveNode, TypeNode, UnannotatedTypeNode, SimpleTypeNode, StatementExpressionNode, CaseLabelNode, CharacterLiteralEscapedNode, ProgramStatementsNodeSlot, CastExpressionTypeNodeSlot, CastExpressionExpressionNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InstanceofExpressionRightNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, UnaryExpressionOperatorNodeSlot, DimensionsExprAttributesNodeSlot, ClassLiteralTypeNodeSlot, ObjectCreationExpressionContentNodeSlot, FieldAccessObjectNodeSlot, MethodInvocationCalleeNodeSlot, MethodReferenceObjectNodeSlot, MethodReferenceMethodNodeSlot, TypeArgumentsElementNodeSlot, PatternContentNodeSlot, RecordPatternTypeNodeSlot, RecordPatternBodyElementNodeSlot, RecordPatternComponentContentNodeSlot, CatchFormalParameterNameNodeSlot, ResourceContentNodeSlot, ForStatementInitializersNodeSlot, MarkerAnnotationPathNodeSlot, AnnotationArgumentListContentNodeSlot, ElementValuePairValueNodeSlot, ImportDeclarationArgumentNodeSlot, EnumBodyDeclarationsClassBodyDeclarationsNodeSlot, ModifiersElementsNodeSlot, ClassBodyClassBodyDeclarationsNodeSlot, ConstructorBodyStatementsNodeSlot, AnnotationTypeBodyElementsNodeSlot, InterfaceBodyElementsNodeSlot, VariableDeclaratorValueNodeSlot, ScopedTypeIdentifierQualifierNodeSlot, ScopedTypeIdentifierNameNodeSlot, GenericTypeTypeNodeSlot, FormalParametersElementsNodeSlot, SwitchExpressionRuleBodyNodeSlot, SwitchStatementRuleBodyNodeSlot, FormalParametersElementsItemNodeSlot, ExplicitConstructorInvocationUnqualifiedCalleeNodeSlot, StringLiteralLineElementsNodeSlot, StringLiteralTextBlockElementsNodeSlot, UpdateExpressionPostfixArgumentNodeSlot, UpdateExpressionPostfixOperatorNodeSlot, SwitchExpressionBlockContentNodeSlot, SwitchStatementBlockContentNodeSlot, ProgramNode, DecimalIntegerLiteralNode, HexIntegerLiteralNode, OctalIntegerLiteralNode, BinaryIntegerLiteralNode, HexFloatingPointLiteralNode, TrueNode, FalseNode, StringFragmentNode, MultilineStringFragmentNode, StringInterpolationNode, NullLiteralNode, CastExpressionNode, AssignmentExpressionNode, BinaryExpressionNode, InstanceofExpressionNode, LambdaExpressionNode, InferredParametersNode, TernaryExpressionNode, UnaryExpressionNode, DimensionsExprNode, ParenthesizedExpressionNode, ClassLiteralNode, ObjectCreationExpressionNode, UnqualifiedObjectCreationExpressionNode, FieldAccessNode, TemplateExpressionNode, ArrayAccessNode, MethodInvocationNode, ArgumentListNode, MethodReferenceNode, TypeArgumentsNode, WildcardNode, DimensionsNode, SwitchExpressionNode, SwitchBlockStatementGroupNode, PatternNode, TypePatternNode, RecordPatternNode, RecordPatternBodyNode, RecordPatternComponentNode, UnderscorePatternNode, GuardNode, BlockNode, ExpressionStatementNode, LabeledStatementNode, AssertStatementNode, DoStatementNode, BreakStatementNode, ContinueStatementNode, ReturnStatementNode, YieldStatementNode, SynchronizedStatementNode, ThrowStatementNode, CatchClauseNode, CatchFormalParameterNode, FinallyClauseNode, TryWithResourcesStatementNode, ResourceSpecificationNode, ResourceNode, IfStatementNode, WhileStatementNode, ForStatementNode, EnhancedForStatementNode, MarkerAnnotationNode, AnnotationNode, AnnotationArgumentListNode, ElementValuePairNode, ElementValueArrayInitializerNode, ModuleDeclarationNode, ModuleBodyNode, RequiresModuleDirectiveNode, RequiresModifierEnum, ExportsModuleDirectiveNode, OpensModuleDirectiveNode, UsesModuleDirectiveNode, ProvidesModuleDirectiveNode, PackageDeclarationNode, ImportDeclarationNode, AsteriskNode, EnumDeclarationNode, EnumBodyNode, EnumBodyDeclarationsNode, EnumConstantNode, ClassDeclarationNode, ModifiersNode, TypeParametersNode, TypeParameterNode, TypeBoundNode, SuperclassNode, SuperInterfacesNode, TypeListNode, PermitsNode, ClassBodyNode, StaticInitializerNode, ConstructorDeclarationNode, ConstructorBodyNode, ScopedIdentifierNode, FieldDeclarationNode, RecordDeclarationNode, AnnotationTypeDeclarationNode, AnnotationTypeBodyNode, AnnotationTypeElementDeclarationNode, InterfaceDeclarationNode, ExtendsInterfacesNode, InterfaceBodyNode, ConstantDeclarationNode, VariableDeclaratorNode, ArrayInitializerNode, AnnotatedTypeNode, ScopedTypeIdentifierNode, GenericTypeNode, ArrayTypeNode, IntegralTypeEnum, FloatingPointTypeEnum, BooleanTypeNode, VoidTypeNode, FormalParametersNode, FormalParameterNode, ReceiverParameterNode, SpreadParameterNode, ThrowsNode, LocalVariableDeclarationNode, MethodDeclarationNode, CompactConstructorDeclarationNode, ThisNode, SuperNode, IdentifierNode, LineCommentNode, BlockCommentNode, ResourcesNode, ElementValuesNode, EnumConstantsNode, VariableInitializersNode, EmptyStatementNode, SwitchExpressionRuleNode, SwitchStatementRuleNode, DefaultCaseLabelNode, ModuleImportDeclarationNode, WildcardBoundNode, QualifiedSuperConstructorNode, FormalParametersElementsNode, DimensionNode, EnhancedForVariableNode, IntersectionTypeNode, UnionTypeNode, QualifiedSuperNode, QualifiedThisNode, TextBlockWhiteSpaceNode, ArrayCreationExpressionSizedNode, ArrayCreationExpressionInitializedNode, CaseLabelConstantNode, CaseLabelPatternNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedOctalNode, CharacterLiteralEscapedUnicodeFixedNode, MethodInvocationMemberNode, ExplicitConstructorInvocationUnqualifiedNode, ExplicitConstructorInvocationQualifiedNode, DecimalFloatingPointLiteralPointNode, DecimalFloatingPointLiteralLeadingPointNode, DecimalFloatingPointLiteralScientificNode, DecimalFloatingPointLiteralSuffixedNode, EscapeSequenceSimpleNode, EscapeSequenceOctalNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceLineBreakNode, ForStatementExpressionsNode, ObjectCreationExpressionQualifiedNode, ResourceDeclarationNode, StringLiteralLineNode, StringLiteralTextBlockNode, TryStatementCatchesNode, TryStatementFinallyNode, UpdateExpressionPostfixNode, UpdateExpressionPrefixNode, SwitchStatementNode, SwitchExpressionBlockNode, SwitchStatementBlockNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, FormalParametersElementsReceiverNode, FormalParametersElementsReceiverGroupNode, BslashLbraceNode, RbraceNode, LparenNode, RparenNode, EqNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, AmpEqNode, PipeEqNode, CaretEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, GtNode, LtNode, GtEqNode, LtEqNode, EqEqNode, BangEqNode, AmpAmpNode, PipePipeNode, PlusNode, DashNode, StarNode, SlashNode, AmpNode, PipeNode, CaretNode, PercentNode, LtLtNode, GtGtNode, GtGtGtNode, InstanceofKeywordNode, DashGtNode, QmarkNode, ColonNode, BangNode, TildeNode, LbrackNode, RbrackNode, DotNode, ClassKeywordNode, NewKeywordNode, ColonColonNode, SwitchKeywordNode, FinalKeywordNode, WhenKeywordNode, LbraceNode, SemiNode, AssertKeywordNode, DoKeywordNode, WhileKeywordNode, BreakKeywordNode, ContinueKeywordNode, ReturnKeywordNode, YieldKeywordNode, SynchronizedKeywordNode, ThrowKeywordNode, CatchKeywordNode, FinallyKeywordNode, TryKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, AtNode, OpenKeywordNode, ModuleKeywordNode, RequiresKeywordNode, TransitiveKeywordNode, StaticKeywordNode, ExportsKeywordNode, ToKeywordNode, OpensKeywordNode, UsesKeywordNode, ProvidesKeywordNode, WithKeywordNode, PackageKeywordNode, ImportKeywordNode, EnumKeywordNode, PublicKeywordNode, ProtectedKeywordNode, PrivateKeywordNode, AbstractKeywordNode, StrictfpKeywordNode, DefaultKeywordNode, NativeKeywordNode, TransientKeywordNode, VolatileKeywordNode, SealedKeywordNode, NonDashsealedNode, ExtendsKeywordNode, ImplementsKeywordNode, PermitsKeywordNode, RecordKeywordNode, AtinterfaceNode, InterfaceKeywordNode, ByteKeywordNode, ShortKeywordNode, IntKeywordNode, LongKeywordNode, CharKeywordNode, FloatKeywordNode, DoubleKeywordNode, DotDotDotNode, ThrowsKeywordNode, SuperKeywordNode, CaseKeywordNode, CommaNode, DquoteNode, DquoteDquoteDquoteNode, PlusPlusNode, DashDashNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -41150,7 +41120,7 @@ const _: () = assert!(::core::mem::size_of::<ModuleKeywordNode>() == 0, "ModuleK
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<MultilineStringFragmentNode>() == 32, "MultilineStringFragmentNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<NativeModifierNode>() == 8, "NativeModifierNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<NativeKeywordNode>() == 0, "NativeKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<NewKeywordNode>() == 0, "NewKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

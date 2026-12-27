@@ -1,11 +1,14 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Expression {
 	export type Block<G extends GrammarMap> = V.Statement.Block.Any<G>;
 	export type Break<G extends GrammarMap> = V.Statement.Break<G>;
 	export type Continue<G extends GrammarMap> = V.Statement.Continue<G>;
 	export type If<G extends GrammarMap> = V.Statement.If<G>;
+	export interface Lambda<G extends GrammarMap, K extends Under<'expression.lambda'> = 'expression.lambda'> {
+		readonly move?: Modifier;
+	}
 	export type Loop<G extends GrammarMap> = V.Statement.Loop.Any<G>;
 	export type Match<G extends GrammarMap> = V.Statement.Match<G>;
 	export type Return<G extends GrammarMap> = V.Statement.Return<G>;

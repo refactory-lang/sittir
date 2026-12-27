@@ -27,7 +27,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["visibility_modifier_public"]},"step":"upstream-declared","sourceChains":[["visibility_modifier_public","visibility_modifier"]],"conflict":{"symbolSequence":["'struct'","'union'","'('","'pub'"],"lookahead":"'('","interpretations":["visibility_modifier_public","visibility_modifier_public"]}}
 	],
 	"bound": {
-		"grammarHash": "bcc64235c3677e008c2829bc5613c9c254cf3ce240f7e7ae37952fb2ca3c1780",
+		"grammarHash": "23d00f1ea9a9905a06d6dc434b55393b894f4de64cfdafe782d93f3e844802aa",
 		"resolutions": []
 	}
 }

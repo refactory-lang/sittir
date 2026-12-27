@@ -259,7 +259,8 @@ export function portableFactOf(
 	test: readonly PortableCondition[],
 	model: SlotModel,
 	subjectOf: SlotSubjectOf,
-	slotAt: (container: string, slot: string) => string | undefined
+	slotAt: (container: string, slot: string) => string | undefined,
+	writtenPath: (path: string) => string = (path) => path
 ): PortableFactRecord | undefined {
 	const placed = test.filter((condition) => condition.up > 0);
 	if (placed.length === 0) return undefined;
@@ -288,7 +289,7 @@ export function portableFactOf(
 		return { item: item.steps.slice(1), node: node.steps };
 	})[0];
 	return {
-		name: entry.claim.modifier ?? entry.vocab.slice(entry.vocab.lastIndexOf('.') + 1),
+		name: entry.claim.modifier ?? writtenPath(entry.vocab).replace(/^.*\./, ''),
 		...(entry.claim.modifier === undefined ? { path: entry.vocab } : { modifier: entry.claim.modifier }),
 		container,
 		slot,

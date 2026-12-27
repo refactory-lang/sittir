@@ -3873,24 +3873,24 @@ export interface Attribute {
 export interface ForeignModItem {
 	readonly $type: TSKindId.ForeignModItem;
 	readonly _unsafe: boolean;
-	readonly _extern: ExternModifier;
+	readonly _extern_modifier: ExternModifier;
 	readonly _body: DeclarationList;
 	readonly __slotNames__?: {
 		readonly _unsafe: 'unsafe';
-		readonly _extern: 'extern';
+		readonly _extern_modifier: 'externModifier';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
 		readonly unsafe?: BaseBooleanKeyword<'unsafe'>;
-		readonly extern: StringLiteral | undefined;
+		readonly extern_modifier: StringLiteral | undefined;
 		readonly body: readonly DeclarationStatement[];
 	};
 	readonly __wrapperHints__?: {
-		readonly extern: ExternModifier;
+		readonly extern_modifier: ExternModifier;
 		readonly body: DeclarationList;
 	};
 	readonly __looseHints__?: {
-		readonly extern: ExternModifier | 'extern';
+		readonly extern_modifier: ExternModifier | 'extern';
 		readonly body: readonly (KindEnum<';', TSKindId.EmptyStatement> | DeclarationStatement)[];
 	};
 	readonly __bareNodes__?: {
@@ -3901,10 +3901,10 @@ export interface ForeignModItem {
 	};
 	readonly __slotHints__?: {
 		readonly unsafe: SlotHint<NonNullable<T.ForeignModItem.Config>['unsafe'], true>;
-		readonly extern: SlotHint<NonNullable<T.ForeignModItem.Config>['extern']>;
+		readonly externModifier: SlotHint<NonNullable<T.ForeignModItem.Config>['externModifier']>;
 		readonly body: SlotHint<NonNullable<T.ForeignModItem.Config>['body']>;
 		readonly $placed: {
-			readonly extern: PlacedHint<T.ForeignModItem.LooseConfig['extern'], never, never>;
+			readonly externModifier: PlacedHint<T.ForeignModItem.LooseConfig['externModifier'], never, never>;
 			readonly body: PlacedHint<T.ForeignModItem.LooseConfig['body'], _N10, _N10>;
 		};
 		readonly $listSlots: {
@@ -3912,7 +3912,7 @@ export interface ForeignModItem {
 		};
 	};
 	readonly unsafe: () => boolean;
-	readonly extern: () => StringLiteral | undefined;
+	readonly externModifier: () => StringLiteral | undefined;
 	readonly body: () => readonly DeclarationStatement[];
 }
 

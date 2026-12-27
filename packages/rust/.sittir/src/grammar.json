@@ -1106,13 +1106,13 @@
         },
         {
           "type": "FIELD",
-          "name": "extern",
+          "name": "extern_modifier",
           "content": {
             "type": "SYMBOL",
             "name": "extern_modifier"
           },
           "annotations": {
-            "fieldSource": "override"
+            "fieldSource": "enriched"
           }
         },
         {
