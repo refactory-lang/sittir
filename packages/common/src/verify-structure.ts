@@ -56,10 +56,13 @@ export function checkInput(row: StructureRow, args: readonly unknown[], declared
 	}
 }
 
+const SHOWN_TEXT = 40;
+
 function describeInput(value: unknown, membership: NamedMembership | undefined): string {
 	if (isNodeValue(value)) return `a node of kind ${membership?.nameOf?.(value.$type) ?? value.$type}`;
 	if (Array.isArray(value)) return 'an array';
-	return typeof value === 'string' ? `the string '${value}'` : `the ${typeof value} ${String(value)}`;
+	if (typeof value === 'function') return 'a function';
+	return typeof value === 'string' ? `the string '${value.length > SHOWN_TEXT ? `${value.slice(0, SHOWN_TEXT)}…` : value}'` : `the ${typeof value} ${String(value)}`;
 }
 
 function slotInput(row: StructureRow, args: readonly unknown[], property: string, own: number | undefined): readonly unknown[] {

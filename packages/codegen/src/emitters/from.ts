@@ -481,8 +481,7 @@ function emitBranchFrom(
 				`  if (${inputOptional ? 'input !== undefined && ' : ''}!_isConfig(input)) {`,
 				`    if (isNodeOfKind(input, ${own})) return input as unknown as ${returnType};`,
 				`    _cfg = { ${quoteKey(directSlot.propertyName)}: input } as ${configType};`,
-				'  }',
-				...admitStatement(node.kind, nodeMap, kindEntries, '[_cfg]', 'config')
+				'  }'
 			);
 		} else {
 			const bareKind =
@@ -492,24 +491,22 @@ function emitBranchFrom(
 						? false
 						: (numericSlotShape(bareContent) ?? 'text');
 			emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap), bareKind);
-			if (cfg === 'input') body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'config'));
 		}
 		if (bareInterior !== undefined) {
 			const shape = bareInterior.number;
 			const text = shape === undefined ? 'input' : `numberText(${numberTextArgs(shape)}, input)`;
 			body.push(
 				`  if (typeof input === 'string'${shape === undefined ? '' : ` || ${numberInputTest('input')}`}) return ${functions.lexed(node.kind)}(${text}${optionsArg}) ?? _refuse(input, ${asciiJson(typeName)}, 'the text of its kind');`,
-				`  const _cfg = input as T.${typeName}.LooseConfig;`,
-				...admitStatement(node.kind, nodeMap, kindEntries, '[_cfg]', 'config')
+				`  const _cfg = input as T.${typeName}.LooseConfig;`
 			);
 		}
 		if (bareContent !== undefined) {
 			const bareShape = numericSlotShape(bareContent);
 			body.push(
-				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest('input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`,
-				...admitStatement(node.kind, nodeMap, kindEntries, '[_cfg]', 'config')
+				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest('input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`
 			);
 		}
+		if (!canDirectFactoryCall) body.push(...admitStatement(node.kind, nodeMap, kindEntries, `[${cfg}]`, 'config'));
 		if (canDirectFactoryCall) {
 			const soleGuard = interiorSlotGuards(node.kind, node).find((guard) => guard.slot === soleField.name);
 			if (fullForm !== undefined && spelled.length > 0) body.push(`  const _spelled = typeof input === 'string' ? ${functions.spelling(node.kind, fullForm.open.texts, fullForm.close.texts)}.exec(input)?.groups : undefined;`);
