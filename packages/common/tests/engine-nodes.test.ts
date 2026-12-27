@@ -66,9 +66,9 @@ function fakeLanguage(name: string) {
 	const language = { name, kinds: {}, load: async () => hooks, get is() { return is; } };
 	const is = languageGuards(
 		(test) => ({
-			leaf: (v: unknown) => typeof v !== 'number' && test(v, new Set([1])),
-			kind: (v: unknown, k: number) => typeof v !== 'number' && test(v, new Set([k])),
-			expression: (v: unknown) => typeof v !== 'number' && test(v, new Set([1, 3]))
+			leaf: (v: unknown) => typeof v !== 'number' && test(v, (kind) => kind === 1),
+			kind: (v: unknown, k: number) => typeof v !== 'number' && test(v, (kind) => kind === k),
+			expression: (v: unknown) => typeof v !== 'number' && test(v, (kind) => kind === 1 || kind === 3)
 		}),
 		language
 	);

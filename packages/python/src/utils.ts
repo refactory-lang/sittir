@@ -2926,7 +2926,9 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'parenthesized_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'ParenthesizedPattern.pattern']],
-		nodeOnly: [['_pattern', 'ParenthesizedPattern.pattern', 'a built Exclude<Pattern, SpreadPatternInTarget>', [320]]],
+		nodeOnly: [
+			['_pattern', 'ParenthesizedPattern.pattern', 'a built Exclude<Pattern, SpreadPattern.Assignable>', [320]]
+		],
 		config: ['pattern']
 	},
 	335: {

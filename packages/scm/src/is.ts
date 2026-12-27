@@ -752,34 +752,71 @@ export interface IsGuards {
 	): v is NarrowTo<T, TSKindId.Anchor>;
 }
 
-const _supertype_definition_ids = new Set<number>([61, 62, 47, 46, 45, 52, 44, 50]);
-const _supertype_namedNode_ids = new Set<number>([61, 62]);
-const _supertype_listElement_ids = new Set<number>([39, 54]);
-const _supertype_namedNodeGroup_ids = new Set<number>([63, 64]);
-const _supertype_layout_ids = new Set<number>([25, 26, 27, 28, 29, 30, 31, 32]);
-const _members = new Map<number, ReadonlySet<number>>([
-	[TSKindId.Definition, _supertype_definition_ids],
-	[TSKindId.NamedNode, _supertype_namedNode_ids],
-	[TSKindId.ListElement, _supertype_listElement_ids],
-	[TSKindId.NamedNodeGroup, _supertype_namedNodeGroup_ids],
-	[TSKindId.Quantifier, new Set<number>([2, 3, 4])],
-	[TSKindId.PredicateType, new Set<number>([4, 19])]
-]);
-const _single = new Map<number, ReadonlySet<number>>();
-function _kinds(kind: number): ReadonlySet<number> {
-	const members = _members.get(kind);
-	if (members !== undefined) return members;
-	let single = _single.get(kind);
-	if (single === undefined) _single.set(kind, (single = new Set([kind])));
-	return single;
+function _holds_definition(kind: number): boolean {
+	return kind < 52 ? (kind >= 44 && kind <= 47) || kind === 50 : kind === 52 || kind === 61 || kind === 62;
+}
+
+function _holds_namedNode(kind: number): boolean {
+	return kind === 61 || kind === 62;
+}
+
+function _holds_listElement(kind: number): boolean {
+	return kind === 39 || kind === 54;
+}
+
+function _holds_namedNodeGroup(kind: number): boolean {
+	return kind === 63 || kind === 64;
+}
+
+function _holds_layout(kind: number): boolean {
+	return kind >= 25 && kind <= 32;
+}
+
+function _holds_quantifier(kind: number): boolean {
+	return kind >= 2 && kind <= 4;
+}
+
+function _holds_predicateType(kind: number): boolean {
+	return kind === 4 || kind === 19;
 }
 
 export function isMember(kind: number, type: number): boolean {
-	return _kinds(kind).has(type);
+	if ((type | 0) !== type) return false;
+	switch (kind) {
+		case TSKindId.Definition:
+			return _holds_definition(type);
+		case TSKindId.NamedNode:
+			return _holds_namedNode(type);
+		case TSKindId.ListElement:
+			return _holds_listElement(type);
+		case TSKindId.NamedNodeGroup:
+			return _holds_namedNodeGroup(type);
+		case TSKindId.Quantifier:
+			return _holds_quantifier(type);
+		case TSKindId.PredicateType:
+			return _holds_predicateType(type);
+		default:
+			return kind === type;
+	}
 }
 
 export function membersOf(kind: number): readonly number[] {
-	return [..._kinds(kind)];
+	switch (kind) {
+		case TSKindId.Definition:
+			return [61, 62, 47, 46, 45, 52, 44, 50];
+		case TSKindId.NamedNode:
+			return [61, 62];
+		case TSKindId.ListElement:
+			return [39, 54];
+		case TSKindId.NamedNodeGroup:
+			return [63, 64];
+		case TSKindId.Quantifier:
+			return [2, 3, 4];
+		case TSKindId.PredicateType:
+			return [4, 19];
+		default:
+			return [kind];
+	}
 }
 
 function _vg<G extends object>(guard: G, variants: object): G {
@@ -788,18 +825,16 @@ function _vg<G extends object>(guard: G, variants: object): G {
 
 // Runtime: every guard holds through the one kind test it is built with; an engine's `ofType` reads the same test.
 export function guardsWith(test: KindTest): IsGuards {
-	const _g = (id: number) => {
-		const kinds = _kinds(id);
-		return (v: unknown): boolean => typeof v !== 'number' && test(v, kinds);
-	};
-	const _mg = (kind: number) => {
-		const kinds = _kinds(kind);
-		return (v: unknown): boolean => test(v, kinds);
-	};
-	const _sg =
-		(kinds: ReadonlySet<number>) =>
+	const _ng =
+		(holds: (kind: number) => boolean) =>
 		(v: unknown): boolean =>
-			test(v, kinds);
+			typeof v !== 'number' && test(v, holds);
+	const _sg =
+		(holds: (kind: number) => boolean) =>
+		(v: unknown): boolean =>
+			test(v, holds);
+	const _g = (id: number) => _ng((kind: number): boolean => kind === id);
+	const _mg = (id: number) => _sg((kind: number): boolean => kind === id);
 	const _kind_AnonymousNode_guard = _g(TSKindId.AnonymousNode);
 	const _kind_MissingNode_guard = _g(TSKindId.MissingNode);
 	const _kind_Grouping_guard = _g(TSKindId.Grouping);
@@ -822,26 +857,26 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_GroupExpressionArm_guard = _g(TSKindId.GroupExpressionArm);
 	const _kind_NamedNodeExpressionArm_guard = _g(TSKindId.NamedNodeExpressionArm);
 	const _kind_GroupingGroup_guard = _g(TSKindId.GroupingGroup);
-	const _kind_Quantifier_guard = _mg(TSKindId.Quantifier);
+	const _kind_Quantifier_guard = _sg(_holds_quantifier);
 	const _kind_Identifier_guard = _g(TSKindId.Identifier);
 	const _kind_ImmediateIdentifier_guard = _g(TSKindId.ImmediateIdentifier);
 	const _kind_StringContentText_guard = _g(TSKindId.StringContentText);
-	const _kind_PredicateType_guard = _mg(TSKindId.PredicateType);
+	const _kind_PredicateType_guard = _sg(_holds_predicateType);
 	const _kind_Anchor_guard = _mg(TSKindId.Anchor);
 	const _form_StringContent_guard = _vg(_g(TSKindId.StringContent), { escapeSequence: _kind_EscapeSequence_guard });
-	const _supertype_namedNode_guard = _vg(_mg(48), {
+	const _supertype_namedNode_guard = _vg(_sg(_holds_namedNode), {
 		plain: _kind_NamedNodePlain_guard,
 		supertyped: _kind_NamedNodeSupertyped_guard
 	});
-	const _supertype_listElement_guard = _vg(_mg(55), {
+	const _supertype_listElement_guard = _vg(_sg(_holds_listElement), {
 		capture: _kind_Capture_guard,
 		quantifier: _kind_ListElementQuantifier_guard
 	});
-	const _supertype_namedNodeGroup_guard = _vg(_mg(59), {
+	const _supertype_namedNodeGroup_guard = _vg(_sg(_holds_namedNodeGroup), {
 		children: _kind_NamedNodeGroupChildren_guard,
 		anchoredLast: _kind_NamedNodeGroupAnchoredLast_guard
 	});
-	const _supertype_definition_guard = _vg(_mg(34), {
+	const _supertype_definition_guard = _vg(_sg(_holds_definition), {
 		namedNode: _supertype_namedNode_guard,
 		anonymousNode: _kind_AnonymousNode_guard,
 		missingNode: _kind_MissingNode_guard,
@@ -879,12 +914,12 @@ export function guardsWith(test: KindTest): IsGuards {
 				readonly $type: number;
 			},
 			k: number
-		): boolean => typeof v !== 'number' && test(v, _kinds(k)),
+		): boolean => typeof v !== 'number' && test(v, (type: number): boolean => isMember(k, type)),
 		definition: _supertype_definition_guard,
 		namedNode: _supertype_namedNode_guard,
 		listElement: _supertype_listElement_guard,
 		namedNodeGroup: _supertype_namedNodeGroup_guard,
-		layout: _sg(_supertype_layout_ids),
+		layout: _sg(_holds_layout),
 		quantifier: _kind_Quantifier_guard,
 		identifier: _kind_Identifier_guard,
 		immediateIdentifier: _kind_ImmediateIdentifier_guard,

@@ -895,11 +895,11 @@ The guards an engine of `language` exposes: `language.is` itself when it was bui
 
 ### `packages/common/src/language.ts::KindTest`
 
-The test a guard and a query's `ofType` make of a value: whether it is of one of `kinds`, the set the kind asked for holds for (its members, or itself). Taking the set rather than a kind lets one test serve a guard over a kind, a supertype with no kind id, and a portable path's ids.
+The test a guard and a query's `ofType` make of a value: whether its kind is one `holds` accepts. Taking a function rather than a kind lets one test serve a guard over a kind, a supertype with no kind id, and a portable path's ids.
 
 ### `packages/common/src/language.ts::holdsKinds`
 
-The kind test with no language check: whether the value's kind (`kindOf`) is in the set. A grammar's package-level `is` is built with it, so it answers for storage data and for a node of any language alike, and a hand-built query context with no language uses it.
+The kind test with no language check: whether the value has a kind (`kindOf`) and `holds` accepts it. A number that is not whole is no kind id and never reaches `holds`, whose comparisons with a range of ids would take it; the one check here also lets the engine compare plain integers from there on. A grammar's package-level `is` is built with it, so it answers for storage data and for a node of any language alike, and a hand-built query context with no language uses it.
 
 ### `packages/common/src/language.ts::kindTestOf`
 

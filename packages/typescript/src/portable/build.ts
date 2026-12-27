@@ -150272,8 +150272,8 @@ const identifier_qualified$246_qualifier = (value: identifier_qualified$246_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -150285,7 +150285,7 @@ const identifier_qualified$246_qualifier = (value: identifier_qualified$246_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -150329,8 +150329,8 @@ const identifier_qualified$318_qualifier = (value: identifier_qualified$318_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords0, 'NestedTypeIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords0, 'NestedTypeIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -150342,7 +150342,7 @@ const identifier_qualified$318_qualifier = (value: identifier_qualified$318_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'NestedTypeIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -150510,8 +150510,8 @@ const identifier_qualified$481_qualifier = (value: identifier_qualified$481_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -150523,7 +150523,7 @@ const identifier_qualified$481_qualifier = (value: identifier_qualified$481_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -150541,8 +150541,8 @@ const identifier_qualified$482_name = (value: identifier_qualified$482_name$Item
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -150554,7 +150554,7 @@ const identifier_qualified$482_name = (value: identifier_qualified$482_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -150567,8 +150567,8 @@ const identifier_qualified$482_qualifier = (value: identifier_qualified$482_qual
 				value
 			)
 		)
-			return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
-		return b.identifier(admittedWord(value, refusedWords0, 'NestedIdentifier.qualifier'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -150580,7 +150580,7 @@ const identifier_qualified$482_qualifier = (value: identifier_qualified$482_qual
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'NestedIdentifier.qualifier'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.qualifier'));
 		case undefined:
 			if (Array.isArray(value)) return unbuilt('identifier.qualified.qualifier', value);
 		case 'qualified':
@@ -165500,8 +165500,8 @@ const type_expression_binary_logical_and$455_types = (value: type_expression_bin
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords0, 'IntersectionTypeList.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'IntersectionTypeList.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'AndTypeExpression.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'AndTypeExpression.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -165542,7 +165542,7 @@ const type_expression_binary_logical_and$455_types = (value: type_expression_bin
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.and.types', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'IntersectionTypeList.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'AndTypeExpression.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);
@@ -165713,8 +165713,8 @@ const type_expression_binary_logical_or$453_types = (value: type_expression_bina
 						value
 					)
 				)
-					return b.identifier(admittedWord(value, refusedWords0, 'UnionTypeList.types'));
-				return b.identifier(admittedWord(value, refusedWords0, 'UnionTypeList.types'));
+					return b.identifier(admittedWord(value, refusedWords0, 'OrTypeExpression.types'));
+				return b.identifier(admittedWord(value, refusedWords0, 'OrTypeExpression.types'));
 		}
 	}
 	if (typeof value === 'bigint') {
@@ -165755,7 +165755,7 @@ const type_expression_binary_logical_or$453_types = (value: type_expression_bina
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.or.types', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'UnionTypeList.types'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'OrTypeExpression.types'));
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$318(value);

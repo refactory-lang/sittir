@@ -1770,13 +1770,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -2650,35 +2650,121 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<
-				'name',
-				'defaultValue',
-				{
-					readonly returnType:
-						| V.Read<JavaMap, 'identifier'>
-						| V.Read<JavaMap, 'identifier.qualified'>
-						| V.Read<JavaMap, 'type.expression.collection.list'>
-						| V.Read<JavaMap, 'type.expression.instantiation'>
-						| V.Text<JavaMap, 'type.primitive.boolean'>
-						| V.Text<JavaMap, 'type.primitive.character'>
-						| V.Text<JavaMap, 'type.primitive.floating.float32'>
-						| V.Text<JavaMap, 'type.primitive.floating.float64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int16'>
-						| V.Text<JavaMap, 'type.primitive.integral.int32'>
-						| V.Text<JavaMap, 'type.primitive.integral.int64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int8'>
-						| V.Text<JavaMap, 'type.primitive.void'>
-						| 'boolean'
-						| 'byte'
-						| 'char'
-						| 'double'
-						| 'float'
-						| 'int'
-						| 'long'
-						| 'short'
-						| 'void';
-				}
-			>;
+			readonly $forms:
+				| V.Form<
+						'name',
+						'extern' | 'receiver' | 'thrown' | 'typeParameters',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short';
+						}
+				  >
+				| V.Form<
+						'name',
+						'defaultValue',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Text<JavaMap, 'type.primitive.void'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short'
+								| 'void';
+						}
+				  >;
+			readonly $arms: {
+				readonly annotation_type_element_declaration: V.Form<
+					'name',
+					'extern' | 'receiver' | 'statements' | 'thrown' | 'typeParameters',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short';
+					}
+				>;
+				readonly method_declaration: V.Form<
+					'name',
+					'defaultValue',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Text<JavaMap, 'type.primitive.void'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short'
+							| 'void';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.member.method.signature.abstract': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -2889,35 +2975,121 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<
-				'name',
-				'defaultValue',
-				{
-					readonly returnType:
-						| V.Read<JavaMap, 'identifier'>
-						| V.Read<JavaMap, 'identifier.qualified'>
-						| V.Read<JavaMap, 'type.expression.collection.list'>
-						| V.Read<JavaMap, 'type.expression.instantiation'>
-						| V.Text<JavaMap, 'type.primitive.boolean'>
-						| V.Text<JavaMap, 'type.primitive.character'>
-						| V.Text<JavaMap, 'type.primitive.floating.float32'>
-						| V.Text<JavaMap, 'type.primitive.floating.float64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int16'>
-						| V.Text<JavaMap, 'type.primitive.integral.int32'>
-						| V.Text<JavaMap, 'type.primitive.integral.int64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int8'>
-						| V.Text<JavaMap, 'type.primitive.void'>
-						| 'boolean'
-						| 'byte'
-						| 'char'
-						| 'double'
-						| 'float'
-						| 'int'
-						| 'long'
-						| 'short'
-						| 'void';
-				}
-			>;
+			readonly $forms:
+				| V.Form<
+						'attributes' | 'name',
+						'extern' | 'receiver' | 'thrown' | 'typeParameters',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short';
+						}
+				  >
+				| V.Form<
+						'name',
+						'defaultValue',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Text<JavaMap, 'type.primitive.void'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short'
+								| 'void';
+						}
+				  >;
+			readonly $arms: {
+				readonly annotation_type_element_declaration: V.Form<
+					'attributes' | 'name',
+					'extern' | 'receiver' | 'statements' | 'thrown' | 'typeParameters',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short';
+					}
+				>;
+				readonly method_declaration: V.Form<
+					'name',
+					'defaultValue',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Text<JavaMap, 'type.primitive.void'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short'
+							| 'void';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.member.method.signature.abstract.protected': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -3258,35 +3430,121 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<
-				'name',
-				'defaultValue',
-				{
-					readonly returnType:
-						| V.Read<JavaMap, 'identifier'>
-						| V.Read<JavaMap, 'identifier.qualified'>
-						| V.Read<JavaMap, 'type.expression.collection.list'>
-						| V.Read<JavaMap, 'type.expression.instantiation'>
-						| V.Text<JavaMap, 'type.primitive.boolean'>
-						| V.Text<JavaMap, 'type.primitive.character'>
-						| V.Text<JavaMap, 'type.primitive.floating.float32'>
-						| V.Text<JavaMap, 'type.primitive.floating.float64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int16'>
-						| V.Text<JavaMap, 'type.primitive.integral.int32'>
-						| V.Text<JavaMap, 'type.primitive.integral.int64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int8'>
-						| V.Text<JavaMap, 'type.primitive.void'>
-						| 'boolean'
-						| 'byte'
-						| 'char'
-						| 'double'
-						| 'float'
-						| 'int'
-						| 'long'
-						| 'short'
-						| 'void';
-				}
-			>;
+			readonly $forms:
+				| V.Form<
+						'attributes' | 'name',
+						'extern' | 'receiver' | 'thrown' | 'typeParameters',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short';
+						}
+				  >
+				| V.Form<
+						'name',
+						'defaultValue',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Text<JavaMap, 'type.primitive.void'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short'
+								| 'void';
+						}
+				  >;
+			readonly $arms: {
+				readonly annotation_type_element_declaration: V.Form<
+					'attributes' | 'name',
+					'extern' | 'receiver' | 'statements' | 'thrown' | 'typeParameters',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short';
+					}
+				>;
+				readonly method_declaration: V.Form<
+					'name',
+					'defaultValue',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Text<JavaMap, 'type.primitive.void'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short'
+							| 'void';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -3757,35 +4015,121 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<
-				'name',
-				'defaultValue',
-				{
-					readonly returnType:
-						| V.Read<JavaMap, 'identifier'>
-						| V.Read<JavaMap, 'identifier.qualified'>
-						| V.Read<JavaMap, 'type.expression.collection.list'>
-						| V.Read<JavaMap, 'type.expression.instantiation'>
-						| V.Text<JavaMap, 'type.primitive.boolean'>
-						| V.Text<JavaMap, 'type.primitive.character'>
-						| V.Text<JavaMap, 'type.primitive.floating.float32'>
-						| V.Text<JavaMap, 'type.primitive.floating.float64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int16'>
-						| V.Text<JavaMap, 'type.primitive.integral.int32'>
-						| V.Text<JavaMap, 'type.primitive.integral.int64'>
-						| V.Text<JavaMap, 'type.primitive.integral.int8'>
-						| V.Text<JavaMap, 'type.primitive.void'>
-						| 'boolean'
-						| 'byte'
-						| 'char'
-						| 'double'
-						| 'float'
-						| 'int'
-						| 'long'
-						| 'short'
-						| 'void';
-				}
-			>;
+			readonly $forms:
+				| V.Form<
+						'attributes' | 'name',
+						'extern' | 'receiver' | 'thrown' | 'typeParameters',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short';
+						}
+				  >
+				| V.Form<
+						'name',
+						'defaultValue',
+						{
+							readonly returnType:
+								| V.Read<JavaMap, 'identifier'>
+								| V.Read<JavaMap, 'identifier.qualified'>
+								| V.Read<JavaMap, 'type.expression.collection.list'>
+								| V.Read<JavaMap, 'type.expression.instantiation'>
+								| V.Text<JavaMap, 'type.primitive.boolean'>
+								| V.Text<JavaMap, 'type.primitive.character'>
+								| V.Text<JavaMap, 'type.primitive.floating.float32'>
+								| V.Text<JavaMap, 'type.primitive.floating.float64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int16'>
+								| V.Text<JavaMap, 'type.primitive.integral.int32'>
+								| V.Text<JavaMap, 'type.primitive.integral.int64'>
+								| V.Text<JavaMap, 'type.primitive.integral.int8'>
+								| V.Text<JavaMap, 'type.primitive.void'>
+								| 'boolean'
+								| 'byte'
+								| 'char'
+								| 'double'
+								| 'float'
+								| 'int'
+								| 'long'
+								| 'short'
+								| 'void';
+						}
+				  >;
+			readonly $arms: {
+				readonly annotation_type_element_declaration: V.Form<
+					'attributes' | 'name',
+					'extern' | 'receiver' | 'statements' | 'thrown' | 'typeParameters',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short';
+					}
+				>;
+				readonly method_declaration: V.Form<
+					'name',
+					'defaultValue',
+					{
+						readonly returnType:
+							| V.Read<JavaMap, 'identifier'>
+							| V.Read<JavaMap, 'identifier.qualified'>
+							| V.Read<JavaMap, 'type.expression.collection.list'>
+							| V.Read<JavaMap, 'type.expression.instantiation'>
+							| V.Text<JavaMap, 'type.primitive.boolean'>
+							| V.Text<JavaMap, 'type.primitive.character'>
+							| V.Text<JavaMap, 'type.primitive.floating.float32'>
+							| V.Text<JavaMap, 'type.primitive.floating.float64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int16'>
+							| V.Text<JavaMap, 'type.primitive.integral.int32'>
+							| V.Text<JavaMap, 'type.primitive.integral.int64'>
+							| V.Text<JavaMap, 'type.primitive.integral.int8'>
+							| V.Text<JavaMap, 'type.primitive.void'>
+							| 'boolean'
+							| 'byte'
+							| 'char'
+							| 'double'
+							| 'float'
+							| 'int'
+							| 'long'
+							| 'short'
+							| 'void';
+					}
+				>;
+			};
 		};
 		readonly 'declaration.member.method.signature.static': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -5102,13 +5446,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -5239,13 +5583,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -5376,13 +5720,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -5513,13 +5857,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -5629,13 +5973,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -5731,13 +6075,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -5833,13 +6177,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -5935,13 +6279,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6037,13 +6381,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6131,13 +6475,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6225,13 +6569,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6319,13 +6663,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6403,13 +6747,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6480,10 +6824,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.constant'>
 				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'annotation_type_element_declaration'>
 				| V.Read<JavaMap, 'declaration.type.class'>
 				| V.Read<JavaMap, 'declaration.type.class.private'>
 				| V.Read<JavaMap, 'declaration.type.class.protected'>
@@ -6520,10 +6864,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.constant'>
 				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'annotation_type_element_declaration'>
 				| V.Read<JavaMap, 'declaration.type.class'>
 				| V.Read<JavaMap, 'declaration.type.class.private'>
 				| V.Read<JavaMap, 'declaration.type.class.protected'>
@@ -6560,10 +6904,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.constant'>
 				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'annotation_type_element_declaration'>
 				| V.Read<JavaMap, 'declaration.type.class'>
 				| V.Read<JavaMap, 'declaration.type.class.private'>
 				| V.Read<JavaMap, 'declaration.type.class.protected'>
@@ -6600,10 +6944,10 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.constant'>
 				| V.Read<JavaMap, 'declaration.constant.private'>
 				| V.Read<JavaMap, 'declaration.constant.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'annotation_type_element_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'annotation_type_element_declaration'>
 				| V.Read<JavaMap, 'declaration.type.class'>
 				| V.Read<JavaMap, 'declaration.type.class.private'>
 				| V.Read<JavaMap, 'declaration.type.class.protected'>
@@ -6665,13 +7009,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6767,13 +7111,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -6869,13 +7213,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -11891,13 +12235,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
@@ -14428,13 +14772,13 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.private'>
 				| V.Read<JavaMap, 'declaration.member.method.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.public'>
-				| V.Read<JavaMap, 'declaration.member.method.signature'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
+				| V.Read<JavaMap, 'declaration.member.method.signature', 'method_declaration'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
-				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>

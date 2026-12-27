@@ -992,17 +992,6 @@
 				"type.primitive.void, only the path": [
 					"void"
 				]
-			},
-			"java's annotation writes the `()` of its methods itself, so they read without parameters, and the type asks for the list": {
-				"declaration.type.interface.annotation.public, a read": [
-					"public @interface Reserved {\n    String module();\n}"
-				],
-				"declaration.type.interface.annotation.public.members, a list of two": [
-					"public @interface Reserved {\n    String module();\n    String module();\n}"
-				],
-				"declaration.type.interface.annotation.public.name, a string": [
-					"public @interface a {\n    String module();\n}"
-				]
 			}
 		},
 		"everyRead": {
@@ -1096,100 +1085,7 @@
 					]
 				}
 			},
-			"onlyBuild": {
-				"java's annotation writes the `()` of its methods itself, so they read without parameters, and the type asks for the list": {
-					"clause.case.switch.statements, declaration.type.interface.annotation.public": [
-						"case null, default:\npublic @interface Reserved {\n    String module();\n}"
-					],
-					"clause.catch.statements, declaration.type.interface.annotation.public": [
-						"catch (NumberFormatException _) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.constructor.compact.public.statements, declaration.type.interface.annotation.public": [
-						"public Person {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.constructor.public.statements, declaration.type.interface.annotation.public": [
-						"public B(A this) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.constructor.statements, declaration.type.interface.annotation.public": [
-						"Point() {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.public.statements, declaration.type.interface.annotation.public": [
-						"@bar\npublic void foo() {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.statements, declaration.type.interface.annotation.public": [
-						"void main() {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.static.public.statements, declaration.type.interface.annotation.public": [
-						"public static <S> void anotherMethod(S arg) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.static.statements, declaration.type.interface.annotation.public": [
-						"static void foo(boolean bar) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.members, declaration.type.interface.annotation.public": [
-						"class Point {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.private.members, declaration.type.interface.annotation.public": [
-						"private class Point {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.public.members, declaration.type.interface.annotation.public": [
-						"public class Point {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.record.members, declaration.type.interface.annotation.public": [
-						"record R() implements I {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.record.public.members, declaration.type.interface.annotation.public": [
-						"public record Foo(int bar) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.enum.members, declaration.type.interface.annotation.public": [
-						"enum HandSign {\n    ;\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.interface.annotation.members, declaration.member.method.signature": [
-						"@interface SelfRef {\n    String module();\n}"
-					],
-					"declaration.type.interface.annotation.members, declaration.type.interface.annotation.public": [
-						"@interface SelfRef {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.interface.annotation.public.attributes, attribute": [
-						"@A\npublic @interface Reserved {\n    String module();\n}"
-					],
-					"declaration.type.interface.annotation.public.members, declaration.type.interface.annotation.public": [
-						"public @interface Reserved {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.interface.annotation.public.name, identifier": [
-						"public @interface b {\n    String module();\n}"
-					],
-					"declaration.type.interface.members, declaration.type.interface.annotation.public": [
-						"interface Top {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"file.statements, declaration.type.interface.annotation.public": [
-						"package myVector;\npublic @interface Reserved {\n    String module();\n}\n"
-					],
-					"statement.block.statements, declaration.type.interface.annotation.public": [
-						"{\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.if.alternative, declaration.type.interface.annotation.public": [
-						"if (b) {\n    c();\n} else {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.if.statements, declaration.type.interface.annotation.public": [
-						"if (x) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.loop.counted.statements, declaration.type.interface.annotation.public": [
-						"for (int i = 0, _ = sideEffect(); i < 10; i++) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.loop.for_each.statements, declaration.type.interface.annotation.public": [
-						"for (Order _ : orders) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.loop.while.statements, declaration.type.interface.annotation.public": [
-						"while (count < 11) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.resource.statements, declaration.type.interface.annotation.public": [
-						"try (FileInputStream input = new FileInputStream(\"file.txt\")) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.try.statements, declaration.type.interface.annotation.public": [
-						"try {\n    public @interface Reserved {\n        String module();\n    }\n} catch (NumberFormatException _) {}"
-					]
-				}
-			}
+			"onlyBuild": {}
 		},
 		"unread": [
 			"clause.case.label.default",

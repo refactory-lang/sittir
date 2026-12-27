@@ -5344,7 +5344,7 @@ function buildCaseClause$with(node: Held, setter: string, args: readonly unknown
 	const config = node[INPUT] as T.CaseClause.Config;
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<T.CasePattern | T.BareTuplePatternInCase>) =>
+			return applySetter(args, (value: Admit<T.CasePattern | T.BareTuplePattern.CaseElements>) =>
 				rebuilt(node, handle, () => buildCaseClause({ ...config, pattern: place11(value) }))
 			);
 		case 'guard':
@@ -5490,7 +5490,7 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 				rebuilt(node, handle, () => buildForStatement({ ...config, async: value }))
 			);
 		case 'target':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePatternInTarget>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern.PatternElements>) =>
 				rebuilt(node, handle, () => buildForStatement({ ...config, target: value }))
 			);
 		case 'iterable':
@@ -8756,7 +8756,7 @@ export function buildDictPattern<V extends Admit<T.DictPatternElements>>(
 export function buildDictPattern<
 	A extends
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
@@ -8764,12 +8764,12 @@ export function buildDictPattern<
 export function buildDictPattern<
 	A extends
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
 	V extends ListItems<
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
@@ -8778,7 +8778,7 @@ export function buildDictPattern<
 export function buildDictPattern<
 	V extends ListItems<
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
@@ -10807,7 +10807,7 @@ function buildAugmentedAssignment$with(node: Held, setter: string, args: readonl
 	const config = node[INPUT] as T.AugmentedAssignment.Config;
 	switch (setter) {
 		case 'left':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePatternInTarget>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern.PatternElements>) =>
 				rebuilt(node, handle, () => buildAugmentedAssignment({ ...config, left: value }))
 			);
 		case 'operator':
@@ -11285,7 +11285,7 @@ function buildTypedParameter$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.TypedParameter.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.SpreadPatternInTarget | T.MapSpreadPattern>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.SpreadPattern.Assignable | T.MapSpreadPattern>) =>
 				rebuilt(node, handle, () => buildTypedParameter({ ...config, name: value }))
 			);
 		case 'type':
@@ -13336,7 +13336,7 @@ function buildForInClause$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildForInClause({ ...config, async: value }))
 			);
 		case 'target':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePatternInTarget>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern.PatternElements>) =>
 				rebuilt(node, handle, () => buildForInClause({ ...config, target: value }))
 			);
 		case 'iterable':
@@ -14748,18 +14748,18 @@ export function objectArgumentListElements$with$delimiter(this: WithMembers, ...
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
 export function buildListPatternCasePatterns<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildListPatternCasePatterns>;
-export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
 export function buildListPatternCasePatterns<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -14775,11 +14775,11 @@ export function buildListPatternCasePatterns(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>;
 	return _buildListPatternCasePatterns(elements, options);
 }
 function _buildListPatternCasePatterns(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
@@ -14852,11 +14852,11 @@ function _buildListPatternCasePatterns(
 
 function buildListPatternCasePatterns$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>;
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -14893,18 +14893,18 @@ export function objectListPatternCasePatterns$with$delimiter(this: WithMembers, 
 export function buildDictPatternElements<
 	A extends
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
 	V extends ListItems<
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
 	A extends
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
@@ -14912,7 +14912,7 @@ export function buildDictPatternElements<
 export function buildDictPatternElements<
 	V extends ListItems<
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
@@ -14931,13 +14931,13 @@ export function buildDictPatternElements(...args: unknown[]) {
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>];
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>];
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
 	elements:
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>],
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -15012,7 +15012,7 @@ function buildDictPatternElements$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	const elements = node[INPUT] as
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>];
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>];
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
@@ -15021,7 +15021,7 @@ function buildDictPatternElements$with(node: Held, setter: string, args: readonl
 				(
 					...vs:
 						| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-						| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+						| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 				) =>
 					rebuilt(node, handle, () =>
 						typeof vs[0] === 'object' &&
@@ -15991,18 +15991,18 @@ export function objectTupleElements$with$delimiter(this: WithMembers, ...args: u
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePatternElements>;
 export function buildCaseTuplePatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildCaseTuplePatternElements>;
-export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePatternElements>;
 export function buildCaseTuplePatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -16018,11 +16018,11 @@ export function buildCaseTuplePatternElements(...args: unknown[]) {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>;
 	return _buildCaseTuplePatternElements(elements, options);
 }
 function _buildCaseTuplePatternElements(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CaseTuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseTuplePatternElements, elements);
@@ -16097,11 +16097,11 @@ function _buildCaseTuplePatternElements(
 
 function buildCaseTuplePatternElements$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>;
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -19256,7 +19256,7 @@ function buildAssignmentUntyped$with(node: Held, setter: string, args: readonly 
 	const config = node[INPUT] as T.AssignmentUntyped.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePatternInTarget>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern.PatternElements>) =>
 				rebuilt(node, handle, () => buildAssignmentUntyped({ ...config, name: value }))
 			);
 		case 'value':
@@ -19331,7 +19331,7 @@ function buildAssignmentUninitialized$with(node: Held, setter: string, args: rea
 	const config = node[INPUT] as T.AssignmentUninitialized.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePatternInTarget>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern.PatternElements>) =>
 				rebuilt(node, handle, () => buildAssignmentUninitialized({ ...config, name: value }))
 			);
 		case 'type':
@@ -19430,7 +19430,7 @@ function buildAssignmentTyped$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.AssignmentTyped.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePatternInTarget>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern.PatternElements>) =>
 				rebuilt(node, handle, () => buildAssignmentTyped({ ...config, name: value }))
 			);
 		case 'type':
@@ -20535,18 +20535,18 @@ export function buildCaseListPattern(): T.EmptyCaseListPattern;
 export function buildCaseListPattern<V extends Admit<T.ListPatternCasePatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
 export function buildCaseListPattern(...args: unknown[]) {
@@ -20704,18 +20704,18 @@ export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern<V extends Admit<T.CaseTuplePatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
 export function buildCaseTuplePattern(...args: unknown[]) {
@@ -21643,11 +21643,11 @@ export function objectTypeParamParamSpec$with$default(this: WithMembers, ...args
 	return callSetter(this, 'default', args);
 }
 
-export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>>(
+export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>>
 ): T.ParenthesizedPattern.Bound;
 export function buildParenthesizedPattern(
-	value: Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>
+	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
 ): T.ParenthesizedPattern.Bound {
 	const _pattern = value;
 	const handle = currentHandle();
@@ -21678,7 +21678,7 @@ function buildParenthesizedPattern$with(node: Held, setter: string, args: readon
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>) =>
+			return applySetter(args, (value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>) =>
 				rebuilt(node, handle, () => buildParenthesizedPattern(value))
 			);
 	}
@@ -22568,20 +22568,20 @@ export function objectDecoratedDefinitionClassDeclaration$with$definition(
 	return callSetter(this, 'definition', args);
 }
 
-export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: V }, TSKindId.BareTuplePattern, T.FoldFacts>;
-export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>(
+export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
@@ -22598,12 +22598,12 @@ export function buildBareTuplePattern(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
-		Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>
+		Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>
 	>;
 	return _buildBareTuplePattern(elements, options);
 }
 function _buildBareTuplePattern(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
@@ -22681,11 +22681,11 @@ function _buildBareTuplePattern(
 
 function buildBareTuplePattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>;
 	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&

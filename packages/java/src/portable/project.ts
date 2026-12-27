@@ -8602,6 +8602,7 @@ const declaration_member_method_signature$270 = (
 	const attributes_seated = route28(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature',
+		parameters: [],
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(defaultValue_seated === undefined ? {} : { defaultValue: read(defaultValue_seated, carried, 1) }),
@@ -8840,6 +8841,7 @@ const declaration_member_method_signature_abstract$270 = (
 	const attributes_seated = route31(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature.abstract',
+		parameters: [],
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(defaultValue_seated === undefined ? {} : { defaultValue: read(defaultValue_seated, carried, 1) }),
@@ -9299,6 +9301,7 @@ const declaration_member_method_signature_abstract_public$270 = (
 	const attributes_seated = route31(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature.abstract.public',
+		parameters: [],
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(defaultValue_seated === undefined ? {} : { defaultValue: read(defaultValue_seated, carried, 1) }),
@@ -9963,6 +9966,7 @@ const declaration_member_method_signature_public$270 = (
 	const attributes_seated = route31(node);
 	const structure0 = {
 		$path: 'declaration.member.method.signature.public',
+		parameters: [],
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(defaultValue_seated === undefined ? {} : { defaultValue: read(defaultValue_seated, carried, 1) }),

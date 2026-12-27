@@ -947,12 +947,16 @@ export type FoldMemberText = (member: AssembledNode) => string;
 
 export const typeNamed = (prefix: string, name: string): TypeExpression => (prefix === '' ? typeIdentifier(name) : qualifiedIdentifier(prefix.slice(0, -1), name));
 
+export function namedMemberType(node: AssembledNode, prefix: string): TypeExpression {
+	return node.foldPlace === undefined ? typeNamed(prefix, node.typeName) : qualifiedIdentifier(prefix + node.foldedInto!.typeName, node.foldPlace);
+}
+
 export function narrowedType(kind: string, nodeMap: NodeMap, prefix: string, foldMemberType?: FoldMemberType): TypeExpression | undefined {
 	const narrowing = supertypeCopyNarrowing(kind, nodeMap);
 	if (narrowing === undefined) return undefined;
 	const named = (member: string): TypeExpression => {
 		const node = nodeMap.nodes.get(member)!;
-		if (!isFoldedCopy(node)) return typeNamed(prefix, node.typeName);
+		if (!isFoldedCopy(node)) return namedMemberType(node, prefix);
 		return foldMemberType === undefined ? typeNamed(prefix, node.foldedInto!.typeName) : foldMemberType(node);
 	};
 	const kept = narrowing.excluding.length === 0 ? named(narrowing.source) : genericType('Exclude', named(narrowing.source), unionType(narrowing.excluding.map(named)));
