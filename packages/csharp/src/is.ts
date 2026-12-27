@@ -6587,82 +6587,279 @@ export interface IsGuards {
 	};
 }
 
-const _supertype_typeDeclaration_ids = new Set<number>([268, 270, 552, 553, 276, 278, 280]);
-const _supertype_enumDeclaration_ids = new Set<number>([552, 553]);
-const _supertype_recordBase_ids = new Set<number>([558, 559]);
-const _supertype_declarationListBody_ids = new Set<number>([554, 555]);
-const _supertype_typeParameterConstraint_ids = new Set<number>([547, 548, 549, 550, 551]);
-const _supertype_declaration_ids = new Set<number>([
-	268, 270, 552, 553, 278, 296, 300, 301, 302, 280, 297, 299, 305, 276, 265, 292, 293, 307, 257, 486
-]);
-const _supertype_typeArgumentList_ids = new Set<number>([556, 557]);
-const _supertype_type_ids = new Set<number>([
-	331, 332, 325, 327, 1, 328, 335, 336, 338, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93,
-	346, 342, 344
-]);
-const _supertype_statement_ids = new Set<number>([
-	316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 360, 545, 546, 364, 365, 370, 371, 372, 374, 375, 376, 377,
-	378, 379, 489
-]);
-const _supertype_switchStatement_ids = new Set<number>([545, 546]);
-const _supertype_pattern_ids = new Set<number>([383, 396, 113, 388, 385, 393, 382, 384, 392, 395, 394, 387, 386]);
-const _supertype_expression_ids = new Set<number>([
-	69, 404, 437, 422, 423, 163, 479, 197, 198, 199, 200, 201, 202, 203, 172, 173, 482, 170, 484, 403, 429, 405, 406, 434,
-	446, 447, 425, 426, 424, 427, 428, 459, 430, 435, 465, 449, 466, 469, 470, 471, 472, 473, 474, 475, 476, 452, 453,
-	454, 456, 457, 458, 463, 408, 492, 64, 444, 477, 1, 328, 436, 407, 448
-]);
-const _supertype_nonLvalueExpression_ids = new Set<number>([
-	69, 404, 437, 422, 423, 163, 479, 197, 198, 199, 200, 201, 202, 203, 172, 173, 482, 170, 484, 403, 429, 405, 406, 434,
-	446, 447, 425, 426, 424, 427, 428, 459, 430, 435, 465, 449, 466, 469, 470, 471, 472, 473, 474, 475, 476, 452, 453,
-	454, 456, 457, 458, 463, 408, 492
-]);
-const _supertype_lvalueExpression_ids = new Set<number>([64, 444, 477, 1, 328, 436, 407, 448]);
-const _supertype_literal_ids = new Set<number>([163, 479, 197, 198, 199, 200, 201, 202, 203, 172, 173, 482, 170, 484]);
-const _supertype_integerLiteral_ids = new Set<number>([197, 198, 199]);
-const _supertype_realLiteral_ids = new Set<number>([200, 201, 202, 203]);
-const _supertype_escapeSequence_ids = new Set<number>([204, 205, 206, 207]);
-const _supertype_comment_ids = new Set<number>([208, 209]);
-const _supertype_tuplePatternElement_ids = new Set<number>([1, 113, 314]);
-const _supertype_layout_ids = new Set<number>([245, 246, 247, 248, 249, 250, 251, 252]);
-const _members = new Map<number, ReadonlySet<number>>([
-	[TSKindId.TypeDeclaration, _supertype_typeDeclaration_ids],
-	[TSKindId.EnumDeclaration, _supertype_enumDeclaration_ids],
-	[TSKindId.RecordBase, _supertype_recordBase_ids],
-	[TSKindId.DeclarationListBody, _supertype_declarationListBody_ids],
-	[TSKindId.TypeParameterConstraint, _supertype_typeParameterConstraint_ids],
-	[TSKindId.Declaration, _supertype_declaration_ids],
-	[TSKindId.TypeArgumentList, _supertype_typeArgumentList_ids],
-	[TSKindId.Type, _supertype_type_ids],
-	[TSKindId.Statement, _supertype_statement_ids],
-	[TSKindId.SwitchStatement, _supertype_switchStatement_ids],
-	[TSKindId.Pattern, _supertype_pattern_ids],
-	[TSKindId.Expression, _supertype_expression_ids],
-	[TSKindId.NonLvalueExpression, _supertype_nonLvalueExpression_ids],
-	[TSKindId.LvalueExpression, _supertype_lvalueExpression_ids],
-	[TSKindId.Literal, _supertype_literal_ids],
-	[TSKindId.IntegerLiteral, _supertype_integerLiteral_ids],
-	[TSKindId.RealLiteral, _supertype_realLiteral_ids],
-	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
-	[TSKindId.TuplePatternElement, _supertype_tuplePatternElement_ids],
-	[TSKindId.Modifier, new Set<number>([30, 31, 32, 2, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48])],
-	[TSKindId.PredefinedType, new Set<number>([76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93])],
-	[TSKindId.BooleanLiteral, new Set<number>([172, 173])]
-]);
-const _single = new Map<number, ReadonlySet<number>>();
-function _kinds(kind: number): ReadonlySet<number> {
-	const members = _members.get(kind);
-	if (members !== undefined) return members;
-	let single = _single.get(kind);
-	if (single === undefined) _single.set(kind, (single = new Set([kind])));
-	return single;
+function _holds_typeDeclaration(kind: number): boolean {
+	return kind < 278
+		? kind === 268 || kind === 270 || kind === 276
+		: kind === 278 || kind === 280 || kind === 552 || kind === 553;
+}
+
+function _holds_enumDeclaration(kind: number): boolean {
+	return kind === 552 || kind === 553;
+}
+
+function _holds_recordBase(kind: number): boolean {
+	return kind === 558 || kind === 559;
+}
+
+function _holds_declarationListBody(kind: number): boolean {
+	return kind === 554 || kind === 555;
+}
+
+function _holds_typeParameterConstraint(kind: number): boolean {
+	return kind >= 547 && kind <= 551;
+}
+
+function _holds_declaration(kind: number): boolean {
+	return kind < 292
+		? kind < 270
+			? kind === 257 || kind === 265 || kind === 268
+			: kind < 278
+				? kind === 270 || kind === 276
+				: kind === 278 || kind === 280
+		: kind < 305
+			? kind === 292 || kind === 293 || kind === 296 || kind === 297 || (kind >= 299 && kind <= 302)
+			: kind < 486
+				? kind === 305 || kind === 307
+				: kind === 486 || kind === 552 || kind === 553;
+}
+
+function _holds_typeArgumentList(kind: number): boolean {
+	return kind === 556 || kind === 557;
+}
+
+function _holds_type(kind: number): boolean {
+	return kind < 335
+		? kind < 325
+			? kind === 1 || (kind >= 76 && kind <= 93)
+			: kind === 325 || kind === 327 || kind === 328 || kind === 331 || kind === 332
+		: kind < 342
+			? kind === 335 || kind === 336 || kind === 338
+			: kind === 342 || kind === 344 || kind === 346;
+}
+
+function _holds_statement(kind: number): boolean {
+	return kind < 370
+		? kind < 358
+			? kind === 316 || (kind >= 349 && kind <= 356)
+			: (kind >= 358 && kind <= 360) || kind === 364 || kind === 365
+		: kind < 489
+			? (kind >= 370 && kind <= 372) || (kind >= 374 && kind <= 379)
+			: kind === 489 || kind === 545 || kind === 546;
+}
+
+function _holds_switchStatement(kind: number): boolean {
+	return kind === 545 || kind === 546;
+}
+
+function _holds_pattern(kind: number): boolean {
+	return kind === 113 || (kind >= 382 && kind <= 388) || (kind >= 392 && kind <= 396);
+}
+
+function _holds_expression(kind: number): boolean {
+	return kind < 444
+		? kind < 172
+			? kind < 69
+				? kind === 1 || kind === 64
+				: kind === 69 || kind === 163 || kind === 170
+			: kind < 403
+				? kind === 172 || kind === 173 || (kind >= 197 && kind <= 203) || kind === 328
+				: (kind >= 403 && kind <= 408) || (kind >= 422 && kind <= 430) || (kind >= 434 && kind <= 437)
+		: kind < 465
+			? kind < 452
+				? kind === 444 || (kind >= 446 && kind <= 449)
+				: (kind >= 452 && kind <= 454) || (kind >= 456 && kind <= 459) || kind === 463
+			: kind < 482
+				? kind === 465 || kind === 466 || (kind >= 469 && kind <= 477) || kind === 479
+				: kind === 482 || kind === 484 || kind === 492;
+}
+
+function _holds_nonLvalueExpression(kind: number): boolean {
+	return kind < 446
+		? kind < 403
+			? kind < 170
+				? kind === 69 || kind === 163
+				: kind === 170 || kind === 172 || kind === 173 || (kind >= 197 && kind <= 203)
+			: kind < 422
+				? (kind >= 403 && kind <= 406) || kind === 408
+				: (kind >= 422 && kind <= 430) || kind === 434 || kind === 435 || kind === 437
+		: kind < 465
+			? kind < 452
+				? kind === 446 || kind === 447 || kind === 449
+				: (kind >= 452 && kind <= 454) || (kind >= 456 && kind <= 459) || kind === 463
+			: kind < 482
+				? kind === 465 || kind === 466 || (kind >= 469 && kind <= 476) || kind === 479
+				: kind === 482 || kind === 484 || kind === 492;
+}
+
+function _holds_lvalueExpression(kind: number): boolean {
+	return kind < 436
+		? kind < 328
+			? kind === 1 || kind === 64
+			: kind === 328 || kind === 407
+		: kind < 448
+			? kind === 436 || kind === 444
+			: kind === 448 || kind === 477;
+}
+
+function _holds_literal(kind: number): boolean {
+	return kind < 197
+		? kind === 163 || kind === 170 || kind === 172 || kind === 173
+		: kind < 482
+			? (kind >= 197 && kind <= 203) || kind === 479
+			: kind === 482 || kind === 484;
+}
+
+function _holds_integerLiteral(kind: number): boolean {
+	return kind >= 197 && kind <= 199;
+}
+
+function _holds_realLiteral(kind: number): boolean {
+	return kind >= 200 && kind <= 203;
+}
+
+function _holds_escapeSequence(kind: number): boolean {
+	return kind >= 204 && kind <= 207;
+}
+
+function _holds_comment(kind: number): boolean {
+	return kind === 208 || kind === 209;
+}
+
+function _holds_tuplePatternElement(kind: number): boolean {
+	return kind === 1 || kind === 113 || kind === 314;
+}
+
+function _holds_layout(kind: number): boolean {
+	return kind >= 245 && kind <= 252;
+}
+
+function _holds_modifier(kind: number): boolean {
+	return kind === 2 || (kind >= 30 && kind <= 48);
+}
+
+function _holds_predefinedType(kind: number): boolean {
+	return kind >= 76 && kind <= 93;
+}
+
+function _holds_booleanLiteral(kind: number): boolean {
+	return kind === 172 || kind === 173;
 }
 
 export function isMember(kind: number, type: number): boolean {
-	return _kinds(kind).has(type);
+	if ((type | 0) !== type) return false;
+	switch (kind) {
+		case TSKindId.TypeDeclaration:
+			return _holds_typeDeclaration(type);
+		case TSKindId.EnumDeclaration:
+			return _holds_enumDeclaration(type);
+		case TSKindId.RecordBase:
+			return _holds_recordBase(type);
+		case TSKindId.DeclarationListBody:
+			return _holds_declarationListBody(type);
+		case TSKindId.TypeParameterConstraint:
+			return _holds_typeParameterConstraint(type);
+		case TSKindId.Declaration:
+			return _holds_declaration(type);
+		case TSKindId.TypeArgumentList:
+			return _holds_typeArgumentList(type);
+		case TSKindId.Type:
+			return _holds_type(type);
+		case TSKindId.Statement:
+			return _holds_statement(type);
+		case TSKindId.SwitchStatement:
+			return _holds_switchStatement(type);
+		case TSKindId.Pattern:
+			return _holds_pattern(type);
+		case TSKindId.Expression:
+			return _holds_expression(type);
+		case TSKindId.NonLvalueExpression:
+			return _holds_nonLvalueExpression(type);
+		case TSKindId.LvalueExpression:
+			return _holds_lvalueExpression(type);
+		case TSKindId.Literal:
+			return _holds_literal(type);
+		case TSKindId.IntegerLiteral:
+			return _holds_integerLiteral(type);
+		case TSKindId.RealLiteral:
+			return _holds_realLiteral(type);
+		case TSKindId.EscapeSequence:
+			return _holds_escapeSequence(type);
+		case TSKindId.TuplePatternElement:
+			return _holds_tuplePatternElement(type);
+		case TSKindId.Modifier:
+			return _holds_modifier(type);
+		case TSKindId.PredefinedType:
+			return _holds_predefinedType(type);
+		case TSKindId.BooleanLiteral:
+			return _holds_booleanLiteral(type);
+		default:
+			return kind === type;
+	}
 }
 
 export function membersOf(kind: number): readonly number[] {
-	return [..._kinds(kind)];
+	switch (kind) {
+		case TSKindId.TypeDeclaration:
+			return [268, 270, 552, 553, 276, 278, 280];
+		case TSKindId.EnumDeclaration:
+			return [552, 553];
+		case TSKindId.RecordBase:
+			return [558, 559];
+		case TSKindId.DeclarationListBody:
+			return [554, 555];
+		case TSKindId.TypeParameterConstraint:
+			return [547, 548, 549, 550, 551];
+		case TSKindId.Declaration:
+			return [268, 270, 552, 553, 278, 296, 300, 301, 302, 280, 297, 299, 305, 276, 265, 292, 293, 307, 257, 486];
+		case TSKindId.TypeArgumentList:
+			return [556, 557];
+		case TSKindId.Type:
+			return [
+				331, 332, 325, 327, 1, 328, 335, 336, 338, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92,
+				93, 346, 342, 344
+			];
+		case TSKindId.Statement:
+			return [
+				316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 360, 545, 546, 364, 365, 370, 371, 372, 374, 375, 376,
+				377, 378, 379, 489
+			];
+		case TSKindId.SwitchStatement:
+			return [545, 546];
+		case TSKindId.Pattern:
+			return [383, 396, 113, 388, 385, 393, 382, 384, 392, 395, 394, 387, 386];
+		case TSKindId.Expression:
+			return [
+				69, 404, 437, 422, 423, 163, 479, 197, 198, 199, 200, 201, 202, 203, 172, 173, 482, 170, 484, 403, 429, 405,
+				406, 434, 446, 447, 425, 426, 424, 427, 428, 459, 430, 435, 465, 449, 466, 469, 470, 471, 472, 473, 474, 475,
+				476, 452, 453, 454, 456, 457, 458, 463, 408, 492, 64, 444, 477, 1, 328, 436, 407, 448
+			];
+		case TSKindId.NonLvalueExpression:
+			return [
+				69, 404, 437, 422, 423, 163, 479, 197, 198, 199, 200, 201, 202, 203, 172, 173, 482, 170, 484, 403, 429, 405,
+				406, 434, 446, 447, 425, 426, 424, 427, 428, 459, 430, 435, 465, 449, 466, 469, 470, 471, 472, 473, 474, 475,
+				476, 452, 453, 454, 456, 457, 458, 463, 408, 492
+			];
+		case TSKindId.LvalueExpression:
+			return [64, 444, 477, 1, 328, 436, 407, 448];
+		case TSKindId.Literal:
+			return [163, 479, 197, 198, 199, 200, 201, 202, 203, 172, 173, 482, 170, 484];
+		case TSKindId.IntegerLiteral:
+			return [197, 198, 199];
+		case TSKindId.RealLiteral:
+			return [200, 201, 202, 203];
+		case TSKindId.EscapeSequence:
+			return [204, 205, 206, 207];
+		case TSKindId.TuplePatternElement:
+			return [1, 113, 314];
+		case TSKindId.Modifier:
+			return [30, 31, 32, 2, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48];
+		case TSKindId.PredefinedType:
+			return [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93];
+		case TSKindId.BooleanLiteral:
+			return [172, 173];
+		default:
+			return [kind];
+	}
 }
 
 function _vg<G extends object>(guard: G, variants: object): G {
@@ -6692,18 +6889,16 @@ function _at<G extends object>(
 
 // Runtime: every guard holds through the one kind test it is built with; an engine's `ofType` reads the same test.
 export function guardsWith(test: KindTest): IsGuards {
-	const _g = (id: number) => {
-		const kinds = _kinds(id);
-		return (v: unknown): boolean => typeof v !== 'number' && test(v, kinds);
-	};
-	const _mg = (kind: number) => {
-		const kinds = _kinds(kind);
-		return (v: unknown): boolean => test(v, kinds);
-	};
-	const _sg =
-		(kinds: ReadonlySet<number>) =>
+	const _ng =
+		(holds: (kind: number) => boolean) =>
 		(v: unknown): boolean =>
-			test(v, kinds);
+			typeof v !== 'number' && test(v, holds);
+	const _sg =
+		(holds: (kind: number) => boolean) =>
+		(v: unknown): boolean =>
+			test(v, holds);
+	const _g = (id: number) => _ng((kind: number): boolean => kind === id);
+	const _mg = (id: number) => _sg((kind: number): boolean => kind === id);
 	const _kind_ClassDeclaration_guard = _g(TSKindId.ClassDeclaration);
 	const _kind_StructDeclaration_guard = _g(TSKindId.StructDeclaration);
 	const _kind_InterfaceDeclaration_guard = _g(TSKindId.InterfaceDeclaration);
@@ -6967,16 +7162,16 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_Ordering_guard = _g(TSKindId.Ordering);
 	const _kind_TypeParameterConstraintDefault_guard = _g(TSKindId.TypeParameterConstraintDefault);
 	const _kind_AttributeTargetSpecifier_guard = _g(TSKindId.AttributeTargetSpecifier);
-	const _kind_Modifier_guard = _mg(TSKindId.Modifier);
+	const _kind_Modifier_guard = _sg(_holds_modifier);
 	const _kind_ConstructorConstraint_guard = _mg(TSKindId.ConstructorConstraint);
 	const _kind_ImplicitType_guard = _mg(TSKindId.ImplicitType);
-	const _kind_PredefinedType_guard = _mg(TSKindId.PredefinedType);
+	const _kind_PredefinedType_guard = _sg(_holds_predefinedType);
 	const _kind_InterpolationFormatClause_guard = _g(TSKindId.InterpolationFormatClause);
 	const _kind_NullLiteral_guard = _mg(TSKindId.NullLiteral);
 	const _kind_StringLiteralContent_guard = _g(TSKindId.StringLiteralContent);
 	const _kind_StringLiteralEncoding_guard = _g(TSKindId.StringLiteralEncoding);
 	const _kind_RawStringLiteralText_guard = _g(TSKindId.RawStringLiteralText);
-	const _kind_BooleanLiteral_guard = _mg(TSKindId.BooleanLiteral);
+	const _kind_BooleanLiteral_guard = _sg(_holds_booleanLiteral);
 	const _kind_PreprocIfText2_guard = _g(TSKindId.PreprocIfText2);
 	const _kind_PreprocArg_guard = _g(TSKindId.PreprocArg);
 	const _kind_RefReadonly_guard = _mg(TSKindId.RefReadonly);
@@ -7058,25 +7253,25 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm1: _at(_kind_PreprocPragma_guard, 'content', _kind_PreprocPragmaArm1_guard),
 		arm2: _at(_kind_PreprocPragma_guard, 'content', _kind_PreprocPragmaArm2_guard)
 	});
-	const _supertype_enumDeclaration_guard = _vg(_mg(272), {
+	const _supertype_enumDeclaration_guard = _vg(_sg(_holds_enumDeclaration), {
 		withBody: _kind_EnumDeclarationWithBody_guard,
 		withoutBody: _kind_EnumDeclarationWithoutBody_guard
 	});
-	const _supertype_recordBase_guard = _vg(_mg(282), {
+	const _supertype_recordBase_guard = _vg(_sg(_holds_recordBase), {
 		names: _kind_RecordBaseNames_guard,
 		primaryConstructor: _kind_RecordBasePrimaryConstructor_guard
 	});
-	const _supertype_declarationListBody_guard = _vg(_mg(283), {
+	const _supertype_declarationListBody_guard = _vg(_sg(_holds_declarationListBody), {
 		withBody: _kind_DeclarationListBodyWithBody_guard,
 		withoutBody: _kind_DeclarationListBodyWithoutBody_guard
 	});
-	const _supertype_typeParameterConstraint_guard = _vg(_mg(290), {
+	const _supertype_typeParameterConstraint_guard = _vg(_sg(_holds_typeParameterConstraint), {
 		class: _kind_TypeParameterConstraintClass_guard,
 		struct: _kind_TypeParameterConstraintStruct_guard,
 		notnull: _kind_TypeParameterConstraintNotnull_guard,
 		unmanaged: _kind_TypeParameterConstraintUnmanaged_guard
 	});
-	const _supertype_declaration_guard = _vg(_mg(295), {
+	const _supertype_declaration_guard = _vg(_sg(_holds_declaration), {
 		class: _kind_ClassDeclaration_guard,
 		struct: _kind_StructDeclaration_guard,
 		enum: _supertype_enumDeclaration_guard,
@@ -7097,15 +7292,15 @@ export function guardsWith(test: KindTest): IsGuards {
 		usingDirective: _form_UsingDirective_guard,
 		preprocIf: _kind_PreprocIf_guard
 	});
-	const _supertype_typeArgumentList_guard = _vg(_mg(329), {
+	const _supertype_typeArgumentList_guard = _vg(_sg(_holds_typeArgumentList), {
 		unbound: _kind_TypeArgumentListUnbound_guard,
 		bound: _kind_TypeArgumentListBound_guard
 	});
-	const _supertype_switchStatement_guard = _vg(_mg(361), {
+	const _supertype_switchStatement_guard = _vg(_sg(_holds_switchStatement), {
 		parenthesized: _kind_SwitchStatementParenthesized_guard,
 		tuple: _kind_SwitchStatementTuple_guard
 	});
-	const _supertype_pattern_guard = _vg(_mg(381), {
+	const _supertype_pattern_guard = _vg(_sg(_holds_pattern), {
 		constant: _kind_ConstantPattern_guard,
 		declaration: _kind_DeclarationPattern_guard,
 		discard: _kind_Discard_guard,
@@ -7120,33 +7315,33 @@ export function guardsWith(test: KindTest): IsGuards {
 		list: _kind_ListPattern_guard,
 		type: _kind_TypePattern_guard
 	});
-	const _supertype_integerLiteral_guard = _vg(_mg(480), {
+	const _supertype_integerLiteral_guard = _vg(_sg(_holds_integerLiteral), {
 		arm1: _kind_IntegerLiteralArm1_guard,
 		arm2: _kind_IntegerLiteralArm2_guard,
 		arm3: _kind_IntegerLiteralArm3_guard
 	});
-	const _supertype_realLiteral_guard = _vg(_mg(481), {
+	const _supertype_realLiteral_guard = _vg(_sg(_holds_realLiteral), {
 		arm1: _kind_RealLiteralArm1_guard,
 		arm2: _kind_RealLiteralArm2_guard,
 		arm3: _kind_RealLiteralArm3_guard,
 		arm4: _kind_RealLiteralArm4_guard
 	});
-	const _supertype_escapeSequence_guard = _vg(_mg(483), {
+	const _supertype_escapeSequence_guard = _vg(_sg(_holds_escapeSequence), {
 		arm1: _kind_EscapeSequenceArm1_guard,
 		arm2: _kind_EscapeSequenceArm2_guard,
 		arm3: _kind_EscapeSequenceArm3_guard,
 		arm4: _kind_EscapeSequenceArm4_guard
 	});
-	const _supertype_comment_guard = _vg(_sg(_supertype_comment_ids), {
+	const _supertype_comment_guard = _vg(_sg(_holds_comment), {
 		arm1: _kind_CommentArm1_guard,
 		arm2: _kind_CommentArm2_guard
 	});
-	const _supertype_tuplePatternElement_guard = _vg(_mg(516), {
+	const _supertype_tuplePatternElement_guard = _vg(_sg(_holds_tuplePatternElement), {
 		identifier: _kind_Identifier_guard,
 		discard: _kind_Discard_guard,
 		tuplePattern: _kind_TuplePattern_guard
 	});
-	const _supertype_typeDeclaration_guard = _vg(_mg(267), {
+	const _supertype_typeDeclaration_guard = _vg(_sg(_holds_typeDeclaration), {
 		class: _kind_ClassDeclaration_guard,
 		struct: _kind_StructDeclaration_guard,
 		enum: _supertype_enumDeclaration_guard,
@@ -7154,7 +7349,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		delegate: _kind_DelegateDeclaration_guard,
 		record: _kind_RecordDeclaration_guard
 	});
-	const _supertype_statement_guard = _vg(_mg(348), {
+	const _supertype_statement_guard = _vg(_sg(_holds_statement), {
 		block: _kind_Block_guard,
 		break: _kind_BreakStatement_guard,
 		checked: _kind_CheckedStatement_guard,
@@ -7431,7 +7626,7 @@ export function guardsWith(test: KindTest): IsGuards {
 				readonly $type: number;
 			},
 			k: number
-		): boolean => typeof v !== 'number' && test(v, _kinds(k)),
+		): boolean => typeof v !== 'number' && test(v, (type: number): boolean => isMember(k, type)),
 		typeDeclaration: _supertype_typeDeclaration_guard,
 		enumDeclaration: _supertype_enumDeclaration_guard,
 		recordBase: _supertype_recordBase_guard,
@@ -7439,20 +7634,20 @@ export function guardsWith(test: KindTest): IsGuards {
 		typeParameterConstraint: _supertype_typeParameterConstraint_guard,
 		declaration: _supertype_declaration_guard,
 		typeArgumentList: _supertype_typeArgumentList_guard,
-		type: _mg(330),
+		type: _sg(_holds_type),
 		statement: _supertype_statement_guard,
 		switchStatement: _supertype_switchStatement_guard,
 		pattern: _supertype_pattern_guard,
-		expression: _mg(399),
-		nonLvalueExpression: _mg(400),
-		lvalueExpression: _mg(401),
-		literal: _mg(478),
+		expression: _sg(_holds_expression),
+		nonLvalueExpression: _sg(_holds_nonLvalueExpression),
+		lvalueExpression: _sg(_holds_lvalueExpression),
+		literal: _sg(_holds_literal),
 		integerLiteral: _supertype_integerLiteral_guard,
 		realLiteral: _supertype_realLiteral_guard,
 		escapeSequence: _supertype_escapeSequence_guard,
 		comment: _supertype_comment_guard,
 		tuplePatternElement: _supertype_tuplePatternElement_guard,
-		layout: _sg(_supertype_layout_ids),
+		layout: _sg(_holds_layout),
 		attributeTargetSpecifier: _kind_AttributeTargetSpecifier_guard,
 		modifier: _kind_Modifier_guard,
 		constructorConstraint: _kind_ConstructorConstraint_guard,

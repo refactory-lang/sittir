@@ -22,8 +22,7 @@ export type GuardEntryInput =
 export type GuardValueInput =
 	| { readonly form: 'name'; readonly name: string }
 	| { readonly form: 'kind'; readonly test: 'g' | 'mg'; readonly ref: KindRefInput }
-	| { readonly form: 'id'; readonly id: number }
-	| { readonly form: 'set'; readonly set: string }
+	| { readonly form: 'members'; readonly holds: string; readonly nodesOnly?: true }
 	| { readonly form: 'empty' }
 	| { readonly form: 'tree'; readonly base: GuardValueInput; readonly members: readonly GuardValueMemberInput[] }
 	| { readonly form: 'seat'; readonly host: string; readonly seat: string; readonly child: GuardValueInput; readonly hoisted: boolean; readonly stored?: string };
@@ -41,7 +40,8 @@ export interface GuardConstInput {
 export interface MemberRowInput {
 	readonly key: KindRefInput;
 	readonly members: readonly KindRefInput[];
-	readonly set: { readonly form: 'name'; readonly name: string } | { readonly form: 'ids'; readonly ids: readonly number[] };
+	readonly holds: string;
+	readonly ids: readonly number[];
 }
 
 export interface IdSetInput {
