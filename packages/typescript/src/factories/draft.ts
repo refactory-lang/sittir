@@ -4967,8 +4967,13 @@ export function itemWrapper(kind: number): ListViewWrapper | undefined {
 	return undefined;
 }
 
-export function loneTrails(_kind: number): boolean {
-	return false;
+export function loneDelimiter(kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined {
+	switch (kind) {
+		case 446 /* OrTypeExpression */:
+		case 448 /* AndTypeExpression */:
+			return ['types', 'leading'];
+	}
+	return undefined;
 }
 
 export function shownNames(kind: number): readonly string[] {

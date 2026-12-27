@@ -27,7 +27,9 @@ describe.each(Object.keys(engines) as (keyof typeof engines)[])('a holder laid o
 	it('lays a node framed by ERRORs on both sides with the options\' gap beside each ERROR', () => {
 		const [tuple] = engine.parse('(x, =b=)\n').$query().$descendants.ofType(engine.kinds.Tuple);
 		if (tuple === undefined) throw new Error('expected a tuple');
-		expect(String(tuple.$with.elements(...tuple.elements()!, engine.build.identifier('z')).$render())).toBe('(x, = b =, z)');
+		const more = [...tuple.elements()!, engine.build.identifier('z')] as unknown as readonly [never, ...never[]];
+		expect(String(tuple.$with.elements(...more).$render())).toBe('(x, =b=, z)');
+		expect(String(engine.build.tuple(...more).$render())).toBe('(x, = b =, z)');
 	});
 
 	it('moves an untouched block with the clause that holds it, its later lines re-indented from its first', () => {

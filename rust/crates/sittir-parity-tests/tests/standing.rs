@@ -1,6 +1,7 @@
 //! Where a record's sides, and its values with a text of their own, stand in
 //! the record's bytes: `standing` finds each by its text, and the positions
-//! its read kept say the same.
+//! its read kept say the same, as they do of a side with a token of the
+//! holder in it.
 #![cfg(feature = "arena")]
 
 use std::collections::BTreeMap;
@@ -13,18 +14,21 @@ use sittir_core::options::ResolvedOptions;
 use sittir_core::types::{narrow, Span};
 use sittir_parity_tests::{edge_and_malformed_sources, fixture_sources, stood};
 
-type Found = BTreeMap<(Option<CellSite>, Part), Span>;
+/// Each part by its site: the bytes it stands over, or the stretches of a side
+/// that a token of the holder divides.
+type Found = BTreeMap<(Option<CellSite>, Part), Vec<Span>>;
 
 /// What the positions of the read `read` say of the records under one root.
 struct Positions<'a, N> {
+    source: &'a str,
     arena: &'a dyn ArenaRead,
     read: ReadIdentity,
     node: std::marker::PhantomData<N>,
 }
 
 impl<N: RecordCells> Positions<'_, N> {
-    fn over(&self, row: Option<CellWord>) -> Option<Span> {
-        let row = row.filter(|row| row.0 != 0)?;
+    fn entries(&self, row: Option<CellWord>) -> Vec<Span> {
+        let Some(row) = row.filter(|row| row.0 != 0) else { return Vec::new() };
         let entries = ListCell::of_word(row, self.arena).expect("a row").cells(self.arena).expect("its entries");
         entries
             .filter_map(|entry| match Cell::decode(entry, self.arena).expect("an entry") {
@@ -32,7 +36,30 @@ impl<N: RecordCells> Positions<'_, N> {
                 Cell::Unit { .. } => None,
                 other => panic!("a read's side holds {other:?}"),
             })
-            .reduce(|one, other| Span { start: one.start.min(other.start), end: one.end.max(other.end) })
+            .collect()
+    }
+
+    fn over(&self, row: Option<CellWord>) -> Option<Span> {
+        self.entries(row).into_iter().reduce(|one, other| Span { start: one.start.min(other.start), end: one.end.max(other.end) })
+    }
+
+    /// Where the side `row` of a value over `value` stands: from its first
+    /// entry to its last, or, where a token stands among them or between them
+    /// and the value, each stretch without one, the one next to the value up
+    /// to it.
+    fn side(&self, row: Option<CellWord>, value: Option<Span>, before: bool) -> Vec<Span> {
+        let entries = self.entries(row);
+        let edge = value.map(|value| if before { value.start } else { value.end }).map(|edge| Span { start: edge, end: edge });
+        let mut spans: Vec<Span> = if entries.is_empty() { Vec::new() } else { entries.iter().copied().chain(edge).collect() };
+        spans.sort_unstable_by_key(|span| (span.start, span.end));
+        let mut found: Vec<Span> = Vec::new();
+        for span in spans {
+            match found.last_mut() {
+                Some(last) if self.source.get(last.end as usize..span.start as usize).is_none_or(|between| between.trim().is_empty()) => last.end = last.end.max(span.end),
+                _ => found.push(span),
+            }
+        }
+        if found.len() > 1 { found } else { self.over(row).into_iter().collect() }
     }
 
     fn rows(&self, at: Address) -> RowFields {
@@ -115,22 +142,23 @@ impl<N: RecordCells> Positions<'_, N> {
         use sittir_core::trivia_table::TriviaSide::{Leading, Trailing};
         let rows = self.rows(at);
         let mut found = Found::new();
-        let mut keep = |site, part, span: Option<Span>| {
-            if let Some(span) = span {
-                found.insert((site, part), span);
+        let mut keep = |site, part, spans: Vec<Span>| {
+            if !spans.is_empty() {
+                found.insert((site, part), spans);
             }
         };
-        keep(None, Part::Leading, self.over(rows.leading));
-        keep(None, Part::Trailing, self.over(rows.trailing));
+        let written = Some(Span { start: self.written(at, true), end: self.written(at, false) });
+        keep(None, Part::Leading, self.side(rows.leading, written, true));
+        keep(None, Part::Trailing, self.side(rows.trailing, written, false));
         for (site, span, record, own) in self.values(at) {
             let sides = record.map(|child| self.rows(child));
             if record.is_some() && !own {
                 continue;
             }
-            keep(Some(site), Part::Leading, self.over(sides.as_ref().map_or_else(|| rows.at_site(site.word, site.item, Leading), |rows| rows.leading)));
-            keep(Some(site), Part::Trailing, self.over(sides.as_ref().map_or_else(|| rows.at_site(site.word, site.item, Trailing), |rows| rows.trailing)));
+            keep(Some(site), Part::Leading, self.side(sides.as_ref().map_or_else(|| rows.at_site(site.word, site.item, Leading), |rows| rows.leading), span, true));
+            keep(Some(site), Part::Trailing, self.side(sides.as_ref().map_or_else(|| rows.at_site(site.word, site.item, Trailing), |rows| rows.trailing), span, false));
             if own {
-                keep(Some(site), Part::Value, span);
+                keep(Some(site), Part::Value, span.into_iter().collect());
             }
         }
         found
@@ -145,7 +173,7 @@ fn compared<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, o
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
-        let positions = Positions::<N> { arena: &*built, read, node: std::marker::PhantomData };
+        let positions = Positions::<N> { source, arena: &*built, read, node: std::marker::PhantomData };
         for at in sittir_parity_tests::records_under(&*built, root, N::shape) {
             records += 1;
             let own = record_bytes(&*built, at).expect("its bytes").span;
@@ -157,7 +185,10 @@ fn compared<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, o
             let kind = G::kind_name(built.header_kind(at).expect("its kind"));
             match standing(&*built, (N::shape, |_| true), at, true) {
                 Ok(found) => {
-                    let of: Found = found.parts.iter().map(|&Stands { site, part, span }| ((site, part), Span { start: moved(span.start), end: moved(span.end) })).collect();
+                    let mut of = Found::new();
+                    for &Stands { site, part, span } in &found.parts {
+                        of.entry((site, part)).or_default().push(Span { start: moved(span.start), end: moved(span.end) });
+                    }
                     let writes = Span { start: moved(found.written.start), end: moved(found.written.end) };
                     if of != expected || writes != written {
                         differing.push(format!("{kind} at {}: found {writes:?} {of:?}, stood {written:?} {expected:?}, in {source:?}", at.0));
@@ -177,7 +208,7 @@ fn alike<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opti
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let (read, root) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted)?;
     let built = engine.written().built();
-    let positions = Positions::<N> { arena: &*built, read, node: std::marker::PhantomData };
+    let positions = Positions::<N> { source, arena: &*built, read, node: std::marker::PhantomData };
     let mut comments = Vec::new();
     for at in sittir_parity_tests::records_under(&*built, root, N::shape) {
         for row in positions.rows(at).cells().filter(|row| row.0 != 0) {
@@ -255,7 +286,7 @@ fn a_go_side_stands_where_its_read_met_it() {
 
 #[test]
 fn a_csharp_side_stands_where_its_read_met_it() {
-    check::<_, sittir_csharp::render::AnyNode>("csharp", sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, &["#line  1   // c\nclass C { /*x*/ public /*x*/ static /*x*/ int /*x*/ a /*x*/ ; }\n"]);
+    check::<_, sittir_csharp::render::AnyNode>("csharp", sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, &["for ( /*x*/; /*x*/; /*x*/ a, /*x*/ b /*x*/) { }\n", "#line  1   // c\nclass C { /*x*/ public /*x*/ static /*x*/ int /*x*/ a /*x*/ ; }\n"]);
 }
 
 #[test]

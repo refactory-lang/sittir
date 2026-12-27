@@ -35,7 +35,9 @@ pub const PART_BITS: u32 = 3;
 
 /// A range of the base slice of the record `holder`, and what fills it: the
 /// part `part` of the value at `site` of that record, or of the record itself,
-/// one of its own sides or, for `ReplacedPart::Node`, all it writes anew. A
+/// one of its own sides, a stretch of one farther from it than a token of its
+/// holder (`ReplacedPart::Kept`) or, for `ReplacedPart::Node`, all it writes
+/// anew. A
 /// side that stands where none stood fills an empty range.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Row {
@@ -60,7 +62,7 @@ impl Row {
         let part = *ReplacedPart::CODES.get((key & ((1 << PART_BITS) - 1)) as usize).ok_or(malformed("replaced row", key))?;
         let site = key >> PART_BITS;
         let (word, item) = (site >> NodeId::ITEM_BITS, site & ((1 << NodeId::ITEM_BITS) - 1));
-        if start > end || word >= NodeId::SITE_WORDS || (word == 0 && (item != 0 || matches!(part, ReplacedPart::All | ReplacedPart::OtherKind))) {
+        if start > end || word >= NodeId::SITE_WORDS || (word == 0 && (item != 0 || !matches!(part, ReplacedPart::Leading | ReplacedPart::Node | ReplacedPart::Trailing | ReplacedPart::Kept))) {
             return Err(malformed("replaced row", key));
         }
         Ok(Self { holder: Address(holder), span: Span { start, end }, site: (word != 0).then_some(CellSite { word, item }), part })
@@ -132,9 +134,13 @@ mod tests {
         for (row, key) in [
             (row(24, None, ReplacedPart::Leading, 1, 3), 1),
             (row(24, None, ReplacedPart::Node, 3, 93), 2),
+            (row(24, None, ReplacedPart::Kept, 0, 1), 6),
             (row(24, Some((3, 7)), ReplacedPart::All, 5, 9), (3 << NodeId::ITEM_BITS | 7) << 3),
             (row(24, Some((3, 7)), ReplacedPart::Trailing, 9, 9), (3 << NodeId::ITEM_BITS | 7) << 3 | 3),
             (row(24, Some(last), ReplacedPart::OtherKind, 60, 93), (last.0 << NodeId::ITEM_BITS | last.1) << 3 | 4),
+            (row(24, Some((3, 2)), ReplacedPart::Added, 5, 9), (3 << NodeId::ITEM_BITS | 2) << 3 | 5),
+            (row(24, Some((3, 4)), ReplacedPart::Kept, 9, 9), (3 << NodeId::ITEM_BITS | 4) << 3 | 6),
+            (row(24, Some((3, 1)), ReplacedPart::Moved, 9, 12), (3 << NodeId::ITEM_BITS | 1) << 3 | 7),
         ] {
             assert_eq!(row.key(), key);
             assert_eq!(Row::read([24, row.span.start, row.span.end, key]), Ok(row));

@@ -22,10 +22,10 @@ describe.each(['arena', 'object'] as const)('a same-value rebuild of a list whos
 		expect(await rebuilt(source)).toBe(source);
 	});
 
-	it('keeps a run of three or more blank lines too, and writes it as two in a list with an item more', async () => {
+	it('keeps a run of three or more blank lines too, with an item more as well', async () => {
 		for (const [source, more] of [
-			['x = 1\n\n\n\n# five\n', 'x = 1\n\n\n# five\nz\n'],
-			['def a():\n    b\n\n\n\n\n# five\n', 'def a():\n    b\n\n\n# five\n\n\nz\n']
+			['x = 1\n\n\n\n# five\n', 'x = 1\n\n\n\n# five\nz\n'],
+			['def a():\n    b\n\n\n\n\n# five\n', 'def a():\n    b\n\n\n\n\n# five\n\n\nz\n']
 		] as const) {
 			expect(await rebuilt(source)).toBe(source);
 			expect(await rebuilt(source, 'z')).toBe(more);

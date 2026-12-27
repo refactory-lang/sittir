@@ -131,8 +131,9 @@ describe('the sides of a parsed node come from its tree', () => {
 	it('renders an ERROR entry as its text, the gap between items before it from the options, when its owner renders from its template', () => {
 		const root = engine.parse('fn f() {}\n@\nfn g() {}\n');
 		const g = functionAt(root, 1);
-		const edited = root.$with.statements(functionAt(root, 0), g.$with.name(build.identifier('h')), call('s'));
-		expect(edited.$render()).toBe('fn f() {}\n\n@\nfn h() {}\n\ns();\n');
+		const items = [functionAt(root, 0), g.$with.name(build.identifier('h')), call('s')] as const;
+		expect(root.$with.statements(...items).$render()).toBe('fn f() {}\n@\nfn h() {}\n\ns();\n');
+		expect(build.sourceFile({ statements: items }).$render()).toBe('fn f() {}\n\n@\nfn h() {}\n\ns();\n');
 	});
 
 	it('carries a doc comment with its item to a new holder, with the comments in its body', () => {

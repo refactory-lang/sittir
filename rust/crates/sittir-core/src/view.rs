@@ -467,7 +467,7 @@ impl<L: SlotItems> Render for ListView<'_, L> {
         let no_gap = self.admits_no_gap();
         for (i, item) in (0..self.items.count()).filter_map(|i| Some((i, self.items.item(i)?))) {
             if i > 0 {
-                let blank = if self.leading == Leading::OpensItems { None } else { w.take_blank_seam() };
+                let blank = w.blank_after_item(self.token, self.leading == Leading::OpensItems);
                 self.before.write(w);
                 w.layout_text(self.token)?;
                 if followed {

@@ -210,7 +210,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaCopy?(batch: WritableWords): number;
 	/** The changed records the last {@link arenaCopy} copied, each one's address and then its copy's. Present when the addon carries the record codec. */
 	arenaCopiedChanged?(): number[];
-	/** Where what the sides of the record at `at` hold stands in the text its own bytes are of: the first and last byte its template writes, then for each part the word and item of its site, both 0 for the record's own side, 0 for its leading side, 1 for a value and 2 for its trailing side, and its first and last byte. A value is there with `values` alone, one that has a text of its own. Present when the addon carries the record codec. */
+	/** Where what the sides of the record at `at` hold stands in the text its own bytes are of: the first and last byte its template writes, then for each part the word and item of its site, both 0 for the record's own side, 0 for its leading side, 1 for a value and 2 for its trailing side, and its first and last byte. A side that a token of the value's holder divides is one part for each stretch of it, in the order they stand in. A value is there with `values` alone, one that has a text of its own. Present when the addon carries the record codec. */
 	arenaStanding?(at: number, values: boolean): number[];
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
 	holdSaturated?(address: number): void;

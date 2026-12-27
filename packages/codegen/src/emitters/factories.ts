@@ -2369,15 +2369,19 @@ function draftGroupKeys(node: AssembledNode, nodeMap: NodeMap, kindEntries: read
 	);
 }
 
-function draftItemsOf(node: AssembledNode, settings: DraftFacts['settings'], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): DraftItems | undefined {
+function draftItemsOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): DraftItems | undefined {
 	const view = listViewPlanOf(node, nodeMap, kindEntries);
 	if (view === undefined) return undefined;
-	const storage = storageNodeOf(node);
 	return {
 		slot: itemsNameOf(node, nodeMap),
-		...(view.wrapper === undefined || view.owner !== undefined ? {} : { wrapper: view.wrapper }),
-		loneTrails: storage instanceof AssembledList && storage.singleElementNeedsTrailing && settings.some(([option]) => option === 'delimiter')
+		...(view.wrapper === undefined || view.owner !== undefined ? {} : { wrapper: view.wrapper })
 	};
+}
+
+function draftLoneDelimiterOf(node: AssembledNode, settings: DraftFacts['settings'], nodeMap: NodeMap): DraftFacts['lone'] {
+	const storage = storageNodeOf(node);
+	const side = storage instanceof AssembledList ? loneDelimiterSideOf(storage) : undefined;
+	return side === undefined || !settings.some(([option]) => option === 'delimiter') ? undefined : [itemsNameOf(node, nodeMap), side];
 }
 
 function draftFactsOf(node: AssembledNode, table: DraftKindTable, spec: string | undefined, settings: DraftFacts['settings'], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): DraftFacts {
@@ -2409,7 +2413,8 @@ function draftFactsOf(node: AssembledNode, table: DraftKindTable, spec: string |
 			if (!isRequired(slot) && listViewPlanOf(list, nodeMap, kindEntries) === undefined) table.addChain(`${node.kind}.${slot.propertyName}`, [{ wrapper: kind, content: itemsNameOf(list, nodeMap) }]);
 			return [[slot.propertyName, kind] as const];
 		}),
-		items: draftItemsOf(node, settings, nodeMap, kindEntries),
+		items: draftItemsOf(node, nodeMap, kindEntries),
+		lone: draftLoneDelimiterOf(node, settings, nodeMap),
 		check: spec === undefined ? undefined : delimitedCheck(node, slots, spec, (slot) => `node.${slot.propertyName}!()`)
 	};
 }
@@ -3022,8 +3027,10 @@ export function listOptionKeys(surface: {
 	];
 }
 
+const loneDelimiterSideOf = (list: AssembledList): 'leading' | 'trailing' | undefined => (list.singleElementNeedsTrailing ? 'trailing' : list.singleElementNeedsLeading ? 'leading' : undefined);
+
 function loneItemDelimiter(list: AssembledList): { readonly dropped: (items: string, delimiter: string) => string; readonly refusal: string } | undefined {
-	const side = list.singleElementNeedsTrailing ? 'trailing' : list.singleElementNeedsLeading ? 'leading' : undefined;
+	const side = loneDelimiterSideOf(list);
 	if (side === undefined) return undefined;
 	return { dropped: (items, delimiter) => `${items}.length === 1 && ${delimiter} === Delimiter.None`, refusal: `refuseLoneDelimiter(${asciiJson(list.kind)}, ${asciiJson(side)})` };
 }

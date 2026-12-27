@@ -9,7 +9,7 @@ use crate::layout_kinds::LayoutKinds;
 use crate::options::{EdgeArm, KindFlags, Side};
 use crate::output::{ListPlace, Output};
 use crate::render::{HeldSeam, JoinArm, LineHold, RenderError, RenderResult, RenderSink, SourceTable};
-use crate::slot::{NodeIdOrCoordinate, NodeIdOrOwnedCoordinate};
+use crate::slot::{NodeIdOrCoordinate, NodeIdOrOwnedCoordinate, SeamArm};
 use crate::spacing::SeamStrength;
 use crate::types::{ItemIndex, KindId, SiteId, Span};
 
@@ -32,10 +32,41 @@ enum Phase {
     End,
 }
 
-/// Whether the first range that `rows` replaces in a node over `span` starts
-/// where the node does.
+/// Whether what the template of a node over `span` writes first fills a range
+/// of `rows` that starts where the node does, or where it does without the
+/// items that stood first.
 fn starts_replaced(rows: &ReplacedRows, span: Span) -> bool {
-    rows.slots.first().is_some_and(|row| row.span.start == span.start)
+    let mut left_out = rows.slots.iter().map(|row| (row.part, row.left_out()));
+    match left_out.next() {
+        Some((ReplacedPart::Kept, gone)) => gone.start == span.start && left_out.next().is_some_and(|(_, next)| next.start == gone.end),
+        Some((_, first)) => first.start == span.start,
+        None => false,
+    }
+}
+
+/// Where the items stand that are being written and are none of the slice.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Added {
+    /// Before the first that is kept: what the template writes between them
+    /// and that one goes with them.
+    First,
+    /// After one that is kept, or that stood at another place of the slice:
+    /// what the template writes between that one and them goes with them.
+    After,
+    /// After a new one that took the place of one, which they fill with it:
+    /// the gap after the place stays as it is.
+    With,
+}
+
+/// What the template places between two tokens, held while it is dropped
+/// beside an item that others are added next to: it is the one side of the
+/// gap between them that the bytes of the item don't tell
+/// (`Splice::place_gap`).
+enum Gap {
+    Seam(SeamArm),
+    Unsited(KindId, Side, Option<EdgeArm>),
+    Kinds(LayoutKinds),
+    Boundary(NodeIdOrOwnedCoordinate, Side),
 }
 
 /// The node of the slice whose template is writing: the one the slice is the
@@ -55,16 +86,31 @@ impl Node {
         let mut parts = Parts::default();
         while let Some(row) = rows.slots.get(self.next).filter(|row| row.item == item && row.slot == slot) {
             let held = match row.part {
-                ReplacedPart::OtherKind if parts.leading.is_some() => &mut parts.node,
-                ReplacedPart::All | ReplacedPart::OtherKind => &mut parts.all,
+                ReplacedPart::OtherKind | ReplacedPart::Moved if parts.leading.is_some() => &mut parts.node,
+                ReplacedPart::All | ReplacedPart::OtherKind | ReplacedPart::Moved => &mut parts.all,
                 ReplacedPart::Node => &mut parts.node,
                 ReplacedPart::Leading => &mut parts.leading,
                 ReplacedPart::Trailing => &mut parts.trailing,
+                ReplacedPart::Kept | ReplacedPart::Added => break,
             };
             *held = Some(row.span);
+            parts.moved |= row.part == ReplacedPart::Moved;
             self.next += 1;
         }
         parts
+    }
+
+    /// Whether the next of `rows`, the node's, is the one of `part` for item
+    /// `item` of `slot`.
+    fn is_next(&self, rows: &ReplacedRows, slot: &str, item: ItemIndex, part: ReplacedPart) -> bool {
+        rows.slots.get(self.next).is_some_and(|row| row.part == part && row.item == item && row.slot == slot)
+    }
+
+    /// The range of the row `is_next` tells of, which is passed.
+    fn take(&mut self, rows: &ReplacedRows, slot: &str, item: ItemIndex, part: ReplacedPart) -> Option<Span> {
+        let found = self.is_next(rows, slot, item, part).then(|| rows.slots[self.next].span);
+        self.next += usize::from(found.is_some());
+        found
     }
 }
 
@@ -75,6 +121,41 @@ struct Parts {
     node: Option<Span>,
     leading: Option<Span>,
     trailing: Option<Span>,
+    /// Whether the value stood at another place of the slice
+    /// (`ReplacedPart::Moved`).
+    moved: bool,
+}
+
+/// Where an item of a list comes from.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Came {
+    /// It stands where it stood in the slice.
+    Stood,
+    /// It is none of the slice, and took the place of one that was.
+    New,
+    /// It stood at another place of the slice, or is new and took no place.
+    Moved,
+}
+
+impl Parts {
+    /// Where the list item comes from whose ranges these are.
+    fn came(self) -> Came {
+        match self {
+            Self { moved: true, .. } => Came::Moved,
+            Self { all: Some(_), .. } | Self { node: Some(_), .. } => Came::New,
+            _ => Came::Stood,
+        }
+    }
+}
+
+/// Two items of a list that come one after the other and didn't in the slice.
+/// The blank line in the gap the slice has between them belongs to the item
+/// that stood before it there, so it isn't copied.
+#[derive(Clone, Copy)]
+struct Parted {
+    /// Where the first ends in the slice, when it is the one that stood
+    /// there: the blank line after it is its own, and stays after it.
+    after: Option<u32>,
 }
 
 /// The slot's value being written: the frames open in it tell its sides
@@ -92,11 +173,14 @@ struct Value {
     joins: bool,
     /// Whether it is a changed node of the slice that is laid out anew.
     whole: bool,
+    /// The ranges past its trailing side that are left out
+    /// (`ReplacedRows::beside`).
+    after: Vec<Span>,
 }
 
 impl Value {
     fn of(parts: Parts) -> Self {
-        Self { parts, frames: 0, framed: false, in_side: false, joins: false, whole: false }
+        Self { parts, frames: 0, framed: false, in_side: false, joins: false, whole: false, after: Vec::new() }
     }
 }
 
@@ -128,6 +212,16 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     unplaced: Option<NodeIdOrOwnedCoordinate>,
     node: Node,
     value: Option<Value>,
+    /// The items being written that are none of the slice, by where they
+    /// stand.
+    added: Option<Added>,
+    /// Whether such items follow one the template stands in: they, and not
+    /// it, end the slice.
+    goes_on: bool,
+    /// What the template placed since the last token of an item that added
+    /// ones follow (`Side::After`), or before the first of one that they
+    /// stand before; none where no added one is next to it.
+    gap: Option<(Side, Vec<Gap>)>,
     /// How many of the values the template stands in have a trailing side to
     /// fill after them: the slice doesn't end with a node in one.
     trailing: usize,
@@ -156,6 +250,36 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// Where the range filled last starts, when it was filled on lines of its
     /// own and no token has passed since.
     breaks_after: Option<u32>,
+    /// What the item passed last and the next are, when they come one after
+    /// the other here alone.
+    parted: Option<Parted>,
+    /// Where the blank line after the item passed last goes, while the list
+    /// writes the separator after it (`RenderSink::blank_after_item`).
+    blank: Option<Blank>,
+    /// While the template is only asked about its lists (`indents_added`):
+    /// whether a level is open in the node at one that items are added to.
+    asked: Option<bool>,
+}
+
+/// Where the blank line after an item goes.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Blank {
+    /// Nowhere: the item has none, and those in the gap go.
+    Gone,
+    /// Where the item ends: no separator has passed.
+    Here,
+    /// After the separator, where the last line break of the gap there starts.
+    After(u32),
+}
+
+/// The blank space of `text` from byte `at` on: where it ends, and where its
+/// last line break starts when it holds a blank line.
+fn gap_at(text: &[u8], at: usize) -> (usize, Option<usize>) {
+    let rest = text.get(at..).unwrap_or_default();
+    let gap = &rest[..rest.iter().take_while(|&&byte| is_blank(byte)).count()];
+    let mut breaks = gap.iter().enumerate().rev().filter(|&(_, &byte)| byte == b'\n').map(|(at, _)| at);
+    let last = breaks.next().filter(|_| breaks.next().is_some());
+    (at + gap.len(), last.map(|last| crate::line_endings::break_start(text, at + last)))
 }
 
 impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
@@ -163,10 +287,18 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// the bytes `span` of `source`, which `at` names; `body` is its
     /// template.
     pub(super) fn write(w: &'s mut SpacingWriter<'a, O>, sources: &'a dyn SourceTable, (at, source, span): (NodeIdOrOwnedCoordinate, &'a [u8], Span), rows: &ReplacedRows, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        let opened_at = w.levels();
-        let indent = w.fill_indent.clone();
-        let through = starts_replaced(rows, span);
-        let mut splice = Splice {
+        let mut splice = Splice::over(w, sources, (at, source, span), starts_replaced(rows, span));
+        body(&mut splice)?;
+        splice.leave(rows)
+    }
+
+    /// The sink for the template of the node `at` names, over the bytes
+    /// `span` of `source`, whose first value fills a range that starts where
+    /// it does with `through` (`Phase::Start`).
+    fn over(w: &'s mut SpacingWriter<'a, O>, sources: &'a dyn SourceTable, (at, source, span): (NodeIdOrOwnedCoordinate, &'a [u8], Span), through: bool) -> Self {
+        Splice {
+            opened_at: w.levels(),
+            indent: w.fill_indent.clone(),
             w,
             sources,
             base: at.clone(),
@@ -177,11 +309,12 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             unplaced: (!through).then(|| at.clone()),
             node: Node { at, span, next: 0 },
             value: None,
+            added: None,
+            goes_on: false,
+            gap: None,
             trailing: 0,
             line_end: LineEnd::default(),
             levels: Levels::default(),
-            opened_at,
-            indent,
             lines: vec![(span.start, None)],
             arm: JoinArm::NONE,
             joins: None,
@@ -190,9 +323,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             leaf_edges: None,
             wrote: false,
             breaks_after: None,
-        };
-        body(&mut splice)?;
-        splice.leave(rows)
+            parted: None,
+            blank: None,
+            asked: None,
+        }
     }
 
     /// The levels open where the template stands, above those open where the
@@ -241,7 +375,11 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
         if self.drops() {
             if !text.is_empty() {
+                let separator = self.separator_end(text);
                 self.pass(self.arm.next);
+                if let Some(at) = separator {
+                    self.leave_blank_lines(at);
+                }
             }
             return None;
         }
@@ -250,6 +388,44 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             self.wrote = true;
         }
         self.live()
+    }
+
+    /// Where `text`, which passes next, ends, when it is the separator after
+    /// an item whose blank line goes behind it, or goes.
+    fn separator_end(&self, text: &[u8]) -> Option<usize> {
+        let run = self.run.as_ref().filter(|_| matches!(self.blank, Some(Blank::Gone | Blank::Here)))?;
+        let (from, _) = gap_at(&self.source[..run.end], run.at);
+        self.source[from..run.end].starts_with(text).then_some(from + text.len())
+    }
+
+    /// Leaves out the blank lines after the separator, which ends at byte
+    /// `at`: the one after the item before it goes there, or none.
+    fn leave_blank_lines(&mut self, at: usize) {
+        let end = self.run.as_ref().and_then(|run| gap_at(&self.source[..run.end], at).1);
+        if let Some(end) = end {
+            self.leave_out(Span { start: crate::types::narrow(at), end: crate::types::narrow(end) });
+        }
+        self.blank = self.blank.filter(|&blank| blank == Blank::Here).map(|_| Blank::After(crate::types::narrow(end.unwrap_or(at))));
+    }
+
+    /// The blank line that belongs to the item that ends at byte `after` of
+    /// the slice, before or after the `separator` that follows it
+    /// (`list_slots::sets_apart`).
+    fn blank_after(&self, after: u32, separator: &str) -> Option<LayoutKinds> {
+        let from = after as usize;
+        let text = &self.source[..self.span.end as usize];
+        let ends_line = text.get(..from)?.ends_with(b"\n");
+        let (gap, _) = gap_at(text, from);
+        let token = (!separator.is_empty() && text[gap..].starts_with(separator.as_bytes())).then_some(gap..gap + separator.len());
+        let to = token.as_ref().map_or(gap, |token| gap_at(text, token.end).0);
+        let token = token.map(|token| (Span { start: crate::types::narrow(token.start), end: crate::types::narrow(token.end) }, false));
+        crate::list_slots::sets_apart(self.source, after - u32::from(ends_line), crate::types::narrow(to), token)
+    }
+
+    /// Whether what is copied next follows a range that was filled, with no
+    /// token between.
+    fn follows_fill(&self) -> bool {
+        self.joins.is_none() && self.run.as_ref().is_some_and(|run| run.filled.is_some())
     }
 
     /// Whether the slice is written to its end.
@@ -276,8 +452,16 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     fn fill_node(&mut self) {
         let Some((node, whole)) = self.value.as_ref().and_then(|value| Some((value.parts.node?, value.whole))) else { return };
         self.fill(node, node.start, ReplacedPart::Node);
+        if whole {
+            self.break_from_line();
+        }
+    }
+
+    /// What fills the range goes on a line of its own where the template
+    /// opened a level.
+    fn break_from_line(&mut self) {
         if let Phase::Fill { breaks, .. } = &mut self.phase {
-            *breaks = whole && self.levels.armed();
+            *breaks = self.levels.armed();
         }
     }
 
@@ -308,6 +492,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// copied with what is written next.
     fn pass(&mut self, joins_next: bool) {
         self.leave_start();
+        self.pass_gap();
         self.settle_lines();
         self.levels.arm(false);
         self.breaks_after = None;
@@ -371,16 +556,27 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         let (span, line, part, mut on_own_line) = (*span, *line, *part, std::mem::take(breaks));
         self.settle_lines();
         let mut run = self.run();
-        if run.at < run.edge(span.start) {
+        let copies = run.at < run.edge(span.start);
+        if copies {
+            let follows = matches!(part, ReplacedPart::Trailing | ReplacedPart::Added) && self.added != Some(Added::First);
             self.enter_copy();
-            self.w.copy_run(&mut run, span.start, part != ReplacedPart::Trailing);
+            self.w.copy_run(&mut run, span.start, !follows);
             self.w.join_pending = JoinArm::NONE;
             self.w.leaf_leading = None;
             if run.gap.as_ref().is_none_or(|&(_, alone)| !alone) {
                 self.w.joins_next = part == ReplacedPart::Leading || self.joins_next;
             }
-            if part == ReplacedPart::Trailing {
-                self.end_line(span.start);
+        }
+        if matches!(self.added, Some(Added::After | Added::With)) {
+            if let Some((gap, _)) = run.gap.take() {
+                self.w.write_chunk(&gap, super::Write::Exact);
+            }
+            self.place_gap();
+        }
+        if copies {
+            self.end_line(span.start);
+            if let Some((gap, _)) = &run.gap {
+                self.w.widen_line_end(gap);
             }
             on_own_line &= run.gap.take_if(|(gap, _)| on_own_line && !gap.contains(&b'\n')).is_some();
             self.w.meet_run_gap(&mut run);
@@ -423,11 +619,18 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         let mut sides = None;
         if let Some(after) = after {
             self.w.end_lines_after(after.at());
-            sides = self.sides_end(after.at());
+            sides = if self.ends_at(after.at(), at) { None } else { self.sides_end(after.at()) };
         }
         if let Some(hold) = hold.max(sides).max(self.error_end(at)) {
             self.w.hold_line_end(hold);
         }
+    }
+
+    /// Whether nothing but blank space stands between the node `node`, of the
+    /// slice, and byte `at`: no trailing side of it was copied.
+    fn ends_at(&self, node: NodeIdOrCoordinate<'_>, at: u32) -> bool {
+        let between = node.span(self.sources).and_then(|span| self.source.get(span.end as usize..at as usize));
+        between.is_some_and(|bytes| bytes.iter().all(|&byte| is_blank(byte)))
     }
 
     /// How an `ERROR` that ends the bytes before `at` ends its line: none
@@ -445,36 +648,9 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     fn sides_end(&self, at: NodeIdOrCoordinate<'_>) -> Option<LineHold> {
         let frames = self.w.frames(at).ok()?.into_vec();
         let mut written = Vec::new();
-        let mut w = self.aside(&mut written);
+        let mut w = self.w.aside(self.sources, &mut written);
         frames.iter().rev().try_for_each(|frame| frame.frame_trailing(&mut w)).ok()?;
         w.line_end_held
-    }
-
-    /// A writer into `out`, under this one's options, that tells how what is
-    /// written comes out and leaves this one as it is.
-    fn aside<'o>(&self, out: &'o mut Vec<u8>) -> SpacingWriter<'o, Vec<u8>>
-    where
-        'a: 'o,
-    {
-        let mut w = SpacingWriter::new(out, self.w.word).with_sources(self.sources).with_indent(self.w.indent);
-        if let Some(table) = self.w.table {
-            w = w.with_table(table);
-        }
-        if let Some(options) = self.w.options {
-            w = w.with_options(options);
-        }
-        w
-    }
-
-    /// Whether `body`, the template of a node laid out anew, breaks a line
-    /// between two tokens of the node, with a blank before it on its line.
-    fn breaks_lines(&self, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> Result<bool, RenderError> {
-        let mut written = Vec::new();
-        let mut w = self.aside(&mut written);
-        w.last = Some(' ');
-        w.indent();
-        body(&mut w)?;
-        Ok(w.line_depth > 0)
     }
 
     /// The template goes on to fill `span` with `part` of a value, on whose
@@ -482,6 +658,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     fn fill(&mut self, span: Span, line: u32, part: ReplacedPart) {
         self.phase = Phase::Fill { span, line, part, reached: false, breaks: false };
         self.wrote = false;
+        self.gap.take_if(|(side, _)| *side == Side::Before);
     }
 
     /// What was written for a value of no frames fills its ranges up to `end`
@@ -503,11 +680,13 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         if part == ReplacedPart::Leading && !self.wrote {
             self.close_up(&mut run, span.end);
         }
-        run.fill(part, span.end);
-        let ends = run.at >= run.end;
+        let before = self.added.take() == Some(Added::First);
+        run.fill(if before { ReplacedPart::Leading } else { part }, span.end);
+        let ends = run.at >= run.end && !self.goes_on;
         self.run = Some(run);
         self.breaks_after = (breaks && !ends).then_some(line);
         self.phase = Phase::Copy;
+        self.hold_after();
         if ends {
             self.w.end_leaf();
             self.end();
@@ -545,7 +724,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// Whether the slice ends where the node whose template is writing does,
     /// with its last bytes not written yet.
     fn ends(&self) -> bool {
-        self.drops() && self.value.is_none() && self.trailing == 0 && self.node.span.end == self.span.end
+        self.drops() && self.value.is_none() && self.trailing == 0 && !self.goes_on && self.node.span.end == self.span.end
     }
 
     /// The template of the node is at its end: where a token passed last, the
@@ -593,6 +772,9 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     fn join(&mut self, base: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let BaseSlice { at, span, rows, .. } = base;
         let at = NodeIdOrOwnedCoordinate::from(at);
+        if self.gap.as_ref().is_some_and(|&(side, _)| side == Side::Before) && !self.continues_at(span) {
+            self.gap = None;
+        }
         let node = std::mem::replace(&mut self.node, Node { at, span, next: 0 });
         let value = self.value.take();
         let trailing = usize::from(value.as_ref().is_some_and(|value| value.parts.trailing.is_some()));
@@ -620,6 +802,170 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         Ok(())
     }
 
+    /// The template comes to item `item` of `slot`: the first that is kept, up
+    /// to which the bytes of the items that stood before it are left out, or
+    /// one put before that. Of a value whose leading side a token of the node
+    /// divides, the stretches before that token are left out too.
+    fn enter_item(&mut self, rows: &ReplacedRows, slot: &str, item: ItemIndex) {
+        while let Some(gone) = self.node.take(rows, slot, item, ReplacedPart::Kept) {
+            self.keep_from(gone);
+        }
+        if let Some(at) = self.node.take(rows, slot, item, ReplacedPart::Added) {
+            self.add(at, Added::First);
+        }
+    }
+
+    /// The template has written the item before item `next` of `slot`, and
+    /// goes on with what stands between them: that belongs to `next` where it
+    /// is kept, and to the items added there otherwise, save a blank line,
+    /// which belongs to the item before it (`Parted`): `came` tells where
+    /// that one comes from.
+    fn leave_item(&mut self, rows: &ReplacedRows, slot: &str, next: ItemIndex, came: Came) {
+        if self.added == Some(Added::First) {
+            return;
+        }
+        let parted = |after: u32| (came != Came::New).then_some(Parted { after: (came == Came::Stood).then_some(after) });
+        if let Some(gone) = self.node.take(rows, slot, next, ReplacedPart::Kept) {
+            self.keep_from(gone);
+            self.parted = parted(gone.start);
+        } else if let Some(after) = self.node.take(rows, slot, next, ReplacedPart::Added) {
+            self.add(after, if came == Came::New { Added::With } else { Added::After });
+            self.parted = parted(after.end);
+        } else if came == Came::Moved {
+            self.parted = parted(0);
+        }
+    }
+
+    /// The template goes on to write items that are none of the slice, which
+    /// `at` places (`ReplacedPart::Added`).
+    fn add(&mut self, at: Span, added: Added) {
+        self.leave_unfilled_start();
+        self.fill(Span { start: at.end, end: at.end }, at.start, ReplacedPart::Added);
+        self.added = Some(added);
+    }
+
+    /// The slice is copied from the end of `gone` on. What stood there is left
+    /// out: the items added fill it, or nothing does.
+    fn keep_from(&mut self, gone: Span) {
+        self.leave_unfilled_start();
+        match &mut self.phase {
+            Phase::Fill { span, .. } if self.added.is_some() => {
+                span.end = gone.end;
+                let before = self.added == Some(Added::First);
+                self.filled();
+                if before {
+                    self.gap = Some((Side::Before, Vec::new()));
+                }
+            }
+            _ => self.leave_out(gone),
+        }
+    }
+
+    /// The slice is copied up to `gone`, whose bytes nothing fills.
+    fn leave_out(&mut self, gone: Span) {
+        self.fill(gone, gone.start, ReplacedPart::Trailing);
+        self.filled();
+    }
+
+    /// A token passes: the gap before it is placed, and one after it is to be
+    /// held where added items follow the one it is in.
+    fn pass_gap(&mut self) {
+        match &mut self.gap {
+            Some((Side::Before, _)) => self.place_gap(),
+            Some((Side::After, held)) => held.clear(),
+            None => {}
+        }
+        self.hold_after();
+    }
+
+    /// Holds what the template places from here on, where added items follow
+    /// the one it stands in.
+    fn hold_after(&mut self) {
+        if self.goes_on && self.gap.is_none() {
+            self.gap = Some((Side::After, Vec::new()));
+        }
+    }
+
+    /// Has the writer place what the template placed beside the item next to
+    /// which others are added. A comment before the item that comes next
+    /// stands between it and them, and takes its own.
+    fn place_gap(&mut self) {
+        let Some((_, gap)) = self.gap.take() else { return };
+        let starts_later = |gap: &Gap| matches!(gap, Gap::Boundary(coord, Side::Before) if coord.at().span(self.sources).is_some_and(|span| !self.continues_at(span)));
+        if gap.iter().any(starts_later) {
+            return;
+        }
+        for gap in gap {
+            match gap {
+                Gap::Seam(seam) => self.w.seam_arm(seam),
+                Gap::Unsited(kind, side, stamped) => self.w.unsited_edge(kind, side, stamped),
+                Gap::Kinds(kinds) => self.w.seam(kinds),
+                Gap::Boundary(coord, side) => self.w.boundary(coord.at(), side),
+            }
+        }
+    }
+
+    /// Whether the bytes that are copied next start where `span` does.
+    fn continues_at(&self, span: Span) -> bool {
+        self.run.as_ref().is_some_and(|run| run.at == run.edge(span.start))
+    }
+
+    /// Holds `gap`, when one beside the item being passed is asked for.
+    fn hold_gap(&mut self, gap: impl FnOnce() -> Gap) {
+        if let Some((_, held)) = &mut self.gap {
+            held.push(gap());
+        }
+    }
+
+    /// Takes on what `seam`, placed while the template is dropped, does to
+    /// its levels, and holds it where it is a gap.
+    fn pass_seam(&mut self, seam: SeamArm) {
+        if self.w.moves_depth(seam.arm) {
+            self.depth_mark(seam.arm);
+        } else {
+            self.hold_gap(|| Gap::Seam(seam));
+        }
+    }
+
+    /// `leave_start` for a range that is filled first and doesn't start where
+    /// the slice does.
+    fn leave_unfilled_start(&mut self) {
+        if matches!(self.phase, Phase::Start { through: false }) {
+            self.leave_start();
+        }
+    }
+
+    /// Writes the value of a slot, `body`, whose ranges are `parts`.
+    fn splice_value(&mut self, parts: Parts, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        let replaced = parts != Parts::default();
+        if replaced {
+            self.leave_unfilled_start();
+        }
+        if let Some(all) = parts.all {
+            self.fill(all, all.start, ReplacedPart::All);
+            body(self)?;
+            self.filled();
+            return Ok(());
+        }
+        self.value = Some(Value::of(parts));
+        if let Some(leading) = parts.leading {
+            self.fill(leading, leading.end, ReplacedPart::Leading);
+            self.reach();
+        }
+        body(self)?;
+        self.filled();
+        if let Some(value) = self.value.take() {
+            if !value.framed {
+                self.skip([parts.node, parts.trailing].into_iter().flatten().map(|span| span.end).max());
+            }
+            value.after.into_iter().for_each(|gone| self.leave_out(gone));
+        }
+        if replaced {
+            self.leave_start();
+        }
+        Ok(())
+    }
+
     /// The levels a whitespace kind's arm opens or closes, taken on while
     /// what the template writes is dropped.
     fn depth_mark(&mut self, arm: KindId) {
@@ -631,17 +977,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
     }
 
-    /// `depth_mark` for the arm the options give `site`.
-    fn depth_at(&mut self, site: SiteId) {
+    /// `pass_seam` for the arm the options give `site`.
+    fn pass_site(&mut self, site: SiteId) {
         if let Some(options) = self.w.options {
-            self.depth_mark(options.site_arm(site).arm);
-        }
-    }
-
-    /// `depth_mark` for the seam one side of a kind's edge writes.
-    fn depth_at_edge(&mut self, kind: KindId, side: Side, stamped: Option<EdgeArm>) {
-        if let Some(seam) = self.w.edge_seam(kind, side, stamped) {
-            self.depth_mark(seam.arm);
+            self.pass_seam(options.site_arm(site));
         }
     }
 
@@ -663,64 +1002,127 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     }
 }
 
+impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
+    /// A writer into `out`, under this one's options, that tells how what is
+    /// written comes out and leaves this one as it is.
+    fn aside<'o>(&self, sources: &'a dyn SourceTable, out: &'o mut Vec<u8>) -> SpacingWriter<'o, Vec<u8>>
+    where
+        'a: 'o,
+    {
+        let mut w = SpacingWriter::new(out, self.word).with_sources(sources).with_indent(self.indent);
+        if let Some(table) = self.table {
+            w = w.with_table(table);
+        }
+        if let Some(options) = self.options {
+            w = w.with_options(options);
+        }
+        w
+    }
+
+    /// Whether `body`, the template of a node laid out anew, breaks a line
+    /// between two tokens of the node, with a blank before it on its line.
+    fn breaks_lines(&self, sources: &'a dyn SourceTable, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> Result<bool, RenderError> {
+        let mut written = Vec::new();
+        let mut w = self.aside(sources, &mut written);
+        w.last = Some(' ');
+        w.indent();
+        body(&mut w)?;
+        Ok(w.line_depth > 0)
+    }
+
+    /// Whether `body`, the template of the changed node `at` names, over the
+    /// bytes `span` of `source`, sets a list of the node that items are added
+    /// to on lines of their own, at a level it opens or, with `opened`, at the
+    /// one the node starts at. Such a node is laid out anew where it stood on
+    /// one line (`adds_to_line`).
+    pub(super) fn adds_lines(&self, sources: &'a dyn SourceTable, opened: bool, at: (NodeIdOrCoordinate<'_>, &'a [u8], Span), body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> Result<bool, RenderError> {
+        Ok((opened || self.indents_added(sources, at, body)?) && self.breaks_lines(sources, body)?)
+    }
+
+    /// Whether `body` opens a level in the node before a list that items are
+    /// added to.
+    fn indents_added(&self, sources: &'a dyn SourceTable, (at, source, span): (NodeIdOrCoordinate<'_>, &'a [u8], Span), body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> Result<bool, RenderError> {
+        let mut written = Vec::new();
+        let mut w = self.aside(sources, &mut written);
+        let mut splice = Splice { phase: Phase::Copy, unplaced: None, goes_on: true, asked: Some(false), ..Splice::over(&mut w, sources, (at.into(), source, span), false) };
+        body(&mut splice)?;
+        Ok(splice.asked == Some(true))
+    }
+}
+
+/// Whether `rows` add items to a list whose slot `is_of` names.
+fn adds_items(rows: &ReplacedRows, is_of: impl Fn(&str) -> bool) -> bool {
+    rows.slots.iter().any(|row| row.part == ReplacedPart::Added && is_of(&row.slot))
+}
+
+/// Whether `rows` add items to a list of a node that stood on one line, over
+/// the bytes `span` of `source`.
+pub(super) fn adds_to_line(rows: &ReplacedRows, source: &[u8], span: Span) -> bool {
+    adds_items(rows, |_| true) && !source[span.start as usize..span.end as usize].iter().any(|byte| matches!(byte, b'\n' | b'\r'))
+}
+
 /// While what the template writes is dropped, only what decides how the
 /// ranges after it are filled is kept of it: its levels, its join arms and
 /// its leaf edges. The rest goes to the writer.
 impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     fn splice(&mut self, base: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        let mut adds_lines = false;
         if let Phase::Fill { part: ReplacedPart::Node, reached: false, breaks: on_own_line, .. } = self.phase {
             if !base.rows.whole && self.value.as_ref().is_some_and(|value| value.joins) {
-                return self.join(base, body);
-            }
-            if on_own_line && !self.breaks_lines(body)? {
+                adds_lines = adds_to_line(base.rows, self.source, base.span) && self.w.adds_lines(self.sources, self.levels.armed(), (base.at, self.source, base.span), body)?;
+                if !adds_lines {
+                    return self.join(base, body);
+                }
+                self.break_from_line();
+            } else if on_own_line && !self.w.breaks_lines(self.sources, body)? {
                 self.stay_on_line();
             }
             self.start_through(base.at);
         }
         match self.live() {
+            Some(w) if adds_lines => body(w),
             Some(w) => w.splice(base, body),
             None => body(self),
         }
     }
 
     fn splice_slot(&mut self, base: BaseSlice<'_>, slot: &str, item: ItemIndex, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        if self.value.is_some() || !(self.drops() || (self.is_past() && self.run.is_some())) {
-            return body(self);
-        }
-        let parts = self.node.parts(base.rows, slot, item);
-        let replaced = parts != Parts::default();
-        if replaced && matches!(self.phase, Phase::Start { through: false }) {
-            self.leave_start();
-        }
-        if let Some(all) = parts.all {
-            self.fill(all, all.start, ReplacedPart::All);
-            body(self)?;
-            self.filled();
+        if let Some(asked) = &mut self.asked {
+            *asked |= self.levels.depth() > 0 && adds_items(base.rows, |of| of == slot);
             return Ok(());
         }
-        self.value = Some(Value::of(parts));
-        if let Some(leading) = parts.leading {
-            self.fill(leading, leading.end, ReplacedPart::Leading);
-            self.reach();
+        if self.value.is_some() || !(self.drops() || self.added.is_some() || (self.is_past() && self.run.is_some())) {
+            return body(self);
         }
-        body(self)?;
-        self.filled();
-        if self.value.take().is_some_and(|value| !value.framed) {
-            self.skip([parts.node, parts.trailing].into_iter().flatten().map(|span| span.end).max());
-        }
-        if replaced {
-            self.leave_start();
-        }
+        let next = ItemIndex(item.0 + 1);
+        self.parted = None;
+        self.enter_item(base.rows, slot, item);
+        let came = if let Some(added) = self.added {
+            body(self)?;
+            if added == Added::With { Came::New } else { Came::Moved }
+        } else {
+            let parts = self.node.parts(base.rows, slot, item);
+            let goes_on = self.goes_on;
+            self.goes_on |= self.node.is_next(base.rows, slot, next, ReplacedPart::Added);
+            self.splice_value(parts, body)?;
+            self.goes_on = goes_on;
+            parts.came()
+        };
+        self.leave_item(base.rows, slot, next, came);
         Ok(())
     }
-
     fn splice_sides(&mut self, base: BaseSlice<'_>) {
         let Some(value) = self.value.as_mut().filter(|value| value.frames == 0 && !value.in_side && value.parts == Parts::default()) else { return };
         value.joins = true;
         value.whole = base.rows.whole;
-        value.parts = Parts { all: None, node: Some(base.span), leading: base.rows.leading, trailing: base.rows.trailing };
+        value.parts = Parts { node: Some(base.span), leading: base.rows.leading, trailing: base.rows.trailing, ..Parts::default() };
+        let (before, after) = base.rows.beside.split_at(base.rows.beside.partition_point(|gone| gone.end <= base.span.start));
+        value.after = after.to_vec();
         if !self.is_first(base.span) {
             self.leave_start();
+        }
+        for &gone in before {
+            self.leave_out(gone);
         }
         if let Some(leading) = base.rows.leading {
             self.fill(leading, leading.end, ReplacedPart::Leading);
@@ -878,28 +1280,28 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     fn site_with(&mut self, kind: KindId, strength: SeamStrength) {
         match self.live() {
             Some(w) => w.site_with(kind, strength),
-            None => self.depth_mark(kind),
+            None => self.pass_seam(SeamArm { arm: kind, strength }),
         }
     }
 
     fn site_at(&mut self, site: SiteId) {
         match self.live() {
             Some(w) => w.site_at(site),
-            None => self.depth_at(site),
+            None => self.pass_site(site),
         }
     }
 
     fn separator_at(&mut self, site: SiteId) {
         match self.live() {
             Some(w) => w.separator_at(site),
-            None => self.depth_at(site),
+            None => self.pass_site(site),
         }
     }
 
     fn flank_at(&mut self, site: SiteId) {
         match self.live() {
             Some(w) => w.flank_at(site),
-            None => self.depth_at(site),
+            None => self.pass_site(site),
         }
     }
 
@@ -935,8 +1337,9 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     }
 
     fn unsited_edge(&mut self, kind: KindId, side: Side, stamped: Option<EdgeArm>) {
-        if let Some(w) = self.live() {
-            w.unsited_edge(kind, side, stamped);
+        match self.live() {
+            Some(w) => w.unsited_edge(kind, side, stamped),
+            None => self.hold_gap(|| Gap::Unsited(kind, side, stamped)),
         }
     }
 
@@ -948,6 +1351,8 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
             self.w.merge_seam(kinds);
         } else if let Some(w) = self.live() {
             w.seam(kinds);
+        } else {
+            self.hold_gap(|| Gap::Kinds(kinds));
         }
     }
 
@@ -1005,8 +1410,9 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     }
 
     fn boundary(&mut self, coord: NodeIdOrCoordinate<'_>, side: Side) {
-        if let Some(w) = self.live() {
-            w.boundary(coord, side);
+        match self.live() {
+            Some(w) => w.boundary(coord, side),
+            None => self.hold_gap(|| Gap::Boundary(coord.into(), side)),
         }
     }
 
@@ -1047,13 +1453,68 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         self.live()?.take_seam()
     }
 
+    /// While the template is dropped, the blank line is one that what filled
+    /// the range before ends with.
     fn take_blank_seam(&mut self) -> Option<HeldSeam> {
-        self.live()?.take_blank_seam()
+        self.parted = None;
+        if let Some(w) = self.live() {
+            return w.take_blank_seam();
+        }
+        if self.follows_fill() { self.w.take_blank_seam() } else { None }
+    }
+
+    /// Where the item before a gap of the slice is another than stood there,
+    /// or brings a blank line of its own, the blank lines in the gap go. One
+    /// that came there has the blank line its kind's edge asks for too.
+    fn blank_after_item(&mut self, separator: &str, opens: bool) -> Option<HeldSeam> {
+        self.blank = None;
+        let parted = self.parted.take();
+        let own = parted.and_then(|parted| self.blank_after(parted.after?, separator));
+        if let Some(w) = self.live() {
+            if let Some(own) = own {
+                w.trivia_seam(own);
+            }
+            return w.blank_after_item(separator, opens);
+        }
+        if !self.follows_fill() {
+            return None;
+        }
+        if let Some(own) = own {
+            self.w.trivia_seam(own);
+        } else if parted.is_some_and(|parted| parted.after.is_none()) {
+            self.w.own_blank();
+        }
+        let blank = self.w.blank_after_item(separator, opens);
+        if parted.is_some() || blank.is_some() {
+            if let Some(run) = &mut self.run {
+                run.at = gap_at(&self.source[..run.end], run.at).1.unwrap_or(run.at);
+            }
+            let passes = !opens && !separator.is_empty();
+            self.blank = blank.is_some().then_some(Blank::Here).or(passes.then_some(Blank::Gone));
+        }
+        blank
     }
 
     fn restore_seam(&mut self, seam: HeldSeam) {
-        if let Some(w) = self.live() {
-            w.restore_seam(seam);
+        match self.blank.take() {
+            Some(Blank::After(at)) => {
+                let line = gap_at(&self.source[..self.span.end as usize], at as usize).0;
+                self.fill(Span { start: at, end: at }, crate::types::narrow(line), ReplacedPart::Trailing);
+                self.reach();
+                self.w.restore_seam(seam);
+                self.filled();
+            }
+            Some(Blank::Here) => {
+                let run = self.run();
+                self.indent_fill(&run, crate::types::narrow(gap_at(&self.source[..run.end], run.at).0), 0);
+                self.run = Some(run);
+                self.w.restore_seam(seam);
+            }
+            Some(Blank::Gone) | None => {
+                if let Some(w) = self.live() {
+                    w.restore_seam(seam);
+                }
+            }
         }
     }
 
@@ -1098,7 +1559,11 @@ impl<'a, O: Output + ?Sized> Splice<'_, 'a, O> {
             Phase::Start { .. } if side == Side::Before && self.value.is_none() => write(self.w),
             _ => match self.live() {
                 Some(w) => write(w),
-                None => self.depth_at_edge(kind, side, stamped),
+                None => {
+                    if let Some(seam) = self.w.edge_seam(kind, side, stamped) {
+                        self.pass_seam(seam);
+                    }
+                }
             },
         }
     }

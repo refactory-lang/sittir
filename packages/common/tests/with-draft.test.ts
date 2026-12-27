@@ -720,7 +720,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 	it('keeps the separator and the trailing choice of a list whose items change', () => {
 		const members = readIn(ts, 'type A = { a: string; b: number; }', (alias) => alias.value());
-		expect(String(ts.render(edit(members, (draft) => draft.members.reverse())))).toBe('{\n  b: number;\n  a: string;\n}');
+		expect(String(ts.render(edit(members, (draft) => draft.members.reverse())))).toBe('{ b: number; a: string; }');
 		const variants = read('enum E { A, B, }');
 		const reversed = text(edit(variants, (draft) => draft.body.reverse()));
 		expect(reversed.replace(/\s+/g, ' ')).toBe('enum E { B, A, }');

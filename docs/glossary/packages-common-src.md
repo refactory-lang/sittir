@@ -1045,6 +1045,14 @@ Unit-side records joined into one per slot and item, a later record's sides over
 
 Whether a slot's item is a unit, stored as its kind id, or a flag that is set (`true`). Both are tokens with no node of their own, so their holder keeps the comments beside them.
 
+### `packages/common/src/node-data.ts::HeldItems`
+
+A list as it was before an edit, for `itemRuns`: how many items it has, what stood at each (`at`), whether an item given is the one at a place (`isAt`), and how the two are named (`ItemNames`). Arena storage reads its cells, object storage its data.
+
+### `packages/common/src/node-data.ts::itemRuns`
+
+Where the items of an edited list came from, as runs in its order. A `ListChange` brings the runs it kept, and `known` says it for the items of any other draft. For a list given to a setter, the items at both ends are compared first, one with one, so putting one item into a long list names no item twice. What is left in the middle on both sides is told by name, as the comments beside units are (`originsOf`), changed items too.
+
 ### `packages/common/src/node-data.ts::KnownOrigins`
 
 For each item given for a slot, the place it had there before the edit, as far as the caller knows it: its index; `null` for an item that stood somewhere else, whose sides the caller brings itself; `undefined` for one that is still to be found. A draft gives them, since each of its items remembers where it was read, so two equal units that swap places each keep their own comment, and no copy it makes has to be known again.
@@ -1410,7 +1418,7 @@ A read's identity as JavaScript carries it: `[at, allocation]`, the address of t
 
 ### `packages/common/src/read.ts::NodeLayoutWire`
 
-What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts, a list's own trailing choice (`trailing`, whether the delimiters its read stamps on it hold a separator after its last item; absent for a node that is no list with an optional flank), the text of a directive whose slots don't spell all of it (`text`), the bytes its template writes where they are more than its own (`written`), the bytes of the node with its sides where an `ERROR` ends one of them (`withSides`) and, for a file's root, its flanks (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for them costs less than one each. An arena tree has no such call: its sides and its lists' choices are words JavaScript reads itself.
+What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts, a list's own trailing choice (`trailing`, whether the delimiters its read stamps on it hold a separator after its last item; absent for a node that is no list with an optional flank), the text of a directive whose slots don't spell all of it (`text`), the bytes its template writes where they are more than its own (`written`), the bytes of the node with its sides where an `ERROR` ends one of them (`withSides`), the stretches of a side that a token of its holder divides (`stretches`) and, for a file's root, its flanks (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for them costs less than one each. An arena tree has no such call: its sides and its lists' choices are words JavaScript reads itself.
 
 ### `packages/common/src/read.ts::TreeHandle::copied`
 
@@ -3365,9 +3373,9 @@ The slot that holds the items of a kind read as an array.
 
 The wrapper of such a kind's items that its view doesn't show, with what makes one worth showing.
 
-### `packages/common/src/draft-kinds.ts::DraftFunctions::loneTrails`
+### `packages/common/src/draft-kinds.ts::DraftFunctions::loneDelimiter`
 
-Whether one item alone always spells its trailing separator, so that the list can't be without a delimiter.
+For a list whose one item alone always spells a separator, as the comma of `(x,)` or the bar of `| X`, the slot of its items and the side the separator stands on. Such a list can't be without a delimiter when it has one item. `undefined` for any other kind.
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::shownNames`
 
@@ -3544,7 +3552,11 @@ Whether a piece of a `ListChange`, or a part `DraftList::parts` yields, is a `Ke
 
 ### `packages/common/src/draft-list.ts::ListChange`
 
-What an `$update` writes for a list slot it changed: the list's final length and its pieces in order, the runs of original items it keeps and the values put in between them, made as each goes into the list. An item the callback read and left as it was counts as kept, so a point edit in a list of 6,400 items is two runs and one value. Storage writes it without making the items it keeps: arena storage copies their cells (`Arena::placeRuns`), object storage slices them from the list it held (`assembled`). Where a storage has to hand each item on, `items` makes every one, a kept one as the draft makes an item it never read.
+What an `$update` writes for a list slot it changed: the list's final length and its pieces in order, the runs of original items it keeps and the values put in between them, made as each goes into the list. An item the callback read and left as it was counts as kept, so a point edit in a list of 6,400 items is two runs and one value. Storage writes it without making the items it keeps: arena storage copies their cells (`Arena::placeRuns`), object storage slices them from the list it held (`assembled`). Where a storage has to hand each item on, `items` makes every one, a kept one as the draft makes an item it never read. `runs` says which items came from where, changed ones too (`ItemRun`).
+
+### `packages/common/src/draft-list.ts::ListChange::valuesAt`
+
+The values put in at `items`, places of the final list in rising order; `undefined` at one that a kept item has.
 
 ### `packages/common/src/draft-list.ts::ListChange::values`
 
@@ -3888,7 +3900,7 @@ The changed records the last `copy` copied, each one's address and then its copy
 
 ### `packages/common/src/object-storage.ts::SlotChange`
 
-A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored. A draft gives `ends` with it: the places at the two ends of what the slot will hold, an original by its number and anything else as the node it was before the draft changed it, which the value no longer tells (`flanksLeft`). Only a write to a file's root calls it.
+A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored. A draft gives `ends` with it: the places at the two ends of what the slot will hold, an original by its number and anything else as the node it was before the draft changed it, which the value no longer tells (`flanksLeft`). Only a write to a file's root calls it. A draft also gives `known`, where each item of a list stood before (`KnownOrigins`), for the lines the list keeps (`itemRuns`).
 
 ### `packages/common/src/object-storage.ts::NodeData`
 
@@ -4090,11 +4102,13 @@ What a changed node keeps of the source, for both storages. A changed node has a
 
 A range belongs to the node whose value was replaced. A changed node that stands where it stood has none in its holder: its own base slice is a part of its holder's, and printing goes on inside it. So an edit writes one range however deep it lies, and a node that is moved takes its ranges along without a word being changed.
 
-Some changes no range can show: another number of items or another order, a flag, an entry inside a node, a comment beside a unit, a value that came from another place of the same slice. They have that one node laid out anew by its template (`BaseRows.layAnew`), while its holder still copies the bytes around it.
+A list whose items change in number or in place keeps its bytes too: its ranges also say where items were put in and what was left out (`BaseRows.noteItems`).
+
+Some changes no range can show: a list that was empty or becomes empty, a flag, an entry inside a node, a comment beside a unit, a value outside a list that came from another place of the same slice, another value in the place of one whose trailing comments a token of the node divides, a list that loses its first item with leading comments that one divides. They have that one node laid out anew by its template (`BaseRows.layAnew`), while its holder still copies the bytes around it.
 
 ### `packages/common/src/base-slice.ts::REPLACED_PARTS`
 
-What fills a replaced range, by the code native code reads it by (`layout::ReplacedPart`): all of a value with its comments, its leading comments, the value alone, its trailing comments, or all of a value of another kind than the one that stood there. The last is told apart since in some kinds the kind of a value decides whether a token beside it is written (`slotsPickingTokens`).
+What fills a replaced range, by the code native code reads it by (`layout::ReplacedPart`): all of a value with its comments, its leading comments, the value alone, its trailing comments, or all of a value of another kind than the one that stood there. The last is told apart since in some kinds the kind of a value decides whether a token beside it is written (`slotsPickingTokens`). `moved` is an item of a list that stood at another place of the same slice: a blank line after the place it now takes belonged to the item that left it, so the writer doesn't copy that. Two more stand for no value: `added`, at the first item put in at one place of a list, over the item before it, or an empty range where the list starts, and `kept`, at the item from which the slice goes on or at the list's length, over what is left out before it. Of the node itself, and of a value's leading side, `kept` is a stretch of the side that a token of the holder divides from the one next to the node.
 
 ### `packages/common/src/base-slice.ts::STANDING_PARTS`
 
@@ -4122,7 +4136,7 @@ The smallest span that holds both, or the second where there is no first.
 
 ### `packages/common/src/base-slice.ts::FormerValue`
 
-The value that stood in a slot before an edit, as each storage tells it to `BaseRows.noteValue`. `over` is the range of the base slice it stands for, with the comments inside it at its edges, and `undefined` where it has a text of its own. `own` is its node's range alone, where that is known to be narrower. `stood` finds the place of a value whose text is its own, for a comment and what lies in one. `sides` gives where its comments stand, or the ranges that replaced them, and `undefined` where nothing tells. The last three are functions, since most edits never ask them.
+The value that stood in a slot before an edit, as each storage tells it to `BaseRows.noteValue`. `over` is the range of the base slice it stands for, with the comments inside it at its edges, and `undefined` where it has a text of its own. `own` is its node's range alone, where that is known to be narrower. `stood` finds the place of a value whose text is its own, for a comment and what lies in one. `sides` gives where its comments stand, or the ranges that replaced them, and `undefined` where nothing tells. The last three are functions, since most edits never ask them. A trailing side in several stretches (`BaseRows.stand`) makes the place of the value one no range can tell.
 
 ### `packages/common/src/base-slice.ts::PresentValue`
 
@@ -4140,11 +4154,13 @@ One range as it is handed to a render. `word` is the slot's place in its record 
 
 The ranges of one changed node's base slice. They are held by the site and part they belong to, so replacing a value a second time replaces its range and adds none.
 
+The item of a site is the one the value had in the list the base slice holds. So items that are put in, taken out or moved change no range of the ones beside them. Every method takes an item as it is in the list now and finds its place there by the runs of items that are kept (`noteItems`). A range of an item that was taken out stays unseen, so an item put back finds its own.
+
 An open edit doesn't write to the ranges of the node it changes. It gets a layer over them (`staged`), and the layer goes into them once the edit is in (`settled`), so an edit that fails leaves them as they were. A copy of a node gets ranges of its own (`copy`).
 
 ### `packages/common/src/base-slice.ts::BaseRows::replaced`
 
-The ranges a render writes, in no order. A value that had comments and was replaced with them gives three, one for each side and one for itself. That tells the writer which of the two gaps beside a comment that is gone is the one to keep.
+The ranges a render writes, in no order. A value that had comments and was replaced with them gives three, one for each side and one for itself. That tells the writer which of the two gaps beside a comment that is gone is the one to keep. Leading comments that a token of the node divides give one more for each stretch before that token. A list whose items changed in number gives at most two for each place where they did (`added` and `kept` of `REPLACED_PARTS`).
 
 ### `packages/common/src/base-slice.ts::BaseRows::staged`
 
@@ -4160,9 +4176,17 @@ Whether the node is laid out anew by its template, so no byte of its base slice 
 
 ### `packages/common/src/base-slice.ts::BaseRows::noteValue`
 
-Notes that the value at a word and item went from one to another. The answer is false where a range can't tell what happened, and the caller then lays the node out anew: the new value comes from another place of the same slice, or the old one's place isn't known.
+Notes that the value at a word and item went from one to another. The answer is false where a range can't tell what happened, and the caller then lays the node out anew: the old one's place isn't known, a token of the node divides the comments after it, or, outside a list, the new value comes from another place of the same slice. An item of a list may come from any (`inList`): the place is filled with it, and its part says so (`REPLACED_PARTS.moved`).
 
-A value of the same kind over the same range needs no range, changed or not: it is a changed node at its own place, or the one that stood there put back. In a place replaced before, the range stays, and only its part changes when the kind does.
+A value of the same kind over the same range needs no range, changed or not: it is a changed node at its own place, or the one that stood there put back. In a place replaced before, the range stays, and only its part changes, with the kind of the value and with where it comes from.
+
+### `packages/common/src/base-slice.ts::BaseRows::noteItems`
+
+Notes that the list at a word went from `before` items to `after`, of which `runs` stand where one of the list before stood (`standingRuns`). What an item among them became is noted by itself (`noteValue`), under the item it was. Only the places of the list's two ends and of the items beside a changed place are asked for, so a long list costs what changed of it. The answer is false for a list that keeps no item, was empty, or has an end whose place isn't known or starts with comments that a token of the node divides. A list that is again as it stood has no range.
+
+### `packages/common/src/base-slice.ts::BaseRows::stand`
+
+Notes where one part beside a value stands, or the value itself. Called again for the same side it adds another stretch of it: a token of the node that holds the value stands between two, as each `;` does among the comments of `i++` in `for (/* a */; /* b */; /* c */ i++)`. Native code tells the stretches, in the order they stand in (`NodeLayoutWire.stretches`, `arenaStanding`). A range over all of such a side would take the token with it.
 
 ### `packages/common/src/base-slice.ts::BaseRows::standingNode`
 
@@ -4178,7 +4202,15 @@ Takes the sides named out of the range of a replaced value, so the source keeps 
 
 ### `packages/common/src/base-slice.ts::BaseRows::replaceSide`
 
-Notes that the comments on one side of a value, or of the node itself, are others: the range reaches from the node to the end of what stood there, and is empty where nothing did.
+Notes that the comments on one side of a value are others: the range reaches from the value to the end of what stood there, and is empty where nothing did. The answer is false where a token of the node divides those after the value, and the caller then lays the node out anew. Of divided ones before it the new entries fill the stretch next to the value, as `replaceOwnSide` says.
+
+### `packages/common/src/base-slice.ts::BaseRows::replaceOwnSide`
+
+`replaceSide` for a side of the node itself, which its holder isn't told of. Of a side in several stretches the new entries fill the one next to the node, and each other one is left out by a row of its own (`replaced`), so the tokens between them stay.
+
+### `packages/common/src/base-slice.ts::BaseRows::replaceAll`
+
+Notes that a value and all its comments are others, as `noteValue` does, for one whose last comment was just taken away. The answer is false as `replaceSide`'s is.
 
 ### `packages/common/src/base-slice.ts::BaseRows::layAnew`
 
@@ -4187,6 +4219,23 @@ Drops the ranges of all values and notes one over the whole node. The ranges of 
 ### `packages/common/src/base-slice.ts::withoutEnds`
 
 The base slice of a root less the end of its file whose blank space an edit gave up (`lostFlanks`): it then starts at the first comment or byte of what stands first, or ends at the last of what stands last.
+
+### `packages/common/src/list-runs.ts::ItemRun`
+
+`length` items of an edited list, from `item` on, that stand where those from `from` on stood in the list before. `untouched` says that they are the very items, so nothing about them needs a look.
+
+### `packages/common/src/list-runs.ts::addRun`
+
+Adds a run to those before it, as a part of the last one where it goes on with it in both lists.
+
+### `packages/common/src/list-runs.ts::standingRuns`
+
+Which items of an edited list stand where one of the list before stood, from the runs that tell where its items came from, in the order of the new list. That decides which gaps of the source stay, so both storages ask it here.
+
+- Where the same items only changed places, all of them do: every gap stays, and each place takes the item that comes to it.
+- Otherwise the items that stand are the most that kept their order, counted by items, and the rest were moved, which is taken out here and put in there. Then the items put in between two of them take the places of those that are gone from there, in order, and what is left on either side was added or taken out.
+
+Finding the most that kept their order costs n log n for n runs, and only where some changed their order.
 
 ### `packages/common/src/node-base.ts::NodeBase`
 
@@ -4206,7 +4255,7 @@ A coordinate of `at` over the bytes the node's template writes, which are more t
 
 ### `packages/common/src/node-base.ts::standingRows`
 
-The ranges of a node nobody changed yet: none replaced, and where its two outer sides stand, from the places of their entries. An `ERROR` has its text only, so where one is the outermost entry of a side, native code says where the sides end (`NodeLayoutWire.withSides`).
+The ranges of a node nobody changed yet: none replaced, and where its two outer sides stand, from the places of their entries. An `ERROR` has its text only, so where one is the outermost entry of a side, native code says where the sides end (`NodeLayoutWire.withSides`). It says too where a side stands that a token of the holder divides (`BaseRows.stand`).
 
 ### `packages/common/src/node-base.ts::rowsOf`
 

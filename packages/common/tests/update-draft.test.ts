@@ -54,7 +54,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		['a statement', (root) => root.statements()[1], renamed('z'), FILE.replace('fn h', 'fn z')],
 		['an item of a list', (root) => root.statements()[0].parameters()[1], renamed('z'), FILE.replace('b: B', 'z: B')],
 		['the second of two equal statements', (root) => secondCall(root), (draft, builders) => void (draft.function = builders.identifier('k')), FILE.replace('g(x); }', 'k(x); }')],
-		['a block', (root) => root.statements()[0].body(), (draft) => draft.statements.pop(), FILE.replace('{ g(x); g(x); }', '{\n    g(x);\n}')],
+		['a block', (root) => root.statements()[0].body(), (draft) => draft.statements.pop(), FILE.replace('{ g(x); g(x); }', '{ g(x); }')],
 		['a comment', (root) => commentOver(root.statements()[1]), (draft) => void (draft.content = engine.build.lineComment(' new' as never).content()), FILE.replace('// two', '// new')]
 	];
 

@@ -90,6 +90,34 @@ pub struct NodeLayout<T> {
     /// where it stands (`$_layout.withSides`). A read writes it; it never
     /// crosses back.
     pub with_sides: Option<crate::types::Span>,
+    /// The stretches of a read node's two outer sides, in the order they
+    /// stand in; none for a side in one (`$_layout.stretches`). A read writes
+    /// them; they never cross back.
+    pub stretches: Option<Box<[Vec<crate::types::Span>; 2]>>,
+}
+
+/// Where a side stands: `entries`, the bytes of what it holds from the one next
+/// to its node on, as the stretches that nothing but blank space divides. A
+/// token of the node that holds this one divides two, as the first `;` does
+/// the comments in `for (/* a */; /* b */ i++)`, which both lead `i++`. An
+/// edit that left out a side from its first byte to its last would take such
+/// a token along. Of several stretches the one next to the node reaches to
+/// its edge, byte `edge`, and is empty where a token stands right there.
+pub(crate) fn stretches(text: &[u8], entries: &[crate::types::Span], edge: Option<u32>) -> Vec<crate::types::Span> {
+    use crate::types::Span;
+    let over = |one: Span, other: Span| Span { start: one.start.min(other.start), end: one.end.max(other.end) };
+    let divided = |one: Span, other: Span| {
+        let between = if one.end <= other.start { one.end..other.start } else { other.end..one.start };
+        text.get(between.start as usize..between.end as usize).is_some_and(|bytes| !crate::utf8::chars(bytes).all(char::is_whitespace))
+    };
+    let mut found: Vec<Span> = Vec::new();
+    for &span in edge.map(|edge| Span { start: edge, end: edge }).iter().chain(entries) {
+        match found.last_mut() {
+            Some(last) if !divided(*last, span) => *last = over(*last, span),
+            _ => found.push(span),
+        }
+    }
+    if found.len() > 1 { found } else { entries.iter().copied().reduce(over).into_iter().collect() }
 }
 
 /// The row of one unit child a read took inline, by the slot that holds it
@@ -228,9 +256,14 @@ pub fn slot_entry<'a, T>(layout: &'a mut Option<Box<NodeLayout<T>>>, slot: &str)
 /// outside them is written as it was (`RenderSink::splice`).
 ///
 /// `slots` holds the ranges of its slots' values, by where they start, which
-/// is the order the node's template writes them in too. `leading` and
+/// is the order the node's template writes them in too. A list whose items
+/// changed in number keeps the bytes between two items that both stood there
+/// and still do, one after the other: `ReplacedPart::Added` and
+/// `ReplacedPart::Kept` name where it doesn't. `leading` and
 /// `trailing` are ranges of its own two sides, outside its base slice: they
 /// tell a holder that copies the bytes around the node what to leave out.
+/// `beside` holds the ranges of such a side that a token of the holder divides
+/// from the one next to the node (`stretches`), in the order they stand in.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ReplacedRows {
     /// Whether the node's template lays all of it out anew: an edit changed
@@ -238,6 +271,7 @@ pub struct ReplacedRows {
     pub whole: bool,
     pub leading: Option<crate::types::Span>,
     pub trailing: Option<crate::types::Span>,
+    pub beside: Vec<crate::types::Span>,
     pub slots: Vec<ReplacedRow>,
 }
 
@@ -250,7 +284,8 @@ impl ReplacedRows {
             (Some((slot, item)), part) => self.slots.push(ReplacedRow { slot, item, part, span }),
             (None, ReplacedPart::Leading) => self.leading = Some(span),
             (None, ReplacedPart::Trailing) => self.trailing = Some(span),
-            (None, ReplacedPart::Node | ReplacedPart::All | ReplacedPart::OtherKind) => self.whole = true,
+            (None, ReplacedPart::Kept) => self.beside.push(span),
+            (None, _) => self.whole = true,
         }
     }
 
@@ -258,9 +293,10 @@ impl ReplacedRows {
     /// node, the one its template writes them in. Where that isn't the order
     /// of the ranges the template lays all of the node out anew.
     pub fn in_order(&mut self, order: &[&str]) {
+        self.beside.sort_unstable_by_key(|span| span.start);
         let rank = |row: &ReplacedRow| order.iter().position(|&slot| slot == row.slot);
         self.slots.sort_by_key(|row| (rank(row), row.item, row.part));
-        self.whole |= self.slots.first().is_some_and(|row| rank(row).is_none()) || self.slots.windows(2).any(|pair| pair[1].span.start < pair[0].span.end);
+        self.whole |= self.slots.first().is_some_and(|row| rank(row).is_none()) || self.slots.windows(2).any(|pair| pair[1].left_out().start < pair[0].left_out().end);
     }
 }
 
@@ -275,21 +311,48 @@ pub struct ReplacedRow {
     pub span: crate::types::Span,
 }
 
+impl ReplacedRow {
+    /// The bytes that aren't copied: those of its range, and none for items
+    /// that were added, whose row names the item they follow.
+    #[must_use]
+    pub fn left_out(&self) -> crate::types::Span {
+        let start = if self.part == ReplacedPart::Added { self.span.end } else { self.span.start };
+        crate::types::Span { start, end: self.span.end }
+    }
+}
+
 /// The part of a slot's value that fills a replaced range: all of it with
-/// its sides, the value without them, one of them, or all of a value of
-/// another kind than the one that stood there.
+/// its sides, the value without them, one of them, or a value of another
+/// kind than the one that stood there, with its sides or without. `Added` and
+/// `Kept` say where a list has other items than the slice.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ReplacedPart {
+    /// From this item on, or from the end of the list where its number is
+    /// that of the items, what stands next in the slice is written as it
+    /// stands there. The range is what the items that stood before it leave:
+    /// the items added there fill it, or nothing does. Of the node itself, it
+    /// is what one of its sides leaves farther from the node than a token of
+    /// the holder (`ReplacedRows::beside`), and of one of its values what the
+    /// value's leading side leaves before such a token.
+    Kept,
     All,
     Leading,
     Node,
-    Trailing,
     OtherKind,
+    /// A list's item that stood at another place of the slice: the blank line
+    /// after this place belonged to the item it had there.
+    Moved,
+    Trailing,
+    /// The items from this one up to the next `Kept` are none of the slice.
+    /// They follow the item the range names, from where the item itself starts
+    /// to the end of its trailing side, or, from the list's first on, come
+    /// before the one that starts where the empty range lies.
+    Added,
 }
 
 impl ReplacedPart {
     /// The parts, each at the code JavaScript names it by.
-    pub const CODES: [Self; 5] = [Self::All, Self::Leading, Self::Node, Self::Trailing, Self::OtherKind];
+    pub const CODES: [Self; 8] = [Self::All, Self::Leading, Self::Node, Self::Trailing, Self::OtherKind, Self::Added, Self::Kept, Self::Moved];
 }
 
 /// A changed node's base slice, as its layout keeps it: `at` names the bytes,
@@ -469,6 +532,7 @@ impl<T> Default for NodeLayout<T> {
             base: None,
             written: None,
             with_sides: None,
+            stretches: None,
         }
     }
 }
@@ -750,6 +814,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
                 base,
                 written: None,
                 with_sides: None,
+                stretches: None,
             })
         }
     }
@@ -894,7 +959,7 @@ impl ::napi::bindgen_prelude::ToNapiValue for StoredLayout {
 
 #[cfg(feature = "napi-bindings")]
 impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLayout<T> {
-    /// `{ trivia?, at?, span?, flanks?, trailing?, text?, units?, slots?, written?, withSides? }`, each only when present: what a read writes.
+    /// `{ trivia?, at?, span?, flanks?, trailing?, text?, units?, slots?, written?, withSides?, stretches? }`, each only when present: what a read writes.
     /// The edges and the base slice never cross back.
     unsafe fn to_napi_value(env: ::napi::sys::napi_env, val: Self) -> ::napi::Result<::napi::sys::napi_value> {
         use crate::boundary::{object_with_present, present, present_with};
@@ -911,6 +976,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLay
                 present(env, c"slots", (!val.slots.is_empty()).then_some(val.slots))?,
                 present(env, c"written", val.written)?,
                 present(env, c"withSides", val.with_sides)?,
+                present(env, c"stretches", val.stretches.map(|sides| Vec::from(*sides as [_; 2])))?,
             ])
         }
     }

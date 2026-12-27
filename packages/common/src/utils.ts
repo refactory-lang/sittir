@@ -258,18 +258,18 @@ export function setSlots(source: object, kind: number, changes: readonly SlotCha
 		const left = flanks === undefined ? undefined : flanksLeft(flanks, source, changes);
 		if (left !== flanks) arena.setFlanks(record.at, left);
 		const places = arena.placesOf(kind);
-		for (const { at, value } of changes) setPlace(arena, record, places[at]!, value);
+		for (const { at, value, known } of changes) setPlace(arena, record, places[at]!, value, known);
 		if (listOptions !== undefined) storeListOptions(arena, record, ...listOptions);
 		return shown === undefined ? arena.view(record) : arena.view(record, places[shown.at]![0] as number, shown.value);
 	});
 }
 
-function setPlace(arena: Arena, record: BuiltDraft, place: BuiltPlaceRow, value: unknown): void {
+function setPlace(arena: Arena, record: BuiltDraft, place: BuiltPlaceRow, value: unknown, known?: SlotChange['known']): void {
 	if (place.length === 1) patchCount(record, place[0], value);
 	else if (isFlagPlace(place)) patchFlag(record, place[0], 2 ** place[1], value);
 	else if (place[0] !== 'side') {
 		if (!place[1]) patchCell(arena, record, place[0], value);
-		else patchList(arena, record, place[0], value as readonly unknown[] | ListChange);
+		else patchList(arena, record, place[0], value as readonly unknown[] | ListChange, known);
 	}
 }
 

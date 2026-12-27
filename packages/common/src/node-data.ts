@@ -11,6 +11,8 @@ import { dataOf, HANDLE_FIELDS, hasHolder, isLeafHandle, isRecordPosition, LINK,
 import { hydrateStored, ownerOf } from './engine-scope.ts';
 import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
+import { addRun, type ItemRun } from './list-runs.ts';
+import { ListChange, type KeptRun } from './draft-list.ts';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
 	return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -585,7 +587,7 @@ export function inOwnWrappers(given: readonly unknown[], arena: Arena | undefine
 	while (end < shorter - start && isAt(given[given.length - 1 - end], contents.length - 1 - end)) end++;
 	const between = given.slice(start, given.length - end);
 	if (between.every(isOther) && !hasUnit(contents, start, contents.length - end)) return [...wrappers.slice(0, start), ...between, ...wrappers.slice(contents.length - end)];
-	const origins = originsOf(given, { wrappers, contents }, namesIn(arena));
+	const origins = originsOf(given, { wrappers, contents }, namesIn(arena), false);
 	return given.map((item, at) => (origins[at]?.same === true ? wrappers[origins[at].at] : item));
 }
 
@@ -634,11 +636,55 @@ export function namesIn(arena: Arena | undefined): ItemNames<unknown, unknown> {
 type ItemOrUnit<Item> = Item | number | true;
 
 export function unitPlaces<Given, Held>(given: readonly ItemOrUnit<Given>[], held: readonly ItemOrUnit<Held>[], names: ItemNames<Given, Held>, known?: KnownOrigins): ReadonlyMap<number, number> {
-	const origins = originsOf(given, { wrappers: held, contents: held }, names, known);
+	const origins = originsOf(given, { wrappers: held, contents: held }, names, false, known);
 	return new Map(origins.flatMap((origin, item) => (origin !== undefined && isUnitItem(given[item]) ? [[origin.at, item] as const] : [])));
 }
 
-function originsOf<Given, Held>(given: readonly ItemOrUnit<Given>[], { wrappers, contents }: WrappedItems<ItemOrUnit<Held>>, names: ItemNames<Given, Held>, known: KnownOrigins = []): readonly (ItemOrigin | undefined)[] {
+export interface HeldItems<Held> {
+	readonly length: number;
+	readonly at: (item: number) => ItemOrUnit<Held>;
+	readonly isAt: (item: unknown, at: number) => boolean;
+	readonly names: ItemNames<unknown, Held>;
+}
+
+export function itemRuns<Held>(given: readonly unknown[] | ListChange, held: HeldItems<Held>, known?: () => KnownOrigins): readonly ItemRun[] {
+	const runs = given instanceof ListChange ? [...given.runs] : runsAtEnds(given, held, known?.());
+	const items = leftOut(runs.map(({ item, length }) => ({ start: item, length })), given.length);
+	const places = items.length === 0 ? [] : leftOut(runs.map(({ from, length }) => ({ start: from, length })).sort((one, other) => one.start - other.start), held.length);
+	if (places.length === 0) return runs;
+	const contents = places.map(held.at);
+	const values = given instanceof ListChange ? given.valuesAt(items) : items.map((item) => given[item]);
+	originsOf(values, { wrappers: contents, contents }, held.names, true).forEach((origin, n) => {
+		if (origin !== undefined) runs.push({ from: places[origin.at]!, item: items[n]!, length: 1, untouched: false });
+	});
+	return runs.sort((one, other) => one.item - other.item);
+}
+
+function runsAtEnds<Held>(given: readonly unknown[], held: HeldItems<Held>, known: KnownOrigins = []): ItemRun[] {
+	const isAt = (item: number, at: number): boolean => (known[item] === undefined ? held.isAt(given[item], at) : known[item] === at);
+	const shorter = Math.min(given.length, held.length);
+	let start = 0;
+	while (start < shorter && isAt(start, start)) start++;
+	let end = 0;
+	while (end < shorter - start && isAt(given.length - 1 - end, held.length - 1 - end)) end++;
+	const runs: ItemRun[] = [];
+	addRun(runs, { from: 0, item: 0, length: start, untouched: false });
+	for (let item = start; item < given.length - end; item++) if (typeof known[item] === 'number') addRun(runs, { from: known[item]!, item, length: 1, untouched: false });
+	addRun(runs, { from: held.length - end, item: given.length - end, length: end, untouched: false });
+	return runs;
+}
+
+function leftOut(covered: readonly KeptRun[], length: number): readonly number[] {
+	const left: number[] = [];
+	let next = 0;
+	for (const { start, length: count } of [...covered, { start: length, length: 0 }]) {
+		for (; next < start; next++) left.push(next);
+		next = Math.max(next, start + count);
+	}
+	return left;
+}
+
+function originsOf<Given, Held>(given: readonly ItemOrUnit<Given>[], { wrappers, contents }: WrappedItems<ItemOrUnit<Held>>, names: ItemNames<Given, Held>, alsoChanged: boolean, known: KnownOrigins = []): readonly (ItemOrigin | undefined)[] {
 	const origins: (ItemOrigin | undefined)[] = given.map(() => undefined);
 	const keptAt = new Map<number, number>();
 	known.forEach((at, item) => {
@@ -665,8 +711,9 @@ function originsOf<Given, Held>(given: readonly ItemOrUnit<Given>[], { wrappers,
 		claim(contents, nameOf, wanted, same);
 	};
 	claimBy(names.own, true);
-	if (!hasUnit(given, 0, given.length) || !hasUnit(contents, 0, contents.length)) return origins;
-	claimBy(names.source, false);
+	const placesUnits = hasUnit(given, 0, given.length) && hasUnit(contents, 0, contents.length);
+	if (placesUnits || alsoChanged) claimBy(names.source, false);
+	if (!placesUnits) return origins;
 	const runs = new Map<number, Map<unknown, Queue>>();
 	let run = -1;
 	given.forEach((item, at) => {
@@ -879,7 +926,7 @@ export interface NodeDataLayout {
 	base?: NodeBase;
 }
 
-export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks' | 'trailing' | 'text' | 'base'> & Pick<NodeLayoutWire, 'written' | 'withSides'>;
+export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks' | 'trailing' | 'text' | 'base'> & Pick<NodeLayoutWire, 'written' | 'withSides' | 'stretches'>;
 
 const DECIDED_LAYOUT_KEYS: ReadonlySet<string> = new Set(['at', 'trivia', 'units', 'slots', 'sides', 'changed', 'base']);
 

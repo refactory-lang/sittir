@@ -7,7 +7,7 @@ import { ReplacementTable } from '../src/replacement-table.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 import rust from '../../rust/src/index.ts';
 
-const { all, leading, node, trailing, otherKind } = REPLACED_PARTS;
+const { all, leading, node, trailing, otherKind, added, kept, moved } = REPLACED_PARTS;
 const SLICE = { start: 0, end: 90 };
 const span = (start: number, end: number): ByteSpan => ({ start, end });
 const rowsIn = (rows: BaseRows): string[] => Array.from(rows.replaced(), ({ word, item, part, span: { start, end } }) => `${word}.${item} ${part} ${start}..${end}`).sort();
@@ -81,6 +81,17 @@ describe('the ranges of a base slice', () => {
 		expect(rowsIn(rows)).toEqual([`3.0 ${otherKind} 10..20`]);
 	});
 
+	it('tell an item of a list that comes from another place of the slice, as long as it is the one there', () => {
+		const rows = new BaseRows();
+		const from = (over: ByteSpan | undefined): PresentValue => ({ ...elsewhere, over });
+		expect(rows.noteValue(3, 0, parsed(span(10, 20)), from(span(30, 40)), SLICE, undefined, true)).toBe(true);
+		expect(rowsIn(rows)).toEqual([`3.0 ${moved} 10..20`]);
+		rows.noteValue(3, 0, parsed(span(30, 40)), from(undefined), SLICE, undefined, true);
+		expect(rowsIn(rows)).toEqual([`3.0 ${all} 10..20`]);
+		rows.noteValue(3, 0, { ...parsed(span(10, 20)), over: undefined }, from(span(50, 60)), SLICE, undefined, true);
+		expect(rowsIn(rows)).toEqual([`3.0 ${moved} 10..20`]);
+	});
+
 	it('refuse a value that comes from another place of the slice, and one whose place is not known', () => {
 		const rows = new BaseRows();
 		expect(rows.noteValue(3, 0, parsed(span(10, 20)), { ...elsewhere, over: span(30, 40) }, SLICE)).toBe(false);
@@ -91,16 +102,16 @@ describe('the ranges of a base slice', () => {
 	it('hold a side from the node to the end of what stood there, and an empty range where nothing did', () => {
 		const rows = new BaseRows();
 		rows.stand(0, 0, 'leading', span(0, 6));
-		rows.replaceSide(0, 0, 'leading', span(8, 60));
-		rows.replaceSide(0, 0, 'trailing', span(8, 60));
+		rows.replaceOwnSide('leading', span(8, 60));
+		rows.replaceOwnSide('trailing', span(8, 60));
 		expect(rowsIn(rows)).toEqual([`0.0 ${leading} 0..8`, `0.0 ${trailing} 60..60`]);
-		rows.replaceSide(0, 0, 'leading', span(8, 60));
+		rows.replaceOwnSide('leading', span(8, 60));
 		expect(rowsIn(rows)).toEqual([`0.0 ${leading} 0..8`, `0.0 ${trailing} 60..60`]);
 	});
 
 	it('leave a node laid out anew its own sides and no value', () => {
 		const rows = new BaseRows();
-		rows.replaceSide(0, 0, 'leading', span(8, 60));
+		rows.replaceOwnSide('leading', span(8, 60));
 		rows.noteValue(3, 0, parsed(span(10, 20)), elsewhere, SLICE);
 		expect(rows.whole).toBe(false);
 		rows.layAnew(span(8, 60));
@@ -120,6 +131,147 @@ describe('the ranges of a base slice', () => {
 		expect(withoutEnds(SLICE, [true, false], noted)).toEqual(span(4, 90));
 		expect(withoutEnds(SLICE, [false, true], noted)).toEqual(span(0, 40));
 		expect(withoutEnds(SLICE, [true, true], { span: undefined })).toEqual(SLICE);
+	});
+});
+
+describe('the ranges of a list whose items change in number', () => {
+	const OVER = [span(10, 11), span(14, 15), span(18, 19), span(22, 23)];
+	const formerOf = (item: number): FormerValue => parsed(OVER[item]!);
+	const listed = (rows: BaseRows, before: number, after: number, ...runs: readonly (readonly [from: number, item: number, length: number])[]): boolean =>
+		rows.noteItems(3, before, after, runs.map(([from, item, length]) => ({ from, item, length, untouched: true })), formerOf);
+
+	it('are none while every item stands in its place', () => {
+		const rows = new BaseRows();
+		expect(listed(rows, 4, 4, [0, 0, 4])).toBe(true);
+		expect(rowsIn(rows)).toEqual([]);
+	});
+
+	it('tell the item before those put in, and an empty range where the list starts', () => {
+		const middle = new BaseRows();
+		expect(listed(middle, 4, 6, [0, 0, 2], [2, 4, 2])).toBe(true);
+		expect(rowsIn(middle)).toEqual([`3.2 ${added} 14..15`, `3.4 ${kept} 15..15`]);
+		const first = new BaseRows();
+		listed(first, 4, 5, [0, 1, 4]);
+		expect(rowsIn(first)).toEqual([`3.0 ${added} 10..10`, `3.1 ${kept} 10..10`]);
+		const last = new BaseRows();
+		listed(last, 4, 5, [0, 0, 4]);
+		expect(rowsIn(last)).toEqual([`3.4 ${added} 22..23`, `3.5 ${kept} 23..23`]);
+	});
+
+	it('leave out an item with the gap before it, and the first with the gap after it', () => {
+		const middle = new BaseRows();
+		listed(middle, 4, 3, [0, 0, 1], [2, 1, 2]);
+		expect(rowsIn(middle)).toEqual([`3.1 ${kept} 11..15`]);
+		const first = new BaseRows();
+		listed(first, 4, 3, [1, 0, 3]);
+		expect(rowsIn(first)).toEqual([`3.0 ${kept} 10..14`]);
+		const last = new BaseRows();
+		listed(last, 4, 3, [0, 0, 3]);
+		expect(rowsIn(last)).toEqual([`3.3 ${kept} 19..23`]);
+	});
+
+	it('are the same however many edits made the list, and none once it is as it was', () => {
+		const rows = new BaseRows();
+		listed(rows, 4, 5, [0, 0, 2], [2, 3, 2]);
+		const once = rowsIn(rows);
+		rows.noteItems(3, 5, 4, [{ from: 0, item: 0, length: 2, untouched: true }, { from: 3, item: 2, length: 2, untouched: true }], () => undefined);
+		expect(rowsIn(rows)).toEqual([]);
+		listed(rows, 4, 5, [0, 0, 2], [2, 3, 2]);
+		expect(rowsIn(rows)).toEqual(once);
+	});
+
+	it('name a value by the item it is in the list now, and hold none of one taken out', () => {
+		const rows = new BaseRows();
+		rows.noteValue(3, 1, formerOf(1), elsewhere, SLICE, undefined, true);
+		rows.noteValue(3, 3, formerOf(3), elsewhere, SLICE, undefined, true);
+		listed(rows, 4, 4, [0, 1, 1], [2, 2, 2]);
+		expect(rowsIn(rows)).toEqual([`3.0 ${added} 10..10`, `3.1 ${kept} 10..10`, `3.2 ${kept} 11..15`, `3.3 ${all} 22..23`]);
+		expect(rows.holdsAll(3, 0)).toBe(true);
+		expect(rows.holdsAll(3, 1)).toBe(false);
+		expect(rows.holdsAll(3, 3)).toBe(true);
+	});
+
+	it('are refused for a list that keeps no item, and where an end of the list isn\'t known', () => {
+		expect(listed(new BaseRows(), 4, 1)).toBe(false);
+		expect(listed(new BaseRows(), 0, 1)).toBe(false);
+		expect(new BaseRows().noteItems(3, 4, 3, [{ from: 0, item: 0, length: 3, untouched: true }], () => undefined)).toBe(false);
+	});
+
+	it('are staged and copied with the others', () => {
+		const rows = new BaseRows();
+		listed(rows, 4, 3, [1, 0, 3]);
+		const staged = rows.staged();
+		staged.noteItems(3, 3, 4, [{ from: 0, item: 0, length: 3, untouched: true }], () => undefined);
+		expect(rowsIn(rows)).toEqual([`3.0 ${kept} 10..14`]);
+		const both = [`3.0 ${kept} 10..14`, `3.3 ${added} 22..23`, `3.4 ${kept} 23..23`];
+		expect(rowsIn(staged)).toEqual(both);
+		expect(rowsIn(staged.copy())).toEqual(both);
+		staged.layAnew(SLICE);
+		expect(rowsIn(staged)).toEqual([`0.0 ${node} 0..90`]);
+		expect(rowsIn(staged.settled())).toEqual([`0.0 ${node} 0..90`]);
+	});
+});
+
+describe('a side that a token of the holder divides', () => {
+	const ahead = (): BaseRows => {
+		const sides = new BaseRows();
+		for (const stretch of [span(2, 4), span(5, 7), span(8, 10)]) sides.stand(0, 0, 'leading', stretch);
+		return sides;
+	};
+	const divided = (): BaseRows => {
+		const sides = ahead();
+		for (const stretch of [span(20, 23), span(25, 27)]) sides.stand(0, 0, 'trailing', stretch);
+		return sides;
+	};
+
+	it('is replaced next to its node, and left out stretch by stretch farther on', () => {
+		const sides = divided();
+		sides.replaceOwnSide('leading', span(10, 20));
+		const leadingGone = [`0.0 ${leading} 8..10`, `0.0 ${kept} 2..4`, `0.0 ${kept} 5..7`];
+		expect(rowsIn(sides)).toEqual(leadingGone);
+		sides.replaceOwnSide('leading', span(10, 20));
+		sides.replaceOwnSide('trailing', span(10, 20));
+		expect(rowsIn(sides)).toEqual([...leadingGone, `0.0 ${trailing} 20..23`, `0.0 ${kept} 25..27`].sort());
+	});
+
+	const aheadGone = [`3.0 ${leading} 8..10`, `3.0 ${node} 10..20`, `3.0 ${trailing} 20..20`, `3.0 ${kept} 2..4`, `3.0 ${kept} 5..7`];
+
+	it('goes with its value stretch by stretch where it stands before that, and stays when the value is changed inside', () => {
+		const rows = new BaseRows();
+		expect(rows.noteValue(3, 0, parsed(span(10, 20), ahead()), inPlace(span(10, 20)), SLICE)).toBe(true);
+		expect(rowsIn(rows)).toEqual([]);
+		expect(rows.noteValue(3, 0, parsed(span(10, 20), ahead()), elsewhere, SLICE)).toBe(true);
+		expect(rowsIn(rows)).toEqual(aheadGone);
+	});
+
+	it('stays beside a leaf given another text that keeps it', () => {
+		const rows = new BaseRows();
+		for (const stretch of [span(2, 4), span(5, 7), span(8, 10)]) rows.stand(3, 0, 'leading', stretch);
+		const leaf = { ...parsed(span(10, 20)), leaf: true };
+		rows.noteValue(3, 0, leaf, { ...elsewhere, leaf: true }, SLICE);
+		expect(rowsIn(rows)).toEqual(aheadGone);
+		rows.keepSides(3, 0, ['leading']);
+		expect(rowsIn(rows)).toEqual([`3.0 ${node} 10..20`, `3.0 ${trailing} 20..20`]);
+		expect(rows.replaceSide(3, 0, 'leading', span(10, 20))).toBe(true);
+		expect(rowsIn(rows)).toEqual(aheadGone);
+	});
+
+	it('has the holder laid out anew when its value is replaced or taken out, where it stands after that', () => {
+		const rows = new BaseRows();
+		expect(rows.noteValue(3, 0, parsed(span(10, 20), divided()), elsewhere, SLICE)).toBe(false);
+		rows.stand(3, 1, 'trailing', span(20, 23));
+		rows.stand(3, 1, 'trailing', span(25, 27));
+		expect(rows.replaceSide(3, 1, 'trailing', span(10, 20))).toBe(false);
+		expect(rows.replaceSide(3, 1, 'leading', span(10, 20))).toBe(true);
+		expect(rows.replaceAll(3, 1, span(10, 20))).toBe(false);
+		expect(rowsIn(rows)).toEqual([`3.1 ${leading} 10..10`]);
+	});
+
+	it('has the list laid out anew when the first item, which it stands before, is taken out', () => {
+		const places = (item: number): FormerValue => parsed(span(10 * item + 10, 10 * item + 19), item === 0 ? ahead() : new BaseRows());
+		const rows = new BaseRows();
+		expect(rows.noteItems(3, 3, 2, [{ from: 1, item: 0, length: 2, untouched: true }], places)).toBe(false);
+		expect(rowsIn(rows)).toEqual([]);
 	});
 });
 

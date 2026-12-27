@@ -26,6 +26,8 @@ export interface NodeLayoutWire<Node extends object = object> {
 	readonly written?: ByteSpan;
 	/** The bytes of the node and its sides, where an `ERROR`, whose entry has no position, is the outermost entry of one. */
 	readonly withSides?: ByteSpan;
+	/** The stretches of the leading and of the trailing side that a token of the node that holds this one divides, in the order they stand in; empty for a side in one. */
+	readonly stretches?: readonly (readonly ByteSpan[])[];
 }
 
 /** A parsed tree: the read of any node in it, and the text of any span of the source it was read from, which stays native. */

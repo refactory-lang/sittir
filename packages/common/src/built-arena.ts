@@ -11,7 +11,7 @@ import type {
 } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
 import { bindTree, engineOf, isLive, sameLanguage, type TreeEngineHandle } from './engine-scope.ts';
-import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, holdParsedTree, type KindView, keyName, namesIn, refuseReleasedCoordinate, isUnitItem, toDetachedNodeData, unitPlaces } from './node-data.ts';
+import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, holdParsedTree, type KindView, keyName, namesIn, refuseReleasedCoordinate, isUnitItem, itemRuns, toDetachedNodeData, unitPlaces, type HeldItems, type ItemNames, type KnownOrigins } from './node-data.ts';
 import { isCoordinate } from './read.ts';
 import { mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './read.ts';
@@ -22,7 +22,8 @@ import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decode
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { BaseRows, isSameSpan, withoutEnds, type NotedRange, type OuterSide } from './base-slice.ts';
+import { BaseRows, isSameSpan, withoutEnds, type FormerValue, type NotedRange, type OuterSide } from './base-slice.ts';
+import { standingRuns } from './list-runs.ts';
 import { ReplacementTable } from './replacement-table.ts';
 import { lostFlanks } from './flanks.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -57,7 +58,7 @@ export interface BuiltDraft extends BuiltPlace {
 	readonly copyOf: number | undefined;
 	readonly live: number | undefined;
 	readonly kept: Readonly<Record<number, unknown>> | undefined;
-	patched: (readonly [word: number, given: unknown])[] | undefined;
+	patched: (readonly [word: number, given: unknown, known?: (() => KnownOrigins) | undefined])[] | undefined;
 	placedSides: { readonly key: number; readonly cells: readonly number[]; readonly row: number | undefined }[] | undefined;
 	start: RouteRoot | undefined;
 	holds: boolean;
@@ -1212,7 +1213,7 @@ export class Arena {
 			if (this.#isHeld(holder)) for (const row of own.replaced()) written.push(tableRowWords(holder, row, this.format));
 			else rows.delete(holder);
 		}
-		written.sort(([one, , , key], [other, , , otherKey]) => one - other || key - otherKey);
+		written.sort(([one, start, , key], [other, otherStart, , otherKey]) => one - other || key - otherKey || start - otherStart);
 		const at = this.#rowsEntry(table, written.length);
 		const data = this.#chunk(at, 1);
 		const first = wordOf(at, this.format) + 1;
@@ -2642,40 +2643,66 @@ export class Arena {
 			const [was, is] = [words[old + word]!, data[start + word]!];
 			if (was === is) continue;
 			if (!isCellPlace(place)) return false;
-			const [given] = patched?.findLast(([at]) => at === word)?.slice(1) ?? [];
+			const [, given, known] = patched?.findLast(([at]) => at === word) ?? [];
 			if (!place[1]) {
 				if (!this.#noteCell(from, word, 0, was, is, base, rows, noted)) return false;
 				continue;
 			}
 			const [before, after] = [this.#rowCells(was), this.#rowCells(is)];
-			if (before.length !== after.length) return false;
-			if (given instanceof ListChange) {
-				let at = 0;
-				for (const piece of given.pieces) {
-					if (isKeptRun(piece)) {
-						if (piece.start !== at) return false;
-						at += piece.length;
-						continue;
-					}
-					for (let n = 0; n < piece.length; n++, at++) if (!this.#noteCell(from, word, at, before[at]!, after[at]!, base, rows, noted)) return false;
+			if (Math.max(before.length, after.length) >= 2 ** this.format.nodeId.itemBits) return false;
+			const runs = standingRuns(itemRuns(given as readonly unknown[] | ListChange, this.#itemsIn(from, word, before), known), before.length, after.length);
+			for (const run of runs) {
+				if (run.untouched) continue;
+				for (let n = 0; n < run.length; n++) {
+					const [stood, stands] = [before[run.from + n]!, after[run.item + n]!];
+					if ((run.others && decodeCell(this, stands).form === 'unit') || !this.#noteCell(from, word, run.from + n, stood, stands, base, rows, noted, true)) return false;
 				}
-				continue;
 			}
-			for (let at = 0; at < before.length; at++) if (!this.#noteCell(from, word, at, before[at]!, after[at]!, base, rows, noted)) return false;
+			if (!rows.noteItems(word, before.length, after.length, runs, (item) => this.#formerCell(from, word, item, decodeCell(this, before[item]!), base, rows), noted)) return false;
 		}
 		return true;
 	}
 
-	/** Notes in `rows` that the value at `word` and `item` of the record at `from` went from the cell `was` to `is` (`BaseRows.noteValue`). */
-	#noteCell(from: number, word: number, item: number, was: number, is: number, base: BaseSlice, rows: BaseRows, noted: NotedRange | undefined): boolean {
+	/** The items that the cells `cells`, the list at `word` of the record at `from`, name, as those a caller gave are told by (`itemRuns`). */
+	#itemsIn(from: number, word: number, cells: ArrayLike<number>): HeldItems<string> {
+		const names = this.#cellNames();
+		return {
+			length: cells.length,
+			at: (item) => this.#nameOfCell(from, word, item, cells[item]!),
+			isAt: (item, at) => names.own.given(item) === this.#nameOfCell(from, word, at, cells[at]!),
+			names
+		};
+	}
+
+	/** How the items a caller gave and those a list's cells name (`#nameOfCell`) are told to be the same. */
+	#cellNames(): ItemNames<unknown, string> {
+		const { own, source } = namesIn(this);
+		return { own: { ...own, held: String }, source: { ...source, held: String } };
+	}
+
+	/** The name of what the cell `cell`, at `word` and `item` of the record at `holder`, holds: a unit's kind, else its record's, or the cell's own for a text. */
+	#nameOfCell(holder: number, word: number, item: number, cell: number): string | number {
+		const found = decodeCell(this, cell);
+		if (found.form === 'unit') return found.kind;
+		return found.form === 'child' ? cellNameOf(found.at) : cellNameOf(holder, [word, item]);
+	}
+
+	/** Notes in `rows` that the value at `word` and `item` of the record at `from` went from the cell `was` to `is` (`BaseRows.noteValue`), one of a list where `inList` says so. */
+	#noteCell(from: number, word: number, item: number, was: number, is: number, base: BaseSlice, rows: BaseRows, noted: NotedRange | undefined, inList = false): boolean {
 		if (was === is) return true;
 		const [old, now] = [decodeCell(this, was), decodeCell(this, is)];
 		if (old.form === 'text' && this.#isSameEntry(was, is)) return true;
-		if ((old.form !== 'child' && old.form !== 'leaf') || now.form === 'absent') return false;
+		if (now.form === 'absent') return false;
+		const former = this.#formerCell(from, word, item, old, base, rows);
+		return former !== undefined && rows.noteValue(word, item, former, { leaf: now.form !== 'child', kind: now.form === 'text' ? undefined : now.kind, over: this.#sliceAt(now, base) }, base.span, noted, inList);
+	}
+
+	/** The value the cell `old`, at `word` and `item` of the record at `from`, holds, as `rows` asks for its place in the base slice; `undefined` for one that is no node. */
+	#formerCell(from: number, word: number, item: number, old: RecordCell, base: BaseSlice, rows: BaseRows): FormerValue | undefined {
+		if (old.form !== 'child' && old.form !== 'leaf') return undefined;
 		const over = this.#sliceAt(old, base);
 		if (over === undefined && this.standsAsRead(from) && rows.standingNode(word, item) === undefined) rows.takeStanding(word, item, this.#standing(from, true).rows);
-		const former = { leaf: old.form === 'leaf', kind: old.kind, over, own: () => (over !== undefined && old.form === 'child' && this.standsAsRead(old.at) ? this.#spanIn(this.#sideUnder(old.at))!.span : undefined), stood: () => rows.standingNode(word, item), sides: () => (over === undefined ? rows : old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
-		return rows.noteValue(word, item, former, { leaf: now.form !== 'child', kind: now.form === 'text' ? undefined : now.kind, over: this.#sliceAt(now, base) }, base.span, noted);
+		return { leaf: old.form === 'leaf', kind: old.kind, over, own: () => (over !== undefined && old.form === 'child' && this.standsAsRead(old.at) ? this.#spanIn(this.#sideUnder(old.at))!.span : undefined), stood: () => rows.standingNode(word, item), sides: () => (over === undefined ? rows : old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
 	}
 
 	/** Where the sides of the record at `at` stand, or the ranges that replaced them; `undefined` for a changed record that keeps no base slice. */
@@ -2702,7 +2729,7 @@ export class Arena {
 		const base = this.#baseIn(holder);
 		if (base === undefined) return;
 		const rows = this.#changing(base.table).rowsOf(holder);
-		if (slot === 'leading' || slot === 'trailing') rows.replaceSide(0, 0, slot, base.span);
+		if (slot === 'leading' || slot === 'trailing') rows.replaceOwnSide(slot, base.span);
 		else if (slot === 'inner' || !this.#noteSite(holder, slot, cleared, base, rows)) rows.layAnew(base.span);
 	}
 
@@ -2753,10 +2780,9 @@ export class Arena {
 		const cell = this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), word), item);
 		const own = (cell === undefined ? undefined : this.#sliceAt(cell, base)) ?? rows.replacedNode(word, item);
 		if (own === undefined) return false;
-		rows.replaceSide(word, item, side, own);
 		const { siteSideBits } = this.format.sideRows;
-		if (cleared && !this.#sitesOf(holder).some(([at, row]) => row !== 0 && at !== slot && at >>> siteSideBits === slot >>> siteSideBits)) rows.replaceAll(word, item, own);
-		return true;
+		const empty = cleared && !this.#sitesOf(holder).some(([at, row]) => row !== 0 && at !== slot && at >>> siteSideBits === slot >>> siteSideBits);
+		return rows.replaceSide(word, item, side, own) && (!empty || rows.replaceAll(word, item, own));
 	}
 
 	/** Gives the changed record at `at` the fields `side` in place of those under its rows. */
@@ -2895,8 +2921,7 @@ export class Arena {
 	#realignedSites(from: number, place: CellPlace, sites: EditableRows['sites'], given: unknown): EditableRows['sites'] {
 		const held = this.#itemsAt(from, place);
 		if (!sites.some(([key]) => isUnitItem(held[siteOfKey(key, this.format).item]))) return [];
-		const { own, source } = namesIn(this);
-		const places = unitPlaces(place[1] ? (given as readonly unknown[]) : [given], held, { own: { ...own, held: String }, source: { ...source, held: String } });
+		const places = unitPlaces(place[1] ? (given as readonly unknown[]) : [given], held, this.#cellNames());
 		return sites.flatMap(([key, cell]) => {
 			const { word, item, side } = siteOfKey(key, this.format);
 			const at = places.get(item);
@@ -2906,11 +2931,7 @@ export class Arena {
 
 	#itemsAt(at: number, [word, run]: CellPlace): readonly (string | number)[] {
 		const cell = this.words(at, word + 1)[wordOf(at, this.format) + word]!;
-		return Array.from(run ? this.#rowCells(cell) : [cell], (held, item) => {
-			const found = decodeCell(this, held);
-			if (found.form === 'unit') return found.kind;
-			return found.form === 'child' ? cellNameOf(found.at) : cellNameOf(at, [word, item]);
-		});
+		return Array.from(run ? this.#rowCells(cell) : [cell], (held, item) => this.#nameOfCell(at, word, item, held));
 	}
 
 	#mintedHere(at: number): boolean {
@@ -3975,14 +3996,14 @@ export function patchCell(arena: Arena, record: BuiltDraft, word: number, value:
 	if (record.live === undefined) arena.dropCell(replaced, false);
 }
 
-export function patchList(arena: Arena, record: BuiltDraft, word: number, change: readonly unknown[] | ListChange): void {
+export function patchList(arena: Arena, record: BuiltDraft, word: number, change: readonly unknown[] | ListChange, known?: () => KnownOrigins): void {
 	if (change instanceof ListChange && arena.placeRuns(record, word, change)) return;
 	const items = change instanceof ListChange ? change.items() : change;
 	const kept = record.keeps ? undefined : record.kept?.[word];
 	if (Array.isArray(kept) && kept.length === items.length && items.every((item, n) => item === kept[n])) return;
 	if (record.live === undefined) arena.dropCell(record.data[record.base + word]!, true);
 	record.data[record.base + word] = 0;
-	(record.patched ??= []).push([word, items]);
+	(record.patched ??= []).push([word, items, known]);
 	storeList(arena, record, word, items);
 }
 

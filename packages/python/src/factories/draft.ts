@@ -3925,16 +3925,17 @@ export function itemWrapper(_kind: number): ListViewWrapper | undefined {
 	return undefined;
 }
 
-export function loneTrails(kind: number): boolean {
+export function loneDelimiter(kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined {
 	switch (kind) {
 		case 186 /* ExpressionList */:
+		case 222 /* BareTuplePattern */:
+			return ['elements', 'trailing'];
 		case 279 /* TuplePatternElements */:
 		case 281 /* TupleElements */:
 		case 282 /* CaseTuplePatternElements */:
-		case 222 /* BareTuplePattern */:
-			return true;
+			return ['items', 'trailing'];
 	}
-	return false;
+	return undefined;
 }
 
 export function shownNames(kind: number): readonly string[] {

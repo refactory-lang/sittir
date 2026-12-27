@@ -275,7 +275,9 @@ export declare function arenaSnapshotLayouts(engine: object, node: number, holde
  * r" last byte its template writes, then for each part the word and
  * r" item of its site, both 0 for the record's own side, 0 for the
  * r" leading side, 1 for a value and 2 for the trailing side, and its
- * r" first and last byte. A value is there with `values` alone, one
+ * r" first and last byte. A side that a token of the value's holder
+ * r" divides is one part for each stretch of it, in the order they
+ * r" stand in. A value is there with `values` alone, one
  * r" that has a text of its own. Refuses an engine already disposed,
  * r" and a record that names no bytes.
  */
@@ -510,11 +512,11 @@ export type NodeIndex = number
  * (`NodeLayout::text`), the bytes its template writes
  * (`NodeLayout::written`) and those of it with its sides
  * (`NodeLayout::with_sides`), in one call: `{ trivia?, units?,
- * slots?, flanks?, trailing?, text?, written?, withSides? }`, each
+ * slots?, flanks?, trailing?, text?, written?, withSides?, stretches? }`, each
  * field and each side only when it holds something. Refuses as
  * `triviaSide` does.
  */
-export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan }
+export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan; stretches?: import('@sittir/types').ByteSpan[][] }
 
 /**
  * r" Parse `source` with `engine` and keep no tree: the read

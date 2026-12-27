@@ -1,7 +1,6 @@
-// A list whose items each stand where one of its own did keeps the source's
-// bytes between them. One with more items, fewer or in another order gives
-// each gap its canonical spelling: the seat of the kind before it, or the
-// render option.
+// A list keeps the source's bytes between the items that stood beside each
+// other there. A gap beside a new item has its canonical spelling: the seat
+// of the kind before it, or the render option.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
@@ -22,11 +21,11 @@ describe('gaps between coordinates', () => {
 				{ terminator: ts.kinds.Semi }
 			)
 		);
-		expect(rebuilt.$render()).toBe('{\n  a();\n\n  b();\n\n  c();\n  d();\n}\n');
+		expect(rebuilt.$render()).toBe('{\n  a();\n\n  b();\n\n  c();\n  d();\n}');
 		expect(ts.render(rebuilt).toString()).toBe(rebuilt.$render());
 	});
 
-	it('keeps the source\'s gaps around a replaced argument, and spells those of a list with an item less in the options\' class', () => {
+	it('keeps the source\'s gaps around a replaced argument, and beside one that is taken out', () => {
 		const statement = ts.parse('f(a,b,c);\n').statements()[0]!;
 		if (!ts.is.expressionStatement(statement)) throw new Error('expected an expression statement');
 		const call = statement.expression();
@@ -38,7 +37,7 @@ describe('gaps between coordinates', () => {
 		expect(rebuilt.$render()).toBe('(a,x,c)');
 		expect(ts.render(rebuilt).toString()).toBe('(a,x,c)');
 		expect(args.$with.elements(a!, b!, c!).$render()).toBe('(a,b,c)');
-		expect(args.$with.elements(a!, c!).$render()).toBe('(a, c)');
+		expect(args.$with.elements(a!, c!).$render()).toBe('(a,c)');
 	});
 
 	it('keeps the source\'s gaps around an edited argument', () => {

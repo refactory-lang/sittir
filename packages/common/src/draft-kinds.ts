@@ -20,7 +20,7 @@ export interface DraftFunctions {
 	settingKey(kind: number, option: string): string | undefined;
 	itemsSlot(kind: number): string | undefined;
 	itemWrapper(kind: number): ListViewWrapper | undefined;
-	loneTrails(kind: number): boolean;
+	loneDelimiter(kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined;
 	shownNames(kind: number): readonly string[];
 	checkDraft(kind: number, node: Readonly<Record<string, () => unknown>>, handle: EngineHandle): void;
 	leafText(kind: number, text: string): string | undefined;

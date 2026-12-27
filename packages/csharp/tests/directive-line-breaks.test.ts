@@ -29,7 +29,7 @@ describe.each(['object', 'arena'] as const)('a directive beside a member, in %s 
 		const [x, y] = members;
 		expect(print(root)).toBe(lines(newline, 'class A {', '#region Foo bar', '  int x;', '#endregion', '  // c', '  int y;', '}', ''));
 		expect(engine.diagnostics.renderTemplates(root)).toBe(lines(newline, 'class A', '{', '    #region Foo bar', '    int x;', '    #endregion', '    // c', '    int y;', '}', ''));
-		expect(print(body.$with.body(y!, x!))).toBe(lines(newline, '{', '    #endregion', '    // c', '    int y;', '    #region Foo bar', '    int x;', '}'));
+		expect(print(body.$with.body(y!, x!))).toBe(lines(newline, '{', '#endregion', '  // c', '  int y;', '#region Foo bar', '  int x;', '}'));
 		expect(members.map(print)).toEqual([lines(newline, '#region Foo bar', 'int x;'), lines(newline, '#endregion', '// c', 'int y;')]);
 		const [region] = x!.$trivia.leading();
 		const { root: other, members: [z] } = membersOf(engine, lines('\n', 'class B', '{', '    int z;', '}', ''));

@@ -1076,6 +1076,15 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.merge_payload(Payload { set: LayoutKinds::NEWLINE, pick: LayoutKinds::NEWLINE }, SeamStrength::Declared, false);
     }
 
+    /// Has the line end that is held (`hold_line_end`) keep the blank lines of
+    /// `gap`, the blank space it takes the place of.
+    fn widen_line_end(&mut self, gap: &[u8]) {
+        let breaks = gap.iter().filter(|&&byte| byte == b'\n').count();
+        if self.line_end_held.is_some() && breaks > 1 {
+            self.merge_seam_with(crate::classify::GeometryGap { breaks: crate::types::narrow(breaks), spaces: 0 }.kind(), SeamStrength::Trivia);
+        }
+    }
+
     /// Writes what is left of `run`, as a source token's bytes end
     /// (`close_leaf`).
     fn close_run(&mut self, mut run: Run<'_>) {
@@ -1397,6 +1406,15 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
         if self.last == Some('\n') {
             self.indent_pending = true;
+        }
+    }
+
+    /// Holds a blank line that an edge of what was written last asked for as
+    /// one a trivia entry of it wrote (`trivia_seam`).
+    fn own_blank(&mut self) {
+        if self.seam.is_some_and(|rank| rank >= LayoutKinds::BLANKLINE.rank()) {
+            self.seam_strength = SeamStrength::Trivia;
+            self.seam_token = Some(SeamToken::Whitespace);
         }
     }
 
@@ -2413,6 +2431,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             if self.seam.is_some_and(|current| rank > current) {
                 self.set_payload(Payload { set: held.kinds, pick: held.pick });
                 self.seam_is_flank = held.flank;
+                self.seam_token = held.token.or(self.seam_token);
             }
             self.seam_explicit |= held.explicit;
             self.seam_strength = self.seam_strength.or_heavier(held.strength);
@@ -2463,7 +2482,11 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn splice(&mut self, base: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
         let Some(sources) = self.sources.filter(|sources| !sources.reads_templates()) else { return body(self) };
         let slice = self.base_slice(base, sources)?;
-        if base.rows.whole { body(self) } else { splice::Splice::write(self, sources, slice, base.rows, body) }
+        let anew = base.rows.whole || splice::adds_to_line(base.rows, slice.1, slice.2) && {
+            let opened = self.depth.levels(self.sources).armed();
+            self.adds_lines(sources, opened, (base.at, slice.1, slice.2), body)?
+        };
+        if anew { body(self) } else { splice::Splice::write(self, sources, slice, base.rows, body) }
     }
 
     fn splice_slot(&mut self, _: crate::layout::BaseSlice<'_>, _: &str, _: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {

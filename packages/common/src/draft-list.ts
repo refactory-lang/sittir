@@ -1,3 +1,5 @@
+import type { ItemRun } from './list-runs.ts';
+
 export interface DraftItems {
 	readonly length: number;
 	readonly read: (original: number) => unknown;
@@ -29,12 +31,24 @@ export const isKeptRun = (piece: ListPiece | DraftPlace | undefined): piece is K
 export class ListChange {
 	readonly length: number;
 	readonly pieces: readonly ListPiece[];
+	readonly runs: readonly ItemRun[];
 	readonly #read: (original: number) => unknown;
 
-	constructor(length: number, pieces: readonly ListPiece[], read: (original: number) => unknown) {
+	constructor(length: number, pieces: readonly ListPiece[], runs: readonly ItemRun[], read: (original: number) => unknown) {
 		this.length = length;
 		this.pieces = pieces;
+		this.runs = runs;
 		this.#read = read;
+	}
+
+	valuesAt(items: readonly number[]): readonly unknown[] {
+		const values: unknown[] = [];
+		let [next, start] = [0, 0];
+		for (const piece of this.pieces) {
+			for (; next < items.length && items[next]! < start + piece.length; next++) values.push(isKeptRun(piece) ? undefined : piece[items[next]! - start]);
+			start += piece.length;
+		}
+		return values;
 	}
 
 	values(): unknown[] {
@@ -45,7 +59,7 @@ export class ListChange {
 
 	withValues(values: readonly unknown[]): ListChange {
 		let next = 0;
-		return new ListChange(this.length, this.pieces.map((piece) => (isKeptRun(piece) ? piece : values.slice(next, (next += piece.length)))), this.#read);
+		return new ListChange(this.length, this.pieces.map((piece) => (isKeptRun(piece) ? piece : values.slice(next, (next += piece.length)))), this.runs, this.#read);
 	}
 
 	item(original: number): unknown {

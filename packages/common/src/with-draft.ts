@@ -12,6 +12,7 @@ import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandl
 import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
+import { addRun, type ItemRun } from './list-runs.ts';
 import { CopyTokens, couldHold, ENTRY_HOLDS_NO_SIDES, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, refuseErrorEntry, unitSidesOf, type KnownOrigins } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
 import type { TriviaSideName } from './read.ts';
@@ -23,7 +24,7 @@ import { refusePartOfOpaque, storedSlotRead } from './stored-slot.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
 import { setSides, sideRead, unitSideRead, writeUnitSides } from './sides.ts';
-import { isNode, isNodeValue, rebuilt, setSlots, withOptions, type SlotChange } from './utils.ts';
+import { isNode, isNodeValue, rebuilt, refuseLoneDelimiter, setSlots, withOptions, type SlotChange } from './utils.ts';
 import { checkFilled } from './verify-structure.ts';
 
 type Slots = Readonly<Record<string, unknown>>;
@@ -999,7 +1000,7 @@ export class DraftEdit implements PartEdit {
 				}
 				changes.set(slot, made === EMPTIED ? undefined : made);
 			}
-			if (changes.size > 0) this.#settleTrailing(item, changes);
+			if (changes.size > 0) this.#settleLoneDelimiter(item, changes);
 			const made = this.#written(item, changes, copies);
 			this.#placeLeafSides(item, made);
 			this.#placeUnitSides(item, made, given, changes);
@@ -1009,9 +1010,10 @@ export class DraftEdit implements PartEdit {
 		}
 	}
 
-	#settleTrailing(item: DraftItem, changes: Map<string, unknown>): void {
-		if (!this.#kinds.loneTrails(item.kind) || this.#cell(item, 'delimiter') !== Delimiter.None || (this.#cell(item, this.#kinds.itemsSlot(item.kind)!) as DraftList).length !== 1) return;
-		if (item.written.has('delimiter')) throw new TypeError(`${this.#kindName(item.kind)}: one element always spells its trailing separator, so its delimiter is never None`);
+	#settleLoneDelimiter(item: DraftItem, changes: Map<string, unknown>): void {
+		const [slot, side] = this.#kinds.loneDelimiter(item.kind) ?? [];
+		if (slot === undefined || this.#cell(item, 'delimiter') !== Delimiter.None || (this.#cell(item, slot) as DraftList).length !== 1) return;
+		if (item.written.has('delimiter')) refuseLoneDelimiter(this.#kindName(item.kind), side!);
 		changes.set('delimiter', undefined);
 	}
 
@@ -1046,20 +1048,23 @@ export class DraftEdit implements PartEdit {
 
 	#listMade(item: DraftItem, slot: string, list: DraftList): ListChange {
 		const pieces: ListPiece[] = [];
+		const runs: ItemRun[] = [];
 		let added: unknown[] | undefined;
 		let at = 0;
 		for (const part of list.parts((value) => this.#stays(value))) {
 			if (isKeptRun(part)) {
 				pieces.push(part);
+				runs.push({ from: part.start, item: at, length: part.length, untouched: true });
 				added = undefined;
 				at += part.length;
 				continue;
 			}
+			if (part?.original !== undefined) addRun(runs, { from: part.original, item: at, length: 1, untouched: false });
 			const made = this.#placeMade(item, slot, part, at++, undefined);
 			if (added === undefined) pieces.push((added = []));
 			added.push(made);
 		}
-		return new ListChange(at, pieces, (original) => this.#unread(item, slot, original, undefined));
+		return new ListChange(at, pieces, runs, (original) => this.#unread(item, slot, original, undefined));
 	}
 
 	#stays(value: unknown): boolean {
@@ -1217,6 +1222,11 @@ export class DraftEdit implements PartEdit {
 		});
 	}
 
+	#knownItems(item: DraftItem, slot: string): KnownOrigins {
+		const held = item.cells.get(slot);
+		return held instanceof DraftList ? this.#originsIn([...held.places()], item, slot) : [];
+	}
+
 	#unitAt({ holder, slot, item }: UnitSite, into: DraftItem, stored: readonly UnitSidesWire[]): UnitSidesWire | undefined {
 		const from = holder === into ? undefined : this.#storedHolder(holder);
 		const units = holder === into ? stored : from === undefined ? [] : (unitSidesOf(from) ?? []);
@@ -1341,7 +1351,7 @@ export class DraftEdit implements PartEdit {
 		const settings: Record<string, unknown> = {};
 		const changes: SlotChange[] = [];
 		for (const [accessor, value] of stored) {
-			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value, ends: () => this.#ends(item, accessor, value) });
+			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value, ends: () => this.#ends(item, accessor, value), known: () => this.#knownItems(item, accessor) });
 			else settings[accessor] = value;
 		}
 		changes.sort((one, other) => one.at - other.at);

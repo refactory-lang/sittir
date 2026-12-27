@@ -345,7 +345,7 @@ Parsed and built values support the same forms, slots and choices. A parse can a
 
 Resolve every grammar alias during hydration. A published value already has the kind, form and slot that a build would select. A query never needs a second kind, the parser's route or a saved child stream. This supersedes the previous provision for residual navigation runs, including recovery rows and ownership by the live directory.
 
-A compatible copy can reproduce the input verbatim. A structural write, including what fills a replaced range, uses the builder's order. When a list is reordered, widen the edit to the smallest region that emits the new order. Reuse compatible item slices in that order. Never sort items by their old positions. If two arrangements are meaningful, model them as distinct slots or forms available to both the reader and the builder. Otherwise diagnose the unsupported form. Copying bytes alone does not establish structural support.
+A compatible copy can reproduce the input verbatim. A structural write, including what fills a replaced range, uses the builder's order. When the items of a list change places, each place of the list is written with the item that comes to it, and what stands between two places is copied ([lines of an edited list](#lines-of-an-edited-list)). Never sort items by their old positions. If two arrangements are meaningful, model them as distinct slots or forms available to both the reader and the builder. Otherwise diagnose the unsupported form. Copying bytes alone does not establish structural support.
 
 ## Replacement tables owned by one result
 
@@ -357,15 +357,19 @@ A compatible copy can reproduce the input verbatim. A structural write, includin
 
 A row may be empty, since it names the place that fills it. A comment put on `a` in `fn f(a:   A, b: B) {}` replaces the empty range before `a`, and `a:   A` keeps its bytes.
 
+**Rows of a list whose items changed in number.** An item's place in a row is the one it has in the list now. Two more parts say what became of the places. *Kept* stands at the item from which the slice goes on, or at the list's length where none follows: its range is what is left out before it. *Added* stands at the first of the items put in at one place: its range is the item before them, without the comments ahead of it, since its line tells their indentation, or an empty one where the list starts. A place where items were put in, taken out or both has these two rows at most, however many items they are. An item that comes from another place of the same slice has a part of its own, *moved*: it tells the writer that a blank line after the place belonged to the item that left it.
+
+**Rows of a side that a token divides.** When the comments of such a value are written, and the value stays, its holder isn't told. So the record's side has a row for each stretch between two tokens of the holder. The new comments fill the one next to the value, and a *kept* row for each of the others leaves it out, with one of the two gaps beside it. Another value put in the place of one whose leading comments are divided has the same rows: the comments before the two `;` of `for (/* a */; /* b */; /* c */ i++)` belong to the next node, `i++`, so they leave with it, and `j--` in its place gives `for (; ; j--)`. A caller keeps them by giving them to the new value, `j.$trivia.with({ leading: i.$trivia.leading() })`, which prints `for (; ; /* a */ /* b */ /* c */ j--)`.
+
 **Order.** Rows are sorted by record, then by slot, item and part. The rows of one record lie together, so a render finds them with one search and reads no others. The first print after an edit costs O(log n + k) for a slice with k of the table's n rows, beside the bytes it copies and writes: what nobody changed is copied, not visited. Two records can have the same range, as the statement and the call in `f(x)` do, and each still finds its own rows.
 
 **One row for one edit, whatever its depth.** A changed record that stands where it stood has a base slice of its own. Its holder needs no row for it: the writer copies the holder's bytes up to it and goes on in its slice. So a rename at depth 20 writes one row, and 6,400 edits of one tree write 6,400 rows, 102,400 bytes in arena storage. A flat table built again after each of these edits would have written 245,798,400 bytes.
 
-**When a node is written from its slots instead.** Some changes are none a range can say: a list whose length or order changed, a flag, a unit's or a list's inner comments, delimiters chosen anew, a value that moved within the same slice, a value removed. The changed record then has one row for itself, and the writer lays that one node out anew. The nodes that hold it still copy their bytes around it, and its own children still copy theirs.
+**When a node is written from its slots instead.** Some changes are none a range can say: a list that was empty or becomes empty, a list of units whose items change in number, a flag, a unit's or a list's inner comments, delimiters chosen anew, a slot's value that is no list item and moved within the same slice or was removed. So is a list whose first item goes with comments that a token of the holder divides, as the two `;` do the three in `for (/* a */; /* b */; /* c */ i++, j--)`, which all lead `i++`: a range from the first comment to the next item would take the two `;` with it. A value whose trailing comments a token divides has no such rows either. The changed record then has one row for itself, and the writer lays that one node out anew. The nodes that hold it still copy their bytes around it, and its own children still copy theirs.
 
 **Lifetime.** The result owns the table. In arena storage the table carries a count of the side records that name it. A record that is released, or gets a new base slice, gives its count back, and the last one frees the table with its rows. Nothing registers side addresses and no release searches the tree. In object storage a changed node holds the table by reference and its rows go with the node. No other tree names the table. A copy of a changed record gets rows of its own in the table of the tree it goes to.
 
-**Codec.** The table's entry is two words: the address of its rows, and a word left 0. The rows' entry is a count and four words for each row: the record's address, the range's start and end, and a key. The key packs the slot's word, the item and the part, in the order the rows are sorted by. Native exports these widths and TypeScript checks its own against them. The ranges live in JavaScript, where edits change them, and are written to the arena before a render of a node that a builder placed, only for a table that an edit changed since. An edit that fails has written nothing. Native refuses a table without rows, and a row whose range is reversed or whose key no writer makes, before it prints. Object storage uses the same parts and the same rules, and sends the rows of a node with the node.
+**Codec.** The table's entry is two words: the address of its rows, and a word left 0. The rows' entry is a count and four words for each row: the record's address, the range's start and end, and a key. The key packs the slot's word, the item and one of eight parts, in the order the rows are sorted by. Native exports these widths and TypeScript checks its own against them. The ranges live in JavaScript, where edits change them, and are written to the arena before a render of a node that a builder placed, only for a table that an edit changed since. An edit that fails has written nothing. Native refuses a table without rows, and a row whose range is reversed or whose key no writer makes, before it prints. Object storage uses the same parts and the same rules, and sends the rows of a node with the node.
 
 ### Example
 
@@ -389,6 +393,43 @@ Start with `[f(x), f(x)]`. Use `$update` on the second identifier so only it bec
    - A node laid out anew goes on lines of its own if the grammar indents that place and the source had it on one line. So a field added to `struct S { a: A }` gives the layout a new struct has. The tokens around the braces keep their bytes.
 4. A range never cuts a UTF-8 character or a CRLF pair, since it starts and ends where a token, a comment or a node does.
 5. A render option that changes what the copied bytes would be decides as for any copied slice: the line breaks outside tokens and the indentation are spelled as they are appended.
+
+### Lines of an edited list
+
+An edited list keeps its lines (the user, 2026-12-27). The items that are kept keep the gaps between them, and a new item gets the writer's default gap, not its neighbour's. A gap beside a bracket stays beside the bracket, and a gap between two items stays before the item that followed it. Here is what becomes of `[⏎    1,⏎    2,⏎    3,⏎]`:
+
+| Edit | Prints | From |
+| --- | --- | --- |
+| 9 put before 3 | `[⏎    1,⏎    2, 9,⏎    3,⏎]` | the user chose this text |
+| 9 put first | `[⏎    9, 1,⏎    2,⏎    3,⏎]` | follows from the rule |
+| 9 put last | `[⏎    1,⏎    2,⏎    3, 9,⏎]` | follows from the rule |
+| 2 taken out | `[⏎    1,⏎    3,⏎]` | follows from the rule |
+| 9, 9 put for 2 | `[⏎    1,⏎    9, 9,⏎    3,⏎]` | the first new item takes the place of the old one |
+| the order turned round | `[⏎    3,⏎    2,⏎    1,⏎]` | each place takes the item that comes to it |
+
+Where the grammar puts items on lines of their own, as statements and struct fields, the writer's default gap is a new line already. Then where the list stood decides:
+
+- **On one line, where the grammar indents it.** An item put in lays the node that holds the list out anew, by the third exception above. So `{ a(); b(); }` with a statement more gets the lines a new block has. The node stood on one line when its bytes hold no line break.
+- **Partly on lines.** The kept items keep their gaps: `{ a(); b();⏎    c(); }` with `n();` put before `c();` gives `{ a(); b();⏎    n();⏎    c(); }`.
+
+Taking items out, or changing their order, adds no gap, so a list on one line stays there.
+
+A comment stays with the item that holds it. After `1, // one` the comment leads the next item, so taking 1 out leaves it.
+
+A blank line between two items is listed after the first of them (`$trivia.trailing()`). So this becomes of the blank lines beside `x();` in `a();⏎⏎x();⏎⏎b();`:
+
+| Edit | The blank line before it | The blank line after it | Prints |
+| --- | --- | --- | --- |
+| Another value in its place | stays | stays | `a();⏎⏎n();⏎⏎b();` |
+| It is taken out | stays | goes with it | `a();⏎⏎b();` |
+| It is moved first | stays, after `a();` | goes with it | `x();⏎⏎a();⏎⏎b();` |
+| It is moved last | stays, after `a();` | goes with it, and isn't written after a list's last item | `a();⏎⏎b();⏎x();` |
+| A new item is put before it | stays, after `a();` | stays | `a();⏎⏎n();⏎x();⏎⏎b();` |
+| A new item is put after it | stays | stays, after `x();` | `a();⏎⏎x();⏎⏎n();⏎b();` |
+
+Another value in its place differs from the other edits because no gap comes or goes: the same two gaps stand around the place, so they keep their bytes. Where an item is taken out or moved, two gaps become one, so one blank line at most can stay, and the tree says whose each is. A list written anew prints all rows but the first alike. It has no blank line after `n();`, since the new value brings none.
+
+A blank line the writer puts by itself, as after a function, is part of its default gap. So it follows a function that is put in or moved, as it does in a list written anew: `use a;⏎fn b() {}` turned round gives `fn b() {}⏎⏎use a;`. A blank line stands after the separator of its list.
 
 ### Two edits before rendering
 

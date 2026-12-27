@@ -125,8 +125,8 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			using found = await types();
 			const { node } = found;
 			const [str, int, float] = node.typeParameter();
-			expect(String(set(node, [int, float, str]))).toBe('dict[\n    # the key\n    int, float, str,\n]');
-			expect(String(set(node, [str, float]))).toBe('dict[\n    str, float,\n]');
+			expect(String(set(node, [int, float, str]))).toBe('dict[\n    # the key\n    int,\n    float,\n    str,\n]');
+			expect(String(set(node, [str, float]))).toBe('dict[\n    str,\n    float,\n]');
 			expect(String(set(node, [int]))).toBe('dict[\n    # the key\n    int,\n]');
 		});
 
@@ -142,15 +142,15 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			const { root, node } = found;
 			const hit = [...root.$query().$descendants].find((found: any) => found.$type === python.kinds.Identifier && String(found) === 'int');
 			expect(hit).not.toBe(node.typeParameter()[1]);
-			expect(String(set(node, [node.typeParameter()[0], hit]))).toBe('dict[\n    str, # the key\n    int,\n]');
+			expect(String(set(node, [node.typeParameter()[0], hit]))).toBe('dict[\n    str,\n    # the key\n    int,\n]');
 		});
 
 		it('wraps an item it did not give, one that reads the same included', async () => {
 			using found = await types();
 			const { engine, node } = found;
 			const [str, int] = node.typeParameter();
-			expect(String(set(node, [engine.build.identifier('bytes'), str, int]))).toBe('dict[\n    bytes, str, # the key\n    int,\n]');
-			expect(String(set(node, [str, engine.build.identifier('int')]))).toBe('dict[\n    str, int,\n]');
+			expect(String(set(node, [engine.build.identifier('bytes'), str, int]))).toBe('dict[\n    bytes, str,\n    # the key\n    int,\n]');
+			expect(String(set(node, [str, engine.build.identifier('int')]))).toBe('dict[\n    str,\n    int,\n]');
 		});
 
 		it('keeps the comment beside an item of an edited list', async () => {

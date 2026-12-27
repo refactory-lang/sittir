@@ -51,7 +51,7 @@ describe.each(['object', 'arena'] as const)('the separator of an edited list, in
 	};
 
 	it.each([
-		['type T = { a: string, b: number, c: boolean };', 'Comma', 'a: string,\nc: boolean'],
+		['type T = { a: string, b: number, c: boolean };', 'Comma', 'a: string, c: boolean'],
 		['type T = {\n  a: string\n  b: number\n  c: boolean\n};', 'AutomaticSemicolon', 'a: string\nc: boolean']
 	] as const)('is the one its own slot stores: %s', async (source, separator, printed) => {
 		const { engine, list } = await edited(source);
@@ -62,7 +62,7 @@ describe.each(['object', 'arena'] as const)('the separator of an edited list, in
 	it('is the default where the source wrote it, and for a list a builder made without choosing one', async () => {
 		const { engine, list } = await edited('type T = { a: string; b: number; c: boolean };');
 		expect(list.separator()).toBe(engine.kinds.Semi);
-		expect(String(list)).toBe('a: string;\nc: boolean');
+		expect(String(list)).toBe('a: string; c: boolean');
 		expect(engine.build.objectTypeContent(...list.items()).separator()).toBe(engine.kinds.Semi);
 	});
 });

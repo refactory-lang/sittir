@@ -79,13 +79,13 @@ describe("a block keeps its source's indentation step", () => {
 
 		it(`renders a ${step.length}-space block moved one level deeper at the new line's indentation plus its step`, () => {
 			const moved = movedInto(functionAt(engine.parse(source), 0));
-			expect(moved.$render()).toBe(`{\n  x();\n  function f() {\n  ${step}a();\n  ${step}b();\n  }\n}\n`);
+			expect(moved.$render()).toBe(`{\n  x();\n  function f() {\n  ${step}a();\n  ${step}b();\n  }\n}`);
 		});
 
 		it(`gives a built statement written into a ${step.length}-space block the writer's depth, in the adopted style`, () => {
 			const body = functionAt(adopting.parse(source, { adoptStyle: true }), 0).body();
 			const built = adopting.build.expressionStatement(adopting.build.identifier('c') as never);
-			expect(body.$with.statements(...body.statements(), built).$render()).toBe(`{\n${step}a();\n${step}b();\n${step}c;\n}\n`);
+			expect(body.$with.statements(...body.statements(), built).$render()).toBe(`{\n${step}a();\n${step}b();\n${step}c;\n}`);
 		});
 	}
 
@@ -97,7 +97,7 @@ describe("a block keeps its source's indentation step", () => {
 		});
 		rendersAs(root, 'function f() {\n  foo(a,\n      b);\n  // c\n  c();\n}\n');
 		const moved = movedInto(functionAt(engine.parse(source), 0));
-		expect(moved.$render()).toBe('{\n  x();\n  function f() {\n    foo(a,\n        b);\n    c();\n  }\n}\n');
+		expect(moved.$render()).toBe('{\n  x();\n  function f() {\n    foo(a,\n        b);\n    c();\n  }\n}');
 	});
 });
 

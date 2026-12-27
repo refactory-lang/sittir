@@ -67,7 +67,7 @@ const longer: readonly Case[] = [
 	['with nothing before the first where a line already ends', 'rust', 'struct S {\n    a: A }\nfn f() {}\n', again('StructItemNamed', 'body'), 'struct S {\n    a: A,\n    a: A }\nfn f() {}\n'],
 	['with the comment before the closing brace beside it', 'rust', 'struct S { a: A, /* d */ }\n', again('StructItemNamed', 'body'), 'struct S {\n    a: A,\n    a: A, /* d */ }\n'],
 	['one level below the braces around them', 'typescript', 'type T = { a: { b: B } };\n', again('ObjectType', 'members', 1), 'type T = { a: {\n    b: B;\n    b: B\n  } };\n'],
-	['on one line, where the grammar writes them so', 'rust', 'fn f() { g( a,  b ); }\n', (at) => at('CallExpression').$update((d: any) => { d.arguments.push(d.arguments[0]); }), 'fn f() { g( a, b, a ); }\n']
+	['on one line, where the grammar writes them so', 'rust', 'fn f() { g( a,  b ); }\n', (at) => at('CallExpression').$update((d: any) => { d.arguments.push(d.arguments[0]); }), 'fn f() { g( a,  b, a ); }\n']
 ];
 
 const statement = (root: any): any => root.statements()[0].body().statements()[0].content();

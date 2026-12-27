@@ -11760,7 +11760,7 @@ One kind's draft facts: its kind discriminant and the call of its builder as sou
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftFacts`
 
-What a draft needs to know of one kind, each by the slot's accessor name. `wrappers` gives the kind around a slot's content, `keys` the names a seated group shows on this kind, and `lists` the list kind an array assigned to a slot builds, for a slot without a wrapper. `check` is the source of the check a staged node can't run.
+What a draft needs to know of one kind, each by the slot's accessor name. `wrappers` gives the kind around a slot's content, `keys` the names a seated group shows on this kind, and `lists` the list kind an array assigned to a slot builds, for a slot without a wrapper. `lone` is the slot and the side of a list whose grammar spells its separator beside a lone item, where the kind takes a `delimiter` (`loneDelimiterSideOf`). `check` is the source of the check a staged node can't run.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftGroupKey`
 

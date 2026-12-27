@@ -31,9 +31,12 @@ export function baseCoordinate(at: NodeCoordinate, holder: object, written: Byte
 	return own;
 }
 
-export function standingRows({ trivia, withSides }: CarriedLayout): BaseRows {
+export function standingRows({ trivia, withSides, stretches }: CarriedLayout): BaseRows {
 	const rows = new BaseRows();
-	for (const side of OUTER_SIDES) {
+	for (const [at, side] of OUTER_SIDES.entries()) {
+		const divided = stretches?.[at] ?? [];
+		for (const span of divided) rows.stand(0, 0, side, span);
+		if (divided.length > 0) continue;
 		const entries: readonly unknown[] = (trivia as TriviaSides<unknown> | undefined)?.[side] ?? [];
 		const spans = entries.flatMap((entry) => (typeof entry === 'object' && entry !== null ? (coordinateOf(entry)?.$span ?? withSides ?? []) : []));
 		if (spans.length > 0) rows.stand(0, 0, side, spans.reduce((over, span) => spanOver(over, span)));

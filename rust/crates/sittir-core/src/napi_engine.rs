@@ -482,10 +482,10 @@ macro_rules! napi_engine {
         /// (`NodeLayout::text`), the bytes its template writes
         /// (`NodeLayout::written`) and those of it with its sides
         /// (`NodeLayout::with_sides`), in one call: `{ trivia?, units?,
-        /// slots?, flanks?, trailing?, text?, written?, withSides? }`, each
+        /// slots?, flanks?, trailing?, text?, written?, withSides?, stretches? }`, each
         /// field and each side only when it holds something. Refuses as
         /// `triviaSide` does.
-        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan }")]
+        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan; stretches?: import('@sittir/types').ByteSpan[][] }")]
         pub fn node_layout(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>> {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.node_layout(index)))
         }
@@ -1406,7 +1406,9 @@ macro_rules! napi_engine {
             /// last byte its template writes, then for each part the word and
             /// item of its site, both 0 for the record's own side, 0 for the
             /// leading side, 1 for a value and 2 for the trailing side, and its
-            /// first and last byte. A value is there with `values` alone, one
+            /// first and last byte. A side that a token of the value's holder
+            /// divides is one part for each stretch of it, in the order they
+            /// stand in. A value is there with `values` alone, one
             /// that has a text of its own. Refuses an engine already disposed,
             /// and a record that names no bytes.
             #[::napi_derive::napi]

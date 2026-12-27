@@ -14,10 +14,10 @@ export interface DraftGroupKey {
 export interface DraftItems {
 	readonly slot: string;
 	readonly wrapper?: string;
-	readonly loneTrails: boolean;
 }
 
 export interface DraftFacts {
+	readonly lone: readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined;
 	readonly many: readonly string[];
 	readonly units: readonly string[];
 	readonly texts: readonly string[];
@@ -85,7 +85,7 @@ const DRAFT_FUNCTIONS: readonly DraftFunction[] = [
 	{ name: 'settingKey', params: [KIND, SLOT], returns: 'string | undefined', answer: ({ facts }) => answerBySlot(facts.settings.map(([option, storageKey]) => [option, asciiJson(storageKey)]), 'undefined'), otherwise: 'undefined' },
 	{ name: 'itemsSlot', params: [KIND], returns: 'string | undefined', answer: ({ facts: { items } }) => answering(items === undefined ? undefined : asciiJson(items.slot)), otherwise: 'undefined' },
 	{ name: 'itemWrapper', params: [KIND], returns: 'ListViewWrapper | undefined', answer: ({ facts: { items } }) => answering(items?.wrapper), otherwise: 'undefined' },
-	{ name: 'loneTrails', params: [KIND], returns: 'boolean', answer: ({ facts: { items } }) => (items?.loneTrails === true ? answering('true') : undefined), otherwise: 'false' },
+	{ name: 'loneDelimiter', params: [KIND], returns: "readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined", answer: ({ facts: { lone } }) => answering(lone === undefined ? undefined : asciiJson(lone)), otherwise: 'undefined' },
 	{ name: 'shownNames', params: [KIND], returns: 'readonly string[]', answer: ({ facts: { keys, settings } }) => (keys.length + settings.length === 0 ? undefined : answering(asciiJson([...keys.map(({ name }) => name), ...settings.map(([option]) => option)]))), otherwise: '[]' },
 	{ name: 'checkDraft', params: [KIND, ['node', 'Readonly<Record<string, () => unknown>>'], ['handle', 'EngineHandle']], returns: 'void', answer: ({ facts: { check } }) => (check === undefined ? undefined : `${check}; return;`) }
 ];

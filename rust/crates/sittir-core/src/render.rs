@@ -905,6 +905,14 @@ pub trait RenderSink {
     fn take_blank_seam(&mut self) -> Option<HeldSeam> {
         None
     }
+    /// The blank line after a list's item, once that is written and before
+    /// `separator`, which stands between it and the next: set aside until the
+    /// separator is written (`take_blank_seam`), or left where it is held
+    /// where the separator `opens` the next item.
+    fn blank_after_item(&mut self, separator: &str, opens: bool) -> Option<HeldSeam> {
+        let _ = separator;
+        if opens { None } else { self.take_blank_seam() }
+    }
     /// Merge a seam set aside by `take_seam` back in, under two seam laws.
     /// Where the output already stands at a line start (text whose span
     /// includes its terminator), one break of the seam is already written: a

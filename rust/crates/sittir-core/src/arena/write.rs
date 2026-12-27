@@ -583,6 +583,7 @@ mod tests {
             base: None,
             written: None,
             with_sides: None,
+            stretches: None,
         }
     }
 

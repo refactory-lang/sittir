@@ -189,14 +189,14 @@ describe('a rebuilt list keeps the lines at its two ends and its trailing delimi
 		expect(args.$with.elements(items).$render()).toBe('(\n    1i32,\n    2i32,\n)');
 	});
 
-	it('keeps its trailing delimiter when an item is appended, and the gaps between its items take the options\' class', () => {
+	it('keeps its trailing delimiter and the gaps between its items when an item is appended', () => {
 		const args = firstWhere(rust.parse(broken), (value): value is ReturnType<typeof rust.build.arguments> => rust.is.arguments(value as never));
 		const items = args.elements();
 		if (items === undefined) throw new Error('expected arguments');
 		const appended = firstWhere(rust.parse('add(3i32);\n'), (value): value is ReturnType<typeof rust.build.arguments> => rust.is.arguments(value as never))
 			.elements()?.[0];
 		if (appended === undefined) throw new Error('expected an argument');
-		expect(args.$with.elements(...items, appended).$render()).toBe('(\n    1i32, 2i32, 3i32,\n)');
+		expect(args.$with.elements(...items, appended).$render()).toBe('(\n    1i32,\n    2i32, 3i32,\n)');
 	});
 
 	it('lands an item inserted after a set-apart item after its blank line, and gives the gap after it the options\' class (once both gaps took the options\' class)', () => {

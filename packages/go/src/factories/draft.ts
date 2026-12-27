@@ -3140,8 +3140,8 @@ export function itemWrapper(kind: number): ListViewWrapper | undefined {
 	return undefined;
 }
 
-export function loneTrails(_kind: number): boolean {
-	return false;
+export function loneDelimiter(_kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined {
+	return undefined;
 }
 
 export function shownNames(kind: number): readonly string[] {

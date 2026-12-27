@@ -43,7 +43,7 @@ describe.each(['object', 'arena'] as const)('a node of %s storage whose bytes', 
 			const renamed = root.$withEdits((draft: any) => void (draft.statements[0].body.statements[0].content.expression.arguments[1] = 'c'));
 			expect(String(renamed)).toBe(`fn f() { g${list.replace(`b${end})`, `c${end})`)}; }\n`);
 			root.$update((draft: any) => void draft.statements[0].body.statements[0].content.expression.arguments.push(b));
-			expect(String(root)).toBe(`fn f() { g(${text}, b, b${end}); }\n`);
+			expect(String(root)).toBe(`fn f() { g(${text}${gap}b, b${end}); }\n`);
 		});
 	});
 

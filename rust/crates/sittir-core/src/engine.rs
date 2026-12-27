@@ -1785,7 +1785,8 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// list's trailing choice (`NodeLayout::trailing`), the text a directive
     /// keeps (`NodeLayout::text`), what its template writes past its own ends
     /// (`NodeLayout::written`), where its sides end
-    /// (`NodeLayout::with_sides`) and, for the source's root, its flanks
+    /// (`NodeLayout::with_sides`), the stretches of a side in several
+    /// (`NodeLayout::stretches`) and, for the source's root, its flanks
     /// (`Backing::flanks`), found through one set of lookups.
     #[must_use]
     pub fn node_layout(&self, index: crate::types::NodeIndex) -> crate::layout::NodeLayout<G::Trivia> {
@@ -1798,13 +1799,22 @@ impl<G: EngineGrammar> ParsedTree<G> {
         let [leading, after] = [TriviaSide::Leading, TriviaSide::Trailing].map(side);
         let source = |entry: &SideEntry<G::Trivia>| if let SideEntry::Source { kind, span: Some(span), .. } = entry { Some((*kind, *span)) } else { None };
         let ends = [leading.iter().find_map(source), after.iter().rev().find_map(source)];
-        let with_sides = ends.iter().flatten().any(|&(kind, _)| kind == KindId::ERROR).then(|| {
-            let own = seating.lookups.borrow_mut().kid(index)?.span();
-            Some(Span { start: ends[0].map_or(own.start, |(_, span)| span.start), end: ends[1].map_or(own.end, |(_, span)| span.end) })
+        let own = if ends == [None; 2] { None } else { seating.lookups.borrow_mut().kid(index).map(|kid| kid.span()) };
+        let with_sides = own.filter(|_| ends.iter().flatten().any(|&(kind, _)| kind == KindId::ERROR));
+        let stretches = own.and_then(|own| {
+            let node = written.unwrap_or(own);
+            let spans = |entries: &[SideEntry<G::Trivia>]| entries.iter().filter_map(source).map(|(_, span)| span).collect::<Vec<_>>();
+            let of = |entries: &[Span], edge| Some(crate::layout::stretches(self.source.as_bytes(), entries, Some(edge))).filter(|found| found.len() > 1).unwrap_or_default();
+            let mut before = spans(&leading);
+            before.reverse();
+            let mut sides = [of(&before, node.start), of(&spans(&after), node.end)];
+            sides[0].reverse();
+            (sides != [const { Vec::new() }; 2]).then(|| Box::new(sides))
         });
         crate::layout::NodeLayout {
             written,
-            with_sides: with_sides.flatten(),
+            with_sides: with_sides.map(|own| Span { start: ends[0].map_or(own.start, |(_, span)| span.start), end: ends[1].map_or(own.end, |(_, span)| span.end) }),
+            stretches,
             flanks: if index == NodeIndex::ROOT { crate::read::SideLookup::flanks(&seating) } else { crate::layout_kinds::Flanks::default() },
             trailing,
             text,

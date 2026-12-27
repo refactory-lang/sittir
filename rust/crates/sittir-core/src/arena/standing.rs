@@ -10,6 +10,7 @@ use super::run_nodes::{from_edge, next_from};
 use super::side::{leaf_bytes, record_bytes, Bytes, RowFields, SideFacts};
 use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, Cell, CellWord, ReadShape};
+use crate::layout::stretches;
 use crate::options::Side;
 use crate::types::{narrow, Span};
 
@@ -23,7 +24,8 @@ pub enum Part {
 }
 
 /// Where `part` of the value at `site` of a record stands, or, with no site,
-/// of the record itself.
+/// of the record itself. A side in several stretches (`layout::stretches`) has
+/// one of these for each, in the order they stand in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Stands {
     pub site: Option<CellSite>,
@@ -57,7 +59,7 @@ pub fn standing(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bo
     let rows = rows.unwrap_or_default();
     let mut parts = if values || !rows.sites.is_empty() { text.body(at, own.span)? } else { Vec::new() };
     for (part, side, row) in [(Part::Leading, Side::Before, rows.leading), (Part::Trailing, Side::After, rows.trailing)] {
-        parts.extend(text.beside(row, edge_of(written, side), side)?.map(|span| Stands { site: None, part, span }));
+        parts.extend(text.beside(row, edge_of(written, side), side)?.into_iter().map(|span| Stands { site: None, part, span }));
     }
     Ok(Standing { written, parts })
 }
@@ -87,8 +89,9 @@ impl Value {
         if side == Side::Before { self.leading } else { self.trailing }
     }
 
-    fn holds(&self, part: Part, span: Span) -> Stands {
-        Stands { site: Some(self.site), part, span }
+    fn holds(&self, part: Part, spans: Vec<Span>) -> impl Iterator<Item = Stands> {
+        let site = Some(self.site);
+        spans.into_iter().map(move |span| Stands { site, part, span })
     }
 }
 
@@ -101,8 +104,10 @@ fn edge_of(span: Span, side: Side) -> u32 {
     if side == Side::Before { span.start } else { span.end }
 }
 
-fn over(one: Option<Span>, other: Span) -> Span {
-    one.map_or(other, |one| Span { start: one.start.min(other.start), end: one.end.max(other.end) })
+/// The outermost byte on `side` of `spans`, which stand in order; `edge` with
+/// none.
+fn far_of(spans: &[Span], edge: u32, side: Side) -> u32 {
+    if side == Side::Before { spans.first() } else { spans.last() }.map_or(edge, |&span| edge_of(span, side))
 }
 
 /// The text a record's bytes are of, by its entry.
@@ -134,35 +139,41 @@ impl Text<'_> {
         Ok(start.map(|start| Span { start: narrow(start), end: narrow(start + text.len()) }))
     }
 
-    /// The bytes of the entries `row` holds, from the first to the last, met
-    /// from the one next to byte `from` on its side `side` on; none for a row
-    /// of layout members alone, and with `found` cleared where the text does
-    /// not spell one of them there.
-    fn entries(&self, row: Option<CellWord>, from: u32, side: Side, found: &mut bool) -> Result<Option<Span>, ArenaError> {
-        let Some(row) = row.filter(|row| row.0 != 0) else { return Ok(None) };
+    /// The bytes of the entries `row` holds, met from the one next to byte
+    /// `from` on its side `side` on; empty for a row of layout members alone,
+    /// and none where the text does not spell one of them there.
+    fn entries(&self, row: Option<CellWord>, from: u32, side: Side) -> Result<Option<Vec<Span>>, ArenaError> {
+        let mut spans = Vec::new();
+        let Some(row) = row.filter(|row| row.0 != 0) else { return Ok(Some(spans)) };
         let far = if side == Side::Before { Side::After } else { Side::Before };
         let mut entries = ListCell::of_word(row, self.arena)?.cells(self.arena)?;
-        let mut span = None;
         while let Some(entry) = next_from(far, &mut entries) {
             let own = match Cell::decode(entry, self.arena)? {
                 Cell::Child { at, .. } => record_bytes(self.arena, at)?,
                 Cell::Leaf { text, .. } | Cell::Text { text } => leaf_bytes(self.arena, text)?,
                 _ => continue,
             };
-            let Some(there) = self.next(own, span.map_or(from, |span| edge_of(span, side)), side)? else {
-                *found = false;
-                return Ok(None);
-            };
-            span = Some(over(span, there));
+            let Some(there) = self.next(own, spans.last().map_or(from, |&span| edge_of(span, side)), side)? else { return Ok(None) };
+            spans.push(there);
         }
-        Ok(span)
+        Ok(Some(spans))
     }
 
-    /// `entries`, which the text spells there.
-    fn beside(&self, row: Option<CellWord>, from: u32, side: Side) -> Result<Option<Span>, ArenaError> {
-        let mut found = true;
-        let span = self.entries(row, from, side, &mut found)?;
-        if found { Ok(span) } else { Err(malformed("a side's entry its text does not spell", self.entry)) }
+    /// Where the side `row` of the value that ends at byte `from` on `side`
+    /// stands, whose entries the text spells there.
+    fn beside(&self, row: Option<CellWord>, from: u32, side: Side) -> Result<Vec<Span>, ArenaError> {
+        let entries = self.entries(row, from, side)?.ok_or(malformed("a side's entry its text does not spell", self.entry))?;
+        Ok(self.in_order(&entries, Some(from), side))
+    }
+
+    /// The stretches of `entries`, a side met from its value on, which ends at
+    /// byte `edge` on `side`, in the order they stand in.
+    fn in_order(&self, entries: &[Span], edge: Option<u32>, side: Side) -> Vec<Span> {
+        let mut found = stretches(self.bytes, entries, edge);
+        if side == Side::Before {
+            found.reverse();
+        }
+        found
     }
 
     /// The value the slot at `site` of a record holds, `held` its cell or
@@ -209,13 +220,13 @@ impl Text<'_> {
                 Says::Own(own) => {
                     let inward = if side == Side::Before { Side::After } else { Side::Before };
                     let there = self.next(own, edge, inward)?.is_some_and(|there| edge_of(there, side) == edge);
-                    Some(if there { self.beside(value.row(side), edge, side)?.map_or(edge, |span| edge_of(span, side)) } else { edge })
+                    Some(if there { far_of(&self.beside(value.row(side), edge, side)?, edge, side) } else { edge })
                 }
                 Says::Kind if value.row(side).is_none_or(|row| row.0 == 0) => None,
                 Says::Kind => {
                     let part = if side == Side::Before { Part::Leading } else { Part::Trailing };
-                    let there = self.body(at, span)?.into_iter().find(|stands| stands.site == Some(value.site) && stands.part == part);
-                    there.map(|stands| edge_of(stands.span, side)).filter(|&there| if side == Side::Before { there < edge } else { there > edge })
+                    let there: Vec<Span> = self.body(at, span)?.into_iter().filter(|stands| stands.site == Some(value.site) && stands.part == part).map(|stands| stands.span).collect();
+                    Some(far_of(&there, edge, side)).filter(|&there| if side == Side::Before { there < edge } else { there > edge })
                 }
             })
         })?;
@@ -227,7 +238,7 @@ impl Text<'_> {
     /// side.
     fn outer(&self, value: &Value, of: Span, record: Option<Address>, side: Side) -> Result<u32, ArenaError> {
         let inner = record.map_or(Ok(edge_of(of, side)), |at| self.edge(at, of, side))?;
-        Ok(self.beside(value.row(side), inner, side)?.map_or(inner, |span| edge_of(span, side)))
+        Ok(far_of(&self.beside(value.row(side), inner, side)?, inner, side))
     }
 
     /// Where the sides of each leaf, unit and keyword of the record at `at`,
@@ -249,8 +260,8 @@ impl Text<'_> {
                 continue;
             };
             if record.is_none() {
-                parts.extend(self.beside(value.leading, of.start, Side::Before)?.map(|span| value.holds(Part::Leading, span)));
-                parts.extend(self.beside(value.trailing, of.end, Side::After)?.map(|span| value.holds(Part::Trailing, span)));
+                parts.extend(value.holds(Part::Leading, self.beside(value.leading, of.start, Side::Before)?));
+                parts.extend(value.holds(Part::Trailing, self.beside(value.trailing, of.end, Side::After)?));
             }
             from += 1;
         }
@@ -287,7 +298,7 @@ impl Text<'_> {
                 parts.extend(within);
             } else {
                 let first = here.first().ok_or_else(not_there)?;
-                parts.extend(self.beside(first.leading, span.start, Side::Before)?.map(|span| first.holds(Part::Leading, span)));
+                parts.extend(first.holds(Part::Leading, self.beside(first.leading, span.start, Side::Before)?));
                 parts.extend(self.along(here, false, span.start, Side::After)?.ok_or_else(not_there)?);
             }
         }
@@ -300,29 +311,26 @@ impl Text<'_> {
     /// does not spell one of them there.
     fn along(&self, values: &[Value], leading: bool, mut from: u32, side: Side) -> Result<Option<Vec<Stands>>, ArenaError> {
         let mut parts = Vec::new();
-        let mut in_order: Vec<(&Value, Part)> = values.iter().flat_map(|value| [Part::Leading, Part::Value, Part::Trailing].map(|part| (value, part))).skip(usize::from(!leading)).collect();
-        if side == Side::Before {
-            in_order.reverse();
-        }
-        for (value, part) in in_order {
-            let mut found = true;
-            let there = match (part, value.says) {
-                (Part::Leading, _) => self.entries(value.leading, from, side, &mut found)?,
-                (Part::Trailing, _) => self.entries(value.trailing, from, side, &mut found)?,
-                (Part::Value, Says::Own(own)) => {
-                    let there = self.next(own, from, side)?;
-                    found = there.is_some();
-                    there
-                }
-                (Part::Value, _) => None,
-            };
-            if !found {
+        for at in 0..values.len() {
+            let at = if side == Side::Before { values.len() - 1 - at } else { at };
+            let value = values[at];
+            let row = |on: Side| value.row(on).filter(|_| leading || at > 0 || on == Side::After);
+            let first = if side == Side::Before { Side::After } else { Side::Before };
+            let Some(mut near) = self.entries(row(first), from, side)? else { return Ok(None) };
+            from = near.last().map_or(from, |&span| edge_of(span, side));
+            let own = if let Says::Own(own) = value.says { Some(self.next(own, from, side)?) } else { None };
+            if own == Some(None) {
                 return Ok(None);
             }
-            if let Some(span) = there {
-                from = edge_of(span, side);
-                parts.push(value.holds(part, span));
-            }
+            let own = own.flatten();
+            from = own.map_or(from, |own| edge_of(own, side));
+            let Some(far) = self.entries(row(side), from, side)? else { return Ok(None) };
+            from = far.last().map_or(from, |&span| edge_of(span, side));
+            near.reverse();
+            let (before, after) = if side == Side::Before { (&far, &near) } else { (&near, &far) };
+            parts.extend(value.holds(Part::Leading, self.in_order(before, own.map(|own| own.start), Side::Before)));
+            parts.extend(value.holds(Part::Value, own.into_iter().collect()));
+            parts.extend(value.holds(Part::Trailing, self.in_order(after, own.map(|own| own.end), Side::After)));
         }
         Ok(Some(parts))
     }

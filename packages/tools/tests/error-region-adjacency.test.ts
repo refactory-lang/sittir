@@ -68,12 +68,12 @@ describe('an ERROR region takes the gaps beside it from the options, as a built 
 		expect(errors).toEqual([{ $text: 'a ?', $before: undefined, $after: undefined }]);
 	});
 
-	it('renders an edited typescript declaration with the source\'s gaps beside its ERROR region, and one laid out anew with the options\'', () => {
+	it('renders an edited typescript declaration with the source\'s gaps beside its ERROR region, and beside a declarator put after it the options\'', () => {
 		const [declaration] = ts.parse('let x = 1 + ;\n').statements();
 		if (declaration === undefined || typeof declaration === 'number' || !ts.is.lexicalDeclaration(declaration)) throw new Error('expected a lexical declaration');
 		const declarators = declaration.declarators();
 		expect(declaration.$with.declarators(...declarators).$render()).toBe('let x = 1 + ;');
-		expect(declaration.$with.declarators(...declarators, declarators[0]).$render()).toBe('let x = 1 +, x = 1 +;');
+		expect(declaration.$with.declarators(...declarators, declarators[0]).$render()).toBe('let x = 1 +, x = 1 + ;');
 	});
 });
 

@@ -5166,14 +5166,14 @@ export function itemWrapper(kind: number): ListViewWrapper | undefined {
 	return undefined;
 }
 
-export function loneTrails(kind: number): boolean {
+export function loneDelimiter(kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined {
 	switch (kind) {
 		case 363 /* TupleTypeElements */:
 		case 371 /* TupleExpressionElements */:
 		case 443 /* TuplePatternElements */:
-			return true;
+			return ['items', 'trailing'];
 	}
-	return false;
+	return undefined;
 }
 
 export function shownNames(kind: number): readonly string[] {

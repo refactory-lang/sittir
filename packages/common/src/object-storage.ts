@@ -1,6 +1,6 @@
 import type { AnyUntypedNode, ByteSpan, CommitScope, NodeCoordinate, UnitSidesWire } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
-import { isKeptRun, ListChange, type DraftPlace } from './draft-list.ts';
+import { ListChange, type DraftPlace } from './draft-list.ts';
 import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
@@ -38,20 +38,26 @@ import {
 	copiedPosition,
 	CopyTokens,
 	isStorageKey,
+	isUnitItem,
+	itemRuns,
 	keepName,
 	mapSideEntries,
 	mapUnitSides,
+	namesIn,
 	PLAIN_KINDS,
 	realignedUnits,
 	storedLayoutOf,
 	toDetachedNodeData,
 	treeHandleOf,
 	type CarriedLayout,
+	type HeldItems,
+	type KnownOrigins,
 	type NodeDataLayout
 } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksLeft, lostFlanks } from './flanks.ts';
-import { isWithin, OUTER_SIDES, spanOver, withoutEnds, type BaseRows, type NotedRange, type OuterSide } from './base-slice.ts';
+import { isWithin, OUTER_SIDES, spanOver, withoutEnds, type BaseRows, type FormerValue, type NotedRange, type OuterSide } from './base-slice.ts';
+import { standingRuns } from './list-runs.ts';
 import { baseCoordinate, isOneTree, rowsOf, standingRows, type NodeBase } from './node-base.ts';
 import { ReplacementTable } from './replacement-table.ts';
 import { isCoordinate, type TriviaSideName } from './read.ts';
@@ -73,6 +79,7 @@ export interface SlotChange {
 	readonly key: string;
 	readonly value: unknown;
 	readonly ends?: () => readonly [first: DraftPlace | undefined, last: DraftPlace | undefined];
+	readonly known?: () => KnownOrigins;
 }
 
 export type ListOptions = readonly [delimiter: number | undefined, separator: number | undefined];
@@ -662,35 +669,51 @@ export class ObjectStorage {
 		const keeps = made.$type === from.$type && LIST_CHOICES.every((key) => made[key] === from[key] || base.slots.includes(key));
 		const lost = lostFlanks(stored.flanks, flanks);
 		const noted = lost.includes(true) ? { span: undefined } : undefined;
-		if (!rows.whole && !(keeps && changes.every(({ key, value }) => this.#noteSlot(rows, base, base.slots.indexOf(key) + 1, from[key], made[key], value, noted)))) rows.layAnew(slice);
+		if (!rows.whole && !(keeps && changes.every((change) => this.#noteSlot(rows, base, change, from[change.key], made[change.key], noted)))) rows.layAnew(slice);
 		return noted === undefined || rows.whole ? base : { ...base, at: { ...base.at, $span: withoutEnds(slice, lost, noted) } };
 	}
 
-	#noteSlot(rows: BaseRows, base: NodeBase, word: number, was: unknown, is: unknown, given: unknown, noted: NotedRange | undefined): boolean {
+	#noteSlot(rows: BaseRows, base: NodeBase, { key, value: given, known }: SlotChange, was: unknown, is: unknown, noted: NotedRange | undefined): boolean {
 		if (was === is) return true;
+		const word = base.slots.indexOf(key) + 1;
+		if (!Array.isArray(was) && !Array.isArray(is)) return this.#noteItem(rows, base, word, 0, was, is, noted);
 		const [stood, stands] = [itemsOf(was), itemsOf(is)];
-		if (stood.length !== stands.length) return false;
-		if (!(given instanceof ListChange)) return stood.every((item, at) => this.#noteItem(rows, base, word, at, item, stands[at], noted));
-		let at = 0;
-		for (const piece of given.pieces) {
-			if (isKeptRun(piece)) {
-				if (piece.start !== at) return false;
-				at += piece.length;
-				continue;
+		const runs = standingRuns(itemRuns(given instanceof ListChange ? given : itemsOf(given), this.#itemsIn(stood, base), known), stood.length, stands.length);
+		for (const run of runs) {
+			if (run.untouched) continue;
+			for (let n = 0; n < run.length; n++) {
+				const [was, is] = [stood[run.from + n], stands[run.item + n]];
+				if ((run.others && isUnitItem(is)) || !this.#noteItem(rows, base, word, run.from + n, was, is, noted, true)) return false;
 			}
-			for (let n = 0; n < piece.length; n++, at++) if (!this.#noteItem(rows, base, word, at, stood[at], stands[at], noted)) return false;
 		}
-		return true;
+		return rows.noteItems(word, stood.length, stands.length, runs, (item) => this.#formerItem(stood[item], undefined, base), noted);
 	}
 
-	#noteItem(rows: BaseRows, { at: slice }: NodeBase, word: number, item: number, was: unknown, is: unknown, noted: NotedRange | undefined): boolean {
+	#itemsIn(stood: readonly unknown[], { at: slice }: NodeBase): HeldItems<unknown> {
+		const { own, source } = namesIn(undefined);
+		const nameOf = (item: unknown): unknown => (isObject(item) ? coordinateIn(item, slice)?.$treeHandle : undefined) ?? own.held(item);
+		return { length: stood.length, at: (item) => stood[item], isAt: (item, at) => nameOf(item) === nameOf(stood[at]), names: { own: { given: nameOf, held: nameOf }, source } };
+	}
+
+	#noteItem(rows: BaseRows, base: NodeBase, word: number, item: number, was: unknown, is: unknown, noted: NotedRange | undefined, inList = false): boolean {
 		if (was === is) return true;
-		if (!isObject(was) || is === undefined || is === null) return false;
-		const stood = coordinateIn(was, slice);
-		const stands = isObject(is) ? coordinateIn(is, slice) : undefined;
-		const own = stood !== undefined && stands?.$treeHandle === stood.$treeHandle && (isWithin(stood.$span, stands.$span) || isWithin(stands.$span, stood.$span)) ? spanOver(stood.$span, stands.$span) : undefined;
+		if (is === undefined || is === null) return false;
+		const former = this.#formerItem(was, is, base);
+		return former !== undefined && rows.noteValue(word, item, former, { leaf: false, kind: isObject(is) ? (is as NodeData).$type : undefined, over: isObject(is) ? this.#overBoth(was, is, base) ?? coordinateIn(is, base.at)?.$span : undefined }, base.at.$span, noted, inList);
+	}
+
+	#overBoth(was: unknown, is: unknown, { at: slice }: NodeBase): ByteSpan | undefined {
+		if (!isObject(was) || !isObject(is)) return undefined;
+		const [stood, stands] = [coordinateIn(was, slice), coordinateIn(is, slice)];
+		return stood !== undefined && stands?.$treeHandle === stood.$treeHandle && (isWithin(stood.$span, stands.$span) || isWithin(stands.$span, stood.$span)) ? spanOver(stood.$span, stands.$span) : undefined;
+	}
+
+	#formerItem(was: unknown, is: unknown, base: NodeBase): FormerValue | undefined {
+		if (!isObject(was)) return undefined;
+		const stood = coordinateIn(was, base.at);
+		const own = this.#overBoth(was, is, base);
 		const layout = own === undefined ? storedLayoutOf(was) : undefined;
-		const former = {
+		return {
 			leaf: false,
 			kind: (was as NodeData).$type,
 			over: own ?? (stood === undefined ? undefined : spanOver(layout?.written, stood.$span)),
@@ -702,7 +725,6 @@ export class ObjectStorage {
 				return stored.base === undefined ? standingRows(stored) : rowsOf(stored.base);
 			}
 		};
-		return rows.noteValue(word, item, former, { leaf: false, kind: isObject(is) ? (is as NodeData).$type : undefined, over: own ?? stands?.$span }, slice.$span, noted);
 	}
 
 	#carriedLayout({ trivia, units, slots, flanks, trailing, text, base }: CarriedLayout & Pick<NodeDataLayout, 'base'>, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
@@ -735,7 +757,7 @@ export class ObjectStorage {
 			if (written.inner !== undefined) delete layout.flanks;
 			replaceIn(layout, (rows, slice) => {
 				if (written.inner !== undefined) rows.layAnew(slice);
-				for (const side of OUTER_SIDES) if (written[side] !== undefined) rows.replaceSide(0, 0, side, slice);
+				for (const side of OUTER_SIDES) if (written[side] !== undefined) rows.replaceOwnSide(side, slice);
 			});
 			data.$_layout = layout;
 		});
