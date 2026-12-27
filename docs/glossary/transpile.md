@@ -541,6 +541,10 @@ Which grammar a `tree-sitter generate` run builds: `base`, layer 1, in a scratch
 
 The conflict loop for one grammar package: read the saved resolutions (seeding them if missing), evaluate both layers once in a fresh process for each section's hash, rule count and upstream context (`evaluate-for-derivation.ts::evaluateForDerivation`), then settle the resolutions (`settleConflictResolutions`). Each probe writes its candidate set and runs `tree-sitter generate --json-summary`, a base probe in a scratch entry and a bound one in the package's `.sittir/`; the last, clean bound run leaves the generate outputs in place. Saved resolutions that turn out stale, or a derivation that cannot converge, become the blocking `conflict-resolutions-stale` or `conflict-unresolvable` record (`compiler/diagnostics/conflicts.ts`): the driver writes it as the package's `grammar-diagnostics.json` and throws `GrammarDiagnosticError`, which stops the regen. A settled run logs both sections' counts. A clean run's JSON summary goes to stdout and anything the grammar wrote to stderr before it stays on stderr (`splitGenerateStderr`), so a quiet regen shows only the latter.
 
+### `packages/codegen/src/transpile/conflict-driver.ts::generateInPlace`
+
+Runs `tree-sitter generate --json-summary` in a package's `.sittir/`. tree-sitter writes `grammar.json` before it builds the tables, so a generate that stops on a conflict leaves a new `grammar.json` beside the old `parser.c`. The old one is put back then, or the new one removed where there was none: `grammar.json` is always the grammar `parser.c` was generated from, which `compile-parser.ts::generatedFromCurrentGrammar` relies on.
+
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::runTreeSitterCliCapturing`
 
 Runs the tree-sitter CLI like `runTreeSitterCli`, with stdout passed through and stderr captured, and returns the exit status with stderr: the `--json-summary` report is written to stderr.
