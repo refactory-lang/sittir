@@ -33,14 +33,11 @@ pub struct RecordShape {
     /// Whether a node of this kind is one token, its own text: with no child
     /// its span is that token, where another kind's span holds fixed tokens.
     pub own_text: bool,
-    /// For each word of the record, the place in `order` of the cell at that
-    /// word (`RecordShape::rank_words`); none past the words a kind ranks.
-    pub ranks: &'static [u32],
 }
 
 impl RecordShape {
     /// No cells and no render-body facts, for a struct update to fill.
-    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], slots: &[], edges: [&[], &[]], own_text: false, ranks: &[] };
+    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], slots: &[], edges: [&[], &[]], own_text: false };
 
     /// Whether the kind is a token interior: a token of its own text that has
     /// slots, whose records alone can be opaque tokens
@@ -48,33 +45,6 @@ impl RecordShape {
     #[must_use]
     pub const fn interior(&self) -> bool {
         self.own_text && !self.slots.is_empty()
-    }
-
-    /// The rank `rank_words` gives a word no cell of `order` is at, and one
-    /// two of its cells are at.
-    pub const UNRANKED: u32 = u32::MAX;
-    pub const RANKED_TWICE: u32 = u32::MAX - 1;
-
-    /// Fills `ranks`, word for word, with the place in `order` of the cell at
-    /// each word, `UNRANKED` where no cell is and `RANKED_TWICE` where two
-    /// are. The derive stamps each kind's at compile time.
-    pub const fn rank_words(&self, ranks: &mut [u32]) {
-        let mut word = 0;
-        while word < ranks.len() {
-            ranks[word] = Self::UNRANKED;
-            word += 1;
-        }
-        let mut rank = 0;
-        while rank < self.order.len() {
-            if let BodySlot::Cell(cell) = self.order[rank] {
-                let cell = cell as usize;
-                if cell < self.cells.len() && (self.cells[cell].word as usize) < ranks.len() {
-                    let held = &mut ranks[self.cells[cell].word as usize];
-                    *held = if *held == Self::UNRANKED { crate::types::narrow(rank) } else { Self::RANKED_TWICE };
-                }
-            }
-            rank += 1;
-        }
     }
 }
 
@@ -332,18 +302,6 @@ mod tests {
     }
 
     #[test]
-    fn a_kind_s_words_rank_at_compile_time_by_the_place_of_their_cells_in_its_render_body() {
-        const CELLS: &[CellShape] = &[CellShape { word: 2, ..CellShape::BARE }, CellShape { word: 3, ..CellShape::BARE }, CellShape { word: 4, ..CellShape::BARE }];
-        const SHAPE: RecordShape = RecordShape { words: 6, cells: CELLS, order: &[BodySlot::Cell(1), BodySlot::Count { word: 5, kind: KindId(3), tokens: &[], field: None }, BodySlot::Cell(0), BodySlot::Cell(2), BodySlot::Cell(2)], ..RecordShape::BARE };
-        const RANKS: [u32; 6] = {
-            let mut ranks = [0; 6];
-            SHAPE.rank_words(&mut ranks);
-            ranks
-        };
-        assert_eq!(RANKS, [RecordShape::UNRANKED, RecordShape::UNRANKED, 2, 0, RecordShape::RANKED_TWICE, RecordShape::UNRANKED]);
-    }
-
-    #[test]
     fn a_chain_of_records_its_cells_name_is_admitted() {
         let mut image = BuiltImage::new();
         let leaf = image.record(LEAF, HEADER_WORDS, &[]);
@@ -367,16 +325,12 @@ mod tests {
     }
 
     #[test]
-    fn a_record_whose_side_record_holds_a_malformed_run_is_refused() {
-        const RUN: u32 = crate::arena::side::mask::RUN;
-        const RECORD_ENTRY: u32 = 1 << 31;
+    fn a_record_whose_side_record_holds_a_field_no_writer_writes_is_refused() {
+        const UNNAMED: u32 = 1 << 31;
         let mut image = BuiltImage::new();
-        let whole = BuiltImage::words(&mut image, &[RUN, 2, RECORD_ENTRY, 0]);
-        let cut = BuiltImage::words(&mut image, &[RUN, 1, RECORD_ENTRY]);
-        for (side, refusal) in [(whole, RECORD_ENTRY), (cut, RECORD_ENTRY)] {
-            let record = image.record(LEAF, HEADER_WORDS, &[(1, side.0)]);
-            assert_eq!(admit(&image, record, shape), Err(ArenaError::Malformed { what: "run record entry", word: refusal }));
-        }
+        let side = BuiltImage::words(&mut image, &[UNNAMED, 1]);
+        let record = image.record(LEAF, HEADER_WORDS, &[(1, side.0)]);
+        assert!(matches!(admit(&image, record, shape), Err(ArenaError::Malformed { word: UNNAMED, .. })));
     }
 
     #[test]

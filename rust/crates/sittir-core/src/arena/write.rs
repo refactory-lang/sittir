@@ -702,17 +702,14 @@ mod tests {
     }
 
     /// A read's record of `PAIR` whose cell at word 3 names a leaf of `NAME`
-    /// over bytes 70 to 73 of its source, the row of its run describing that
-    /// cell; answers the leaf's name.
+    /// over bytes 70 to 73 of its source; answers the leaf's name.
     fn read_pair(chunks: &mut ArenaChunks) -> crate::types::NodeId {
         use crate::arena::RecordSpace;
-        let facts = crate::arena::side::NodeFacts { kind: NAME, field: None, alias: None, named: true, extra: false, missing: false, holds_error: false };
         let source = chunks.intern(&format!("{}abc{}", " ".repeat(70), " ".repeat(17))).expect("a source");
         let mut read = crate::arena::ParsedWriter::new(chunks);
         read.open_read(source).expect("a read");
         let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
-        let row = crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0, site: Some(crate::arena::site::CellSite { word: 3, item: 0 }) };
-        let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 0, end: 90 }).expect("its span")), run: vec![row], ..SideRecord::default() }
+        let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 0, end: 90 }).expect("its span")), ..SideRecord::default() }
             .write(&mut |words| read.push(words))
             .expect("a side record");
         let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;

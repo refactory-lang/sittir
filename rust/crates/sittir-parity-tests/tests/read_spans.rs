@@ -5,12 +5,10 @@
 //! or of a build, whatever numbers the read's chunks took.
 #![cfg(feature = "arena")]
 
-use sittir_core::engine::Backing as _;
 use std::ops::Range;
 
-use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, RunNodes, MAX_CHUNKS};
+use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, RecordCells as _, RunNodes};
 use sittir_core::engine::Engine;
-use sittir_core::nodes::Nodes;
 use sittir_core::types::{NodeId, NodeIndex};
 use sittir_parity_tests::fixture_sources;
 use sittir_rust::render::AnyNode;
@@ -26,19 +24,17 @@ fn joined(n: usize) -> String {
     fixture_sources("rust").into_iter().take(n).collect::<Vec<_>>().join("\n")
 }
 
-/// The records a read left for the nodes of the tree its root heads.
+/// The records a read left under its root.
 fn records(engine: &Engine<RustGrammar>, root: Address) -> Vec<Address> {
-    let built = engine.written().built();
-    let tree = sittir_core::engine::Records::over(engine, &built, root).expect("a tree over the records");
-    let mut nodes = tree.nodes();
-    let (mut pending, mut found) = (vec![NodeIndex::ROOT], Vec::new());
-    while let Some(at) = pending.pop() {
-        if let Some(record) = tree.name_at(at).and_then(NodeId::as_record).map(Address) {
-            found.push(record);
-        }
-        pending.extend(nodes.kids(at).iter().map(|kid| kid.index));
-    }
-    found
+    sittir_parity_tests::records_under(&*engine.written().built(), root, AnyNode::shape)
+}
+
+/// The chunks `found` lie in, in order.
+fn chunks_of(found: &[Address]) -> Vec<u32> {
+    let mut chunks: Vec<u32> = found.iter().map(|at| at.chunk()).collect();
+    chunks.sort_unstable();
+    chunks.dedup();
+    chunks
 }
 
 fn spans(engine: &Engine<RustGrammar>, root: Address) -> Vec<Range<Address>> {
@@ -59,8 +55,7 @@ fn a_read_s_spans_hold_its_records_one_for_each_run_of_its_chunks_numbered_in_tu
     let root = parse(&mut engine, &joined(150));
     let found = records(&engine, root);
     let spans = spans(&engine, root);
-    let built = engine.written().built();
-    let chunks: Vec<u32> = (1..MAX_CHUNKS).filter(|&n| built.parsed_chunk(n) && built.chunk(n).is_some()).collect();
+    let chunks = chunks_of(&found);
     assert!(chunks.len() > 1, "the read took more than one chunk");
     assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
     assert!(found.iter().all(|at| spans.iter().any(|span| span.contains(at))), "every record lies in a span");
@@ -73,8 +68,7 @@ fn a_chunk_a_build_took_between_a_read_s_chunks_parts_its_spans() {
     let built = engine.written().built_mut().alloc_words(16).expect("a builder's chunk").chunk;
     let second = parse(&mut engine, &joined(150));
     let spans = spans(&engine, second);
-    let arena = engine.written().built();
-    let chunks: Vec<u32> = (1..MAX_CHUNKS).filter(|&n| arena.parsed_chunk(n) && arena.chunk(n).is_some()).collect();
+    let chunks = chunks_of(&records(&engine, second));
     assert!(chunks.windows(2).any(|pair| pair[0] < built && built < pair[1]), "the build's chunk lies between two of the reads' chunks {chunks:?}");
     assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
     let inside = Address::new(built, 0).expect("an address");

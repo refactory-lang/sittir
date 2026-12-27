@@ -38,7 +38,7 @@ use std::sync::Arc;
 
 use super::cell::{cells_in, header_of, record_cells, CellWord, ListCell, Lists, RELEASED};
 use super::memory::ChunkMem;
-use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
+use super::side::{RowFields, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, NewChunk, RecordShape, ARENA_RELEASED};
 use crate::types::KindId;
 
@@ -419,7 +419,7 @@ impl CountTable {
 
 /// The layout of a parsed record of a kind with no shape, an `ERROR` or an
 /// extra no reader reads, which hydration writes itself: a header and a side
-/// record, its children in its residual run.
+/// record.
 const SHAPELESS_RECORD: RecordShape = RecordShape { words: crate::record::HEADER_WORDS, cells: &[], ..RecordShape::BARE };
 
 /// The tags `Held::of` reads.
@@ -443,8 +443,6 @@ struct Releasing {
     stack: Vec<Held>,
     cells: Vec<(bool, CellWord)>,
     items: Vec<CellWord>,
-    named: Vec<Address>,
-    residual: Vec<Address>,
     texts: Vec<(Address, u32)>,
 }
 
@@ -921,8 +919,7 @@ impl ArenaChunks {
 
     /// Rolls back each live entry that starts in `span` with every count it
     /// holds: what a parsed tree placed before it was refused, which entries of
-    /// the same span alone name, a placed extra by its row as well as by its
-    /// placement. A chunk left with nothing live is freed.
+    /// the same span alone name. A chunk left with nothing live is freed.
     ///
     /// # Errors
     ///
@@ -1069,7 +1066,7 @@ impl ArenaChunks {
                         self.drop_count(Held::Side(next), walk)?;
                     }
                 } else {
-                    let (side, _) = SideRecord::read_facts(self, at)?;
+                    let side = SideRecord::read_facts(self, at)?;
                     if let Some(read) = side.read {
                         self.drop_count(Held::Side(read), walk)?;
                     }
@@ -1116,14 +1113,11 @@ impl ArenaChunks {
     /// parsed one, as its kind's shape lays out its cells: its side record,
     /// each list's run (`Held::Run`) and what each other cell names; a parsed
     /// record of a kind with no shape, an `ERROR` or an extra no reader
-    /// reads, is a header and a side record (`SHAPELESS_RECORD`). A parsed
-    /// record also gives back what its residual run alone names
-    /// (`drop_residual`).
+    /// reads, is a header and a side record (`SHAPELESS_RECORD`).
     fn release_record(&mut self, at: Address, kind: KindId, walk: &mut Releasing) -> Result<(), ArenaError> {
-        let parsed = self.parsed_chunk(at.chunk());
         let shape = match (self.shape)(kind) {
             Some(shape) => shape,
-            None if parsed => SHAPELESS_RECORD,
+            None if self.parsed_chunk(at.chunk()) => SHAPELESS_RECORD,
             None => return Err(malformed("released record kind", u32::from(kind.0))),
         };
         let mut cells = std::mem::take(&mut walk.cells);
@@ -1133,7 +1127,7 @@ impl ArenaChunks {
             Ok(())
         })?;
         let side = super::borrowed::side_of(self, at)?;
-        let dropped = if parsed { self.drop_residual(at, shape, side, walk) } else { Ok(()) }.and_then(|()| self.drop_record_cells(side, &cells, walk));
+        let dropped = self.drop_record_cells(side, &cells, walk);
         walk.cells = cells;
         dropped
     }
@@ -1153,36 +1147,6 @@ impl ArenaChunks {
             }
         }
         Ok(())
-    }
-
-    /// Drops the count of each record the residual run of the parsed record
-    /// at `at`, of shape `shape`, names that no cell or list item of it
-    /// names: an `ERROR`'s children, an extra no reader reads, and a placed
-    /// extra's placement count, which its row's count stands beside. The
-    /// one walk of a released record's items and run besides its cells.
-    fn drop_residual(&mut self, at: Address, shape: RecordShape, side: Address, walk: &mut Releasing) -> Result<(), ArenaError> {
-        let Some(run) = SideFacts::read(self, side)?.run else { return Ok(()) };
-        let (mut named, mut residual) = (std::mem::take(&mut walk.named), std::mem::take(&mut walk.residual));
-        named.clear();
-        residual.clear();
-        let found = record_cells(self, at, shape, Lists::Items, |_, _, word| {
-            named.push(word.address());
-            Ok(())
-        })
-        .and_then(|()| {
-            named.sort_unstable();
-            run.in_place(self)?.try_for_each(|entry| {
-                if let RunEntry::Record { at, .. } = entry? {
-                    if named.binary_search(&at).is_err() {
-                        residual.push(at);
-                    }
-                }
-                Ok(())
-            })
-        });
-        let dropped = found.and_then(|()| residual.iter().try_for_each(|&child| self.drop_count(Held::Record(child), walk)));
-        (walk.named, walk.residual) = (named, residual);
-        dropped
     }
 
     /// Frees chunk `chunk` when it is sealed and holds nothing live: a shared

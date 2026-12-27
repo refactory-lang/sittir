@@ -157,8 +157,6 @@ pub enum Cell {
     /// `id`, its holder's own node for a leaf that shares it, else its
     /// holder's cell site.
     NamedLeaf { kind: KindId, text: Address, id: crate::types::NodeId },
-    /// A parsed unit as a render names it, by `id` as `NamedLeaf` is.
-    NamedUnit { kind: KindId, id: crate::types::NodeId },
 }
 
 fn malformed(what: &'static str, word: u32) -> ArenaError {
@@ -249,7 +247,7 @@ impl Cell {
         match self {
             Cell::Absent => None,
             Cell::Text { .. } => Some(KindId::BLANK),
-            Cell::Leaf { kind, .. } | Cell::Child { kind, .. } | Cell::Unit { kind } | Cell::NamedLeaf { kind, .. } | Cell::NamedUnit { kind, .. } => Some(kind),
+            Cell::Leaf { kind, .. } | Cell::Child { kind, .. } | Cell::Unit { kind } | Cell::NamedLeaf { kind, .. } => Some(kind),
         }
     }
 

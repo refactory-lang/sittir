@@ -19,7 +19,7 @@ use std::sync::Arc;
 /// fills in its parent; and whether it is named or an extra. Whether it is
 /// an `ERROR` follows from the kind it is shown as (`Kid::error`). A read
 /// takes these of every node it visits; whether a node is `MISSING` or
-/// holds an error only an error search asks (`Nodes::missing`,
+/// holds an error only an error search asks (`TreeNodes::missing`,
 /// `Nodes::holds_error`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Kid {
@@ -193,12 +193,10 @@ pub trait Nodes<'t> {
     fn spelled_edge(&mut self, holder: &Kid, side: Side) -> Option<Kid>;
     /// The parent of the node at `index`, `None` for the root.
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex>;
-    /// Whether the node at `index` is `MISSING`: a token the parser
-    /// inserted, with no bytes.
-    fn missing(&mut self, index: NodeIndex) -> bool;
     /// Whether the node at `index` holds an error in its subtree, itself
     /// included: an `ERROR` or a `MISSING` node holds one, a lone `ERROR`
-    /// token too.
+    /// token too. A record holds none but the `ERROR` it is: a side holds the
+    /// others, and no record says where a `MISSING` node stood.
     fn holds_error(&mut self, index: NodeIndex) -> bool;
 
     /// The delimiter option the parse stored on the list `at`, itself `None`
@@ -292,7 +290,7 @@ pub trait Nodes<'t> {
     }
 
     /// Whether the node at `index` is a unit its holder's cell or flag names,
-    /// with no row of its own.
+    /// with no place in the source.
     fn is_unit(&mut self, index: NodeIndex) -> bool {
         let _ = index;
         false
@@ -395,6 +393,12 @@ impl<'t> TreeNodes<'t> {
         Self { tree, text, work, cursor: None }
     }
 
+    /// Whether the node at `index` is `MISSING`: a token the parser
+    /// inserted, with no bytes.
+    pub fn missing(&mut self, index: NodeIndex) -> bool {
+        self.node(index).is_missing()
+    }
+
     /// Navigation of what this one navigates that moves a copy of its
     /// cursor from where it stands, leaving its own where it is.
     #[must_use]
@@ -462,10 +466,6 @@ impl<'t> Nodes<'t> for TreeNodes<'t> {
             return Kid::of(&self.tree.root_node(), index, None);
         }
         Kid::at(self.reader(index))
-    }
-
-    fn missing(&mut self, index: NodeIndex) -> bool {
-        self.node(index).is_missing()
     }
 
     fn holds_error(&mut self, index: NodeIndex) -> bool {
@@ -569,8 +569,8 @@ impl<'t> Navigation<'t> {
     }
 
     /// The tree's cursor, standing on the node at `index`, for a reader
-    /// (`TreeNodes::reader`); `None` for navigation over rows, which holds
-    /// no tree.
+    /// (`TreeNodes::reader`); `None` for navigation over records, which
+    /// holds no tree.
     pub fn reader(&mut self, index: NodeIndex) -> Option<&mut tree_sitter::TreeCursor<'t>> {
         match self {
             Self::Tree(tree) => Some(tree.reader(index)),
@@ -643,10 +643,6 @@ impl<'t> Nodes<'t> for Navigation<'t> {
 
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex> {
         self.nodes().parent(index)
-    }
-
-    fn missing(&mut self, index: NodeIndex) -> bool {
-        self.nodes().missing(index)
     }
 
     fn holds_error(&mut self, index: NodeIndex) -> bool {

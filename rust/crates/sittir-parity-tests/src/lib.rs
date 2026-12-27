@@ -410,9 +410,8 @@ impl Rebuilt {
     }
 }
 
-/// Each record a read left under the parsed record at `root`, `root` first:
-/// the children each record's cells name (`cell_children`) and those its run
-/// names, the children no cell names.
+/// The records under the parsed record at `root`, it among them: each one a
+/// cell of its holder names and each one a side holds.
 ///
 /// # Panics
 ///
@@ -420,8 +419,6 @@ impl Rebuilt {
 #[cfg(feature = "arena")]
 #[must_use]
 pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> Vec<sittir_core::arena::Address> {
-    use sittir_core::arena::side::{RunEntry, SideRecord};
-    use sittir_core::arena::Address;
     let mut records = Vec::new();
     let mut pending = vec![root];
     let mut seen = std::collections::HashSet::new();
@@ -431,10 +428,41 @@ pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_cor
         }
         records.push(at);
         pending.extend(cell_children(arena, at, shape));
-        let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
-        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at } = *entry { Some(at) } else { None }));
+        pending.extend(row_records(arena, at));
     }
     records
+}
+
+/// The records the sides under the parsed record at `root` hold, its extras
+/// and `ERROR`s, by their bytes in the source.
+///
+/// # Panics
+///
+/// On a record, cell or row the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn side_records(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> std::collections::BTreeMap<(u32, u32), sittir_core::arena::Address> {
+    records_under(arena, root, shape)
+        .into_iter()
+        .flat_map(|at| row_records(arena, at))
+        .map(|at| {
+            let span = sittir_core::arena::record_span(arena, at).expect("an entry's bytes");
+            ((span.start, span.end), at)
+        })
+        .collect()
+}
+
+/// The records the rows of the record at `at` hold, in order.
+#[cfg(feature = "arena")]
+fn row_records(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address) -> Vec<sittir_core::arena::Address> {
+    use sittir_core::arena::{Cell, ListCell, RowFields};
+    let (_, _, rows) = RowFields::of_record(arena, at).expect("its rows");
+    let mut found = Vec::new();
+    for row in rows.iter().flat_map(RowFields::cells).filter(|row| row.0 != 0) {
+        let entries = ListCell::of_word(row, arena).and_then(|row| row.cells(arena)).expect("a row's entries");
+        found.extend(entries.filter_map(|entry| if let Ok(Cell::Child { at, .. }) = Cell::decode(entry, arena) { Some(at) } else { None }));
+    }
+    found
 }
 
 /// A named token a holder's render body writes, which navigation does not
@@ -535,7 +563,7 @@ pub fn read_kids<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine::
 /// Each node with a place in the source that `records` lists, beside the same
 /// node of `tree`, the root by being the root, at the span a record's root
 /// holds: its whole source. A record holds the kind its node stamps, so a
-/// tree node is matched by its stamped display.
+/// tree node is matched by that kind.
 ///
 /// # Panics
 ///
@@ -547,7 +575,7 @@ pub fn same_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine:
     read_kids::<G, _>(records)
         .into_iter()
         .map(|kid| {
-            let same = if kid.index == sittir_core::types::NodeIndex::ROOT { of_tree.next().map(|root| sittir_core::nodes::Kid { start: kid.start, end: kid.end, ..root }) } else { of_tree.by_ref().find(|other| (other.grammar, ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)) };
+            let same = if kid.index == sittir_core::types::NodeIndex::ROOT { of_tree.next().map(|root| sittir_core::nodes::Kid { start: kid.start, end: kid.end, ..root }) } else { of_tree.by_ref().find(|other| (ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.display, kid.start, kid.end)) };
             (same.unwrap_or_else(|| panic!("the tree holds no node for {kid:?}")), kid)
         })
         .collect()
@@ -564,7 +592,7 @@ pub fn tree_nodes<G: sittir_core::engine::EngineGrammar, B: sittir_core::engine:
     read_kids::<G, _>(records)
         .into_iter()
         .filter_map(|kid| {
-            let at = if kid.index == sittir_core::types::NodeIndex::ROOT { Some(0) } else { of_tree[from..].iter().position(|other| (other.grammar, ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.grammar, kid.display, kid.start, kid.end)).map(|at| from + at) }?;
+            let at = if kid.index == sittir_core::types::NodeIndex::ROOT { Some(0) } else { of_tree[from..].iter().position(|other| (ctx.stamped_kind(other.grammar, other.display), other.start, other.end) == (kid.display, kid.start, kid.end)).map(|at| from + at) }?;
             from = at + 1;
             Some((kid.index, of_tree[at].index))
         })
@@ -668,7 +696,8 @@ fn levels_by_position<G: sittir_core::engine::EngineGrammar + Copy, B: sittir_co
 }
 
 /// Each named node's edge chains on both sides, from a read's records,
-/// against the same node's chains by position in the tree it was read from.
+/// against the same node's chains by position in the tree it was read from,
+/// each level there at the kind its node stamps, the one a record holds.
 ///
 /// # Panics
 ///
@@ -692,7 +721,7 @@ pub fn edge_chains<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::
         for (same, kid) in same_nodes::<G, _>(&tree, &records) {
             let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
             for side in [Side::Before, Side::After] {
-                let in_source = levels_by_position(grammar, &tree, &same, side);
+                let in_source: Vec<_> = levels_by_position(grammar, &tree, &same, side).into_iter().map(|level| sittir_core::render::EdgeLevel { grammar: level.stamp, display: level.stamp, ..level }).collect();
                 let mut from_body = Vec::new();
                 seating.for_each_edge_level(sittir_core::slot::NodeIdOrCoordinate::of(id), side, &mut |level| from_body.push(level));
                 if from_body == in_source {
@@ -1025,8 +1054,10 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         let records = {
             let built = engine.written().built();
             let over = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
-            let (mut ours, mut theirs) = (over.nodes(), tree.nodes());
+            let sittir_core::nodes::Navigation::Runs(mut ours) = over.nodes() else { unreachable!("records are navigated by their cells") };
+            let mut theirs = tree.nodes();
             let mut records = std::collections::HashMap::new();
+            let entries = side_records(&*built, root, N::shape);
             let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
             while let Some((run, row)) = pending.pop() {
                 if let Some(at) = over.name_at(run).and_then(NodeId::as_record).map(sittir_core::arena::Address) {
@@ -1037,8 +1068,13 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
                     continue;
                 }
                 let aligned = sittir_core::arena::aligned_kids(grammar, &mut ours, run, &mut theirs, row);
-                assert_eq!(aligned.apart.map(|kid| (G::kind_name(kid.grammar), kid.start, kid.end, kid.named)), None, "{:?}: the tree holds each node a run lists, under {}", tree.source(), G::kind_name(theirs.kid(row).grammar));
+                assert_eq!(aligned.apart.map(|kid| (G::kind_name(kid.grammar), kid.start, kid.end, kid.named)), None, "{:?}: the tree holds each child the records list, under {}", tree.source(), G::kind_name(theirs.kid(row).grammar));
                 pending.extend(aligned.held.iter().map(|(one, same)| (one.index, same.index)));
+                for kid in aligned.unlisted.iter().filter(|kid| kid.entry()) {
+                    if let Some(&at) = entries.get(&(kid.start, kid.end)) {
+                        pending.push((ours.index_of(at).expect("an entry's record"), kid.index));
+                    }
+                }
             }
             records
         };

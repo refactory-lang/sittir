@@ -2,14 +2,14 @@
 //! record and the render's prepared overlay. A node's one prepare body runs
 //! over its record's handles (`RecordAt`), which hold keys only and write the
 //! overlay. A slot's handle takes each cell as a native slot takes its value:
-//! a parsed node, whatever cell names it, as its row's coordinate (a native
+//! a parsed node, whatever cell names it, as its node's id (a native
 //! `SlotValue::Coord`), and any other value through its type's
 //! `PrepareRecord` (a native `SlotValue::Node`).
 
 use std::borrow::Cow;
 use std::marker::PhantomData;
 
-use super::view::ParsedRow;
+use super::view::ParsedNode;
 use super::{checked_record, place_of, Address, PrepPlace, ArenaRead, ArenaError, Cell, HydrateNode, Prepared, RecordCtx, RecordView};
 use crate::layout::{SlotLayout, UnitSides};
 use crate::options::{ArmSite, Edges, Side};
@@ -189,7 +189,7 @@ impl RecordKey {
             Cell::Child { kind, at: record, .. } if claims(kind) => {
                 let view = view.child(record)?;
                 let (words, side_at) = checked_record(view, record, HEADER_WORDS, kind)?;
-                let place = place_of(view, record)?;
+                let place = place_of(view, record);
                 Ok(Self { node: view.node(), at: Some(record), side_at, header: super::header_word(words), place })
             }
             Cell::Leaf { kind, .. } if claims(kind) => Ok(Self { node: None, at: None, side_at: Address::NONE, header: 0, place: super::built_leaf_place(at.site)? }),
@@ -290,8 +290,8 @@ fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> R
         for entry in entries.iter_mut() {
             let crate::trivia::TriviaEntry::Record(record) = entry else { continue };
             let cell = Cell::Child { kind: record.record.kind, at: record.record.at, changed: crate::slot::ChangedEdges::default() };
-            let Some(row) = view.cell_row(cell)? else { continue };
-            let at = row.at(None);
+            let Some(node) = view.parsed_node(cell)? else { continue };
+            let at = node.at(None);
             if prep.sources.renders_as_source(at) {
                 let span = at.span(prep.sources).ok_or(malformed("record source", record.record.at.0))?;
                 let read = super::RunNodes::read_of(view.arena(), record.record.at)?;
@@ -307,8 +307,8 @@ fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> R
 /// its prepare: where it came from, from its tree; its stored slot layouts,
 /// from its side record or its tree. What
 /// prepare makes of it (its sides prepared, its slots' per-item separators)
-/// goes to the overlay. An envelope's content has none of these: its row's
-/// layout is its envelope's.
+/// goes to the overlay. An envelope's content has none of these: it is its
+/// envelope's node, whose layout is the envelope's.
 pub struct LayoutAt<'r, T> {
     key: RecordKey,
     keys: fn(u32, u32) -> Option<(&'static str, u32)>,
@@ -336,8 +336,8 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
     }
 
     /// The layouts its list slots store (`NodeLayout::slots`): a parsed
-    /// node's row's, a built node's side record's, `keys` naming each slot by
-    /// its word.
+    /// node's as its tree gives them, a built node's from its side record,
+    /// `keys` naming each slot by its word.
     fn stored_slots(&self, prep: &RecordPrep<'_, T>) -> Result<Vec<SlotLayout>, ArenaError> {
         if self.enveloped() {
             return Ok(Vec::new());
@@ -454,15 +454,15 @@ pub struct SlotAt<'r, T, N, const ADJACENT: bool = false> {
     node: Marker<'r, (T, N)>,
 }
 
-/// One present item of a slot: its cell, its site, and its row when it names
-/// a parsed node.
+/// One present item of a slot: its cell, its site, and the parsed node it
+/// names, if it does.
 #[derive(Debug, Clone, Copy)]
 struct Item {
     at: CellAt,
     site: Site<PrepPlace>,
-    row: Option<ParsedRow>,
-    /// The kind of a parsed unit its cell names with no row: it takes a
-    /// coordinate's edges.
+    node: Option<ParsedNode>,
+    /// The kind of a parsed unit, which takes the edges a parsed node's id
+    /// does.
     unit: Option<KindId>,
 }
 
@@ -522,7 +522,7 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
                 cell => cell,
             };
             let at = CellAt { cell, node: self.key.node, site: Some(site) };
-            Ok(Some(Item { at, site, row: view.cell_row(cell)?, unit }))
+            Ok(Some(Item { at, site, node: view.parsed_node(cell)?, unit }))
         };
         if !self.shape.run {
             return Ok(Items::One([item(view.slot_cell(words, record, self.shape)?, 0)?]));
@@ -547,8 +547,8 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
 impl<'r, T, N: PrepareRecord<T>, const ADJACENT: bool> ArmOf<RecordPrep<'r, T>> for SlotAt<'r, T, N, ADJACENT> {
     fn arm_among(&self, prep: &RecordPrep<'r, T>, ctx: &RenderContext<'_>, arms: &[ArmSite]) -> Option<KindId> {
         let item = *self.present(prep).first()?;
-        match item.row {
-            Some(row) => row.at(None).kind_in(ctx.sources).filter(|kind| arms.iter().any(|arm| arm.arm == *kind)),
+        match item.node {
+            Some(node) => node.at(None).kind_in(ctx.sources).filter(|kind| arms.iter().any(|arm| arm.arm == *kind)),
             None => arms.iter().map(|arm| arm.arm).find(|kind| N::kind_in(prep, item.at, &[*kind])),
         }
     }
@@ -569,8 +569,8 @@ fn prepare_item_in_place<T: Clone + 'static, N: PrepareRecord<T> + Prepare + Hyd
         prep.prepared.set_coordinate_edges(item.site, edges);
         return Ok(());
     }
-    let Some(row) = item.row else { return N::prepare_record(prep, item.at, ctx) };
-    let at = row.at(None);
+    let Some(node) = item.node else { return N::prepare_record(prep, item.at, ctx) };
+    let at = node.at(None);
     at.resolve(ctx.sources)?;
     if super::view::through_record(ctx.sources, item.at.cell) {
         let record = item.at;
@@ -603,7 +603,7 @@ impl<T, N> PresentItems for Fills<'_, '_, T, N> {
 impl<T, N: PrepareRecord<T>> GapItems for Fills<'_, '_, T, N> {
     fn fill_gap(&mut self, at: usize, side: Side, seam: SeamArm) {
         let item = self.items[at];
-        if item.row.is_some() || item.unit.is_some() {
+        if item.node.is_some() || item.unit.is_some() {
             fill_coordinate_gap(self.prep.prepared.coordinate_edges_mut(item.site), side, seam);
         } else if N::takes_gaps(item.at.cell) {
             let stored = stored_edges(self.prep, item.at);
@@ -618,15 +618,15 @@ impl<T, N: PrepareRecord<T>> SeatItems for Fills<'_, '_, T, N> {
         if let Some(kind) = item.unit {
             return seat_site(table, kind);
         }
-        match item.row {
-            Some(row) => coord_seat(row.at(None), table, ctx),
+        match item.node {
+            Some(node) => coord_seat(node.at(None), table, ctx),
             None => N::seat_record(self.prep, item.at, table, ctx).map(|(_, _, seat)| seat),
         }
     }
 
     fn fill_after(&mut self, at: usize, table: &[Option<SiteId>], ctx: &RenderContext<'_>, seam: impl FnOnce(SiteId) -> SeamArm) {
         let item = self.items[at];
-        if item.row.is_some() || item.unit.is_some() {
+        if item.node.is_some() || item.unit.is_some() {
             if let Some(seat) = self.seat_of(at, table, ctx) {
                 seat_coordinate(self.prep.prepared.coordinate_edges_mut(item.site), seam(seat));
             }
@@ -684,8 +684,8 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
     }
 
     /// A parsed item, between the seams its prepare gave it.
-    fn node_at(prep: &RecordPrep<'_, T>, item: Item, row: ParsedRow) -> NodeIdOrCoordinate<'static> {
-        row.at(prep.prepared.coordinate_edges(item.site))
+    fn node_at(prep: &RecordPrep<'_, T>, item: Item, node: ParsedNode) -> NodeIdOrCoordinate<'static> {
+        node.at(prep.prepared.coordinate_edges(item.site))
     }
 }
 
@@ -708,7 +708,7 @@ where
         if self.token(prep, ctx).is_some_and(|token| token.facet.as_deref() == Some(facet)) {
             return Ok(());
         }
-        if item.row.is_some() {
+        if item.node.is_some() {
             N::prepare_record(prep, item.at, ctx)?;
         }
         prep.prepared.set_facet(item.site, facet.to_owned());
@@ -728,8 +728,8 @@ where
     fn render_slot(&self, prep: &RecordPrep<'r, T>, ctx: &RenderContext<'_>, w: &mut dyn RenderSink) -> RenderResult {
         let items = self.items(prep).map_err(RenderError::Record)?;
         for item in items.into_iter().flatten() {
-            if let Some(row) = item.row {
-                let at = Self::node_at(prep, item, row);
+            if let Some(node) = item.node {
+                let at = Self::node_at(prep, item, node);
                 if !super::view::through_record(ctx.sources, item.at.cell) && prep.prepared.facet(item.site).is_none() {
                     crate::slot::write_coordinate(at, ADJACENT, w)?;
                     continue;
@@ -810,9 +810,9 @@ pub fn seat_through<T, C: PrepareRecord<T>>(prep: &RecordPrep<'_, T>, at: CellAt
     let key = RecordKey::of(prep, at, claims).ok()?;
     let slot = SlotAt::<T, C> { key, shape: cell, node: PhantomData };
     let content = *slot.present(prep).first()?;
-    match content.row {
-        Some(row) => {
-            let seat = coord_seat(row.at(None), table, ctx)?;
+    match content.node {
+        Some(node) => {
+            let seat = coord_seat(node.at(None), table, ctx)?;
             Some((at.site?, stored_edges(prep, at), seat))
         }
         None => C::seat_record(prep, content.at, table, ctx),

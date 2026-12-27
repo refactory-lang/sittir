@@ -371,8 +371,7 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     }
 }
 
-/// Write a parsed unit of `kind` that no row names, as a coordinate's bytes
-/// are written: the text `body` writes, and for a zero-width unit only the
+/// Write a parsed unit of `kind` as a coordinate's bytes are written: the text `body` writes, and for a zero-width unit only the
 /// seam it stands for (`RenderSink::unit_seam`).
 ///
 /// # Errors

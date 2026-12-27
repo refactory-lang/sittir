@@ -87,7 +87,7 @@ function nameOwnNode(arena: Arena, holder: number, site: readonly [number, numbe
 	if ((mask & format.sideAt) === 0) throw new Error("the read's record's side record starts with its span");
 	const width = textRefWords(arena.words(under, 2)[start + 1]!, format);
 	const span = Array.from(arena.words(under, 1 + width).subarray(start + 1, start + 1 + width));
-	const own = arena.push([format.sideAt | format.sideRead.bit | format.sideRun.atSite.bit, ...span, arena.readOf(holder), packedSite(site, format.nodeId)], 1);
+	const own = arena.push([format.sideAt | format.sideRead.bit | format.sideAtSite.bit, ...span, arena.readOf(holder), packedSite(site, format.nodeId)], 1);
 	(arena.words(rows, 2) as unknown as Uint32Array)[wordOf(rows, format) + 1] = own;
 }
 

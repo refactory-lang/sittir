@@ -21,8 +21,8 @@ use crate::trivia::NodeTrivia;
 use crate::trivia_store::{Place, Site};
 
 /// Where the overlay keeps a node's facts: the place the store keeps its
-/// sides at, or, for an envelope's content, which shares its envelope's row
-/// and has no place in the store, its cell's site in the envelope.
+/// sides at, or, for an envelope's content, which is its envelope's node and
+/// has no place in the store, its cell's site in the envelope.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum PrepPlace {
     Stored(Place),
@@ -31,7 +31,7 @@ pub enum PrepPlace {
 
 impl PrepPlace {
     /// The place the store keeps this node's sides at; none for an
-    /// envelope's content, whose row's sides are its envelope's.
+    /// envelope's content, whose sides are its envelope's.
     #[must_use]
     pub fn stored(self) -> Option<Place> {
         match self {

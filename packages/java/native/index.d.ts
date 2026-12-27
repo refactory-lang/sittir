@@ -476,8 +476,6 @@ export interface NativeParseOptions {
   adoptStyle?: boolean
 }
 
-export declare const NODE_ALIASED: number
-
 /**
  * r" The bits of a node's key that hold its holder's address, its
  * r" item and its slot word (`types::NodeId::HOLDER_BITS`,
@@ -488,10 +486,6 @@ export declare const NODE_ID_HOLDER_BITS: number
 export declare const NODE_ID_ITEM_BITS: number
 
 export declare const NODE_ID_WORD_BITS: number
-
-export declare const NODE_KIND_MASK: number
-
-export declare const NODE_RECORD: number
 
 /** A node index as JavaScript holds it: a whole number. */
 export type NodeIndex = number
@@ -641,8 +635,6 @@ export declare function renderBuiltLeafToFile(engine: object, owner: object, kin
  */
 export declare function renderToFile(engine: object, node: import('@sittir/types').WireNode, path: string, create: boolean, options?: object | undefined | null, reads?: readonly (readonly number[])[] | undefined | null): boolean
 
-export declare const RUN_ROW_WORDS: number
-
 /**
  * r" A side record's fields before a list's delimiters setting, each
  * r" one's mask bit and its words (`arena::side::field`).
@@ -666,11 +658,9 @@ export declare const SIDE_FIELD_DEPTH: number
 export declare const SIDE_FIELD_EDGES: number
 
 /**
- * r" A side record's fields after a list's settings, up to a parsed
- * r" node's run, the words a slot entry takes and the one that holds
- * r" its separator, a node's packed word's kind mask and its alias
- * r" and record bits, and the words a run's row entry takes before
- * r" its alias (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
+ * r" A side record's fields after a list's settings, the words a
+ * r" slot entry takes and the one that holds its separator
+ * r" (`arena::side::field`).
  */
 export declare const SIDE_FIELD_FLANKS: number
 
@@ -691,21 +681,15 @@ export declare const SIDE_FIELD_LEADING: number
  */
 export declare const SIDE_FIELD_NEXT: number
 
-export declare const SIDE_FIELD_NODE: number
-
 /**
  * r" An opaque token's mark, a bit of the mask that takes no words
  * r" (`arena::side::field::OPAQUE_TOKEN`).
  */
 export declare const SIDE_FIELD_OPAQUE_TOKEN: number
 
-export declare const SIDE_FIELD_PARENT: number
-
 export declare const SIDE_FIELD_POSITIONS: number
 
 export declare const SIDE_FIELD_READ: number
-
-export declare const SIDE_FIELD_RUN: number
 
 export declare const SIDE_FIELD_SEPARATOR_KIND: number
 

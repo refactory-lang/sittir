@@ -52,11 +52,11 @@ fn nodes_left<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, engine: &mut 
             accounted += 1;
             let aligned = sittir_core::arena::aligned_kids(grammar, &mut nodes, run, &mut theirs, row);
             assert_eq!(aligned.apart, None, "{name} {source:?}: the records and the tree hold the same children");
-            accounted += aligned.fixed.iter().map(|kid| kid.count).sum::<u32>();
+            accounted += aligned.unlisted.iter().map(|kid| kid.count).sum::<u32>();
             pending.extend(aligned.held.iter().map(|(met, kept)| (met.index, kept.index)));
         }
         assert_eq!(held, met, "{name} {source:?}: every node of the records stands for a node of the tree");
-        assert_eq!(accounted, descendant_count(&tree.tree().root_node()), "{name} {source:?}: every node the parser made is held or written by its holder");
+        assert_eq!(accounted, descendant_count(&tree.tree().root_node()), "{name} {source:?}: every node the parser made is held, written by its holder, or an entry of a side");
     }
     met
 }
@@ -210,27 +210,23 @@ fn a_read_s_records_store_the_layout_its_tree_does() {
     assert!(apart.is_empty(), "{} sources:\n{}", apart.len(), apart.iter().take(8).cloned().collect::<Vec<_>>().join("\n"));
 }
 
-/// Each `ERROR` the records of `source` hold: whether its record is its
-/// own, how many children it lists, its text, and the levels it opens.
-fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<(bool, usize, &str, i32)> {
+/// Each `ERROR` the records of `source` hold, the root or an entry of a
+/// side, in document order: how many children it lists, its text, and the
+/// levels it opens.
+fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<(usize, &str, i32)> {
     use sittir_core::types::KindId;
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let root = engine.parse_records::<N>(source).expect("a parse").root.expect("a root");
     let built = engine.written().built();
     let table = RunTable::default();
     let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
-    let mut errors = Vec::new();
-    nodes.walk(NodeIndex::ROOT, &mut |step, kid| {
-        if step == Step::Meet && kid.grammar == KindId::ERROR {
-            errors.push(*kid);
-        }
-        Visit::Enter
-    });
-    errors
-        .into_iter()
-        .map(|error| {
-            let own = matches!(nodes.site(error.index), Some(sittir_core::arena::NodeSite::Record(_)));
-            (own, nodes.kids(error.index).len(), &source[error.span().range()], nodes.depth_move(error.index, grammar.surface_kinds()).expect("its levels"))
+    let entries = sittir_parity_tests::side_records(&*built, root, G::shape).into_values();
+    std::iter::once(root)
+        .chain(entries)
+        .filter(|&at| sittir_core::arena::ArenaRead::header_kind(&*built, at) == Ok(KindId::ERROR))
+        .map(|at| {
+            let index = nodes.index_of(at).expect("its node");
+            (nodes.kids(index).len(), &source[nodes.kid(index).span().range()], nodes.depth_move(index, grammar.surface_kinds()).expect("its levels"))
         })
         .collect()
 }
@@ -238,9 +234,9 @@ fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(gram
 #[test]
 fn an_error_has_a_record_of_its_own_that_holds_its_text_and_no_node_under_it() {
     let kept = errors_kept::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "// lead\nfn f() {\n    a ) b;\n}\n@@ /* c */ @@@\n");
-    assert_eq!(kept, [(true, 0, "a )", 0), (true, 0, "@@ /* c */ @@@", 0)], "one in the block, one after the function");
+    assert_eq!(kept, [(0, "a )", 0), (0, "@@ /* c */ @@@", 0)], "one in the block, one after the function");
     let nested = errors_kept::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "\n    case *x,:\n        y = 0");
-    assert_eq!(nested.iter().map(|&(own, kids, ..)| (own, kids)).collect::<Vec<_>>(), [(true, 0)], "an ERROR that holds another: {nested:?}");
+    assert_eq!(nested.iter().map(|&(kids, ..)| kids).collect::<Vec<_>>(), [0], "an ERROR that holds another: {nested:?}");
 }
 
 /// What follows an `ERROR` is indented by the levels its text opens, so its
@@ -259,7 +255,7 @@ fn a_source_that_parses_to_an_error_alone_has_its_error_s_record_for_a_root() {
     for source in ["{\n  (a, ..) => a,\n  B(..) => c,\n  D::E{f: g, ..} => g\n}", "{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: |x| x, ..} => g\n}"] {
         let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);
         assert_ne!(tree.nodes().kids(NodeIndex::ROOT).len(), 0, "the parser's ERROR holds what it could not read");
-        assert_eq!(errors_kept::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source), [(true, 0, source, 0)]);
+        assert_eq!(errors_kept::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source), [(0, source, 0)]);
         let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
         let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
         let built = engine.written().built();
@@ -449,12 +445,10 @@ fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
     assert!(std::ptr::eq(first, second), "one source, one backer");
 }
 
-/// How many nodes with no record of their own the records of `name`'s
-/// fixtures keep in a slot, each found from its site and its site from where
-/// it is kept: a row from its site and its site from its row, and a leaf no
-/// row describes at its cell's site (`NodeSite::Leaf`), which names it.
+/// How many leaves the records of `name`'s fixtures hold, each found from
+/// its cell's site and its site from where it is kept (`NodeSite::Leaf`).
 fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
-    use sittir_core::arena::site::{node_site, row_sites, site_name, site_row, CellSite, RowSites, SiteRows};
+    use sittir_core::arena::site::{node_site, site_name, CellSite};
     use sittir_core::arena::{ArenaRead, Cell, NodeSite};
     let mut kept = 0;
     for source in fixture_sources(name) {
@@ -472,28 +466,21 @@ fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: Hydrate
             }
             Visit::Enter
         });
-        let (mut asked, mut known) = (SiteRows::default(), RowSites::default());
         for holder in records {
-            let sites = row_sites(arena, holder).unwrap_or_else(|refusal| panic!("{name} {source:?}: the sites of the record at {}: {refusal}", holder.0));
-            for &(row, site) in &sites {
-                assert_eq!(site_row(arena, holder, site), Ok(row), "{name} {source:?}: {site:?} of the record at {}", holder.0);
-                let named = if row == 1 { NodeSite::Record(holder) } else { NodeSite::Row { holder, word: row - 2 } };
-                assert!(tree.index_at(named).is_some(), "{name} {source:?}: row {row} of the record at {} is a node of its run", holder.0);
-                kept += 1;
-            }
+            let own = sittir_core::arena::side::SideRecord::read(arena, sittir_core::arena::Address(arena.words(holder, 2).expect("a header")[1])).expect("a side record").at_site;
             let shape = G::shape(arena.header_kind(holder).expect("a header")).expect("a record shape");
             let words = arena.words(holder, shape.words).expect("a record");
             for &cell in shape.cells {
                 for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
                     let site = CellSite { word: cell.word, item };
-                    if sites.iter().any(|&(_, described)| described == site) || !matches!(Cell::decode(value, arena), Ok(Cell::Leaf { .. })) {
+                    if own == Some(site) || !matches!(Cell::decode(value, arena), Ok(Cell::Leaf { .. })) {
                         continue;
                     }
                     let id = sittir_core::types::NodeId::leaf(holder.0, cell.word, item);
-                    let at = node_site(arena, G::shape, id, &mut asked).unwrap_or_else(|refusal| panic!("{name} {source:?}: {site:?} of the record at {}: {refusal}", holder.0));
+                    let at = node_site(arena, G::shape, id).unwrap_or_else(|refusal| panic!("{name} {source:?}: {site:?} of the record at {}: {refusal}", holder.0));
                     assert_eq!(at, NodeSite::Leaf(sittir_core::trivia_store::Site { holder, word: cell.word, item: sittir_core::types::ItemIndex(item) }), "{name} {source:?}: {site:?} of the record at {}", holder.0);
                     assert!(tree.index_at(at).is_some(), "{name} {source:?}: the leaf at {site:?} of the record at {} is a node of its record", holder.0);
-                    assert_eq!(site_name(arena, at, &mut known), Ok(Some(id)), "{name} {source:?}: the leaf at {site:?} of the record at {} is named by its site", holder.0);
+                    assert_eq!(site_name(at), Some(id), "{name} {source:?}: the leaf at {site:?} of the record at {} is named by its site", holder.0);
                     kept += 1;
                 }
             }

@@ -22,12 +22,12 @@ pub struct BackerParity {
 
 /// Each node of the tree `nodes` navigates compared with the node the
 /// records `parsed` is over answer in its place, from the record's node
-/// `root` down: its facts but its index and count, its span below the root,
-/// whether it is `MISSING` and whether it holds an error, its depth move,
-/// its children, their parents and its edges, and, for a node with a
-/// record, whether each leaf and unit cell of it names one of its rows
-/// (`cells_name_rows`). A node of the tree the records answer no node for
-/// differs, but for one its holder writes itself (`AlignedKids::fixed`).
+/// `root` down: the kind a read stamps it, its field, whether it is named,
+/// its span below the root, its depth move, its children, their parents and
+/// its edges, and, for a node with a record, whether each leaf cell of it
+/// names its node (`cells_name_leaves`). A node of the tree the records
+/// answer no node for differs, but for one its holder's record leaves out
+/// (`AlignedKids::unlisted`), with all under it.
 ///
 /// # Errors
 ///
@@ -42,7 +42,8 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
     let decided = parsed.grammar().decided_kind();
     while let Some((run, row)) = pending.pop() {
         let kept = nodes.kid(row);
-        let (met, kept) = (runs.kid(run), crate::nodes::Kid { display: decided(kept.grammar, kept.display), ..kept });
+        let shown = decided(kept.grammar, kept.display);
+        let (met, kept) = (runs.kid(run), crate::nodes::Kid { grammar: shown, display: shown, ..kept });
         if crate::nodes::Nodes::is_unit(&mut runs, run) {
             let same = (met.named, met.field, met.extra) == (kept.named, kept.field, kept.extra);
             agree[row.0 as usize..(row.0 + kept.count) as usize].fill(same);
@@ -50,22 +51,23 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
         }
         let top = row == NodeIndex::ROOT;
         let aligned = aligned_kids(parsed.grammar(), &mut runs, run, nodes, row);
-        let spelled: Vec<crate::nodes::Kid> = aligned.held.iter().map(|&(met, _)| met).filter(|kid| kid.width() > 0 && !crate::nodes::Nodes::is_unit(&mut runs, kid.index)).collect();
-        let edge = |child: Option<&crate::nodes::Kid>, side| child.filter(|child| child.span().at_edge(met.span(), side)).map(|child| child.index);
+        let placed = aligned.held.iter().filter(|(met, _)| !crate::nodes::Nodes::is_unit(&mut runs, met.index)).map(|&(_, kept)| kept);
+        let mut spelled: Vec<crate::nodes::Kid> = placed.chain(aligned.unlisted.iter().copied().filter(|kid| kid.entry() && met.count != 1)).filter(|kid| kid.width() > 0).collect();
+        spelled.sort_unstable_by_key(|kid| kid.index);
+        let named = |kid: &crate::nodes::Kid| (decided(kid.grammar, kid.display), kid.start, kid.end);
+        let edge = |child: Option<&crate::nodes::Kid>, side| child.filter(|child| child.span().at_edge(met.span(), side)).map(named);
         let same = crate::nodes::Kid { index: kept.index, count: kept.count, start: if top { kept.start } else { met.start }, end: if top { kept.end } else { met.end }, ..met } == kept
-            && runs.missing(run) == nodes.missing(row)
-            && runs.holds_error(run) == nodes.holds_error(row)
             && runs.depth_move(run, kinds) == Ok(members.between(row, row + kept.count))
             && aligned.apart.is_none()
             && aligned.held.iter().all(|(kid, _)| runs.parent(kid.index) == Some(run))
-            && runs.spelled_edge(&met, crate::options::Side::Before).map(|kid| kid.index) == edge(spelled.first(), crate::options::Side::Before)
-            && runs.spelled_edge(&met, crate::options::Side::After).map(|kid| kid.index) == edge(spelled.last(), crate::options::Side::After)
+            && runs.spelled_edge(&met, crate::options::Side::Before).as_ref().map(named) == edge(spelled.first(), crate::options::Side::Before)
+            && runs.spelled_edge(&met, crate::options::Side::After).as_ref().map(named) == edge(spelled.last(), crate::options::Side::After)
             && match runs.site(run) {
-                Some(super::NodeSite::Record(at)) => cells_name_rows::<N>(&mut runs, built, at).map_err(|refusal| refusal.to_string())?,
+                Some(super::NodeSite::Record(at)) => cells_name_leaves::<N>(&mut runs, built, at).map_err(|refusal| refusal.to_string())?,
                 _ => true,
             };
         agree[row.0 as usize] = same;
-        for token in &aligned.fixed {
+        for token in &aligned.unlisted {
             agree[token.index.0 as usize..(token.index.0 + token.count) as usize].fill(true);
         }
         pending.extend(aligned.held.iter().map(|(met, kept)| (met.index, kept.index)));
@@ -88,9 +90,10 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
 pub struct AlignedKids {
     /// Each child the read holds, as the records list it and as the tree does.
     pub held: Vec<(crate::nodes::Kid, crate::nodes::Kid)>,
-    /// Each child of the tree its holder's template writes, and each of an
-    /// `ERROR`, which is its text: the records don't list them.
-    pub fixed: Vec<crate::nodes::Kid>,
+    /// Each child of the tree the records don't list: one its holder's
+    /// template writes, an extra or an `ERROR`, which a side holds, and each
+    /// of an `ERROR` or a leaf, which is its text.
+    pub unlisted: Vec<crate::nodes::Kid>,
     /// The first child of either that the other has no place for.
     pub apart: Option<crate::nodes::Kid>,
 }
@@ -99,15 +102,17 @@ pub struct AlignedKids {
 /// at `row` in `tree`: a node with a place by its kinds and span, in order; a
 /// unit by its kind and its slot route, as one of its holder's units in any
 /// order, since the records list a holder's units and flags as its render
-/// body writes its slots and the source may write them in another; and a
-/// child the holder routes as a fixed token or a separator, or that an
-/// `ERROR` holds, as one the records don't list. A holder read without routing its children, an
+/// body writes its slots and the source may write them in another; and an
+/// extra or an `ERROR`, a child the holder routes as a fixed token or a
+/// separator, and one of a node the records hold as its text alone, as one
+/// the records don't list. A holder read without routing its children, an
 /// envelope, holds its content in its slot. A unit either side has and the
 /// other lacks is apart.
 pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut dyn crate::nodes::Nodes<'_>, run: NodeIndex, tree: &mut dyn crate::nodes::Nodes<'_>, row: NodeIndex) -> AlignedKids {
     use crate::read::Route;
     let (met, kept) = (records.kids(run), tree.kids(row));
     let at = tree.kid(row);
+    let text = at.error() || records.kid(run).count == 1;
     let routed = grammar.slot_routes(tree, &at);
     let route = |kid: &crate::nodes::Kid| routed.as_ref().and_then(|routed| routed.children.iter().position(|child| child.index == kid.index).map(|found| routed.routes[found]));
     let (units, placed): (Vec<_>, Vec<_>) = met.iter().copied().partition(|one| records.is_unit(one.index));
@@ -116,15 +121,19 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
     let mut aligned = AlignedKids::default();
     let decided = grammar.decided_kind();
     for kid in kept.iter() {
+        if kid.entry() || text {
+            aligned.unlisted.push(*kid);
+            continue;
+        }
         let unit = (routed.is_none() || matches!(route(kid), Some(Route::Slot { .. }))).then(|| units.iter().zip(&taken).position(|(one, &taken)| !taken && (one.grammar == kid.grammar || one.grammar == kid.display || grammar.unit_id(tree, kid) == Some(one.grammar)))).flatten();
-        if let Some(one) = placed.get(next_placed).filter(|one| (one.grammar, one.display, one.start, one.end) == (kid.grammar, decided(kid.grammar, kid.display), kid.start, kid.end)) {
+        if let Some(one) = placed.get(next_placed).filter(|one| (one.display, one.start, one.end) == (decided(kid.grammar, kid.display), kid.start, kid.end)) {
             aligned.held.push((*one, *kid));
             next_placed += 1;
         } else if let Some(at) = unit {
             aligned.held.push((units[at], *kid));
             taken[at] = true;
-        } else if at.error() || matches!(route(kid), Some(Route::Layout | Route::Separator { .. })) {
-            aligned.fixed.push(*kid);
+        } else if matches!(route(kid), Some(Route::Layout | Route::Separator { .. })) {
+            aligned.unlisted.push(*kid);
         } else {
             aligned.apart = aligned.apart.or(Some(*kid));
         }
@@ -134,41 +143,17 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
     aligned
 }
 
-/// Whether each leaf and unit cell of the record at `at` in `arena` names a
-/// node of `runs`: by the row of its holder's run that records its site
-/// (`RunNodes::row_index`), or a leaf no row describes by its site
-/// (`NodeSite::Leaf`); a leaf one of its `TextRef`'s kind and span, a unit
-/// one only where a row records its site.
-fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address) -> Result<bool, super::ArenaError> {
-    let cells = super::view::parsed_cells(arena, at, N::shape)?;
+/// Whether each leaf cell of the record at `at` in `arena` names a node of
+/// `runs` by its site (`site::node_site`): one of its `TextRef`'s kind and
+/// span, the record's own or one under it.
+fn cells_name_leaves<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address) -> Result<bool, super::ArenaError> {
     let own = runs.index_of(at)?;
-    let mut rows = super::side::HolderRows::new(arena, at);
-    for (shape, item, cell) in cells {
-        let site = super::site::CellSite { word: shape.word, item };
-        let named = match cell {
-            Cell::Leaf { kind, text, .. } => {
-                let index = match rows.site_index(site)? {
-                    Some(row) => Some(runs.row_index(at, row.0)?),
-                    None => runs.index_at(super::NodeSite::Leaf(crate::trivia_store::Site { holder: at, word: shape.word, item: crate::types::ItemIndex(item) })),
-                };
-                match index {
-                    Some(index) => {
-                        let kid = runs.kid(index);
-                        kid.span() == super::side::leaf_span(arena, at, text)? && kid.display == kind && (index == own || runs.parent(index).is_some())
-                    }
-                    None => false,
-                }
-            }
-            Cell::Unit { kind } if kind != KindId::BLANK => match rows.site_index(site)? {
-                Some(row) => {
-                    let index = runs.row_index(at, row.0)?;
-                    (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
-                }
-                None => true,
-            },
-            _ => true,
-        };
-        if !named {
+    for (shape, item, cell) in super::view::parsed_cells(arena, at, N::shape)? {
+        let Cell::Leaf { kind, text, .. } = cell else { continue };
+        let site = super::site::node_site(arena, N::shape, crate::types::NodeId::leaf(at.0, shape.word, item))?;
+        let Some(index) = runs.index_at(site) else { return Ok(false) };
+        let kid = runs.kid(index);
+        if kid.span() != super::side::leaf_span(arena, at, text)? || (index != own && (kid.display != kind || runs.parent(index).is_none())) {
             return Ok(false);
         }
     }
@@ -214,4 +199,3 @@ pub trait RecordGrammar: EngineGrammar<Trivia: super::WriteCell<<Self as EngineG
     /// node).
     fn slot_key(kind: KindId, word: u32, item: u32) -> Option<(&'static str, u32)>;
 }
-

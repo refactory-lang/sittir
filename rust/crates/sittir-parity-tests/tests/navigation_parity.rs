@@ -23,13 +23,13 @@
 //! second occurrence of one mismatch is a line of its own. The audit also
 //! records how many holders it visited in each source, so a change that
 //! stops it reaching a holder changes the answer instead of passing quietly.
-//! The placed reader also records each node's stored sides as the run-walking
+//! The placed reader also records each node's stored sides as the records'
 //! reader returns them, so a comment lost between the read and the store
 //! changes it.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::SideRecord;
-use sittir_core::arena::site::{node_site, CellSite, SiteRows};
+use sittir_core::arena::site::{node_site, CellSite};
 use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, NodeSite, RecordCells, RecordGrammar};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
@@ -123,8 +123,8 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
     let (mut text_nodes, mut edges, mut depths, mut lists, mut lines, mut queries) = (String::new(), String::new(), String::new(), String::new(), String::new(), String::new());
     for &(level, kid) in &walked {
         let stamped = ctx.stamped_kind(kid.grammar, kid.display);
-        let (missing, holds_error) = (nodes.missing(kid.index), nodes.holds_error(kid.index));
-        let _ = writeln!(text_nodes, "{}{} count={} missing={missing} error={holds_error} unit={}", "  ".repeat(level), kid_text::<G>(language, &kid, stamped), nodes.counted(kid).count, nodes.is_unit(kid.index));
+        let holds_error = nodes.holds_error(kid.index);
+        let _ = writeln!(text_nodes, "{}{} count={} error={holds_error} unit={}", "  ".repeat(level), kid_text::<G>(language, &kid, stamped), nodes.counted(kid).count, nodes.is_unit(kid.index));
         let at = format!("{}{}", "  ".repeat(level), kind_text::<G>(stamped));
         if let Some(id) = id_of(kid.index) {
             let place = NodeIdOrCoordinate::of(id);
@@ -220,7 +220,6 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
         sittir_core::nodes::Navigation::Runs(runs) => runs,
         sittir_core::nodes::Navigation::Tree(_) => unreachable!("records are navigated by their runs"),
     };
-    let mut sites = SiteRows::default();
     let mut found = Vec::new();
     let mut visited = 0;
     for holder in sittir_parity_tests::records_under(arena, root, N::shape) {
@@ -234,7 +233,7 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                 let (index, unit) = match Cell::decode(value, arena).expect("a cell") {
                     Cell::Child { at, .. } => (runs.index_of(at).ok(), false),
                     held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if own != Some(CellSite { word: cell.word, item }) => {
-                        let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item), &mut sites) {
+                        let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item)) {
                             Ok(NodeSite::Unit(_)) | Err(_) => None,
                             Ok(kept) => runs.index_at(kept),
                         };
@@ -352,14 +351,6 @@ fn by_key(text: &str) -> Result<BTreeMap<String, String>, String> {
         }
     }
     Ok(table)
-}
-
-#[test]
-fn the_edge_record_names_the_grammar_and_display_kinds_where_an_alias_parts_them() {
-    for grammar in grammars().into_iter().filter(|grammar| ["python", "rust", "typescript"].contains(&grammar.name)) {
-        let parted = (grammar.sources)().iter().filter(|source| (grammar.answer)(grammar.name, &grammar.language, source).0["edges"].contains("[grammar=")).count();
-        assert!(parted > 0, "{}: no fixture has an edge level whose grammar or display kind differs from its stamped kind, so the edge record cannot show a reader returning the stamped kind in all three", grammar.name);
-    }
 }
 
 #[test]

@@ -191,7 +191,7 @@ pub struct ErrorRegion {
 /// error, and never of an ERROR node: a region nested in another is part of
 /// it.
 #[must_use]
-pub fn error_regions(nodes: &mut dyn Nodes<'_>) -> Vec<ErrorRegion> {
+pub fn error_regions(nodes: &mut TreeNodes<'_>) -> Vec<ErrorRegion> {
     let mut regions = Vec::new();
     let mut pending: Vec<(Kid, Option<Kid>)> = vec![(nodes.kid(NodeIndex::ROOT), None)];
     while let Some((kid, parent)) = pending.pop() {
@@ -638,7 +638,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// `sides`, or from `seating` when absent.
     fn snapshot_from(&self, seating: &Seating<'_, G, Self>, sides: Option<&dyn crate::read::SideLookup>, at: Kid, from: u32, holder: Option<u32>) -> Result<crate::layout::SnapshotLayouts<G::Trivia>, crate::read::ReadError> {
         let measure = self.snapshot_measure(at.index, from, holder)?;
-        if !self.grammar().admits(at.grammar, at.display) {
+        if !Self::OVER_RECORDS && !self.grammar().admits(at.grammar, at.display) {
             return Err(crate::read::ReadError::Unadmitted { kind: at.grammar, index: at.index });
         }
         let mut ctx = self.read_ctx().inline_units().with_sides(sides.unwrap_or(seating)).snapshot(measure);
@@ -765,6 +765,17 @@ pub trait Backing<G: EngineGrammar>: Sized {
         Ok((items, resume))
     }
 
+    /// The unit id `kid`, a child of `holder`, is held by, and the route a
+    /// `holder` that routes its children gives it: over a tree, what the
+    /// read makes of it (`unit_under`); over records, what the slot that
+    /// lists it holds, with no route.
+    fn child_unit(&self, nodes: &mut dyn Nodes<'_>, holder: &Kid, kid: &Kid) -> (Option<KindId>, Option<Result<crate::read::Route, crate::read::ReadError>>) {
+        if Self::OVER_RECORDS {
+            return (nodes.is_unit(kid.index).then_some(kid.grammar), None);
+        }
+        unit_under(self.grammar(), nodes, holder, kid)
+    }
+
     /// The walk `descendants_under` makes, giving `found` each item as the
     /// walk stands on it, with the children of each node the walk is inside
     /// and where it is among them, and answering the path to resume after.
@@ -808,12 +819,11 @@ pub trait Backing<G: EngineGrammar>: Sized {
             return Ok(None);
         }
         while let Some(kid) = Self::advance(nodes, start, &mut levels, depth, own_text) {
-            let held_unit = nodes.is_unit(kid.index);
-            if !kid.named || kid.extra || surface.is_depth_member(kid.grammar) || !(held_unit || kid.error() || self.grammar().admits(kid.grammar, kid.display)) {
+            if !kid.named || kid.extra || surface.is_depth_member(kid.grammar) || !(Self::OVER_RECORDS || kid.error() || self.grammar().admits(kid.grammar, kid.display)) {
                 continue;
             }
             let holder = levels.len().checked_sub(2).map_or(start, |above| levels[above].0[levels[above].1]);
-            let (unit, routed) = if held_unit { (Some(kid.grammar), None) } else { unit_under(self.grammar(), nodes, &holder, &kid) };
+            let (unit, routed) = self.child_unit(nodes, &holder, &kid);
             if let Some(routed) = routed.filter(|routed| !matches!(routed, Ok(crate::read::Route::Slot { .. }))) {
                 let written_by_holder = if unit.is_some() { matches!(routed, Ok(crate::read::Route::Layout | crate::read::Route::Separator { .. })) } else { !kid.error() };
                 if written_by_holder {
@@ -861,11 +871,6 @@ pub trait Backing<G: EngineGrammar>: Sized {
     fn line_starts_inside_tokens(&self, index: NodeIndex) -> Option<Vec<u32>> {
         let kid = node(&mut self.nodes(), index)?;
         Some(self.byte_facts().lines(kid.span()))
-    }
-
-    /// Every ERROR and MISSING region of the parse (`error_regions`).
-    fn error_regions(&self) -> Vec<ErrorRegion> {
-        error_regions(&mut self.nodes())
     }
 
     /// The bytes `span` covers in the source, or `None` when it is not a
@@ -1125,15 +1130,8 @@ pub struct Records<'a, G: EngineGrammar> {
     built: &'a dyn crate::arena::ArenaRead,
     table: crate::arena::RunTable,
     /// How the grammar lays a record of each kind out, and its kind bits:
-    /// what finds a slot's site from its node's row and back.
+    /// what finds the node a site names.
     shape: crate::arena::ReadShape,
-    /// The node the answer running was asked about, by its index, with the
-    /// name it was asked by: what names a row with no read of its holder's
-    /// cells.
-    asked: PerCall<Option<(NodeIndex, crate::types::NodeId)>>,
-    /// Where the call's lookups of a node by its name last stood in the runs
-    /// of the holders they asked about (`node_site`).
-    sites: PerCall<crate::arena::site::SiteRows>,
     /// What names the source: the read's own side record, which each of its
     /// records names, or,
     /// for the records edits made, the entry of their base slices.
@@ -1163,6 +1161,18 @@ impl<G: EngineGrammar> Records<'_, G> {
     /// for a node with no name.
     fn place(&self, index: NodeIndex) -> Option<crate::trivia_store::Place> {
         crate::read::NodeNames::name(self, index).map(crate::trivia_store::Place::Node)
+    }
+
+    /// The slot of a record of `kind` that holds the unit or the set flag at
+    /// `index`, by its key, and the item there; none for any other node.
+    fn unit_slot(&self, kind: KindId, index: NodeIndex) -> Option<(&'static str, crate::types::ItemIndex)> {
+        use crate::arena::NodeSite;
+        let (word, item) = match self.table.site(index)? {
+            NodeSite::Unit(site) => (site.word, site.item.0),
+            NodeSite::Flag { word, bit, .. } => (word, u32::from(bit)),
+            _ => return None,
+        };
+        (self.slot_key)(kind, word, item).map(|(slot, item)| (slot, crate::types::ItemIndex(item)))
     }
 
     /// The id this call gives the node kept at `site`; none for a site no
@@ -1250,11 +1260,36 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
             .collect()
     }
 
+    /// A record's children are what its cells hold: a unit or a set flag
+    /// takes its sides here, and any other child a row of its own.
+    fn snapshot_layout(&self, seating: &Seating<'_, G, Self>, ctx: &mut crate::read::ReadCtx<'_>, at: Kid, router: Option<crate::read::Router>, rows: &mut crate::layout::SnapshotLayouts<G::Trivia>) -> Result<Box<crate::layout::NodeLayout<G::Trivia>>, crate::read::ReadError> {
+        let origin = ctx.origin_of_kid(&at);
+        let kids = seating.navigated(|nodes| nodes.kids(at.index));
+        let envelope = matches!(router, Some(crate::read::Router::Envelope { .. }));
+        if !envelope {
+            ctx.hold(&at, &kids);
+        }
+        let mut units = Vec::new();
+        for kid in kids.iter() {
+            if !seating.navigated(|nodes| nodes.is_unit(kid.index)) {
+                crate::stack::grown(|| self.snapshot_row(seating, ctx, *kid, self.grammar.router(kid.grammar, kid.display), rows))?;
+                continue;
+            }
+            let Some((slot, item)) = self.unit_slot(at.grammar, kid.index) else { continue };
+            units.extend(ctx.child_sides(kid.index).map(|trivia| crate::layout::UnitSides { slot: slot.to_owned(), item, trivia }));
+        }
+        if envelope {
+            return Ok(crate::read::envelope_layout(at.index, origin, None, ctx));
+        }
+        let mut layout = ctx.layout(at.index, origin, true);
+        layout.units = units;
+        Ok(layout)
+    }
+
     fn grew(&self) {}
 
     fn forget_met(&self) -> bool {
         self.table.begin_answer();
-        self.asked.with(|asked| *asked = None);
         locked(&self.caches.nodes).empty();
         true
     }
@@ -1266,14 +1301,10 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     fn node_index(&self, nodes: &mut Navigation<'_>, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<NodeIndex> {
         let crate::slot::NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
         let site = self.named(id)?;
-        let index = match nodes {
+        match nodes {
             Navigation::Runs(runs) => runs.index_at(site),
             Navigation::Tree(_) => None,
-        }?;
-        if matches!(site, crate::arena::NodeSite::Row { .. }) {
-            self.asked.with(|asked| *asked = Some((index, id)));
         }
-        Some(index)
     }
 
     fn holds(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -1325,7 +1356,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
 
     fn named(&self, name: crate::types::NodeId) -> Option<crate::arena::NodeSite> {
         let (shape, _) = self.shape;
-        self.sites.with(|sites| crate::arena::site::node_site(self.built, shape, name, sites)).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_) | crate::arena::NodeSite::Flag { .. }))
+        crate::arena::site::node_site(self.built, shape, name).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_) | crate::arena::NodeSite::Flag { .. }))
     }
 
     fn cover_side<'t>(&'t self, _: &mut Navigation<'t>, _: NodeIndex, _: TriviaSide) -> Option<&'t crate::trivia_table::Table> {
@@ -1340,11 +1371,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
 #[cfg(feature = "arena")]
 impl<G: EngineGrammar> crate::read::NodeNames for Records<'_, G> {
     fn name(&self, index: NodeIndex) -> Option<crate::types::NodeId> {
-        let site = self.table.site(index)?;
-        if let Some((_, name)) = self.asked.with(|asked| *asked).filter(|&(at, _)| at == index && matches!(site, crate::arena::NodeSite::Row { .. })) {
-            return Some(name);
-        }
-        crate::arena::site::site_name_in_place(self.built, site).ok().flatten()
+        crate::arena::site::site_name(self.table.site(index)?)
     }
 }
 
@@ -1408,8 +1435,6 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             built,
             table: crate::arena::RunTable::default(),
             shape: G::read_shape(),
-            asked: PerCall::default(),
-            sites: PerCall::default(),
             bytes,
             text,
             facts: crate::arena::ArenaRead::byte_facts(built, source),
@@ -1448,7 +1473,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// The routes from the node `start` names to `items` items this call met
     /// below it, none written yet.
     pub(crate) fn routes_from(&self, start: crate::types::NodeId, items: usize) -> crate::arena::RouteWriter<'_> {
-        crate::arena::RouteWriter::new(self.built, &self.table, self.shape, start, items)
+        crate::arena::RouteWriter::new(&self.table, start, items)
     }
 
     /// The arena the records lie in.
@@ -1743,6 +1768,12 @@ impl<G: EngineGrammar> ParsedTree<G> {
     #[must_use]
     pub fn tree_nodes(&self) -> TreeNodes<'_> {
         TreeNodes::new(self.tree(), self.source.as_bytes(), &self.work)
+    }
+
+    /// Every ERROR and MISSING region of the parse (`error_regions`).
+    #[must_use]
+    pub fn error_regions(&self) -> Vec<ErrorRegion> {
+        error_regions(&mut self.tree_nodes())
     }
 }
 
@@ -2276,8 +2307,8 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         f(crate::render::EdgeLevel { stamp: at.stamp.unwrap_or(kid.grammar), grammar: kid.grammar, display: kid.display, field: None });
         let (ctx, options) = (self.tree.read_ctx(), self.tree.options());
         let holder = Kid { start: at.span.start, end: at.span.end, ..kid };
-        let grammar = self.tree.grammar();
-        crate::nodes::for_each_edge_part(&mut self.nodes, &holder, side, &|grammar, display| ctx.stamped_kind(grammar, display), &|nodes, holder, child| unit_under(grammar, nodes, holder, child).0, &|kind| options.separator_of(kind), f);
+        let tree = self.tree;
+        crate::nodes::for_each_edge_part(&mut self.nodes, &holder, side, &|grammar, display| ctx.stamped_kind(grammar, display), &|nodes, holder, child| tree.child_unit(nodes, holder, child).0, &|kind| options.separator_of(kind), f);
     }
 
     /// The kind the bytes of the node `at` names end in, where a node under
@@ -2574,16 +2605,10 @@ impl<G: EngineGrammar> Engine<G> {
     ///
     /// # Errors
     ///
-    /// What the grammar's parser configuration refuses, and, with arena
-    /// storage, a grammar with more field ids than a node's packed facts hold
-    /// (`arena::side::FIELD_BITS`).
+    /// What the grammar's parser configuration refuses.
     pub fn with_store(grammar: G, options: ResolvedOptions, written: TriviaStore<G::Trivia>) -> Result<Self, String> {
         let mut parser = tree_sitter::Parser::new();
         grammar.configure_parser(&mut parser)?;
-        #[cfg(feature = "arena")]
-        if let Some(fields) = parser.language().map(|language| language.field_count()).filter(|&fields| fields >> crate::arena::side::FIELD_BITS != 0) {
-            return Err(format!("the grammar has {fields} field ids, more than a node's {} field bits hold", crate::arena::side::FIELD_BITS));
-        }
         Ok(Self {
             grammar,
             parser,

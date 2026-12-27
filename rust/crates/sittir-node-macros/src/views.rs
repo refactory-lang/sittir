@@ -391,7 +391,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                         let ctx = ctx.child(at)?;
                         let (_, side) = ::sittir_core::arena::record_of(ctx, at, ::sittir_core::record::HEADER_WORDS, kind)?;
                         let span = side.at.and_then(::sittir_core::arena::text_span).ok_or(#refused)?;
-                        let place = ::sittir_core::arena::place_of(ctx, at)?;
+                        let place = ::sittir_core::arena::place_of(ctx, at);
                         ::core::result::Result::Ok(Self {
                             __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::arena::held_changed(site.is_some(), changed, &side)),
                             #text: ctx.source_text(span)?,
@@ -418,7 +418,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     _ => return ::core::result::Result::Err(#refused),
                 };
                 let (words, side) = ::sittir_core::arena::record_of(ctx, at, #words, kind)?;
-                let place = ::sittir_core::arena::place_of(ctx, at)?;
+                let place = ::sittir_core::arena::place_of(ctx, at);
                 let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side));
                 ::core::result::Result::Ok(Self {
                     __layout: layout,
@@ -498,15 +498,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         let (node, _) = held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content holds a `SlotValue<…>`"))?;
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
-        quote!(#accepts.then_some({
-            const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text, ranks: &[] };
-            const RANKS: [u32; #words as usize] = {
-                let mut ranks = [0; #words as usize];
-                UNRANKED.rank_words(&mut ranks);
-                ranks
-            };
-            ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }
-        }))
+        quote!(#accepts.then_some(::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], slots: &[#(#slots),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text }))
     };
     let refusal = format!(
         "`{ident}`, of kind `{}`, has a record of {words} words, header included, past `sittir_core::types::NodeId::SITE_WORDS`, the most words a record takes in arena storage, where a node's name gives a cell's word `NodeId::WORD_BITS` bits: give the kind fewer cells, or widen `NodeId::WORD_BITS`",
@@ -667,7 +659,7 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
                 site: ::core::option::Option<::sittir_core::trivia_store::Site<::sittir_core::arena::PrepPlace>>,
             ) -> ::core::result::Result<Self, ::sittir_core::arena::ArenaError> {
                 let kind = cell.kind().ok_or(#refused)?;
-                if let ::sittir_core::arena::Cell::Unit { .. } | ::sittir_core::arena::Cell::NamedUnit { .. } = cell {
+                if let ::sittir_core::arena::Cell::Unit { .. } = cell {
                     #(#units)*
                 }
                 #(#dispatch)*
@@ -702,7 +694,7 @@ pub fn members(ident: &Ident, own: &syn::Path) -> TokenStream {
                 _: ::core::option::Option<::sittir_core::trivia_store::Site<::sittir_core::arena::PrepPlace>>,
             ) -> ::core::result::Result<Self, ::sittir_core::arena::ArenaError> {
                 match cell {
-                    ::sittir_core::arena::Cell::Unit { kind, .. } | ::sittir_core::arena::Cell::NamedUnit { kind, .. } => __member(kind, kind).ok_or(#refused),
+                    ::sittir_core::arena::Cell::Unit { kind, .. } => __member(kind, kind).ok_or(#refused),
                     _ => ::core::result::Result::Err(#refused),
                 }
             }
@@ -996,8 +988,7 @@ mod tests {
         .expect("expands");
         let claims = "(kind == kind::FUNCTION_ITEM || kind == kind::METHOD)";
         assert!(has(&out, &format!("fn claims(kind: ::sittir_core::types::KindId) -> bool {{ {claims} }}")));
-        assert!(has(&out, &format!("{claims}.then_some({{ const UNRANKED: ::sittir_core::arena::RecordShape = ::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
-        assert!(has(&out, "const RANKS: [u32; 3u32 as usize] = { let mut ranks = [0; 3u32 as usize]; UNRANKED.rank_words(&mut ranks); ranks }; ::sittir_core::arena::RecordShape { ranks: &RANKS, ..UNRANKED }"));
+        assert!(has(&out, &format!("{claims}.then_some(::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
         assert!(has(&out, &format!("::sittir_core::arena::Cell::Child {{ kind, at, changed }} if {claims} =>")));
         assert!(has(&out, "__layout: layout, __words: words, __at: at, kind: kind,"));
         assert!(has(&out, "fn kind(&self) -> KindId { self.kind }"));
@@ -1163,7 +1154,7 @@ mod tests {
         })
         .expect("expands");
         assert!(has(&members, "impl ::sittir_core::arena::HasRecord for OperatorNode { type Record<'a> = OperatorNode; }"));
-        assert!(has(&members, "::sittir_core::arena::Cell::Unit { kind, .. } | ::sittir_core::arena::Cell::NamedUnit { kind, .. } => __member(kind, kind).ok_or("));
+        assert!(has(&members, "::sittir_core::arena::Cell::Unit { kind, .. } => __member(kind, kind).ok_or("));
     }
 
     #[test]

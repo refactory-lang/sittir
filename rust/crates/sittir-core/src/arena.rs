@@ -66,7 +66,7 @@ pub use memory::{ChunkMem, ChunkUnit};
 pub use parsed::{aligned_kids, runs_agree, AlignedKids, BackerParity, RecordGrammar};
 pub use prep::{own_seat, prepare_root, seat_through, view_kind_in, CellAt, LayoutAt, PrepareRecord, RecordAt, RecordPrep, SettingAt, SettingOf, SlotAt};
 pub use prepared::{PrepPlace, Prepared, PreparedNode, PreparedSlot};
-pub use view::{built_leaf_place, checked_record, held_changed, leaf_place, opaque_text, place_of, record_of, row_of, source_root, ParsedRow, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
+pub use view::{built_leaf_place, checked_record, held_changed, leaf_place, opaque_text, place_of, record_of, source_root, ParsedNode, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
 pub use write::{LayoutField, Link, Linked, RecordSink, WriteCell, captured_cell, coordinate_cell, leaf_cell, opaque_token, write_list, write_record, write_slot};
 pub use run_nodes::{slot_into, slots_into, NamedBytes, NodeSite, RunNodes, RunTable, SlotHit, SlotNode, SIDES_KEPT};
 #[cfg(any(test, feature = "read-counts"))]
@@ -114,7 +114,7 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 /// and what a chunk's metadata counts. It rises with each change of what one
 /// of them means, here and in `record-cell.ts`, whose engine starts on no
 /// other version.
-pub const CODEC_VERSION: u32 = 12;
+pub const CODEC_VERSION: u32 = 13;
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;
@@ -225,10 +225,6 @@ pub enum ArenaError {
     /// A list slot holding a leaf at `item`, past the leaf items a list slot
     /// names (`NodeId::SITE_ITEMS`).
     LeafItemPastNames { item: u32 },
-    /// The parent of the row starting at word `word` of the run of the record
-    /// at `holder`, asked of a row named on its own: a row's parent is known
-    /// only from the node a walk reached it through.
-    RowParentUnknown { holder: Address, word: u32 },
 }
 
 /// A record entry whose arena, or the store that holds its sides, is gone.
@@ -254,7 +250,6 @@ impl fmt::Display for ArenaError {
                 crate::types::NodeId::SITE_ITEMS,
                 crate::types::NodeId::ITEM_BITS
             ),
-            ArenaError::RowParentUnknown { holder, word } => write!(f, "the row at word {word} of the run of record {} was named on its own, so no walk reached it through its parent", holder.0),
         }
     }
 }

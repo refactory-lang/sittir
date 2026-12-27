@@ -8,17 +8,15 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::side::FIELD_BITS;
 use sittir_core::arena::{HydrateNode, RecordCells, RecordGrammar};
-use sittir_core::engine::{node_at_index, Engine, EngineGrammar};
+use sittir_core::engine::{node_at_index, Engine};
 use sittir_core::layout::LayoutWorkCounter;
 use sittir_core::nodes::{for_each_edge_part, Kid, Navigation, Nodes, Step, TreeNodes, Visit};
 use sittir_core::options::{ResolvedOptions, Side};
 use sittir_core::read::{descendant_count, LentCursor};
-use sittir_core::tree_sitter;
 use sittir_core::trivia_table::DepthMembers;
 use sittir_core::types::NodeIndex;
-use sittir_parity_tests::{each_grammar, each_grammar_read, parsed, read_fixtures, with_errors};
+use sittir_parity_tests::{each_grammar_read, parsed, read_fixtures, with_errors};
 use std::fmt::Write as _;
 use std::sync::Arc;
 
@@ -195,10 +193,6 @@ impl<'t> Nodes<'t> for Counting<'_, 't> {
         self.inner.parent(index)
     }
 
-    fn missing(&mut self, index: NodeIndex) -> bool {
-        self.inner.missing(index)
-    }
-
     fn holds_error(&mut self, index: NodeIndex) -> bool {
         self.inner.holds_error(index)
     }
@@ -295,22 +289,6 @@ fn depth_members_match_the_walk() {
     assert_ne!(opened, 0, "some subtree opens a level");
 }
 
-/// How many field ids `grammar` has, each fitting a node's field bits.
-fn field_fits<G: EngineGrammar>(name: &str, grammar: G, _options: fn() -> ResolvedOptions) -> usize {
-    let mut parser = tree_sitter::Parser::new();
-    grammar.configure_parser(&mut parser).expect("the language");
-    let fields = parser.language().expect("a language").field_count();
-    assert!(fields < 1 << FIELD_BITS, "{name}: {fields} field ids need more than a node's {FIELD_BITS} field bits");
-    fields
-}
-
-#[test]
-fn every_grammar_s_field_ids_fit_a_node_s_facts() {
-    for (name, fields) in each_grammar!(field_fits) {
-        assert_ne!(fields, 0, "{name} has fields");
-    }
-}
-
 /// The milliseconds the records of a flat file of `statements` calls take
 /// to answer every node's parent; `pass` makes each source distinct.
 fn parents_ms(statements: usize, pass: usize) -> f64 {
@@ -338,53 +316,4 @@ fn parent_lookups_grow_with_the_tree() {
         large = large.min(parents_ms(8000, pass));
     }
     assert!(large < small * 24.0, "eight times the statements take {:.1} times as long ({small:.2} ms, {large:.2} ms)", large / small);
-}
-
-/// The nodes inside an extra or an `ERROR` among every fixture of `name`
-/// read into records, and those of a list kind among them that the read
-/// names: an `ERROR`'s nodes are rows of its one record, so the second
-/// count is 0 and a list's edge item is never asked of a node there.
-fn lists_inside_entries<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> (u32, Vec<String>) {
-    let lists = grammar.surface_kinds().lists;
-    let (mut inside, mut named) = (0, Vec::new());
-    for source in read_fixtures(name) {
-        let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let read = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"));
-        let Some(root) = read.root else { continue };
-        engine
-            .read_node(read.identity(), root, |parsed, at| {
-                let names = parsed.node_names().expect("a read names its nodes");
-                let mut entries = Vec::new();
-                parsed.nodes().walk(at, &mut |step, kid| {
-                    if step == Step::Meet {
-                        if entries.iter().any(|&entry| entry) {
-                            inside += 1;
-                            if lists.contains(&kid.grammar) && names.name(kid.index).is_some() {
-                                named.push(format!("{name} {source:?}: list {} of kind {}", kid.index.0, kid.grammar.get()));
-                            }
-                        }
-                        entries.push(kid.entry());
-                    } else {
-                        entries.pop();
-                    }
-                    Visit::Enter
-                });
-            })
-            .expect("the records read")
-            .expect("a read wrote the root's record");
-    }
-    (inside, named)
-}
-
-#[test]
-fn a_read_names_no_list_inside_an_extra_or_an_error() {
-    let mut named = Vec::new();
-    let mut inside = 0;
-    for (name, (count, found)) in each_grammar_read!(lists_inside_entries) {
-        eprintln!("{name}: {count} nodes inside an extra or an ERROR");
-        inside += count;
-        named.extend(found);
-    }
-    assert_ne!(inside, 0, "some fixture holds a node inside an extra or an ERROR");
-    assert!(named.is_empty(), "{} lists named inside an entry:\n{}", named.len(), named.join("\n"));
 }

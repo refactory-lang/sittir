@@ -91,6 +91,14 @@ describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) =
 		expect(root.$errors.filter((error) => error.kind === 'missing').map((error) => error.span)).toEqual([{ start: 11, end: 11 }]);
 	});
 
+	it('a word the parser adds to broken code prints through templates alone', () => {
+		const source = 'private async() {}';
+		const root = ts.parse(source);
+		if (ts.isErrorNode(root)) throw new Error('the parser repairs this source');
+		expect(String(root)).toBe(source);
+		expect(ts.diagnostics.renderTemplates(root)).toBe('private async();\n{}');
+	});
+
 	it("a word with broken code between its tokens has its kind's own text", () => {
 		const returned = nthOf(rs.parse('fn f() { return ( @ ); }\n'), rs.kinds.ReturnExpression);
 		const expression = slotSubjects(rustHooks.querySlots)(rs.kinds.ReturnExpression, 'expression');

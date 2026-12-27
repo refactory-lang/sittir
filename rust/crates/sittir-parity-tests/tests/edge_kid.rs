@@ -118,10 +118,8 @@ fn met(nodes: &mut dyn Nodes<'_>) -> Vec<NodeIndex> {
 
 /// Asserts each node's children at its edges are the first and last its
 /// listing gives that are no unit, and those with bytes the first and last of
-/// them with bytes, each where it stands at the edge, over every source of
-/// `name`: how many edges have an extra or an `ERROR` at them. A node with no
-/// bytes that is or holds a `MISSING` token may be a unit its holder's cell
-/// names, which is no edge, though its row gives it a place in the listing.
+/// them with bytes, each where it stands at the edge, or else an extra or an
+/// `ERROR` there, over every source of `name`: how many edges have one.
 fn edges_are_the_listings<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let mut entries = 0;
@@ -136,13 +134,15 @@ fn edges_are_the_listings<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, g
             for side in [Side::Before, Side::After] {
                 let nearest = |children: &[Kid]| if side == Side::Before { children.first() } else { children.last() }.filter(|kid| if side == Side::Before { kid.start == holder.start } else { kid.end == holder.end }).copied();
                 let spelled: Vec<Kid> = placed.iter().filter(|kid| kid.width() > 0).copied().collect();
-                let edge = nodes.edge(&holder, side);
-                if edge != nearest(&placed) {
-                    let present: Vec<Kid> = placed.iter().filter(|kid| kid.width() > 0 || !nodes.holds_error(kid.index)).copied().collect();
-                    assert_eq!(edge, nearest(&present), "{name} {source:?}: the child at the edge of {holder:?}, {side:?}");
+                for (edge, listed) in [(nodes.edge(&holder, side), nearest(&placed)), (nodes.spelled_edge(&holder, side), nearest(&spelled))] {
+                    if let Some(entry) = edge.filter(Kid::entry) {
+                        assert_eq!(listed, None, "{name} {source:?}: a child of its own at the edge of {holder:?}, {side:?}, beside {entry:?}");
+                        assert!(nearest(&[entry]).is_some(), "{name} {source:?}: {entry:?} stands at the edge of {holder:?}, {side:?}");
+                        entries += 1;
+                    } else {
+                        assert_eq!(edge, listed, "{name} {source:?}: the child at the edge of {holder:?}, {side:?}");
+                    }
                 }
-                assert_eq!(nodes.spelled_edge(&holder, side), nearest(&spelled), "{name} {source:?}: the child with bytes at the edge of {holder:?}, {side:?}");
-                entries += usize::from(edge.is_some_and(|kid| kid.entry()));
             }
         }
         assert_eq!(nodes.refused(), None, "{name} {source:?}");

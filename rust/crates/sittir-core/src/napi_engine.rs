@@ -924,11 +924,9 @@ macro_rules! napi_engine {
             pub const SIDE_INNER: u32 = $crate::trivia_table::TriviaSide::Inner.code();
             #[::napi_derive::napi]
             pub const SIDE_SITE_SIDE_BITS: u32 = $crate::arena::side::RowFields::SIDE_BITS;
-            /// A side record's fields after a list's settings, up to a parsed
-            /// node's run, the words a slot entry takes and the one that holds
-            /// its separator, a node's packed word's kind mask and its alias
-            /// and record bits, and the words a run's row entry takes before
-            /// its alias (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
+            /// A side record's fields after a list's settings, the words a
+            /// slot entry takes and the one that holds its separator
+            /// (`arena::side::field`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_FLANKS: u32 = $crate::arena::side::field::FLANKS;
             #[::napi_derive::napi]
@@ -938,21 +936,7 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_SLOT_ENTRY_SEPARATOR: u32 = $crate::arena::side::field::SLOT_ENTRY_SEPARATOR;
             #[::napi_derive::napi]
-            pub const SIDE_FIELD_PARENT: u32 = $crate::arena::side::field::PARENT;
-            #[::napi_derive::napi]
-            pub const SIDE_FIELD_NODE: u32 = $crate::arena::side::field::NODE;
-            #[::napi_derive::napi]
             pub const SIDE_FIELD_DEPTH: u32 = $crate::arena::side::field::DEPTH;
-            #[::napi_derive::napi]
-            pub const SIDE_FIELD_RUN: u32 = $crate::arena::side::field::RUN;
-            #[::napi_derive::napi]
-            pub const NODE_KIND_MASK: u32 = $crate::arena::side::field::NODE_KIND_MASK;
-            #[::napi_derive::napi]
-            pub const NODE_ALIASED: u32 = $crate::arena::side::field::NODE_ALIASED;
-            #[::napi_derive::napi]
-            pub const NODE_RECORD: u32 = $crate::arena::side::field::NODE_RECORD;
-            #[::napi_derive::napi]
-            pub const RUN_ROW_WORDS: u32 = $crate::arena::side::RUN_ROW_WORDS;
             /// The side field naming the site of the cell that names its
             /// record's own node (`arena::side::field`).
             #[::napi_derive::napi]

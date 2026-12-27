@@ -56,7 +56,7 @@ impl Place {
     }
 
     /// The record whose sides this place keeps; none for a node with no
-    /// record of its own, a tree's row and the root leaf.
+    /// record of its own, a tree's node and the root leaf.
     #[must_use]
     pub const fn as_record(self) -> Option<crate::arena::Address> {
         match self {
@@ -556,20 +556,19 @@ impl<T: Clone> TriviaStore<T> {
     /// before any write. Then, holder by holder, each side's run is placed
     /// and one side record of rows is written over the holder's own side
     /// record (`RowFields::write_over`). A side is kept as a built record's
-    /// is (`uncoded_row`), holding a count of each record it names beside its
-    /// holder's run's.
+    /// is (`uncoded_row`), and takes over the one count its read placed each
+    /// record it names with.
     ///
     /// # Errors
     ///
-    /// `ArenaError::Unwritable` for a row no cell of its holder names and
-    /// for a non-empty inner side of a node with no inner site, and what
+    /// `ArenaError::Unwritable` for a count slot's keyword and for a
+    /// non-empty inner side of a node with no inner site, and what
     /// reading the node's records or writing a record's header refuses.
     #[cfg(feature = "arena")]
     pub fn write_read_sides(&self, writer: &mut crate::arena::ParsedWriter<'_>, sides: Vec<(crate::arena::NodeSite, TriviaSide, Vec<CompactEntry>)>) -> Result<(), ArenaError> {
-        let mut known = crate::arena::site::RowSites::default();
         let mut named = Vec::with_capacity(sides.len());
         for (site, side, kept) in sides {
-            let name = crate::arena::site::site_name(&*writer, site, &mut known)?.ok_or(ArenaError::Unwritable("a placed side on a row no cell of its holder names"))?;
+            let name = crate::arena::site::site_name(site).ok_or(ArenaError::Unwritable("a placed side on a count slot's keyword"))?;
             if Self::keeps(Place::Node(name), side) {
                 named.push((name, side, kept));
             } else if !kept.is_empty() {
@@ -581,7 +580,6 @@ impl<T: Clone> TriviaStore<T> {
             let holder = Address(group[0].0.address());
             let mut rows = Vec::with_capacity(group.len());
             for (name, side, kept) in group {
-                Self::hold_kept_in(writer.chunks_mut(), kept)?;
                 let kept: &[CompactEntry] = kept;
                 rows.push((*name, *side, self.uncoded_row(writer.chunks_mut(), Place::Node(*name), *side, kept)?));
             }

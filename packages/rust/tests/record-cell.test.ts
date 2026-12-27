@@ -136,7 +136,7 @@ describe('the record cell decoder reads what the native codec writes', () => {
 	});
 
 	it("writes what a copy keeps of a side record, its list's settings and trailing choice, its document's flanks and its slots' layouts, and reads each back", () => {
-		const whole: BuiltSide = { delimiter: 2, separator: 5, trailingChoice: true, flanks: 1 + 8 * 2 ** 8, slots: [1, ...Array.from({ length: format!.sideRun.slots.words }, (_, n) => n + 1)] };
+		const whole: BuiltSide = { delimiter: 2, separator: 5, trailingChoice: true, flanks: 1 + 8 * 2 ** 8, slots: [1, ...Array.from({ length: format!.sideSlots.words }, (_, n) => n + 1)] };
 		const fields = Object.keys(whole) as (keyof BuiltSide)[];
 		for (const trailingChoice of [true, false]) {
 			for (let held = 0; held < 2 ** fields.length; held++) {

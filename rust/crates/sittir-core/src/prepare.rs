@@ -354,9 +354,7 @@ impl<T: Prepare, const ADJACENT: bool> Prepare for SlotValue<T, ADJACENT> {
     /// record has no slice, and renders through its record. Where the render
     /// reads templates, a coordinate whose node has a record is read one
     /// level into it (`read_templated`), which renders from its template, and
-    /// prepared as one. Otherwise it takes its kind's edges: its stamped
-    /// kind's, or, for a display kind with no edge row of its own, its
-    /// grammar kind's, the kind its node renders by. A read node whose
+    /// prepared as one. Otherwise it takes its kind's edges. A read node whose
     /// source renders it (`SourceTable::renders_as_source`) is its
     /// coordinate: it prepares as one, the seams its holder gave it seated.
     fn prepare(&mut self, ctx: &RenderContext<'_>) -> Result<(), RenderError> {
@@ -390,16 +388,16 @@ impl<T: Prepare, const ADJACENT: bool> Prepare for SlotValue<T, ADJACENT> {
 
 }
 
-/// A coordinate's edges once it is prepared: its kind's edge row (its stamped
-/// kind's, or, for a display kind with no edge row of its own, its grammar
-/// kind's), with each side its holder seated (`seated`) set over it.
+/// A coordinate's edges once it is prepared: its kind's edge row, with each
+/// side its holder seated (`seated`) set over it. A display kind's row is that
+/// of the kind its node renders by.
 #[must_use]
 pub fn coordinate_edges(coord: crate::slot::NodeIdOrCoordinate<'_>, seated: Option<CoordinateEdges>, ctx: &RenderContext<'_>) -> Option<CoordinateEdges> {
-    edges_seated([coord.stamp(ctx.sources), ctx.sources.kind_of(coord)].into_iter().flatten().find_map(|kind| ctx.options.edge_arms(kind)), seated)
+    edges_seated(coord.kind_in(ctx.sources).and_then(|kind| ctx.options.edge_arms(kind)), seated)
 }
 
-/// The edges a parsed unit of `kind` that no row names renders between: its
-/// kind's, under what its holder `seated` on it, as a coordinate's.
+/// The edges a parsed unit of `kind` renders between: its kind's, under what
+/// its holder `seated` on it, as a coordinate's.
 #[cfg(feature = "arena")]
 #[must_use]
 pub fn unit_coordinate_edges(kind: KindId, seated: Option<CoordinateEdges>, ctx: &RenderContext<'_>) -> Option<CoordinateEdges> {

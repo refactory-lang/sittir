@@ -24,8 +24,7 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::Write as _;
 
-use sittir_core::arena::side::{RunEntry, SideRecord};
-use sittir_core::arena::site::{site_row, CellSite};
+use sittir_core::arena::side::SideRecord;
 use sittir_core::arena::{header_of, text_span, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, MAX_CHUNKS};
 use sittir_core::engine::{Backing, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
@@ -86,46 +85,20 @@ struct Tally {
     side_at_header_only: u64,
     side_at_extra: u64,
     side_at_error: u64,
-    run_records: Count,
-    rows: BTreeMap<String, Count>,
     cells: BTreeMap<String, Count>,
     leaf_cells: BTreeMap<String, Count>,
     unit_cells: BTreeMap<String, Count>,
-    /// The unit cells that keep no row: a unit read as its kind alone,
-    /// with no bytes of its own in the read.
-    units_row_less: Count,
     list_cells: Count,
     list_runs: Count,
-    cell_rows_named: u64,
-    cell_rows_kind_mismatch: u64,
-    cell_rows_not_a_row: u64,
-    cell_row_kind_pairs: BTreeMap<String, u64>,
-    /// The largest row a leaf or unit cell names, the largest record address
-    /// a child cell names, and the longest captured string: what a one-word
-    /// parsed cell keeps in 30 bits.
-    largest_row: u32,
+    /// The largest record address a child cell names and the longest captured
+    /// string: what a one-word cell keeps in 30 bits.
     largest_child_address: u32,
     longest_text: u32,
-    /// Leaf cells and unit cells that name a row, by `form\tmissing\tkind`:
-    /// a unit's row is `MISSING` (`is`), holds a `MISSING` row (`holds`) or
-    /// neither (`no`); `kind` says whether the kind the cell holds is its
-    /// row's `NodeFacts::kind`, only its `display()`, or neither.
-    row_cells: BTreeMap<String, u64>,
-    /// Those whose kind is not their row's `NodeFacts::kind`, by
-    /// `form cell -> kind / display`.
-    row_cell_kind_pairs: BTreeMap<String, u64>,
-    /// Row-1 cells by `holder kind -> cell kind`: whether the kind a holder's
-    /// own content holds follows from the holder's kind alone.
-    row_one_by_holder: BTreeMap<String, u64>,
-    /// The first source example of each `row_cell_kind_pairs` key:
-    /// `label@start..end: text`.
-    row_cell_examples: BTreeMap<String, String>,
     stage_one: StageOne,
     textref: TextRefCensus,
 }
 
-/// What a text reference would name in place of a row, and what a row holds
-/// besides a leaf's kind and span.
+/// What the `TextRef`s of the leaves and captured strings name.
 #[derive(Default, serde::Serialize)]
 struct TextRefCensus {
     /// Leaf cells, and captured-text cells, by the byte length of their span,
@@ -134,9 +107,6 @@ struct TextRefCensus {
     text_lengths: BTreeMap<&'static str, u64>,
     /// The largest byte offset a leaf's or captured string's span ends at.
     largest_end: u32,
-    /// Every row, by `role\tfact` for each fact it holds beyond its kind and
-    /// span, and `role\trows` for all of them.
-    row_facts: BTreeMap<String, u64>,
     /// Leaf cells by `holder kind id\tslot key`, then by the id of the kind
     /// each holds: ids, since several rules can show one name.
     slot_leaf_kinds: BTreeMap<String, BTreeMap<String, u64>>,
@@ -146,10 +116,6 @@ struct TextRefCensus {
     span_bits: BTreeMap<String, u64>,
     /// The words the reads' word chunks hold, written or not.
     chunk_capacity_words: u64,
-    /// Records whose run holds an error, a missing node, a trivia row or an
-    /// unnamed row: a run that stays when a leaf's row and the record entries
-    /// leave it.
-    runs_kept: u64,
     /// Allocations longer than a chunk, each of which takes a chunk of its
     /// own sized to it, leaving the chunk reads share open: their count and
     /// their words.
@@ -177,8 +143,7 @@ struct TextRefCensus {
 /// A read's words by what holds them, the difference of the tally across
 /// the read's walk: its chunks' live words, used extent and capacity, its records,
 /// side records and list runs, its side-row records and their list runs,
-/// its read-level sides, each side-record field's words,
-/// the run's record entries and rows by role, its extra and error records,
+/// its read-level sides, each side-record field's words, its extra and error records,
 /// its leaf and captured-text cells, and whether the read has a root.
 #[derive(Default, serde::Serialize)]
 struct ReadWords {
@@ -195,10 +160,6 @@ struct ReadWords {
     side_row_runs: u64,
     read_sides: u64,
     side_fields: BTreeMap<String, u64>,
-    node_records: u64,
-    run_records: u64,
-    rows: BTreeMap<String, u64>,
-    runs_kept: u64,
     records_extra: u64,
     records_error: u64,
     leaf_cells: u64,
@@ -210,10 +171,6 @@ struct ReadWords {
 
 impl ReadWords {
     fn of(tally: &Tally) -> Self {
-        let mut rows = BTreeMap::new();
-        for (key, count) in &tally.rows {
-            *rows.entry(key.split('\t').next().unwrap_or_default().to_string()).or_default() += count.words;
-        }
         Self {
             source: tally.textref.source_index,
             live_words: tally.live_words,
@@ -228,10 +185,6 @@ impl ReadWords {
             side_row_runs: tally.side_row_runs.words,
             read_sides: tally.read_sides.words,
             side_fields: tally.side_fields.iter().map(|(field, count)| (field.clone(), count.words)).collect(),
-            node_records: tally.side_fields.get("node").map_or(0, |count| count.n),
-            run_records: tally.run_records.words,
-            rows,
-            runs_kept: tally.textref.runs_kept,
             records_extra: tally.records_extra,
             records_error: tally.records_error,
             leaf_cells: tally.leaf_cells.values().map(|count| count.n).sum(),
@@ -261,10 +214,6 @@ impl ReadWords {
         self.side_row_runs -= before.side_row_runs;
         self.read_sides -= before.read_sides;
         minus(&mut self.side_fields, &before.side_fields);
-        self.node_records -= before.node_records;
-        self.run_records -= before.run_records;
-        minus(&mut self.rows, &before.rows);
-        self.runs_kept -= before.runs_kept;
         self.records_extra -= before.records_extra;
         self.records_error -= before.records_error;
         self.leaf_cells -= before.leaf_cells;
@@ -313,23 +262,6 @@ fn length_bucket(len: u32) -> &'static str {
         64..=255 => "64-255",
         256..=4095 => "256-4095",
         _ => "4096+",
-    }
-}
-
-
-/// The form of a cell that names a row.
-#[derive(Clone, Copy)]
-enum Naming {
-    Leaf,
-    Unit,
-}
-
-impl Naming {
-    fn name(self) -> &'static str {
-        match self {
-            Naming::Leaf => "leaf",
-            Naming::Unit => "unit",
-        }
     }
 }
 
@@ -412,11 +344,11 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
                 allocated(&mut tally, at, spans);
             }
             let mut seen = HashSet::new();
-            let mut pending = vec![root];
+            let mut pending = vec![(root, false)];
             tally.textref.named_reads.clear();
-            while let Some(at) = pending.pop() {
+            while let Some((at, extra)) = pending.pop() {
                 if seen.insert(at) {
-                    walk_record(arena, at, &grammar, &mut tally, &mut pending, (label, text));
+                    walk_record(arena, (at, extra), &grammar, &mut tally, &mut pending, (label, text));
                 }
             }
             if tally.textref.named_reads.len() > 1 {
@@ -483,11 +415,9 @@ fn kind_name<G: EngineGrammar>(_: &G, kind: KindId) -> String {
     }
 }
 
-fn kind_id<G: EngineGrammar>(grammar: &G, kind: KindId) -> String {
-    format!("{}#{}", kind_name(grammar, kind), kind.0)
-}
-
-fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, (label, text): (&str, &str)) {
+/// Counts the record at `at`, an extra or an `ERROR` a side holds when
+/// `extra`, and adds the records its cells and its sides name to `pending`.
+fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, (at, extra): (Address, bool), grammar: &G, tally: &mut Tally, pending: &mut Vec<(Address, bool)>, (label, text): (&str, &str)) {
     let header = arena.words(at, 2).expect("a header");
     let (kind, flags) = header_of(header[0]);
     assert_eq!(flags, 0, "{label} {text:?}: the record at {} holds header flags no writer sets", at.0);
@@ -515,10 +445,10 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
             let row = ListCell::of_word(cell, arena).expect("a row");
             tally.side_row_runs.add(1 + u64::from(row.len));
             allocated(tally, run_entry(row), 1 + u64::from(row.len));
+            pending.extend(row.cells(arena).expect("its entries").filter_map(|entry| if let Ok(Cell::Child { at, .. }) = Cell::decode(entry, arena) { Some((at, true)) } else { None }));
         }
     }
     tally.textref.named_reads.extend(side.read.map(|read| read.0));
-    let extra = side.node.is_some_and(|facts| facts.extra);
     if extra {
         tally.records_extra += 1;
     }
@@ -530,15 +460,6 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
         allocated(tally, side_at, u64::from(len));
         side_words(&side, header_only, extra, kind == KindId::ERROR, tally);
     }
-    let word_of: Vec<usize> = std::iter::once(0).chain(side.run.iter().scan(0, |word, run_entry| {
-        *word += run_entry.words() as usize;
-        Some(*word)
-    })).collect();
-    let entry_at_word: HashMap<usize, usize> = word_of.iter().enumerate().map(|(entry, &word)| (word, entry)).collect();
-    let mut named: HashMap<usize, (KindId, Naming, &'static str)> = HashMap::new();
-    let mut own: Vec<(KindId, Naming)> = Vec::new();
-    let record_entry: HashMap<Address, usize> = side.run.iter().enumerate().filter_map(|(entry, run_entry)| match *run_entry { RunEntry::Record { at, .. } => Some((at, entry)), RunEntry::Row { .. } => None }).collect();
-    let mut lists: Vec<Vec<usize>> = Vec::new();
     let holder_start = sittir_core::arena::record_span(arena, at).map_or(0, |span| span.start);
     if let Some(shape) = record_shape {
         let record = arena.words(at, shape.words.max(2)).expect("a record");
@@ -547,7 +468,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
         for &cell in shape.cells {
             let word = CellWord(record[cell.word as usize]);
             if !cell.run {
-                count_cell(word, cell, CellSite { word: cell.word, item: 0 }, (at, holder_start), arena, grammar, tally, pending, "", &mut named, &mut own);
+                count_cell(word, cell, (at, holder_start), arena, grammar, tally, pending, "");
                 continue;
             }
             tally.list_cells.add(1);
@@ -556,193 +477,16 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
                 tally.list_runs.add(1 + u64::from(list.len));
                 allocated(tally, run_entry(list), 1 + u64::from(list.len));
             }
-            let mut items = Vec::new();
-            for (n, item) in (0..).zip(list.cells(arena).expect("list items")) {
-                match count_cell(item, cell, CellSite { word: cell.word, item: n }, (at, holder_start), arena, grammar, tally, pending, "item ", &mut named, &mut own) {
-                    Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
-                    Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
-                    None => {}
-                }
+            for item in list.cells(arena).expect("list items") {
+                count_cell(item, cell, (at, holder_start), arena, grammar, tally, pending, "item ");
             }
-            items.sort_unstable();
-            if !items.is_empty() {
-                lists.push(items);
-            }
-        }
-    }
-    for (cell_kind, naming) in own {
-        *tally.row_one_by_holder.entry(format!("{}\t{}\t{}", naming.name(), kind_id(grammar, kind), kind_id(grammar, cell_kind))).or_default() += 1;
-        let row_kind = side.at.map(|_| kind);
-        let compared = if row_kind == Some(cell_kind) { "kind" } else { "neither" };
-        *tally.row_cells.entry(format!("{}\trow-1\t{compared}", naming.name())).or_default() += 1;
-        let facts = match side.node {
-            None => "no facts",
-            Some(facts) => match (cell_kind == facts.kind, cell_kind == facts.stamped_kind()) {
-                (true, true) => "kind",
-                (true, false) => "kind-only",
-                (false, true) => "display-only",
-                (false, false) => "neither",
-            },
-        };
-        *tally.row_cells.entry(format!("{}\trow-1 node facts\t{facts}", naming.name())).or_default() += 1;
-        if compared != "kind" {
-            *tally.row_cell_kind_pairs.entry(format!("{} row-1 {} -> {}", naming.name(), kind_name(grammar, cell_kind), row_kind.map_or_else(|| "no AT".to_string(), |kind| kind_name(grammar, kind)))).or_default() += 1;
-        }
-    }
-    let named: HashMap<usize, (KindId, Naming, &'static str)> = named.into_iter().filter_map(|(word, named)| entry_at_word.get(&word).map(|&entry| (entry, named))).collect();
-    let holder = kind_name(grammar, kind);
-    let trivia_holder = extra || kind == KindId::ERROR;
-    let mut open: Vec<(usize, String, &'static str)> = Vec::new();
-    let mut separators: Vec<HashSet<KindId>> = vec![HashSet::new(); lists.len()];
-    for (list, items) in lists.iter().enumerate() {
-        for entry in items[0] + 1..*items.last().expect("an item") {
-            if items.binary_search(&entry).is_ok() || named.contains_key(&entry) {
-                continue;
-            }
-            if let Some(RunEntry::Row { facts, inner: 0, .. }) = side.run.get(entry) {
-                if !facts.extra {
-                    separators[list].insert(facts.kind);
-                }
-            }
-        }
-    }
-    let mut keeps_run = false;
-    for (entry, run_entry) in side.run.iter().enumerate() {
-        while open.last().is_some_and(|(last, _, _)| *last < entry) {
-            open.pop();
-        }
-        match *run_entry {
-            RunEntry::Record { at, .. } => {
-                tally.run_records.add(u64::from(run_entry.words()));
-                pending.push(at);
-                if named.contains_key(&entry) {
-                    tally.cell_rows_not_a_row += 1;
-                }
-            }
-            RunEntry::Row { facts, span, inner, .. } => {
-                if let Some(&(cell_kind, naming, slot)) = named.get(&entry) {
-                    tally.cell_rows_named += 1;
-                    if !cell_holds_row_kind(cell_kind, facts) {
-                        tally.cell_rows_kind_mismatch += 1;
-                        *tally.cell_row_kind_pairs.entry(format!("{} -> {} / {}", kind_name(grammar, cell_kind), kind_name(grammar, facts.kind), kind_name(grammar, facts.stamped_kind()))).or_default() += 1;
-                    }
-                    let missing = match naming {
-                        Naming::Leaf => "-",
-                        Naming::Unit if facts.missing => "is",
-                        Naming::Unit => {
-                            let end = word_of[entry + 1] + inner as usize;
-                            let held = side.run[entry + 1..].iter().zip(&word_of[entry + 1..]).take_while(|&(_, &word)| word < end).any(|(inside, _)| matches!(inside, RunEntry::Row { facts, .. } if facts.missing));
-                            if held { "holds" } else { "no" }
-                        }
-                    };
-                    let compared = match (cell_kind == facts.kind, cell_kind == facts.stamped_kind()) {
-                        (true, true) => "kind",
-                        (true, false) => "kind-only",
-                        (false, true) => "display-only",
-                        (false, false) => "neither",
-                    };
-                    *tally.row_cells.entry(format!("{}\t{missing}\t{compared}", naming.name())).or_default() += 1;
-                    if compared != "kind" {
-                        let key = format!("{}\t{compared}\t{}\t{}\t{}\t{}\t{slot}", naming.name(), kind_id(grammar, cell_kind), kind_id(grammar, facts.kind), kind_id(grammar, facts.stamped_kind()), kind_id(grammar, kind));
-                        tally.row_cell_examples.entry(key.clone()).or_insert_with(|| {
-                            let shown: String = text.get(span.start as usize..span.end as usize).unwrap_or("?").chars().take(60).collect();
-                            format!("{label}@{}..{}: {shown:?}", span.start, span.end)
-                        });
-                        *tally.row_cell_kind_pairs.entry(key).or_default() += 1;
-                    }
-                }
-                let role = if named.contains_key(&entry) {
-                    "slot"
-                } else if facts.extra || trivia_holder {
-                    "trivia"
-                } else {
-                    "unnamed"
-                };
-                keeps_run |= role != "slot" || facts.missing || facts.holds_error || facts.kind == KindId::ERROR;
-                let held = [
-                    ("rows", true),
-                    ("extra", facts.extra),
-                    ("missing", facts.missing),
-                    ("holds_error", facts.holds_error),
-                    ("aliased", facts.alias.is_some()),
-                    ("field", facts.field.is_some()),
-                    ("named", facts.named),
-                    ("inner", inner > 0),
-                    ("zero_width", span.start == span.end),
-                    ("error_kind", facts.kind == KindId::ERROR),
-                ];
-                for (fact, _) in held.into_iter().filter(|&(_, set)| set) {
-                    *tally.textref.row_facts.entry(format!("{role}\t{fact}")).or_default() += 1;
-                }
-                let list_place = lists.iter().zip(&separators).find_map(|(items, kinds)| {
-                    let (first, last) = (items[0], *items.last().expect("an item"));
-                    if entry > first && entry < last && items.binary_search(&entry).is_err() {
-                        Some("between-list-items")
-                    } else if entry == last + 1 && kinds.contains(&facts.kind) {
-                        Some("after-last-list-item-as-a-separator")
-                    } else {
-                        None
-                    }
-                });
-                let (parent, place) = match open.last() {
-                    Some((_, row_kind, "slot")) => (row_kind.clone(), "under-slot-row"),
-                    Some((_, row_kind, "trivia")) => (row_kind.clone(), "under-trivia-row"),
-                    Some((_, row_kind, _)) => (row_kind.clone(), "under-unnamed-row"),
-                    None => (holder.clone(), list_place.unwrap_or("in-record")),
-                };
-                let shape = if inner > 0 { "has-inner" } else { "leaf" };
-                let width = if facts.missing {
-                    "missing"
-                } else if span.start == span.end {
-                    "zero-width"
-                } else {
-                    "wide"
-                };
-                let key = format!(
-                    "{role}\t{parent}\t{place}\t{}\t{}\t{}\t{shape}\t{width}",
-                    kind_name(grammar, facts.kind),
-                    kind_name(grammar, facts.stamped_kind()),
-                    if facts.named { "named" } else { "anonymous" }
-                );
-                tally.rows.entry(key).or_default().add(u64::from(run_entry.words()));
-                if inner > 0 {
-                    let parent_role = match open.last() {
-                        Some((_, _, "slot")) => "slot",
-                        Some((_, _, "trivia")) => "trivia",
-                        _ => role,
-                    };
-                    open.push((entry_at_word[&(word_of[entry + 1] + inner as usize)] - 1, kind_name(grammar, facts.kind), parent_role));
-                }
-            }
-        }
-    }
-    if keeps_run {
-        tally.textref.runs_kept += 1;
-    }
-    for &entry in named.keys() {
-        if entry >= side.run.len() {
-            tally.cell_rows_not_a_row += 1;
         }
     }
 }
 
-enum Item {
-    Row(usize),
-    Record(Address),
-}
-
-#[allow(clippy::too_many_arguments, reason = "a cell fills the tally, the pending records and the named rows of its record")]
-fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellShape, site: CellSite, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
+#[allow(clippy::too_many_arguments, reason = "a cell fills the tally and the pending records")]
+fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellShape, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, grammar: &G, tally: &mut Tally, pending: &mut Vec<(Address, bool)>, place: &str) {
     let cell = Cell::decode(word, arena).expect("a parsed cell");
-    let row = match cell {
-        Cell::Leaf { .. } | Cell::Unit { .. } => site_row(arena, holder, site).ok(),
-        _ => None,
-    };
-    let item = match cell {
-        Cell::Leaf { .. } | Cell::Unit { .. } => row.filter(|&row| row >= 2).map(|row| Item::Row(row as usize - 2)),
-        Cell::Child { at, .. } => Some(Item::Record(at)),
-        _ => None,
-    };
     let form = match cell {
         Cell::Absent => "absent",
         Cell::Leaf { kind, text, .. } => {
@@ -754,17 +498,6 @@ fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellS
             let holder_kind = header_of(arena.word(holder).expect("a header")).0;
             dump_cell(tally, "leaf", (holder, holder_kind, holder_start), shape.key, kind, (span.start, span.end));
             *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
-            match row {
-                Some(row) if row >= 2 => {
-                    tally.largest_row = tally.largest_row.max(row);
-                    named.insert(row as usize - 2, (kind, Naming::Leaf, shape.key));
-                }
-                Some(row) => {
-                    tally.largest_row = tally.largest_row.max(row);
-                    own.push((kind, Naming::Leaf));
-                }
-                None => {}
-            }
             "leaf"
         }
         Cell::Text { text } => {
@@ -781,30 +514,17 @@ fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellS
         }
         Cell::Child { at, .. } => {
             tally.largest_child_address = tally.largest_child_address.max(at.0);
-            pending.push(at);
+            pending.push((at, false));
             "child"
         }
         Cell::Unit { kind } => {
             tally.unit_cells.entry(kind_name(grammar, kind)).or_default().add(1);
-            if row.is_none() {
-                tally.units_row_less.add(1);
-            }
-            if let Some(row) = row {
-                tally.largest_row = tally.largest_row.max(row);
-            }
-            if let Some(row) = row.filter(|&row| row >= 2) {
-                named.insert(row as usize - 2, (kind, Naming::Unit, shape.key));
-            } else if row == Some(1) {
-                own.push((kind, Naming::Unit));
-            }
             "unit"
         }
-        _ => "other",
+        Cell::NamedLeaf { .. } => "named leaf",
     };
     tally.cells.entry(format!("{place}{form}")).or_default().add(1);
-    item
 }
-
 fn encoded(side: &SideRecord) -> Vec<u32> {
     let mut written = Vec::new();
     side.write(&mut |words| {
@@ -817,7 +537,7 @@ fn encoded(side: &SideRecord) -> Vec<u32> {
 
 type Clear = fn(&mut SideRecord);
 
-const SIDE_FIELDS: [(&str, Clear); 16] = [
+const SIDE_FIELDS: [(&str, Clear); 14] = [
     ("at", |side| side.at = None),
     ("edges", |side| side.edges = None),
     ("span", |side| side.span = None),
@@ -825,12 +545,10 @@ const SIDE_FIELDS: [(&str, Clear); 16] = [
     ("separator_kind", |side| side.separator_kind = None),
     ("flanks", |side| side.flanks = sittir_core::layout_kinds::Flanks::default()),
     ("slots", |side| side.slots.clear()),
-    ("parent", |side| side.parent = None),
-    ("node", |side| side.node = None),
     ("source", |side| side.source = None),
     ("read", |side| side.read = None),
     ("depth", |side| side.depth = 0),
-    ("run", |side| side.run.clear()),
+    ("at_site", |side| side.at_site = None),
     ("spans", |side| side.spans.clear()),
     ("positions", |side| side.positions.clear()),
     ("spans_and_positions", |side| side.spans_and_positions = None),
@@ -937,8 +655,8 @@ impl ListModel {
 }
 
 /// What stage one does with a node of the read: keeps it (a record, slot
-/// content held as a leaf, trivia, or what a kept row holds), or drops it (a
-/// fixed token, a unit, or what a dropped row holds).
+/// content held as a leaf, or trivia), or drops it (a fixed token or a
+/// unit).
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Fate {
     Record,
@@ -1062,20 +780,6 @@ fn stage_one<G: RecordGrammar + Copy>(grammar: G, tree: &Records<'_, G>, root: N
     }
 }
 
-/// Whether a cell naming a row holds the kind the row holds: the one the read
-/// stamped the node as.
-fn cell_holds_row_kind(cell: KindId, row: sittir_core::arena::side::NodeFacts) -> bool {
-    cell == row.stamped_kind()
-}
-
-#[test]
-fn a_cell_holding_the_grammar_kind_of_a_row_stamped_as_another_does_not_match() {
-    let row = sittir_core::arena::side::NodeFacts { kind: KindId(1), field: None, alias: Some(KindId(2)), named: true, extra: false, missing: false, holds_error: false };
-    assert!(cell_holds_row_kind(KindId(2), row));
-    assert!(!cell_holds_row_kind(KindId(1), row));
-    assert!(cell_holds_row_kind(KindId(1), sittir_core::arena::side::NodeFacts { alias: None, ..row }));
-}
-
 #[test]
 fn the_side_words_a_census_attributes_are_the_words_their_encoder_writes() {
     let source = "// lead\nfn f<T>(a: u8, b: T,) -> Vec<u8> {\n    let x = [1, 2,];\n    x.len(); /* t */\n}\n\nstruct S { a: u8, }\n";
@@ -1086,9 +790,6 @@ fn the_side_words_a_census_attributes_are_the_words_their_encoder_writes() {
     assert_eq!((tally.used_words, tally.entries_unwalked), (tally.live_words, 0), "the walk reaches every entry, and the entries leave no hole");
     assert!(tally.side_rows.n > 0, "the source's comments are rows of its records");
     assert_eq!(tally.side_records.words, tally.side_encoded_words, "words attributed to side record fields, flags word included, against the words their encoder writes");
-    let run = &tally.side_fields["run"];
-    let entries = tally.rows.values().map(|count| count.words).sum::<u64>() + tally.run_records.words;
-    assert_eq!(run.words, run.n + entries, "a run's words are its length word and the words of its entries, by role");
 }
 
 #[test]
@@ -1183,12 +884,11 @@ fn read_census() {
 }
 
 /// The holders a parsed root's walk meets for each entry it reaches, by
-/// address: a record by the cell, list item or row naming it, or, named by
-/// no cell of its parent, by the residual run; a run by its list cell or
-/// row; a side record by its record or the rows over it; a `TextRef` by its
-/// cell. And the records the residual run holds. The source side record,
-/// which each side record of the tree names, is left out.
-fn holders_from<N: RecordCells>(arena: &dyn ArenaRead, root: Address) -> (HashMap<Address, u32>, HashSet<Address>) {
+/// address: a record by the cell, list item or side's row naming it; a run by
+/// its list cell or row; a side record by its record or the rows over it; a
+/// `TextRef` by its cell. The source side record, which each side record of
+/// the tree names, is left out.
+fn holders_from<N: RecordCells>(arena: &dyn ArenaRead, root: Address) -> HashMap<Address, u32> {
     fn named(holders: &mut HashMap<Address, u32>, at: Address) -> bool {
         let held = holders.entry(at).or_insert(0);
         *held += 1;
@@ -1203,7 +903,7 @@ fn holders_from<N: RecordCells>(arena: &dyn ArenaRead, root: Address) -> (HashMa
             cells.extend(list.cells(arena).expect("its items").map(|item| Cell::decode(item, arena).expect("an item")));
         }
     }
-    let (mut holders, mut residual, mut pending, mut cells) = (HashMap::new(), HashSet::new(), vec![root], Vec::new());
+    let (mut holders, mut pending, mut cells) = (HashMap::new(), vec![root], Vec::new());
     while let Some(record) = pending.pop() {
         cells.clear();
         if let Some(shape) = N::shape(header_of(arena.word(record).expect("a header")).0) {
@@ -1217,29 +917,14 @@ fn holders_from<N: RecordCells>(arena: &dyn ArenaRead, root: Address) -> (HashMa
                 }
             }
         }
-        let by_cell: HashSet<Address> = cells.iter().filter_map(|cell| if let Cell::Child { at, .. } = cell { Some(*at) } else { None }).collect();
         let side = Address(arena.words(record, 2).expect("its header")[1]);
-        let mut fields = side;
         if side != Address::NONE && named(&mut holders, side) {
             if let Some(rows) = sittir_core::arena::RowFields::read(arena, side).expect("its side record") {
                 for row in rows.cells() {
                     listed(&mut holders, arena, row, &mut cells);
                 }
-                fields = rows.next.unwrap_or(Address::NONE);
-                if fields != Address::NONE {
+                if let Some(fields) = rows.next {
                     named(&mut holders, fields);
-                }
-            }
-        }
-        if fields != Address::NONE {
-            for entry in SideRecord::read(arena, fields).expect("its fields").run {
-                if let RunEntry::Record { at } = entry {
-                    if !by_cell.contains(&at) {
-                        residual.insert(at);
-                        if named(&mut holders, at) {
-                            pending.push(at);
-                        }
-                    }
                 }
             }
         }
@@ -1253,21 +938,19 @@ fn holders_from<N: RecordCells>(arena: &dyn ArenaRead, root: Address) -> (HashMa
             }
         }
     }
-    (holders, residual)
+    holders
 }
 
 /// Each of `sources` whose parsed tree breaks the one-holder census: an
-/// entry with other than one holder, save a placed extra, which its row and
-/// the residual run hold; an entry whose count is not the number of its
-/// holders; or a live entry of the source's spans its root's walk does not
-/// reach.
+/// entry with other than one holder, or whose count is not one; or a live
+/// entry of the source's spans its root's walk does not reach.
 fn holder_census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, sources: &[String]) -> (usize, Vec<String>) {
     let mut broken = Vec::new();
     for source in sources {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some(root) = engine.parse_records::<N>(source).expect("a parsed tree").root else { continue };
         let mut built = engine.written().built_mut();
-        let (holders, residual) = holders_from::<N>(&*built, root);
+        let holders = holders_from::<N>(&*built, root);
         let read = sittir_core::arena::RunNodes::read_of(&*built, root).expect("the root's source side record");
         let own = [Some(read), SideRecord::read(&*built, read).expect("the source side record").spans_and_positions];
         let mut wrong = Vec::new();
@@ -1276,7 +959,7 @@ fn holder_census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar:
                 Some(sittir_core::arena::ChunkKind::TextRefs) if held != 1 => wrong.push(format!("TextRef {at:?} held by {held}")),
                 Some(sittir_core::arena::ChunkKind::Words) => {
                     let count = built.count_of(at).expect("a count") & 0x7f;
-                    if u32::from(count) != held || !(held == 1 || (held == 2 && residual.contains(&at))) {
+                    if (count, held) != (1, 1) {
                         wrong.push(format!("entry {at:?} counted {count}, held by {held}"));
                     }
                 }
@@ -1304,7 +987,7 @@ fn holder_census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar:
 }
 
 #[test]
-fn every_entry_a_parsed_tree_leaves_has_one_holder_a_placed_extra_two_each_counted_and_its_root_reaches_them() {
+fn every_entry_a_parsed_tree_leaves_has_one_holder_counted_and_its_root_reaches_them() {
     use sittir_parity_tests::{edge_and_malformed_sources as edge, fixture_sources as fixtures};
     let checked = [
         ("python", holder_census::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge("python"))),

@@ -29,9 +29,9 @@ use crate::view::{KindOf, KindTest, Slot};
 pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<&dyn ArenaRead>, store: &TriviaStore<T>, sources: &dyn SourceTable) -> Result<Option<NodeIdOrCoordinate<'static>>, ArenaError> {
     let prepared = Prepared::new();
     let ctx = RecordCtx::of(root.node, built, reads, sources, store, &prepared)?;
-    let Some(row) = ctx.cell_row(root.cell)? else { return Ok(None) };
-    let at = row.at(None);
-    sources.source_of(at).ok_or(malformed("record source", row.id.address()))?;
+    let Some(node) = ctx.parsed_node(root.cell)? else { return Ok(None) };
+    let at = node.at(None);
+    sources.source_of(at).ok_or(malformed("record source", node.id.address()))?;
     Ok(sources.renders_as_source(at).then_some(at))
 }
 
@@ -106,24 +106,18 @@ impl<'a, T> RecordCtx<'a, T> {
     }
 
     /// `cell`, which the read's record at `holder` holds at `word` and
-    /// `item`, naming its node: the holder's own node when the holder's
-    /// side record says that cell names it, else the node of that cell's
-    /// site. A unit is named only where a kept row describes its cell.
+    /// `item`, naming its node when it is a leaf: the holder's own node when
+    /// the holder's side record says that cell names it, else the node of
+    /// that cell's site. A unit is its kind alone.
     fn named(self, holder: Address, word: u32, item: u32, cell: Cell) -> Result<Cell, ArenaError> {
         if self.node.is_none() {
             return Ok(cell);
         }
-        let site = CellSite { word, item };
-        let id = |own: bool| if own { NodeId::record(holder.0) } else { NodeId::leaf(holder.0, word, item) };
         Ok(match cell {
             Cell::Leaf { kind, text, .. } => {
-                let own = super::side::SideFacts::at_site_at(self.arena, super::side_of(self.arena, holder)?)? == Some(site);
-                Cell::NamedLeaf { kind, text, id: id(own) }
+                let own = super::side::SideFacts::at_site_at(self.arena, super::side_of(self.arena, holder)?)? == Some(CellSite { word, item });
+                Cell::NamedLeaf { kind, text, id: if own { NodeId::record(holder.0) } else { NodeId::leaf(holder.0, word, item) } }
             }
-            Cell::Unit { kind } if kind != KindId::BLANK => match super::side::HolderRows::new(self.arena, holder).site_index(site)? {
-                Some(row) => Cell::NamedUnit { kind, id: id(row.0 == 1) },
-                None => cell,
-            },
             cell => cell,
         })
     }
@@ -279,19 +273,16 @@ impl<'a, T> RecordCtx<'a, T> {
     }
 
     /// The parsed node `cell` names, whatever cell names it: a parsed leaf
-    /// or unit, or a parsed record, with the edges a child cell marks
-    /// changed; `None` for a built value.
+    /// or a parsed record, with the edges a child cell marks changed; `None`
+    /// for a unit and a built value.
     ///
     /// # Errors
     ///
     /// What reading a child's record or reaching its arena refuses.
-    pub fn cell_row(self, cell: Cell) -> Result<Option<ParsedRow>, ArenaError> {
+    pub fn parsed_node(self, cell: Cell) -> Result<Option<ParsedNode>, ArenaError> {
         Ok(match cell {
-            Cell::NamedLeaf { kind, id, .. } | Cell::NamedUnit { kind, id } => Some(ParsedRow { id, kind, changed: ChangedEdges::default() }),
-            Cell::Child { kind, at, changed } => {
-                let Some(ctx) = self.parsed_child(at, kind)? else { return Ok(None) };
-                row_of(ctx, at)?.map(|id| ParsedRow { id, kind, changed })
-            }
+            Cell::NamedLeaf { kind, id, .. } => Some(ParsedNode { id, kind, changed: ChangedEdges::default() }),
+            Cell::Child { kind, at, changed } => self.parsed_child(at, kind)?.map(|_| ParsedNode { id: NodeId::record(at.0), kind, changed }),
             _ => None,
         })
     }
@@ -317,13 +308,13 @@ impl<'a, T> RecordCtx<'a, T> {
 /// A parsed node as a cell names it: its id, the kind the cell names it as,
 /// and the edges whose neighbour its holder changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct ParsedRow {
+pub struct ParsedNode {
     pub id: NodeId,
     pub kind: KindId,
     pub changed: ChangedEdges,
 }
 
-impl ParsedRow {
+impl ParsedNode {
     /// The node, between the seams `edges`.
     #[must_use]
     pub fn at(self, edges: Option<CoordinateEdges>) -> NodeIdOrCoordinate<'static> {
@@ -336,7 +327,7 @@ impl ParsedRow {
 /// its units' sides, its slots' per-item separators), the edges the overlay
 /// gives it at its site (`Prepared::edges`), the edges its site marks
 /// changed, where its sides render without their layout runs, and, for a
-/// parsed node, the row it is, which frames it.
+/// parsed node, the slice of its source that frames it.
 pub struct RecordLayout<'a, T> {
     ctx: RecordCtx<'a, T>,
     place: PrepPlace,
@@ -544,8 +535,8 @@ pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: Kin
 
 /// The cells of the parsed record at `at` in `arena`, as its kind's shape,
 /// read from `shape`, lays them out: each slot's, a list slot's each
-/// item's, with its slot's shape and its item there, a cell naming a row as
-/// its record holds it.
+/// item's, with its slot's shape and its item there, a leaf's cell naming its
+/// node.
 ///
 /// # Errors
 ///
@@ -562,26 +553,11 @@ pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId)
     Ok(cells)
 }
 
-/// The id of the node of the parsed record at `at`; none for a built record.
-///
-/// # Errors
-///
-/// What reading the record's side record refuses.
-pub fn row_of<T>(ctx: RecordCtx<'_, T>, at: Address) -> Result<Option<NodeId>, ArenaError> {
-    if ctx.node.is_none() {
-        return Ok(None);
-    }
-    Ok(Some(NodeId::record(at.0)))
-}
-
-/// The place of the record at `at`: a parsed record's node (`row_of`), or a
-/// built record's address.
-///
-/// # Errors
-///
-/// What reading the record's side record refuses.
-pub fn place_of<T>(ctx: RecordCtx<'_, T>, at: Address) -> Result<PrepPlace, ArenaError> {
-    Ok(row_of(ctx, at)?.map_or_else(|| Place::record(at), Place::Node).into())
+/// The place of the record at `at`: a parsed record's node, or a built
+/// record's address.
+#[must_use]
+pub fn place_of<T>(ctx: RecordCtx<'_, T>, at: Address) -> PrepPlace {
+    if ctx.node.is_some() { Place::Node(NodeId::record(at.0)) } else { Place::record(at) }.into()
 }
 
 /// The place of the parsed leaf `id` names, held at `site`: its own, unless
@@ -658,7 +634,7 @@ impl<'a, T> RecordView<'a, T> for VerbatimRecord<'a, T> {
                 let ctx = ctx.child(at)?;
                 let (_, side) = record_of(ctx, at, crate::record::HEADER_WORDS, KindId::ERROR)?;
                 let text = side.at.ok_or(malformed("ERROR text", at.0))?;
-                Ok(Self::Error { text, layout: RecordLayout::new(ctx, place_of(ctx, at)?, site, Edges::default(), held_changed(site.is_some(), changed, &side)) })
+                Ok(Self::Error { text, layout: RecordLayout::new(ctx, place_of(ctx, at), site, Edges::default(), held_changed(site.is_some(), changed, &side)) })
             }
             _ => Err(malformed("verbatim cell", 0)),
         }
@@ -683,8 +659,8 @@ impl<T: Render + TriviaSeam + Clone> Render for VerbatimRecord<'_, T> {
 /// What one slot's cell holds, as its view reads it.
 enum SlotCell<V> {
     Absent,
-    /// A parsed node, whatever cell names it: its row, and the cell.
-    Parsed(ParsedRow, Cell),
+    /// A parsed node, whatever cell names it, and the cell.
+    Parsed(ParsedNode, Cell),
     /// A built value's view.
     View(V),
     /// A parsed unit its holder's cell names by its kind alone, and the view
@@ -732,8 +708,8 @@ impl<'a, T, V: RecordView<'a, T>, const ADJACENT: bool> RecordSlot<'a, T, V, ADJ
     }
 
     fn cell(ctx: RecordCtx<'a, T>, site: Site<PrepPlace>, cell: Cell) -> SlotCell<V> {
-        match ctx.cell_row(cell) {
-            Ok(Some(row)) => SlotCell::Parsed(row, cell),
+        match ctx.parsed_node(cell) {
+            Ok(Some(node)) => SlotCell::Parsed(node, cell),
             Ok(None) => V::from_cell(ctx, cell, Some(site)).map_or_else(SlotCell::Refused, |view| match cell {
                 Cell::Unit { kind } if ctx.node.is_some() && kind != KindId::BLANK => SlotCell::Unit(kind, view),
                 _ => SlotCell::View(view),
@@ -743,8 +719,8 @@ impl<'a, T, V: RecordView<'a, T>, const ADJACENT: bool> RecordSlot<'a, T, V, ADJ
     }
 
     /// The parsed node, between the seams its prepare gave it.
-    fn at(&self, row: ParsedRow) -> NodeIdOrCoordinate<'static> {
-        row.at(self.ctx.prepared.coordinate_edges(self.site))
+    fn at(&self, node: ParsedNode) -> NodeIdOrCoordinate<'static> {
+        node.at(self.ctx.prepared.coordinate_edges(self.site))
     }
 
     /// The view a parsed node renders through when it renders through its
@@ -767,8 +743,8 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> Render for Reco
             SlotCell::Unit(_, view) if self.ctx.prepared.facet(self.site).is_some() => view.render(w),
             SlotCell::Unit(kind, view) => crate::slot::write_parsed_unit(*kind, self.ctx.prepared.coordinate_edges(self.site), ADJACENT, w, |w| view.render(w)),
             SlotCell::Refused(refused) => Err(RenderError::Record(refused.clone())),
-            &SlotCell::Parsed(row, cell) => {
-                let at = self.at(row);
+            &SlotCell::Parsed(node, cell) => {
+                let at = self.at(node);
                 if !through_record(self.ctx.sources, cell) && self.ctx.prepared.facet(self.site).is_none() {
                     return crate::slot::write_coordinate(at, ADJACENT, w);
                 }
@@ -796,7 +772,7 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> Slot for Record
 impl<T, V: KindOf, const ADJACENT: bool> KindTest for RecordSlot<'_, T, V, ADJACENT> {
     fn kind_in(&self, _: &dyn RenderSink, kinds: &[KindId]) -> bool {
         match &self.cell {
-            SlotCell::Parsed(row, _) => kinds.contains(&row.kind),
+            SlotCell::Parsed(node, _) => kinds.contains(&node.kind),
             SlotCell::View(view) | SlotCell::Unit(_, view) => view.kind_in(kinds),
             SlotCell::Absent | SlotCell::Refused(_) => false,
         }

@@ -205,7 +205,7 @@ pub fn choice(ident: &Ident, attrs: &KindAttrs, variants: &[WireVariant<'_>]) ->
     let refused = refused("choice cell");
     let owner = ident.to_string();
     let name = crate::codec::kind_name_of(variants, &quote!(kind));
-    let unit = quote!(::sittir_core::arena::Cell::Unit { .. } | ::sittir_core::arena::Cell::NamedUnit { .. });
+    let unit = quote!(::sittir_core::arena::Cell::Unit { .. });
     let unit_claim = quote!(false #(|| #unit_claims)*);
     let bounds = payloads.iter().map(|ty| quote!(#ty: ::sittir_core::arena::PrepareRecord<__T>,));
     let methods = Methods {

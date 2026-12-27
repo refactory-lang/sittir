@@ -88,10 +88,6 @@ impl<'t> Nodes<'t> for Plain<'_, 't> {
         self.0.parent(index)
     }
 
-    fn missing(&mut self, index: NodeIndex) -> bool {
-        self.0.missing(index)
-    }
-
     fn holds_error(&mut self, index: NodeIndex) -> bool {
         self.0.holds_error(index)
     }

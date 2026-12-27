@@ -162,7 +162,7 @@ pub struct ReadCtx<'s> {
     /// Whether the next node read is where a read starts (`ReadCtx::starts`).
     pub(crate) start: bool,
     /// The child a hydration walk last met among its holder's children: the
-    /// walk of that child takes its ids, row and span from here rather than
+    /// walk of that child takes its ids, index and span from here rather than
     /// asking the tree again (`ReadCtx::current`).
     pub at: Option<Kid>,
     /// The names of the nodes of a read whose records outlive its tree
@@ -171,7 +171,7 @@ pub struct ReadCtx<'s> {
     pub names: Option<&'s dyn NodeNames>,
     /// Whether the read's root, index 0, is its source's root, whose
     /// coordinate spans the whole source (`ReadCtx::over_records`): unset on
-    /// a read rooted at a record, whose row its parse stamped.
+    /// a read rooted at a record, which spans its own bytes.
     pub root_is_source: bool,
     /// The options the tree is read with, which a list's separator is
     /// resolved against (`ReadCtx::with_read_options`): set on a hydration.
@@ -202,7 +202,7 @@ impl std::fmt::Debug for ReadCtx<'_> {
 }
 
 /// A unit child a read takes inline: its slot's wire key, its item there,
-/// its row, and its sides as the read seats them (`ReadCtx::unit_sides`).
+/// its index, and its sides as the read seats them (`ReadCtx::unit_sides`).
 #[derive(Debug, Clone, PartialEq)]
 pub struct UnitRead<T> {
     pub slot: &'static str,
@@ -349,7 +349,7 @@ impl<'s> ReadCtx<'s> {
     }
 
     /// The read's root is a record, not its source's root: its coordinate
-    /// spans the record's stamped row.
+    /// spans the record's own bytes.
     #[must_use]
     pub fn over_records(self, over: bool) -> Self {
         Self { root_is_source: !over, ..self }
@@ -660,7 +660,7 @@ impl<'s> ReadCtx<'s> {
     }
 
     /// The coordinate of the node at `index`, with `count` nodes in its
-    /// subtree, spanning `span`, with these ids: its tree and rows, its span
+    /// subtree, spanning `span`, with these ids: its tree and indexes, its span
     /// and its stamped kind (`stamped_kind`). The source's root spans the
     /// whole source: tree-sitter's root starts at the first token, and the
     /// root stands for the file, whose leading and trailing bytes its
@@ -910,10 +910,6 @@ impl<'s> Nodes<'s> for LentCursor<'_, '_, 's> {
 
     fn parent(&mut self, index: NodeIndex) -> Option<NodeIndex> {
         self.at(index, |cursor| cursor.goto_parent().then(|| index_of(cursor)))
-    }
-
-    fn missing(&mut self, index: NodeIndex) -> bool {
-        self.at(index, |cursor| cursor.node().is_missing())
     }
 
     fn holds_error(&mut self, index: NodeIndex) -> bool {
@@ -1302,7 +1298,6 @@ pub fn units_of<T: crate::trivia::FromTriviaText + 'static>(routed: &Routed, ctx
         .enumerate()
         .filter_map(|(at, item)| {
             let (Route::Slot { slot, scalar: true }, Some(item)) = (routed.routes[at], item) else { return None };
-            let item = ctx.names.and_then(|names| names.name(routed.children[at].index)).and_then(crate::types::NodeId::site).map_or(item, |[_, item]| ItemIndex(item));
             let trivia = ctx.unit_sides(routed.children[at].index, Depth::ONE)?;
             Some(crate::layout::UnitSides { slot: routed.slots.keys[slot.index()].to_owned(), item, trivia })
         })
@@ -1330,9 +1325,7 @@ pub fn push_unit<T: crate::trivia::FromTriviaText + 'static>(
 /// in `keys` and at the slot's item 0, as `ctx` seats them
 /// (`ReadCtx::child_sides`): only those that have any, and none unless
 /// `routes` hold an extra, the only place an entry of a flag's sides comes
-/// from. A record lists its flags and its rowless units before the trivia
-/// between its cells, so the extra need not be listed beside the flag it
-/// sits beside.
+/// from.
 #[must_use]
 pub fn flags_of<T: crate::trivia::FromTriviaText + 'static>(
     routes: &[Route],
@@ -1409,11 +1402,22 @@ pub fn envelope_layout<T: crate::trivia::FromTriviaText + 'static>(
     layout
 }
 
+/// Whether the node at the cursor is a unit the parser added to broken code:
+/// one with no bytes that is `MISSING` or whose word is. Kept out of line, as
+/// `unit_items` is.
+#[inline(never)]
+fn added_unit<T: ReadNode>(cursor: &TreeCursor<'_>) -> bool {
+    let node = cursor.node();
+    node.has_error() && Span::of(&node).range().is_empty() && T::scalar(grammar_id(&node), display_id(&node))
+}
+
 /// The value of the child at the cursor in a slot: read into its node
 /// within the depth, else its coordinate. Past the depth, a child with no
 /// named child (a leaf, a unit variant) is read inline where the context
-/// reads leaves inline (`ReadCtx::reads_leaf_inline`), and is otherwise a
-/// coordinate that frames itself with its sides.
+/// reads leaves inline (`ReadCtx::reads_leaf_inline`). A unit the parser
+/// added to broken code (`added_unit`) has no bytes to name, so it is read as
+/// its kind at any depth. Any other child is a coordinate that frames itself
+/// with its sides.
 pub fn read_value<T: ReadNode, const A: bool>(
     cursor: &mut TreeCursor<'_>,
     ctx: &mut ReadCtx<'_>,
@@ -1421,7 +1425,7 @@ pub fn read_value<T: ReadNode, const A: bool>(
 ) -> Result<SlotValue<T, A>, ReadError> {
     crate::stack::grown(|| match depth.below() {
         Some(below) => Ok(SlotValue::Node(T::read(cursor, ctx, below)?)),
-        None if ctx.reads_leaf_inline(depth) && cursor.node().named_child_count() == 0 => Ok(SlotValue::Node(T::read(cursor, ctx, Depth::ONE)?)),
+        None if ctx.reads_leaf_inline(depth) && cursor.node().named_child_count() == 0 || added_unit::<T>(cursor) => Ok(SlotValue::Node(T::read(cursor, ctx, Depth::ONE)?)),
         None => Ok(SlotValue::Coord(ctx.coordinate(&cursor.node(), index_of(cursor)))),
     })
 }

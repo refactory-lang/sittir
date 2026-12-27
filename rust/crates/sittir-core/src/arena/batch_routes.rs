@@ -2,23 +2,21 @@
 //! records, each the cells its records are named by on the way down
 //! (`crate::query::BatchRoutes`).
 
-use super::run_nodes::{cell_naming, holder_of, MetNode, NodeSite, RunTable};
+use super::run_nodes::{MetNode, NodeSite, RunTable};
 use super::site::CellSite;
-use super::{Address, ArenaError, ArenaRead, ReadShape};
+use super::{Address, ArenaError};
 use crate::query::BatchRoutes;
 use crate::types::{NodeId, NodeIndex};
 
 /// Builds the routes of one batch over the nodes its walk met: `table`, the
 /// walk's, holds each node's parent and the step to each record it listed.
 pub(crate) struct RouteWriter<'t> {
-    arena: &'t dyn ArenaRead,
     table: &'t RunTable,
-    shape: ReadShape,
     start: Address,
     written: BatchRoutes,
     /// The records a route climbs through before it reaches one with an
-    /// entry, each with its node and its holder.
-    climbed: Vec<(NodeIndex, Address, Address)>,
+    /// entry, each with its node and the cell of its holder that names it.
+    climbed: Vec<(NodeIndex, Address, CellSite)>,
 }
 
 fn malformed(what: &'static str, word: u32) -> ArenaError {
@@ -29,8 +27,8 @@ impl<'t> RouteWriter<'t> {
     /// Routes from the node `start` names to `items` items, over the nodes
     /// `table` met below it, a table no other batch's routes were written
     /// over.
-    pub(crate) fn new(arena: &'t dyn ArenaRead, table: &'t RunTable, shape: ReadShape, start: NodeId, items: usize) -> Self {
-        Self { arena, table, shape, start: Address(start.address()), written: BatchRoutes::with_capacity(items), climbed: Vec::new() }
+    pub(crate) fn new(table: &'t RunTable, start: NodeId, items: usize) -> Self {
+        Self { table, start: Address(start.address()), written: BatchRoutes::with_capacity(items), climbed: Vec::new() }
     }
 
     /// The routes written.
@@ -48,8 +46,7 @@ impl<'t> RouteWriter<'t> {
     /// # Errors
     ///
     /// `ArenaError::Malformed` for a node the walk met under no parent, and
-    /// for a record no cell of its holder names; what reading a holder's
-    /// cells refuses.
+    /// for a record it met by no cell of its holder.
     pub(crate) fn node(&mut self, index: NodeIndex, name: NodeId) -> Result<(), ArenaError> {
         let record = Address(name.address());
         let entry = if record == self.start {
@@ -87,39 +84,19 @@ impl<'t> RouteWriter<'t> {
             if let Some(known) = met.entry {
                 break i64::from(known);
             }
-            let mut above = met.parent.ok_or(malformed("a found node's parent", index.0))?;
-            let holder = loop {
-                let holder = holder_of(self.met(above)?.site);
-                if holder != record {
-                    break holder;
-                }
-                above = self.parent(above)?;
-            };
-            self.climbed.push((index, record, holder));
+            self.climbed.push((index, record, met.step.ok_or(malformed("a found record no cell of its holder names", record.0))?));
+            index = met.parent.ok_or(malformed("a found node's parent", index.0))?;
+            let NodeSite::Record(holder) = self.met(index)?.site else { return Err(malformed("a found record's holder", record.0)) };
             if holder == self.start {
                 break BatchRoutes::START;
             }
-            index = self.record_node(above, holder)?;
             record = holder;
         };
-        while let Some((index, record, holder)) = self.climbed.pop() {
-            let CellSite { word, item } = self.step(index, record, holder)?;
+        while let Some((index, record, CellSite { word, item })) = self.climbed.pop() {
             let entry = self.written.step([prefix, i64::from(record.0), i64::from(word), i64::from(item)]);
             self.table.keep_entry(index, entry);
             prefix = i64::from(entry);
         }
         Ok(prefix)
-    }
-
-    /// The cell of the record at `holder` that names the record at `record`,
-    /// the node at `index`: the one its listing met it by, or, for a record
-    /// that keeps its node's facts and was listed inside a row or ahead of
-    /// its cell, the one a search of the holder's cells finds.
-    fn step(&self, index: NodeIndex, record: Address, holder: Address) -> Result<CellSite, ArenaError> {
-        if let Some(step) = self.met(index)?.step {
-            return Ok(step);
-        }
-        let (cell, item) = cell_naming(self.arena, self.shape, holder, record)?.ok_or(malformed("a found record no cell of its holder names", record.0))?;
-        Ok(CellSite { word: cell.word, item })
     }
 }

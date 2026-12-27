@@ -1,10 +1,9 @@
 //! A read's records and `TextRef`s, word for word. A fixture source per
 //! grammar is read (`Engine::parse_records`), and every word of every chunk
 //! the read wrote, its records' and its `TextRef`s', hashes to the value
-//! recorded here. How a walk moves through the tree
-//! leaves these words as they are; a change to what a record holds changes
-//! them, and the values with it. A record's facts pack field ids, so renumbering
-//! a grammar's fields moves its hash.
+//! recorded here. How a walk moves through the tree leaves these words as
+//! they are; a change to what a record holds changes them, and the values
+//! with it.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::{ArenaRead, HydrateNode, RecordCells, MAX_CHUNKS};
@@ -120,29 +119,29 @@ const SCM: &str = r#"; a comment
 #[test]
 fn the_rust_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), &probe_input("engine.rs"));
-    assert_eq!(words, ArenaWords { chunks: 8, words: 29913, hash: 7_931_309_431_565_559_595 });
+    assert_eq!(words, ArenaWords { chunks: 8, words: 25940, hash: 17_559_375_302_011_359_795 });
 }
 
 #[test]
 fn the_typescript_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults(), &probe_input("create-engine.ts"));
-    assert_eq!(words, ArenaWords { chunks: 6, words: 15698, hash: 9_266_164_281_514_852_705 });
+    assert_eq!(words, ArenaWords { chunks: 6, words: 14386, hash: 17_362_017_703_267_885_700 });
 }
 
 #[test]
 fn the_python_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults(), PYTHON);
-    assert_eq!(words, ArenaWords { chunks: 3, words: 3095, hash: 4_065_824_756_608_390_553 });
+    assert_eq!(words, ArenaWords { chunks: 3, words: 2818, hash: 4_605_358_134_891_049_548 });
 }
 
 #[test]
 fn the_regex_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults(), REGEX);
-    assert_eq!(words, ArenaWords { chunks: 2, words: 754, hash: 9_569_223_118_585_404_233 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 678, hash: 17_602_045_125_048_952_357 });
 }
 
 #[test]
 fn the_scm_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_scm::render::AnyNode>(sittir_scm::ScmGrammar, sittir_scm::render::options::defaults(), SCM);
-    assert_eq!(words, ArenaWords { chunks: 2, words: 843, hash: 15_420_484_508_007_540_604 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 775, hash: 11_858_229_997_416_456_781 });
 }

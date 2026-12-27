@@ -10426,7 +10426,7 @@ A site's blank arm is the blank id (`armIdOf`) in its allowed ids and as its def
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::renderOptionsInput`
 
-Decides every fact of a render crate's `options.rs` from the plan, the address tables and the boundary arms: the sites, the edge rows and their kind-indexed `edgeRows`, the dense per-kind tables (`denseOf`), the address trie (`addressNodesOf`) and the resolve tests (`resolveTestsOf`). It refuses a site, edge row or field id past `u16`, since its newtype could not hold it.
+Decides every fact of a render crate's `options.rs` from the plan, the address tables and the boundary arms: the sites, the edge rows and their kind-indexed `edgeRows`, the dense per-kind tables (`denseOf`), the address trie (`addressNodesOf`) and the resolve tests (`resolveTestsOf`). A kind an alias shows another as (`displays`, its id to that kind's) has that kind's edge sites where it has none of its own, as it has its boundary arms, so the edges of a node are found by the one kind its read stamps. It refuses a site, edge row or field id past `u16`, since its newtype could not hold it.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::allowed`
 

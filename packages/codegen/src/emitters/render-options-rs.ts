@@ -825,12 +825,20 @@ export function renderOptionsInput(
 	addresses: AddressTables,
 	kindEntries: readonly IdEntry[],
 	boundaries: readonly KindBoundary[] = [],
-	tokenSeams: ReadonlyMap<number, LayoutKindsRef> = new Map()
+	tokenSeams: ReadonlyMap<number, LayoutKindsRef> = new Map(),
+	displays: ReadonlyMap<number, number> = new Map()
 ): RenderOptionsEmitInput {
 	const siteIndex = siteIndexOf(plan);
 	plan.spacingSites.forEach((_, i) => fitsId('SiteId', i));
 	plan.delimiterSites.forEach((_, i) => fitsId('FlankId', i));
-	const sited = new Map(edgeSitesOf(plan).map((row) => [row.kind, row]));
+	const own = new Map(edgeSitesOf(plan).map((row) => [row.kind, row]));
+	const sited = new Map([
+		...[...displays].flatMap(([display, shown]) => {
+			const row = own.get(shown);
+			return row === undefined ? [] : [[display, row] as const];
+		}),
+		...own
+	]);
 	const bounded = new Map(boundaries.map((row) => [row.kind, row]));
 	const kinds = [...new Set([...sited.keys(), ...bounded.keys()])].sort((a, b) => a - b);
 	const edgeSites = kinds.map((kind): EdgeSiteInput => {

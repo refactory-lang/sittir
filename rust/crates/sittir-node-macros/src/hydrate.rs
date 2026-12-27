@@ -4,9 +4,9 @@
 //! read routes by, and writes each slot's cell from its stamps: a struct's
 //! record its slots fill, a text leaf held whole, a choice its variant's
 //! value, an enum kind's member a unit. A struct's walk meets each child once:
-//! it reads the child and writes its row (`Hydration::meet`), routes it, and
+//! it reads the child (`Hydration::meet`), routes it, and
 //! walks into it there and then, handing it over in `ReadCtx::at`, so the
-//! child's own walk asks the tree for none of its ids, row or span again. An
+//! child's own walk asks the tree for none of its ids or its span again. An
 //! extra it hands to its reader, which walks it whole when it reads it as a
 //! record (`Hydration::extra`). A refusal anywhere below breaks the walk out of its children's loop, and
 //! the walk steps back to its own node before passing the refusal up. Every
@@ -59,7 +59,7 @@ fn struct_impl(ident: &Ident, body: &TokenStream) -> TokenStream {
 fn record_start(words: u32) -> TokenStream {
     quote! {
         let __span = ::sittir_core::arena::hydrated_span(&__at, ctx);
-        records.node(&__at, &__node);
+        records.node(&__at);
         let __kind = __stored_kind(&__node);
         let __draft = records.draft(__kind, #words)?;
     }
@@ -83,7 +83,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
     let hydrate = if leaf {
         struct_impl(ident, &quote! {
             records.meet_under(cursor, &__at)?;
-            ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Leaf { kind: __stored_kind(&__node), row: index, span: ::sittir_core::types::Span { start: __at.start, end: __at.end } })
+            ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Leaf { kind: __stored_kind(&__node), node: index, span: ::sittir_core::types::Span { start: __at.start, end: __at.end } })
         })
     } else if let Some(pattern) = &attrs.interior {
         struct_impl(ident, &interior(ident, attrs, fields, pattern)?)
@@ -134,7 +134,7 @@ fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result
         starts.push(quote!(let mut #acc = <#ty as ::sittir_core::arena::HydrateSlot>::held();));
         takes.push(quote! {
             __rt::Route::Slot { slot: #id, .. } => {
-                if let ::core::result::Result::Err(refusal) = <#ty as ::sittir_core::arena::HydrateSlot>::take_held(&mut #acc, cursor, ctx, #site, #shape, records) {
+                if let ::core::result::Result::Err(refusal) = <#ty as ::sittir_core::arena::HydrateSlot>::take_held(&mut #acc, cursor, ctx, #site, records) {
                     break 'walk ::core::result::Result::Err(refusal);
                 }
                 true
@@ -277,7 +277,7 @@ fn envelope(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Resu
     }
     let words = words_of(ident, attrs)?;
     let shape = crate::views::cell_shape(field, slot)?;
-    let content = quote!(let __content = ::sittir_core::arena::hydrate_wrapped::<#inner>(cursor, ctx, records, #shape, __rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into()););
+    let content = quote!(let __content = ::sittir_core::arena::hydrate_wrapped::<#inner>(cursor, ctx, records, __rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into()););
     let start = record_start(words);
     let end = record_end(&quote!(::core::option::Option::None), &quote!(::core::option::Option::None));
     Ok(quote! {
@@ -289,7 +289,7 @@ fn envelope(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Resu
 }
 
 /// A choice's `Stored`, the union of its arms', and its walk: the walk of
-/// the variant its node takes, a unit arm a unit at the node's row. A
+/// the variant its node takes, a unit arm a unit at the node. A
 /// codec-only choice holds trivia, which no parsed record holds, so it has
 /// neither.
 pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> TokenStream {
@@ -320,7 +320,7 @@ pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> 
             (Some(payload), _) => quote!(<#payload as ::sittir_core::arena::HydrateNode>::hydrate(cursor, ctx, records)),
             (None, Some(first)) => quote! {
                 records.meet_under(cursor, &ctx.current(cursor))?;
-                ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: #first, row: ::core::option::Option::Some(__rt::index_of(cursor)) })
+                ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: #first, node: ::core::option::Option::Some(__rt::index_of(cursor)) })
             },
             (None, None) => continue,
         };
@@ -369,7 +369,7 @@ pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> 
 }
 
 /// An enum kind's `Stored`, a unit, and its walk: the member its node
-/// spells, at the node's row.
+/// spells, at the node.
 pub fn members(ident: &Ident) -> TokenStream {
     let stored = stored_impl(ident, &quote!(false));
     let hydrate = gated(&quote! {
@@ -382,7 +382,7 @@ pub fn members(ident: &Ident) -> TokenStream {
                 let at = ctx.current(cursor);
                 let member = __resolve(&mut __rt::LentCursor::new(cursor, ctx.source.as_bytes()), &at).ok_or(__rt::ReadError::Unspelled { kind: at.grammar, index: at.index })?;
                 records.meet_under(cursor, &at)?;
-                ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: __id(&member), row: ::core::option::Option::Some(at.index) })
+                ::core::result::Result::Ok(::sittir_core::arena::Hydrated::Unit { kind: __id(&member), node: ::core::option::Option::Some(at.index) })
             }
         }
     });

@@ -34,7 +34,8 @@ pub struct ParsedWriter<'a> {
     open: Option<usize>,
     naming: u32,
     read: Option<Address>,
-    /// The records the walk wrote and no run names: what lay inside a unit.
+    /// The records the walk wrote and nothing names: what lay inside a unit,
+    /// and an extra no side holds.
     unwritten: Vec<Address>,
     /// The source's positions, which `finish` writes (`keep_positions`).
     positions: Vec<(Address, Span)>,
@@ -296,7 +297,7 @@ impl<'a> ParsedWriter<'a> {
         self.facts = Some(facts);
     }
 
-    /// The record at `at` is named by no run, and is released once the
+    /// The record at `at` is named by nothing, and is released once the
     /// tree's counts are in (`ParsedWriter::finish`).
     pub(crate) fn leaves_unwritten(&mut self, at: Address) {
         self.unwritten.push(at);

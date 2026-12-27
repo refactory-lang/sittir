@@ -934,7 +934,7 @@ export function emitRenderModule(
 	}
 
 	return {
-		optionsInput: renderOptionsInput(plan, addresses, optionsKindEntries, support.boundaries.rows, support.tokenSeams),
+		optionsInput: renderOptionsInput(plan, addresses, optionsKindEntries, support.boundaries.rows, support.tokenSeams, displayedIdsOf(nodeMap)),
 		nodeInput: { items: [{ kind: 'head', grammar: lang }, ...support.items] },
 		recordsInput: {
 			grammar: lang,
@@ -953,6 +953,18 @@ function helperSlotReadsOf(struct: EmittedStruct): HelperSlotRead[] {
 		f.backingNodeField !== undefined && named.has(f.name)
 			? [{ kind: struct.kind, slot: f.name, helper: f.backingNodeField }]
 			: []
+	);
+}
+
+function displayedAliasesOf(nodeMap: NodeMap): AssembledAlias[] {
+	return [...nodeMap.nodes.values()].filter((node): node is AssembledAlias => node.modelType === 'alias' && node.kindId !== undefined);
+}
+
+function displayedIdsOf(nodeMap: NodeMap): ReadonlyMap<number, number> {
+	return new Map(
+		displayedAliasesOf(nodeMap).flatMap(({ kindId, storageNode }) =>
+			kindId === undefined || storageNode.kindId === undefined ? [] : [[kindId, storageNode.kindId] as const]
+		)
 	);
 }
 
@@ -1010,7 +1022,7 @@ function boundaryTableFor(
 	return boundaryTableOf({
 		templates,
 		members,
-		displays: new Map([...nodeMap.nodes.values()].flatMap((node) => (node.modelType === 'alias' && node.kindId !== undefined ? [[node.kind, node.storageNode.kind] as const] : []))),
+		displays: new Map(displayedAliasesOf(nodeMap).map((node) => [node.kind, node.storageNode.kind])),
 		kindOf: (kind) => {
 			const found = known.get(kind) ?? { id: nodeMap.nodes.get(kind)?.kindId ?? facts.idByKind.get(kind), hidden: isSurfaceHiddenIn(kind, nodeMap) };
 			known.set(kind, found);

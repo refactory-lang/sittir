@@ -321,11 +321,8 @@ fn a_placed_error_is_the_entry_a_built_side_holds_for_it() {
     let parse = engine.parse_records::<sittir_python::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");
     let built = engine.written().built();
-    let text = source::text(&*built, parse.source).expect("its source entry");
-    let table = RunTable::default();
-    let mut runs = RunNodes::holding(&*built, text, root, &table, <sittir_python::PythonGrammar as EngineGrammar>::read_shape()).expect("its root");
-    let error = runs.kids(NodeIndex::ROOT).iter().find(|kid| kid.grammar == sittir_core::types::KindId::ERROR).copied().expect("the source's ERROR");
-    let Some(sittir_core::arena::NodeSite::Record(at)) = runs.site(error.index) else { panic!("the ERROR has a record of its own") };
+    let entries = sittir_parity_tests::side_records(&*built, root, <sittir_python::PythonGrammar as EngineGrammar>::shape);
+    let at = entries.into_values().find(|&at| sittir_core::arena::ArenaRead::header_kind(&*built, at) == Ok(sittir_core::types::KindId::ERROR)).expect("the source's ERROR");
     let name = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records").name_at(NodeIndex::ROOT).expect("the root's name");
     let stored = engine.written().side(Place::Node(name), TriviaSide::Inner, &*built).expect("a placed side").expect("the root's inner side");
     assert_eq!(stored.len(), 1, "the root's inner holds the ERROR alone");

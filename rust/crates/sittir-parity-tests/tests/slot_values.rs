@@ -71,7 +71,6 @@ fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRea
                         }
                         NodeSite::Unit(_) => backing.unit_text(node.kind),
                         NodeSite::Flag { .. } | NodeSite::Count { .. } => token.and_then(|token| backing.unit_text(token)),
-                        NodeSite::Row { .. } => panic!("the decoder visits no row"),
                     };
                     let kind = match node.site {
                         NodeSite::Flag { .. } | NodeSite::Count { .. } => token,
@@ -85,8 +84,8 @@ fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRea
 }
 
 /// What the node that spells a query's value is, beside a node of its
-/// kind's text: `MISSING`, of an empty span, holding an error; none of them
-/// for a text.
+/// kind's text: `MISSING`, which only a tree says, of an empty span, holding
+/// an error; none of them for a text.
 #[derive(Clone, Copy, Default)]
 struct Spelling {
     missing: bool,
@@ -108,8 +107,8 @@ struct Queried {
 }
 
 /// A query's values of the slot numbered in `slots` on the node `at` of
-/// `backing`, found through `nodes`.
-fn queried<G: EngineGrammar, B: Backing<G>>(backing: &B, nodes: &mut dyn Nodes<'_>, at: &Kid, slots: &Slots) -> Queried {
+/// `backing`, found through `nodes`, `missing` telling the `MISSING` ones.
+fn queried<G: EngineGrammar, B: Backing<G>>(backing: &B, nodes: &mut dyn Nodes<'_>, at: &Kid, slots: &Slots, missing: &dyn Fn(NodeIndex) -> bool) -> Queried {
     let (mut values, mut spelling) = (Vec::new(), Vec::new());
     let holds = with_query(backing, |query| {
         slot_values(nodes, at, query, slots, &mut |node, text| {
@@ -122,7 +121,7 @@ fn queried<G: EngineGrammar, B: Backing<G>>(backing: &B, nodes: &mut dyn Nodes<'
         .map(|index| {
             index.map_or_else(Spelling::default, |index| {
                 let kid = nodes.kid(index);
-                Spelling { missing: nodes.missing(index), empty: kid.start == kid.end, error: nodes.holds_error(index) }
+                Spelling { missing: missing(index), empty: kid.start == kid.end, error: nodes.holds_error(index) }
             })
         })
         .collect();
@@ -154,6 +153,7 @@ fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G
     let in_tree = tree_nodes(&tree, &over);
     let ctx = over.read_ctx();
     let (mut nodes, mut of_tree) = (over.nodes(), tree.nodes());
+    let missing = |index: NodeIndex| sittir_core::engine::node_at_index(tree.tree(), index).is_some_and(|node| node.is_missing());
     let mut pending = vec![NodeIndex::ROOT];
     while let Some(index) = pending.pop() {
         let kids = nodes.kids(index);
@@ -174,8 +174,8 @@ fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G
                     number,
                     slot,
                     decoder: decoded::<G, N, _>(arena, at, number, slot, opaque, &over, source.as_bytes()),
-                    records: queried(&over, &mut nodes, &kid, &slots),
-                    object: tree_kid.map(|tree_kid| queried(&tree, &mut of_tree, &tree_kid, &slots)),
+                    records: queried(&over, &mut nodes, &kid, &slots, &|_| false),
+                    object: tree_kid.map(|tree_kid| queried(&tree, &mut of_tree, &tree_kid, &slots, &missing)),
                 }
             })
             .collect();
@@ -313,6 +313,44 @@ fn a_text_flag_spells_its_text_when_set_and_a_text_cell_holds_its_bytes() {
     assert_eq!(reads.len(), 2, "the two character literals");
     assert_slots("b'a'", &reads[0].1, &[Some(vec![text("b")]), Some(vec![text("a")])]);
     assert_slots("'c'", &reads[1].1, &[Some(vec![]), Some(vec![text("c")])]);
+}
+
+/// Every form of Rust's character literal has the flag at slot 0, set or
+/// not, and what it spells at the slot after it.
+#[test]
+fn each_form_of_a_character_literal_spells_its_flag_and_its_text() {
+    use sittir_rust::render::kind_ids as kinds;
+    for (kind, written, content) in [
+        (kinds::CHAR_LITERAL_PLAIN, "a", "a"),
+        (kinds::CHAR_LITERAL_ESCAPED_SIMPLE, "\\n", "n"),
+        (kinds::CHAR_LITERAL_ESCAPED_HEX, "\\x41", "x41"),
+        (kinds::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, "\\u0041", "u0041"),
+        (kinds::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, "\\u{41}", "u{41}"),
+    ] {
+        let source = format!("fn f() {{ let a = b'{written}'; let c = '{written}'; }}\n");
+        let reads = reads_of::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &source, kind);
+        assert_eq!(reads.len(), 2, "{source}: the two literals");
+        assert_slots(&source, &reads[0].1, &[Some(vec![text("b")]), Some(vec![text(content)])]);
+        assert_slots(&source, &reads[1].1, &[Some(vec![]), Some(vec![text(content)])]);
+    }
+}
+
+/// What a slot holds is told apart from what it lacks: a suffix that is
+/// there and one that is not, a character of more than one byte, an optional
+/// part and a list without items, both available and empty.
+#[test]
+fn an_absent_part_and_an_empty_list_are_available_and_hold_nothing() {
+    use sittir_rust::render::kind_ids as kinds;
+    let read = |source: &str, kind| reads_of::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source, kind);
+    let literals = read("fn f() { let a = 1u8; let c = 1; }\n", kinds::INTEGER_LITERAL_DECIMAL);
+    assert_slots("1u8", &literals[0].1, &[Some(vec![text("1")]), Some(vec![text("u8")])]);
+    assert_slots("1", &literals[1].1, &[Some(vec![text("1")]), Some(vec![])]);
+    let wide = read("fn f() { let c = '東'; }\n", kinds::CHAR_LITERAL_PLAIN);
+    assert_slots("'東'", &wide[0].1, &[Some(vec![]), Some(vec![text("東")])]);
+    let block = read("fn f() {}\n", kinds::BLOCK);
+    for slot in &block[0].1[..block[0].1.len() - 1] {
+        assert_eq!((&slot.decoder, &slot.records.values, slot.object.as_ref().map(|object| &object.values)), (&Some(vec![]), &Some(vec![]), Some(&Some(vec![]))), "slot {} of an empty block", slot.number);
+    }
 }
 
 /// A capture that matches the empty string is one text, empty: the content
