@@ -52212,7 +52212,7 @@
 			"words": 0
 		},
 		{
-			"site": "LambdaExpressionInExpression.body",
+			"site": "Lambda.body",
 			"words": 0
 		},
 		{
@@ -52272,7 +52272,7 @@
 			"words": 0
 		},
 		{
-			"site": "BareTuplePatternInTarget.elements",
+			"site": "PatternList.elements",
 			"words": 0
 		},
 		{
@@ -52280,7 +52280,7 @@
 			"words": 0
 		},
 		{
-			"site": "SpreadPatternInTarget.pattern",
+			"site": "ListSplatPattern.pattern",
 			"words": 0
 		},
 		{
@@ -52288,11 +52288,11 @@
 			"words": 0
 		},
 		{
-			"site": "SpreadPatternInCase.pattern",
+			"site": "SplatPatternList.pattern",
 			"words": 1
 		},
 		{
-			"site": "MapSpreadPatternInCase.pattern",
+			"site": "SplatPatternDictionary.pattern",
 			"words": 2
 		},
 		{

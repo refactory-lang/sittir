@@ -119293,11 +119293,11 @@
 			"words": 0
 		},
 		{
-			"site": "QualifiedIdentifierInExpression.qualifier",
+			"site": "ScopedIdentifier.qualifier",
 			"words": 2
 		},
 		{
-			"site": "QualifiedIdentifierInExpression.name",
+			"site": "ScopedIdentifier.name",
 			"words": 5
 		},
 		{
@@ -119473,19 +119473,19 @@
 			"words": 0
 		},
 		{
-			"site": "QualifiedIdentifierInType.qualifier",
+			"site": "ScopedTypeIdentifier.qualifier",
 			"words": 2
 		},
 		{
-			"site": "QualifiedIdentifierInType.name",
+			"site": "ScopedTypeIdentifier.name",
 			"words": 0
 		},
 		{
-			"site": "QualifiedIdentifierInStruct.qualifier",
+			"site": "ScopedTypeIdentifierInExpressionPosition.qualifier",
 			"words": 2
 		},
 		{
-			"site": "QualifiedIdentifierInStruct.name",
+			"site": "ScopedTypeIdentifierInExpressionPosition.name",
 			"words": 0
 		},
 		{

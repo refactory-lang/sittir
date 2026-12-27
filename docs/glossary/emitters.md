@@ -12133,7 +12133,7 @@ The `BareArray` marker for the kind an array builds at the slot `holder`: the ki
 
 ### `packages/codegen/src/emitters/types.ts::foldNarrowingsOf`
 
-The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: python's `lambda` and `lambda_within_for_in_clause` hold the same `lambda_parameters`, so neither narrows `parameters`. A kind that holds a copy of the wrapper reads the copy's items there (`compiler/model/wrapper-chain.ts::chainHeldBy`), so it narrows the accessor when the copy's items do. A copy that folds whole narrows nothing and is left out. A kind whose reads all equal the display's has none. Where the display takes a list of one item, a kind that needs two is read at the display's minimum (`withoutMinimum`), so how many items it needs is no narrowing: a node of the fold takes its form from its items. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as a type of its own, named for the fold and the kind's place (`narrowingTypeText`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
+The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: python's `lambda` and `lambda_within_for_in_clause` hold the same `lambda_parameters`, so neither narrows `parameters`. A kind that holds a copy of the wrapper reads the copy's items there (`compiler/model/wrapper-chain.ts::chainHeldBy`), so it narrows the accessor when the copy's items do. A copy that folds whole narrows nothing and is left out. A kind whose reads all equal the display's has none. Where the display takes a list of one item, a kind that needs two is read at the display's minimum (`withoutMinimum`), so how many items it needs is no narrowing: a node of the fold takes its form from its items. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as a type of its own, named under the fold by the claim's final PascalCase segment (`narrowingType`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberNameOf`
 
@@ -12141,23 +12141,27 @@ The name of a folded kind built from any name of a node: a folded copy takes its
 
 ### `packages/codegen/src/emitters/types.ts::foldNarrowingNameOf`
 
-The name generated types give a folded kind's narrowed form. A folded copy has no type name of its own and must not appear in generated code under its rule's name, so it is its source's type name and its kind id, `Pair$261`; a `merge`'s member has its type name, the fold's and its place: `QualifiedIdentifierInType`.
+The internal name used to refer to a narrowing in the portable map. A folded copy takes its source's type name and its kind id, as in `Pair$261`. A merge member keeps its grammar type name, as in `ScopedTypeIdentifier`, an internal alias for `QualifiedIdentifier.TypePath`.
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberType`
 
-The type expression of one kind under a fold at a position that holds it narrowed: a folded copy is the object of its fold's kind id and the accessors it narrows, and any other kind is its type name. `foldMemberTypeText` prints it for the producers that hold text.
+A named narrowing references its public type under the fold's namespace, as in `QualifiedIdentifier.TypePath`. A folded copy reads as an inline object containing its fold's kind id and the accessors it narrows.
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberTypeText`
 
-The type text of one kind under a fold at a position that holds it narrowed, written for a module whose type names take `prefix` (empty in `types.ts` and `types-internal.ts`, `T.` in the factory, coerce and wrap modules). A `merge` member is its alias (`${prefix}${typeName}`, declared by `emitFoldNarrowings` in the internal types and exported from `types.ts`, so that a project's declaration file can name it), since its narrowing can refer to itself. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) gets no type of its own: its narrowing is written inline (`narrowingTypeText` over `narrowedSlotsOf` read with the same prefix), so go's embedded field reads `{ readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType } | Identifier | …`. Inline always ends, because the fold check refuses a copy that holds itself or another copy (`compiler/alias-envelopes.ts::decideCopyFolds`).
+The text of `foldMemberType` with the prefix required by the consuming module. A merge member can refer to itself through its public name. A folded copy is written inline because the fold check excludes recursive copies.
 
-### `packages/codegen/src/emitters/types.ts::narrowingType`
+### `packages/codegen/src/emitters/types.ts::narrowingMembers`
 
-The type of a fold member's narrowing: the fold's kind discriminant as `$type`, and each narrowed accessor returning its read type. `emitFoldNarrowings` writes it as a `merge` member's internal alias; `foldMemberTypeText` writes it inline for a folded copy. `Resolve` maps it to the fold's surface with those accessors replaced.
+The fold's kind discriminant and each narrowed accessor's read type. `emitFoldNarrowings` declares an interface under the display kind's namespace to keep recursive reads tractable. A folded copy uses it inline.
+
+### `packages/codegen/src/emitters/types.ts::emitFoldNarrowings`
+
+Declares a named narrowing under its kind, together with its bound and parsed surfaces. The portable map can refer to it through an internal alias under the grammar production's name. A name already used in that namespace stops generation.
 
 ### `packages/codegen/src/emitters/types.ts::foldPlaceDiagnostics`
 
-The failures of a grammar's fold places: a `merge` member that reads narrower than its fold and states no place, so its type has no name that tells what it is (`fold-place-missing`), and a member that states a place and reads as its fold does, so the place names nothing (`fold-place-unused`). A folded copy is neither, since its narrowing is written inline. `generate` stops on either.
+Generation fails when a merge member with narrower reads lacks a name (`fold-place-missing`) or a member with no narrower reads has one (`fold-place-unused`). Folded copies have no name and read inline.
 
 ### `packages/codegen/src/emitters/types.ts::fieldInputHintMembers`
 
@@ -13005,6 +13009,10 @@ The read expression for a slot value: `blankArmRead(expr)` when the slot has a b
 ### `packages/codegen/src/emitters/shared.ts::typeNamed`
 
 A type named by a module's type names: a plain identifier, or one qualified by the prefix (`T.`) under which a factory module imports them.
+
+### `packages/codegen/src/emitters/shared.ts::namedMemberType`
+
+The public reference to a named member in a union or an exclusion. A narrowing lives under its display kind, even in a module that prefixes imports with `T.`.
 
 ### `packages/codegen/src/emitters/shared.ts::narrowedType`
 

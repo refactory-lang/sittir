@@ -2246,11 +2246,11 @@ The path whose part the claimed kind's text reads as, from the pattern's `#set! 
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
 
-The place the claimed kind stands in, in one word, from the pattern's `#set! place <word>` directive on a claim at its top. Several kinds of a grammar can be claimed by one path and so show as one kind; where one of them reads narrower than that kind, the place names its type apart: rust's `((scoped_type_identifier) @identifier.scoped (#set! place type))` gives `QualifiedIdentifierInType`. A place on a kind no other kind is merged with is refused (`place-without-merge`).
+The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the narrowed read `QualifiedIdentifier.TypePath`. A kind outside a merge cannot name a narrowing (`place-without-merge`).
 
-### `packages/codegen/src/bindings/pinned-reader.ts::placeOf`
+### `packages/codegen/src/bindings/pinned-reader.ts::claimName`
 
-The word of a pattern's `#set! place` directive, or undefined without one. It refuses a directive with no word or with more than one, since the word becomes part of a type's name.
+Separates a claim's optional final PascalCase name from its vocabulary path. A lowercase segment, including a lower camel case name, stays in the path.
 
 ### `packages/codegen/src/bindings/facts.ts::ModelList::singleElementNoTrailingKinds`
 

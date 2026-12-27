@@ -678,7 +678,7 @@ function containerFact(
 	};
 }
 
-const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'part', 'place', 'reason', 'value']);
+const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'part', 'reason', 'value']);
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -708,11 +708,10 @@ function partOf(declared: string | true | undefined, origin: PatternOrigin): str
 	return declared === true ? refuse(origin, '#set! part names the path whose part the capture reads as') : declared;
 }
 
-const PLACE = /^[a-z][a-z0-9_]*$/;
-
-function placeOf(declared: string | true | undefined, origin: PatternOrigin): string | undefined {
-	if (declared === undefined || (declared !== true && PLACE.test(declared))) return declared;
-	return refuse(origin, '#set! place names the place the claimed kind stands in, in one word');
+function claimName(capture: string): Pick<ClaimFact, 'vocab' | 'place'> {
+	const dot = capture.lastIndexOf('.');
+	const suffix = capture.slice(dot + 1);
+	return dot > 0 && /^[A-Z][A-Za-z0-9]*$/.test(suffix) ? { vocab: capture.slice(0, dot), place: suffix } : { vocab: capture };
 }
 
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
@@ -747,7 +746,7 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 		facts.containers.push(containerFact(ownerKind, element, nodes, tested, reasonOf(predicates), origin));
 		return;
 	}
-	const vocabs = nodes.flatMap((v) => captures(v).filter((name) => vocabCapture(v, name) && !isTokenClass(name)));
+	const vocabs = nodes.flatMap((v) => captures(v).filter((name) => vocabCapture(v, name) && !isTokenClass(name)).map((name) => claimName(name).vocab));
 	const templates = predicates.flatMap((predicate): TemplateFact[] => {
 		const template = templateOf(predicate);
 		return template === null ? [] : [{ vocabs, ...template }];
@@ -757,28 +756,25 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 	for (const v of nodes)
 		if (captures(v).some((name) => tested.has(name))) for (let cursor: Visit | null = v; cursor !== null; cursor = cursor.parent) carried.add(cursor);
 	const claimed = new Map<Visit, number[]>();
-	const place = placeOf(directivesOf(predicates).get('place'), origin);
-	let placed = false;
 	for (const v of nodes) {
 		for (const name of captures(v)) {
 			if (!inClaimPosition(v, name, v === top) || !isClaim(v, name, v === top)) continue;
 			refuseConstrainedPlacement(v, name, top, carried, origin);
 			(claimed.get(v) ?? claimed.set(v, []).get(v))?.push(facts.claims.length);
-			const claim = claimFact(v, name, top, nodes, carried, claimPredicates, origin);
+			const { vocab, place } = claimName(name);
+			const claim = claimFact(v, vocab, top, nodes, carried, claimPredicates, origin);
+			if (place !== undefined && (claim.kind === null || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
 			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
-			const names = claim.kind !== null && atTop(v, top);
-			placed ||= names;
 			facts.claims.push({
 				...claim,
 				...(value === undefined ? {} : value === EXACT_VALUE ? { exact: true as const } : { value }),
 				...(part === undefined ? {} : { part }),
-				...(place === undefined || !names ? {} : { place }),
+				...(place === undefined ? {} : { place }),
 				...(templates[0] === undefined ? {} : { template: templates[0] })
 			});
 		}
 	}
-	if (place !== undefined && !placed) refuse(origin, '#set! place stands on a claim of a kind, at the top of its pattern');
 	for (const v of nodes) {
 		const slots: SlotFact[] = [];
 		for (const name of captures(v)) {
