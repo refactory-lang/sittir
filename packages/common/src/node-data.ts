@@ -655,9 +655,11 @@ export function itemRuns<Held>(given: readonly unknown[] | ListChange, held: Hel
 	const contents = places.map(held.at);
 	const values = given instanceof ListChange ? given.valuesAt(items) : items.map((item) => given[item]);
 	originsOf(values, { wrappers: contents, contents }, held.names, true).forEach((origin, n) => {
-		if (origin !== undefined) runs.push({ from: places[origin.at]!, item: items[n]!, length: 1, untouched: false });
+		if (origin !== undefined) runs.push({ from: places[origin.at]!, item: items[n]!, length: 1, untouched: origin.same });
 	});
-	return runs.sort((one, other) => one.item - other.item);
+	const joined: ItemRun[] = [];
+	for (const run of runs.sort((one, other) => one.item - other.item)) addRun(joined, run);
+	return joined;
 }
 
 function runsAtEnds<Held>(given: readonly unknown[], held: HeldItems<Held>, known: KnownOrigins = []): ItemRun[] {
@@ -668,9 +670,14 @@ function runsAtEnds<Held>(given: readonly unknown[], held: HeldItems<Held>, know
 	let end = 0;
 	while (end < shorter - start && isAt(given.length - 1 - end, held.length - 1 - end)) end++;
 	const runs: ItemRun[] = [];
-	addRun(runs, { from: 0, item: 0, length: start, untouched: false });
-	for (let item = start; item < given.length - end; item++) if (typeof known[item] === 'number') addRun(runs, { from: known[item]!, item, length: 1, untouched: false });
-	addRun(runs, { from: held.length - end, item: given.length - end, length: end, untouched: false });
+	const addPlaced = (from: number, item: number): void => addRun(runs, { from, item, length: 1, untouched: known[item] === undefined || held.isAt(given[item], from) });
+	const addEnd = (from: number, item: number, length: number): void => {
+		if (known.length === 0) addRun(runs, { from, item, length, untouched: true });
+		else for (let n = 0; n < length; n++) addPlaced(from + n, item + n);
+	};
+	addEnd(0, 0, start);
+	for (let item = start; item < given.length - end; item++) if (typeof known[item] === 'number') addPlaced(known[item]!, item);
+	addEnd(held.length - end, given.length - end, end);
 	return runs;
 }
 

@@ -1051,7 +1051,7 @@ A list as it was before an edit, for `itemRuns`: how many items it has, what sto
 
 ### `packages/common/src/node-data.ts::itemRuns`
 
-Where the items of an edited list came from, as runs in its order. A `ListChange` brings the runs it kept, and `known` says it for the items of any other draft. For a list given to a setter, the items at both ends are compared first, one with one, so putting one item into a long list names no item twice. What is left in the middle on both sides is told by name, as the comments beside units are (`originsOf`), changed items too.
+Where the items of an edited list came from, as runs in its order. A `ListChange` brings the runs it kept, and `known` says it for the items of any other draft. For a list given to a setter, the items at both ends are compared first, one with one, so putting one item into a long list names no item twice. What is left in the middle on both sides is told by name, as the comments beside units are (`originsOf`), changed items too. An item given as the very one that stood there is `untouched`, whoever gives it, so an edit asks nothing about the items it leaves alone.
 
 ### `packages/common/src/node-data.ts::KnownOrigins`
 

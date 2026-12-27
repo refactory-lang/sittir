@@ -330,14 +330,14 @@ export class BaseRows {
 
 	noteItems(word: number, before: number, after: number, runs: readonly ItemRun[], formerOf: (item: number) => FormerValue | undefined, noted?: NotedRange): boolean {
 		if (before === after && runs.every(({ from, item }) => from === item)) return true;
-		const placeOf = (item: number): ItemPlace | undefined => {
+		const placeOf = oncePerItem((item): ItemPlace | undefined => {
 			const stood = this.#stoodAt(word, item)!;
 			const whole = this.#wholeAt(word, stood)?.span;
 			const former = whole === undefined ? formerOf(item) : undefined;
 			const found = whole === undefined ? former && this.#rangeOf(word, stood, former) : { node: this.#at(rowKey(word, stood, STANDING_PARTS.node)) ?? whole, range: whole };
 			if (found === undefined || found.range.stretches !== undefined) return undefined;
 			return { start: found.range.start, end: found.range.end, node: found.node.start };
-		};
+		});
 		const list = this.#listAt(word) ?? wholeList(before, placeOf);
 		const kept = list === undefined ? undefined : keptItems(list.runs, runs, placeOf);
 		if (list === undefined || kept === undefined || kept.length === 0) return false;
@@ -361,6 +361,14 @@ function lastUpTo<Key extends string>(runs: readonly Readonly<Record<Key, number
 		else high = middle;
 	}
 	return low - 1;
+}
+
+function oncePerItem<T>(placeOf: (item: number) => T): (item: number) => T {
+	const places = new Map<number, T>();
+	return (item) => {
+		if (!places.has(item)) places.set(item, placeOf(item));
+		return places.get(item) as T;
+	};
 }
 
 function wholeList(length: number, placeOf: (item: number) => ItemPlace | undefined): KeptList | undefined {

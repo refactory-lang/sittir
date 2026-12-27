@@ -25,14 +25,14 @@ export function addRun(runs: ItemRun[], run: ItemRun): void {
 
 export function standingRuns(runs: readonly ItemRun[], before: number, after: number): readonly ItemRun[] {
 	const inOrder = areInOrder(runs);
-	if (!inOrder && before === after && holdAll(runs, before)) return [{ from: 0, item: 0, length: before, untouched: false, others: true }];
+	const changePlaces = !inOrder && before === after && holdAll(runs, before);
 	const standing: ItemRun[] = [];
 	let [from, item] = [0, 0];
 	const takePlaces = (nextFrom: number, nextItem: number): void => {
 		const length = Math.min(nextFrom - from, nextItem - item);
 		if (length > 0) standing.push({ from, item, length, untouched: false, others: true });
 	};
-	for (const run of inOrder ? runs : mostInOrder(runs)) {
+	for (const run of inOrder ? runs : changePlaces ? runs.filter((run) => run.from === run.item) : mostInOrder(runs)) {
 		takePlaces(run.from, run.item);
 		standing.push(run);
 		[from, item] = [endOf(run), run.item + run.length];

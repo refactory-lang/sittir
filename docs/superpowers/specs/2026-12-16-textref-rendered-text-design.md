@@ -431,6 +431,8 @@ Another value in its place differs from the other edits because no gap comes or 
 
 A blank line the writer puts by itself, as after a function, is part of its default gap. So it follows a function that is put in or moved, as it does in a list written anew: `use a;⏎fn b() {}` turned round gives `fn b() {}⏎⏎use a;`. A blank line stands after the separator of its list.
 
+What an edit costs follows from what it changed, not from how long the list is. It asks where the list's two ends stand and where the items beside each changed place do. An item given back as the very one that stood there is asked nothing, whether a setter, `$withEdits` or `$update` brings it.
+
 ### Two edits before rendering
 
 An edit works on the rows as the last one left them, in the coordinates of the base slice. It stages its changes and folds them in when it commits. One that fails drops them.

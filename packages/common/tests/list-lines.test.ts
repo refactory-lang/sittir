@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { createRequire } from 'node:module';
+import { afterAll, describe, expect, it } from 'vitest';
 import csharp from '../../csharp/src/index.ts';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
@@ -364,5 +365,41 @@ describe.each(['object', 'arena'] as const)('items of an edited list, in %s stor
 			const [, second] = loop.initializer();
 			expect(String(loop.$with.initializer(second, second))).toBe('for ( // 0\n // 1\n j = 9, // 1\n j = 9; i < j; i++) { }');
 		});
+	});
+});
+
+describe.each([
+	['arena', 'arenaStanding'],
+	['object', 'nodeLayout']
+] as const)('an edit of a list in %s storage', async (nodeStorage, asksWhereOneStands) => {
+	const addon = createRequire(import.meta.url)('../../rust/native/index.cjs') as Record<string, (...args: unknown[]) => unknown>;
+	const native = addon[asksWhereOneStands]!;
+	let asked = 0;
+	addon[asksWhereOneStands] = (...args) => (asked++, native(...args));
+	const engine = await GRAMMARS.rust.createEngine({ nodeStorage });
+	addon[asksWhereOneStands] = native;
+	afterAll(() => engine.dispose());
+
+	const sourceOf = (count: number): string => `fn f() {\n${Array.from({ length: count }, (_, at) => `    a(${at});\n`).join('')}}\n`;
+	const made = (): any => engine.build.expressionStatement(engine.build.callExpression({ function: engine.build.identifier('n'), arguments: engine.build.arguments() }));
+
+	it.each([
+		['a setter puts one in', (block: any) => block.$with.statements(...block.statements().toSpliced(3, 0, made()))],
+		['a setter takes one out', (block: any) => block.$with.statements(...block.statements().toSpliced(3, 1))],
+		['a setter has two change places', (block: any) => block.$with.statements(...block.statements().toSpliced(3, 2, block.statements()[4], block.statements()[3]))],
+		['a setter gives one another place and puts one in', (block: any) => block.$with.statements(...block.statements().toSpliced(3, 1), block.statements()[3], made())],
+		['a draft puts one in', (block: any) => block.$withEdits((d: any) => void d.statements.splice(3, 0, made()))],
+		['an update puts one in', (block: any) => block.$update((d: any) => void d.statements.splice(3, 0, made()))]
+	] as const)('asks where as few of its items stand, however many it has: %s', (_, edit) => {
+		const askedFor = (count: number): number => {
+			const block = (engine.parse(sourceOf(count)) as any).statements()[0].body();
+			block.statements();
+			const before = asked;
+			edit(block);
+			return asked - before;
+		};
+		const few = askedFor(10);
+		expect(few).toBeGreaterThan(0);
+		expect(askedFor(200)).toBe(few);
 	});
 });
