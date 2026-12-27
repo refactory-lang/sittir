@@ -588,7 +588,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						...optional(kind, element),
 						...(mounted === undefined ? {} : { mounted }),
 						...(builder === undefined && flattens(owner, slot.name, kind) ? { flatten: true as const } : {}),
-						...(outer === undefined ? {} : { through: [...(outer.through ?? []), outer.key] }),
+						...(outer === undefined ? {} : { through: [...(outer.through ?? []), outer.key], ...(typeOf(owner) === undefined ? {} : { holder: typeOf(owner)! }) }),
 						...(slots.length === 0 ? {} : { slots }),
 						...(node.kindId === undefined || (unwrap?.modifiers ?? []).length === 0
 							? {}

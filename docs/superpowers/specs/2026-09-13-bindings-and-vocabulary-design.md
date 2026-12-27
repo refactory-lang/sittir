@@ -353,7 +353,7 @@ An import declares names in its file. An export declares names among its module'
 5. **An export mirrors the import it satisfies:**
    - a re-export specifier is `{export, name}`, as an import specifier is;
    - `export * as ns from 'm'` is `declaration.export.namespace{name}`, as `import * as ns` is `declaration.import.namespace{name}`.
-6. **A statement holds its bindings in `names`,** python's `ast` word, on both sides: python's list, go's specs, rust's use tree, java's one path, typescript's import clause and its export clause. A clause node stays where tsc nests it.
+6. **A statement holds its bindings in `names`,** python's `ast` word, on both sides: python's list, go's specs, rust's use tree, java's one path, typescript's import clause and its export's specifiers. A clause that holds only the list is no level of its own, so typescript's `export { a, b as c }` holds its specifiers in `names` (the user, 2026-12-26: "Shouldn't we hoist the slots?", then "Hoist exports"). An export's `names` is always a list: a namespace is its one item and stands beside no other, `export {}` has an empty list, and `export *` has no `names`. The import clause stays, since it holds the default name beside the list.
 7. **Exports take tsc's shape** (the user, 2026-12-10: "Reshape to tsc"):
    - An exported declaration has the visibility level `public`, as rust's `pub` item has (the user, 2026-12-10: "public, as rust's pub"): `export function f() {}` reads `declaration.function.public`, as `pub fn f() {}` does, and a declaration that isn't exported has no level (§4.3). Typescript's bindings claim `export` as `public`, as rust's claim `pub`, and `export` is no synonym of `public` ("No, the claim suffices"). Not checked: how a claim reads the level from `export_statement`, the parent that spells it.
    - A default export also has the modifier `default`, owned by `javascript-modules`, the feature that declares exports ("Namespaced by owner", §4.2). tsc's `ModifierFlags` hold both. Rust's specialization `default` is read only where rustc admits it, on impl items, which rust reads as methods (`declaration.member.method`, or `.static` without a receiver), so `default` on `declaration.function` is the export's alone (the user, 2026-12-10: "Not read on a free fn"). Rustc refuses `default` on a free function only after parsing ("`default` is only allowed on items in trait impls"), a place rule that stays out of the parser, so the parse still accepts a top-level `default fn f() {}`. It reads `declaration.function` with the token dropped: its bytes stay while the node is untouched, and a rebuild writes `fn f() {}`. No rust build writes `default` on a free function or a function signature. Not checked: that the bindings can drop a modifier token, and that rust's method claims capture `default` today.
@@ -389,8 +389,7 @@ A statement that is itself one binding is a declaration by the same rule:
 - `clause.import.wildcard`;
 - `clause.import.list` and `.list.scoped`;
 - `.relative`;
-- `.attribute`;
-- `clause.export`.
+- `.attribute`.
 
 Two more points:
 - Typescript's `import('m')` stays a call, as tsc's `ImportCall` is. An import type is one node, as tsc's `ImportTypeNode` is: `type.expression.call.import`, its specifier in `source`, the name after it, dotted or not, in `qualifier`, and its import attributes in `attributes`, the node and the slot name an import statement has for them (tsc holds one `ImportAttributes` kind in both). That node is `clause.import.attributes{elements}`, tsc's name and not the parser's `import_attribute`, and its `assert` form is `clause.import.attributes.legacy`. The singular would also give it the short name `attribute`, which is a decorator's path. So `import('m').x` reads `type.expression.call.import{source: 'm', qualifier: 'x'}`, and `typeof import('m').x` wraps it in `type.expression.unary.typeof` (the user, 2026-12-11). A qualified name's `qualifier` then holds identifiers only.
@@ -433,10 +432,10 @@ Two more points:
 
 | language | source | reading |
 |---|---|---|
-| typescript | `export { a, b as c };` | `statement.export{names: clause{specifiers: [specifier{name: a}, specifier{local: b, name: c}]}}` |
-| typescript | `export { a as b } from 'm';` | `statement.export{module: 'm', names: clause{specifiers: [specifier{export: a, name: b}]}}` |
+| typescript | `export { a, b as c };` | `statement.export{names: [specifier{name: a}, specifier{local: b, name: c}]}` |
+| typescript | `export { a as b } from 'm';` | `statement.export{module: 'm', names: [specifier{export: a, name: b}]}` |
 | typescript | `export * from 'm';` | `statement.export{module: 'm'}` |
-| typescript | `export * as ns from 'm';` | `statement.export{module: 'm', names: namespace{name: ns}}` |
+| typescript | `export * as ns from 'm';` | `statement.export{module: 'm', names: [namespace{name: ns}]}` |
 | typescript | `export function f() {}` | `declaration.function.public` |
 | typescript | `export default function f() {}` | `declaration.function.public`, with `default` |
 | typescript | `export default x;`, `export = x;` | `statement.export.assignment{value: x}`; the second with `equals` |

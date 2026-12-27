@@ -56,7 +56,9 @@ describe('a label belongs to the loop or block it names', () => {
 		expect(runtime.read(built as never)).toEqual(labeledWhile);
 	});
 
-	it('refuses a labeled loop built as the root, since its label is its envelope', () => {
-		expect(() => runtime.build(labeledWhile as never)).toThrow('statement.loop.while has no slot label');
+	it('builds a labeled loop as the root in the statement that labels it, which reads back as the loop', () => {
+		const built = runtime.build(labeledWhile as never);
+		expect(render(built)).toBe('a: while (x) {}');
+		expect(runtime.read(built as never)).toEqual(labeledWhile);
 	});
 });

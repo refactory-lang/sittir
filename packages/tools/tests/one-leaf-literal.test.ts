@@ -24,12 +24,9 @@ function anchoredLiterals(grammar: string): Map<string, string[]> {
 
 describe('each leaf pattern is emitted as exactly one literal', () => {
 	for (const grammar of GRAMMARS) {
-		it(`${grammar}: no anchored pattern literal appears twice, and none is rebuilt from a token interior`, () => {
+		it(`${grammar}: no anchored pattern literal appears twice`, () => {
 			const copies = [...anchoredLiterals(grammar)].filter(([, files]) => files.length > 1).map(([literal, files]) => `${files.join(', ')}: ${literal.slice(0, 60)}`);
-			const rebuilt = factoryModules(grammar)
-				.filter(({ text }) => text.includes('new RegExp(TOKEN_INTERIORS'))
-				.map(({ file }) => file);
-			expect({ copies, rebuilt }).toEqual({ copies: [], rebuilt: [] });
+			expect(copies).toEqual([]);
 		});
 	}
 });

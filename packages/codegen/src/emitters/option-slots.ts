@@ -14,35 +14,37 @@ interface OptionSlots {
 	readonly names: ReadonlyMap<AssembledNonterminal, string>;
 }
 
-const optionSlotsByRun = new WeakMap<NodeMap, OptionSlots>();
+const optionSlotsByRun = new WeakMap<NodeMap, { readonly slots: OptionSlots | undefined }>();
 
-function optionSlotsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): OptionSlots {
+function optionSlotsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): OptionSlots | undefined {
 	const held = optionSlotsByRun.get(nodeMap);
-	if (held !== undefined) return held;
-	const functions = new SlotFunctions({ nodeMap }, kindEntries);
+	if (held !== undefined) return held.slots;
 	const spelled = [...nodeMap.nodes.values()].flatMap((node) => storageNodeOf(node).slots).filter((slot) => {
 		const storage = resolveFieldStorageInfo(slot, nodeMap);
 		return slot.registeredOption === 'choice' && storage.kind === 'kindEnum' && storage.spelled === true;
 	});
-	const slots = { functions, names: new Map(spelled.map((slot) => [slot, functions.slot(slot).name])) };
-	optionSlotsByRun.set(nodeMap, slots);
+	const slots = spelled.length === 0 ? undefined : namedSlots(new SlotFunctions({ nodeMap }, kindEntries), spelled);
+	optionSlotsByRun.set(nodeMap, { slots });
 	return slots;
 }
 
+const namedSlots = (functions: SlotFunctions, slots: readonly AssembledNonterminal[]): OptionSlots => ({ functions, names: new Map(slots.map((slot) => [slot, functions.slot(slot).name])) });
+
 export function optionSlotFunction(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
-	const name = optionSlotsOf(nodeMap, kindEntries).names.get(slot);
+	const name = optionSlotsOf(nodeMap, kindEntries)?.names.get(slot);
 	if (name === undefined) throw new Error(`option slots: '${slot.name}' is no option that stores one kind id`);
 	return name;
 }
 
 export function optionSlotsImport(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
-	const names = [...new Set(optionSlotsOf(nodeMap, kindEntries).names.values())];
-	return names.length === 0 ? undefined : `import { ${names.join(', ')} } from './option-slots.js';`;
+	const slots = optionSlotsOf(nodeMap, kindEntries);
+	return slots === undefined ? undefined : `import { ${[...new Set(slots.names.values())].join(', ')} } from './option-slots.js';`;
 }
 
 export function optionSlotsEmitInput(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): CoerceEmitInput | undefined {
-	const { functions, names } = optionSlotsOf(nodeMap, kindEntries);
-	if (names.size === 0) return undefined;
+	const slots = optionSlotsOf(nodeMap, kindEntries);
+	if (slots === undefined) return undefined;
+	const { functions } = slots;
 	const exported = functions.functions.map((item) => {
 		if (item.kind === 'slotFunction') return { ...item, exported: true as const };
 		if (item.kind === 'taggedFunction' && item.cases.every(({ becomes }) => becomes.result === 'constant')) return item;

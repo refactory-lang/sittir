@@ -594,7 +594,7 @@ Whether a route that reads only the kinds `reads` lists keeps a seat's values wh
 
 ### `packages/model/src/portable-seats.ts::wrapperSeats`
 
-The seats a built wrapper takes. A seat whose innermost container holds slots of its own (python's decorated definition, typescript's labeled statement, rust's attributed items) says where the wrapper goes: its kind is the seat's holder (`at[0]`) and its chain is the seat's without that container. A list seat (`many`) is no wrapper. The build reads these only where it places a node already built, so a portable structure never reaches them.
+The seats a built wrapper takes. A seat is a wrapper's when its innermost container holds slots of its own (python's decorated definition, typescript's labeled statement, rust's attributed items) or sets a modifier on a kind the seat holds (typescript's ambient declaration, rust's inner attribute), under the same condition by which `modifierSeatsOf` builds that container at the root. Its chain is the seat's without that container, and its kind is the seat's holder (`at[0]`). Where one builder makes the container inside another node (`through`), the kind is that node's, the container's `holder`: rust's `a!();` built alone is the `expression_statement`, not the terminated form it holds. A list seat (`many`) is no wrapper. The build reads these only where it places a node already built, so a portable structure never reaches them.
 
 ### `packages/model/src/portable-seats.ts::kindsWithWrappers`
 
@@ -2964,6 +2964,10 @@ Whether the container flattens its slot.
 ### `packages/model/src/portable-table.ts::PortableContainer::through`
 
 The keys the container passes through.
+
+### `packages/model/src/portable-table.ts::PortableContainer::holder`
+
+The kind of the node the builder returns, on a container it makes inside that node (`through`): `expressionStatement.terminated` returns an `expression_statement`. `wrapperSeats` reads it to seat such a node once built.
 
 ### `packages/model/src/portable-table.ts::PortableSeat::texts`
 

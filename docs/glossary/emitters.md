@@ -143,7 +143,7 @@ An entry of the `IsGuards` interface: a method for a guard with no variants, or 
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::GuardValueInput`
 
-The value of one guard in the runtime table: a named constant, a kind test (`_g`, or `_mg` for a kind that is only a membership), a supertype test by id (`_mg`) or by set (`_sg`), the empty set test, a tree (`_vg` over a base guard with its variant members), or a seat (`_at` over a host constant, the seat name and the child guard).
+The value of one guard in the runtime table: a named constant, a kind test (`_g`, or `_mg` for a kind that is only a membership), a membership test (`_sg` over the `_holds_*` function it names, or `_ng` when only a node may pass), the test that holds for no kind, a tree (`_vg` over a base guard with its variant members), or a seat (`_at` over a host constant, the seat name and the child guard).
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::GuardValueMemberInput`
 
@@ -155,11 +155,11 @@ A guard constant declared inside `guardsWith`: its name and the guard it holds.
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::MemberRowInput`
 
-A row of `KindMembers` and of the `_members` map: the key kind, the kind references it holds for, and the set the map holds, either a named id set or an inline one.
+A row of `KindMembers`, `isMember` and `membersOf`: the key kind, the kind references it holds for, the `_holds_*` function that tests them, and their ids in the order `membersOf` returns them.
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::IdSetInput`
 
-A named set of kind ids, declared at module level for a supertype.
+The kind ids one `_holds_*` function holds for, and the function's name: one for each supertype, polymorph parent and enum kind.
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::GuardTableEntryInput`
 
@@ -179,7 +179,9 @@ The catalog entry of a kind, found by catalog key or symbol name. Throws `kind-w
 
 ### `packages/codegen/src/emitters/pinned/guards.ts::emitIs`
 
-Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), the id sets, the `_members` map and the `_kinds`, `isMember` and `membersOf` helpers, `_vg` and `_at` only when the input needs them, `guardsWith` with its kind, form and supertype constants, and `export const is`.
+Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), a `_holds_*` function for each supertype, polymorph parent and enum kind, `isMember` and `membersOf` as a `switch` over the kinds that have members, `_vg` and `_at` only when the input needs them, `guardsWith` with its kind, form and supertype constants, and `export const is`.
+
+A `_holds_*` function compares the kind with the runs of adjacent ids it holds for, split in half until at most three runs are left. A range would also take a fraction between two ids, so whoever calls a `_holds_*` function has checked that the kind is a whole number: `holdsKinds` for the guards, `isMember` for its own argument. A supertype's ids lie too far apart for a `switch` to become a jump table: it is compared case by case, which costs more than a set's lookup, where the split comparisons cost less.
 
 ### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
 
@@ -5237,7 +5239,7 @@ All producers emit a numeric `$type`, so the emitted guards compare numeric
 `generatedIdTables` is absent — unit-test callers that bypass the full codegen
 pipeline — which falls back to string equality, and whose `guardsWith` takes no test and returns that one table.
 
-The guard table is built by `guardsWith(test)`, and every guard holds through the one kind test it is given: it reads the set its kind holds for (`_kinds`: a kind with a row in `_members` holds its members; any other kind, a set of itself) and asks `test(value, set)`. The module's `is` is `guardsWith(holdsKinds)`, membership alone; the descriptor passes the language's test (`kindTestOf`: the language check, then membership), and an engine's `ofType` runs that same test over elements after an opaque step, so a node of another language passes neither. `_members` holds each declared supertype's member ids (a polymorph parent's arms included) and each enum kind's member ids, both from one derivation (`membershipKindsOf`), so a supertype that holds an enum kind holds the enum's members, the keyword ids its nodes read as, and an enum kind's guard is `_mg` over its row like any other. A supertype, a polymorph parent or an enum kind is never a value's own kind, so no row lists its own kind. A read stores an enum's member id, never the enum's (`memberKindsOf`), and a query walk yields a node its read stores as a unit as that bare id, as a slot read stores it, never as a coordinate. A coordinate's `$type` is the one shared stamp (the grammar id, or the display id at an alias envelope), so no element a guard or `ofType` meets has the enum's own kind. `isMember(kind, type)` and `membersOf(kind)` read the same sets, which is what a walk selects and a `where` compiles against; the language's hooks export both as `membership`. `KindMembers` is the same rows as types, each row's kind id mapped to its member ids, emitted from the same row list as `_members`. A supertype with no kind id (a phantom) keeps a guard over its id set and its member union inline, since no query can name it.
+The guard table is built by `guardsWith(test)`, and every guard holds through the one kind test it is given: it asks `test(value, holds)`, where `holds` says whether a kind id is one the guard holds for: the `_holds_*` function of a kind with members, or a comparison with the one id of any other kind. The module's `is` is `guardsWith(holdsKinds)`, membership alone; the descriptor passes the language's test (`kindTestOf`: the language check, then membership), and an engine's `ofType` runs that same test over elements after an opaque step, so a node of another language passes neither. The member rows hold each declared supertype's member ids (a polymorph parent's arms included) and each enum kind's member ids, both from one derivation (`membershipKindsOf`), so a supertype that holds an enum kind holds the enum's members, the keyword ids its nodes read as, and an enum kind's guard is `_sg` over its `_holds_*` function like any other. A supertype, a polymorph parent or an enum kind is never a value's own kind, so no row lists its own kind. A read stores an enum's member id, never the enum's (`memberKindsOf`), and a query walk yields a node its read stores as a unit as that bare id, as a slot read stores it, never as a coordinate. A coordinate's `$type` is the one shared stamp (the grammar id, or the display id at an alias envelope), so no element a guard or `ofType` meets has the enum's own kind. `isMember(kind, type)` and `membersOf(kind)` are written from the same rows; `membersOf` returns a list because the native walk takes the ids as its argument. Those rows are what a walk selects and a `where` compiles against; the language's hooks export both as `membership`. `KindMembers` is the same rows as types, each row's kind id mapped to its member ids, emitted from the same row list. A supertype with no kind id (a phantom) keeps a guard over its `_holds_*` function and its member union inline, since no query can name it.
 
 A supertype or enum guard is generic over its input and narrows through the shared `NarrowTo<T, KindMembers[K]>`, as a query view's `ofType` does for a supertype or enum kind: storage data stays storage, and a `.Bound` or `.Parsed` node stays `.Bound` or `.Parsed`, so a guard never claims node methods its input lacks. A numeric input narrows to its member ids, and a node broadly typed `{ $type: number }` narrows to the intersection with them, so the declared narrowing matches the runtime guard, which accepts raw kind ids. The check reads one property, where relating a `.Parsed` union to a storage member walks both interfaces past the checker's relation depth.
 
@@ -5518,7 +5520,7 @@ Each kind test and each host's form guard is built once, as a const (`_kind_<Typ
 
 ### `packages/codegen/src/emitters/is.ts::leafShapeOf`
 
-The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like a node, by its kind (`_g`). An enum is `'enum'` and a fixed-text leaf is `'unit'`; both are tested by id (`_mg`), since either can sit in a slot as a bare kind id. Anything else is no leaf (`undefined`). The leaf guards and the guard of a form route's child both read it.
+The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like a node, by its kind (`_g`). An enum is `'enum'` and a fixed-text leaf is `'unit'`; both are tested by id (an enum by its members through `_sg`, a fixed text by its one id through `_mg`), since either can sit in a slot as a bare kind id. Anything else is no leaf (`undefined`). The leaf guards and the guard of a form route's child both read it.
 
 ### `packages/codegen/src/emitters/shared.ts::module`
 
