@@ -2492,23 +2492,30 @@ mod word_matcher_tests {
     }
 
     #[test]
-    fn a_trailing_run_written_later_leaves_the_token_before_it_joining_what_follows() {
+    fn a_trailing_run_written_later_leaves_both_marks_of_the_join_before_it() {
         use crate::render::JoinArm;
         let word = WordMatcher::new(default_ascii_table(), char::is_alphanumeric).with_join_pairs(&[(b'1', b'.'), (b'+', b'+')]);
-        let written = |token: &str, next: &str| {
+        let written = |token: &str, next: &str, arm_first: bool| {
             let mut out = Vec::new();
             let mut w = SpacingWriter::new(&mut out, &word);
             w.text(token).unwrap();
             w.joins_next();
+            if arm_first {
+                w.join_arm(JoinArm::PREVIOUS);
+            }
             w.defer_trailing(&mut |w| w.text("/*c*/")).unwrap();
-            w.join_arm(JoinArm::PREVIOUS);
+            if !arm_first {
+                w.join_arm(JoinArm::PREVIOUS);
+            }
             w.text(next).unwrap();
             w.seat_trailing().unwrap();
             w.finish().unwrap();
             String::from_utf8(out).unwrap()
         };
-        assert_eq!(written("1", "."), "1 . /*c*/");
-        assert_eq!(written("+", "+"), "+ + /*c*/");
+        for arm_first in [false, true] {
+            assert_eq!(written("1", ".", arm_first), "1 . /*c*/");
+            assert_eq!(written("+", "+", arm_first), "+ + /*c*/");
+        }
     }
 
     #[test]

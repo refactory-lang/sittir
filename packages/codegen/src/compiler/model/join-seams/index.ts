@@ -506,7 +506,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		check.reason = first;
 		if (reasons.delete(REFUSED_IN_STATE) && [...reasons].every((reason) => NEVER_IN_STATE.has(reason))) check.verdict = 'unread';
 	}
-	for (const [, list] of Map.groupBy(checks, ({ seam, symbol, next }) => `${seam}|${symbol}|${next}`))
+	for (const [, list] of Map.groupBy(checks, ({ seam, symbol, previous, next }) => `${seam}|${symbol}|${previous}|${next}`))
 		if (list.some(({ verdict }) => verdict === 'unread') && list.every(({ verdict, reason }) => verdict === 'unread' || reason === REFUSED_AT_SEAM || reason === REFUSED_IN_STATE))
 			for (const check of list) check.verdict = 'unread';
 	const leafNames = (leaf: GrammarRule): readonly string[] =>

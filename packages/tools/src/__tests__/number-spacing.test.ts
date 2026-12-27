@@ -11,7 +11,16 @@ const APART: Readonly<Record<string, readonly string[]>> = {
 	go: ['1 .a', '0 .a', '07 .a', '1 .(T)', '-1 .a'],
 	java: ['0 .a', '1 .f', '10 .f', '07 .a', '1 .f()'],
 	python: ['1 .real', '0 .real', '00 .real', '1_0 .real', '-1 .real', '1 .real.imag'],
-	rust: ['1. .. 2.', '1. ..', '1. ..= 2.', '1. .max(2.)', '-1. .. 2.', 'a + 1. .. 2.', 'match x { -1. ..= 2. => 1, _ => 2 }', 'match x { 1. .. => 1, _ => 2 }'],
+	rust: [
+		'1. .. 2.',
+		'1. ..',
+		'1. ..= 2.',
+		'1. .max(2.)',
+		'-1. .. 2.',
+		'a + 1. .. 2.',
+		'match x { -1. ..= 2. => 1, _ => 2 }',
+		'match x { 1. .. => 1, _ => 2 }'
+	],
 	typescript: ['1 .toFixed()', '0 .a', '1_000 .a', '1 .a.b', '-1 .a']
 };
 
@@ -27,6 +36,13 @@ const TOUCHING: Readonly<Record<string, readonly string[]>> = {
 type Builders = any;
 
 const BUILT: Readonly<Record<string, (build: Builders) => readonly (readonly [made: unknown, written: string])[]>> = {
+	csharp: (build) => [
+		[build.memberAccessExpression({ expression: build.integerLiteral('1'), operator: '.', name: 'b' }), '1.b'],
+		[
+			build.returnStatement(build.memberAccessExpression({ expression: 'a1', operator: '.', name: 'b' })),
+			'return a1.b;'
+		]
+	],
 	go: (build) => [
 		[build.selectorExpression({ object: build.intLiteral('1'), property: 'b' }), '1 .b'],
 		[build.returnStatement(build.selectorExpression({ object: 'a1', property: 'b' })), 'return a1.b']
@@ -40,21 +56,39 @@ const BUILT: Readonly<Record<string, (build: Builders) => readonly (readonly [ma
 		[build.attribute({ object: 'a1', property: 'real' }), 'a1.real']
 	],
 	rust: (build) => [
-		[build.rangeExpression.bounded({ start: build.binaryExpression({ left: 'a', operator: '+', right: build.floatLiteral('1.') }), operator: '..', end: build.floatLiteral('2.') }), 'a + 1. ..2.'],
-		[build.rangePattern.bounded({ start: build.negativeLiteral(build.floatLiteral('1.')), operator: '..=', end: build.floatLiteral('2.') }), '-1. ..=2.'],
+		[
+			build.rangeExpression.bounded({
+				start: build.binaryExpression({ left: 'a', operator: '+', right: build.floatLiteral('1.') }),
+				operator: '..',
+				end: build.floatLiteral('2.')
+			}),
+			'a + 1. ..2.'
+		],
+		[
+			build.rangePattern.bounded({
+				start: build.negativeLiteral(build.floatLiteral('1.')),
+				operator: '..=',
+				end: build.floatLiteral('2.')
+			}),
+			'-1. ..=2.'
+		],
 		[build.returnExpression(build.fieldExpression({ object: 'a1', property: 'b' })), 'return a1.b']
 	],
 	typescript: (build) => [
 		[build.memberExpression({ object: build.number('1'), property: 'a' }), '1 .a'],
 		[build.returnStatement(build.memberExpression({ object: 'a1', property: 'b' })), 'return a1.b;'],
-		[build.assignmentExpression({ left: 'x', right: build.memberExpression({ object: 'a1', property: 'b' }) }), 'x = a1.b']
+		[
+			build.assignmentExpression({ left: 'x', right: build.memberExpression({ object: 'a1', property: 'b' }) }),
+			'x = a1.b'
+		]
 	]
 };
 
 type Slot = (...value: readonly unknown[]) => unknown;
 type Parsed = Readonly<Record<string, Slot | number | undefined>> & { readonly $with: Readonly<Record<string, Slot>> };
 
-const tokensOf = (node: TSNode): string => (node.childCount === 0 ? node.text : `(${node.type} ${node.children.map((child) => tokensOf(child!)).join(' ')})`);
+const tokensOf = (node: TSNode): string =>
+	node.childCount === 0 ? node.text : `(${node.type} ${node.children.map((child) => tokensOf(child!)).join(' ')})`;
 
 const isParsed = (node: unknown): node is Parsed => typeof node === 'object' && node !== null && '$with' in node;
 
@@ -68,19 +102,29 @@ describe.each(Object.keys(TOUCHING))('%s: a number right before a dot', async (g
 	};
 
 	describe.each(STORAGES)('in %s storage', (nodeStorage) => {
-		const setToWhatItHolds = async (text: string, visit: (own: string, made: string, slot: string) => void): Promise<void> => {
+		const setToWhatItHolds = async (
+			text: string,
+			visit: (own: string, made: string, slot: string) => void
+		): Promise<void> => {
 			using engine = await createEngine(language, { nodeStorage });
-			const root = engine.parse(before + text + after) as unknown as { $query(): { readonly $descendants: Iterable<unknown> } };
+			const root = engine.parse(before + text + after) as unknown as {
+				$query(): { readonly $descendants: Iterable<unknown> };
+			};
+			const dot = text.lastIndexOf('.');
+			const beside = text.slice(dot - 1, dot + 1);
+			let reached = false;
 			for (const node of root.$query().$descendants) {
 				if (!isParsed(node)) continue;
 				const own = String(node);
 				if (!text.includes(own)) continue;
+				reached ||= own.includes(beside) && Object.keys(node.$with).length > 0;
 				for (const slot of Object.keys(node.$with)) {
 					const read = node[slot];
 					const held = typeof read === 'function' ? read.call(node) : undefined;
 					if (held !== undefined) visit(own, String(node.$with[slot]!(...(Array.isArray(held) ? held : [held]))), slot);
 				}
 			}
+			expect(reached, `${text}: a node that holds its last dot`).toBe(true);
 		};
 
 		it.each(APART[grammar] ?? [])('%s is read as before once a slot is set to what it holds', async (text) => {
@@ -101,9 +145,9 @@ describe.each(Object.keys(TOUCHING))('%s: a number right before a dot', async (g
 			expect([...otherwise]).toEqual([]);
 		});
 
-		it('a built number keeps the space, and a name that ends in a digit takes none', async () => {
+		it('a built number keeps the space it needs, and a name that ends in a digit takes none', async () => {
 			using engine = await createEngine(language, { nodeStorage });
-			for (const [made, written] of BUILT[grammar]?.(engine.build) ?? []) expect(String(made)).toBe(written);
+			for (const [made, written] of BUILT[grammar]!(engine.build)) expect(String(made)).toBe(written);
 		});
 	});
 });
@@ -113,12 +157,22 @@ describe('rust: a name right before a quote, in a token tree written with no spa
 	const { Tight } = language.kinds as unknown as { readonly Tight: number };
 
 	it.each(STORAGES)('keeps the space where the two would be one literal, in %s storage', async (nodeStorage) => {
-		using engine = await createEngine(language, { nodeStorage, render: { delimTokenTreeParen: { tokens: { separator: Tight } } } });
+		using engine = await createEngine(language, {
+			nodeStorage,
+			render: { delimTokenTreeParen: { tokens: { separator: Tight } } }
+		});
 		const written = (text: string): string => {
-			const root = engine.parse(`fn f() { m!${text}; }`) as unknown as { $query(): { readonly $descendants: Iterable<unknown> } };
+			const root = engine.parse(`fn f() { m!${text}; }`) as unknown as {
+				$query(): { readonly $descendants: Iterable<unknown> };
+			};
 			const tree = [...root.$query().$descendants].filter(isParsed).find((node) => String(node) === text)!;
 			return String(tree.$with.tokens!(...(tree.tokens as () => readonly unknown[])()));
 		};
-		expect(['(b "x")', "(b 'x')", '(c "x")', '(b . c)'].map(written)).toEqual(['(b "x")', "(b 'x')", '(c "x")', '(b.c)']);
+		expect(['(b "x")', "(b 'x')", '(c "x")', '(b . c)'].map(written)).toEqual([
+			'(b "x")',
+			"(b 'x')",
+			'(c "x")',
+			'(b.c)'
+		]);
 	});
 });
