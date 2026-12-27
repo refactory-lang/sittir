@@ -36,16 +36,24 @@ describe('legacy octal integers', () => {
 		expect(order.indexOf('integer_legacy_octal_long')).toBeLessThan(order.indexOf('integer_decimal_long'));
 	});
 
-	it('take a leading zero followed by octal digits with a nonzero one, apart from the prefixed octal kinds; every other leading zero stays decimal', () => {
-		const source = 'a = 0377\nb = 0377L\nc = 007\nd = 0\ne = 00\nf = 0L\ng = 0389\nh = 08\ni = 0377j\nj = 0o17\nk = 0o17L\n';
+	it('take a leading zero followed by octal digits with a nonzero one, apart from the prefixed octal kinds; a decimal that starts with a zero holds only zeros', () => {
+		const source = 'a = 0377\nb = 0377L\nc = 007\nd = 0\ne = 00\nf = 0L\ng = 0_0\nh = 0377j\ni = 08j\nj = 0o17\nk = 0o17L\n';
 		const root = native.parseAndRead(source, { depth: Infinity }).root;
 		expect(kindsOf(source, py.kinds.IntegerLegacyOctalPlain, root)).toEqual(['0377', '007']);
 		expect(kindsOf(source, py.kinds.IntegerLegacyOctalLong, root)).toEqual(['0377L']);
 		expect(kindsOf(source, py.kinds.IntegerOctalPlain, root)).toEqual(['0o17']);
 		expect(kindsOf(source, py.kinds.IntegerOctalLong, root)).toEqual(['0o17L']);
-		expect(kindsOf(source, py.kinds.IntegerDecimalPlain, root)).toEqual(['0', '00', '0389', '08']);
+		expect(kindsOf(source, py.kinds.IntegerDecimalPlain, root)).toEqual(['0', '00', '0_0']);
 		expect(kindsOf(source, py.kinds.IntegerDecimalLong, root)).toEqual(['0L']);
-		expect(kindsOf(source, py.kinds.IntegerDecimalImaginary, root)).toEqual(['0377j']);
+		expect(kindsOf(source, py.kinds.IntegerDecimalImaginary, root)).toEqual(['0377j', '08j']);
+	});
+
+	it.each(['08', '09', '0389', '0_7', '08L', '1_', '1_L'])('leave no decimal to %s, which Python 2 and 3 both refuse', (text) => {
+		expect(() => py.parse(`x = ${text}\n`, { errors: 'throw' })).toThrow();
+	});
+
+	it.each(['08.5', '08e1', '08j', '0_0', '1_000'])('leave %s as Python 3 reads it', (text) => {
+		expect(py.parse(`x = ${text}\n`, { errors: 'throw' }).$render()).toBe(`x = ${text}\n`);
 	});
 
 	it('read as the octal value, and rebuild in the standard spelling with the default long marker', () => {

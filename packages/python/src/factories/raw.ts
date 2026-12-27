@@ -114,7 +114,6 @@ export const buildArgumentList = /* @__PURE__ */ dispatched(() => records()?.bui
 export const buildDecoratedDefinition = /* @__PURE__ */ dispatched(
 	() => records()?.buildDecoratedDefinition ?? O.buildDecoratedDefinition
 );
-export const buildDecorator = /* @__PURE__ */ dispatched(() => records()?.buildDecorator ?? O.buildDecorator);
 export const buildBlock = /* @__PURE__ */ dispatched(() => records()?.buildBlock ?? O.buildBlock);
 export const buildExpressionList = /* @__PURE__ */ dispatched(
 	() => records()?.buildExpressionList ?? O.buildExpressionList
@@ -165,6 +164,7 @@ export const buildUnaryOperator = /* @__PURE__ */ dispatched(
 export const buildComparisonOperator = /* @__PURE__ */ dispatched(
 	() => records()?.buildComparisonOperator ?? O.buildComparisonOperator
 );
+export const buildLambda = /* @__PURE__ */ dispatched(() => records()?.buildLambda ?? O.buildLambda);
 export const buildAugmentedAssignment = /* @__PURE__ */ dispatched(
 	() => records()?.buildAugmentedAssignment ?? O.buildAugmentedAssignment
 );
@@ -418,6 +418,16 @@ export const buildCaseTuplePattern = /* @__PURE__ */ dispatched(
 export const buildCaseParenthesizedPattern = /* @__PURE__ */ dispatched(
 	() => records()?.buildCaseParenthesizedPattern ?? O.buildCaseParenthesizedPattern
 );
+export const buildDecoratorPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorPlain ?? O.buildDecoratorPlain
+);
+export const buildDecoratorCall = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorCall ?? O.buildDecoratorCall
+);
+export const buildDecoratorExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorExpression ?? O.buildDecoratorExpression
+);
+export const buildNames = /* @__PURE__ */ dispatched(() => records()?.buildNames ?? O.buildNames);
 export const buildTypeParamTypeVar = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParamTypeVar ?? O.buildTypeParamTypeVar
 );
@@ -430,7 +440,6 @@ export const buildTypeParamParamSpec = /* @__PURE__ */ dispatched(
 export const buildParenthesizedPattern = /* @__PURE__ */ dispatched(
 	() => records()?.buildParenthesizedPattern ?? O.buildParenthesizedPattern
 );
-export const buildNames = /* @__PURE__ */ dispatched(() => records()?.buildNames ?? O.buildNames);
 export const buildStringStart = /* @__PURE__ */ dispatched(() => records()?.buildStringStart ?? O.buildStringStart);
 export const buildStringFragment = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringFragment ?? O.buildStringFragment
@@ -470,9 +479,6 @@ export const buildMapSpreadPattern = /* @__PURE__ */ dispatched(
 );
 export const buildAsPatternTarget = /* @__PURE__ */ dispatched(
 	() => records()?.buildAsPatternTarget ?? O.buildAsPatternTarget
-);
-export const buildLambdaExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildLambdaExpression ?? O.buildLambdaExpression
 );
 export const buildFormatExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildFormatExpression ?? O.buildFormatExpression
@@ -531,7 +537,6 @@ export const _factoryMap = {
 	parenthesized_list_splat: buildParenthesizedListSplat,
 	argument_list: buildArgumentList,
 	decorated_definition: buildDecoratedDefinition,
-	decorator: buildDecorator,
 	block: buildBlock,
 	expression_list: buildExpressionList,
 	dotted_name: buildDottedName,
@@ -556,6 +561,7 @@ export const _factoryMap = {
 	binary_operator: buildBinaryOperator,
 	unary_operator: buildUnaryOperator,
 	comparison_operator: buildComparisonOperator,
+	lambda: buildLambda,
 	augmented_assignment: buildAugmentedAssignment,
 	yield: buildYield,
 	attribute: buildAttribute,
@@ -664,11 +670,14 @@ export const _factoryMap = {
 	case_list_pattern: buildCaseListPattern,
 	case_tuple_pattern: buildCaseTuplePattern,
 	case_parenthesized_pattern: buildCaseParenthesizedPattern,
+	decorator_plain: buildDecoratorPlain,
+	decorator_call: buildDecoratorCall,
+	decorator_expression: buildDecoratorExpression,
+	names: buildNames,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
 	parenthesized_pattern: buildParenthesizedPattern,
-	names: buildNames,
 	string_start: buildStringStart,
 	string_fragment: buildStringFragment,
 	escape_interpolation: buildEscapeInterpolation,
@@ -689,7 +698,6 @@ export const _factoryMap = {
 	spread_pattern: buildSpreadPattern,
 	map_spread_pattern: buildMapSpreadPattern,
 	as_pattern_target: buildAsPatternTarget,
-	lambda_expression: buildLambdaExpression,
 	format_expression: buildFormatExpression,
 	method_declaration: buildMethodDeclaration
 } as const;

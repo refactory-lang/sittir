@@ -105,3 +105,6 @@ export const structIdentifier: StructType = { $path: 'identifier', $value: 'P' }
 export const metavariable: V.BuildInput<RustMap, 'macro.identifier.metavariable'> = { $path: 'macro.identifier.metavariable', $value: 'x' };
 // @ts-expect-error a metavariable is its name's text, so it has no name slot
 export const namedMetavariable: V.BuildInput<RustMap, 'macro.identifier.metavariable'> = { $path: 'macro.identifier.metavariable', name: 'x' };
+
+// @ts-expect-error a docstring is Python's: no other method holds its documentation
+export const methodDoc: V.BuildInput<RustMap, 'declaration.member.method'>['doc'] = 'x';

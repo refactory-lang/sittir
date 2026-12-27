@@ -19,5 +19,5 @@ export function gettersAreReadonly(built: Built, other: Built, node: T.Decorated
 	// @ts-expect-error a slot getter is readonly on the node type too
 	node.definition = twin.definition;
 	// @ts-expect-error stored slots stay readonly
-	built._decorator = other._decorator;
+	built._decorators = other._decorators;
 }

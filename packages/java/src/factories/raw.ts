@@ -327,6 +327,9 @@ export const buildSwitchStatementRule = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchStatementRule ?? O.buildSwitchStatementRule
 );
 export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
+export const buildModuleImportDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildModuleImportDeclaration ?? O.buildModuleImportDeclaration
+);
 export const buildWildcardBound = /* @__PURE__ */ dispatched(
 	() => records()?.buildWildcardBound ?? O.buildWildcardBound
 );
@@ -598,6 +601,7 @@ export const _factoryMap = {
 	switch_expression_rule: buildSwitchExpressionRule,
 	switch_statement_rule: buildSwitchStatementRule,
 	default_case_label: buildDefaultCaseLabel,
+	module_import_declaration: buildModuleImportDeclaration,
 	wildcard_bound: buildWildcardBound,
 	native_modifier: buildNativeModifier,
 	qualified_super_constructor: buildQualifiedSuperConstructor,

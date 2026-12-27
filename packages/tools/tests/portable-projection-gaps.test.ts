@@ -61,14 +61,14 @@ const onArms =
 	(table) => ({ ...table, paths: { ...table.paths, [path]: { ...table.paths[path]!, arms: table.paths[path]!.arms.map((arm) => change(arm, table)) } } });
 const onSlots = (path: string, change: (slot: PortableSlotRoute) => PortableSlotRoute): Change => onArms(path, (arm) => ({ ...arm, slots: arm.slots.map(change) }));
 
-const LAMBDA = 'expression.lambda';
+const PARAMETER = 'declaration.parameter';
 const RESOURCE = 'element.resource';
 const FUNCTION = 'declaration.function';
 const METHOD = 'declaration.member.method';
 const ASSOCIATED = 'declaration.type.type_alias.associated';
 
-const ownArmMissing = onArms(LAMBDA, (arm, table) =>
-	table.folds?.[arm.kind] === undefined ? arm : { ...arm, slots: arm.slots.map((slot) => (slot.name === 'parameters' ? { ...slot, seats: slot.seats.filter((seat) => seat.within === undefined) } : slot)) }
+const ownArmMissing = onArms(PARAMETER, (arm, table) =>
+	table.folds?.[arm.kind] === undefined ? arm : { ...arm, slots: arm.slots.map((slot) => (slot.name === 'type' ? { ...slot, seats: slot.seats.map((seat) => ({ ...seat, kinds: [] })) } : slot)) }
 );
 const withJoinedParameters = onArms(FUNCTION, (arm) => {
 	const [parameters, generics] = ['parameters', 'typeParameters'].map((name) => arm.slots.find((route) => route.name === name)!);
@@ -121,7 +121,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		const read = project(engine.parse(source), (node, carry) => carries.push({ text: String(engine.render(node as never)).trim(), carry })) as { readonly statements: readonly Read[] };
 		return { statements: read.statements, carries };
 	};
-	const pythonOnce = () => generated('python', 'python-own-arm', ownArmMissing);
+	const goOnce = () => generated('go', 'go-own-arm', ownArmMissing);
 	const rustOnce = () => generated('rust', 'rust-missing', through(withoutListStamp, withoutName, untoldCharacter, floatWithoutSlots));
 	const rustTwice = () =>
 		generated('rust', 'rust-other', through(textOnInline, holdingItsContainer, floatArmWithoutNumber), (input) => ({
@@ -140,13 +140,13 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	};
 
 	it("reads a node its own arm's seats miss through its fold's other arm", async () => {
-		const { statements, carries } = await readsOf('python', await pythonOnce(), 'f = lambda a: a\n');
-		expect(statements[0]!.value).toEqual({ $path: LAMBDA, parameters: ['a'], body: 'a' });
+		const { statements, carries } = await readsOf('go', await goOnce(), 'package p\n\nfunc f(a T) {}\n');
+		expect(statements.at(-1)!.parameters).toEqual([{ $path: PARAMETER, names: ['a'], type: 'T' }]);
 		expect(carries).toEqual([]);
 	});
 
 	it('enters a step only where the node is of the kinds it names: a parenthesized expression is no as_pattern', async () => {
-		const project = await pythonOnce();
+		const project = await committed('python');
 		const itemOf = async (source: string) => ((await readsOf('python', project, source)).statements[0]!.resources as readonly unknown[])[0];
 		expect(await itemOf('with (a), b:\n    pass\n')).toEqual({ $path: RESOURCE, value: { $path: 'expression.parenthesized', expression: 'a' } });
 		expect(await itemOf('with a as b:\n    pass\n')).toEqual({ $path: RESOURCE, value: 'a', target: 'b' });
@@ -155,7 +155,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 	it('throws for a verbatim node of a kind that lists no scanned slot', async () => {
 		const input = await projectionInputFor('python', unchanged);
 		const { kind } = input.arms.find((arm) => input.tokens[arm.kind] === undefined)!;
-		const project = await pythonOnce();
+		const project = await committed('python');
 		expect(() => project({ $type: kind, $verbatim: 'text' })).toThrow(`portable read: python's ${input.kindNames[kind]} token "text" reads verbatim`);
 	});
 
@@ -178,7 +178,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		const left = await readsOf('python', await generated('python', 'python-undeclared', withoutOverride), source);
 		expect(left.carries).toEqual([]);
 		const [member] = left.statements[0]!.members as readonly Read[];
-		expect(member).toMatchObject({ $path: METHOD, decorators: ['override'] });
+		expect(member).toMatchObject({ $path: METHOD, attributes: [{ $path: 'attribute', path: 'override' }] });
 		expect(member).not.toHaveProperty('$modifiers');
 		expect(member).not.toHaveProperty('$at');
 		const whole = await readsOf('python', await generated('python', 'python-unheld', through(withoutOverride, withoutContainerSlots)), source);
@@ -236,7 +236,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		);
 		const parametersOf = ({ statements }: { readonly statements: readonly Read[] }) => (statements[0]!.value as Read).parameters;
 		const whole = await readsOf('rust', project, 'type F = fn(#[a] KindId, #[b] u16, #[c] x::Y, u8, #[d] z: u8);\n');
-		expect(whole.carries).toEqual(['#[a] KindId', '#[b] u16', '#[c] x::Y'].map((text) => ({ text, carry: { reason: 'unread', slot: 'attributeItem' } })));
+		expect(whole.carries).toEqual(['#[a] KindId', '#[b] u16', '#[c] x::Y'].map((text) => ({ text, carry: { reason: 'unread', slot: 'attributes' } })));
 		expect((parametersOf(whole) as readonly unknown[]).slice(3)).toMatchObject(['u8', { $path: 'declaration.parameter', name: 'z', attributes: [{ $path: 'attribute', path: 'd' }] }]);
 		expect(parametersOf(await readsOf('rust', project, 'type F = fn(KindId, u16, x::Y);\n'))).toEqual(['KindId', 'u16', { $path: 'identifier.qualified', qualifier: 'x', name: 'Y' }]);
 	});
@@ -249,14 +249,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['object', 'arena'] as con
 		['an arm whose presets the node contradicts', rustTwice, 'const X: () = c"foo";', { reason: 'preset' }, 'c"foo"']
 	] as const)('keeps a node with %s whole', async (_case, project, source, carry, text) => {
 		expect((await readsOf('rust', await project(), `${source}\n`)).carries).toEqual([{ text, carry }]);
-	});
-
-	it.each([
-		['a receiver among parameters that take none', 'rust', 'type F = fn(self: X);\n', 'function_type_pointer', 'fn(self: X)', 'elements'],
-		['a label on the body a path passes', 'rust', "fn f() 'a: {}\n", 'function_item', "fn f() 'a: {}", 'label'],
-		['a receiver a lambda has no slot for', 'typescript', 'const f = (this: X) => 1;\n', 'arrow_function', '(this: X) => 1', 'elements']
-	] as const)('keeps a node whole that holds %s', async (_case, grammar, source, kind, text, slot) => {
-		expect((await readOf(grammar, source, kind)).carries).toEqual([{ text, carry: { reason: 'unread', slot } }]);
 	});
 
 	it('reads the same kinds where the slots take all they hold', async () => {

@@ -32,7 +32,7 @@ describe('a list owner', () => {
 		]);
 		const first = items[0]!;
 		if (typeof first === 'number' || first.$type !== rs.kinds.AttributedParameter) throw new Error('not attributed');
-		expect(first.attributeItem()).toBeDefined();
+		expect(first.attributes()).toHaveLength(1);
 		expect(list.length).toBe(2);
 		const second = list.at(1)!;
 		expect(typeof second === 'number' ? '' : rs.render(second).toString()).toBe('b: u16');

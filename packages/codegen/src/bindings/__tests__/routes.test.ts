@@ -1437,6 +1437,21 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(routes?.[0]).not.toHaveProperty('readOnly');
 	});
 
+	it('reads a copy through the routes of a capture that its slots still hold, and gives it no member where they hold none', async () => {
+		const held = (kinds: string[]) => slot('body', kinds);
+		const other = node('other_list', [slot('item', ['identifier', 'binary'], { multiple: true })], { modelType: 'list', elementKinds: ['identifier', 'binary'] });
+		const modelWith = (kinds: string[]) => new Map([...MODEL, other, node('decl_x', [held(['init_list', 'other_list'])]), node('decl_copy', [held(kinds)], { splitFrom: 'decl_x', shownAs: ['decl_x'] })].map((n) => [n.kind, n]));
+		const bindings = '(decl_x) @expression.tuple\n(decl_x body: (init_list item: (_) @elements))\n(decl_x body: (other_list item: (_) @elements))';
+		const routes = resolveRoutes({ ...(await grammar(bindings)), model: modelWith(['init_list']) }).slots;
+		const through = (list: string, kind = 'decl_x') => expect.objectContaining({ name: 'elements', path: [{ owner: kind, slot: 'body' }, { owner: list, slot: 'item' }] });
+		expect(routes.get('decl_x')).toEqual([through('init_list'), through('other_list')]);
+		expect(routes.get('decl_copy')).toEqual([through('init_list', 'decl_copy')]);
+		const none = resolveRoutes({ ...(await grammar(bindings)), model: modelWith(['identifier']) }).slots;
+		expect(none.get('decl_copy')).toEqual([expect.objectContaining({ route: 'slot', name: 'body', path: [{ owner: 'decl_copy', slot: 'body' }] })]);
+		const lost = { ...(await grammar('(decl_x) @expression.tuple\n(decl_x body: (init_list (identifier) @first))')), model: modelWith(['init_list']) };
+		expect(() => resolveRoutes(lost)).toThrow(/capture @first reaches no slot of its path/);
+	});
+
 	it('reads the items of the one kind a slot holds, where the slot is captured under the same name to give its grammar slot that name', async () => {
 		const items = '(init_holder body: (init_list item: (_) @elements))';
 		const routes = resolveRoutes(await grammar(`(init_holder) @expression.tuple\n(init_holder body: (_) @elements)\n${items}`));

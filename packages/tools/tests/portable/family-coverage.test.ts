@@ -47,6 +47,7 @@ const FAMILIES: Readonly<Record<Grammar, readonly (readonly [kind: string, path:
 		['binary_expression', 'expression.binary', 18, 18],
 		['compound_assignment_expr', 'expression.assignment.compound', 10, 10],
 		['range_expression_bounded', 'expression.range', 3, 3],
+		['range_expression_upper_bounded', 'expression.range', 2, 2],
 		['range_pattern_bounded', 'pattern.expression.range', 3, 3],
 		['range_pattern_upper_bounded', 'pattern.expression.range', 2, 2],
 		['unary_expression', 'expression.unary', 3, 3]

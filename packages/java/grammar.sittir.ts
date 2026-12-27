@@ -73,6 +73,18 @@ const WILDCARD_IMPORT_WITNESSES = [
 	}
 ] as const;
 
+const MODULE_IMPORT_WITNESSES = [
+	{ text: 'import module java.base;\n', form: ['import', 'module', { symbol: '_name' }, ';'], kind: 'program' }
+] as const;
+
+const PARENTHESIZED_TARGET_WITNESSES = [
+	{ text: 'class C { void f() { int x; (x) = 1; } }\n', form: [{ symbol: 'parenthesized_expression' }, '=', { symbol: 'expression' }], kind: 'assignment_expression' }
+] as const;
+
+const TRANSITIVE_MODULE_WITNESSES = [
+	{ text: 'module m { requires transitive; }\n', form: ['requires', 'transitive', ';'], kind: 'requires_module_directive' }
+] as const;
+
 const WILDCARD_WITNESSES = [
 	{
 		text: 'import a.b.*;\n',
@@ -601,6 +613,7 @@ export default grammar(enrich(base), wire({
 		enum_constants: { '_/separator/","/after': preference('newline') },
 		switch_block_statement_group: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		type_parameters: { '"<"/after': preference('tight'), '">"/before': preference('tight') },
+		ternary_expression: { '"?"/after': preference('space'), '":"/after': preference('space') },
 		binary_expression: { 'operator:/after': preference('space') },
 		variable_declarator: { '"="/after': preference('space') },
 		assignment_expression: { 'operator:/after': preference('space') },
@@ -630,6 +643,9 @@ export default grammar(enrich(base), wire({
 			'switch_block_statement_group/statements:/separator': 'gap/separator',
 			'block/"{"/after': 'body/before',
 			'block/"}"/before': 'body/after',
+			'module_body/"{"/after': 'body/before',
+			'module_body/"}"/before': 'body/after',
+			'module_body/module_directives:/separator': 'gap/separator',
 			'class_body/"{"/after': 'body/before',
 			'class_body/"}"/before': 'body/after',
 			'switch_expression_block/"{"/after': 'body/before',
@@ -734,7 +750,18 @@ export default grammar(enrich(base), wire({
 		_case_label_optional1: vocabulary(($) => seq(',', field('default_label', $.default_case_label))),
 		default_case_label: vocabulary(() => 'default'),
 		program: reauthored('accepts-invalid-syntax', PACKAGE_WITNESSES, ($, original) => seq(optional(field('package', $.package_declaration)), original)),
-		declaration: reauthored('accepts-invalid-syntax', PACKAGE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('package_declaration')) })),
+		declaration: reauthored(
+			[
+				['accepts-invalid-syntax', PACKAGE_WITNESSES],
+				['rejects-valid-syntax', MODULE_IMPORT_WITNESSES]
+			],
+			($, original) => edit(original, { '.': narrow.except(match('package_declaration')) }, { '.': (_$, declarations) => choice(...(declarations as ChoiceRule).members, $.module_import_declaration) })
+		),
+		assignment_expression: reauthored('rejects-valid-syntax', PARENTHESIZED_TARGET_WITNESSES, ($, original) =>
+			edit(original, { 'left:': (_$, targets) => choice(...(targets as ChoiceRule).members, $.parenthesized_expression) })
+		),
+		requires_module_directive: reauthored('rejects-valid-syntax', TRANSITIVE_MODULE_WITNESSES, ($, original) => edit(original, { 'module:': choice($._name, alias('transitive', $.identifier)) })),
+		module_import_declaration: vocabulary(($) => seq('import', 'module', field('argument', $._name), ';')),
 		wildcard: reauthored('semantic-gap', WILDCARD_BOUND_GAP, ($, original) => {
 			const [annotations, mark] = original.members;
 			return seq(annotations, mark, optional(alias($._wildcard_bound, $.wildcard_bound)));

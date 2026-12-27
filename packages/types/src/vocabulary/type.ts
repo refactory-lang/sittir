@@ -14,7 +14,7 @@ export interface TypeSynonyms {
 	readonly int8: 'byte';
 	readonly receiver: 'self' | 'this';
 	readonly reference: 'borrow';
-	readonly rest: 'splat' | 'unpack';
+	readonly spread: 'splat' | 'unpack';
 	readonly string: 'str';
 }
 export namespace Type {

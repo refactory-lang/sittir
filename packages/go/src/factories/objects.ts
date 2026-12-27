@@ -213,7 +213,7 @@ export const _slotRe_buildRuneLiteralEscapedHex_content = _slotRe_buildEscapeSeq
 export const _slotRe_buildRuneLiteralEscapedOctal_content = _slotRe_buildEscapeSequenceOctal_content;
 export const _slotRe_buildRuneLiteralEscapedUnicodeFixed_content = _slotRe_buildEscapeSequenceUnicodeFixed_content;
 export const _slotRe_buildRuneLiteralEscapedUnicodeWide_content = _slotRe_buildEscapeSequenceUnicodeWide_content;
-export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
+export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|\\|')$/u;
 export const _delimited_buildCommentBlock: DelimitedSpec = {
 	kind: 'comment_block',
 	id: TSKindId.CommentBlock as const,
@@ -249,7 +249,6 @@ export function place1<T>(value: T): T {
 		case TSKindId.SourceFileStatements:
 			return value;
 		case TSKindId.Identifier:
-		case TSKindId.RawStringLiteralContent:
 		case TSKindId.FloatLiteralPoint:
 		case TSKindId.FloatLiteralLeadingPoint:
 		case TSKindId.FloatLiteralScientific:
@@ -274,8 +273,6 @@ export function place1<T>(value: T): T {
 		case TSKindId.RuneLiteralEscapedUnicodeWide:
 		case TSKindId.RuneLiteralEscapedSimple:
 		case TSKindId.ImportDeclaration:
-		case TSKindId.ImportSpec:
-		case TSKindId.ImportSpecList:
 		case TSKindId.ConstDeclaration:
 		case TSKindId.VarDeclaration:
 		case TSKindId.FunctionDeclaration:
@@ -316,7 +313,6 @@ export function place1<T>(value: T): T {
 		case TSKindId.True:
 		case TSKindId.False:
 		case TSKindId.Iota:
-		case TSKindId.ImportSpecs:
 		case TSKindId.AssignmentStatementPlain:
 		case TSKindId.AssignmentStatementCompound:
 		case TSKindId.CallExpressionAllocation:
@@ -330,7 +326,7 @@ export function place1<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildSourceFileStatements: typeof buildSourceFileStatements }>()
 					?.buildSourceFileStatements ?? buildSourceFileStatements
-			)(place41(value) as never) as T;
+			)(place40(value) as never) as T;
 		default:
 			return value;
 	}
@@ -379,7 +375,7 @@ export function place4<T>(value: T): T {
 		case TSKindId.InterpretedStringLiteral:
 			return (
 				recordBuilders<{ readonly buildImportSpecs: typeof buildImportSpecs }>()?.buildImportSpecs ?? buildImportSpecs
-			)(place36(value) as never) as T;
+			)(place35(value) as never) as T;
 		default:
 			return value;
 	}
@@ -494,7 +490,7 @@ export function place10<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildParameterList: typeof buildParameterList }>()?.buildParameterList ??
 				buildParameterList
-			)(place46(value) as never) as T;
+			)(place45(value) as never) as T;
 		case TSKindId.Identifier:
 		case TSKindId.BoolKeyword:
 		case TSKindId.StringKeyword:
@@ -659,7 +655,7 @@ export function place12<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildParameterList: typeof buildParameterList }>()?.buildParameterList ??
 				buildParameterList
-			)(place46(value) as never) as T;
+			)(place45(value) as never) as T;
 		default:
 			return value;
 	}
@@ -762,7 +758,7 @@ export function place15<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildParameterListElements: typeof buildParameterListElements }>()
 					?.buildParameterListElements ?? buildParameterListElements
-			)(place37(value) as never) as T;
+			)(place36(value) as never) as T;
 		default:
 			return value;
 	}
@@ -865,7 +861,7 @@ export function place18<T>(value: T): T {
 		case TSKindId.ChannelTypeReceiveOnly:
 		case TSKindId.TypeElemUnion:
 			return (recordBuilders<{ readonly buildTypeElems: typeof buildTypeElems }>()?.buildTypeElems ?? buildTypeElems)(
-				place38(value) as never
+				place37(value) as never
 			) as T;
 		default:
 			return value;
@@ -984,7 +980,7 @@ export function place21<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildInterfaceElems: typeof buildInterfaceElems }>()?.buildInterfaceElems ??
 				buildInterfaceElems
-			)(place39(value) as never) as T;
+			)(place38(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1464,94 +1460,6 @@ export function place26<T>(value: T): T {
 
 export function place27<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.CommunicationCase:
-		case TSKindId.DefaultCommunicationCase:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.FloatLiteralPoint:
-		case TSKindId.FloatLiteralLeadingPoint:
-		case TSKindId.FloatLiteralScientific:
-		case TSKindId.FloatLiteralHex:
-		case TSKindId.ImaginaryLiteralDecimal:
-		case TSKindId.ImaginaryLiteralBinary:
-		case TSKindId.ImaginaryLiteralOctal:
-		case TSKindId.ImaginaryLiteralHex:
-		case TSKindId.ImaginaryLiteralFloatPoint:
-		case TSKindId.ImaginaryLiteralFloatLeadingPoint:
-		case TSKindId.ImaginaryLiteralFloatScientific:
-		case TSKindId.ImaginaryLiteralFloatHex:
-		case TSKindId.IntLiteralDecimal:
-		case TSKindId.IntLiteralBinary:
-		case TSKindId.IntLiteralHex:
-		case TSKindId.IntLiteralOctalPrefixed:
-		case TSKindId.IntLiteralOctalLegacy:
-		case TSKindId.RuneLiteralPlain:
-		case TSKindId.RuneLiteralEscapedHex:
-		case TSKindId.RuneLiteralEscapedOctal:
-		case TSKindId.RuneLiteralEscapedUnicodeFixed:
-		case TSKindId.RuneLiteralEscapedUnicodeWide:
-		case TSKindId.RuneLiteralEscapedSimple:
-		case TSKindId.ConstDeclaration:
-		case TSKindId.VarDeclaration:
-		case TSKindId.TypeDeclaration:
-		case TSKindId.Block:
-		case TSKindId.StatementList:
-		case TSKindId.EmptyStatement:
-		case TSKindId.ExpressionStatement:
-		case TSKindId.SendStatement:
-		case TSKindId.IncStatement:
-		case TSKindId.DecStatement:
-		case TSKindId.ShortVarDeclaration:
-		case TSKindId.LabeledStatement:
-		case TSKindId.EmptyLabeledStatement:
-		case TSKindId.FallthroughStatement:
-		case TSKindId.BreakStatement:
-		case TSKindId.ContinueStatement:
-		case TSKindId.GotoStatement:
-		case TSKindId.ReturnStatement:
-		case TSKindId.GoStatement:
-		case TSKindId.DeferStatement:
-		case TSKindId.IfStatement:
-		case TSKindId.ExpressionSwitchStatement:
-		case TSKindId.TypeSwitchStatement:
-		case TSKindId.SelectStatement:
-		case TSKindId.ParenthesizedExpression:
-		case TSKindId.SelectorExpression:
-		case TSKindId.IndexExpression:
-		case TSKindId.TypeAssertionExpression:
-		case TSKindId.TypeConversionExpression:
-		case TSKindId.TypeInstantiationExpression:
-		case TSKindId.CompositeLiteral:
-		case TSKindId.FuncLiteral:
-		case TSKindId.UnaryExpression:
-		case TSKindId.BinaryExpression:
-		case TSKindId.RawStringLiteral:
-		case TSKindId.InterpretedStringLiteral:
-		case TSKindId.Nil:
-		case TSKindId.True:
-		case TSKindId.False:
-		case TSKindId.Iota:
-		case TSKindId.AssignmentStatementPlain:
-		case TSKindId.AssignmentStatementCompound:
-		case TSKindId.CallExpressionAllocation:
-		case TSKindId.CallExpressionCall:
-		case TSKindId.ForStatementBare:
-		case TSKindId.ForStatementCondition:
-		case TSKindId.ForStatementClause:
-		case TSKindId.ForStatementRange:
-		case TSKindId.SliceExpressionSimple:
-		case TSKindId.SliceExpressionFull:
-			return (
-				recordBuilders<{ readonly buildDefaultCommunicationCase: typeof buildDefaultCommunicationCase }>()
-					?.buildDefaultCommunicationCase ?? buildDefaultCommunicationCase
-			)(place22(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place28<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.SendStatement:
 		case TSKindId.ReceiveStatement:
 			return value;
@@ -1610,7 +1518,7 @@ export function place28<T>(value: T): T {
 	}
 }
 
-export function place29<T>(value: T): T {
+export function place28<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.SpecialArgumentListGroup:
 			return value;
@@ -1654,7 +1562,7 @@ export function place29<T>(value: T): T {
 	}
 }
 
-export function place30<T>(value: T): T {
+export function place29<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ArgumentListElements:
 			return value;
@@ -1712,7 +1620,7 @@ export function place30<T>(value: T): T {
 	}
 }
 
-export function place31<T>(value: T): T {
+export function place30<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Types:
 			return value;
@@ -1755,7 +1663,7 @@ export function place31<T>(value: T): T {
 	}
 }
 
-export function place32<T>(value: T): T {
+export function place31<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.LiteralValue:
 			return value;
@@ -1810,13 +1718,13 @@ export function place32<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildLiteralValue: typeof buildLiteralValue }>()?.buildLiteralValue ??
 				buildLiteralValue
-			)(place33(value) as never) as T;
+			)(place32(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place33<T>(value: T): T {
+export function place32<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.LiteralValueElements:
 			return value;
@@ -1870,13 +1778,13 @@ export function place33<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildLiteralValueElements: typeof buildLiteralValueElements }>()
 					?.buildLiteralValueElements ?? buildLiteralValueElements
-			)(place40(value) as never) as T;
+			)(place39(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place34<T>(value: T, itemsOf?: number): T {
+export function place33<T>(value: T, itemsOf?: number): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.LiteralElement:
 		case TSKindId.KeyedElement:
@@ -1887,14 +1795,14 @@ export function place34<T>(value: T, itemsOf?: number): T {
 					: (
 							recordBuilders<{ readonly buildElidedLiteralValue: typeof buildElidedLiteralValue }>()
 								?.buildElidedLiteralValue ?? buildElidedLiteralValue
-						)(place33(value) as never)
+						)(place32(value) as never)
 			) as T;
 		default:
 			return value;
 	}
 }
 
-export function place35<T>(value: T): T {
+export function place34<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.LiteralElement:
 			return value;
@@ -1948,13 +1856,13 @@ export function place35<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildLiteralElement: typeof buildLiteralElement }>()?.buildLiteralElement ??
 				buildLiteralElement
-			)(place34(value) as never) as T;
+			)(place33(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place36<T>(value: T): T {
+export function place35<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ImportSpec:
 			return value;
@@ -1969,7 +1877,7 @@ export function place36<T>(value: T): T {
 	}
 }
 
-export function place37<T>(value: T): T {
+export function place36<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParameterDeclaration:
 		case TSKindId.VariadicParameterDeclaration:
@@ -2014,7 +1922,7 @@ export function place37<T>(value: T): T {
 	}
 }
 
-export function place38<T>(value: T): T {
+export function place37<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TypeElem:
 			return value;
@@ -2092,7 +2000,7 @@ export function placeFieldDeclaration<T>(value: T): T {
 	}
 }
 
-export function place39<T>(value: T): T {
+export function place38<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.MethodElem:
 		case TSKindId.TypeElem:
@@ -2137,7 +2045,7 @@ export function place39<T>(value: T): T {
 	}
 }
 
-export function place40<T>(value: T): T {
+export function place39<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.LiteralElement:
 		case TSKindId.KeyedElement:
@@ -2191,13 +2099,13 @@ export function place40<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildLiteralElement: typeof buildLiteralElement }>()?.buildLiteralElement ??
 				buildLiteralElement
-			)(place34(value) as never) as T;
+			)(place33(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place41<T>(value: T): T {
+export function place40<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ImportDeclaration:
 		case TSKindId.ConstDeclaration:
@@ -2279,20 +2187,12 @@ export function place41<T>(value: T): T {
 				recordBuilders<{ readonly buildExpressionStatement: typeof buildExpressionStatement }>()
 					?.buildExpressionStatement ?? buildExpressionStatement
 			)(value as never) as T;
-		case TSKindId.RawStringLiteralContent:
-		case TSKindId.ImportSpec:
-		case TSKindId.ImportSpecList:
-		case TSKindId.ImportSpecs:
-			return (
-				recordBuilders<{ readonly buildImportDeclaration: typeof buildImportDeclaration }>()?.buildImportDeclaration ??
-				buildImportDeclaration
-			)(place2(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place42<T>(value: T): T {
+export function place41<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ConstSpecs:
 			return value;
@@ -2306,7 +2206,7 @@ export function place42<T>(value: T): T {
 	}
 }
 
-export function place43<T>(value: T): T {
+export function place42<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TypeSpecs:
 			return value;
@@ -2320,7 +2220,7 @@ export function place43<T>(value: T): T {
 	}
 }
 
-export function place44<T>(value: T): T {
+export function place43<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.SpecialArgumentList:
 			return value;
@@ -2359,13 +2259,13 @@ export function place44<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildSpecialArgumentList: typeof buildSpecialArgumentList }>()
 					?.buildSpecialArgumentList ?? buildSpecialArgumentList
-			)(place29(value) as never) as T;
+			)(place28(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place45<T>(value: T): T {
+export function place44<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ArgumentList:
 			return value;
@@ -2418,7 +2318,7 @@ export function place45<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildArgumentList: typeof buildArgumentList }>()?.buildArgumentList ??
 				buildArgumentList
-			)(place30(value) as never) as T;
+			)(place29(value) as never) as T;
 		default:
 			return value;
 	}
@@ -2483,7 +2383,7 @@ export function placeRangeClause<T>(value: T): T {
 	}
 }
 
-export function place46<T>(value: T): T {
+export function place45<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParameterListElements:
 			return value;
@@ -2522,13 +2422,13 @@ export function place46<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildParameterListElements: typeof buildParameterListElements }>()
 					?.buildParameterListElements ?? buildParameterListElements
-			)(place47(value) as never) as T;
+			)(place46(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place47<T>(value: T): T {
+export function place46<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParameterDeclaration:
 			return value;
@@ -2652,7 +2552,7 @@ function buildSourceFile$with(node: Held, setter: string, args: readonly unknown
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildSourceFileStatements as unknown as (...items: never[]) => never)(...placeEach(items, place41))
+										(buildSourceFileStatements as unknown as (...items: never[]) => never)(...placeEach(items, place40))
 								},
 								(value?: Admit<NonNullable<T.SourceFile.Config>['statements']>) =>
 									buildSourceFile({ ...config, statements: value })
@@ -2665,7 +2565,7 @@ function buildSourceFile$with(node: Held, setter: string, args: readonly unknown
 						v.length === 0
 							? undefined
 							: (buildSourceFileStatements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place41) as never[])
+									...(placeEach(v, place40) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.SourceFileStatements,
@@ -2842,7 +2742,7 @@ function buildImportDeclaration$with(node: Held, setter: string, args: readonly 
 							items: 'importSpecs',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildImportSpecList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
+								(buildImportSpecList as unknown as (...items: never[]) => never)(...placeEach(items, place35)),
 							element: {
 								make: buildImportSpec,
 								wrapper: { kind: TSKindId.ImportSpec, content: 'module', place: place3 }
@@ -3076,7 +2976,7 @@ function buildImportSpecList$with(node: Held, setter: string, args: readonly unk
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildImportSpecs as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
+										(buildImportSpecs as unknown as (...items: never[]) => never)(...placeEach(items, place35)),
 									element: {
 										make: buildImportSpec,
 										wrapper: { kind: TSKindId.ImportSpec, content: 'module', place: place3 }
@@ -3091,7 +2991,7 @@ function buildImportSpecList$with(node: Held, setter: string, args: readonly unk
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildImportSpecs as unknown as (...items: never[]) => never)(...(placeEach(v, place36) as never[])))(
+							: (buildImportSpecs as unknown as (...items: never[]) => never)(...(placeEach(v, place35) as never[])))(
 						args
 					)
 				],
@@ -3594,7 +3494,7 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.FunctionDeclaration.Config>['parameters']>) =>
@@ -3611,7 +3511,7 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -3631,7 +3531,7 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: (kind) => kind === TSKindId.ParameterListElements
@@ -3725,13 +3625,21 @@ export function objectFunctionDeclaration$with$body(this: WithMembers, ...args: 
 export function buildMethodDeclaration<
 	ReceiverSlot extends T.MethodDeclaration.Config['receiver'],
 	NameSlot extends T.MethodDeclaration.Config['name'],
+	TypeParametersSlot extends T.MethodDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.MethodDeclaration.Config['parameters'],
 	ResultsSlot extends T.MethodDeclaration.Config['results'],
 	BodySlot extends T.MethodDeclaration.Config['body']
 >(
 	config: RefusingConfig<
 		T.MethodDeclaration.Config,
-		{ receiver: ReceiverSlot; name: NameSlot; parameters: ParametersSlot; results: ResultsSlot; body: BodySlot },
+		{
+			receiver: ReceiverSlot;
+			name: NameSlot;
+			typeParameters: TypeParametersSlot;
+			parameters: ParametersSlot;
+			results: ResultsSlot;
+			body: BodySlot;
+		},
 		T.MethodDeclaration
 	>
 ): T.MethodDeclaration.Bound;
@@ -3753,6 +3661,18 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		() => buildParameterList()
 	);
 	const _name = config.name;
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameterList(
+						isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+							? (v as never)
+							: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameterList
+	);
 	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
@@ -3775,6 +3695,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		admitChildren(handle, 'method_declaration', {
 			receiver: _receiver,
 			name: _name,
+			typeParameters: _type_parameters,
 			parameters: _parameters,
 			results: _results,
 			body: _body
@@ -3783,6 +3704,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		$type: TSKindId.MethodDeclaration as const,
 		_receiver,
 		_name,
+		_type_parameters,
 		_parameters,
 		_results,
 		_body,
@@ -3790,6 +3712,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		$with: undefined as unknown as object,
 		receiver: objectMethodDeclaration$receiver,
 		name: objectMethodDeclaration$name,
+		typeParameters: objectMethodDeclaration$typeParameters,
 		parameters: objectMethodDeclaration$parameters,
 		results: objectMethodDeclaration$results,
 		body: objectMethodDeclaration$body,
@@ -3808,6 +3731,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 	node.$with = {
 		receiver: objectMethodDeclaration$with$receiver,
 		name: objectMethodDeclaration$with$name,
+		typeParameters: objectMethodDeclaration$with$typeParameters,
 		parameters: objectMethodDeclaration$with$parameters,
 		results: objectMethodDeclaration$with$results,
 		body: objectMethodDeclaration$with$body,
@@ -3844,7 +3768,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['receiver']>) =>
@@ -3861,7 +3785,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place47) as never[])
+												...(placeEach(v, place46) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -3871,6 +3795,50 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, name: value }))
+			);
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'typeParameterDeclarations',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameterDeclarations',
+									optional: true,
+									make: buildTypeParameterList,
+									inner: TSKindId.TypeParameterDeclarations
+								},
+								(value?: Admit<NonNullable<T.MethodDeclaration.Config>['typeParameters']>) =>
+									buildMethodDeclaration({ ...config, typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildTypeParameterList(
+									isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+										? (v as never)
+										: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParameterDeclarations))
+				],
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterDeclarations
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -3895,7 +3863,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
@@ -3912,7 +3880,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -3932,7 +3900,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: (kind) => kind === TSKindId.ParameterListElements
@@ -3990,6 +3958,17 @@ export function objectMethodDeclaration$receiver(this: Held & Readonly<Record<st
 export function objectMethodDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
+export function objectMethodDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['typeParameterDeclarations']!(), 'items')
+			);
+		},
+		true
+	);
+}
 export function objectMethodDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(
 		objectSlot(this, '_parameters'),
@@ -4010,6 +3989,9 @@ export function objectMethodDeclaration$with$receiver(this: WithMembers, ...args
 }
 export function objectMethodDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
+}
+export function objectMethodDeclaration$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
 }
 export function objectMethodDeclaration$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'parameters', args);
@@ -4430,7 +4412,7 @@ function buildParameterList$with(node: Held, setter: string, args: readonly unkn
 									optional: true,
 									make: (...items: never[]) =>
 										(buildParameterListElements as unknown as (...items: never[]) => never)(
-											...placeEach(items, place37)
+											...placeEach(items, place36)
 										)
 								},
 								(value?: Admit<NonNullable<T.ParameterListElements>>) => _buildParameterList(value)
@@ -4443,7 +4425,7 @@ function buildParameterList$with(node: Held, setter: string, args: readonly unkn
 						v.length === 0
 							? undefined
 							: (buildParameterListElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place37) as never[])
+									...(placeEach(v, place36) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.ParameterListElements,
@@ -6093,7 +6075,7 @@ function buildInterfaceType$with(node: Held, setter: string, args: readonly unkn
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildInterfaceElems as unknown as (...items: never[]) => never)(...placeEach(items, place39))
+										(buildInterfaceElems as unknown as (...items: never[]) => never)(...placeEach(items, place38))
 								},
 								(value?: Admit<NonNullable<T.InterfaceElems>>) => _buildInterfaceType(value)
 							)
@@ -6105,7 +6087,7 @@ function buildInterfaceType$with(node: Held, setter: string, args: readonly unkn
 						v.length === 0
 							? undefined
 							: (buildInterfaceElems as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place39) as never[])
+									...(placeEach(v, place38) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.InterfaceElems,
@@ -6230,7 +6212,7 @@ function buildMethodElem$with(node: Held, setter: string, args: readonly unknown
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.MethodElem.Config>['parameters']>) =>
@@ -6247,7 +6229,7 @@ function buildMethodElem$with(node: Held, setter: string, args: readonly unknown
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -6267,7 +6249,7 @@ function buildMethodElem$with(node: Held, setter: string, args: readonly unknown
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: (kind) => kind === TSKindId.ParameterListElements
@@ -6506,7 +6488,7 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.FunctionType.Config>['parameters']>) =>
@@ -6523,7 +6505,7 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -6543,7 +6525,7 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: (kind) => kind === TSKindId.ParameterListElements
@@ -8796,7 +8778,7 @@ function buildSelectStatement$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'cases':
 			return applySetter(args, (...vs: Admit<T.CommunicationCase | T.DefaultCommunicationCase>[]) =>
-				rebuilt(node, handle, () => buildSelectStatement(...placeEach(restItems(vs), place27)))
+				rebuilt(node, handle, () => buildSelectStatement(...restItems(vs)))
 			);
 	}
 	throw new Error(`select_statement has no $with.${setter}`);
@@ -8861,7 +8843,7 @@ function buildCommunicationCase$with(node: Held, setter: string, args: readonly 
 	switch (setter) {
 		case 'communication':
 			return applySetter(args, (value: Admit<T.SendStatement | T.ReceiveStatement>) =>
-				rebuilt(node, handle, () => buildCommunicationCase({ ...config, communication: place28(value) }))
+				rebuilt(node, handle, () => buildCommunicationCase({ ...config, communication: place27(value) }))
 			);
 		case 'statements':
 			return hoistedWith(
@@ -9067,7 +9049,7 @@ function buildSpecialArgumentList$with(node: Held, setter: string, args: readonl
 	switch (setter) {
 		case 'specialArgumentListGroup':
 			return applySetter(args, (value?: Admit<T.SpecialArgumentListGroup>) =>
-				rebuilt(node, handle, () => buildSpecialArgumentList(place29(value)))
+				rebuilt(node, handle, () => buildSpecialArgumentList(place28(value)))
 			);
 		case 'type':
 			return applySetter(args, (...args: unknown[]) =>
@@ -9075,7 +9057,7 @@ function buildSpecialArgumentList$with(node: Held, setter: string, args: readonl
 					seatWith(
 						{ slot: 'specialArgumentListGroup', key: 'type', field: 'type', make: buildSpecialArgumentListGroup },
 						args,
-						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList(place29(value)),
+						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList(place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
 					)
 				)
@@ -9093,7 +9075,7 @@ function buildSpecialArgumentList$with(node: Held, setter: string, args: readonl
 							make: buildSpecialArgumentListGroup
 						},
 						args,
-						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList(place29(value)),
+						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList(place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
 					)
 				)
@@ -9110,7 +9092,7 @@ function buildSpecialArgumentList$with(node: Held, setter: string, args: readonl
 							make: buildSpecialArgumentListGroup
 						},
 						args,
-						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList(place29(value)),
+						(value?: Admit<T.SpecialArgumentListGroup>) => buildSpecialArgumentList(place28(value)),
 						() => readGroup_specialArgumentListGroup.call(node)
 					)
 				)
@@ -9856,7 +9838,7 @@ function buildCompositeLiteral$with(node: Held, setter: string, args: readonly u
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+										(buildLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 									inner: TSKindId.LiteralValueElements
 								},
 								(value: Admit<NonNullable<T.CompositeLiteral.Config>['body']>) =>
@@ -9873,7 +9855,7 @@ function buildCompositeLiteral$with(node: Held, setter: string, args: readonly u
 									isNodeOfKind(v, TSKindId.LiteralValueElements)
 										? (v as never)
 										: (buildLiteralValueElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place40) as never[])
+												...(placeEach(v, place39) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.LiteralValueElements))
 				],
@@ -10033,7 +10015,7 @@ function buildLiteralValue$with(node: Held, setter: string, args: readonly unkno
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place40))
+										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place39))
 								},
 								(value?: Admit<NonNullable<T.LiteralValueElements>>) => _buildLiteralValue(value)
 							)
@@ -10045,7 +10027,7 @@ function buildLiteralValue$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: (buildLiteralValueElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place40) as never[])
+									...(placeEach(v, place39) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.LiteralValueElements,
@@ -10111,12 +10093,12 @@ function buildLiteralElement$with(node: Held, setter: string, args: readonly unk
 							items: 'elements',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+								(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 							arrays: true,
 							inner: TSKindId.LiteralValueElements,
 							alone: (kind) => kind === TSKindId.LiteralValueElements
 						},
-						(value: Admit<NonNullable<T.Expression | T.ElidedLiteralValue>>) => buildLiteralElement(place34(value))
+						(value: Admit<NonNullable<T.Expression | T.ElidedLiteralValue>>) => buildLiteralElement(place33(value))
 					)
 				)
 			);
@@ -10182,7 +10164,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 					items: 'elements',
 					optional: false,
 					make: (...items: never[]) =>
-						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 					forms: (kind) =>
 						kind === TSKindId.UnaryExpression ||
 						kind === TSKindId.BinaryExpression ||
@@ -10230,7 +10212,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 						kind === TSKindId.ParenthesizedExpression,
 					units: (kind) =>
 						kind === TSKindId.Nil || kind === TSKindId.True || kind === TSKindId.False || kind === TSKindId.Iota,
-					place: place34,
+					place: place33,
 					inner: TSKindId.LiteralValueElements
 				},
 				handle,
@@ -10244,7 +10226,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.KeyedElement.Config>['key']>) =>
 										buildKeyedElement({ ...config, key: value }))(
-										(list === undefined ? undefined : buildLiteralElement(place34(list))) as never
+										(list === undefined ? undefined : buildLiteralElement(place33(list))) as never
 									)
 								)
 							),
@@ -10271,7 +10253,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 					items: 'elements',
 					optional: false,
 					make: (...items: never[]) =>
-						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place40)),
+						(buildElidedLiteralValue as unknown as (...items: never[]) => never)(...placeEach(items, place39)),
 					forms: (kind) =>
 						kind === TSKindId.UnaryExpression ||
 						kind === TSKindId.BinaryExpression ||
@@ -10319,7 +10301,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 						kind === TSKindId.ParenthesizedExpression,
 					units: (kind) =>
 						kind === TSKindId.Nil || kind === TSKindId.True || kind === TSKindId.False || kind === TSKindId.Iota,
-					place: place34,
+					place: place33,
 					inner: TSKindId.LiteralValueElements
 				},
 				handle,
@@ -10333,7 +10315,7 @@ function buildKeyedElement$with(node: Held, setter: string, args: readonly unkno
 								rebuilt(node, handle, () =>
 									((value: Admit<NonNullable<T.KeyedElement.Config>['value']>) =>
 										buildKeyedElement({ ...config, value: value }))(
-										(list === undefined ? undefined : buildLiteralElement(place34(list))) as never
+										(list === undefined ? undefined : buildLiteralElement(place33(list))) as never
 									)
 								)
 							),
@@ -10480,7 +10462,7 @@ function buildFuncLiteral$with(node: Held, setter: string, args: readonly unknow
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 									inner: TSKindId.ParameterListElements
 								},
 								(value: Admit<NonNullable<T.FuncLiteral.Config>['parameters']>) =>
@@ -10497,7 +10479,7 @@ function buildFuncLiteral$with(node: Held, setter: string, args: readonly unknow
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place37) as never[])
+												...(placeEach(v, place36) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -10517,7 +10499,7 @@ function buildFuncLiteral$with(node: Held, setter: string, args: readonly unknow
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place36)),
 							arrays: true,
 							inner: TSKindId.ParameterListElements,
 							alone: (kind) => kind === TSKindId.ParameterListElements
@@ -11224,10 +11206,10 @@ function buildImportSpecs$with(node: Held, setter: string, args: readonly unknow
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((key) => key === 'separator' || key === 'delimiter')
 								? withOptions(
-										buildImportSpecs(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place36)),
+										buildImportSpecs(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place35)),
 										vs[0] as object
 									)
-								: buildImportSpecs(options, ...placeEach(restItems(vs), place36))
+								: buildImportSpecs(options, ...placeEach(restItems(vs), place35))
 					)
 				)
 			);
@@ -11541,11 +11523,11 @@ function buildParameterListElements$with(node: Held, setter: string, args: reado
 							? withOptions(
 									buildParameterListElements(
 										options,
-										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place37)
+										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place36)
 									),
 									vs[0] as object
 								)
-							: buildParameterListElements(options, ...placeEach(restItems(vs), place37))
+							: buildParameterListElements(options, ...placeEach(restItems(vs), place36))
 					)
 			);
 		case 'delimiter':
@@ -12017,10 +11999,10 @@ function buildInterfaceElems$with(node: Held, setter: string, args: readonly unk
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((key) => key === 'separator' || key === 'delimiter')
 						? withOptions(
-								buildInterfaceElems(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place39)),
+								buildInterfaceElems(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place38)),
 								vs[0] as object
 							)
-						: buildInterfaceElems(options, ...placeEach(restItems(vs), place39))
+						: buildInterfaceElems(options, ...placeEach(restItems(vs), place38))
 				)
 			);
 		case 'separator':
@@ -12433,11 +12415,11 @@ function buildLiteralValueElements$with(node: Held, setter: string, args: readon
 						? withOptions(
 								buildLiteralValueElements(
 									options,
-									...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place40)
+									...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place39)
 								),
 								vs[0] as object
 							)
-						: buildLiteralValueElements(options, ...placeEach(restItems(vs), place40))
+						: buildLiteralValueElements(options, ...placeEach(restItems(vs), place39))
 				)
 			);
 		case 'delimiter':
@@ -12717,11 +12699,11 @@ function buildSourceFileStatements$with(node: Held, setter: string, args: readon
 							? withOptions(
 									buildSourceFileStatements(
 										options,
-										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place41)
+										...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place40)
 									),
 									vs[0] as object
 								)
-							: buildSourceFileStatements(options, ...placeEach(restItems(vs), place41))
+							: buildSourceFileStatements(options, ...placeEach(restItems(vs), place40))
 					)
 			);
 		case 'separator':
@@ -13966,7 +13948,7 @@ function buildCallExpressionAllocation$with(node: Held, setter: string, args: re
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) =>
-						wrapHoisted(v, (v: never) => buildSpecialArgumentList(place29(v)), TSKindId.SpecialArgumentList)
+						wrapHoisted(v, (v: never) => buildSpecialArgumentList(place28(v)), TSKindId.SpecialArgumentList)
 					),
 				(kind) => kind === TSKindId.SpecialArgumentList
 			);
@@ -17983,11 +17965,11 @@ export function objectRuneLiteralEscapedUnicodeWide$with$content(this: WithMembe
 	return callSetter(this, 'content', args);
 }
 
-export function buildRuneLiteralEscapedSimple<
-	V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
->(value: V & RefuseUndeclared<V>): T.RuneLiteralEscapedSimple.Bound;
+export function buildRuneLiteralEscapedSimple<V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">>(
+	value: V & RefuseUndeclared<V>
+): T.RuneLiteralEscapedSimple.Bound;
 export function buildRuneLiteralEscapedSimple(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">
 ): T.RuneLiteralEscapedSimple.Bound {
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -18022,7 +18004,7 @@ function buildRuneLiteralEscapedSimple$with(node: Held, setter: string, args: re
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>) =>
+			return applySetter(args, (value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">) =>
 				rebuilt(node, handle, () => buildRuneLiteralEscapedSimple(value))
 			);
 	}
@@ -18608,7 +18590,7 @@ function buildElidedLiteralValue$with(node: Held, setter: string, args: readonly
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place40))
+										(buildLiteralValueElements as unknown as (...items: never[]) => never)(...placeEach(items, place39))
 								},
 								(value?: Admit<NonNullable<T.LiteralValueElements>>) => _buildElidedLiteralValue(value)
 							)
@@ -18620,7 +18602,7 @@ function buildElidedLiteralValue$with(node: Held, setter: string, args: readonly
 						v.length === 0
 							? undefined
 							: (buildLiteralValueElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place40) as never[])
+									...(placeEach(v, place39) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.LiteralValueElements,

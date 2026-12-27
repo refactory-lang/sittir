@@ -81,6 +81,7 @@ export type Body = readonly BodyNode[];
 export interface JoinArm {
 	readonly previous: boolean;
 	readonly next: boolean;
+	readonly ends?: string;
 }
 
 export const EMPTY: Body = [];
@@ -113,6 +114,12 @@ export function concat(...bodies: readonly Body[]): Body {
 	return out;
 }
 
-export function armOf(previous: boolean, next: boolean): JoinArm | undefined {
-	return previous || next ? { previous, next } : undefined;
+export function armOf(previous: boolean, next: boolean, ends?: string): JoinArm | undefined {
+	return previous || next ? { previous, next, ...(next && ends !== undefined ? { ends } : {}) } : undefined;
+}
+
+export function bothArms(one: JoinArm | undefined, other: JoinArm | undefined): JoinArm | undefined {
+	const nexts = [one, other].filter((arm) => arm?.next === true);
+	const ends = nexts.every((arm) => arm!.ends !== undefined) ? [...new Set(nexts.flatMap((arm) => [...arm!.ends!]))].sort().join('') : undefined;
+	return armOf(one?.previous === true || other?.previous === true, nexts.length > 0, ends);
 }

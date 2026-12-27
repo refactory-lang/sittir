@@ -28,22 +28,19 @@ describe('the words a slot refuses', () => {
 		'are its wordsets less the keywords its word references relax, directly or through supertypes',
 		async () => {
 			const { of } = await reservedBySlot('typescript');
-			for (const path of ['class.name', 'break_statement.label', 'type_alias_declaration.value'] as const) {
-				expect(of(path), path).toContain('export');
-				expect(of(path), path).toContain('new');
-				expect(of(path), path).toContain('for');
+			for (const path of ['class.name', 'type_alias_declaration.value', 'throw_statement.expression', 'labeled_statement.label', 'object_properties.item', 'object_assignment_pattern.name'] as const) {
+				for (const word of ['export', 'new', 'for', 'default']) expect(of(path), path).toContain(word);
 			}
-			for (const path of ['throw_statement.expression', 'return_statement.expression', 'labeled_statement.label'] as const) {
-				expect(of(path), path).toContain('for');
-				expect(of(path), path).not.toContain('export');
-				expect(of(path), path).not.toContain('new');
-			}
-			for (const path of ['object_properties.item', 'object_pattern_properties.item', 'object_assignment_pattern.name'] as const) {
-				expect(of(path), path).toContain('export');
-				expect(of(path), path).toContain('new');
-				expect(of(path), path).toContain('for');
+			for (const path of ['export_specifier.name', 'export_specifier.local', 'reexport_specifier.export', 'namespace_export.module_export_name'] as const) {
+				expect(of(path), path).toEqual(['default']);
 			}
 			expect(of('member_expression.property')).toEqual([]);
+			const rust = await reservedBySlot('rust');
+			for (const word of ['unsafe', 'static', 'fn']) expect(rust.of('function_item.name'), word).toContain(word);
+			for (const [path, relaxed] of [['attribute.path', 'unsafe'], ['lifetime.name', 'static']] as const) {
+				expect(rust.of(path), path).toContain('fn');
+				expect(rust.of(path), path).not.toContain(relaxed);
+			}
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

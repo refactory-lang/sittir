@@ -258,8 +258,20 @@ one repeat, and the render keeps the comma after a single member.
 
 `for_in_clause` is `prec.left(seq(optional('async'), 'for', …))`. Enrich
 fields the `async` position as `field('async', SYMBOL(_kw_async))`,
-as it does for `for_statement`, `function_definition`, and `with_statement`;
-the one authored entry fields the trailing comma at `5/0`.
+as it does for `for_statement`, `function_definition`, and `with_statement`.
+
+The layer reauthors what follows `in` (`accepts-invalid-syntax`). CPython 3 has
+`for_if_clause: 'for' star_targets 'in' ~ disjunction`: one iterable, with no
+comma after it. Upstream takes several, a comma after the last, and a bare
+lambda or `y := z` among them, which is Python 2's `list_for`; so
+`[x for x in 1, 2]`, valid in Python 2 alone, is refused.
+
+### `_disjunction` (`packages/python/grammar.sittir.ts`, `rules`)
+
+CPython's `disjunction`: `expression` without the forms that bind weaker than
+`or`, which are the conditional expression, the lambda, `y := z` and the
+pattern of an `as`. Its precedence of 1 settles an iterable that could end the
+clause as either rule in favour of this one.
 
 ### `splat_pattern` (`packages/python/grammar.sittir.ts`, `edits` and `rules`)
 

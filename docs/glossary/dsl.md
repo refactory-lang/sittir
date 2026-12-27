@@ -6724,8 +6724,8 @@ A kind seats on its parent when its rule is `hoisted`, or is the member picked f
 in a node its parent emits. A kind the parser declares a supertype (`supertype` on its
 kind entry) has no node: its subtypes reach the parent's slot directly,
 the way any supertype's do, so there is nothing to seat. Typescript
-`export_statement_default` is the case: a variant parent nested in
-`export_statement`'s variants, both supertypes to the parser, so link
+`export_assignment` is the case: a variant parent among
+`export_statement`'s forms, both supertypes to the parser, so link
 classifies it a supertype and its node claims its arms.
 
 Assemble reads it to classify the kind before the node exists, and the node for

@@ -1,7 +1,6 @@
 // A bare `..` takes what follows it as its end wherever the text can start an
 // expression, and stands alone otherwise. Each row gives the source text of
-// every range expression the statement holds, outermost first. The readings
-// under `it.fails` are rustc's, which this grammar doesn't give yet.
+// every range expression the statement holds, outermost first.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
@@ -61,7 +60,27 @@ const READINGS: readonly (readonly [statement: string, ranges: readonly string[]
 	['.. - a;', ['.. - a']],
 	['.. & a;', ['.. & a']],
 	['..\n(a);', ['..\n(a)']],
-	['..\n*a = 1;', ['..\n*a']]
+	['..\n*a = 1;', ['..\n*a']],
+	['match .. { _ => 1 };', ['..']],
+	['for i in .. {}', ['..']],
+	['while .. {}', ['..']],
+	['if .. {}', ['..']],
+	['if a == .. {}', ['..']],
+	['for i in ..{ n } {}', ['..']],
+	['for i in a.. {}', ['a..']],
+	['..=a;', ['..=a']],
+	['a[..=n];', ['..=n']],
+	['a[..=*n];', ['..=*n']],
+	['.. && a;', ['.. && a']],
+	['.. || a;', ['.. || a']],
+	['a[..||x];', ['..||x']],
+	['a[0..*n];', ['0..*n']],
+	['a[0..-1];', ['0..-1']],
+	['a[0..=-1];', ['0..=-1']],
+	['a[b..&c];', ['b..&c']],
+	['a[b..&mut c];', ['b..&mut c']],
+	['a.. && b;', ['a.. && b']],
+	['a[0../* n */*n];', ['0../* n */*n']]
 ];
 
 const OTHER_DOTS = ['S { ..b };', 'if let .. = a {}', 'vec![..];', 'm!(..);', 'let (a, ..) = b;', 'let [a, ..] = b;', 'let [.., a] = b;', 'let S { a, .. } = b;', 'match a { .. => 1 };'];
@@ -69,19 +88,6 @@ const OTHER_DOTS = ['S { ..b };', 'if let .. = a {}', 'vec![..];', 'm!(..);', 'l
 const RUSTC_REJECTS = ['.. | a;', '.. < a;'];
 
 const RUSTC_REJECTS_READ_HERE = ['.. as T;', '..?;', '.. == a;', '.. + a;'];
-
-const MISREAD: readonly (readonly [statement: string, ranges: readonly string[]])[] = [
-	['match .. { _ => 1 };', ['..']],
-	['for i in .. {}', ['..']],
-	['while .. {}', ['..']],
-	['if .. {}', ['..']],
-	['if a == .. {}', ['..']],
-	['for i in ..{ n } {}', ['..']],
-	['..=a;', ['..=a']],
-	['.. && a;', ['.. && a']],
-	['.. || a;', ['.. || a']],
-	['a[..||x];', ['..||x']]
-];
 
 describe('a range expression in rust', () => {
 	it.each(READINGS)('%j holds the ranges %j', (statement, ranges) => {
@@ -98,9 +104,5 @@ describe('a range expression in rust', () => {
 
 	it.each(RUSTC_REJECTS_READ_HERE)('%j reads as an operator on a bare range, which rustc rejects', (statement) => {
 		expect(readingOf(statement)).toEqual({ errors: false, ranges: ['..'] });
-	});
-
-	it.fails.each(MISREAD)('%j should hold the ranges %j', (statement, ranges) => {
-		expect(readingOf(statement)).toEqual({ errors: false, ranges });
 	});
 });

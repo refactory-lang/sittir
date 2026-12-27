@@ -54,7 +54,7 @@ describe('accessor value classes', () => {
 	});
 
 	it.each([
-		['rust', 'parameters_elements_receiver', ['elements', 'parameters'], []],
+		['rust', 'parameters_elements_receiver', ['elements'], []],
 		['typescript', 'formal_parameters_elements_receiver', ['declarators', 'elements'], ['declarators']]
 	])(
 		'%s: a name holds a single beside a list only when the single side is a container, a receiver form by its lead, or the clash is granted',

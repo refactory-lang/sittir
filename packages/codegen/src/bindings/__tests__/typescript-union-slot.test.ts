@@ -10,42 +10,43 @@ const read = (...parts: string[]): string => readFileSync(join(dir, ...parts), '
 type SlotRecord = { readonly name: string; readonly route: string; readonly slot?: string; readonly except?: readonly string[]; readonly path?: unknown };
 const slots = (): readonly SlotRecord[] => {
 	const model = JSON.parse(readFileSync(nodeModelPath('typescript', PORTABLE_NODE_MODEL_FILE), 'utf8')) as { kinds: Record<string, { slots?: readonly SlotRecord[] }> };
-	return model.kinds.export_statement_default_declaration?.slots ?? [];
+	return model.kinds.import_clause?.slots ?? [];
 };
 
-describe('the TypeScript export default declaration, a union slot', () => {
-	it('has no binding entry for the rule but its attributes, whose slot is another one', () => {
-		expect(read('grammar.bindings.ts').match(/export_statement_default_declaration.*/g)).toEqual(["export_statement_default_declaration: { '0/0': field('attributes') },"]);
+describe('the TypeScript import clause, a union slot', () => {
+	it('has no patch entry for the rule', () => {
+		expect(read('grammar.bindings.ts').match(/import_clause:.*/g)).toEqual(["import_clause: 'clause_import_declaration',"]);
 	});
 
-	it('has no declaration field in the generated rule', () => {
+	it('has no specifiers field in the generated rule', () => {
 		const grammar = JSON.parse(read('.sittir', 'src', 'grammar.json')) as { rules: Record<string, unknown> };
-		expect(JSON.stringify(grammar.rules.export_statement_default_declaration)).not.toContain('"type":"FIELD","name":"declaration"');
+		expect(JSON.stringify(grammar.rules.import_clause)).not.toContain('"type":"FIELD"');
 	});
 
 	it('reports no union-slot-routed diagnostic', () => {
 		expect(read('.sittir', 'grammar-diagnostics.json')).not.toContain('union-slot-routed');
 	});
 
-	it('routes the declaration slot to the content grammar slot, except the default keyword', () => {
-		expect(slots().find((m) => m.name === 'declaration' && m.route === 'slot')).toEqual({
-			name: 'declaration',
+	it('routes the specifiers to the content grammar slot, except the default import', () => {
+		expect(slots().find((m) => m.name === 'specifiers' && m.route === 'slot')).toEqual({
+			name: 'specifiers',
 			route: 'slot',
 			slot: 'content',
-			except: ['export_statement_default_declaration_default'],
-			path: [{ owner: 'export_statement_default_declaration', slot: 'content' }]
+			except: ['import_clause_default_import'],
+			path: [{ owner: 'import_clause', slot: 'content' }]
 		});
 	});
 
-	it('routes the nested declaration through the default keyword', () => {
-		expect(slots().find((m) => m.name === 'declaration' && m.route === 'nested')).toMatchObject({
+	it('routes the nested specifiers through the default import', () => {
+		expect(slots().find((m) => m.name === 'specifiers' && m.route === 'nested')).toMatchObject({
 			route: 'nested',
-			via: [{ kind: 'export_statement_default_declaration_default' }],
-			parent: 'export_statement_default_declaration_default',
+			via: [{ kind: 'import_clause_group' }, { kind: 'import_clause_default_import' }],
+			parent: 'import_clause_group',
 			slot: 'content',
 			path: [
-				{ owner: 'export_statement_default_declaration', slot: 'content' },
-				{ owner: 'export_statement_default_declaration_default', slot: 'content' }
+				{ owner: 'import_clause', slot: 'content' },
+				{ owner: 'import_clause_default_import', slot: 'import_clause_group' },
+				{ owner: 'import_clause_group', slot: 'content' }
 			]
 		});
 	});

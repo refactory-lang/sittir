@@ -7,14 +7,14 @@ export function rebuildFormatLoose() {
 			ts.build.importStatement.clause({
 				typeOnly: true,
 				importClause: ts.build.namedImports(
-					ts.build.importSpecifierName({ name: 'FormatRecord' }),
-					ts.build.importSpecifierName({ name: 'FormatTrivia' })
+					ts.build.importSpecifier({ name: 'FormatRecord' }),
+					ts.build.importSpecifier({ name: 'FormatTrivia' })
 				),
 				source: ts.build.stringSingle('@sittir/types')
 			}),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: 'applyFormat',
 							parameters: ts.build.formalParametersElements(
@@ -260,8 +260,8 @@ export function rebuildFormatLoose() {
 					)
 				),
 			ts.build
-				.exportStatementDefaultDeclaration({
-					content: ts.build.functionDeclaration(
+				.exportedDeclarationPlain({
+					declaration: ts.build.functionDeclaration(
 						{
 							name: 'rebaseTrivia',
 							parameters: ts.build.formalParametersElements(
@@ -306,27 +306,31 @@ export function rebuildFormatLoose() {
 								ts.build.returnStatement(
 									ts.build.object(
 										ts.build.spreadElement('format'),
-										ts.build.parenthesizedExpression(
-											ts.build.binaryExpressionDefault({
-												left: ts.build.binaryExpressionDefault({
-													left: 'trivia',
-													operator: ts.kinds.BangEqEq,
-													right: ts.kinds.Undefined
-												}),
-												operator: ts.kinds.AmpAmp,
-												right: ts.build.object('trivia')
-											})
+										ts.build.spreadElement(
+											ts.build.parenthesizedExpression(
+												ts.build.binaryExpressionDefault({
+													left: ts.build.binaryExpressionDefault({
+														left: 'trivia',
+														operator: ts.kinds.BangEqEq,
+														right: ts.kinds.Undefined
+													}),
+													operator: ts.kinds.AmpAmp,
+													right: ts.build.object('trivia')
+												})
+											)
 										),
-										ts.build.parenthesizedExpression(
-											ts.build.binaryExpressionDefault({
-												left: ts.build.binaryExpressionDefault({
-													left: 'kinds',
-													operator: ts.kinds.BangEqEq,
-													right: ts.kinds.Undefined
-												}),
-												operator: ts.kinds.AmpAmp,
-												right: ts.build.object('kinds')
-											})
+										ts.build.spreadElement(
+											ts.build.parenthesizedExpression(
+												ts.build.binaryExpressionDefault({
+													left: ts.build.binaryExpressionDefault({
+														left: 'kinds',
+														operator: ts.kinds.BangEqEq,
+														right: ts.kinds.Undefined
+													}),
+													operator: ts.kinds.AmpAmp,
+													right: ts.build.object('kinds')
+												})
+											)
 										)
 									)
 								)

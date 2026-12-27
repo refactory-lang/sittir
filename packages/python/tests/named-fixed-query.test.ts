@@ -7,7 +7,7 @@ const GRAMMAR = python;
 const PAIRS = [
 	{ name: '_simple_statements > newline', holder: python.kinds.SimpleStatements, token: python.kinds.Newline, source: 'x = 1\n' },
 	{ name: 'block > newline', holder: python.kinds.Block, token: python.kinds.Newline, source: 'if a:\n    b\n' },
-	{ name: 'decorator > newline', holder: python.kinds.Decorator, token: python.kinds.Newline, source: '@a\ndef f(): pass\n' }
+	{ name: 'decorator_plain > newline', holder: python.kinds.DecoratorPlain, token: python.kinds.Newline, source: '@a\ndef f(): pass\n' }
 ];
 
 describe.each(['object', 'arena'] as const)('a named fixed token leaves a query for its holder (%s storage)', (nodeStorage) => {

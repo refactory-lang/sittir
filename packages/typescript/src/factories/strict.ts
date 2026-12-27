@@ -2,7 +2,6 @@
 import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import type { Seat } from '@sittir/types';
-import { TSKindId } from '../types.js';
 import type * as T from '../types.js';
 export {
 	buildProgram,
@@ -15,6 +14,7 @@ export {
 	buildImportClause,
 	buildNamespaceImport,
 	buildNamedImports,
+	buildImportSpecifier,
 	buildImportAttribute,
 	buildExpressionStatement,
 	buildVariableDeclaration,
@@ -165,13 +165,20 @@ export {
 	buildTupleTypeMembers,
 	buildImportClauseGroup,
 	buildCatchClauseGroup,
+	buildGlobalModuleDeclaration,
+	buildModuleBlock,
 	buildImportAttributeElements,
+	buildReexportSpecifier,
+	buildReexportSpecifiers,
+	buildReexportClause,
 	buildImportTypeAttributes,
 	buildImportType,
 	buildMappedTypeTypeParameter,
 	buildMappedTypeReadonlyToken,
 	buildMappedTypeQuestionToken,
 	buildMappedType,
+	buildConstructorDeclaration,
+	buildConstructorSignature,
 	buildForBinding,
 	buildObjectTypeContent,
 	buildCommentLine,
@@ -196,13 +203,9 @@ export {
 	buildClassBodyMemberMethod,
 	buildClassBodyMemberMethodSig,
 	buildClassBodyMemberDeclaration,
-	buildAmbientDeclarationGlobal,
 	buildImportStatementClause,
 	buildYieldExpressionDelegate,
 	buildOptionalChainMarker,
-	buildImportSpecifierName,
-	buildImportSpecifierRenamed,
-	buildExportStatementAssignment,
 	buildExportStatementNamespaceExport,
 	buildCallExpressionCall,
 	buildCallExpressionTemplateCall,
@@ -214,13 +217,6 @@ export {
 	buildArrowFunctionParameter,
 	buildClassHeritageExtendsClause,
 	buildImportClauseDefaultImport,
-	buildExportStatementDefaultFrom,
-	buildExportStatementDefaultDeclaration,
-	buildExportStatementDefaultFromAll,
-	buildExportStatementDefaultFromNamespace,
-	buildExportStatementDefaultFromNamed,
-	buildExportStatementDefaultDeclarationDefault,
-	buildExportStatementDefaultDeclarationDefaultValue,
 	buildVariableDeclaratorPlain,
 	buildVariableDeclaratorDefinite,
 	buildMetaPropertyNewTarget,
@@ -249,10 +245,19 @@ export {
 	buildPublicFieldDefinitionAccessorDefinite,
 	buildObjectProperties,
 	buildObjectPatternProperties,
+	buildExportDeclarationNamed,
+	buildExportDeclarationFrom,
+	buildExportDeclarationNamespace,
+	buildExportDeclarationAll,
+	buildExportAssignmentDefault,
+	buildExportAssignmentEquals,
+	buildExportedDeclarationPlain,
+	buildExportedDeclarationDefault,
 	buildHtmlComment,
 	buildJsxText,
 	buildTemplateChars,
 	buildAutomaticSemicolon,
+	buildOutModifier,
 	buildFunctionSignatureAutomaticSemicolon,
 	buildTight,
 	buildSpace,
@@ -262,7 +267,6 @@ export {
 	buildDoubleBlankline,
 	buildIndent,
 	buildDedent,
-	buildConstructorDeclaration,
 	buildReceiverParameterDeclaration,
 	buildFormalParametersElementsReceiver,
 	buildFormalParametersElementsReceiverGroup,
@@ -295,32 +299,10 @@ export const numberFloatLeadingPoint$seated: Seat<
 	'exponent'
 > = K.numberFloatLeadingPoint$branch(F.buildNumberFloatLeadingPoint);
 
-export const objectType$seated: Seat<
-	T.ObjectType.BuildArgs,
-	ReturnType<typeof F.buildObjectType>
-> = K.objectType$$default(
-	F.buildObjectType,
-	F.buildObjectTypeContent,
-	TSKindId.ObjectTypeContent,
-	TSKindId.ObjectType,
-	{}
-);
-
 export const formalParametersElementsReceiver$seated: Seat<
 	T.FormalParametersElementsReceiver.BuildArgs,
 	ReturnType<typeof F.buildFormalParametersElementsReceiver>
 > = K.formalParametersElementsReceiver$formalParametersElementsReceiverGroup(
 	F.buildFormalParametersElementsReceiver,
 	F.buildFormalParametersElementsReceiverGroup
-);
-
-export const interfaceBody$seated: Seat<
-	T.InterfaceBody.BuildArgs,
-	ReturnType<typeof F.buildInterfaceBody>
-> = K.interfaceBody$$default(
-	F.buildInterfaceBody,
-	F.buildObjectTypeContent,
-	TSKindId.ObjectTypeContent,
-	TSKindId.InterfaceBody,
-	{}
 );

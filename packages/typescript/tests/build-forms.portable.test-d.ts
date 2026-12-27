@@ -43,8 +43,10 @@ export const parameterless: Own<'expression.lambda'> = { body: 'b' };
 // @ts-expect-error a lambda has a body or statements, never both
 export const twoBodies: Own<'expression.lambda'> = { parameters: [], body: 'b', statements: ['c'] };
 
-// @ts-expect-error a default export holds a declaration or a value
+// @ts-expect-error a default export holds a declaration
 export const emptyDefault: Own<'statement.export.default'> = { $path: 'statement.export.default' };
+// @ts-expect-error an assignment exports a value
+export const emptyAssignment: Own<'statement.export.assignment'> = { $path: 'statement.export.assignment' };
 
 export const bounded: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A'] };
 // @ts-expect-error a type parameter extends one type

@@ -1,7 +1,7 @@
 import { createEngine } from '@sittir/common';
 import typescript, { type Statement, type TypescriptAPI } from '../src/index.ts';
 
-type ExportIr = ReturnType<TypescriptAPI['build']['default']['exportStatement']['default']['declaration']>;
+type ExportIr = ReturnType<TypescriptAPI['build']['default']['exportedDeclaration']>;
 
 async function acceptsRecursiveNodes(items: ExportIr[], statements: Statement.Bound[]): Promise<void> {
 	const engine = await createEngine(typescript);

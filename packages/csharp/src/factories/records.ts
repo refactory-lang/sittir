@@ -110,30 +110,25 @@ import {
 	place28,
 	place29,
 	place32,
-	place33,
 	placePattern,
-	place34,
+	place33,
+	place35,
 	place36,
 	place37,
-	place38,
+	place39,
 	place40,
 	place41,
 	place42,
 	place43,
-	place44,
-	place45,
-	place49,
-	place50,
-	place53,
+	place47,
+	place48,
+	place51,
+	place54,
+	place55,
 	place56,
 	place57,
 	place58,
-	place59,
-	place60,
-	place61,
-	place62,
-	place63,
-	place64
+	place59
 } from './objects.js';
 
 import {
@@ -661,7 +656,7 @@ function withGlobalAttribute(node: object, setter: string, args: readonly unknow
 									items: 'items',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place62)),
+										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place57)),
 									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
 								},
 								(value: Admit<NonNullable<T.GlobalAttribute.Config>['attributes']>) =>
@@ -672,7 +667,7 @@ function withGlobalAttribute(node: object, setter: string, args: readonly unknow
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildAttributes as unknown as (...items: never[]) => never)(...(placeEach(v, place62) as never[])))(args)
+						(buildAttributes as unknown as (...items: never[]) => never)(...(placeEach(v, place57) as never[])))(args)
 				],
 				(kind) => kind === TSKindId.Attributes,
 				(kind) => kind === TSKindId.Attributes
@@ -1100,7 +1095,7 @@ function withAttributeList(node: object, setter: string, args: readonly unknown[
 									items: 'items',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place62)),
+										(buildAttributes as unknown as (...items: never[]) => never)(...placeEach(items, place57)),
 									element: { make: buildAttribute, wrapper: { kind: TSKindId.Attribute, content: 'name' } }
 								},
 								(value: Admit<NonNullable<T.AttributeList.Config>['attributes']>) =>
@@ -1111,7 +1106,7 @@ function withAttributeList(node: object, setter: string, args: readonly unknown[
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildAttributes as unknown as (...items: never[]) => never)(...(placeEach(v, place62) as never[])))(args)
+						(buildAttributes as unknown as (...items: never[]) => never)(...(placeEach(v, place57) as never[])))(args)
 				],
 				(kind) => kind === TSKindId.Attributes,
 				(kind) => kind === TSKindId.Attributes
@@ -2117,7 +2112,7 @@ function withEnumMemberDeclarationList(node: object, setter: string, args: reado
 									optional: true,
 									make: (...items: never[]) =>
 										(buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
-											...placeEach(items, place63)
+											...placeEach(items, place58)
 										)
 								},
 								(value?: Admit<NonNullable<T.EnumMemberDeclarationListElements>>) =>
@@ -2131,7 +2126,7 @@ function withEnumMemberDeclarationList(node: object, setter: string, args: reado
 						v.length === 0
 							? undefined
 							: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place63) as never[])
+									...(placeEach(v, place58) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.EnumMemberDeclarationListElements,
@@ -11916,9 +11911,7 @@ function withCatchClause(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...values: Admit<(T.CatchDeclaration | T.CatchFilterClause)[]>) =>
-				rebuilt(node, handle, () =>
-					buildCatchClause$set(node, 'elements', { elements: placeEach(restItems(values), place33) })
-				)
+				rebuilt(node, handle, () => buildCatchClause$set(node, 'elements', { elements: restItems(values) }))
 			);
 		case 'body':
 			return hoistedWith(
@@ -14136,11 +14129,11 @@ function withListPattern(node: object, setter: string, args: readonly unknown[])
 							items: 'items',
 							optional: true,
 							make: (...items: never[]) =>
-								(buildListPatternElements as unknown as (...items: never[]) => never)(...placeEach(items, place64)),
+								(buildListPatternElements as unknown as (...items: never[]) => never)(...placeEach(items, place59)),
 							alone: (kind) => kind === TSKindId.ListPatternElements
 						},
 						(value?: Admit<T.ListPatternElements>) =>
-							buildListPattern$set(node, 'elements', { elements: place34(value) })
+							buildListPattern$set(node, 'elements', { elements: place33(value) })
 					)
 				)
 			);
@@ -14377,11 +14370,11 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							optional: true,
 							empty: () => buildPositionalPatternClause(),
 							make: (...items: never[]) =>
-								(buildPositionalPatternClause as unknown as (...items: never[]) => never)(...placeEach(items, place38)),
+								(buildPositionalPatternClause as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
 							alone: (kind) => kind === TSKindId.PositionalPatternClause
 						},
 						(value?: Admit<T.PositionalPatternClause>) =>
-							buildRecursivePattern$set(node, 'positionalPatternClause', { positionalPatternClause: place36(value) })
+							buildRecursivePattern$set(node, 'positionalPatternClause', { positionalPatternClause: place35(value) })
 					)
 				)
 			);
@@ -14398,7 +14391,7 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							optional: true,
 							empty: () => buildPropertyPatternClause(),
 							make: (...items: never[]) =>
-								(buildPropertyPatternClause as unknown as (...items: never[]) => never)(...placeEach(items, place38)),
+								(buildPropertyPatternClause as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
 							element: {
 								make: buildSubpattern,
 								wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: placePattern }
@@ -14407,7 +14400,7 @@ function withRecursivePattern(node: object, setter: string, args: readonly unkno
 							alone: (kind) => kind === TSKindId.Subpatterns
 						},
 						(value?: Admit<T.PropertyPatternClause>) =>
-							buildRecursivePattern$set(node, 'propertyPatternClause', { propertyPatternClause: place37(value) })
+							buildRecursivePattern$set(node, 'propertyPatternClause', { propertyPatternClause: place36(value) })
 					)
 				)
 			);
@@ -14479,7 +14472,7 @@ function withPositionalPatternClause(node: object, setter: string, args: readonl
 	switch (setter) {
 		case 'subpatterns':
 			return applySetter(args, (...vs: Admit<T.Subpattern>[]) =>
-				rebuilt(node, handle, () => buildPositionalPatternClause$patch(node, ...placeEach(restItems(vs), place38)))
+				rebuilt(node, handle, () => buildPositionalPatternClause$patch(node, ...placeEach(restItems(vs), place37)))
 			);
 	}
 	throw new Error(`positional_pattern_clause has no $with.${setter}`);
@@ -14592,7 +14585,7 @@ function withPropertyPatternClause(node: object, setter: string, args: readonly 
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildSubpatterns as unknown as (...items: never[]) => never)(...placeEach(items, place38)),
+										(buildSubpatterns as unknown as (...items: never[]) => never)(...placeEach(items, place37)),
 									element: {
 										make: buildSubpattern,
 										wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: placePattern }
@@ -14607,7 +14600,7 @@ function withPropertyPatternClause(node: object, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildSubpatterns as unknown as (...items: never[]) => never)(...(placeEach(v, place38) as never[])))(
+							: (buildSubpatterns as unknown as (...items: never[]) => never)(...(placeEach(v, place37) as never[])))(
 						args
 					)
 				],
@@ -15416,7 +15409,7 @@ function withAssignmentExpression(node: object, setter: string, args: readonly u
 	switch (setter) {
 		case 'left':
 			return applySetter(args, (value: Admit<NonNullable<T.AssignmentExpression.Config>['left']>) =>
-				rebuilt(node, handle, () => buildAssignmentExpression$set(node, 'left', { left: place40(value) }))
+				rebuilt(node, handle, () => buildAssignmentExpression$set(node, 'left', { left: place39(value) }))
 			);
 		case 'operator':
 			return applySetter(args, (value: Admit<NonNullable<T.AssignmentExpression.Config>['operator']>) =>
@@ -16108,13 +16101,13 @@ function withQueryExpression(node: object, setter: string, args: readonly unknow
 				args,
 				(...values: Admit<(T.FromClause | T.JoinClause | T.LetClause | T.OrderByClause | T.WhereClause)[]>) =>
 					rebuilt(node, handle, () =>
-						buildQueryExpression$set(node, 'queryClauses', { queryClauses: placeEach(restItems(values), place41) })
+						buildQueryExpression$set(node, 'queryClauses', { queryClauses: restItems(values) })
 					)
 			);
 		case 'selectOrGroupClause':
 			return applySetter(args, (value: Admit<T.GroupClause | T.SelectClause>) =>
 				rebuilt(node, handle, () =>
-					buildQueryExpression$set(node, 'selectOrGroupClause', { selectOrGroupClause: place42(value) })
+					buildQueryExpression$set(node, 'selectOrGroupClause', { selectOrGroupClause: place40(value) })
 				)
 			);
 		case 'queryBodyGroups':
@@ -16467,7 +16460,7 @@ function withJoinClause(node: object, setter: string, args: readonly unknown[]):
 			);
 		case 'joinIntoClause':
 			return applySetter(args, (value?: Admit<T.JoinIntoClause>) =>
-				rebuilt(node, handle, () => buildJoinClause$set(node, 'joinIntoClause', { joinIntoClause: place43(value) }))
+				rebuilt(node, handle, () => buildJoinClause$set(node, 'joinIntoClause', { joinIntoClause: place41(value) }))
 			);
 	}
 	throw new Error(`join_clause has no $with.${setter}`);
@@ -16649,7 +16642,7 @@ function withOrderByClause(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'orderings':
 			return applySetter(args, (...vs: NonEmptyArgs<Admit<T.Ordering>>) =>
-				rebuilt(node, handle, () => buildOrderByClause$patch(node, ...placeEach(restItems(vs), place44)))
+				rebuilt(node, handle, () => buildOrderByClause$patch(node, ...placeEach(restItems(vs), place42)))
 			);
 	}
 	throw new Error(`order_by_clause has no $with.${setter}`);
@@ -17077,7 +17070,7 @@ function withConditionalAccessExpression(node: object, setter: string, args: rea
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.MemberBindingExpression | T.ElementBindingExpression>) =>
-				rebuilt(node, handle, () => buildConditionalAccessExpression$set(node, 'content', { content: place45(value) }))
+				rebuilt(node, handle, () => buildConditionalAccessExpression$set(node, 'content', { content: place43(value) }))
 			);
 	}
 	throw new Error(`conditional_access_expression has no $with.${setter}`);
@@ -19320,7 +19313,7 @@ function withObjectCreationExpression(node: object, setter: string, args: readon
 							alone: (kind) => kind === TSKindId.Expressions
 						},
 						(value?: Admit<T.InitializerExpression>) =>
-							buildObjectCreationExpression$set(node, 'initializer', { initializer: place49(value) })
+							buildObjectCreationExpression$set(node, 'initializer', { initializer: place47(value) })
 					)
 				)
 			);
@@ -19654,7 +19647,7 @@ function withLambdaExpression(node: object, setter: string, args: readonly unkno
 							alone: (kind) => kind === TSKindId.ParameterList
 						},
 						(value: Admit<T.ParameterList | T.Identifier>) =>
-							buildLambdaExpression$set(node, 'parameters', { parameters: place50(value) })
+							buildLambdaExpression$set(node, 'parameters', { parameters: place48(value) })
 					)
 				)
 			);
@@ -19784,7 +19777,7 @@ function withArrayCreationExpression(node: object, setter: string, args: readonl
 							alone: (kind) => kind === TSKindId.Expressions
 						},
 						(value?: Admit<T.InitializerExpression>) =>
-							buildArrayCreationExpression$set(node, 'initializerExpression', { initializerExpression: place49(value) })
+							buildArrayCreationExpression$set(node, 'initializerExpression', { initializerExpression: place47(value) })
 					)
 				)
 			);
@@ -20585,7 +20578,7 @@ function withImplicitObjectCreationExpression(node: object, setter: string, args
 						},
 						(value?: Admit<T.InitializerExpression>) =>
 							buildImplicitObjectCreationExpression$set(node, 'initializerExpression', {
-								initializerExpression: place49(value)
+								initializerExpression: place47(value)
 							})
 					)
 				)
@@ -20851,7 +20844,7 @@ function withCollectionExpression(node: object, setter: string, args: readonly u
 										(buildCollectionElements as unknown as (...items: never[]) => never)(
 											...(((args: readonly never[]) =>
 												args.map((v) =>
-													wrapHoisted(v, (v: never) => buildCollectionElement(place53(v)), TSKindId.CollectionElement)
+													wrapHoisted(v, (v: never) => buildCollectionElement(place51(v)), TSKindId.CollectionElement)
 												))(items) as never[])
 										),
 									arrays: true
@@ -20866,7 +20859,7 @@ function withCollectionExpression(node: object, setter: string, args: readonly u
 						v.length === 0
 							? undefined
 							: (buildCollectionElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place53).map((item) =>
+									...(placeEach(v, place51).map((item) =>
 										wrapHoisted(item, buildCollectionElement, TSKindId.CollectionElement)
 									) as never[])
 								))(args)
@@ -20916,7 +20909,7 @@ function withCollectionElement(node: object, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<T.ExpressionElement | T.SpreadElement>) =>
-				rebuilt(node, handle, () => buildCollectionElement$patch(node, place53(value)))
+				rebuilt(node, handle, () => buildCollectionElement$patch(node, place51(value)))
 			);
 	}
 	throw new Error(`collection_element has no $with.${setter}`);
@@ -21947,7 +21940,7 @@ function withStackallocExpression(node: object, setter: string, args: readonly u
 							alone: (kind) => kind === TSKindId.Expressions
 						},
 						(value?: Admit<T.InitializerExpression>) =>
-							buildStackallocExpression$set(node, 'initializerExpression', { initializerExpression: place49(value) })
+							buildStackallocExpression$set(node, 'initializerExpression', { initializerExpression: place47(value) })
 					)
 				)
 			);
@@ -23354,7 +23347,7 @@ function withPreprocIfInTopLevel(node: object, setter: string, args: readonly un
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildPreprocIfInTopLevel$set(node, 'elements', { elements: placeEach(restItems(values), place56) })
+						buildPreprocIfInTopLevel$set(node, 'elements', { elements: placeEach(restItems(values), place54) })
 					)
 			);
 		case 'alternative':
@@ -23473,7 +23466,7 @@ function withPreprocElseInTopLevel(node: object, setter: string, args: readonly 
 						| T.FileScopedNamespaceDeclaration
 						| T.Statement
 					>[]
-				) => rebuilt(node, handle, () => buildPreprocElseInTopLevel$patch(node, ...placeEach(restItems(vs), place56)))
+				) => rebuilt(node, handle, () => buildPreprocElseInTopLevel$patch(node, ...placeEach(restItems(vs), place54)))
 			);
 	}
 	throw new Error(`preproc_else_in_top_level has no $with.${setter}`);
@@ -23663,7 +23656,7 @@ function withPreprocElifInTopLevel(node: object, setter: string, args: readonly 
 					>
 				) =>
 					rebuilt(node, handle, () =>
-						buildPreprocElifInTopLevel$set(node, 'elements', { elements: placeEach(restItems(values), place56) })
+						buildPreprocElifInTopLevel$set(node, 'elements', { elements: placeEach(restItems(values), place54) })
 					)
 			);
 		case 'alternative':
@@ -23846,9 +23839,7 @@ function withPreprocIfInExpression(node: object, setter: string, args: readonly 
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInExpression | T.PreprocElifInExpression>) =>
-				rebuilt(node, handle, () =>
-					buildPreprocIfInExpression$set(node, 'alternative', { alternative: place57(value) })
-				)
+				rebuilt(node, handle, () => buildPreprocIfInExpression$set(node, 'alternative', { alternative: value }))
 			);
 	}
 	throw new Error(`preproc_if_in_expression has no $with.${setter}`);
@@ -24072,9 +24063,7 @@ function withPreprocElifInExpression(node: object, setter: string, args: readonl
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInExpression | T.PreprocElifInExpression>) =>
-				rebuilt(node, handle, () =>
-					buildPreprocElifInExpression$set(node, 'alternative', { alternative: place57(value) })
-				)
+				rebuilt(node, handle, () => buildPreprocElifInExpression$set(node, 'alternative', { alternative: value }))
 			);
 	}
 	throw new Error(`preproc_elif_in_expression has no $with.${setter}`);
@@ -24254,7 +24243,7 @@ function withPreprocIfInEnumMemberDeclaration(node: object, setter: string, args
 			return applySetter(args, (value?: Admit<T.EnumMemberDeclaration>) =>
 				rebuilt(node, handle, () =>
 					buildPreprocIfInEnumMemberDeclaration$set(node, 'enumMemberDeclaration', {
-						enumMemberDeclaration: place58(value)
+						enumMemberDeclaration: place55(value)
 					})
 				)
 			);
@@ -24263,7 +24252,7 @@ function withPreprocIfInEnumMemberDeclaration(node: object, setter: string, args
 				args,
 				(value?: Admit<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>) =>
 					rebuilt(node, handle, () =>
-						buildPreprocIfInEnumMemberDeclaration$set(node, 'alternative', { alternative: place59(value) })
+						buildPreprocIfInEnumMemberDeclaration$set(node, 'alternative', { alternative: value })
 					)
 			);
 	}
@@ -24359,7 +24348,7 @@ function withPreprocElseInEnumMemberDeclaration(node: object, setter: string, ar
 	switch (setter) {
 		case 'enumMemberDeclaration':
 			return applySetter(args, (value?: Admit<T.EnumMemberDeclaration>) =>
-				rebuilt(node, handle, () => _buildPreprocElseInEnumMemberDeclaration$patch(node, place58(value)))
+				rebuilt(node, handle, () => _buildPreprocElseInEnumMemberDeclaration$patch(node, place55(value)))
 			);
 	}
 	throw new Error(`preproc_else_in_enum_member_declaration has no $with.${setter}`);
@@ -24543,7 +24532,7 @@ function withPreprocElifInEnumMemberDeclaration(node: object, setter: string, ar
 			return applySetter(args, (value?: Admit<T.EnumMemberDeclaration>) =>
 				rebuilt(node, handle, () =>
 					buildPreprocElifInEnumMemberDeclaration$set(node, 'enumMemberDeclaration', {
-						enumMemberDeclaration: place58(value)
+						enumMemberDeclaration: place55(value)
 					})
 				)
 			);
@@ -24552,7 +24541,7 @@ function withPreprocElifInEnumMemberDeclaration(node: object, setter: string, ar
 				args,
 				(value?: Admit<T.PreprocElseInEnumMemberDeclaration | T.PreprocElifInEnumMemberDeclaration>) =>
 					rebuilt(node, handle, () =>
-						buildPreprocElifInEnumMemberDeclaration$set(node, 'alternative', { alternative: place59(value) })
+						buildPreprocElifInEnumMemberDeclaration$set(node, 'alternative', { alternative: value })
 					)
 			);
 	}
@@ -24735,9 +24724,7 @@ function withPreprocIfInAttributeList(node: object, setter: string, args: readon
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>) =>
-				rebuilt(node, handle, () =>
-					buildPreprocIfInAttributeList$set(node, 'alternative', { alternative: place60(value) })
-				)
+				rebuilt(node, handle, () => buildPreprocIfInAttributeList$set(node, 'alternative', { alternative: value }))
 			);
 	}
 	throw new Error(`preproc_if_in_attribute_list has no $with.${setter}`);
@@ -25002,9 +24989,7 @@ function withPreprocElifInAttributeList(node: object, setter: string, args: read
 			);
 		case 'alternative':
 			return applySetter(args, (value?: Admit<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList>) =>
-				rebuilt(node, handle, () =>
-					buildPreprocElifInAttributeList$set(node, 'alternative', { alternative: place60(value) })
-				)
+				rebuilt(node, handle, () => buildPreprocElifInAttributeList$set(node, 'alternative', { alternative: value }))
 			);
 	}
 	throw new Error(`preproc_elif_in_attribute_list has no $with.${setter}`);
@@ -25634,7 +25619,7 @@ function withPreprocLine(node: object, setter: string, args: readonly unknown[])
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.PreprocLine.Config>['content']>) =>
-				rebuilt(node, handle, () => buildPreprocLine$set(node, 'content', { content: place61(value) }))
+				rebuilt(node, handle, () => buildPreprocLine$set(node, 'content', { content: place56(value) }))
 			);
 		case 'preprocIfText2':
 			return applySetter(args, (value: Admit<T.PreprocIfText2>) =>
@@ -27944,11 +27929,11 @@ function withAttributes(node: object, setter: string, args: readonly unknown[]):
 										_buildAttributes$set(
 											node,
 											'items',
-											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place62)
+											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place57)
 										),
 										vs[0] as object
 									)
-								: _buildAttributes$set(node, 'items', placeEach(restItems(vs), place62))
+								: _buildAttributes$set(node, 'items', placeEach(restItems(vs), place57))
 					)
 				)
 			);
@@ -28120,11 +28105,11 @@ function withEnumMemberDeclarationListElements(node: object, setter: string, arg
 									_buildEnumMemberDeclarationListElements$set(
 										node,
 										'items',
-										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place63)
+										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place58)
 									),
 									vs[0] as object
 								)
-							: _buildEnumMemberDeclarationListElements$set(node, 'items', placeEach(restItems(vs), place63))
+							: _buildEnumMemberDeclarationListElements$set(node, 'items', placeEach(restItems(vs), place58))
 					)
 			);
 		case 'delimiter':
@@ -28517,11 +28502,11 @@ function withListPatternElements(node: object, setter: string, args: readonly un
 								_buildListPatternElements$set(
 									node,
 									'items',
-									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place64)
+									placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place59)
 								),
 								vs[0] as object
 							)
-						: _buildListPatternElements$set(node, 'items', placeEach(restItems(vs), place64))
+						: _buildListPatternElements$set(node, 'items', placeEach(restItems(vs), place59))
 				)
 			);
 		case 'delimiter':
@@ -28698,11 +28683,11 @@ function withSubpatterns(node: object, setter: string, args: readonly unknown[])
 										_buildSubpatterns$set(
 											node,
 											'items',
-											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place38)
+											placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place37)
 										),
 										vs[0] as object
 									)
-								: _buildSubpatterns$set(node, 'items', placeEach(restItems(vs), place38))
+								: _buildSubpatterns$set(node, 'items', placeEach(restItems(vs), place37))
 					)
 				)
 			);
@@ -29204,7 +29189,7 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildCollectionElement(place53(v)), TSKindId.CollectionElement)),
+					args.map((v) => wrapHoisted(v, (v: never) => buildCollectionElement(place51(v)), TSKindId.CollectionElement)),
 				(kind) => kind === TSKindId.CollectionElement
 			);
 		case 'delimiter':
@@ -30739,13 +30724,13 @@ function withQueryBodyGroup(node: object, setter: string, args: readonly unknown
 				args,
 				(...values: Admit<(T.FromClause | T.JoinClause | T.LetClause | T.OrderByClause | T.WhereClause)[]>) =>
 					rebuilt(node, handle, () =>
-						buildQueryBodyGroup$set(node, 'queryClauses', { queryClauses: placeEach(restItems(values), place41) })
+						buildQueryBodyGroup$set(node, 'queryClauses', { queryClauses: restItems(values) })
 					)
 			);
 		case 'selectOrGroupClause':
 			return applySetter(args, (value: Admit<T.GroupClause | T.SelectClause>) =>
 				rebuilt(node, handle, () =>
-					buildQueryBodyGroup$set(node, 'selectOrGroupClause', { selectOrGroupClause: place42(value) })
+					buildQueryBodyGroup$set(node, 'selectOrGroupClause', { selectOrGroupClause: place40(value) })
 				)
 			);
 	}
@@ -31836,7 +31821,7 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 									optional: false,
 									make: (...items: never[]) =>
 										(buildEnumMemberDeclarationList as unknown as (...items: never[]) => never)(
-											...placeEach(items, place63)
+											...placeEach(items, place58)
 										),
 									inner: TSKindId.EnumMemberDeclarationListElements
 								},
@@ -31854,7 +31839,7 @@ function withEnumDeclarationWithBody(node: object, setter: string, args: readonl
 									isNodeOfKind(v, TSKindId.EnumMemberDeclarationListElements)
 										? (v as never)
 										: (buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place63) as never[])
+												...(placeEach(v, place58) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.EnumMemberDeclarationListElements))
 				],

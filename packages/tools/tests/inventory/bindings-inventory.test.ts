@@ -124,7 +124,7 @@ describe('deriveVocabulary', () => {
 		const fn = levelSlots(d, 'declaration.function');
 		expect(fn.get('name')?.optional).toBe(false);
 		expect(fn.get('parameters')?.optional).toBe(false);
-		expect(fn.get('decorators')?.optional).toBe(true);
+		expect(fn.get('attributes')?.optional).toBe(true);
 		const method = levelSlots(d, 'declaration.member.method');
 		expect(method.get('name')?.optional).toBe(false);
 		expect(method.get('parameters')?.optional).toBe(false);
@@ -139,8 +139,8 @@ describe('deriveVocabulary', () => {
 		expect([...(constant?.literals.values() ?? [])].flatMap((texts) => [...texts])).toEqual(['const']);
 	});
 	it('lands a container pattern capture only on the kinds its element slot names directly', () => {
-		expect(levelSlots(d, 'declaration.type.class').get('decorators')?.grammars.has('python')).toBe(true);
-		expect(levelSlots(d, 'declaration.function').get('decorators')?.grammars.has('python')).toBe(true);
+		expect(levelSlots(d, 'declaration.type.class').get('attributes')?.grammars.has('python')).toBe(true);
+		expect(levelSlots(d, 'declaration.function').get('attributes')?.grammars.has('python')).toBe(true);
 		expect(levelSlots(d, 'declaration.member.method').get('attributes')?.grammars.has('typescript')).toBe(true);
 		for (const v of [
 			'declaration.member.enum_member',
@@ -159,11 +159,11 @@ describe('deriveVocabulary', () => {
 		expect(d.uncaptured).toEqual([]);
 	});
 	it('keeps rest-type markers out of the portable slots without losing the held type', () => {
-		const rest = levelSlots(d, 'type.rest');
+		const rest = levelSlots(d, 'type.element.spread');
 		expect(rest.has('type')).toBe(true);
 		for (const grammar of ['python', 'typescript']) expect(rest.get('type')?.grammars.has(grammar), grammar).toBe(true);
 		expect(rest.has('operator')).toBe(false);
-		expect(levelSlots(d, 'type.rest.map').has('operator')).toBe(false);
+		expect(levelSlots(d, 'type.element.spread.map').has('operator')).toBe(false);
 	});
 	it('keeps bounds introducers out of the portable slots without losing the bounds', () => {
 		expect([...levelSlots(d, 'clause.bounds').keys()]).toEqual([]);
@@ -213,6 +213,7 @@ describe('deriveVocabulary', () => {
 			'declaration.member.accessor.setter.signature',
 			'declaration.member.accessor.setter.signature.abstract',
 			'declaration.member.constructor',
+			'declaration.member.constructor.signature',
 			'declaration.member.field',
 			'declaration.member.method',
 			'declaration.member.method.signature',

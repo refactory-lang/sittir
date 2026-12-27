@@ -495,6 +495,7 @@ export interface LoadedNodeModel {
 	readonly slotRequired: Record<string, Record<string, boolean>>;
 	readonly slotMultiple: Record<string, Record<string, boolean>>;
 	readonly slotDefaults: Record<string, Record<string, string>>;
+	readonly slotsRefusingBare: Record<string, Record<string, readonly string[]>>;
 	readonly bareAccepts: Record<string, readonly string[]>;
 	readonly textLeavesThrough: Record<string, readonly string[]>;
 	readonly forwardsTo: Record<string, string>;
@@ -559,6 +560,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	slotRequired: {},
 	slotMultiple: {},
 	slotDefaults: {},
+	slotsRefusingBare: {},
 	bareAccepts: {},
 	textLeavesThrough: {},
 	forwardsTo: {},
@@ -698,6 +700,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const slotRequired: Record<string, Record<string, boolean>> = {};
 	const slotMultiple: Record<string, Record<string, boolean>> = {};
 	const slotDefaults: Record<string, Record<string, string>> = {};
+	const slotsRefusingBare: Record<string, Record<string, readonly string[]>> = {};
 	const bareAccepts: Record<string, readonly string[]> = {};
 	const textLeavesThrough: Record<string, readonly string[]> = {};
 	const forwardsTo: Record<string, string> = {};
@@ -755,6 +758,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 			}
 			slotRequired[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.required]));
 			slotMultiple[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.multiple]));
+			slotsRefusingBare[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.refusesBare === undefined ? [] : [[slot.propertyName, slot.refusesBare]])));
 			slotStorage[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.storageInfo === undefined ? [] : [[slot.propertyName, slot.storageInfo]])));
 		}
 		if (node.factoryShape !== undefined) factoryShapes[node.kind] = node.factoryShape;
@@ -808,6 +812,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		slotRequired,
 		slotMultiple,
 		slotDefaults,
+		slotsRefusingBare,
 		bareAccepts,
 		textLeavesThrough,
 		forwardsTo,
@@ -978,8 +983,10 @@ function materializeValue(
 		if (key.startsWith('_') && accessors[key] !== undefined) continue;
 		materialized[key] = materializeValue(raw, accessorOf, onAccessorThrow, undefined, token, detached && isStorageKey(key));
 	}
-	for (const [storageKey, resolved] of slotValuesOf(value, accessorOf, onAccessorThrow)) {
-		if (resolved !== undefined) materialized[storageKey] = slotValue(resolved);
+	const read = slotValuesOf(value, accessorOf, onAccessorThrow);
+	const empty = materialized.$text === undefined && read.every(([, resolved]) => resolved === undefined);
+	for (const [storageKey, resolved] of read) {
+		if (resolved !== undefined || empty) materialized[storageKey] = slotValue(resolved);
 	}
 	carryPlace(value, materialized);
 	const source = sourceOf(value);

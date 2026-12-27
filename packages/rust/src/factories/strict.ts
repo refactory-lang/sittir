@@ -162,9 +162,12 @@ export {
 	buildParenthesizedType,
 	buildTupleTypeElements,
 	buildSliceType,
+	buildClosureParametersElements,
+	buildLabeledBlock,
 	buildAttributedElement,
 	buildArrayExpressionListElements,
 	buildTupleExpressionElements,
+	buildAttributedParameter,
 	buildIntegerLiteralDecimal,
 	buildIntegerLiteralHex,
 	buildIntegerLiteralBinary,
@@ -224,12 +227,8 @@ export {
 	buildRangePatternUpperBounded,
 	buildRangePatternBounded,
 	buildRangePatternLowerBounded,
-	buildStructItemNamed,
-	buildStructItemTuple,
-	buildStructItemUnit,
 	buildAttributedFieldDeclaration,
 	buildAttributedEnumVariant,
-	buildAttributedParameter,
 	buildArgument,
 	buildAttributedOrderedField,
 	buildTypeArgument,
@@ -242,6 +241,9 @@ export {
 	buildTuplePatternElements,
 	buildArrayExpressionRepeat,
 	buildArrayExpressionList,
+	buildStructItemNamed,
+	buildStructItemTuple,
+	buildStructItemUnit,
 	buildAttributedTypeParameter,
 	buildFloatLiteral,
 	buildStringContent,
@@ -375,10 +377,10 @@ export const typeArgumentsElements$seated: Seat<
 	ReturnType<typeof F.buildTypeArgumentsElements>
 > = K.typeArgumentsElements$items(F.buildTypeArgumentsElements, F.buildTypeArgument);
 
-export const typeArguments$seated: Seat<
-	T.TypeArguments.BuildArgs,
-	ReturnType<typeof F.buildTypeArguments>
-> = K.typeArguments$items(F.buildTypeArguments, F.buildTypeArgument);
+export const typeArguments$seated: EmptyForm<
+	T.EmptyTypeArguments,
+	Seat<T.TypeArguments.BuildArgs, ReturnType<typeof F.buildTypeArguments>>
+> = withEmptyForm(K.typeArguments$items(F.buildTypeArguments, F.buildTypeArgument));
 
 export const argumentsElements$seated: Seat<
 	T.ArgumentsElements.BuildArgs,
@@ -409,6 +411,15 @@ export const parametersElements$seated: Seat<
 	T.ParametersElements.BuildArgs,
 	ReturnType<typeof F.buildParametersElements>
 > = K.parametersElements$items(F.buildParametersElements, F.buildAttributedParameter);
+
+export const rangeExpressionUpperBounded$seated: Seat<
+	T.RangeExpressionUpperBounded.BuildArgs,
+	ReturnType<typeof F.buildRangeExpressionUpperBounded>
+> = K.rangeExpressionUpperBounded$$default(
+	F.buildRangeExpressionUpperBounded,
+	TSKindId.RangeExpressionUpperBounded,
+	{}
+);
 
 export const matchArmExpression$seated: Seat<
 	T.MatchArmExpression.BuildArgs,

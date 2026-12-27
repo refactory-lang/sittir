@@ -84,13 +84,6 @@ async function expectStorageHosts(grammar: 'python' | 'rust' | 'typescript', dis
 }
 
 describe('the reparsed node is found by grammar id', () => {
-	it('python: derives separate hosts for physical lambda kinds sharing one display alias', async () => {
-		await expectStorageHosts('python', 'lambda_expression', [
-			['_ = lambda: x', 'lambda'],
-			['[x for x in lambda: x]', 'lambda_within_for_in_clause']
-		]);
-	}, 120_000);
-
 	it('rust: a value path and a type path sharing the qualified identifier display each reparse where they parse', async () => {
 		await expectStorageHosts('rust', 'qualified_identifier', [
 			['fn f() { a::b(); }', 'scoped_identifier'],

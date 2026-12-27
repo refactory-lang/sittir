@@ -151,24 +151,6 @@ export declare namespace Element.Template.Substitution {
 	}
 }
 
-export declare namespace Element.Tuple.Member {
-	type Child = V.Element.Tuple.Member<TypeScriptMap>;
-	type Parent = V.Element.Tuple<TypeScriptMap, 'element.tuple.member'>;
-	interface Restated {
-		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
-	}
-}
-
-export declare namespace Element.Tuple.Member.Optional {
-	type Child = V.Element.Tuple.Member.Optional<TypeScriptMap>;
-	type Parent = V.Element.Tuple.Member<TypeScriptMap, 'element.tuple.member.optional'>;
-	interface Restated {
-		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly type: Fit<Child['type'], Parent['type']>;
-	}
-}
-
 export declare namespace Expression.Assignment.Compound {
 	type Child = V.Expression.Assignment.Compound<TypeScriptMap>;
 	type Parent = V.Expression.Assignment<TypeScriptMap, 'expression.assignment.compound'>;
@@ -564,6 +546,14 @@ export declare namespace Statement.Loop.While {
 	interface Restated {
 		readonly label: Fit<Child['label'], Parent['label']>;
 		readonly statements: Fit<Child['statements'], Parent['statements']>;
+	}
+}
+
+export declare namespace Type.Element.Tuple.Member.Optional {
+	type Child = V.Type.Element.Tuple.Member.Optional<TypeScriptMap>;
+	type Parent = V.Type.Element.Tuple.Member<TypeScriptMap, 'type.element.tuple.member.optional'>;
+	interface Restated {
+		readonly name: Fit<Child['name'], Parent['name']>;
 	}
 }
 

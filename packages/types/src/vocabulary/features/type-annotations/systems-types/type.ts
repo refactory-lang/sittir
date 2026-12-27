@@ -30,6 +30,12 @@ export namespace Type {
 				readonly typeArguments: Slot<G, K, 'typeArguments', V.Element.TypeArgument<G>>[];
 			}
 		}
+		export interface Member<G extends GrammarMap, K extends Under<'type.expression.member'> = 'type.expression.member'> extends SubKindOf<V.Type.Expression<G, K>> {
+			// claimed by r
+			readonly $path: K;
+			readonly trait?: Slot<G, K, 'trait', V.Identifier.Any<G> | V.Type.Any<G>>;
+			readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
+		}
 		export interface Reference<G extends GrammarMap, K extends Under<'type.expression.reference'> = 'type.expression.reference'> extends SubKindOf<V.Type.Expression<G, K>> {
 			// claimed by r
 			readonly $path: K;
@@ -43,11 +49,5 @@ export namespace Type {
 		}
 		// claimed by r
 		export type Unit<G extends GrammarMap> = Text<G, 'type.expression.unit'>;
-	}
-	export interface Qualified<G extends GrammarMap, K extends Under<'type.qualified'> = 'type.qualified'> extends SubKindOf<V.Type<G, K>> {
-		// claimed by r
-		readonly $path: K;
-		readonly trait?: Slot<G, K, 'trait', V.Identifier.Any<G> | V.Type.Any<G>>;
-		readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 }

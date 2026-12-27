@@ -2,11 +2,28 @@
  * tree-sitter-rust 0.24.2 src/scanner.c, MIT licence,
  * Copyright (c) 2017 Maxim Sokolov.
  *
- * One change:
+ * Each change states its cause:
  *
  * 1. misreads-valid-syntax, `br"  lead"` (a raw_string_literal): upstream skips
  *    whitespace before it scans a raw string's content, so the content reads as
  *    `lead`, which is another value. The content is scanned before the skip.
+ *
+ * 2. rejects-valid-syntax, a block comment such as the one in
+ *    `fn f() { /\*是个*\/ }`: upstream cuts each character to its low byte, so
+ *    `是` (U+662F) counts as `/` and `个` (U+4E2A) as `*`. The whole character
+ *    is compared.
+ *
+ * 3. misreads-valid-syntax, `1._x()` (a call_expression): upstream ends an
+ *    integer before `.` only where a letter follows, so a method whose name
+ *    starts with `_` reads as a suffix of the float `1.`. Every character that
+ *    can start a name counts.
+ *
+ * 4. misreads-valid-syntax, `a[0..*n]` (a range_expression): upstream ends the
+ *    range at `..` when the next token is also an operator, so this reads as
+ *    `(0..) * n`. rustc takes what follows `..` as the end whenever it can begin
+ *    an expression, except `{` where a struct literal is not allowed. A token of
+ *    no width after the dots says that such an operand follows. `{` gets none:
+ *    the grammar's precedence decides it, by where the range stands.
  */
 #include "tree_sitter/alloc.h"
 #include "tree_sitter/parser.h"
@@ -24,7 +41,18 @@ enum TokenType {
     BLOCK_INNER_DOC_MARKER,
     BLOCK_COMMENT_CONTENT,
     LINE_DOC_CONTENT,
-    ERROR_SENTINEL
+    ERROR_SENTINEL,
+    // sittir's layout kinds, never scanned, stand between upstream's externals
+    // and the grammar's own.
+    LAYOUT_TIGHT,
+    LAYOUT_SPACE,
+    LAYOUT_TAB,
+    LAYOUT_NEWLINE,
+    LAYOUT_BLANKLINE,
+    LAYOUT_DOUBLE_BLANKLINE,
+    LAYOUT_INDENT,
+    LAYOUT_DEDENT,
+    RANGE_BEFORE_OPERAND
 };
 
 typedef struct {
@@ -143,8 +171,8 @@ static inline bool process_float_literal(TSLexer *lexer) {
     if (lexer->lookahead == '.') {
         has_fraction = true;
         advance(lexer);
-        if (iswalpha(lexer->lookahead)) {
-            // The dot is followed by a letter: 1.max(2) => not a float but an integer
+        if (iswalpha(lexer->lookahead) || lexer->lookahead == '_' || lexer->lookahead > 127) {
+            // The dot is followed by a name: 1.max(2) => not a float but an integer
             return false;
         }
 
@@ -222,14 +250,14 @@ typedef struct {
     unsigned nestingDepth;
 } BlockCommentProcessing;
 
-static inline void process_left_forward_slash(BlockCommentProcessing *processing, char current) {
+static inline void process_left_forward_slash(BlockCommentProcessing *processing, int32_t current) {
     if (current == '*') {
         processing->nestingDepth += 1;
     }
     processing->state = Continuing;
 };
 
-static inline void process_left_asterisk(BlockCommentProcessing *processing, char current, TSLexer *lexer) {
+static inline void process_left_asterisk(BlockCommentProcessing *processing, int32_t current, TSLexer *lexer) {
     if (current == '*') {
         lexer->mark_end(lexer);
         processing->state = LeftAsterisk;
@@ -243,7 +271,7 @@ static inline void process_left_asterisk(BlockCommentProcessing *processing, cha
     processing->state = Continuing;
 }
 
-static inline void process_continuing(BlockCommentProcessing *processing, char current) {
+static inline void process_continuing(BlockCommentProcessing *processing, int32_t current) {
     switch (current) {
         case '/':
             processing->state = LeftForwardSlash;
@@ -255,7 +283,7 @@ static inline void process_continuing(BlockCommentProcessing *processing, char c
 }
 
 static inline bool process_block_comment(TSLexer *lexer, const bool *valid_symbols) {
-    char first = (char)lexer->lookahead;
+    int32_t first = lexer->lookahead;
     // The first character is stored so we can safely advance inside
     // these if blocks. However, because we only store one, we can only
     // safely advance 1 time. Since there's a chance that an advance could
@@ -315,7 +343,7 @@ static inline bool process_block_comment(TSLexer *lexer, const bool *valid_symbo
             // as we force an advance in the above code when we are checking if we
             // need to handle a block comment inner or outer doc comment signifier
             // node
-            first = (char)lexer->lookahead;
+            first = lexer->lookahead;
             switch (processing.state) {
                 case LeftForwardSlash:
                     process_left_forward_slash(&processing, first);
@@ -340,6 +368,74 @@ static inline bool process_block_comment(TSLexer *lexer, const bool *valid_symbo
     }
 
     return false;
+}
+
+// Steps over the comment at `/`; false when it is no comment, or never closes.
+static inline bool step_over_comment(TSLexer *lexer) {
+    advance(lexer);
+    if (lexer->lookahead == '/') {
+        while (lexer->lookahead != '\n' && !lexer->eof(lexer)) {
+            advance(lexer);
+        }
+        return true;
+    }
+    if (lexer->lookahead != '*') {
+        return false;
+    }
+    advance(lexer);
+    unsigned depth = 1;
+    while (depth > 0 && !lexer->eof(lexer)) {
+        int32_t current = lexer->lookahead;
+        advance(lexer);
+        if (current == '*' && lexer->lookahead == '/') {
+            advance(lexer);
+            depth--;
+        } else if (current == '/' && lexer->lookahead == '*') {
+            advance(lexer);
+            depth++;
+        }
+    }
+    return depth == 0;
+}
+
+// After a range's dots: whether what follows can both begin an expression and
+// continue one, so that it is the range's end. Only looks ahead; the token has
+// no width.
+static inline bool scan_range_before_operand(TSLexer *lexer) {
+    while (lexer->lookahead == '/') {
+        if (!step_over_comment(lexer)) {
+            return false;
+        }
+        while (iswspace(lexer->lookahead)) {
+            advance(lexer);
+        }
+    }
+    switch (lexer->lookahead) {
+        case '*':
+        case '-':
+        case '&':
+        case '|':
+        case '<':
+            advance(lexer);
+            if (lexer->lookahead == '=') {
+                return false;
+            }
+            break;
+        case '.':
+            advance(lexer);
+            if (lexer->lookahead != '.') {
+                return false;
+            }
+            break;
+        case '(':
+        case '[':
+        case '\'':
+            break;
+        default:
+            return false;
+    }
+    lexer->result_symbol = RANGE_BEFORE_OPERAND;
+    return true;
 }
 
 bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
@@ -392,8 +488,22 @@ bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const
         return scan_raw_string_content(scanner, lexer);
     }
 
+    if (valid_symbols[RANGE_BEFORE_OPERAND]) {
+        lexer->mark_end(lexer);
+    }
+
     while (iswspace(lexer->lookahead)) {
         skip(lexer);
+    }
+
+    if (valid_symbols[RANGE_BEFORE_OPERAND]) {
+        bool past_comment = lexer->lookahead == '/';
+        if (scan_range_before_operand(lexer)) {
+            return true;
+        }
+        if (past_comment) {
+            return false;
+        }
     }
 
     if (valid_symbols[RAW_STRING_LITERAL_START] &&

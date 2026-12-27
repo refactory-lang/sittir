@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '9e1a04a38eb4b8912830e94675f78c05f7f098cb9b916b2963817767e71a554c';
+export const hash = '52ad38c958e23e8b3743acf3b8639ce1cdaee764e55f1d677265dd779412ba29';
 
 export const renames = {
 	source_file: 'file',
@@ -95,6 +95,7 @@ export const renames = {
 	never_type: 'never_primitive_type',
 	function_type_trait: 'function_type_expression',
 	bounded_type: 'bare_dynamic_type',
+	bracketed_type: 'member_type_expression',
 	char_literal: 'character_literal',
 	escape_sequence: 'escape_string_literal',
 	string_content: 'text_string_literal',
@@ -117,7 +118,9 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
+			_function_type_parameter: { '0': field('attributes') },
 			attributed_element: { '0': field('attributes') },
+			attributed_parameter: { '0': field('attributes') },
 			const_parameter: { '4/0/1': field('default') },
 			delim_token_tree_brace: { '1': field('tokens') },
 			delim_token_tree_bracket: { '1': field('tokens') },
@@ -125,8 +128,8 @@ export default grammar(
 			extern_crate_declaration: { '3': field('module'), '4/0/1': field('name') },
 			field_expression: { '0': field('object'), '2': field('property') },
 			field_initializer: { '0': field('attributes'), '1': field('name') },
-			field_pattern_named: { '0/0': field('by_reference'), '2/0': field('member') },
-			field_pattern_shorthand: { '0/0': field('by_reference'), '2': field('member') },
+			field_pattern_named: { '0': field('attributes'), '1/0': field('by_reference'), '3/0': field('member') },
+			field_pattern_shorthand: { '0': field('attributes'), '1/0': field('by_reference'), '3': field('member') },
 			for_expression: { '2': field('target'), '4': field('iterable') },
 			foreign_mod_item: { '1': field('extern') },
 			generic_pattern: { '0': field('type') },
@@ -163,7 +166,7 @@ export default grammar(
 			scoped_type_identifier: { '0': field('qualifier') },
 			scoped_type_identifier_in_expression_position: { '0': field('qualifier') },
 			slice_pattern: { '1/0': field('elements') },
-			static_item: { '1': field('static'), '2/0': field('by_reference') },
+			static_item: { '2': field('static'), '3/0': field('by_reference') },
 			struct_expression: { '0': field('type') },
 			token_repetition_pattern: { '2': field('tokens') },
 			token_tree_pattern_brace: { '1': field('tokens') },
@@ -201,10 +204,12 @@ export default grammar(
 				'.': lead(
 					'attributed_parameter',
 					'receiver',
-					match('attributed_parameter', [
-						match('self_parameter'),
-						match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
-					])
+					match('attributed_parameter', {
+						content: [
+							match('self_parameter'),
+							match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
+						]
+					})
 				)
 			},
 			trait_item: {

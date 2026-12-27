@@ -339,6 +339,10 @@ export const buildTupleTypeElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildTupleTypeElements ?? O.buildTupleTypeElements
 );
 export const buildSliceType = /* @__PURE__ */ dispatched(() => records()?.buildSliceType ?? O.buildSliceType);
+export const buildClosureParametersElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildClosureParametersElements ?? O.buildClosureParametersElements
+);
+export const buildLabeledBlock = /* @__PURE__ */ dispatched(() => records()?.buildLabeledBlock ?? O.buildLabeledBlock);
 export const buildAttributedElement = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedElement ?? O.buildAttributedElement
 );
@@ -347,6 +351,9 @@ export const buildArrayExpressionListElements = /* @__PURE__ */ dispatched(
 );
 export const buildTupleExpressionElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildTupleExpressionElements ?? O.buildTupleExpressionElements
+);
+export const buildAttributedParameter = /* @__PURE__ */ dispatched(
+	() => records()?.buildAttributedParameter ?? O.buildAttributedParameter
 );
 export const buildIntegerLiteralDecimal = /* @__PURE__ */ dispatched(
 	() => records()?.buildIntegerLiteralDecimal ?? O.buildIntegerLiteralDecimal
@@ -525,23 +532,11 @@ export const buildRangePatternBounded = /* @__PURE__ */ dispatched(
 export const buildRangePatternLowerBounded = /* @__PURE__ */ dispatched(
 	() => records()?.buildRangePatternLowerBounded ?? O.buildRangePatternLowerBounded
 );
-export const buildStructItemNamed = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemNamed ?? O.buildStructItemNamed
-);
-export const buildStructItemTuple = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemTuple ?? O.buildStructItemTuple
-);
-export const buildStructItemUnit = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemUnit ?? O.buildStructItemUnit
-);
 export const buildAttributedFieldDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedFieldDeclaration ?? O.buildAttributedFieldDeclaration
 );
 export const buildAttributedEnumVariant = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedEnumVariant ?? O.buildAttributedEnumVariant
-);
-export const buildAttributedParameter = /* @__PURE__ */ dispatched(
-	() => records()?.buildAttributedParameter ?? O.buildAttributedParameter
 );
 export const buildArgument = /* @__PURE__ */ dispatched(() => records()?.buildArgument ?? O.buildArgument);
 export const buildAttributedOrderedField = /* @__PURE__ */ dispatched(
@@ -572,6 +567,15 @@ export const buildArrayExpressionRepeat = /* @__PURE__ */ dispatched(
 );
 export const buildArrayExpressionList = /* @__PURE__ */ dispatched(
 	() => records()?.buildArrayExpressionList ?? O.buildArrayExpressionList
+);
+export const buildStructItemNamed = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemNamed ?? O.buildStructItemNamed
+);
+export const buildStructItemTuple = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemTuple ?? O.buildStructItemTuple
+);
+export const buildStructItemUnit = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemUnit ?? O.buildStructItemUnit
 );
 export const buildAttributedTypeParameter = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedTypeParameter ?? O.buildAttributedTypeParameter
@@ -808,9 +812,12 @@ export const _factoryMap = {
 	parenthesized_type: buildParenthesizedType,
 	tuple_type_elements: buildTupleTypeElements,
 	slice_type: buildSliceType,
+	closure_parameters_elements: buildClosureParametersElements,
+	labeled_block: buildLabeledBlock,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
+	attributed_parameter: buildAttributedParameter,
 	integer_literal_decimal: buildIntegerLiteralDecimal,
 	integer_literal_hex: buildIntegerLiteralHex,
 	integer_literal_binary: buildIntegerLiteralBinary,
@@ -870,12 +877,8 @@ export const _factoryMap = {
 	range_pattern_upper_bounded: buildRangePatternUpperBounded,
 	range_pattern_bounded: buildRangePatternBounded,
 	range_pattern_lower_bounded: buildRangePatternLowerBounded,
-	struct_item_named: buildStructItemNamed,
-	struct_item_tuple: buildStructItemTuple,
-	struct_item_unit: buildStructItemUnit,
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
-	attributed_parameter: buildAttributedParameter,
 	argument: buildArgument,
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
@@ -888,6 +891,9 @@ export const _factoryMap = {
 	tuple_pattern_elements: buildTuplePatternElements,
 	array_expression_repeat: buildArrayExpressionRepeat,
 	array_expression_list: buildArrayExpressionList,
+	struct_item_named: buildStructItemNamed,
+	struct_item_tuple: buildStructItemTuple,
+	struct_item_unit: buildStructItemUnit,
 	attributed_type_parameter: buildAttributedTypeParameter,
 	float_literal: buildFloatLiteral,
 	string_content: buildStringContent,

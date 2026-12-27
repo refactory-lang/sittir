@@ -20,14 +20,14 @@ const readsAt = (value: unknown, path: string, found: Read[] = []): Read[] => {
 };
 
 const rows: ReadonlyArray<readonly [row: string, source: string, path: string, read: Record<string, unknown>, gone: readonly string[]]> = [
-	['N1', 'type A = <T as Iterator>::Item;\n', 'type.qualified', { type: 'T', trait: 'Iterator' }, ['alias']],
+	['N1', 'type A = <T as Iterator>::Item;\n', 'type.expression.member', { type: 'T', trait: 'Iterator' }, ['alias']],
 	['N10', "type F = for<'a> fn(&'a u8);\n", 'type.expression.function', { typeParameters: [{ $path: 'declaration.type_parameter.lifetime', name: { $path: 'identifier.lifetime', name: 'a' } }] }, ['forLifetimes']],
 	['N14', 'use a::{b, c};\n', 'clause.import.list', { items: ['b', 'c'] }, ['useClauses']],
 	['N15', 'union U {\n    a: u8,\n}\n', 'declaration.type.union', { fields: [{ $path: 'declaration.member.field', name: 'a', type: 'u8' }] }, ['body']],
 	['U2', 'type A = Vec<u8>;\n', 'type.expression.instantiation', { type: 'Vec' }, ['name']],
 	['U3', 'type A = (u8, i32);\n', 'type.expression.collection.tuple', { elements: ['u8', 'i32'] }, ['types']],
-	['C11', 'fn g() {\n    <T>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T' } }, []],
-	['C11', 'fn g() {\n    <T as Tr>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.qualified', type: 'T', trait: 'Tr' } }, []],
+	['C11', 'fn g() {\n    <T>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.expression.member', type: 'T' } }, []],
+	['C11', 'fn g() {\n    <T as Tr>::f();\n}\n', 'identifier.qualified', { qualifier: { $path: 'type.expression.member', type: 'T', trait: 'Tr' } }, []],
 	['C17', 'impl !Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send', $modifiers: ['negative'] }, ['trait', 'traitClause', '$flags']],
 	['C17', 'impl Send for X {}\n', 'declaration.extension', { type: 'X', implements: 'Send' }, ['trait', '$modifiers']],
 	['M1', 'macro_rules! m {\n    ($x:expr) => {$x + 1};\n}\n', 'macro.clause.case.match', { matcher: { $path: 'macro.token_tree.paren' }, transcriber: { $path: 'macro.token_tree.brace' } }, ['left', 'right']],
