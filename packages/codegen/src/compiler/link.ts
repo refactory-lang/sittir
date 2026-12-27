@@ -335,6 +335,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		wordMatcher: wordMatcherRegex,
 		reserved: raw.reserved,
 		fixedNameLiterals: raw.fixedNameLiterals,
+		reparseHosts: raw.reparseHosts,
 		fileTypes: raw.fileTypes,
 		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, clones: raw.clones, collapsedFrom: raw.collapsedFrom },
 		references,

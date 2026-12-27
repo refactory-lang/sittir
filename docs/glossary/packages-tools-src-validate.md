@@ -1138,13 +1138,17 @@ A node's named slots are read through `storedSlotValues`: a record view's, or it
 
 A read leaf that carries `$text`, whose shown kind has a token interior and whose stored slots do not yet hold it, is projected through `projectInterior`, the one projection the wrap and the coercer share, and read under the shown kind. A leaf already wrapped as its own kind has its slots and takes the unchanged path.
 
-### `packages/tools/src/validate/common.ts::loadScopedFactoryMap`
+### `packages/tools/src/validate/common.ts::loadBuilders`
 
-The grammar's raw factory map with every builder run through the validators' native engine (`scopeBuilders`), so a composite that checks its content parses it back the way a user's build would. The engine is constructed with `verifyStructure: 'runtime'`, so every node a validator builds is checked against its kind's structure row. `loadIrSurface` scopes the ir entries the same way.
+A grammar's strict builders by kind, read from its `factories/raw.ts` by the names the node model gives (`rawFactoryName`). A name the module doesn't export is an error that says which kind it belongs to, so a builder the generator lost fails the run instead of leaving its kind unchecked.
+
+### `packages/tools/src/validate/common.ts::loadScopedBuilders`
+
+The grammar's strict builders (`loadBuilders`), each run through the validators' native engine (`scopeBuilders`), so a composite that checks its content parses it back the way a user's build would. The engine is constructed with `verifyStructure: 'runtime'`, so every node a validator builds is checked against its kind's structure row. `loadIrSurface` scopes the ir entries the same way.
 
 ### `packages/tools/src/validate/common.ts::loadReparseHosts`
 
-Loads the grammar's generated `reparse-hosts.ts` once; `wrapForReparse` reads it.
+Reads the grammar's reparse hosts from its node model once; `wrapForReparse` reads it.
 
 ### `packages/tools/src/validate/factory-storage.ts::loadFactoryModuleForGrammar`
 

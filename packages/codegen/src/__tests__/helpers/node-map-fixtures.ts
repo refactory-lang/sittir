@@ -44,6 +44,7 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		root: null,
 		displayUnions: new Map(),
 		fixedNameLiterals: {},
+		reparseHosts: null,
 		fileTypes: [],
 		nodes,
 		nodeByRuleId: new Map(),

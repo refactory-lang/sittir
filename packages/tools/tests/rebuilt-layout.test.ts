@@ -4,7 +4,6 @@ import { spanOf } from '../../common/src/utils.ts';
 import csharp from '../../csharp/src/index.ts';
 import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';
-import { requireGrammarModule } from '../src/grammar-internals.ts';
 import {
 	buildFactoryNodeFromReference,
 	buildReadHandle,
@@ -12,7 +11,7 @@ import {
 	loadKindNameFromId,
 	loadNativeRender,
 	loadNodeModel,
-	loadScopedFactoryMap,
+	loadScopedBuilders,
 	loadSlotAccessorOf,
 	loadStorageKindNameFromId,
 	materializeBuildInput,
@@ -21,9 +20,8 @@ import {
 } from '../src/validate/common.ts';
 
 async function rebuiltThroughBuilders(grammar: string, source: string): Promise<string> {
-	const factoryModule = await requireGrammarModule(grammar, 'factories/raw.ts');
 	const model = await loadNodeModel(grammar);
-	const factoryMap = await loadScopedFactoryMap(grammar, factoryModule._factoryMap as never);
+	const factoryMap = await loadScopedBuilders(grammar);
 	const storageName = await loadStorageKindNameFromId(grammar);
 	const displayName = await loadKindNameFromId(grammar);
 	const accessorOf = await loadSlotAccessorOf(grammar);

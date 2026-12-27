@@ -71,7 +71,6 @@ export interface GeneratedFiles {
 	builderNamespaceFiles: Readonly<Record<string, string>>;
 	wrap: string;
 	utils: string;
-	reparseHosts?: string;
 	from: string;
 	consts: string;
 	options: string;
@@ -211,11 +210,10 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const refusedWords = nameRefusedWords(emitted.from.words, portable === undefined ? [] : refusedWordsOf(portable.emit.table).flatMap((list) => list ?? []));
 		const moduleText = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]): Promise<string> =>
 			(await emitGenerated(cfg.grammar, { module, input })).text;
-		const [descriptor, index, config, reparseHosts, tests] = await Promise.all([
+		const [descriptor, index, config, tests] = await Promise.all([
 			moduleText('src/descriptor.ts', 'descriptor.ts', descriptorEmitInput({ grammar: cfg.grammar, nodeMap, portable: portable !== undefined })),
 			moduleText('src/index.ts', 'index.ts', indexEmitInput()),
 			moduleText('vitest.config.ts', join('..', 'vitest.config.ts'), configEmitInput({ grammar: cfg.grammar, stable: isStableGrammar(cfg.grammar) })),
-			emitted.reparseHosts === undefined ? undefined : moduleText('src/reparse-hosts.ts', 'reparse-hosts.ts', emitted.reparseHosts),
 			moduleText('tests/nodes.test.ts', join('..', 'tests', 'nodes.test.ts'), emitted.tests)
 		]);
 		const emitDiagnostics = (portableModule?.diagnostics ?? []).map(
@@ -332,7 +330,6 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			builderNamespaceFiles: Object.fromEntries(overlayModules),
 			wrap: emitted.wrap,
 			utils,
-			reparseHosts,
 			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { ...emitted.from, words: refusedWords.named }),
 			consts,
 			options,

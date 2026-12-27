@@ -5,8 +5,7 @@ import type { NodeRsEmitInput, RenderHashEmitInput } from '../inputs/render-modu
 const parts = (type: string): RustRenderModuleParts => ({
 	nodeInput: { items: [{ kind: 'edged', type, kindId: 1 }] },
 	helperSlotReads: [],
-	optionsInput: {} as RustRenderModuleParts['optionsInput'],
-	recordsInput: {} as RustRenderModuleParts['recordsInput']
+	optionsInput: {} as RustRenderModuleParts['optionsInput']
 });
 
 async function complete(grammar: 'rust' | 'python', type = 'ANode') {
@@ -21,11 +20,10 @@ async function complete(grammar: 'rust' | 'python', type = 'ANode') {
 describe('completeRenderModule', () => {
 	it('writes each file to its per-grammar path', async () => {
 		const { emit } = await complete('rust');
-		expect([emit.optionsRs.path, emit.hashRs.path, emit.hashTs.path, emit.recordsTs.path]).toEqual([
+		expect([emit.optionsRs.path, emit.hashRs.path, emit.hashTs.path]).toEqual([
 			'rust/crates/sittir-rust/src/render/options.rs',
 			'rust/crates/sittir-rust/src/render/hash.rs',
-			'packages/rust/src/hash.ts',
-			'packages/rust/src/records.ts'
+			'packages/rust/src/hash.ts'
 		]);
 	});
 

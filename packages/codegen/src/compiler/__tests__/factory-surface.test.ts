@@ -4,7 +4,6 @@ import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import { REPARSE_HOSTS } from '../../../../rust/src/reparse-hosts.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import type { NodeMap } from '../types.ts';
 import { AssembledList, type AssembledNode, storageNodeOf } from '../model/node-map.ts';
@@ -170,7 +169,6 @@ describe('terminated separated lists', () => {
 				grammar: 'rust',
 				nodeMap,
 				generatedIdTables: rustIdTables,
-				reparseHosts: REPARSE_HOSTS,
 				triviaKinds: ['block_comment', 'line_comment']
 			})
 		).not.toContain('requires a trailing delimiter');

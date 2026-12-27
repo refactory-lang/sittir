@@ -322,7 +322,6 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	for (const [path, text] of Object.entries(result.builderNamespaceFiles)) await writeFile(join(outDir, path), text);
 	await writeFile(join(outDir, 'wrap.ts'), result.wrap);
 	await writeFile(join(outDir, 'utils.ts'), result.utils);
-	if (result.reparseHosts !== undefined) await writeFile(join(outDir, 'reparse-hosts.ts'), result.reparseHosts);
 	await writeFile(join(outDir, 'consts.ts'), result.consts);
 	await writeFile(join(outDir, 'options.ts'), result.options);
 	await writeFile(join(outDir, 'is.ts'), result.is);
@@ -445,7 +444,6 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		await writeFile(emit.optionsRs.path, emit.optionsRs.contents);
 		const modRsPath = `${renderModuleSrcDir(grammar)}/mod.rs`;
 		if (result.renderMod) await writeFile(modRsPath, result.renderMod);
-		await writeFile(emit.recordsTs.path, emit.recordsTs.contents);
 		if (result.kindIds) {
 			const kindIdsPath = `${renderModuleSrcDir(grammar)}/kind_ids.rs`;
 			await writeFile(kindIdsPath, result.kindIds);
@@ -462,7 +460,6 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		console.log(`    ${emit.nodeRs.path}`);
 		console.log(`    ${emit.optionsRs.path}`);
 		console.log(`    ${modRsPath}`);
-		console.log(`    ${emit.recordsTs.path}`);
 
 		if (buildNative !== false) runNativeBuild({ grammar, nativeDebug, workspaceCheck });
 	}

@@ -6,7 +6,6 @@ import type {
 	PrepareFunctionInput,
 	PrepareImplInput,
 	RecordsCodecItem,
-	RecordsEmitInput,
 	RenderArmInput,
 	RenderEntriesInput,
 	RenderFunctionInput,
@@ -103,7 +102,7 @@ import { boxPayloads, boxedPayloadsOf, choicePayloadsOf, nodeSizesOf, PAYLOAD_CE
 import { orderedKindIds, rustArg } from './rust-arguments.ts';
 import { coreModuleType, coreType, rustType } from './rust-types.ts';
 import { getNodeProjection } from './node-projection-cache.ts';
-import { RECORD_HEADER_WORDS, recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
+import { recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { acceptedNodeKinds } from './node-common.ts';
 import { classifyPrimitiveField, fieldTypeComponents, kindEnumAltIdPairs, listDelimitersOf } from './shared.ts';
 import { slotLiteralValues, isSlotBearingCompound, isTextLeaf } from '../compiler/model/shared.ts';
@@ -166,14 +165,12 @@ import { countLeastOf } from '../compiler/model/field-storage.ts';
 
 export interface RustRenderModuleParts {
 	nodeInput: NodeRsEmitInput;
-	recordsInput: RecordsEmitInput;
 	helperSlotReads: readonly HelperSlotRead[];
 	optionsInput: RenderOptionsEmitInput;
 }
 
-export interface RustRenderModuleEmit extends Omit<RustRenderModuleParts, 'nodeInput' | 'optionsInput' | 'recordsInput'> {
+export interface RustRenderModuleEmit extends Omit<RustRenderModuleParts, 'nodeInput' | 'optionsInput'> {
 	nodeRs: { path: string; contents: string };
-	recordsTs: { path: string; contents: string };
 	hashRs: { path: string; contents: string };
 	hashTs: { path: string; contents: string };
 	optionsRs: { path: string; contents: string };
@@ -185,7 +182,7 @@ export interface RenderModuleBundle {
 
 export type ModuleWriter = <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]) => Promise<string>;
 
-export async function completeRenderModule(lang: GrammarName, { nodeInput, optionsInput, recordsInput, ...parts }: RustRenderModuleParts, write: ModuleWriter): Promise<RustRenderModuleEmit> {
+export async function completeRenderModule(lang: GrammarName, { nodeInput, optionsInput, ...parts }: RustRenderModuleParts, write: ModuleWriter): Promise<RustRenderModuleEmit> {
 	const renderDir = renderModuleSrcDir(lang);
 	const file = async <M extends EmitModule>(module: M, path: string, input: EmitInputs[M]) => ({ path, contents: await write(module, path, input) });
 	const nodeRs = await file('src/render/node.rs', `${renderDir}/node.rs`, nodeInput);
@@ -203,8 +200,7 @@ export async function completeRenderModule(lang: GrammarName, { nodeInput, optio
 		nodeRs,
 		optionsRs,
 		hashRs: await file('src/render/hash.rs', `${renderDir}/hash.rs`, hashInput),
-		hashTs: await file('src/hash.ts', `packages/${lang}/src/hash.ts`, hashInput),
-		recordsTs: await file('src/records.ts', `packages/${lang}/src/records.ts`, recordsInput)
+		hashTs: await file('src/hash.ts', `packages/${lang}/src/hash.ts`, hashInput)
 	};
 }
 
@@ -936,12 +932,6 @@ export function emitRenderModule(
 	return {
 		optionsInput: renderOptionsInput(plan, addresses, optionsKindEntries, support.boundaries.rows, support.tokenSeams),
 		nodeInput: { items: [{ kind: 'head', grammar: lang }, ...support.items] },
-		recordsInput: {
-			grammar: lang,
-			renderDir: renderModuleSrcDir(lang),
-			headerWords: RECORD_HEADER_WORDS,
-			records: [...support.records].map(([name, { words, places }]) => ({ name, words, places }))
-		},
 		helperSlotReads: structs.flatMap(helperSlotReadsOf)
 	};
 }
@@ -1133,7 +1123,6 @@ interface ReadPrint {
 	readonly armSeams: Map<string, readonly ArmSeams[]>;
 	readonly variants: Map<string, readonly string[]>;
 	readonly nodes: Set<string>;
-	readonly records: Map<string, RecordLayout>;
 }
 
 function readPrintOf(
@@ -1161,8 +1150,7 @@ function readPrintOf(
 		nodes: new Set(),
 		blankChoices: new Set(),
 		armSeams: new Map(),
-		variants: new Map(),
-		records: new Map()
+		variants: new Map()
 	};
 }
 
@@ -1229,7 +1217,6 @@ function renderNodeSupport(
 	joins: JoinFacts
 ): {
 	readonly items: readonly NodeRsItem[];
-	readonly records: ReadonlyMap<string, RecordLayout>;
 	readonly boundaries: BoundaryTable;
 	readonly tokenSeams: ReadonlyMap<number, LayoutKindsRef>;
 } {
@@ -1314,7 +1301,6 @@ function renderNodeSupport(
 			{ kind: 'grammarNodes', trivia: TRIVIA_NODE, nodes: [...read.nodes] },
 			...sizes
 		],
-		records: read.records,
 		boundaries: boundaryTableFor(structs, nodeMap, plan, generatedIdTables, read),
 		tokenSeams: tokenSeamsOf(fixed)
 	};
@@ -2910,7 +2896,6 @@ function renderNodeDataStruct(
 	const printedSlots = isCompoundOf(node) ? structSlotsOf(node, slotModel, nodeMap) : [];
 	admit(read, structName, admittedIdsOf(node, ownId, { nodeMap }));
 	const layout = nodeRecordLayout(node, nodeMap) ?? recordLayoutOf([]);
-	read.records.set(structName, layout);
 	const placeOf = new Map(layout.places.map((place) => [place.field, place]));
 	const seated = isCompoundOf(node) ? seatedSlots(plan, node, nodeMap) : [];
 	const defaulted = isCompoundOf(node) ? defaultedSlots(plan, node) : [];

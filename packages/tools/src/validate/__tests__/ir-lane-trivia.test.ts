@@ -8,12 +8,11 @@ import {
 	loadIrSurface,
 	loadNativeEngine,
 	loadNodeModel,
-	loadScopedFactoryMap,
+	loadScopedBuilders,
 	loadStorageKindNameFromId,
 	readNodeOf,
 	type ReadNodeLike
 } from '../common.ts';
-import { requireGrammarModule } from '../../grammar-internals.ts';
 import { releaseTrackedEngines } from '../../../tests/helpers/track-engines.ts';
 
 vi.mock('@sittir/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
@@ -48,7 +47,7 @@ const tokens = (text: string): string => text.replace(/\s+/g, '');
 async function lane(grammar: string) {
 	const model = await loadNodeModel(grammar);
 	const artifacts = {
-		factoryMap: await loadScopedFactoryMap(grammar, (await requireGrammarModule(grammar, 'factories/raw.ts'))._factoryMap),
+		factoryMap: await loadScopedBuilders(grammar),
 		factoryShapes: model.factoryShapes,
 		fieldAliasMap: model.fieldAliasMap,
 		factoryFields: model.factoryFields,

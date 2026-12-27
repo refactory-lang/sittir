@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { transform } from 'esbuild';
 import { describe, expect, it } from 'vitest';
@@ -37,5 +37,15 @@ describe('the strict builders, the setters and the readers walk no list', () => 
 		const flat = code.replace(/\s+/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']');
 
 		expect(Object.fromEntries(Object.entries(LISTS).map(([name, list]) => [name, flat.match(list)?.slice(0, 3) ?? []]))).toEqual({ 'kind ids': [], 'texts and kind ids': [], 'texts searched': [], 'property names': [], names: [], sets: [], slots: [], readers: [] });
+	});
+});
+
+describe('no package ships a table that only the tools read', () => {
+	it.each(allGrammars())('%s', (grammar) => {
+		const src = join(grammarPackageDir(grammar), 'src');
+		const files = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts'));
+
+		expect(files.filter((file) => ['records.ts', 'reparse-hosts.ts'].includes(file))).toEqual([]);
+		expect(files.filter((file) => /\b(?:_factoryMap|TOKEN_INTERIORS|REPARSE_HOSTS)\b/.test(readFileSync(join(src, file), 'utf8')))).toEqual([]);
 	});
 });

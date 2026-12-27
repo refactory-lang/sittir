@@ -6,7 +6,7 @@ import { emitThroughPin } from './support.ts';
 
 const hash = { grammar: 'regex', renderDir: 'rust/crates/sittir-regex/src/render', hash: 'abc123' };
 
-describe.skipIf(!isBootstrapped(bootstrapDir()))('the render module hash and record files through the pinned builders', () => {
+describe.skipIf(!isBootstrapped(bootstrapDir()))('the render module hash files through the pinned builders', () => {
 	it('writes the crate hash under its header', () => {
 		const { text, diagnostics } = emitThroughPin('src/render/hash.rs', hash);
 		expect(diagnostics).toEqual([]);
@@ -22,30 +22,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render module hash and rec
 		expect(text).toContain("\n\nexport const RENDER_MODULE_HASH = 'abc123';\n");
 	});
 
-	it('writes each place of a record layout', () => {
-		const { text, diagnostics } = emitThroughPin('src/records.ts', {
-			grammar: 'regex',
-			renderDir: hash.renderDir,
-			headerWords: 2,
-			records: [
-				{
-					name: 'ClassNode',
-					words: 5,
-					places: [
-						{ field: 'negation', word: 2, bit: 0 },
-						{ field: 'commas', word: 3, count: true },
-						{ field: 'atoms', word: 4, run: true },
-						{ field: 'end', word: 5, run: false }
-					]
-				},
-				{ name: 'EmptyNode', words: 2, places: [] }
-			]
-		});
-		expect(diagnostics).toEqual([]);
-		const squashed = text.replace(/\s+/g, '').replace(/,}/g, '}');
-		expect(squashed).toContain('exportconstRECORD_HEADER_WORDS=2;');
-		expect(squashed).toContain('ClassNode:{words:5,negation:{word:2,bit:0},commas:{word:3,count:true},atoms:{word:4,run:true},end:{word:5}},EmptyNode:{words:2}}asconst;');
-	});
 });
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('node.rs through the pinned builders', () => {
