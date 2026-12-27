@@ -7,6 +7,7 @@ export interface Kind {
 	readonly parent: string | undefined;
 	readonly refines: string | undefined;
 	readonly feature: Feature | undefined;
+	readonly gates: readonly Feature[];
 	readonly text: boolean;
 	readonly restated: readonly string[];
 }
@@ -54,6 +55,13 @@ export function closure(name: string, features: ReadonlyMap<string, Feature>): S
 const extending = (descendant: Feature | undefined, ancestor: Feature | undefined, features: ReadonlyMap<string, Feature>): boolean =>
 	descendant !== undefined && ancestor !== undefined && closure(descendant.name, features).has(ancestor.name);
 
+function gatesOf(kind: Kind, line: readonly string[], kinds: ReadonlyMap<string, Kind>, features: ReadonlyMap<string, Feature>): readonly Feature[] {
+	const adding = new Set((kind.text ? [kind.path] : line).flatMap((at) => kinds.get(at)?.feature ?? []));
+	return [...adding].filter((feature) => ![...adding].some((other) => other !== feature && extending(other, feature, features))).sort((a, b) => byCodepoint(a.name, b.name));
+}
+
+export const composes = (composed: ReadonlySet<string>, kind: Kind | undefined): boolean => kind === undefined || kind.gates.every(({ name }) => composed.has(name));
+
 export function plan(source: VocabularySource): Plan {
 	const issues: string[] = [];
 	const notes: string[] = [];
@@ -92,7 +100,7 @@ export function plan(source: VocabularySource): Plan {
 		if (d.parent !== undefined && parent === undefined) issues.push(`${d.path} extends ${d.parent}, which is not a kind`);
 		if (d.refines !== undefined && !pathOf.has(d.refines)) issues.push(`${d.path} is refined by ${d.refines}, which is not a kind`);
 		if (parent !== undefined && (parent === d.path || !under(d.path, parent))) issues.push(`${d.path} extends ${parent}, which is not a level above it`);
-		const kind: Kind = { qname: d.qname, path: d.path, parent, refines: d.refines === undefined ? undefined : pathOf.get(d.refines)?.path, feature, text: d.text === true, restated: [] };
+		const kind: Kind = { qname: d.qname, path: d.path, parent, refines: d.refines === undefined ? undefined : pathOf.get(d.refines)?.path, feature, gates: [], text: d.text === true, restated: [] };
 		kinds.set(d.path, kind);
 		byQname.set(d.qname, kind);
 		for (const slot of d.slots) declare(d.path, { gated: false, by: feature, slot });
@@ -121,7 +129,7 @@ export function plan(source: VocabularySource): Plan {
 
 	const lines = new Map([...kinds.keys()].map((path) => [path, lineageOf(path, (at) => kinds.get(at))]));
 	const owned = ownership(declarations, kinds, lines, features, issues);
-	for (const kind of kinds.values()) kinds.set(kind.path, { ...kind, restated: restatedAt(kind.path, lines, declarations) });
+	for (const kind of kinds.values()) kinds.set(kind.path, { ...kind, gates: gatesOf(kind, lines.get(kind.path) ?? [], kinds, features), restated: restatedAt(kind.path, lines, declarations) });
 	const flags = new Map([...kinds.keys()].map((path) => [path, flagsOf(path, lines, declarations, owned)] as const));
 	const flagsAt = flagsAtOf(kinds, flags);
 	issues.push(...flagSegments(kinds, flagsAt));
