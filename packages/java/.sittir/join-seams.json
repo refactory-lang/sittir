@@ -54,12 +54,16 @@
 		{"seam":"element_value_pair:members.2","next":"proven","ends":"+-"},
 		{"seam":"element_values:members.1/content/members.1","next":"proven","ends":"+-"},
 		{"seam":"enhanced_for_statement:members.4","next":"proven","ends":"+-"},
+		{"seam":"field_access:members.1","previous":"proven"},
 		{"seam":"for_statement:members.3","next":"proven","ends":"+-"},
 		{"seam":"for_statement:members.3/members.0","next":"proven","ends":"+-"},
 		{"seam":"guard:members.1","next":"proven","ends":"+-"},
 		{"seam":"lambda_expression:members.2","next":"proven","ends":"+-"},
 		{"seam":"lambda_expression:members.2/members.0","next":"proven","ends":"+-"},
+		{"seam":"method_invocation_member:members.1","previous":"proven"},
+		{"seam":"object_creation_expression_qualified:members.1","previous":"proven"},
 		{"seam":"parenthesized_expression:members.1","next":"proven","ends":"+-"},
+		{"seam":"qualified_super_constructor:members.1","previous":"proven"},
 		{"seam":"resource_declaration:members.4","next":"proven","ends":"+-"},
 		{"seam":"return_statement:members.1","next":"proven","ends":"+-"},
 		{"seam":"return_statement:members.1/members.0","next":"proven","ends":"+-"},
@@ -67,6 +71,7 @@
 		{"seam":"switch_expression_rule:members.2","next":"proven","ends":"+-"},
 		{"seam":"switch_expression_rule:members.2/members.0","next":"proven","ends":"+-"},
 		{"seam":"switch_expression_rule:members.2/members.0/members.0","next":"proven","ends":"+-"},
+		{"seam":"template_expression:members.1","previous":"proven"},
 		{"seam":"ternary_expression:members.2","next":"proven","ends":"+-"},
 		{"seam":"ternary_expression:members.4","next":"proven","ends":"+-"},
 		{"seam":"throw_statement:members.1","next":"proven","ends":"+-"},
@@ -83,10 +88,26 @@
 	],
 	"pairs": [
 		{"pair":"++","proof":"proven"},
-		{"pair":"--","proof":"proven"}
+		{"pair":"--","proof":"proven"},
+		{"pair":"0.","proof":"proven"},
+		{"pair":"1.","proof":"proven"},
+		{"pair":"2.","proof":"proven"},
+		{"pair":"3.","proof":"proven"},
+		{"pair":"4.","proof":"proven"},
+		{"pair":"5.","proof":"proven"},
+		{"pair":"6.","proof":"proven"},
+		{"pair":"7.","proof":"proven"},
+		{"pair":"8.","proof":"proven"},
+		{"pair":"9.","proof":"proven"}
+	],
+	"tokens": [
+		{"token":"decimal_integer_literal","proof":"proven"},
+		{"token":"octal_integer_literal","proof":"proven"}
 	],
 	"joinsNextKinds": [
 		"dash",
+		"decimal_integer_literal",
+		"octal_integer_literal",
 		"plus"
 	],
 	"blocked": [],

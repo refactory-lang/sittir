@@ -4,7 +4,7 @@ import type { ExternalRole } from '../../../types/ir.ts';
 import type { Rule } from '@sittir/model/rule';
 import type { SeamRole } from '@sittir/model/spacing';
 import { matchesWordShape, ruleToRegexSource, wordCharClass } from '../../../util/word-matcher.ts';
-import { acceptsSomeStartingWith, dfaAccepts, longestAcceptedPrefix, patternDfa, shortestPrintableAccepted } from '../pattern-automaton.ts';
+import { acceptsSomeStartingWith, dfaAccepts, longestAcceptedPrefix, patternDfa, shortestEndings, shortestPrintableAccepted } from '../pattern-automaton.ts';
 import type { CharSet, PatternDfa } from '@sittir/model/pattern-automaton';
 import { SEAM_SPACE } from './oracle.ts';
 import { END_SYMBOL, type ParserTables } from './parser-tables.ts';
@@ -27,8 +27,15 @@ export interface Token {
 	readonly spellings: readonly string[];
 }
 
+export interface JoiningText {
+	readonly text: string;
+	readonly into: readonly number[];
+}
+
 export const PROHIBITIVE = 1e6;
 export const KEYWORD_COST = 2;
+const PRINTABLE_FIRST = 0x21;
+const PRINTABLE_LAST = 0x7e;
 
 const WRAPPERS = new Set<GrammarRule['type']>([
 	'PREC',
@@ -89,6 +96,7 @@ export class GrammarView {
 	readonly keyOf = new Map<GrammarRule, string>();
 	readonly ownerOf = new Map<GrammarRule, string>();
 	readonly isWordChar: (char: string) => boolean;
+	readonly punctChars: readonly string[];
 	private readonly auxTokensByOwner = new Map<string, number[]>();
 	private readonly tokenIdsByRule = new Map<string, number[]>();
 	private readonly tokenOwners: ReadonlyMap<string, readonly string[]>;
@@ -106,6 +114,9 @@ export class GrammarView {
 	private readonly ruleFirst = new Map<string, Set<string>>();
 	private readonly ruleNullable = new Set<string>();
 	private readonly ruleLast = new Map<string, Set<string>>();
+	private readonly openedCache = new Map<number, readonly JoiningText[]>();
+	private readonly joiningCache = new Map<string, readonly JoiningText[]>();
+	private openingsKnown: readonly string[] | undefined;
 	private lastSolved = false;
 
 	constructor(
@@ -124,6 +135,7 @@ export class GrammarView {
 		this.externals = new Set((grammar.externals ?? []).flatMap((rule) => (rule.type === 'SYMBOL' ? [rule.name] : [])));
 		this.sentinels = new Set([...externalTokens.roles].flatMap(([name, role]) => (role === 'sentinel' ? [name] : [])));
 		this.isWordChar = wordCharClass(wordMatcher);
+		this.punctChars = Array.from({ length: PRINTABLE_LAST - PRINTABLE_FIRST + 1 }, (_, k) => String.fromCharCode(PRINTABLE_FIRST + k)).filter((char) => this.isPunct(char));
 		const tokens: [string, GrammarRule][] = [];
 		forEachSeamKey(grammar.rules, (rule, owner, key) => {
 			this.keyOf.set(rule, key);
@@ -233,6 +245,11 @@ export class GrammarView {
 		return lexical;
 	}
 
+	isImmediate(name: string): boolean {
+		const rule = this.rules[name];
+		return rule !== undefined && unwrap(rule).type === 'IMMEDIATE_TOKEN';
+	}
+
 	isLeaf(rule: GrammarRule): boolean {
 		const at = rule.type === 'ALIAS' ? rule.content : rule;
 		return LEXICAL.has(at.type) || (at.type === 'SYMBOL' && this.isLexical(at.name));
@@ -268,6 +285,7 @@ export class GrammarView {
 				break;
 			case 'BLANK':
 			case 'EOF':
+			case 'OPTIONAL':
 			case 'REPEAT':
 				text = '';
 				break;
@@ -335,6 +353,9 @@ export class GrammarView {
 			case 'CHOICE':
 				out = [...new Set(rule.members.flatMap((member) => this.spellings(member, depth + 1)))].slice(0, MAX_SPELLINGS);
 				break;
+			case 'OPTIONAL':
+				out = [...new Set(['', ...this.spellings(rule.content, depth + 1)])].slice(0, MAX_SPELLINGS);
+				break;
 			case 'SYMBOL': {
 				const body = this.bodyOf(rule.name);
 				out = body === undefined ? [] : this.spellings(body, depth + 1);
@@ -390,6 +411,55 @@ export class GrammarView {
 	lexesLonger(symbol: number, joined: string, shorter: number): boolean {
 		const dfa = this.symbolDfa(symbol);
 		return dfa !== undefined && longestAcceptedPrefix(dfa, joined) > shorter;
+	}
+
+	joiningTexts(symbol: number, next: string): readonly JoiningText[] {
+		const key = `${symbol}|${next}`;
+		let found = this.joiningCache.get(key);
+		if (found === undefined) {
+			found = this.openedBy(symbol).flatMap(({ text, into }) => {
+				const longer = into.filter((id) => this.lexesLonger(id, text + next, text.length));
+				return longer.length === 0 ? [] : [{ text, into: longer }];
+			});
+			this.joiningCache.set(key, found);
+		}
+		return found;
+	}
+
+	joinsPunctuation(symbol: number): boolean {
+		return this.openings().some((next) => this.joiningTexts(symbol, next).length > 0);
+	}
+
+	private openedBy(symbol: number): readonly JoiningText[] {
+		let opened = this.openedCache.get(symbol);
+		if (opened === undefined) {
+			const dfa = this.symbolDfa(symbol);
+			const beside = dfa === undefined ? [] : this.patternsBeside(symbol);
+			opened = (dfa === undefined ? [] : shortestEndings(dfa)).flatMap((text) => {
+				const into = beside.filter((id) => this.punctChars.some((char) => acceptsSomeStartingWith(this.symbolDfa(id)!, text + char)));
+				return into.length === 0 ? [] : [{ text, into }];
+			});
+			this.openedCache.set(symbol, opened);
+		}
+		return opened;
+	}
+
+	private patternsBeside(symbol: number): readonly number[] {
+		const { tables } = this;
+		const states = tables.valid.flatMap((_, state) => (tables.isValid(state, symbol) ? [state] : []));
+		return [...this.tokenRules].flatMap(([id, rule]) =>
+			rule.type === 'SYMBOL' && this.symbolDfa(id) !== undefined && states.some((state) => tables.isValid(state, id)) ? [id] : []
+		);
+	}
+
+	private openings(): readonly string[] {
+		return (this.openingsKnown ??= [
+			...new Set(
+				[...this.tokenRules.values()].flatMap((rule) =>
+					rule.type === 'STRING' ? [rule.value] : this.punctChars.flatMap((char) => this.sampleStartingWith(rule, char) ?? [])
+				)
+			)
+		].filter((text) => this.isPunct(text[0]!) && !this.isKeyword(text)));
 	}
 
 	sampleStartingWith(rule: GrammarRule, prefix: string): string | undefined {

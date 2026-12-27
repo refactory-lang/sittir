@@ -25,6 +25,7 @@ import {
 	type JoinSeamFacts,
 	type JoinSeamRecord,
 	type JoinSeamsFile,
+	type JoinTokenRecord,
 	type DisagreeingSeamRecord,
 	type SpacedWitness,
 	type JoinStamp,
@@ -63,6 +64,7 @@ interface JoinCheck {
 	readonly symbol: number;
 	readonly previous: string;
 	readonly next: string;
+	readonly texts?: readonly string[];
 	readonly whitespace?: true;
 	verdict: JoinVerdict;
 	reason?: string;
@@ -143,8 +145,6 @@ interface SeamArms {
 	readonly pairs: ReadonlySet<string>;
 }
 
-const PRINTABLE_FIRST = 0x21;
-const PRINTABLE_LAST = 0x7e;
 const MAX_RESPELLINGS = 16;
 const MAX_SIGHTINGS = 16;
 const REFUSED_AT_SEAM = 'spaced text has a parse error at the seam';
@@ -165,6 +165,7 @@ function kindsJoiningNext(view: GrammarView, joining: ReadonlySet<number>, entri
 	const out = new Set<string>();
 	for (const entry of entries)
 		if (
+			joining.has(entry.id) ||
 			(entry.literalText !== undefined && texts.has(entry.literalText)) ||
 			[entry.kind, entry.symbolName, entry.parseName].some((name) => name !== undefined && names.has(name))
 		)
@@ -263,9 +264,6 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		.concreteSeams()
 		.filter((seam) => !view.extrasOnly.has(seam.key.slice(0, seam.key.indexOf(':'))));
 	const builder = new InstanceBuilder(view, walk, closure);
-	const punctChars: string[] = [];
-	for (let code = PRINTABLE_FIRST; code <= PRINTABLE_LAST; code++)
-		if (view.isPunct(String.fromCharCode(code))) punctChars.push(String.fromCharCode(code));
 	const literalTexts = new Map<number, string[]>();
 	const namedTerminals = new Map<number, number[]>();
 	const textOf = (symbol: number): string => walk.joinText.get(symbol) ?? tables.names[symbol]!;
@@ -300,12 +298,22 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	const nextTokens = (seam: ConcreteSeam): string[] => {
 		const out = new Set(view.firstLiterals(seam.node).filter((literal) => view.isPunct(literal)));
 		for (const leaf of builder.firstLeaves(seam.node)) {
-			for (const char of punctChars) {
+			for (const char of view.punctChars) {
 				const sample = view.sampleStartingWith(leaf, char);
 				if (sample !== undefined) out.add(sample);
 			}
 		}
 		return [...out];
+	};
+	const hasOwnKind = (symbol: number): boolean => tables.named[symbol] === 1 || tables.visible[symbol] === 0;
+	const joiningTexts = (state: number, symbol: number, next: string): readonly string[] => {
+		const previous = textOf(symbol);
+		if (view.isPunct(previous)) return joins(state, previous, next) ? [previous] : [];
+		if (!hasOwnKind(symbol) || view.isKeyword(next)) return [];
+		if (view.symbolDfa(symbol) !== undefined)
+			return view.joiningTexts(symbol, next).flatMap(({ text, into }) => (into.some((id) => tables.isValid(state, id)) ? [text] : []));
+		const tail = punctAtEnd(view, previous);
+		return tail !== '' && joins(state, tail, next) ? [previous] : [];
 	};
 	const checks: JoinCheck[] = [];
 	const bySeam = new Map<JoinCheck, ConcreteSeam>();
@@ -315,11 +323,10 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		for (const pair of seam.pairs) {
 			const state = walk.sourceOfPair(pair);
 			const symbol = walk.symbolOfPair(pair);
-			const previous = textOf(symbol);
-			if (!view.isPunct(previous)) continue;
 			for (const next of nexts) {
-				if (!joins(state, previous, next)) continue;
-				const check: JoinCheck = { seam: seam.key, state, symbol, previous, next, verdict: 'unbuildable' };
+				const texts = joiningTexts(state, symbol, next);
+				if (texts.length === 0) continue;
+				const check: JoinCheck = { seam: seam.key, state, symbol, previous: texts[0]!, next, texts, verdict: 'unbuildable' };
 				checks.push(check);
 				bySeam.set(check, seam);
 			}
@@ -379,13 +386,10 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		check.after = undefined;
 		const built = builder.build(sighting, bySeam.get(check)!.node, check.next, override);
 		if (typeof built === 'string') return fail(check, built);
+		const texts = new Map<number, string>(respell === undefined ? [] : [respell]);
+		if (check.previous !== textOf(check.symbol)) texts.set(built.seamAt - 1, check.previous);
 		const instance: Instance =
-			respell === undefined
-				? built
-				: {
-						seamAt: built.seamAt,
-						tokens: built.tokens.map((token, k) => (k === respell[0] ? { ...token, text: respell[1] } : token))
-					};
+			texts.size === 0 ? built : { seamAt: built.seamAt, tokens: built.tokens.map((token, k) => (texts.has(k) ? { ...token, text: texts.get(k)! } : token)) };
 		if (instance.tokens[instance.seamAt]?.immediate === true) {
 			check.verdict = 'tight-only';
 			check.reason = 'the next token is immediate';
@@ -527,11 +531,11 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		...corpus.merged
 	];
 	const { tight, disagreeing } = tightSeamsOf(witnesses);
-	const pairOf = (check: JoinCheck): string => `${check.previous.at(-1)}${check.next[0]}`;
+	const pairsOf = ({ previous, next, texts = [previous] }: JoinCheck): string[] => texts.map((text) => `${text.at(-1)}${next[0]}`);
 	const joinChecks: JoinCheck[] = [
 		...checks.filter((check) => check.whitespace !== true),
 		...corpus.merged.flatMap(({ seam, state, symbol, previous, next, verdict, after }): JoinCheck[] =>
-			verdict === 'differs' ? [{ seam, state, symbol, previous, next, verdict, ...(after === undefined ? {} : { after }) }] : []
+			verdict === 'differs' && (view.isPunct(textOf(symbol)) || (hasOwnKind(symbol) && !view.isWordChar(next[0]!))) ? [{ seam, state, symbol, previous, next, verdict, ...(after === undefined ? {} : { after }) }] : []
 		)
 	];
 	const tightSeams = new Set(tight.flatMap((record) => (record.after === undefined ? [record.seam] : [])));
@@ -576,11 +580,19 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	};
 	const endsPerSeam = (found: readonly (readonly [seam: string, end: string])[]): ReadonlyMap<string, string> =>
 		new Map([...Map.groupBy(found, ([seam]) => seam)].map(([seam, ends]) => [seam, [...new Set(ends.map(([, end]) => end))].sort().join('')]));
-	const armsOf = (list: readonly JoinCheck[]): SeamArms => ({
-		joinsNext: endsPerSeam([...joinsNextOf(pairKeys(list)), ...list.flatMap((check) => (check.after === undefined ? [] : [[check.after, check.previous.at(-1)!] as const])), ...firstsOf(list)]),
-		joinsPrevious: new Set(list.map((check) => check.seam)),
-		pairs: new Set(list.map(pairOf))
-	});
+	const byKind = ({ symbol }: JoinCheck): boolean => !view.isPunct(textOf(symbol));
+	const armsOf = (list: readonly JoinCheck[]): SeamArms => {
+		const byPlace = list.filter((check) => !byKind(check));
+		return {
+			joinsNext: endsPerSeam([...joinsNextOf(pairKeys(list)), ...byPlace.flatMap((check) => (check.after === undefined ? [] : [[check.after, check.previous.at(-1)!] as const])), ...firstsOf(byPlace)]),
+			joinsPrevious: new Set(list.map((check) => check.seam)),
+			pairs: new Set(list.flatMap(pairsOf))
+		};
+	};
+	const tokensOf = (list: readonly JoinCheck[]): Set<string> => {
+		const symbols = new Set(list.filter(byKind).map((check) => check.symbol));
+		return new Set(input.kindEntries.flatMap((entry) => (symbols.has(entry.id) ? [modelKindOfEntry(entry, input.kindEntries)] : [])));
+	};
 	const keptArms = armsOf(kept);
 	const provenArms = armsOf(joinChecks.filter((check) => check.verdict === 'differs'));
 	const proofOf = (arm: keyof SeamArms, key: string): JoinProof => (provenArms[arm].has(key) ? 'proven' : 'unproven');
@@ -592,19 +604,23 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		})
 	);
 	const pairs = [...keptArms.pairs].map((pair): JoinPairRecord => ({ pair, proof: proofOf('pairs', pair) }));
-	const unproven = unprovenArms({ seams: armed, pairs });
+	const provenTokens = tokensOf(joinChecks.filter((check) => check.verdict === 'differs'));
+	const tokens = [...tokensOf(kept)].map((token): JoinTokenRecord => ({ token, proof: provenTokens.has(token) ? 'proven' : 'unproven' }));
+	const unproven = unprovenArms({ seams: armed, pairs, tokens });
 	const unprovenPrevious = new Set(unproven.previous);
 	const unprovenPairs = new Set(unproven.pairs);
-	const seamPairOf = (check: JoinCheck): string => `${check.seam}|${pairOf(check)}`;
-	const decided = new Set(joinChecks.filter((check) => check.verdict !== 'unbuildable').map(seamPairOf));
+	const seamPairsOf = (check: JoinCheck): (readonly [string, string])[] => pairsOf(check).map((pair) => [`${check.seam}|${pair}`, pair]);
+	const decided = new Set(joinChecks.filter((check) => check.verdict !== 'unbuildable').flatMap((check) => seamPairsOf(check).map(([key]) => key)));
 	const blockedBy = new Map<string, { readonly seam: string; readonly pair: string; readonly states: Set<number>; readonly reasons: Set<string> }>();
 	for (const check of joinChecks) {
-		if (tightSeams.has(check.seam) || check.verdict !== 'unbuildable' || decided.has(seamPairOf(check))) continue;
-		if (!unprovenPrevious.has(check.seam) && !unprovenPairs.has(pairOf(check))) continue;
-		let gap = blockedBy.get(seamPairOf(check));
-		if (gap === undefined) blockedBy.set(seamPairOf(check), (gap = { seam: check.seam, pair: pairOf(check), states: new Set(), reasons: new Set() }));
-		gap.states.add(check.state);
-		if (check.reason !== undefined) gap.reasons.add(check.reason);
+		if (tightSeams.has(check.seam) || check.verdict !== 'unbuildable') continue;
+		for (const [key, pair] of seamPairsOf(check)) {
+			if (decided.has(key) || (!unprovenPrevious.has(check.seam) && !unprovenPairs.has(pair))) continue;
+			let gap = blockedBy.get(key);
+			if (gap === undefined) blockedBy.set(key, (gap = { seam: check.seam, pair, states: new Set(), reasons: new Set() }));
+			gap.states.add(check.state);
+			if (check.reason !== undefined) gap.reasons.add(check.reason);
+		}
 	}
 	const blocked = [...blockedBy.values()].map(
 		({ seam, pair, states, reasons }): BlockedJoinCheck => ({
@@ -617,6 +633,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	return joinSeamsFileOf(joinStampOf(input), {
 		seams: armed,
 		pairs,
+		tokens,
 		joinsNextKinds: [...kindsJoiningNext(view, new Set(kept.map((check) => check.symbol)), input.kindEntries)],
 		blocked,
 		tight,
@@ -735,12 +752,19 @@ export function joinFactsOf(facts: JoinSeamFacts, input: Pick<JoinSeamInput, 'pa
 		nextEnds,
 		joinsPrevious,
 		joinsNextKinds: new Set(facts.joinsNextKinds),
+		joinsNextTokens: new Set(facts.tokens.map((record) => record.token)),
 		pairs: facts.pairs.map((record) => record.pair),
 		seamIds,
 		tight,
 		tightAfter,
 		unmapped
 	};
+}
+
+function punctAtEnd(view: GrammarView, text: string): string {
+	let at = text.length;
+	while (at > 0 && view.isPunct(text[at - 1]!)) at--;
+	return text.slice(at);
 }
 
 function fail(check: JoinCheck, reason: string): void {

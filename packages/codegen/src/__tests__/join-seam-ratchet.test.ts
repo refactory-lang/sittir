@@ -20,14 +20,15 @@ describe('join seam ratchet', () => {
 		it(`${grammar}: arms kept only by an unbuildable check (an optional part and what it holds being one seam), and the seams and pairs no buildable check decides, stay at or below their ceilings`, () => {
 			const file = readJoinSeams(sittirDirOf(grammarPackage(grammar)));
 			if (file === undefined) throw new Error(`${grammar} has no committed join seams; regenerate ${grammar}`);
-			const { pairs, ...arms } = unprovenArms(file);
-			const unproven = { previous: outermost(arms.previous), next: outermost(arms.next), pairs };
+			const { pairs, tokens, ...arms } = unprovenArms(file);
+			const unproven = { previous: outermost(arms.previous), next: outermost(arms.next), pairs, tokens };
 			const reasons = [...new Set(file.blocked.flatMap((check) => check.reasons))].join('; ');
 			expect(unproven.previous.length, `${grammar} previous: ${unproven.previous.join(', ')}`).toBeLessThanOrEqual(
 				ceiling.previous
 			);
 			expect(unproven.next.length, `${grammar} next: ${unproven.next.join(', ')}`).toBeLessThanOrEqual(ceiling.next);
 			expect(unproven.pairs.length, `${grammar} pairs: ${unproven.pairs.join(' ')}`).toBeLessThanOrEqual(ceiling.pairs);
+			expect(unproven.tokens, `${grammar} tokens`).toEqual([]);
 			expect(file.blocked.length, `${grammar} blocked seams and pairs: ${reasons}`).toBeLessThanOrEqual(ceiling.blocked);
 		});
 	}

@@ -1576,7 +1576,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                         TokenEnds::NONE
                     }
                 }
-                _ => TokenEnds::ANY,
+                _ => TokenEnds::ALL,
             };
         }
         self.probe_kind = None;
@@ -1810,6 +1810,10 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.join_pending = self.join_pending.or(arm);
     }
 
+    fn joins_next(&mut self) {
+        self.joins_next = crate::render::TokenEnds::ALL;
+    }
+
     fn text_bytes(&mut self, s: &[u8]) -> crate::render::RenderResult {
         self.probe_text(s);
         let s = crate::line_endings::to_internal(if self.swallow_cr { crate::line_endings::without_swallowed_cr(s) } else { s });
@@ -1844,7 +1848,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         }
         crate::render::RenderSink::text_bytes(self, &s)?;
         if !s.is_empty() {
-            self.joins_next = crate::render::TokenEnds::ANY;
+            self.joins_next = crate::render::TokenEnds::ALL;
         }
         self.glued = (!s.is_empty()).then_some(Glued::of(after));
         self.tail = after.filter(|run| !run.is_empty()).map(|run| crate::line_endings::to_internal(run).into_owned());
@@ -2152,6 +2156,9 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
                 }
             }
             crate::options::Side::After => {
+                if levels.last().is_some_and(|token| crate::render::RenderSink::kind_has(self, token.grammar, crate::options::KindFlags::JOINS_NEXT)) {
+                    crate::render::RenderSink::joins_next(self);
+                }
                 self.token_seams(options, &levels);
                 for pair in levels.windows(2).rev() {
                     self.boundary_marks(options, pair[0], pair[1], side);
@@ -2456,6 +2463,26 @@ mod word_matcher_tests {
         assert_eq!(joined(&word, (JoinArm::NONE, ".."), (JoinArm::PREVIOUS, "=>")), "..=>");
         assert_eq!(joined(&word, (JoinArm::NEXT, ".."), (JoinArm::NONE, "=>")), "..=>");
         assert_eq!(joined(&word, (JoinArm::PREVIOUS, ".."), (JoinArm::NEXT, "=>")), "..=>");
+    }
+
+    #[test]
+    fn a_place_arms_a_write_that_ends_in_punctuation_and_a_token_that_ends_in_a_word_character_says_it_joins() {
+        use crate::render::JoinArm;
+        let word = WordMatcher::new(default_ascii_table(), char::is_alphanumeric).with_join_pairs(&[(b'1', b'.')]);
+        let before_a_dot = |text: &str, joins: bool| {
+            let mut out = Vec::new();
+            let mut w = SpacingWriter::new(&mut out, &word);
+            w.join_arm(JoinArm::NEXT);
+            w.text(text).unwrap();
+            if joins {
+                w.joins_next();
+            }
+            w.join_arm(JoinArm::PREVIOUS);
+            w.text(".").unwrap();
+            String::from_utf8(out).unwrap()
+        };
+        assert_eq!(before_a_dot("a1", false), "a1.");
+        assert_eq!(before_a_dot("1", true), "1 .");
     }
 
     #[test]
@@ -3320,6 +3347,46 @@ mod sink_tests {
         assert_eq!(after_a_slice(None, JoinArm::PREVIOUS, true), ".. =>");
         assert_eq!(after_a_slice(Some(crate::types::KindId::ERROR), JoinArm::PREVIOUS, true), ".. =>");
         assert_eq!(after_a_slice(Some(CLOSED), JoinArm::PREVIOUS, false), ".. =>");
+    }
+
+    /// One source whose nodes end in a node of kind `last`.
+    struct EndsIn {
+        source: std::sync::Arc<str>,
+        last: crate::types::KindId,
+    }
+
+    impl crate::render::SourceTable for EndsIn {
+        fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
+            Some(self.source.as_bytes())
+        }
+
+        fn for_each_edge_level(&self, _: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(crate::render::EdgeLevel)) {
+            let level = |kind| crate::render::EdgeLevel { stamp: kind, grammar: kind, display: kind, field: None };
+            f(level(CLOSED));
+            if side == crate::options::Side::After {
+                f(level(self.last));
+            }
+        }
+    }
+
+    #[test]
+    fn a_slice_of_a_compound_joins_what_follows_where_its_last_token_s_kind_says_so() {
+        let ending_in = |last| {
+            let word = super::word_matcher_tests::with_range_arrow_pairs();
+            let sources = EndsIn { source: std::sync::Arc::from("a.."), last };
+            let options = crate::options::ResolvedOptions { kind_flags: &SLICE_FLAGS, ..Default::default() };
+            let mut out = Vec::new();
+            let mut w = SpacingWriter::new(&mut out, &word).with_table(&TABLE).with_sources(&sources).with_options(&options);
+            let mut coord = crate::slot::NodeCoordinate::new(crate::types::TreeId(1), CHILD, CHILD + 1, crate::types::Span { start: 1, end: 3 });
+            coord.kind = Some(CLOSED);
+            crate::slot::NodeIdOrCoordinate::from(&coord).write_between_edges(&mut w, false).unwrap();
+            w.join_arm(crate::render::JoinArm::PREVIOUS);
+            w.text("=>").unwrap();
+            w.finish().unwrap();
+            String::from_utf8(out).unwrap()
+        };
+        assert_eq!(ending_in(JOINING), ".. =>");
+        assert_eq!(ending_in(CLOSED), "..=>");
     }
 
     #[test]

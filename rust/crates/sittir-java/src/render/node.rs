@@ -34970,6 +34970,7 @@ fn render_decimal_integer_literal<N: DecimalIntegerLiteralFields + ?Sized>(node:
         w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_suffix", ::sittir_core::types::ItemIndex(0), w, |w| suffix.render(w))?;
     }
+    w.joins_next();
     Ok(())
 }
 
@@ -34997,6 +34998,7 @@ fn render_octal_integer_literal<N: OctalIntegerLiteralFields + ?Sized>(node: &N,
         w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_suffix", ::sittir_core::types::ItemIndex(0), w, |w| suffix.render(w))?;
     }
+    w.joins_next();
     Ok(())
 }
 
@@ -35273,6 +35275,7 @@ fn render_field_access<N: FieldAccessFields + ?Sized>(node: &N, w: &mut dyn ::si
     w.edge(::sittir_core::types::KindId(184), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     w.site_at(options::SITE_FIELD_ACCESS_DOT_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_FIELD_ACCESS_DOT_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_property", ::sittir_core::types::ItemIndex(0), w, |w| property.render(w))?;
@@ -35286,6 +35289,7 @@ fn render_template_expression<N: TemplateExpressionFields + ?Sized>(node: &N, w:
     w.edge(::sittir_core::types::KindId(185), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::sittir_core::types::ItemIndex(0), w, |w| callee.render(w))?;
     w.site_at(options::SITE_TEMPLATE_EXPRESSION_DOT_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_TEMPLATE_EXPRESSION_DOT_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
@@ -37261,6 +37265,7 @@ fn render_qualified_super_constructor<N: QualifiedSuperConstructorFields + ?Size
     w.edge(::sittir_core::types::KindId(313), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     w.site_at(options::SITE_QUALIFIED_SUPER_CONSTRUCTOR_DOT_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_QUALIFIED_SUPER_CONSTRUCTOR_DOT_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
@@ -37578,6 +37583,7 @@ fn render_method_invocation_member<N: MethodInvocationMemberFields + ?Sized>(nod
     w.edge(::sittir_core::types::KindId(328), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     w.site_at(options::SITE_METHOD_INVOCATION_MEMBER_DOT_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_METHOD_INVOCATION_MEMBER_DOT_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
@@ -37593,7 +37599,6 @@ fn render_explicit_constructor_invocation_unqualified<N: ExplicitConstructorInvo
     w.edge(::sittir_core::types::KindId(329), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_arguments", ::sittir_core::types::ItemIndex(0), w, |w| type_arguments.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::sittir_core::types::ItemIndex(0), w, |w| callee.render(w))?;
-    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.site_at(options::SITE_EXPLICIT_CONSTRUCTOR_INVOCATION_UNQUALIFIED_SEMI_BEFORE);
     w.text(";")?;
@@ -37606,7 +37611,6 @@ fn render_explicit_constructor_invocation_qualified<N: ExplicitConstructorInvoca
     let callee = node.callee();
     w.edge(::sittir_core::types::KindId(330), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_callee", ::sittir_core::types::ItemIndex(0), w, |w| callee.render(w))?;
-    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_arguments", ::sittir_core::types::ItemIndex(0), w, |w| arguments.render(w))?;
     w.site_at(options::SITE_EXPLICIT_CONSTRUCTOR_INVOCATION_QUALIFIED_SEMI_BEFORE);
     w.text(";")?;
@@ -37786,6 +37790,7 @@ fn render_object_creation_expression_qualified<N: ObjectCreationExpressionQualif
     w.edge(::sittir_core::types::KindId(332), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     w.site_at(options::SITE_OBJECT_CREATION_EXPRESSION_QUALIFIED_DOT_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_OBJECT_CREATION_EXPRESSION_QUALIFIED_DOT_AFTER);
     w.site_at(options::SITE_OBJECT_CREATION_EXPRESSION_QUALIFIED_NEW_KEYWORD_BEFORE);
@@ -39177,7 +39182,7 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
         false,
     ],
     char::is_alphanumeric,
-).with_join_pairs(&[(43, 43), (45, 45)]); // "++" "--"
+).with_join_pairs(&[(43, 43), (45, 45), (48, 46), (49, 46), (50, 46), (51, 46), (52, 46), (53, 46), (54, 46), (55, 46), (56, 46), (57, 46)]); // "++" "--" "0." "1." "2." "3." "4." "5." "6." "7." "8." "9."
 
 /// Render a node tree to text. Takes the root's own `SlotValue`
 /// carrier, so the root renders through the SAME single `SpacingWriter`

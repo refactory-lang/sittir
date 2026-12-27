@@ -28,6 +28,10 @@ const file = joinSeamsFileOf(stamp, {
 		{ pair: '<<', proof: 'unproven' },
 		{ pair: '!=', proof: 'proven' }
 	],
+	tokens: [
+		{ token: 'number', proof: 'unproven' },
+		{ token: 'name', proof: 'proven' }
+	],
 	joinsNextKinds: ['<', '!'],
 	blocked: [{ seam: 'b:members.1', pair: '<<', states: [7, 12], reasons: ['no sighting'] }],
 	tight: [
@@ -62,6 +66,10 @@ describe('the join seams file', () => {
 				'\t\t{"pair":"!=","proof":"proven"},',
 				'\t\t{"pair":"<<","proof":"unproven"}',
 				'\t],',
+				'\t"tokens": [',
+				'\t\t{"token":"name","proof":"proven"},',
+				'\t\t{"token":"number","proof":"unproven"}',
+				'\t],',
 				'\t"joinsNextKinds": [',
 				'\t\t"!",',
 				'\t\t"<"',
@@ -89,14 +97,14 @@ describe('the join seams file', () => {
 		expect(readJoinSeams(dir)).toEqual(file);
 	});
 
-	it('lists the arms and pairs no parse proved', () => {
-		expect(unprovenArms(file)).toEqual({ previous: [], next: ['b:members.1'], pairs: ['<<'] });
+	it('lists the arms, pairs and tokens no parse proved', () => {
+		expect(unprovenArms(file)).toEqual({ previous: [], next: ['b:members.1'], pairs: ['<<'], tokens: ['number'] });
 	});
 });
 
 describe('settleJoinSeams', () => {
 	const current: JoinStamp = { parser: { source: 's1', wasm: 'w2' }, inputs: 'i2' };
-	const derived = joinSeamsFileOf(current, { seams: [], pairs: [], joinsNextKinds: [], blocked: [], tight: [], disagreeing: [] });
+	const derived = joinSeamsFileOf(current, { seams: [], pairs: [], tokens: [], joinsNextKinds: [], blocked: [], tight: [], disagreeing: [] });
 	const derive = (): JoinSeamsFile => derived;
 	const refuse = (): JoinSeamsFile => {
 		throw new Error('derived');
@@ -113,6 +121,11 @@ describe('settleJoinSeams', () => {
 	it('counts a saved file that predates the tight seams as stale', () => {
 		const { tight: _, ...older } = file;
 		expect(settleJoinSeams(older as JoinSeamsFile, stamp, false, refuse)).toEqual({ stale: ['tight seams'] });
+	});
+
+	it('counts a saved file that predates the joining tokens as stale', () => {
+		const { tokens: _, ...older } = file;
+		expect(settleJoinSeams(older as JoinSeamsFile, stamp, false, refuse)).toEqual({ stale: ['joining tokens'] });
 	});
 
 	it('counts a saved file whose joining arms do not say after which characters they join as stale', () => {

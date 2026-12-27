@@ -4988,6 +4988,10 @@ Whether some text, the empty text included, is accepted by both patterns. It sea
 
 The shortest text a pattern's DFA accepts (`shortestAccepted`), returned only when exactly one string has that length. Otherwise nothing. It counts the accepted strings of that length by walking the DFA one length step at a time: each edge multiplies by its character set's size, and the count is capped at two. Because the automaton is deterministic, distinct paths are distinct strings. `\n+` and `\r?\n` give a newline; `[\r\n]+` and `\s+` give nothing. A separator kind that is a pattern takes its text from here (`node-map.ts::separatorTextOfArm`).
 
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::shortestEndings`
+
+For each printable character that a text of the pattern can end in, the shortest text that ends in it, found breadth-first over the DFA with the codes of `PREFERRED_CODES` tried first. It gives nothing for a pattern no printable text matches. The join derivation tries a token with these texts (`GrammarView.joiningTexts`): the writer's join table holds pairs of characters, so one text for each last character covers every pair the token can start. A longer text with the same last character can still join where the shortest doesn't, as rust's `macro_rules` does before a `!`; no number of any grammar has such a text.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledEnum`
 
 A node that is an enum over its values.
@@ -5783,8 +5787,9 @@ The corpus sources the derivation's witnesses read for `grammar` (`loadCorpusEnt
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::kindsJoiningNext`
 
-The model kinds whose last token can join the token written after them, the facts' `joinsNextKinds`. Two routes, each keyed by `modelKindOfEntry`:
+The model kinds whose last token can join the token written after them, the facts' `joinsNextKinds`. Three routes, each keyed by `modelKindOfEntry`:
 
+- **By symbol.** Every kind entry whose id is in `joining`, the symbols of the kept checks: a token with a kind of its own, as a whole number has before a `.`.
 - **By spelling.** Every kind entry spelled with the stamped token text (`literalText`) of an anonymous symbol in `joining`, the symbols of the kept checks. Joining is lexical, so a twin that a lexical state keeps under its own symbol (rust's `slash2` beside `slash`) joins as the analysed one does, though no seam of its own was checked.
 - **By name.** Every entry whose kind, symbol or parse name is one of these, its last punctuation literal lexing as a joining symbol:
   - a non-lexical rule ending in such a literal;
@@ -5816,7 +5821,11 @@ Where a seam witness came from: `built`, an instance the builder made from the g
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::JoinSeamRecord`
 
-One marked member, by its seam key. `previous` says that its first token can join the token before it into a third one. `next` says that the first token written for it can join the token after that one. The mark is on the member and not on the token, since it is the place that decides: a member is marked where a token it can start with is read in a state in which a check joined it with what follows. Rust's `&` can start both the value after `return` and the value of a `let`, but `&&` is a token only after `return`, so only that value has the mark. A rule's own first token has no place of its own to go by, since its rule can stand anywhere. It has `next` only where every state the rule is entered in needs the space, as for the minus of a unary operator before another minus, so that a node written alone keeps the space too. `ends` goes with `next`: the last characters of the tokens a check joined with what follows. A member that can hold more than one thing may end in a token no check joined, and the writer puts no space after that one. Rust's `f(..)` needs one before a `=`, while the `&` that starts `&&a` in the same place must stay beside the next. A mark is `proven` where a check's tight and spaced texts parsed differently, and `unproven` where no check of it could be built.
+One marked member, by its seam key. `previous` says that its first token can join the token before it into a third one. `next` says that the first token written for it can join the token after that one. The mark is on the member and not on the token, since it is the place that decides: a member is marked where a token it can start with is read in a state in which a check joined it with what follows. Rust's `&` can start both the value after `return` and the value of a `let`, but `&&` is a token only after `return`, so only that value has the mark. A rule's own first token has no place of its own to go by, since its rule can stand anywhere. It has `next` only where every state the rule is entered in needs the space, as for the minus of a unary operator before another minus, so that a node written alone keeps the space too. `ends` goes with `next`: the last characters of the tokens a check joined with what follows. A member that can hold more than one thing may end in a token no check joined, and the writer puts no space after that one. Rust's `f(..)` needs one before a `=`, while the `&` that starts `&&a` in the same place must stay beside the next. They are punctuation only: the first write takes the mark, and that can be a name inside what stands at the place. A token that joins with a text that ends in a word character has a record of its own (`JoinTokenRecord`). A mark is `proven` where a check's tight and spaced texts parsed differently, and `unproven` where no check of it could be built.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::JoinTokenRecord`
+
+A token that joins the token after it with some of its texts, by its model kind. A whole number joins the `.` after it; `1.5` and `0x1` are tokens of other kinds, which don't. The place before the `.` can't carry this, since a name that ends in a digit can stand there too, so the token's own render function says it (`RenderSink::joins_next`, from `JoinFacts.joinsNextTokens`), and a slice asks the kind of its last token (`KindFlags::JOINS_NEXT`). Rust's `float_literal` has a record because its scanner reads `1...2.` as `1`, `...` and `2.`. It is `proven` where a check with one of the token's texts parsed differently tight and spaced, and `unproven` where no check of it could be built.
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::TightSeamRecord`
 
@@ -5853,6 +5862,22 @@ The parser's auxiliary token ids for a token rule's body: the `<owner>_token<n>`
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::readsSpace`
 
 What `symbol`'s pattern says about a space after `prefix` (`SpaceRead`), memoized per symbol and prefix: `other` for a nonterminal, the end of input (`END_SYMBOL`) or an external with a layout role; `unknown` when `symbolDfa` has no pattern for the symbol, as for a scanner token; otherwise `space` when the pattern accepts some text that starts with `prefix` and `SEAM_SPACE`, and `other` when it accepts none.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::JoiningText`
+
+A text of a token that can go on into a longer token, with the ids of the tokens it can become (`into`): `1` goes on into a floating point number with a `.` after it. It joins only in a parse state that admits one of them.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::joiningTexts`
+
+The texts of `symbol`'s token that go on into another token's text when `next` is written right after them, each with the tokens whose pattern reads on past it. The texts tried are the shortest for each character the token's pattern can end in (`shortestEndings`), and the other tokens are the grammar rules with a pattern that some parse state admits beside `symbol`. A token with no pattern, as a scanner's, gives none; its one known text is judged by the punctuation it ends in.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::joinsPunctuation`
+
+Whether some text of `symbol`'s token joins some token that opens with punctuation. The walk keeps such a token before a seam even though its known text ends in a word character; any other token spelled like a word is left out there, because the writer already puts a space between two words.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::isImmediate`
+
+Whether the rule `name` is an immediate token (`token.immediate`), which takes no space before it. The walk marks a reference to such a rule immediate, as it does the token written in place.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::LexEvent`
 

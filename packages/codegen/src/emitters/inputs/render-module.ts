@@ -71,6 +71,7 @@ export type RenderTestInput =
 export type RenderStatementInput =
 	| { readonly tag: 'text'; readonly text: string }
 	| ({ readonly tag: 'joinArm' } & JoinArmInput)
+	| { readonly tag: 'joinsNext' }
 	| { readonly tag: 'seam'; readonly kinds: LayoutKindsRef; readonly lexeme?: true }
 	| { readonly tag: 'site'; readonly site: string }
 	| { readonly tag: 'edge'; readonly kindId: number; readonly side: 'before' | 'after'; readonly flank?: boolean }
@@ -124,6 +125,7 @@ export interface LeafFunctionInput {
 	readonly name: string;
 	readonly fields: string;
 	readonly kindId?: number;
+	readonly joinsNext?: true;
 }
 
 export interface FixedLiteralFunctionInput {
