@@ -3,7 +3,7 @@ import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
 import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
-import { resolveModifiers, type Vocabulary } from '../../../../bindings/vocabulary.ts';
+import { resolveModifiers, type Vocabulary, type VocabularySlot } from '../../../../bindings/vocabulary.ts';
 import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { REFUSED_PORTABLE_CODES } from '../../../../compiler/diagnostics/grammar-diagnostics.ts';
@@ -33,7 +33,7 @@ describe("a path's slots against the vocabulary's", () => {
 	const checked = ({ pickDiagnostics }: PortableOutputs) => pickDiagnostics.filter(({ code }) => code === 'portable-slot-undeclared' || code === 'portable-slot-unread');
 
 	const claims = '(item name: (_) @name value: (_) @value)';
-	const variable = (slots: Readonly<Record<string, boolean | { readonly optional: boolean }>>) => declaredVocabulary({ 'declaration.variable': slots, identifier: {} });
+	const variable = (slots: Readonly<Record<string, boolean | Partial<VocabularySlot>>>) => declaredVocabulary({ 'declaration.variable': slots, identifier: {} });
 	const composing = (vocabulary: Vocabulary, left: string): Vocabulary => {
 		const composed: Vocabulary = { ...vocabulary, slots: (path) => new Map([...vocabulary.slots(path)].filter(([name]) => name !== left)), composedAs: () => composed };
 		return composed;
@@ -62,5 +62,28 @@ describe("a path's slots against the vocabulary's", () => {
 		expect(checked(await emit(composing(required, 'type'), claims))).toEqual([]);
 		expect(checked(await emit(variable({ name: false, value: false, type: false }), claims))).toEqual([]);
 		expect(REFUSED_PORTABLE_CODES.has('portable-slot-unread')).toBe(true);
+	});
+
+	it('are refused on the one claim that lacks a required slot, though another kind of the path or a wrapper reads it', async () => {
+		const required = variable({ name: false, value: false, of: false, label: { optional: false } });
+		const unread = { code: 'portable-slot-unread', path: 'declaration.variable', kinds: ['item'], slot: 'label', line: 1 };
+		expect(checked(await emit(required, claims, '(marked) @declaration.variable', '(marked mark: (_) @label)'))).toEqual([unread]);
+		expect(checked(await emit(required, claims, '(marked mark: (_) @label of: (_) @element)'))).toEqual([unread]);
+	});
+
+	it('agree where a claim states empty the required list its kind lacks', async () => {
+		const required = variable({ name: false, value: false, labels: { optional: false, arity: 'list' } });
+		expect(checked(await emit(required, claims))).toEqual([{ code: 'portable-slot-unread', path: 'declaration.variable', kinds: ['item'], slot: 'labels', line: 1 }]);
+		const stated = await emit(required, claims, '((item) (#set! empty labels))');
+		expect(checked(stated)).toEqual([]);
+		expect(stated.emit.table.paths['declaration.variable']!.arms.map(({ when }) => when[0])).toEqual([{ empty: ['labels'] }]);
+	});
+
+	it('refuse an empty list on a slot the path has no list for, one the kind reads, and a kind no claim reads', async () => {
+		const declared = variable({ name: false, value: false, label: { optional: false }, labels: { optional: false, arity: 'list' } });
+		await expect(emit(declared, claims, '((item) (#set! empty type))')).rejects.toThrow('line 4: #set! empty names type of item, and declaration.variable has no list slot of that name');
+		await expect(emit(declared, claims, '((item) (#set! empty label))')).rejects.toThrow('declaration.variable has no list slot of that name');
+		await expect(emit(declared, '(item name: (_) @name value: (_) @labels)', '((item) (#set! empty labels))')).rejects.toThrow('which the claims of that kind read from its content');
+		await expect(emit(declared, claims, '((marked) (#set! empty labels))')).rejects.toThrow('a kind no claim reads');
 	});
 });

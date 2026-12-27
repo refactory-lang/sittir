@@ -250,7 +250,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 								: code === 'portable-slot-undeclared'
 									? `${path}: ${undeclaredSlotText({ kind: kinds[0]!, slot: slot!, line: line! })}`
 								: code === 'portable-slot-unread'
-									? `${path}: ${unreadSlotText({ kinds, slot: slot!, line: line! })}`
+									? `${path}: ${unreadSlotText({ kind: kinds[0]!, slot: slot!, line: line! })}`
 								: code === 'portable-kind-unclaimed'
 									? `${path}.${slot}: ${kinds[0]} is seated here${(slots ?? []).length > 1 ? ` and at ${(slots ?? []).length - 1} other routes` : ''}, and no claim or container reads it, so a read of it carries the node`
 								: code === 'portable-kind-armless'

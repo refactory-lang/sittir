@@ -17,7 +17,7 @@ import type {
 } from '@sittir/scm';
 import type { LeadMatch } from '@sittir/model/effects';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
-import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
+import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type EmptySlotFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
 import { type SlotSelector } from '@sittir/model/node-model-portable';
 
 type Kinds = LanguageEngine<ScmAPI>['kinds'];
@@ -89,6 +89,7 @@ interface Facts {
 	readonly containers: ContainerFact[];
 	readonly templates: TemplateFact[];
 	readonly unclaimed: UnclaimedFact[];
+	readonly emptySlots: EmptySlotFact[];
 }
 
 function stringValue(node: QueryString.Parsed | ImmediateString.Parsed): string {
@@ -678,7 +679,7 @@ function containerFact(
 	};
 }
 
-const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'part', 'place', 'reason', 'value']);
+const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'empty', 'part', 'place', 'reason', 'value']);
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -715,6 +716,16 @@ function placeOf(declared: string | true | undefined, origin: PatternOrigin): st
 	return refuse(origin, '#set! place names the place the claimed kind stands in, in one word');
 }
 
+function emptySlotOf(nodes: readonly Visit[], predicates: readonly Predicate.Parsed[], origin: PatternOrigin): EmptySlotFact {
+	const stated = predicates.map((predicate) => predicate.parameters() ?? []).filter(([key]) => key?.$type === K.Identifier && leafText(key) === 'empty');
+	const [, name, ...more] = stated[0] ?? [];
+	if (stated.length !== 1 || more.length > 0 || name?.$type !== K.Identifier) refuse(origin, '#set! empty names the one slot of the kind that is always an empty list');
+	const [only, ...others] = nodes.filter((v) => !isGroup(v));
+	const owner = only === undefined || others.length > 0 || nodes.some((v) => captures(v).length > 0) ? null : kindOf(only);
+	if (owner === null || owner === WILDCARD) refuse(origin, '#set! empty stands on a pattern of one kind and nothing else, beside the claim of that kind');
+	return { owner, name: leafText(name), line: origin.line };
+}
+
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
 	const reason = directivesOf(predicates).get('reason');
 	return typeof reason === 'string' ? reason : null;
@@ -722,6 +733,13 @@ function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
 
 function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin: PatternOrigin): void {
 	for (const key of directivesOf(predicates).keys()) if (!DIRECTIVES.has(key)) refuse(origin, `#set! ${key} is not a bindings directive; the bindings read ${[...DIRECTIVES].slice(0, -1).join(', ')} and ${[...DIRECTIVES].at(-1)}`);
+	if (directivesOf(predicates).has('empty')) {
+		const empty = emptySlotOf(nodes, predicates, origin);
+		const other = facts.emptySlots.find(({ owner, name }) => owner === empty.owner && name === empty.name);
+		if (other !== undefined) refuse(origin, `#set! empty names ${empty.name} of ${empty.owner}, which line ${other.line} states already`);
+		facts.emptySlots.push(empty);
+		return;
+	}
 	const unclaimed = nodes.filter((v) => captures(v).includes(UNCLAIMED));
 	if (unclaimed.length > 0) {
 		const reason = reasonOf(predicates);
@@ -838,7 +856,7 @@ function patternsOf(
 }
 
 export async function readBindingsInProcess(text: string): Promise<BindingFacts> {
-	const facts: Facts = { claims: [], slots: [], containers: [], templates: [], unclaimed: [] };
+	const facts: Facts = { claims: [], slots: [], containers: [], templates: [], unclaimed: [], emptySlots: [] };
 	for (const { definition, ...origin } of await parsedPatterns(text)) {
 		for (const [top, inherited] of patternsOf(definition, []))
 			patternFacts(readPattern(top, inherited, origin), facts, origin);

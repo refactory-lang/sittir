@@ -1146,7 +1146,7 @@ One grammar as the bindings derivation sees it: its binding facts (bound to the 
 
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry`
 
-A grammar kind read as one vocabulary kind: the kind the claim captured (`claimed`; the kind itself unless the reader stores the captured node as a member's kind id, `readKinds`), the claim, its position in `bindings.scm` (`index`), the pins that tell its nodes apart (`Pin`), the tests on the nodes below it (`ChildTest`), the template it builds from when its predicate has named holes, and its own member routes (`slotsOf` under the entry's `guaranteedBy`). `spelled` marks an enum member the claim's tests of its own text were decided on (`readKinds`): those tests always hold on it, so its read test leaves them out and a flag the claim carries holds on every node of the member.
+A grammar kind read as one vocabulary kind: the kind the claim captured (`claimed`; the kind itself unless the reader stores the captured node as a member's kind id, `readKinds`), the claim, its position in `bindings.scm` (`index`), the pins that tell its nodes apart (`Pin`), the tests on the nodes below it (`ChildTest`), the template it builds from when its predicate has named holes, and its own member routes (`slotsOf` under the entry's `guaranteedBy`). `spelled` marks an enum member the claim's tests of its own text were decided on (`readKinds`): those tests always hold on it, so its read test leaves them out and a flag the claim carries holds on every node of the member. `emptySlots` names the list slots of its path that the kind never holds, as `bindings.scm` states them (`EmptySlotFact`).
 
 ### `packages/codegen/src/bindings/routes.ts::SlotRoute`
 
@@ -1308,7 +1308,7 @@ Why a claim or a wrapper is refused that reads a slot the vocabulary doesn't dec
 
 ### `packages/codegen/src/bindings/routes.ts::unreadSlotText`
 
-Why generation stops where the vocabulary requires a slot on a path and no claim on it reads one (`portable-slot-unread`): the type of a read would promise a member the read lacks. It names every kind that reads as the path, the first claim's line and the two ways out.
+Why generation stops where the vocabulary requires a slot on a path and one of its claims reads none (`portable-slot-unread`): the type of a read would promise a member the read lacks. It names the kind, its claim's line and the three ways out. Each claim is asked by itself, and a slot a wrapper adds doesn't count: the kind also stands without the wrapper.
 
 ### `packages/codegen/src/bindings/routes.ts::WrappedSlot`
 
@@ -1533,6 +1533,10 @@ The kind a wildcard pattern node (`(_)`, `_`) stands for in the facts: any kind 
 ### `packages/codegen/src/bindings/facts.ts::PredicateArgument`
 
 One argument of a predicate: a capture by name, or text.
+
+### `packages/codegen/src/bindings/facts.ts::EmptySlotFact`
+
+A list slot of a kind's path that the kind never holds, stated in `bindings.scm` with `#set! empty` (`((annotation_type_element_declaration) (#set! empty parameters))`), with its line. The read gives the slot as an empty list, and the build takes the list empty or left out for that kind.
 
 ### `packages/codegen/src/bindings/facts.ts::UnclaimedFact`
 
