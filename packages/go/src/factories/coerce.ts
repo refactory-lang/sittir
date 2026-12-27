@@ -36,6 +36,14 @@ function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
 }
 
+function _member(where: string, text: string, member: string): never {
+	throw new Error(`${where}: '${text}' is an enum member, given by its kind id: kinds.${member}`);
+}
+
+function _memberVerified(where: string, text: string, member: string): void {
+	if (currentHandle()?.admit !== undefined) _member(where, text, member);
+}
+
 function _word(text: string, refused: (text: string) => string | undefined, where: string): string {
 	const reason = refused(text);
 	if (reason !== undefined) throw new Error(`${where}: '${text}' ${reason}`);
@@ -765,6 +773,56 @@ function _resolve_type(v: unknown, where: string): any {
 			}
 			break;
 		case 'string':
+			switch (v) {
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'int':
+					_memberVerified(where, 'int', 'IntKeyword');
+					break;
+				case 'int8':
+					_memberVerified(where, 'int8', 'Int8Keyword');
+					break;
+				case 'int16':
+					_memberVerified(where, 'int16', 'Int16Keyword');
+					break;
+				case 'int32':
+					_memberVerified(where, 'int32', 'Int32Keyword');
+					break;
+				case 'int64':
+					_memberVerified(where, 'int64', 'Int64Keyword');
+					break;
+				case 'uint':
+					_memberVerified(where, 'uint', 'UintKeyword');
+					break;
+				case 'uint8':
+					_memberVerified(where, 'uint8', 'Uint8Keyword');
+					break;
+				case 'uint16':
+					_memberVerified(where, 'uint16', 'Uint16Keyword');
+					break;
+				case 'uint32':
+					_memberVerified(where, 'uint32', 'Uint32Keyword');
+					break;
+				case 'uint64':
+					_memberVerified(where, 'uint64', 'Uint64Keyword');
+					break;
+				case 'uintptr':
+					_memberVerified(where, 'uintptr', 'UintptrKeyword');
+					break;
+				case 'float32':
+					_memberVerified(where, 'float32', 'Float32Keyword');
+					break;
+				case 'float64':
+					_memberVerified(where, 'float64', 'Float64Keyword');
+					break;
+				case 'rune':
+					_memberVerified(where, 'rune', 'RuneKeyword');
+					break;
+			}
 			if (F._leafRe_buildIdentifier.test(v))
 				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
 			break;
@@ -1105,6 +1163,56 @@ function _resolve8(v: unknown, where: string): any {
 			}
 			break;
 		case 'string':
+			switch (v) {
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'int':
+					_memberVerified(where, 'int', 'IntKeyword');
+					break;
+				case 'int8':
+					_memberVerified(where, 'int8', 'Int8Keyword');
+					break;
+				case 'int16':
+					_memberVerified(where, 'int16', 'Int16Keyword');
+					break;
+				case 'int32':
+					_memberVerified(where, 'int32', 'Int32Keyword');
+					break;
+				case 'int64':
+					_memberVerified(where, 'int64', 'Int64Keyword');
+					break;
+				case 'uint':
+					_memberVerified(where, 'uint', 'UintKeyword');
+					break;
+				case 'uint8':
+					_memberVerified(where, 'uint8', 'Uint8Keyword');
+					break;
+				case 'uint16':
+					_memberVerified(where, 'uint16', 'Uint16Keyword');
+					break;
+				case 'uint32':
+					_memberVerified(where, 'uint32', 'Uint32Keyword');
+					break;
+				case 'uint64':
+					_memberVerified(where, 'uint64', 'Uint64Keyword');
+					break;
+				case 'uintptr':
+					_memberVerified(where, 'uintptr', 'UintptrKeyword');
+					break;
+				case 'float32':
+					_memberVerified(where, 'float32', 'Float32Keyword');
+					break;
+				case 'float64':
+					_memberVerified(where, 'float64', 'Float64Keyword');
+					break;
+				case 'rune':
+					_memberVerified(where, 'rune', 'RuneKeyword');
+					break;
+			}
 			if (F._leafRe_buildIdentifier.test(v))
 				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
 			break;

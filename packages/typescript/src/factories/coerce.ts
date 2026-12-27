@@ -41,6 +41,10 @@ function _member(where: string, text: string, member: string): never {
 	throw new Error(`${where}: '${text}' is an enum member, given by its kind id: kinds.${member}`);
 }
 
+function _memberVerified(where: string, text: string, member: string): void {
+	if (currentHandle()?.admit !== undefined) _member(where, text, member);
+}
+
 function _word(text: string, refused: (text: string) => string | undefined, where: string): string {
 	const reason = refused(text);
 	if (reason !== undefined) throw new Error(`${where}: '${text}' ${reason}`);
@@ -2604,10 +2608,37 @@ function _resolve_type(v: unknown, where: string): any {
 			switch (v) {
 				case 'this':
 					return TSKindId.ThisType;
+				case 'any':
+					_memberVerified(where, 'any', 'AnyKeyword');
+					break;
+				case 'number':
+					_memberVerified(where, 'number', 'NumberKeyword');
+					break;
+				case 'boolean':
+					_memberVerified(where, 'boolean', 'BooleanKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'symbol':
+					_memberVerified(where, 'symbol', 'SymbolKeyword');
+					break;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
+				case 'unknown':
+					_memberVerified(where, 'unknown', 'UnknownKeyword');
+					break;
+				case 'never':
+					_memberVerified(where, 'never', 'NeverKeyword');
+					break;
+				case 'object':
+					_memberVerified(where, 'object', 'ObjectKeyword');
+					break;
+				case 'bigint':
+					_memberVerified(where, 'bigint', 'BigintKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2658,10 +2689,37 @@ function _resolve39(v: unknown, where: string): any {
 					return TSKindId.ConstKeyword;
 				case 'this':
 					return TSKindId.ThisType;
+				case 'any':
+					_memberVerified(where, 'any', 'AnyKeyword');
+					break;
+				case 'number':
+					_memberVerified(where, 'number', 'NumberKeyword');
+					break;
+				case 'boolean':
+					_memberVerified(where, 'boolean', 'BooleanKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'symbol':
+					_memberVerified(where, 'symbol', 'SymbolKeyword');
+					break;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
+				case 'unknown':
+					_memberVerified(where, 'unknown', 'UnknownKeyword');
+					break;
+				case 'never':
+					_memberVerified(where, 'never', 'NeverKeyword');
+					break;
+				case 'object':
+					_memberVerified(where, 'object', 'ObjectKeyword');
+					break;
+				case 'bigint':
+					_memberVerified(where, 'bigint', 'BigintKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3388,6 +3446,9 @@ function _resolve49(v: unknown, where: string): any {
 					return TSKindId.ObjectKeyword;
 				case 'bigint':
 					return TSKindId.BigintKeyword;
+				case 'unique symbol':
+					_memberVerified(where, 'unique symbol', 'Unique');
+					break;
 			}
 			const lexed0 =
 				_lexed_number_hex(v) ??
@@ -3495,10 +3556,37 @@ function _resolve52(v: unknown, where: string): any {
 			switch (v) {
 				case 'this':
 					return TSKindId.ThisType;
+				case 'any':
+					_memberVerified(where, 'any', 'AnyKeyword');
+					break;
+				case 'number':
+					_memberVerified(where, 'number', 'NumberKeyword');
+					break;
+				case 'boolean':
+					_memberVerified(where, 'boolean', 'BooleanKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'symbol':
+					_memberVerified(where, 'symbol', 'SymbolKeyword');
+					break;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
+				case 'unknown':
+					_memberVerified(where, 'unknown', 'UnknownKeyword');
+					break;
+				case 'never':
+					_memberVerified(where, 'never', 'NeverKeyword');
+					break;
+				case 'object':
+					_memberVerified(where, 'object', 'ObjectKeyword');
+					break;
+				case 'bigint':
+					_memberVerified(where, 'bigint', 'BigintKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3547,10 +3635,37 @@ function _resolve_primary_type(v: unknown, where: string): any {
 			switch (v) {
 				case 'this':
 					return TSKindId.ThisType;
+				case 'any':
+					_memberVerified(where, 'any', 'AnyKeyword');
+					break;
+				case 'number':
+					_memberVerified(where, 'number', 'NumberKeyword');
+					break;
+				case 'boolean':
+					_memberVerified(where, 'boolean', 'BooleanKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'symbol':
+					_memberVerified(where, 'symbol', 'SymbolKeyword');
+					break;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
+				case 'unknown':
+					_memberVerified(where, 'unknown', 'UnknownKeyword');
+					break;
+				case 'never':
+					_memberVerified(where, 'never', 'NeverKeyword');
+					break;
+				case 'object':
+					_memberVerified(where, 'object', 'ObjectKeyword');
+					break;
+				case 'bigint':
+					_memberVerified(where, 'bigint', 'BigintKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3863,10 +3978,37 @@ function _resolve54(v: unknown, where: string): any {
 			switch (v) {
 				case 'this':
 					return TSKindId.ThisType;
+				case 'any':
+					_memberVerified(where, 'any', 'AnyKeyword');
+					break;
+				case 'number':
+					_memberVerified(where, 'number', 'NumberKeyword');
+					break;
+				case 'boolean':
+					_memberVerified(where, 'boolean', 'BooleanKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'symbol':
+					_memberVerified(where, 'symbol', 'SymbolKeyword');
+					break;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
+				case 'unknown':
+					_memberVerified(where, 'unknown', 'UnknownKeyword');
+					break;
+				case 'never':
+					_memberVerified(where, 'never', 'NeverKeyword');
+					break;
+				case 'object':
+					_memberVerified(where, 'object', 'ObjectKeyword');
+					break;
+				case 'bigint':
+					_memberVerified(where, 'bigint', 'BigintKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3985,10 +4127,37 @@ function _resolve56(v: unknown, where: string): any {
 			switch (v) {
 				case 'this':
 					return TSKindId.ThisType;
+				case 'any':
+					_memberVerified(where, 'any', 'AnyKeyword');
+					break;
+				case 'number':
+					_memberVerified(where, 'number', 'NumberKeyword');
+					break;
+				case 'boolean':
+					_memberVerified(where, 'boolean', 'BooleanKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'symbol':
+					_memberVerified(where, 'symbol', 'SymbolKeyword');
+					break;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
+				case 'unknown':
+					_memberVerified(where, 'unknown', 'UnknownKeyword');
+					break;
+				case 'never':
+					_memberVerified(where, 'never', 'NeverKeyword');
+					break;
+				case 'object':
+					_memberVerified(where, 'object', 'ObjectKeyword');
+					break;
+				case 'bigint':
+					_memberVerified(where, 'bigint', 'BigintKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -5305,10 +5474,37 @@ function _resolve74(v: unknown, where: string): any {
 			switch (v) {
 				case 'this':
 					return TSKindId.ThisType;
+				case 'any':
+					_memberVerified(where, 'any', 'AnyKeyword');
+					break;
+				case 'number':
+					_memberVerified(where, 'number', 'NumberKeyword');
+					break;
+				case 'boolean':
+					_memberVerified(where, 'boolean', 'BooleanKeyword');
+					break;
+				case 'string':
+					_memberVerified(where, 'string', 'StringKeyword');
+					break;
+				case 'symbol':
+					_memberVerified(where, 'symbol', 'SymbolKeyword');
+					break;
 				case 'unique symbol':
 					return _member(where, 'unique symbol', 'Unique');
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
+				case 'unknown':
+					_memberVerified(where, 'unknown', 'UnknownKeyword');
+					break;
+				case 'never':
+					_memberVerified(where, 'never', 'NeverKeyword');
+					break;
+				case 'object':
+					_memberVerified(where, 'object', 'ObjectKeyword');
+					break;
+				case 'bigint':
+					_memberVerified(where, 'bigint', 'BigintKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;

@@ -103,7 +103,7 @@ export type UseClause =
 	| Super
 	| Crate
 	| Identifier
-	| ScopedIdentifier
+	| QualifiedIdentifierInExpression
 	| UseAsClause
 	| UseList
 	| ScopedUseList
@@ -123,7 +123,7 @@ export type ExpressionExceptRange =
 	| Literal
 	| Identifier
 	| Self
-	| ScopedIdentifier
+	| QualifiedIdentifierInExpression
 	| GenericFunction
 	| AwaitExpression
 	| FieldExpression
@@ -162,7 +162,7 @@ export type TraitObjectBound =
 	| HigherRankedTraitBound
 	| RemovedTraitBound
 	| Identifier
-	| ScopedTypeIdentifier
+	| QualifiedIdentifierInType
 	| GenericType
 	| FunctionTypeTrait
 	| ParenthesizedTraitBound;
@@ -219,41 +219,41 @@ export namespace PatternWithoutRest {
 	export type Kind = '_pattern_without_rest';
 }
 
-export type ScopedIdentifier = {
+export type QualifiedIdentifierInExpression = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifierInExpression
 		| BracketedType
 		| GenericTypeWithTurbofish
 		| undefined;
 };
 
-export type ScopedTypeIdentifierInExpressionPosition = {
+export type QualifiedIdentifierInStruct = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifierInExpression
 		| GenericTypeWithTurbofish
 		| BracketedType
 		| undefined;
 	readonly name: () => Identifier;
 };
 
-export type ScopedTypeIdentifier = {
+export type QualifiedIdentifierInType = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifierInExpression
 		| GenericTypeWithTurbofish
 		| BracketedType
 		| GenericType
@@ -261,7 +261,7 @@ export type ScopedTypeIdentifier = {
 	readonly name: () => Identifier;
 };
 
-export type TokenTreePatternParen = {
+export type ParenTokenTreeMacroInMatcher = {
 	readonly $type: TSKindId.ParenTokenTreeMacro;
 	readonly tokens: () => readonly (
 		| TokenTreePattern
@@ -272,7 +272,7 @@ export type TokenTreePatternParen = {
 	)[];
 };
 
-export type TokenTreePatternBracket = {
+export type BracketTokenTreeMacroInMatcher = {
 	readonly $type: TSKindId.BracketTokenTreeMacro;
 	readonly tokens: () => readonly (
 		| TokenTreePattern
@@ -283,7 +283,7 @@ export type TokenTreePatternBracket = {
 	)[];
 };
 
-export type TokenTreePatternBrace = {
+export type BraceTokenTreeMacroInMatcher = {
 	readonly $type: TSKindId.BraceTokenTreeMacro;
 	readonly tokens: () => readonly (
 		| TokenTreePattern
@@ -294,17 +294,17 @@ export type TokenTreePatternBrace = {
 	)[];
 };
 
-export type TokenTreeParen = {
+export type ParenTokenTreeMacroInTranscriber = {
 	readonly $type: TSKindId.ParenTokenTreeMacro;
 	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 };
 
-export type TokenTreeBracket = {
+export type BracketTokenTreeMacroInTranscriber = {
 	readonly $type: TSKindId.BracketTokenTreeMacro;
 	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 };
 
-export type TokenTreeBrace = {
+export type BraceTokenTreeMacroInTranscriber = {
 	readonly $type: TSKindId.BraceTokenTreeMacro;
 	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 };

@@ -25,7 +25,8 @@ export type TextResult =
 
 export interface FixedText {
 	readonly text: string;
-	readonly becomes: TextResult;
+	readonly becomes?: TextResult;
+	readonly refusedVerifying?: KindRefInput;
 }
 
 export type PatternText = { readonly lexed: string } | { readonly pattern: { readonly constant: string } | { readonly lexed: string }; readonly becomes: TextResult };
@@ -119,7 +120,7 @@ export interface ItemFunctionInput {
 	readonly slot?: string;
 }
 
-export type CoerceHelper = '_refuse' | '_member' | '_word' | '_text' | '_constant' | '_only' | '_each' | '_isConfig' | '_led';
+export type CoerceHelper = '_refuse' | '_member' | '_memberVerified' | '_word' | '_text' | '_constant' | '_only' | '_each' | '_isConfig' | '_led';
 
 export const NUMBER_FUNCTION = '_number';
 

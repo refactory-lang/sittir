@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '43a6ade1d0a1d6c0455f9799c8527b084cbd47742ec085ae2ab4d3670af12709';
+export const hash = '4a7491fe7ba4d7a7bc548e49990de2414dd7f21c914e8ff9037551fec6195ed4';
 
 export const renames = {
 	module: 'file',
@@ -132,7 +132,11 @@ export default grammar(
 			default_parameter: { '2': field('default') },
 			dictionary_splat_pattern: [
 				{ '1': field('pattern') },
-				{ '.': merge('map_spread_pattern', ['dictionary_splat_pattern', 'splat_pattern_dictionary']) }
+				{
+					'.': merge('map_spread_pattern', ['dictionary_splat_pattern', 'splat_pattern_dictionary'], {
+						splat_pattern_dictionary: 'case'
+					})
+				}
 			],
 			expression_list: { '0': field('elements'), '1/1/0/0/1': field('elements') },
 			expression_statement_tuple: { '0': field('elements'), '1/0/1': field('elements') },
@@ -147,14 +151,24 @@ export default grammar(
 			list_pattern: { '1/0': field('elements') },
 			list_splat_pattern: [
 				{ '1': field('pattern') },
-				{ '.': merge('spread_pattern', ['list_splat_pattern', 'splat_pattern_list']) }
+				{
+					'.': merge('spread_pattern', ['list_splat_pattern', 'splat_pattern_list'], {
+						list_splat_pattern: 'target',
+						splat_pattern_list: 'case'
+					})
+				}
 			],
 			member_type: { '0': field('qualifier') },
 			named_expression: { '0': field('left'), '2': field('right') },
 			parenthesized_list_splat: { '1': field('expression') },
 			pattern_list: [
 				{ '0': field('elements'), '1/1/0/0/1': field('elements') },
-				{ '.': merge('bare_tuple_pattern', ['pattern_list', 'case_pattern_list']) }
+				{
+					'.': merge('bare_tuple_pattern', ['pattern_list', 'case_pattern_list'], {
+						pattern_list: 'target',
+						case_pattern_list: 'case'
+					})
+				}
 			],
 			print_statement_chevron: { '2/0': field('arguments') },
 			print_statement_plain: { '1': field('arguments') },

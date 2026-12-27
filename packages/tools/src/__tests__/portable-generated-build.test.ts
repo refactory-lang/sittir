@@ -457,13 +457,21 @@ describe('a fixed-text arm builds as its kind id', () => {
 		expect(await builtText(grammar, structure)).toBe(rendered);
 	});
 
+	it('typescript: a namespace export builds at the root', async () => {
+		expect(await builtText('typescript', { $path: 'declaration.export.namespace', name: { $path: 'identifier', $value: 'x' } })).toBe('* as x');
+	});
+
 	it.each([
-		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'x' } }, 'x'],
-		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'default' } }, 'default'],
-		[{ $path: 'clause.export.specifier', name: 'x', alias: { $path: 'identifier', $value: 'y' } }, 'x as y'],
-		[{ $path: 'clause.export.namespace', name: { $path: 'identifier', $value: 'x' } }, '* as x']
-	] as const)('typescript: %j builds where a fixed-text arm shares its path', async (structure, rendered) => {
-		expect(await builtText('typescript', structure)).toBe(rendered);
+		[{ name: { $path: 'identifier', $value: 'x' } }, 'x'],
+		[{ name: { $path: 'identifier', $value: 'default' } }, 'default'],
+		[{ local: 'x', name: { $path: 'identifier', $value: 'y' } }, 'x as y']
+	] as const)('typescript: the specifier %j builds in its clause, where a fixed-text arm shares its path', async (slots, rendered) => {
+		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'declaration.export.specifier', ...slots }] };
+		expect(await builtText('typescript', { $path: 'statement.export', exportClause })).toBe(`export { ${rendered} };`);
+	});
+
+	it('typescript: a specifier has no root build, since a local export and a re-export each have one', async () => {
+		await expect(builtText('typescript', { $path: 'declaration.export.specifier', name: 'x' })).rejects.toThrow('typescript builds no declaration.export.specifier');
 	});
 
 	it.each([
@@ -750,7 +758,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 });
 
 const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
-	python: ['declaration.function has no slot decorators', 'declaration.type.class has no slot decorators', 'expression.collection.tuple.bare.elements takes no expression.slice'],
+	python: ['declaration.function has no slot attributes', 'declaration.type.class has no slot attributes', 'expression.collection.tuple.bare.elements takes no expression.slice'],
 	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.parameter.receiver has no slot attributes', 'declaration.parameter.variadic has no slot attributes', 'declaration.type_parameter has no slot attributes'],
 	typescript: ['declaration.member.method has no slot attributes']
 };

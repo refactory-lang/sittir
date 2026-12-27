@@ -25,7 +25,7 @@ type MemberInput<T, G extends GrammarMap, D, S, N, B> = T extends readonly unkno
 		? AtMostOneInput<MemberInput<T[number], G, D, S, N, B>>
 		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, B> }
 	: T extends { readonly $path: infer P }
-		? Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>)
+		? T | Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>)
 		: T;
 
 type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>, BareText<G, R, M>>;

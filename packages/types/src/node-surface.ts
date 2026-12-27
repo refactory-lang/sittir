@@ -156,7 +156,8 @@ type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
 type NarrowingMarkers = NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts;
 /** A node of kind `S` read as narrower than its kind: a slot in `Reads` reads as given there, and every other slot as `S` reads it. Its `$with` setters take what `S`'s take. Each returns the node with the slot read as the value given, as far as the value's type tells, and with the other slots' narrowings kept, except those that setting this slot clears. */
 export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Reads> } & Omit<S, keyof Reads> & Reads & { readonly [NarrowingMember]?: Admit<R> };
-type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] };
+/** The slots `K` of a node read as `R`, each giving the bound node of the kind `R` names. A project's declaration file names it where it writes out the type of a read. */
+export type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] };
 type MembersOf<S, K extends PropertyKey> = S extends { readonly [P in K]: infer M } ? M : {};
 type NarrowedSetters<S, R, Reads> = {
 	readonly [P in keyof SlotHintsOf<S> & keyof MembersOf<S, '$with'>]: (SlotRest<S, P> extends true ? NarrowedItemsSetter<S, R, Reads, P> : NarrowedValueSetter<S, R, Reads, P>) &
