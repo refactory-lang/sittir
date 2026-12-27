@@ -19,6 +19,7 @@ export type * from './types.js';
 export type * from './options.js';
 export type { IsGuards } from './is.js';
 export type { PythonAPI } from './api.js';
+export type { PythonMap } from './portable/map.js';
 export type { CSTNode } from '@sittir/types';
 export type Engine<M extends ApiSurface = 'default'> = EngineOf<PythonAPI, M>;
 
