@@ -158,11 +158,15 @@ pub enum PlanSpec {
         #[serde(flatten)]
         slots: Slots,
         text: String,
+        #[serde(default)]
+        at: Option<i64>,
     },
     Match {
         #[serde(flatten)]
         slots: Slots,
         pattern: String,
+        #[serde(default)]
+        at: Option<i64>,
     },
     Present {
         #[serde(flatten)]
@@ -175,7 +179,9 @@ pub enum PlanSpec {
     Count {
         #[serde(flatten)]
         slots: Slots,
-        min: u32,
+        min: u64,
+        #[serde(default)]
+        below: Option<u64>,
     },
     Delimiter { delimiter: u8 },
     Is {
@@ -211,11 +217,11 @@ pub enum Anchor {
 
 /// A [`PlanSpec`] with its patterns compiled.
 pub enum Plan {
-    Eq { slots: Slots, text: String },
-    Match { slots: Slots, pattern: regex::bytes::Regex },
+    Eq { slots: Slots, text: String, at: Option<i64> },
+    Match { slots: Slots, pattern: regex::bytes::Regex, at: Option<i64> },
     Present { slots: Slots },
     Absent { slots: Slots },
-    Count { slots: Slots, min: u32 },
+    Count { slots: Slots, min: u64, below: Option<u64> },
     Delimiter(crate::types::Delimiter),
     Is { subject: Subject, types: Vec<crate::types::KindId> },
     Child { slots: Slots, anchor: Option<Anchor>, of: Box<Plan> },
@@ -258,14 +264,15 @@ impl Plan {
     /// back-reference, a look-around) is refused, never matched differently.
     pub fn compile(spec: PlanSpec) -> Result<Plan, String> {
         Ok(match spec {
-            PlanSpec::Eq { slots, text } => Plan::Eq { slots, text },
-            PlanSpec::Match { slots, pattern } => Plan::Match {
+            PlanSpec::Eq { slots, text, at } => Plan::Eq { slots, text, at },
+            PlanSpec::Match { slots, pattern, at } => Plan::Match {
                 slots,
                 pattern: crate::pattern::compile(&pattern)?,
+                at,
             },
             PlanSpec::Present { slots } => Plan::Present { slots },
             PlanSpec::Absent { slots } => Plan::Absent { slots },
-            PlanSpec::Count { slots, min } => Plan::Count { slots, min },
+            PlanSpec::Count { slots, min, below } => Plan::Count { slots, min, below },
             PlanSpec::Delimiter { delimiter } => Plan::Delimiter(crate::types::Delimiter(delimiter)),
             PlanSpec::Is { own, slots, types } => Plan::Is {
                 subject: match (own, slots) {
@@ -284,9 +291,9 @@ impl Plan {
 
     /// Whether the node `at`, found through `nodes` and read as `kind`,
     /// satisfies the condition: a comparison holds when some value its slot
-    /// holds has the text or matches, a presence leaf when the slot holds a
+    /// holds, or the one at its place `at` (`hit_at`), has the text or matches, a presence leaf when the slot holds a
     /// value, an absence leaf when the node's slot was read and holds none
-    /// (`slot_hits`), a count leaf when it holds at least `min` values, a delimiter
+    /// (`slot_hits`), a count leaf when it holds at least `min` values and fewer than `below`, a delimiter
     /// leaf when the read stamps one of its delimiters on the node, an `is`
     /// leaf when a node or unit the slot holds (or the node itself) has one of
     /// the types, and a child step when its condition holds on one of the
@@ -295,17 +302,14 @@ impl Plan {
     /// doesn't carry.
     pub fn holds(&self, nodes: &mut dyn Nodes<'_>, at: &Kid, kind: crate::types::KindId, ctx: &QueryCtx<'_>) -> bool {
         match self {
-            Plan::Eq { slots, text } => any_hit(nodes, at, ctx, slots, |hit| hit.text == text.as_bytes()),
-            Plan::Match { slots, pattern } => any_hit(nodes, at, ctx, slots, |hit| pattern.is_match(hit.text)),
+            Plan::Eq { slots, text, at: place } => hit_at(nodes, at, ctx, slots, *place, |hit| hit.text == text.as_bytes()),
+            Plan::Match { slots, pattern, at: place } => hit_at(nodes, at, ctx, slots, *place, |hit| pattern.is_match(hit.text)),
             Plan::Present { slots } => any_hit(nodes, at, ctx, slots, |_| true),
             Plan::Absent { slots } => {
                 let mut empty = true;
                 slot_hits(nodes, at, ctx, slots, &mut |_| empty = false) && empty
             }
-            Plan::Count { slots, min } => {
-                let mut held = 0u32;
-                slot_hits(nodes, at, ctx, slots, &mut |_| held += 1) && held >= *min
-            }
+            Plan::Count { slots, min, below } => hits_held(nodes, at, ctx, slots).is_some_and(|held| held >= *min && below.is_none_or(|below| held < below)),
             Plan::Delimiter(delimiter) => (ctx.delimiter)(nodes, at).is_some_and(|stamped| stamped.has(*delimiter)),
             Plan::Is { subject: Subject::Slots(slots), types } => any_hit(nodes, at, ctx, slots, |hit| hit.node.is_some_and(|(_, kind)| types.contains(&kind))),
             Plan::Is { subject: Subject::Own, types } => types.contains(&kind),
@@ -340,6 +344,31 @@ impl Plan {
 fn any_hit(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, mut test: impl FnMut(&Hit<'_>) -> bool) -> bool {
     let mut found = false;
     slot_hits(nodes, at, ctx, slots, &mut |hit| found |= test(&hit)) && found
+}
+
+/// How many values the slot holds on the node `at`; `None` where the slot
+/// was not read (`slot_hits`).
+fn hits_held(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots) -> Option<u64> {
+    let mut held = 0;
+    slot_hits(nodes, at, ctx, slots, &mut |_| held += 1).then_some(held)
+}
+
+/// `any_hit` over the one value at `place`, counted from the end when
+/// negative, and over every value without one. A place past either end holds
+/// no value.
+fn hit_at(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, place: Option<i64>, mut test: impl FnMut(&Hit<'_>) -> bool) -> bool {
+    let Some(place) = place else { return any_hit(nodes, at, ctx, slots, test) };
+    let place = match u64::try_from(place) {
+        Ok(place) => Some(place),
+        Err(_) => hits_held(nodes, at, ctx, slots).and_then(|held| held.checked_sub(place.unsigned_abs())),
+    };
+    let Some(place) = place else { return false };
+    let mut index = 0;
+    any_hit(nodes, at, ctx, slots, |hit| {
+        let named = index == place;
+        index += 1;
+        named && test(hit)
+    })
 }
 
 /// Visit each value the slot holds on the node `at`, found through `nodes`,
@@ -513,6 +542,36 @@ mod tests {
         assert_eq!(eval(&absent(("source_file", 0)), "struct A;\n", "source_file"), [false], "the struct is a child the read cannot route");
         assert_eq!(eval(&absent(("integer_literal", 1)), "const A: u8 = 1u8;\nconst B: i32 = 2;\n", "integer_literal"), [false, true]);
         assert_eq!(eval(&absent(("match_pattern", 1)), "fn f() { match a { b => c } }\n", "match_pattern"), [false], "an envelope has one slot");
+    }
+
+    #[test]
+    fn a_comparison_at_a_place_reads_that_value_alone() {
+        let source = "fn a() {}\nfn b(x: u8) {}\nfn c(x: u8, y: u8) {}\n";
+        let at = |place: i64, text: &str| {
+            let eq = plan(&format!(r#"{{"op":"eq","at":{place},"text":"{text}",{}}}"#, slots(&[("parameters", 0)])));
+            let matches = plan(&format!(r#"{{"op":"match","at":{place},"pattern":"^{text}$",{}}}"#, slots(&[("parameters", 0)])));
+            let held = eval(&eq, source, "parameters");
+            assert_eq!(held, eval(&matches, source, "parameters"));
+            held
+        };
+        assert_eq!(at(0, "x: u8"), [false, true, true]);
+        assert_eq!(at(1, "x: u8"), [false, false, false]);
+        assert_eq!(at(1, "y: u8"), [false, false, true]);
+        assert_eq!(at(-1, "x: u8"), [false, true, false]);
+        assert_eq!(at(-2, "x: u8"), [false, false, true]);
+        assert_eq!(at(-3, "x: u8"), [false, false, false]);
+        assert_eq!(at(i64::MIN, "x: u8"), [false, false, false]);
+    }
+
+    #[test]
+    fn a_count_leaf_holds_from_its_minimum_and_below_its_bound() {
+        let source = "fn a() {}\nfn b(x: u8) {}\nfn c(x: u8, y: u8) {}\n";
+        let count = |bounds: &str, of: (&str, u16)| eval(&plan(&format!(r#"{{"op":"count",{bounds},{}}}"#, slots(&[of]))), source, "parameters");
+        assert_eq!(count(r#""min":1"#, ("parameters", 0)), [false, true, true]);
+        assert_eq!(count(r#""min":1,"below":2"#, ("parameters", 0)), [false, true, false]);
+        assert_eq!(count(r#""min":0,"below":1"#, ("parameters", 0)), [true, false, false]);
+        assert_eq!(count(r#""min":0,"below":0"#, ("parameters", 0)), [false, false, false]);
+        assert_eq!(count(r#""min":0,"below":9"#, ("function_item", 0)), [false, false, false], "parameters have no slot of that kind");
     }
 
     #[test]

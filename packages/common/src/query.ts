@@ -1,6 +1,8 @@
 import type {
 	AnyUntypedNode,
 	Cond,
+	CountRef,
+	ItemPlace,
 	KindMembership,
 	PortableKind,
 	PortableNamespace,
@@ -13,6 +15,7 @@ import type {
 	Recorder,
 	SlotRef,
 	SlotSubject,
+	TextRef,
 	NodeCoordinate
 } from '@sittir/types';
 import { inTreeEngine } from './engine-scope.ts';
@@ -686,12 +689,40 @@ function cond(plan: QueryPlan): Cond {
 	}) as unknown as Cond;
 }
 
+function wholeCount(name: string, value: number): number {
+	if (!Number.isSafeInteger(value) || value < 0) refuse(`query: ${name} takes a whole number from 0`);
+	return value;
+}
+
+function countRef(slot: string, subject: SlotSubject): () => CountRef {
+	const counted = (min: number, below?: number): Cond => cond({ op: 'count', min, ...(below === undefined ? {} : { below }), slots: subject.slots });
+	return () =>
+		Object.freeze({
+			eq: (count: number) => counted(wholeCount(`${slot}.count().eq`, count), count + 1),
+			lt: (count: number) => counted(0, wholeCount(`${slot}.count().lt`, count)),
+			lte: (count: number) => counted(0, wholeCount(`${slot}.count().lte`, count) + 1),
+			gt: (count: number) => counted(wholeCount(`${slot}.count().gt`, count) + 1),
+			gte: (count: number) => counted(wholeCount(`${slot}.count().gte`, count))
+		});
+}
+
 function slotRef(slot: string, subject: SlotSubject, is: (flag: string) => Cond): SlotRef<string> {
 	return Object.freeze({
 		is,
+		count: countRef(slot, subject),
+		at(index: number) {
+			if (!Number.isSafeInteger(index)) refuse(`query: ${slot}.at takes a whole number`);
+			return textRef(`${slot}.at(${index})`, subject, { at: index + 0 });
+		},
+		...textRef(slot, subject, {})
+	});
+}
+
+function textRef(slot: string, subject: SlotSubject, place: ItemPlace): TextRef {
+	return Object.freeze({
 		eq(text: string) {
 			if (typeof text !== 'string') refuse(`query: ${slot}.eq takes the text to compare`);
-			return cond({ op: 'eq', slots: subject.slots, text });
+			return cond({ op: 'eq', ...place, slots: subject.slots, text });
 		},
 		match(pattern: RegExp) {
 			if (!(pattern instanceof RegExp)) refuse(`query: ${slot}.match takes a RegExp`);
@@ -699,7 +730,7 @@ function slotRef(slot: string, subject: SlotSubject, is: (flag: string) => Cond)
 				refuse(`query: ${slot}.match: flags ${pattern.flags} have no native equivalent`);
 			const refusal = patternRefusal(pattern.source);
 			if (refusal !== undefined) refuse(`query: ${slot}.match: ${refusal}`);
-			return cond({ op: 'match', slots: subject.slots, pattern: pattern.source });
+			return cond({ op: 'match', ...place, slots: subject.slots, pattern: pattern.source });
 		}
 	});
 }
@@ -708,6 +739,7 @@ function presenceRef(slot: string, subject: SlotSubject, keyword: string): Prese
 	const refuseText = (): never =>
 		refuse(`query: ${slot} holds the presence of ${JSON.stringify(keyword)}; compare it with eq(true) or eq(false)`);
 	return Object.freeze({
+		count: countRef(slot, subject),
 		eq(present: boolean) {
 			if (typeof present !== 'boolean') refuseText();
 			return cond({ op: present ? 'present' : 'absent', slots: subject.slots });
@@ -725,7 +757,9 @@ function shapeRef(context: Context, slot: string): SlotRef<string> {
 	return Object.freeze({
 		eq: (value: string) => (typeof value === 'boolean' ? presence.eq(value) : text.eq(value)),
 		match: text.match,
-		is: text.is
+		is: text.is,
+		at: text.at,
+		count: text.count
 	});
 }
 

@@ -35,6 +35,8 @@ describe.each(['arena', 'object'] as const)('where the evaluators still differ, 
 		ts.dispose();
 	});
 
+	// No condition a caller can record reaches this one: the generator alone writes a delimiter test, and always on the list
+	// itself or through a step to it. Bindings that ask it of a wrapper are where the generator has to refuse it, or step to the list.
 	it("a delimiter test on a node that wraps a list reads the list's flags in JavaScript alone", () => {
 		const root = rs.parse('fn f() { g(1u8, 2,); }\n');
 		const trailing: QueryPlan = { op: 'delimiter', delimiter: Delimiter.Trailing };

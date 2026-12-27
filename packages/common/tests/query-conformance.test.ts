@@ -13,9 +13,12 @@ import { slotSubjects } from './support/slot-subjects.ts';
 
 type KindName = Extract<keyof typeof TSKindId, string>;
 type Facet = { readonly $children: View; readonly $descendants: View };
+type Texts = { eq(value: string | boolean): unknown; match(pattern: RegExp): unknown };
+type Comparison = 'eq' | 'lt' | 'lte' | 'gt' | 'gte';
+type Slot = Texts & { at(index: number): Texts; count(): Record<Comparison, (count: number) => unknown> };
 type View = Iterable<unknown> & {
 	ofType(kind: number): View;
-	where(condition: (c: Record<string, { eq(value: string | boolean): unknown; match(pattern: RegExp): unknown }>) => unknown): View;
+	where(condition: (c: Record<string, Slot>) => unknown): View;
 	filter(keep: (node: { $text(): string }) => boolean): View;
 	find(): unknown;
 	at(index: number): unknown;
@@ -396,6 +399,90 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 
 		it.each(UNIT_ANCHORS)('anchored %s, for %s, holds on %j of lists of units and nodes, a unit taking a place as a node does', (anchor, kind, selects) => {
 			expect(inTuples(stepInto(slotOf('TupleTypeElements', 'items'), anchor), { op: 'is', self: true, types: [K[kind]!] })).toEqual(everywhere(selects));
+		});
+	});
+
+	describe('the item at a place, and how many a slot holds', () => {
+		const { root, labelled, facet } = read(ANCHORED);
+		const names = ['n', 'o', 'p', 'q'];
+		const blocks = names.map((_, i) => labelled.at(`statements[${i}].body`) as object);
+		const statements = slotOf('Block', 'statements');
+		const selected = (holds: (node: object, i: number) => boolean | undefined): string => names.filter((_, i) => holds(blocks[i]!, i)).join('');
+		const answers = (where: Parameters<View['where']>[0], plan: QueryPlan) => {
+			const walked = new Set([...facet.$descendants.ofType(K.Block!).where(where)].map((node) => sourceTextOf(node as object)));
+			const native = treeOf(root)!.query!.planHolds(blocks.map((node) => nodeAddressOf(node as never)!), plan);
+			return {
+				walk: selected((node) => walked.has(sourceTextOf(node)!)),
+				native: selected((_, i) => native[i]),
+				javascript: selected((node) => reads(node, onItself(plan)))
+			};
+		};
+		const all = (selects: string) => ({ walk: selects, native: selects, javascript: selects });
+
+		it.each([
+			[0, 'a;', 'opq'],
+			[0, 'b;', ''],
+			[1, 'b;', 'pq'],
+			[2, 'c;', 'q'],
+			[3, 'c;', ''],
+			[-1, 'a;', 'o'],
+			[-1, 'c;', 'q'],
+			[-2, 'b;', 'q'],
+			[-3, 'a;', 'q'],
+			[-4, 'a;', '']
+		] as const)('at(%i) with the text %s holds on %j of blocks of no statement to three', (at, text, selects) => {
+			expect(answers((c) => c.statements!.at(at).eq(text), { op: 'eq', at, ...statements, text })).toEqual(all(selects));
+			expect(answers((c) => c.statements!.at(at).match(new RegExp(`^${text}$`)), { op: 'match', at, ...statements, pattern: `^${text}$` })).toEqual(all(selects));
+		});
+
+		it.each([
+			['eq', 0, 'n', { min: 0, below: 1 }],
+			['eq', 2, 'p', { min: 2, below: 3 }],
+			['lt', 0, '', { min: 0, below: 0 }],
+			['lt', 2, 'no', { min: 0, below: 2 }],
+			['lte', 2, 'nop', { min: 0, below: 3 }],
+			['gt', 0, 'opq', { min: 1 }],
+			['gt', 2, 'q', { min: 3 }],
+			['gte', 0, 'nopq', { min: 0 }],
+			['gte', 2, 'pq', { min: 2 }]
+		] as const)('count().%s(%i) holds on %j of them', (comparison, count, selects, bounds) => {
+			expect(answers((c) => c.statements!.count()[comparison](count), { op: 'count', ...bounds, ...statements })).toEqual(all(selects));
+		});
+
+		it('fails on a slot the node does not have, and its negation holds', () => {
+			const elsewhere = slotOf('TupleTypeElements', 'items');
+			const tests: readonly QueryPlan[] = [
+				{ op: 'eq', at: 0, ...elsewhere, text: 'a;' },
+				{ op: 'eq', at: -1, ...elsewhere, text: 'a;' },
+				{ op: 'count', min: 0, below: 1, ...elsewhere },
+				{ op: 'count', min: 0, below: 9, ...elsewhere },
+				{ op: 'count', min: 0, ...elsewhere }
+			];
+			const held = (plan: QueryPlan) => [treeOf(root)!.query!.planHolds([nodeAddressOf(blocks[1] as never)!], plan)[0], reads(blocks[1], onItself(plan))];
+			for (const plan of tests) {
+				expect(held(plan), JSON.stringify(plan)).toEqual([false, false]);
+				expect(held({ op: 'not', of: plan }), JSON.stringify(plan)).toEqual([true, true]);
+			}
+		});
+
+		it('counts a keyword that is there as one, and one that is not as none', () => {
+			const { root: functions, labelled: functionLabels, facet: walk } = read('async fn s() {}\nfn t() {}\n');
+			const nodes = [0, 1].map((i) => functionLabels.at(`statements[${i}]`) as object);
+			const named = (count: number) => [...walk.$descendants.ofType(K.FunctionItem!).where((c) => c.async!.count().eq(count))].map((node) => nodes.findIndex((held) => sourceTextOf(held) === sourceTextOf(node as object)));
+			expect([named(0), named(1)]).toEqual([[1], [0]]);
+			const one: QueryPlan = { op: 'count', min: 1, below: 2, ...slotOf('FunctionItem', 'async') };
+			expect(treeOf(functions)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), one)).toEqual([true, false]);
+			expect(nodes.map((node) => reads(node, onItself(one)))).toEqual([true, false]);
+		});
+
+		it('refuses a place that is not whole and a count that is not a whole number from 0, before the walk', () => {
+			const blocksWhere = (where: Parameters<View['where']>[0]) => () => facet.$descendants.ofType(K.Block!).where(where);
+			for (const place of [0.5, Number.NaN, Number.POSITIVE_INFINITY, '0', undefined]) expect(blocksWhere((c) => c.statements!.at(place as number).eq('a;')), String(place)).toThrow(/at takes a whole number/);
+			for (const comparison of ['eq', 'lt', 'lte', 'gt', 'gte'] as const)
+				for (const count of [-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, '2', undefined])
+					expect(blocksWhere((c) => c.statements!.count()[comparison](count as number)), `${comparison} ${String(count)}`).toThrow(/takes a whole number from 0/);
+			expect(blocksWhere((c) => c.statements!.at(0).eq(1 as never))).toThrow(/takes the text to compare/);
+			expect(() => facet.$descendants.where((c) => c.statements!.at(0.5).eq('a;')), 'where the kinds are not known yet').toThrow(/at takes a whole number/);
 		});
 	});
 

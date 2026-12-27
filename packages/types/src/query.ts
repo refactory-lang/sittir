@@ -3,7 +3,7 @@ import type { CountedHintOf, ModifiersHintOf, NarrowTo, SlotModifiersHintOf, Slo
 import type { PortableKind, PortableNamespace } from './portable.ts';
 import type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
-export type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
+export type { ItemPlace, QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
 /** A language's kind membership: which node types count as a given kind. */
 export interface KindMembership {
@@ -74,12 +74,31 @@ export interface Cond {
 	not(): Cond;
 }
 
-/** One slot of a `where` recorder. A comparison holds when some value in the slot has the text or matches, or carries the modifier. */
-export interface SlotRef<F extends string = never> {
-	/** Holds when a value in the slot has exactly `text`. */
+/** What `count()` of a `where` recorder's slot compares: how many values the slot holds. On a node without the slot every comparison fails. */
+export interface CountRef {
+	/** Holds when the slot holds exactly `count` values. @throws When `count` is not a whole number from 0. */
+	eq(count: number): Cond;
+	/** Holds when the slot holds fewer than `count` values. @throws When `count` is not a whole number from 0. */
+	lt(count: number): Cond;
+	/** Holds when the slot holds `count` values or fewer. @throws When `count` is not a whole number from 0. */
+	lte(count: number): Cond;
+	/** Holds when the slot holds more than `count` values. @throws When `count` is not a whole number from 0. */
+	gt(count: number): Cond;
+	/** Holds when the slot holds `count` values or more. @throws When `count` is not a whole number from 0. */
+	gte(count: number): Cond;
+}
+
+interface Counted {
+	/** How many values the slot holds, to compare: none where a value is missing, a list is empty or a keyword isn't there, and one for an empty text. */
+	count(): CountRef;
+}
+
+/** The texts a `where` recorder compares: those of a slot's values, or of the one value `at` names. */
+export interface TextRef {
+	/** Holds when a value compared has exactly `text`. */
 	eq(text: string): Cond;
 	/**
-	 * Holds when a value in the slot matches `pattern`, which is read as JavaScript reads it under the `u` flag, with or without
+	 * Holds when a value compared matches `pattern`, which is read as JavaScript reads it under the `u` flag, with or without
 	 * that flag. `\w`, `\d` and `\b` know ASCII alone: spell a letter, digit or underscore of any script `[\p{L}\p{N}_]`, and a
 	 * digit `\p{Nd}`. A character that Unicode added or reclassified recently can be judged by another version of Unicode than
 	 * the JavaScript engine's own.
@@ -89,6 +108,17 @@ export interface SlotRef<F extends string = never> {
 	 * as `\p{L}{1,1000}`, or that names a property the native matcher doesn't know.
 	 */
 	match(pattern: RegExp): Cond;
+}
+
+/** One slot of a `where` recorder. A comparison holds when some value in the slot has the text or matches, or carries the modifier. */
+export interface SlotRef<F extends string = never> extends TextRef, Counted {
+	/**
+	 * The one value at `index`, counted from the end when negative, as an array's `at` counts. A comparison on it fails where the
+	 * slot holds no value there.
+	 *
+	 * @throws When `index` is not a whole number.
+	 */
+	at(index: number): TextRef;
 	/**
 	 * Holds when a value in the slot carries the vocabulary modifier `flag`: it is of a kind that always carries it, such as an enum
 	 * member whose fixed text spells it, or of a kind that carries it by its own slots and its slots do (rust `move` on a
@@ -99,8 +129,8 @@ export interface SlotRef<F extends string = never> {
 	is(flag: F): Cond;
 }
 
-/** One keyword slot of a `where` recorder: the slot holds a keyword's presence, once or repeated. */
-export interface PresenceRef {
+/** One keyword slot of a `where` recorder: the slot holds a keyword's presence, once or repeated, and `count()` how often. */
+export interface PresenceRef extends Counted {
 	/**
 	 * Holds when the keyword is present (`true`), or when the node has the slot and the keyword is absent (`false`). On a node
 	 * without the slot neither holds, and `eq(true).not()` does.

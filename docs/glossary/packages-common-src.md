@@ -294,6 +294,18 @@ An accessor's member in the check a `where` runs before its view's kinds are kno
 
 The member of a slot that holds a keyword's presence. `eq(true)` records a `present` leaf over the slot and `eq(false)` an `absent` one, so the leaf carries no boolean. The two are not each other's negation: on a node without the slot both fail, and only `eq(true).not()` holds. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
 
+### `packages/common/src/query.ts::textRef`
+
+The text comparisons over a slot's values, or over the one at the place given. `slotRef` spreads them for the whole slot and calls it again for `at`, so both are refused and recorded by one code.
+
+### `packages/common/src/query.ts::countRef`
+
+A slot's `count()`: each of the five comparisons as one `count` leaf, by its `min` and `below`. The leaf tests that the node has the slot, so `eq(0)`, `lt` and `lte` fail on a node without it, where a negated minimum would hold.
+
+### `packages/common/src/query.ts::wholeCount`
+
+The operand of a count's comparison, refused unless it is a whole number from 0. The bounds a leaf carries are whole and never negative, and no other number can be right there.
+
 ### `packages/common/src/query-pattern.ts::patternRefusal`
 
 Why a pattern cannot be a condition's, or nothing when it can: JavaScript's own message when the source is not valid under `u`, or the construct that has no equal in the native evaluator (`unmatchedNatively`). The `where` recorder and the generator's reading of a `#match?` predicate both refuse by it, so no plan holds a pattern that only one evaluator can answer. A pattern the native matcher finds too large, or whose property it doesn't know, passes here and is refused where the plan is compiled (`sittir-core`'s `pattern.rs`), since only that library can tell.

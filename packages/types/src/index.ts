@@ -9,6 +9,7 @@ import type { HoldsTrivia, NodeMethods } from './engine-api.ts';
 export type {
 	Cond,
 	KindMembership,
+	CountRef,
 	PresenceRef,
 	QueryFacet,
 	QueryModifiers,
@@ -18,6 +19,7 @@ export type {
 	SlotModifierRefusal,
 	SlotModifierTest,
 	ModifierNameOf,
+	ItemPlace,
 	QueryPlan,
 	QuerySlotEntry,
 	NativeSlotReader,
@@ -28,6 +30,7 @@ export type {
 	SelfText,
 	SlotNameOf,
 	SlotRef,
+	TextRef,
 	SlotSubject,
 	View
 } from './query.ts';

@@ -9,7 +9,7 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
 | [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | texts of slots, keywords, flags and patterns are built; the node's own text, `some`, `at` and `count` aren't |
+| [4. Conditions](#4-conditions) | built, except the node's own text and `some` |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
@@ -91,8 +91,8 @@ ids.where('x');                                       // the whole text
 ids.where(/^get/);
 functions.where(f => f.name.match(/^_/).and(f.name.match(/^__/).not()));
 functions.where(f => f.parameters.some(p => p.name.eq('x')));
-classes.where(c => c.members.count().gt(3));
-calls.where(c => c.arguments.at(0).eq('x'));
+classBodies.where(b => b.members.count().gt(3));
+argumentLists.where(l => l.arguments.at(0).eq('x'));
 ```
 
 A condition is recorded: the function gets a stand-in for the node, calls its tests and returns the result. It runs once per kind, not once per node, and anew for each call of `where`, so a value from outside is the one it had at that call. A condition that can't be right is refused when the view is made, or, where the kinds aren't known yet, at the first node of the kind.
@@ -105,11 +105,13 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | `n.slot.eq(true)`, `n.slot.eq(false)` | the keyword is there, or isn't |
 | `n.is('async')`, `n.slot.is('async')` | the node, or some item of the slot, has that modifier |
 | `n.slot.some()`, `n.slot.some(p => …)` | the slot has an item; it has one item for which all of this holds. *Not built* |
-| `n.slot.at(i).eq('x')`, `n.slot.at(i).match(/p/)` | the item at that place passes, counted as an array counts. *Not built* |
-| `n.slot.count().eq(2)`, `.lt`, `.lte`, `.gt`, `.gte` | the slot has that many items. *Not built* |
+| `n.slot.at(i).eq('x')`, `n.slot.at(i).match(/p/)` | the item at that place passes, counted as an array counts: `at(-1)` is the last. A place past either end fails |
+| `n.slot.count().eq(2)`, `.lt`, `.lte`, `.gt`, `.gte` | the slot has that many items |
 | `a.and(b)`, `a.or(b)`, `a.not()` | both, one, or not |
 
 - **Two tests can be met by two items.** `n.ps.some(a).and(n.ps.some(b))` holds when one parameter meets `a` and another `b`. `n.ps.some(p => a(p).and(b(p)))` asks for one that meets both. `not` turns the finished condition round.
+- **A list node that fills a slot is one item,** as in the slot's view. A call's `arguments` holds one, the list, and its items are asked of that list's own slot.
+- **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
 - **Texts are compared as they are written.** Nothing is cut off, decoded or folded.
 - **What the function may return:** a recorded condition, and nothing else. `n => n.name === 'x'` gives a plain `false` and is refused. JavaScript's `&&`, `||` and `? :` can't be recorded: `a && b` quietly returns `b`. Write `a.and(b)`.
