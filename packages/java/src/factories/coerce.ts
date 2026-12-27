@@ -6096,14 +6096,12 @@ export function coerceToDimensionsExpr<const I extends T.DimensionsExpr.Loose>(
 ): ReturnType<typeof F.buildDimensionsExpr>;
 
 export function coerceToDimensionsExpr(input: T.DimensionsExpr.Loose): ReturnType<typeof F.buildDimensionsExpr> {
-	if (!_isLooseConfig<T.DimensionsExpr.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.DimensionsExpr, input);
-		return input as unknown as ReturnType<typeof F.buildDimensionsExpr>;
-	}
-	currentHandle()?.admit?.(TSKindId.DimensionsExpr, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.DimensionsExpr)) return input as unknown as ReturnType<typeof F.buildDimensionsExpr>;
+	const _cfg = (_isConfig(input) ? input : { length: input }) as T.DimensionsExpr.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.DimensionsExpr, [_cfg], undefined, true);
 	return F.buildDimensionsExpr({
-		attributes: _each(input.attributes, _resolve11, 'DimensionsExpr.attributes'),
-		length: _resolve_expression(input.length, 'DimensionsExpr.length')
+		attributes: _each(_cfg.attributes, _resolve11, 'DimensionsExpr.attributes'),
+		length: _resolve_expression(_cfg.length, 'DimensionsExpr.length')
 	});
 }
 
@@ -6368,14 +6366,13 @@ export function coerceToSwitchBlockStatementGroup<const I extends T.SwitchBlockS
 export function coerceToSwitchBlockStatementGroup(
 	input: T.SwitchBlockStatementGroup.Loose
 ): ReturnType<typeof F.buildSwitchBlockStatementGroup> {
-	if (!_isLooseConfig<T.SwitchBlockStatementGroup.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.SwitchBlockStatementGroup, input);
+	if (isNodeOfKind(input, TSKindId.SwitchBlockStatementGroup))
 		return input as unknown as ReturnType<typeof F.buildSwitchBlockStatementGroup>;
-	}
-	currentHandle()?.admit?.(TSKindId.SwitchBlockStatementGroup, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { switchLabel: input }) as T.SwitchBlockStatementGroup.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.SwitchBlockStatementGroup, [_cfg], undefined, true);
 	return F.buildSwitchBlockStatementGroup({
-		switchLabel: _resolve_switch_label(input.switchLabel, 'SwitchBlockStatementGroup.switchLabel'),
-		statements: listStorage<any>(_each(input.statements, _resolve_statement, 'SwitchBlockStatementGroup.statements'))
+		switchLabel: _resolve_switch_label(_cfg.switchLabel, 'SwitchBlockStatementGroup.switchLabel'),
+		statements: listStorage<any>(_each(_cfg.statements, _resolve_statement, 'SwitchBlockStatementGroup.statements'))
 	});
 }
 
@@ -6546,14 +6543,13 @@ export function coerceToAssertStatement<const I extends T.AssertStatement.Loose>
 ): ReturnType<typeof F.buildAssertStatement>;
 
 export function coerceToAssertStatement(input: T.AssertStatement.Loose): ReturnType<typeof F.buildAssertStatement> {
-	if (!_isLooseConfig<T.AssertStatement.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.AssertStatement, input);
+	if (isNodeOfKind(input, TSKindId.AssertStatement))
 		return input as unknown as ReturnType<typeof F.buildAssertStatement>;
-	}
-	currentHandle()?.admit?.(TSKindId.AssertStatement, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { condition: input }) as T.AssertStatement.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.AssertStatement, [_cfg], undefined, true);
 	return F.buildAssertStatement({
-		condition: _resolve_expression(input.condition, 'AssertStatement.condition'),
-		message: _resolve_expression(input.message, 'AssertStatement.message')
+		condition: _resolve_expression(_cfg.condition, 'AssertStatement.condition'),
+		message: _resolve_expression(_cfg.message, 'AssertStatement.message')
 	});
 }
 
@@ -7051,16 +7047,13 @@ export function coerceToRequiresModuleDirective<const I extends T.RequiresModule
 export function coerceToRequiresModuleDirective(
 	input: T.RequiresModuleDirective.Loose
 ): ReturnType<typeof F.buildRequiresModuleDirective> {
-	if (!_isLooseConfig<T.RequiresModuleDirective.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.RequiresModuleDirective, input);
+	if (isNodeOfKind(input, TSKindId.RequiresModuleDirective))
 		return input as unknown as ReturnType<typeof F.buildRequiresModuleDirective>;
-	}
-	currentHandle()?.admit?.(TSKindId.RequiresModuleDirective, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { module: input }) as T.RequiresModuleDirective.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RequiresModuleDirective, [_cfg], undefined, true);
 	return F.buildRequiresModuleDirective({
-		modifiers: listStorage<any>(
-			_each(input.modifiers, _resolve_requires_modifier, 'RequiresModuleDirective.modifiers')
-		),
-		module: _resolve26(input.module, 'RequiresModuleDirective.module')
+		modifiers: listStorage<any>(_each(_cfg.modifiers, _resolve_requires_modifier, 'RequiresModuleDirective.modifiers')),
+		module: _resolve26(_cfg.module, 'RequiresModuleDirective.module')
 	});
 }
 
@@ -7071,14 +7064,13 @@ export function coerceToExportsModuleDirective<const I extends T.ExportsModuleDi
 export function coerceToExportsModuleDirective(
 	input: T.ExportsModuleDirective.Loose
 ): ReturnType<typeof F.buildExportsModuleDirective> {
-	if (!_isLooseConfig<T.ExportsModuleDirective.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ExportsModuleDirective, input);
+	if (isNodeOfKind(input, TSKindId.ExportsModuleDirective))
 		return input as unknown as ReturnType<typeof F.buildExportsModuleDirective>;
-	}
-	currentHandle()?.admit?.(TSKindId.ExportsModuleDirective, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { package: input }) as T.ExportsModuleDirective.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.ExportsModuleDirective, [_cfg], undefined, true);
 	return F.buildExportsModuleDirective({
-		package: _resolve26(input.package, 'ExportsModuleDirective.package'),
-		modules: _each(input.modules, _resolve26, 'ExportsModuleDirective.modules')
+		package: _resolve26(_cfg.package, 'ExportsModuleDirective.package'),
+		modules: _each(_cfg.modules, _resolve26, 'ExportsModuleDirective.modules')
 	});
 }
 
@@ -7089,14 +7081,13 @@ export function coerceToOpensModuleDirective<const I extends T.OpensModuleDirect
 export function coerceToOpensModuleDirective(
 	input: T.OpensModuleDirective.Loose
 ): ReturnType<typeof F.buildOpensModuleDirective> {
-	if (!_isLooseConfig<T.OpensModuleDirective.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.OpensModuleDirective, input);
+	if (isNodeOfKind(input, TSKindId.OpensModuleDirective))
 		return input as unknown as ReturnType<typeof F.buildOpensModuleDirective>;
-	}
-	currentHandle()?.admit?.(TSKindId.OpensModuleDirective, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { package: input }) as T.OpensModuleDirective.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.OpensModuleDirective, [_cfg], undefined, true);
 	return F.buildOpensModuleDirective({
-		package: _resolve26(input.package, 'OpensModuleDirective.package'),
-		modules: _each(input.modules, _resolve26, 'OpensModuleDirective.modules')
+		package: _resolve26(_cfg.package, 'OpensModuleDirective.package'),
+		modules: _each(_cfg.modules, _resolve26, 'OpensModuleDirective.modules')
 	});
 }
 
@@ -7144,14 +7135,13 @@ export function coerceToPackageDeclaration<const I extends T.PackageDeclaration.
 export function coerceToPackageDeclaration(
 	input: T.PackageDeclaration.Loose
 ): ReturnType<typeof F.buildPackageDeclaration> {
-	if (!_isLooseConfig<T.PackageDeclaration.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.PackageDeclaration, input);
+	if (isNodeOfKind(input, TSKindId.PackageDeclaration))
 		return input as unknown as ReturnType<typeof F.buildPackageDeclaration>;
-	}
-	currentHandle()?.admit?.(TSKindId.PackageDeclaration, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { name: input }) as T.PackageDeclaration.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.PackageDeclaration, [_cfg], undefined, true);
 	return F.buildPackageDeclaration({
-		attributes: _each(input.attributes, _resolve11, 'PackageDeclaration.attributes'),
-		name: _resolve26(input.name, 'PackageDeclaration.name')
+		attributes: _each(_cfg.attributes, _resolve11, 'PackageDeclaration.attributes'),
+		name: _resolve26(_cfg.name, 'PackageDeclaration.name')
 	});
 }
 
@@ -7162,14 +7152,13 @@ export function coerceToImportDeclaration<const I extends T.ImportDeclaration.Lo
 export function coerceToImportDeclaration(
 	input: T.ImportDeclaration.Loose
 ): ReturnType<typeof F.buildImportDeclaration> {
-	if (!_isLooseConfig<T.ImportDeclaration.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ImportDeclaration, input);
+	if (isNodeOfKind(input, TSKindId.ImportDeclaration))
 		return input as unknown as ReturnType<typeof F.buildImportDeclaration>;
-	}
-	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { argument: input }) as T.ImportDeclaration.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.ImportDeclaration, [_cfg], undefined, true);
 	return F.buildImportDeclaration({
-		static: typeof input.static === 'string' ? true : input.static,
-		argument: _resolve29(input.argument, 'ImportDeclaration.argument')
+		static: typeof _cfg.static === 'string' ? true : _cfg.static,
+		argument: _resolve29(_cfg.argument, 'ImportDeclaration.argument')
 	});
 }
 
@@ -7260,16 +7249,14 @@ export function coerceToEnumConstant<const I extends T.EnumConstant.Loose>(
 ): ReturnType<typeof F.buildEnumConstant>;
 
 export function coerceToEnumConstant(input: T.EnumConstant.Loose): ReturnType<typeof F.buildEnumConstant> {
-	if (!_isLooseConfig<T.EnumConstant.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.EnumConstant, input);
-		return input as unknown as ReturnType<typeof F.buildEnumConstant>;
-	}
-	currentHandle()?.admit?.(TSKindId.EnumConstant, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.EnumConstant)) return input as unknown as ReturnType<typeof F.buildEnumConstant>;
+	const _cfg = (_isConfig(input) ? input : { name: input }) as T.EnumConstant.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.EnumConstant, [_cfg], undefined, true);
 	return F.buildEnumConstant({
-		modifiers: _resolve_modifiers(input.modifiers, 'EnumConstant.modifiers'),
-		name: _resolve_identifier(input.name, 'EnumConstant.name'),
-		arguments: _resolve_argument_list(input.arguments, 'EnumConstant.arguments'),
-		body: _resolve_class_body(input.body, 'EnumConstant.body')
+		modifiers: _resolve_modifiers(_cfg.modifiers, 'EnumConstant.modifiers'),
+		name: _resolve_identifier(_cfg.name, 'EnumConstant.name'),
+		arguments: _resolve_argument_list(_cfg.arguments, 'EnumConstant.arguments'),
+		body: _resolve_class_body(_cfg.body, 'EnumConstant.body')
 	});
 }
 
@@ -7345,18 +7332,16 @@ export function coerceToTypeParameter<const I extends T.TypeParameter.Loose>(
 ): ReturnType<typeof F.buildTypeParameter>;
 
 export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<typeof F.buildTypeParameter> {
-	if (!_isLooseConfig<T.TypeParameter.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.TypeParameter, input);
-		return input as unknown as ReturnType<typeof F.buildTypeParameter>;
-	}
-	currentHandle()?.admit?.(TSKindId.TypeParameter, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.TypeParameter)) return input as unknown as ReturnType<typeof F.buildTypeParameter>;
+	const _cfg = (_isConfig(input) ? input : { name: input }) as T.TypeParameter.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.TypeParameter, [_cfg], undefined, true);
 	return F.buildTypeParameter({
-		attributes: _each(input.attributes, _resolve11, 'TypeParameter.attributes'),
-		name: _resolve_identifier(input.name, 'TypeParameter.name'),
+		attributes: _each(_cfg.attributes, _resolve11, 'TypeParameter.attributes'),
+		name: _resolve_identifier(_cfg.name, 'TypeParameter.name'),
 		bounds:
-			Array.isArray(input.bounds) && input.bounds.length > 0
-				? coerceToTypeBound(...(input.bounds as unknown as Parameters<typeof coerceToTypeBound>))
-				: _resolve_type_bound(input.bounds, 'TypeParameter.bounds')
+			Array.isArray(_cfg.bounds) && _cfg.bounds.length > 0
+				? coerceToTypeBound(...(_cfg.bounds as unknown as Parameters<typeof coerceToTypeBound>))
+				: _resolve_type_bound(_cfg.bounds, 'TypeParameter.bounds')
 	});
 }
 
@@ -7819,18 +7804,17 @@ export function coerceToVariableDeclarator<const I extends T.VariableDeclarator.
 export function coerceToVariableDeclarator(
 	input: T.VariableDeclarator.Loose
 ): ReturnType<typeof F.buildVariableDeclarator> {
-	if (!_isLooseConfig<T.VariableDeclarator.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.VariableDeclarator, input);
+	if (isNodeOfKind(input, TSKindId.VariableDeclarator))
 		return input as unknown as ReturnType<typeof F.buildVariableDeclarator>;
-	}
-	currentHandle()?.admit?.(TSKindId.VariableDeclarator, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { name: input }) as T.VariableDeclarator.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.VariableDeclarator, [_cfg], undefined, true);
 	return F.buildVariableDeclarator({
-		name: _resolve23(input.name, 'VariableDeclarator.name'),
+		name: _resolve23(_cfg.name, 'VariableDeclarator.name'),
 		dimensions:
-			Array.isArray(input.dimensions) && input.dimensions.length > 0
-				? coerceToDimensions(...(input.dimensions as unknown as Parameters<typeof coerceToDimensions>))
-				: _resolve_dimensions(input.dimensions, 'VariableDeclarator.dimensions'),
-		value: _resolve35(input.value, 'VariableDeclarator.value')
+			Array.isArray(_cfg.dimensions) && _cfg.dimensions.length > 0
+				? coerceToDimensions(...(_cfg.dimensions as unknown as Parameters<typeof coerceToDimensions>))
+				: _resolve_dimensions(_cfg.dimensions, 'VariableDeclarator.dimensions'),
+		value: _resolve35(_cfg.value, 'VariableDeclarator.value')
 	});
 }
 
@@ -7920,14 +7904,12 @@ export function coerceToArrayType<const I extends T.ArrayType.Loose>(
 ): ReturnType<typeof F.buildArrayType>;
 
 export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F.buildArrayType> {
-	if (!_isLooseConfig<T.ArrayType.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ArrayType, input);
-		return input as unknown as ReturnType<typeof F.buildArrayType>;
-	}
-	currentHandle()?.admit?.(TSKindId.ArrayType, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.ArrayType)) return input as unknown as ReturnType<typeof F.buildArrayType>;
+	const _cfg = (_isConfig(input) ? input : { element: input }) as T.ArrayType.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.ArrayType, [_cfg], undefined, true);
 	return F.buildArrayType({
-		element: _resolve_unannotated_type(input.element, 'ArrayType.element'),
-		attributes: _each(input.attributes, _resolve11, 'ArrayType.attributes')
+		element: _resolve_unannotated_type(_cfg.element, 'ArrayType.element'),
+		attributes: _each(_cfg.attributes, _resolve11, 'ArrayType.attributes')
 	});
 }
 
@@ -7986,15 +7968,14 @@ export function coerceToReceiverParameter<const I extends T.ReceiverParameter.Lo
 export function coerceToReceiverParameter(
 	input: T.ReceiverParameter.Loose
 ): ReturnType<typeof F.buildReceiverParameter> {
-	if (!_isLooseConfig<T.ReceiverParameter.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ReceiverParameter, input);
+	if (isNodeOfKind(input, TSKindId.ReceiverParameter))
 		return input as unknown as ReturnType<typeof F.buildReceiverParameter>;
-	}
-	currentHandle()?.admit?.(TSKindId.ReceiverParameter, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { type: input }) as T.ReceiverParameter.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.ReceiverParameter, [_cfg], undefined, true);
 	return F.buildReceiverParameter({
-		attributes: _each(input.attributes, _resolve11, 'ReceiverParameter.attributes'),
-		type: _resolve_unannotated_type(input.type, 'ReceiverParameter.type'),
-		qualifier: _resolve26(input.qualifier, 'ReceiverParameter.qualifier')
+		attributes: _each(_cfg.attributes, _resolve11, 'ReceiverParameter.attributes'),
+		type: _resolve_unannotated_type(_cfg.type, 'ReceiverParameter.type'),
+		qualifier: _resolve26(_cfg.qualifier, 'ReceiverParameter.qualifier')
 	});
 }
 
@@ -8401,14 +8382,13 @@ export function coerceToQualifiedSuperConstructor<const I extends T.QualifiedSup
 export function coerceToQualifiedSuperConstructor(
 	input: T.QualifiedSuperConstructor.Loose
 ): ReturnType<typeof F.buildQualifiedSuperConstructor> {
-	if (!_isLooseConfig<T.QualifiedSuperConstructor.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.QualifiedSuperConstructor, input);
+	if (isNodeOfKind(input, TSKindId.QualifiedSuperConstructor))
 		return input as unknown as ReturnType<typeof F.buildQualifiedSuperConstructor>;
-	}
-	currentHandle()?.admit?.(TSKindId.QualifiedSuperConstructor, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { object: input }) as T.QualifiedSuperConstructor.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.QualifiedSuperConstructor, [_cfg], undefined, true);
 	return F.buildQualifiedSuperConstructor({
-		object: _resolve_primary_expression(input.object, 'QualifiedSuperConstructor.object'),
-		typeArguments: _resolve_type_arguments(input.typeArguments, 'QualifiedSuperConstructor.typeArguments')
+		object: _resolve_primary_expression(_cfg.object, 'QualifiedSuperConstructor.object'),
+		typeArguments: _resolve_type_arguments(_cfg.typeArguments, 'QualifiedSuperConstructor.typeArguments')
 	});
 }
 
@@ -8609,14 +8589,13 @@ export function coerceToCaseLabelConstant<const I extends T.CaseLabelConstant.Lo
 export function coerceToCaseLabelConstant(
 	input: T.CaseLabelConstant.Loose
 ): ReturnType<typeof F.buildCaseLabelConstant> {
-	if (!_isLooseConfig<T.CaseLabelConstant.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CaseLabelConstant, input);
+	if (isNodeOfKind(input, TSKindId.CaseLabelConstant))
 		return input as unknown as ReturnType<typeof F.buildCaseLabelConstant>;
-	}
-	currentHandle()?.admit?.(TSKindId.CaseLabelConstant, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { labels: input }) as T.CaseLabelConstant.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CaseLabelConstant, [_cfg], undefined, true);
 	return F.buildCaseLabelConstant({
-		labels: listStorage<any>(_each(input.labels, _resolve_expression, 'CaseLabelConstant.labels')),
-		defaultLabel: typeof input.defaultLabel === 'string' ? true : input.defaultLabel
+		labels: listStorage<any>(_each(_cfg.labels, _resolve_expression, 'CaseLabelConstant.labels')),
+		defaultLabel: typeof _cfg.defaultLabel === 'string' ? true : _cfg.defaultLabel
 	});
 }
 
@@ -8625,14 +8604,13 @@ export function coerceToCaseLabelPattern<const I extends T.CaseLabelPattern.Loos
 ): ReturnType<typeof F.buildCaseLabelPattern>;
 
 export function coerceToCaseLabelPattern(input: T.CaseLabelPattern.Loose): ReturnType<typeof F.buildCaseLabelPattern> {
-	if (!_isLooseConfig<T.CaseLabelPattern.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CaseLabelPattern, input);
+	if (isNodeOfKind(input, TSKindId.CaseLabelPattern))
 		return input as unknown as ReturnType<typeof F.buildCaseLabelPattern>;
-	}
-	currentHandle()?.admit?.(TSKindId.CaseLabelPattern, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { labels: input }) as T.CaseLabelPattern.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CaseLabelPattern, [_cfg], undefined, true);
 	return F.buildCaseLabelPattern({
-		labels: _each(input.labels, _resolve_pattern, 'CaseLabelPattern.labels'),
-		guard: _resolve_guard(input.guard, 'CaseLabelPattern.guard')
+		labels: _each(_cfg.labels, _resolve_pattern, 'CaseLabelPattern.labels'),
+		guard: _resolve_guard(_cfg.guard, 'CaseLabelPattern.guard')
 	});
 }
 
@@ -9451,25 +9429,23 @@ export function coerceToFormalParametersElementsReceiver<const I extends T.Forma
 export function coerceToFormalParametersElementsReceiver(
 	input: T.FormalParametersElementsReceiver.Loose
 ): ReturnType<typeof F.buildFormalParametersElementsReceiver> {
-	if (!_isLooseConfig<T.FormalParametersElementsReceiver.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.FormalParametersElementsReceiver, input);
+	if (isNodeOfKind(input, TSKindId.FormalParametersElementsReceiver))
 		return input as unknown as ReturnType<typeof F.buildFormalParametersElementsReceiver>;
-	}
-	currentHandle()?.admit?.(TSKindId.FormalParametersElementsReceiver, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { receiver: input }) as T.FormalParametersElementsReceiver.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FormalParametersElementsReceiver, [_cfg], undefined, true);
 	return F.buildFormalParametersElementsReceiver({
-		receiver: _resolve_receiver_parameter(input.receiver, 'FormalParametersElementsReceiver.receiver'),
+		receiver: _resolve_receiver_parameter(_cfg.receiver, 'FormalParametersElementsReceiver.receiver'),
 		formalParametersElementsReceiverGroup:
-			Array.isArray(input.formalParametersElementsReceiverGroup) &&
-			input.formalParametersElementsReceiverGroup.length > 0
+			Array.isArray(_cfg.formalParametersElementsReceiverGroup) && _cfg.formalParametersElementsReceiverGroup.length > 0
 				? F.buildFormalParametersElementsReceiverGroup(
 						coerceToFormalParametersElements(
-							...(input.formalParametersElementsReceiverGroup as unknown as Parameters<
+							...(_cfg.formalParametersElementsReceiverGroup as unknown as Parameters<
 								typeof coerceToFormalParametersElements
 							>)
 						)
 					)
 				: _resolve_formal_parameters_elements_receiver_group(
-						input.formalParametersElementsReceiverGroup,
+						_cfg.formalParametersElementsReceiverGroup,
 						'FormalParametersElementsReceiver.formalParametersElementsReceiverGroup'
 					)
 	});

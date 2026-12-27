@@ -6,6 +6,7 @@ import type {
 	LooseValue,
 	ArrayArgs,
 	BareArray,
+	DirectValue,
 	BareNodesAt,
 	NodeNs,
 	KeywordNs,
@@ -15948,7 +15949,7 @@ export namespace ImportSpec {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ImportSpec['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImportSpec>;
+	export type Loose = LooseFor<TSKindId.ImportSpec> | DirectValue<LooseConfig['module']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportSpec>;
 	export type BuildArgs = [config: ConfigOf<T.ImportSpec>];
 	export type LooseArgs = [config: T.ImportSpec.Loose];
@@ -16144,7 +16145,7 @@ export namespace ParameterDeclaration {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ParameterDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ParameterDeclaration>;
+	export type Loose = LooseFor<TSKindId.ParameterDeclaration> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ParameterDeclaration>;
 	export type BuildArgs = [config: ConfigOf<T.ParameterDeclaration>];
 	export type LooseArgs = [config: T.ParameterDeclaration.Loose];
@@ -16164,7 +16165,7 @@ export namespace VariadicParameterDeclaration {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.VariadicParameterDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.VariadicParameterDeclaration>;
+	export type Loose = LooseFor<TSKindId.VariadicParameterDeclaration> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.VariadicParameterDeclaration>;
 	export type BuildArgs = [config: ConfigOf<T.VariadicParameterDeclaration>];
 	export type LooseArgs = [config: T.VariadicParameterDeclaration.Loose];
@@ -16562,7 +16563,7 @@ export namespace FunctionType {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FunctionType['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.FunctionType>;
+	export type Loose = LooseFor<TSKindId.FunctionType> | DirectValue<LooseConfig['parameters']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FunctionType>;
 	export type BuildArgs = [config?: Partial<ConfigOf<T.FunctionType>>];
 	export type LooseArgs = [config?: T.FunctionType.Loose];
@@ -17149,7 +17150,7 @@ export namespace ExpressionCase {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ExpressionCase['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ExpressionCase>;
+	export type Loose = LooseFor<TSKindId.ExpressionCase> | DirectValue<LooseConfig['labels']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ExpressionCase>;
 	export type BuildArgs = [config: ConfigOf<T.ExpressionCase>];
 	export type LooseArgs = [config: T.ExpressionCase.Loose];
@@ -17188,7 +17189,7 @@ export namespace TypeSwitchStatement {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeSwitchStatement['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TypeSwitchStatement>;
+	export type Loose = LooseFor<TSKindId.TypeSwitchStatement> | DirectValue<LooseConfig['value']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TypeSwitchStatement>;
 	export type BuildArgs = [config: ConfigOf<T.TypeSwitchStatement>];
 	export type LooseArgs = [config: T.TypeSwitchStatement.Loose];
@@ -17207,7 +17208,7 @@ export namespace TypeCase {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeCase['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TypeCase>;
+	export type Loose = LooseFor<TSKindId.TypeCase> | DirectValue<LooseConfig['labels']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TypeCase>;
 	export type BuildArgs = [config: ConfigOf<T.TypeCase>];
 	export type LooseArgs = [config: T.TypeCase.Loose];
@@ -17272,7 +17273,7 @@ export namespace CommunicationCase {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CommunicationCase['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.CommunicationCase>;
+	export type Loose = LooseFor<TSKindId.CommunicationCase> | DirectValue<LooseConfig['communication']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CommunicationCase>;
 	export type BuildArgs = [config: ConfigOf<T.CommunicationCase>];
 	export type LooseArgs = [config: T.CommunicationCase.Loose];
@@ -18587,7 +18588,7 @@ export namespace SpecialArgumentListGroup {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SpecialArgumentListGroup['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.SpecialArgumentListGroup>;
+	export type Loose = LooseFor<TSKindId.SpecialArgumentListGroup> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SpecialArgumentListGroup>;
 	export type BuildArgs = [
 		config: OmitRegistered<ConfigOf<T.SpecialArgumentListGroup>, 'trailingComma'>,
@@ -19450,7 +19451,7 @@ export namespace FieldDeclarationEmbedded {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FieldDeclarationEmbedded['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.FieldDeclarationEmbedded>;
+	export type Loose = LooseFor<TSKindId.FieldDeclarationEmbedded> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FieldDeclarationEmbedded>;
 	export type BuildArgs = [config: ConfigOf<T.FieldDeclarationEmbedded>];
 	export type LooseArgs = [config: T.FieldDeclarationEmbedded.Loose];
@@ -20505,7 +20506,7 @@ export namespace SliceExpressionSimple {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SliceExpressionSimple['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.SliceExpressionSimple>;
+	export type Loose = LooseFor<TSKindId.SliceExpressionSimple> | DirectValue<LooseConfig['object']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SliceExpressionSimple>;
 	export type BuildArgs = [config: ConfigOf<T.SliceExpressionSimple>];
 	export type LooseArgs = [config: T.SliceExpressionSimple.Loose];

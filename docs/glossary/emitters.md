@@ -13330,7 +13330,7 @@ The slots a fold's builder gives values for, in the order its config lists them:
 
 ### `packages/codegen/src/emitters/factories.ts::FoldInput`
 
-Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config; `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
+Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
 
 ### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 

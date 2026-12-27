@@ -40,6 +40,10 @@ function _each(v: unknown, one: (item: unknown, where: string) => any, where: st
 	return items.map((item) => one(item, where));
 }
 
+function _isConfig(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
+}
+
 function _resolve_definition(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.placeDefinition(v);
@@ -868,14 +872,12 @@ export function coerceToList<const I extends T.List.Loose>(
 ): ReturnType<typeof F.buildList>;
 
 export function coerceToList(input: T.List.Loose): ReturnType<typeof F.buildList> {
-	if (!_isLooseConfig<T.List.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.List, input);
-		return input as unknown as ReturnType<typeof F.buildList>;
-	}
-	currentHandle()?.admit?.(TSKindId.List, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.List)) return input as unknown as ReturnType<typeof F.buildList>;
+	const _cfg = (_isConfig(input) ? input : { definitions: input }) as T.List.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.List, [_cfg], undefined, true);
 	return F.buildList({
-		definitions: _each(input.definitions, _resolve_definition, 'List.definitions'),
-		elements: _each(input.elements, _resolve_list_element, 'List.elements')
+		definitions: _each(_cfg.definitions, _resolve_definition, 'List.definitions'),
+		elements: _each(_cfg.elements, _resolve_list_element, 'List.elements')
 	});
 }
 
@@ -884,14 +886,12 @@ export function coerceToGrouping<const I extends T.Grouping.Loose>(
 ): ReturnType<typeof F.buildGrouping>;
 
 export function coerceToGrouping(input: T.Grouping.Loose): ReturnType<typeof F.buildGrouping> {
-	if (!_isLooseConfig<T.Grouping.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.Grouping, input);
-		return input as unknown as ReturnType<typeof F.buildGrouping>;
-	}
-	currentHandle()?.admit?.(TSKindId.Grouping, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.Grouping)) return input as unknown as ReturnType<typeof F.buildGrouping>;
+	const _cfg = (_isConfig(input) ? input : { groupingGroups: input }) as T.Grouping.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.Grouping, [_cfg], undefined, true);
 	return F.buildGrouping({
-		groupingGroups: _each(input.groupingGroups, _resolve_grouping_group, 'Grouping.groupingGroups'),
-		elements: _each(input.elements, _resolve_list_element, 'Grouping.elements')
+		groupingGroups: _each(_cfg.groupingGroups, _resolve_grouping_group, 'Grouping.groupingGroups'),
+		elements: _each(_cfg.elements, _resolve_list_element, 'Grouping.elements')
 	});
 }
 
@@ -920,14 +920,12 @@ export function coerceToAnonymousNode<const I extends T.AnonymousNode.Loose>(
 ): ReturnType<typeof F.buildAnonymousNode>;
 
 export function coerceToAnonymousNode(input: T.AnonymousNode.Loose): ReturnType<typeof F.buildAnonymousNode> {
-	if (!_isLooseConfig<T.AnonymousNode.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.AnonymousNode, input);
-		return input as unknown as ReturnType<typeof F.buildAnonymousNode>;
-	}
-	currentHandle()?.admit?.(TSKindId.AnonymousNode, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.AnonymousNode)) return input as unknown as ReturnType<typeof F.buildAnonymousNode>;
+	const _cfg = (_isConfig(input) ? input : { name: input }) as T.AnonymousNode.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.AnonymousNode, [_cfg], undefined, true);
 	return F.buildAnonymousNode({
-		name: _resolve4(input.name, 'AnonymousNode.name'),
-		elements: _each(input.elements, _resolve_list_element, 'AnonymousNode.elements')
+		name: _resolve4(_cfg.name, 'AnonymousNode.name'),
+		elements: _each(_cfg.elements, _resolve_list_element, 'AnonymousNode.elements')
 	});
 }
 
@@ -1049,14 +1047,12 @@ export function coerceToGroupingGroup<const I extends T.GroupingGroup.Loose>(
 ): ReturnType<typeof F.buildGroupingGroup>;
 
 export function coerceToGroupingGroup(input: T.GroupingGroup.Loose): ReturnType<typeof F.buildGroupingGroup> {
-	if (!_isLooseConfig<T.GroupingGroup.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.GroupingGroup, input);
-		return input as unknown as ReturnType<typeof F.buildGroupingGroup>;
-	}
-	currentHandle()?.admit?.(TSKindId.GroupingGroup, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.GroupingGroup)) return input as unknown as ReturnType<typeof F.buildGroupingGroup>;
+	const _cfg = (_isConfig(input) ? input : { groupExpression: input }) as T.GroupingGroup.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.GroupingGroup, [_cfg], undefined, true);
 	return F.buildGroupingGroup({
-		groupExpression: _resolve6(input.groupExpression, 'GroupingGroup.groupExpression'),
-		anchor: typeof input.anchor === 'string' ? true : input.anchor
+		groupExpression: _resolve6(_cfg.groupExpression, 'GroupingGroup.groupExpression'),
+		anchor: typeof _cfg.anchor === 'string' ? true : _cfg.anchor
 	});
 }
 
@@ -1069,15 +1065,13 @@ export function coerceToNamedNodePlain<const I extends T.NamedNodePlain.Loose>(
 ): ReturnType<typeof F.buildNamedNodePlain>;
 
 export function coerceToNamedNodePlain(input: T.NamedNodePlain.Loose): ReturnType<typeof F.buildNamedNodePlain> {
-	if (!_isLooseConfig<T.NamedNodePlain.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.NamedNodePlain, input);
-		return input as unknown as ReturnType<typeof F.buildNamedNodePlain>;
-	}
-	currentHandle()?.admit?.(TSKindId.NamedNodePlain, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.NamedNodePlain)) return input as unknown as ReturnType<typeof F.buildNamedNodePlain>;
+	const _cfg = (_isConfig(input) ? input : { name: input }) as T.NamedNodePlain.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.NamedNodePlain, [_cfg], undefined, true);
 	return F.buildNamedNodePlain({
-		name: _resolve8(input.name, 'NamedNodePlain.name'),
-		namedNodeGroup: _resolve_named_node_group(input.namedNodeGroup, 'NamedNodePlain.namedNodeGroup'),
-		elements: _each(input.elements, _resolve_list_element, 'NamedNodePlain.elements')
+		name: _resolve8(_cfg.name, 'NamedNodePlain.name'),
+		namedNodeGroup: _resolve_named_node_group(_cfg.namedNodeGroup, 'NamedNodePlain.namedNodeGroup'),
+		elements: _each(_cfg.elements, _resolve_list_element, 'NamedNodePlain.elements')
 	});
 }
 
@@ -1108,14 +1102,13 @@ export function coerceToNamedNodeGroupChildren<const I extends T.NamedNodeGroupC
 export function coerceToNamedNodeGroupChildren(
 	input: T.NamedNodeGroupChildren.Loose
 ): ReturnType<typeof F.buildNamedNodeGroupChildren> {
-	if (!_isLooseConfig<T.NamedNodeGroupChildren.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.NamedNodeGroupChildren, input);
+	if (isNodeOfKind(input, TSKindId.NamedNodeGroupChildren))
 		return input as unknown as ReturnType<typeof F.buildNamedNodeGroupChildren>;
-	}
-	currentHandle()?.admit?.(TSKindId.NamedNodeGroupChildren, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { namedNodeExpressions: input }) as T.NamedNodeGroupChildren.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.NamedNodeGroupChildren, [_cfg], undefined, true);
 	return F.buildNamedNodeGroupChildren({
-		anchor: typeof input.anchor === 'string' ? true : input.anchor,
-		namedNodeExpressions: _each(input.namedNodeExpressions, _resolve7, 'NamedNodeGroupChildren.namedNodeExpressions')
+		anchor: typeof _cfg.anchor === 'string' ? true : _cfg.anchor,
+		namedNodeExpressions: _each(_cfg.namedNodeExpressions, _resolve7, 'NamedNodeGroupChildren.namedNodeExpressions')
 	});
 }
 
@@ -1126,19 +1119,18 @@ export function coerceToNamedNodeGroupAnchoredLast<const I extends T.NamedNodeGr
 export function coerceToNamedNodeGroupAnchoredLast(
 	input: T.NamedNodeGroupAnchoredLast.Loose
 ): ReturnType<typeof F.buildNamedNodeGroupAnchoredLast> {
-	if (!_isLooseConfig<T.NamedNodeGroupAnchoredLast.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.NamedNodeGroupAnchoredLast, input);
+	if (isNodeOfKind(input, TSKindId.NamedNodeGroupAnchoredLast))
 		return input as unknown as ReturnType<typeof F.buildNamedNodeGroupAnchoredLast>;
-	}
-	currentHandle()?.admit?.(TSKindId.NamedNodeGroupAnchoredLast, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { last: input }) as T.NamedNodeGroupAnchoredLast.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.NamedNodeGroupAnchoredLast, [_cfg], undefined, true);
 	return F.buildNamedNodeGroupAnchoredLast({
-		anchor: typeof input.anchor === 'string' ? true : input.anchor,
+		anchor: typeof _cfg.anchor === 'string' ? true : _cfg.anchor,
 		namedNodeExpressions: _each(
-			input.namedNodeExpressions,
+			_cfg.namedNodeExpressions,
 			_resolve7,
 			'NamedNodeGroupAnchoredLast.namedNodeExpressions'
 		),
-		last: _resolve7(input.last, 'NamedNodeGroupAnchoredLast.last')
+		last: _resolve7(_cfg.last, 'NamedNodeGroupAnchoredLast.last')
 	});
 }
 

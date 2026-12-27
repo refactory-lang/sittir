@@ -53,6 +53,10 @@ function _each(v: unknown, one: (item: unknown, where: string) => any, where: st
 	return items.map((item) => one(item, where));
 }
 
+function _isConfig(v: unknown): v is Record<string, unknown> {
+	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
+}
+
 function _number(v: number | bigint, where: string): any {
 	const text = String(v);
 	if (F._leafRe_buildDecimalDigits.test(text)) {
@@ -1291,14 +1295,13 @@ export function coerceToCountQuantifier<const I extends T.CountQuantifier.Loose>
 ): ReturnType<typeof F.buildCountQuantifier>;
 
 export function coerceToCountQuantifier(input: T.CountQuantifier.Loose): ReturnType<typeof F.buildCountQuantifier> {
-	if (!_isLooseConfig<T.CountQuantifier.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CountQuantifier, input);
+	if (isNodeOfKind(input, TSKindId.CountQuantifier))
 		return input as unknown as ReturnType<typeof F.buildCountQuantifier>;
-	}
-	currentHandle()?.admit?.(TSKindId.CountQuantifier, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { content: input }) as T.CountQuantifier.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CountQuantifier, [_cfg], undefined, true);
 	return F.buildCountQuantifier({
-		content: _resolve6(input.content, 'CountQuantifier.content'),
-		lazy: typeof input.lazy === 'string' ? true : input.lazy
+		content: _resolve6(_cfg.content, 'CountQuantifier.content'),
+		lazy: typeof _cfg.lazy === 'string' ? true : _cfg.lazy
 	});
 }
 
@@ -1430,18 +1433,19 @@ export function coerceToUnicodePropertyValueExpression<const I extends T.Unicode
 export function coerceToUnicodePropertyValueExpression(
 	input: T.UnicodePropertyValueExpression.Loose
 ): ReturnType<typeof F.buildUnicodePropertyValueExpression> {
-	if (!_isLooseConfig<T.UnicodePropertyValueExpression.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.UnicodePropertyValueExpression, input);
+	if (isNodeOfKind(input, TSKindId.UnicodePropertyValueExpression))
 		return input as unknown as ReturnType<typeof F.buildUnicodePropertyValueExpression>;
-	}
-	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [input], undefined, true);
+	const _cfg = (
+		_isConfig(input) ? input : { unicodePropertyValue: input }
+	) as T.UnicodePropertyValueExpression.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [_cfg], undefined, true);
 	return F.buildUnicodePropertyValueExpression({
 		unicodePropertyValueExpressionGroup: _resolve_unicode_property_value_expression_group(
-			input.unicodePropertyValueExpressionGroup,
+			_cfg.unicodePropertyValueExpressionGroup,
 			'UnicodePropertyValueExpression.unicodePropertyValueExpressionGroup'
 		),
 		unicodePropertyValue: _resolve_unicode_property_value(
-			input.unicodePropertyValue,
+			_cfg.unicodePropertyValue,
 			'UnicodePropertyValueExpression.unicodePropertyValue'
 		)
 	});
@@ -1545,14 +1549,12 @@ export function coerceToTermGroup<const I extends T.TermGroup.Loose>(
 ): ReturnType<typeof F.buildTermGroup>;
 
 export function coerceToTermGroup(input: T.TermGroup.Loose): ReturnType<typeof F.buildTermGroup> {
-	if (!_isLooseConfig<T.TermGroup.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.TermGroup, input);
-		return input as unknown as ReturnType<typeof F.buildTermGroup>;
-	}
-	currentHandle()?.admit?.(TSKindId.TermGroup, [input], undefined, true);
+	if (isNodeOfKind(input, TSKindId.TermGroup)) return input as unknown as ReturnType<typeof F.buildTermGroup>;
+	const _cfg = (_isConfig(input) ? input : { content: input }) as T.TermGroup.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.TermGroup, [_cfg], undefined, true);
 	return F.buildTermGroup({
-		content: _resolve9(input.content, 'TermGroup.content'),
-		quantifier: _resolve10(input.quantifier, 'TermGroup.quantifier')
+		content: _resolve9(_cfg.content, 'TermGroup.content'),
+		quantifier: _resolve10(_cfg.quantifier, 'TermGroup.quantifier')
 	});
 }
 
@@ -1589,15 +1591,14 @@ export function coerceToCountQuantifierArm<const I extends T.CountQuantifierArm.
 export function coerceToCountQuantifierArm(
 	input: T.CountQuantifierArm.Loose
 ): ReturnType<typeof F.buildCountQuantifierArm> {
-	if (!_isLooseConfig<T.CountQuantifierArm.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CountQuantifierArm, input);
+	if (isNodeOfKind(input, TSKindId.CountQuantifierArm))
 		return input as unknown as ReturnType<typeof F.buildCountQuantifierArm>;
-	}
-	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { decimalDigits: input }) as T.CountQuantifierArm.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [_cfg], undefined, true);
 	return F.buildCountQuantifierArm({
-		decimalDigits: _resolve_decimal_digits(input.decimalDigits, 'CountQuantifierArm.decimalDigits'),
+		decimalDigits: _resolve_decimal_digits(_cfg.decimalDigits, 'CountQuantifierArm.decimalDigits'),
 		countQuantifierGroup: _resolve_count_quantifier_group(
-			input.countQuantifierGroup,
+			_cfg.countQuantifierGroup,
 			'CountQuantifierArm.countQuantifierGroup'
 		)
 	});
@@ -1667,14 +1668,13 @@ export function coerceToInlineFlagsGroupEnable<const I extends T.InlineFlagsGrou
 export function coerceToInlineFlagsGroupEnable(
 	input: T.InlineFlagsGroupEnable.Loose
 ): ReturnType<typeof F.buildInlineFlagsGroupEnable> {
-	if (!_isLooseConfig<T.InlineFlagsGroupEnable.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.InlineFlagsGroupEnable, input);
+	if (isNodeOfKind(input, TSKindId.InlineFlagsGroupEnable))
 		return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupEnable>;
-	}
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { enabled: input }) as T.InlineFlagsGroupEnable.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [_cfg], undefined, true);
 	return F.buildInlineFlagsGroupEnable({
-		enabled: _resolve_flags(input.enabled, 'InlineFlagsGroupEnable.enabled'),
-		pattern: _resolve_pattern1(input.pattern, 'InlineFlagsGroupEnable.pattern')
+		enabled: _resolve_flags(_cfg.enabled, 'InlineFlagsGroupEnable.enabled'),
+		pattern: _resolve_pattern1(_cfg.pattern, 'InlineFlagsGroupEnable.pattern')
 	});
 }
 
@@ -1704,14 +1704,13 @@ export function coerceToInlineFlagsGroupDisable<const I extends T.InlineFlagsGro
 export function coerceToInlineFlagsGroupDisable(
 	input: T.InlineFlagsGroupDisable.Loose
 ): ReturnType<typeof F.buildInlineFlagsGroupDisable> {
-	if (!_isLooseConfig<T.InlineFlagsGroupDisable.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.InlineFlagsGroupDisable, input);
+	if (isNodeOfKind(input, TSKindId.InlineFlagsGroupDisable))
 		return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupDisable>;
-	}
-	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [input], undefined, true);
+	const _cfg = (_isConfig(input) ? input : { disabled: input }) as T.InlineFlagsGroupDisable.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [_cfg], undefined, true);
 	return F.buildInlineFlagsGroupDisable({
-		disabled: _resolve_flags(input.disabled, 'InlineFlagsGroupDisable.disabled'),
-		pattern: _resolve_pattern1(input.pattern, 'InlineFlagsGroupDisable.pattern')
+		disabled: _resolve_flags(_cfg.disabled, 'InlineFlagsGroupDisable.disabled'),
+		pattern: _resolve_pattern1(_cfg.pattern, 'InlineFlagsGroupDisable.pattern')
 	});
 }
 
