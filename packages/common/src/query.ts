@@ -656,8 +656,10 @@ function applyStep(step: Step, items: Iterable<unknown>, context: Context): Iter
 	switch (step.op) {
 		case 'slice':
 			return sliceItems(items, step.start, step.end);
-		case 'ofKinds':
-			return filterItems(items, (item) => context.hooks.kindTest(item, step.kinds));
+		case 'ofKinds': {
+			const holds = (kind: number) => step.kinds.has(kind);
+			return filterItems(items, (item) => context.hooks.kindTest(item, holds));
+		}
 		case 'where':
 			return filterItems(items, (item) => whereHolds([entryOfItem(item)], step.planFor, context).length > 0);
 		case 'filter':
