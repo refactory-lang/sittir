@@ -5217,8 +5217,11 @@ export function coerceToImportSpec<const I extends T.ImportSpec.Loose>(
 ): ReturnType<typeof F.buildImportSpec>;
 
 export function coerceToImportSpec(input: T.ImportSpec.Loose): ReturnType<typeof F.buildImportSpec> {
-	if (isNodeOfKind(input, TSKindId.ImportSpec)) return input as unknown as ReturnType<typeof F.buildImportSpec>;
-	const _cfg = (_isConfig(input) ? input : { module: input }) as T.ImportSpec.LooseConfig;
+	let _cfg = input as T.ImportSpec.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ImportSpec)) return input as unknown as ReturnType<typeof F.buildImportSpec>;
+		_cfg = { module: input } as T.ImportSpec.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.ImportSpec, [_cfg], undefined, true);
 	return F.buildImportSpec({
 		name: _resolve1(_cfg.name, 'ImportSpec.name'),
@@ -5472,9 +5475,12 @@ export function coerceToParameterDeclaration<const I extends T.ParameterDeclarat
 ): FoldBuilt<FoldGiven<I, TSKindId.ParameterDeclaration, 'type'>, TSKindId.ParameterDeclaration, T.FoldFacts>;
 
 export function coerceToParameterDeclaration(input: T.ParameterDeclaration.Loose): T.ParameterDeclaration.Bound {
-	if (isNodeOfKind(input, TSKindId.ParameterDeclaration))
-		return input as unknown as ReturnType<typeof F.buildParameterDeclaration>;
-	const _cfg = (_isConfig(input) ? input : { type: input }) as T.ParameterDeclaration.LooseConfig;
+	let _cfg = input as T.ParameterDeclaration.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ParameterDeclaration))
+			return input as unknown as ReturnType<typeof F.buildParameterDeclaration>;
+		_cfg = { type: input } as T.ParameterDeclaration.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.ParameterDeclaration, [_cfg], undefined, true);
 	return F.buildParameterDeclaration({
 		names: _each(_cfg.names, _resolve_identifier, 'ParameterDeclaration.names'),
@@ -5489,9 +5495,12 @@ export function coerceToVariadicParameterDeclaration<const I extends T.VariadicP
 export function coerceToVariadicParameterDeclaration(
 	input: T.VariadicParameterDeclaration.Loose
 ): ReturnType<typeof F.buildVariadicParameterDeclaration> {
-	if (isNodeOfKind(input, TSKindId.VariadicParameterDeclaration))
-		return input as unknown as ReturnType<typeof F.buildVariadicParameterDeclaration>;
-	const _cfg = (_isConfig(input) ? input : { type: input }) as T.VariadicParameterDeclaration.LooseConfig;
+	let _cfg = input as T.VariadicParameterDeclaration.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.VariadicParameterDeclaration))
+			return input as unknown as ReturnType<typeof F.buildVariadicParameterDeclaration>;
+		_cfg = { type: input } as T.VariadicParameterDeclaration.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.VariadicParameterDeclaration, [_cfg], undefined, true);
 	return F.buildVariadicParameterDeclaration({
 		name: _resolve_identifier(_cfg.name, 'VariadicParameterDeclaration.name'),
@@ -5895,10 +5904,11 @@ export function coerceToFunctionType<const I extends T.FunctionType.Loose | unde
 export function coerceToFunctionType(input?: undefined): ReturnType<typeof F.buildFunctionType>;
 
 export function coerceToFunctionType(input?: T.FunctionType.Loose): ReturnType<typeof F.buildFunctionType> {
-	if (isNodeOfKind(input, TSKindId.FunctionType)) return input as unknown as ReturnType<typeof F.buildFunctionType>;
-	const _cfg = (input === undefined || _isConfig(input) ? input : { parameters: input }) as
-		| T.FunctionType.LooseConfig
-		| undefined;
+	let _cfg = input as T.FunctionType.LooseConfig | undefined;
+	if (input !== undefined && !_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.FunctionType)) return input as unknown as ReturnType<typeof F.buildFunctionType>;
+		_cfg = { parameters: input } as T.FunctionType.LooseConfig | undefined;
+	}
 	currentHandle()?.admit?.(TSKindId.FunctionType, [_cfg], undefined, true);
 	return F.buildFunctionType({
 		parameters:
@@ -6334,8 +6344,12 @@ export function coerceToExpressionCase<const I extends T.ExpressionCase.Loose>(
 ): ReturnType<typeof F.buildExpressionCase>;
 
 export function coerceToExpressionCase(input: T.ExpressionCase.Loose): ReturnType<typeof F.buildExpressionCase> {
-	if (isNodeOfKind(input, TSKindId.ExpressionCase)) return input as unknown as ReturnType<typeof F.buildExpressionCase>;
-	const _cfg = (_isConfig(input) ? input : { labels: input }) as T.ExpressionCase.LooseConfig;
+	let _cfg = input as T.ExpressionCase.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ExpressionCase))
+			return input as unknown as ReturnType<typeof F.buildExpressionCase>;
+		_cfg = { labels: input } as T.ExpressionCase.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.ExpressionCase, [_cfg], undefined, true);
 	return F.buildExpressionCase({
 		labels:
@@ -6382,9 +6396,12 @@ export function coerceToTypeSwitchStatement<const I extends T.TypeSwitchStatemen
 export function coerceToTypeSwitchStatement(
 	input: T.TypeSwitchStatement.Loose
 ): ReturnType<typeof F.buildTypeSwitchStatement> {
-	if (isNodeOfKind(input, TSKindId.TypeSwitchStatement))
-		return input as unknown as ReturnType<typeof F.buildTypeSwitchStatement>;
-	const _cfg = (_isConfig(input) ? input : { value: input }) as T.TypeSwitchStatement.LooseConfig;
+	let _cfg = input as T.TypeSwitchStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TypeSwitchStatement))
+			return input as unknown as ReturnType<typeof F.buildTypeSwitchStatement>;
+		_cfg = { value: input } as T.TypeSwitchStatement.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.TypeSwitchStatement, [_cfg], undefined, true);
 	return F.buildTypeSwitchStatement({
 		initializer: _resolve_simple_statement(_cfg.initializer, 'TypeSwitchStatement.initializer'),
@@ -6399,8 +6416,11 @@ export function coerceToTypeCase<const I extends T.TypeCase.Loose>(
 ): ReturnType<typeof F.buildTypeCase>;
 
 export function coerceToTypeCase(input: T.TypeCase.Loose): ReturnType<typeof F.buildTypeCase> {
-	if (isNodeOfKind(input, TSKindId.TypeCase)) return input as unknown as ReturnType<typeof F.buildTypeCase>;
-	const _cfg = (_isConfig(input) ? input : { labels: input }) as T.TypeCase.LooseConfig;
+	let _cfg = input as T.TypeCase.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TypeCase)) return input as unknown as ReturnType<typeof F.buildTypeCase>;
+		_cfg = { labels: input } as T.TypeCase.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.TypeCase, [_cfg], undefined, true);
 	return F.buildTypeCase({
 		labels: listStorage<any>(_each(_cfg.labels, _resolve_type, 'TypeCase.labels')),
@@ -6438,9 +6458,12 @@ export function coerceToCommunicationCase<const I extends T.CommunicationCase.Lo
 export function coerceToCommunicationCase(
 	input: T.CommunicationCase.Loose
 ): ReturnType<typeof F.buildCommunicationCase> {
-	if (isNodeOfKind(input, TSKindId.CommunicationCase))
-		return input as unknown as ReturnType<typeof F.buildCommunicationCase>;
-	const _cfg = (_isConfig(input) ? input : { communication: input }) as T.CommunicationCase.LooseConfig;
+	let _cfg = input as T.CommunicationCase.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.CommunicationCase))
+			return input as unknown as ReturnType<typeof F.buildCommunicationCase>;
+		_cfg = { communication: input } as T.CommunicationCase.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.CommunicationCase, [_cfg], undefined, true);
 	return F.buildCommunicationCase({
 		communication: _resolve15(_cfg.communication, 'CommunicationCase.communication'),
@@ -7347,9 +7370,12 @@ export function coerceToSpecialArgumentListGroup(
 		if (_own0 !== undefined)
 			options = { trailingComma: _own0 === undefined ? options?.trailingComma : _own0 } as typeof options;
 	}
-	if (isNodeOfKind(input, TSKindId.SpecialArgumentListGroup))
-		return input as unknown as ReturnType<typeof F.buildSpecialArgumentListGroup>;
-	const _cfg = (_isConfig(input) ? input : { type: input }) as T.SpecialArgumentListGroup.LooseConfig;
+	let _cfg = input as T.SpecialArgumentListGroup.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.SpecialArgumentListGroup))
+			return input as unknown as ReturnType<typeof F.buildSpecialArgumentListGroup>;
+		_cfg = { type: input } as T.SpecialArgumentListGroup.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.SpecialArgumentListGroup, [_cfg], undefined, true);
 	return F.buildSpecialArgumentListGroup(
 		{
@@ -8065,9 +8091,12 @@ export function coerceToFieldDeclarationEmbedded<const I extends T.FieldDeclarat
 export function coerceToFieldDeclarationEmbedded(
 	input: T.FieldDeclarationEmbedded.Loose
 ): ReturnType<typeof F.buildFieldDeclarationEmbedded> {
-	if (isNodeOfKind(input, TSKindId.FieldDeclarationEmbedded))
-		return input as unknown as ReturnType<typeof F.buildFieldDeclarationEmbedded>;
-	const _cfg = (_isConfig(input) ? input : { type: input }) as T.FieldDeclarationEmbedded.LooseConfig;
+	let _cfg = input as T.FieldDeclarationEmbedded.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.FieldDeclarationEmbedded))
+			return input as unknown as ReturnType<typeof F.buildFieldDeclarationEmbedded>;
+		_cfg = { type: input } as T.FieldDeclarationEmbedded.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.FieldDeclarationEmbedded, [_cfg], undefined, true);
 	return F.buildFieldDeclarationEmbedded({
 		type: _resolve30(_cfg.type, 'FieldDeclarationEmbedded.type'),
@@ -9575,9 +9604,12 @@ export function coerceToSliceExpressionSimple<const I extends T.SliceExpressionS
 export function coerceToSliceExpressionSimple(
 	input: T.SliceExpressionSimple.Loose
 ): ReturnType<typeof F.buildSliceExpressionSimple> {
-	if (isNodeOfKind(input, TSKindId.SliceExpressionSimple))
-		return input as unknown as ReturnType<typeof F.buildSliceExpressionSimple>;
-	const _cfg = (_isConfig(input) ? input : { object: input }) as T.SliceExpressionSimple.LooseConfig;
+	let _cfg = input as T.SliceExpressionSimple.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.SliceExpressionSimple))
+			return input as unknown as ReturnType<typeof F.buildSliceExpressionSimple>;
+		_cfg = { object: input } as T.SliceExpressionSimple.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.SliceExpressionSimple, [_cfg], undefined, true);
 	return F.buildSliceExpressionSimple({
 		object: _resolve_expression(_cfg.object, 'SliceExpressionSimple.object'),

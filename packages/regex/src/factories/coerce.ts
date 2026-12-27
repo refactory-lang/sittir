@@ -1295,9 +1295,12 @@ export function coerceToCountQuantifier<const I extends T.CountQuantifier.Loose>
 ): ReturnType<typeof F.buildCountQuantifier>;
 
 export function coerceToCountQuantifier(input: T.CountQuantifier.Loose): ReturnType<typeof F.buildCountQuantifier> {
-	if (isNodeOfKind(input, TSKindId.CountQuantifier))
-		return input as unknown as ReturnType<typeof F.buildCountQuantifier>;
-	const _cfg = (_isConfig(input) ? input : { content: input }) as T.CountQuantifier.LooseConfig;
+	let _cfg = input as T.CountQuantifier.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.CountQuantifier))
+			return input as unknown as ReturnType<typeof F.buildCountQuantifier>;
+		_cfg = { content: input } as T.CountQuantifier.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.CountQuantifier, [_cfg], undefined, true);
 	return F.buildCountQuantifier({
 		content: _resolve6(_cfg.content, 'CountQuantifier.content'),
@@ -1433,11 +1436,12 @@ export function coerceToUnicodePropertyValueExpression<const I extends T.Unicode
 export function coerceToUnicodePropertyValueExpression(
 	input: T.UnicodePropertyValueExpression.Loose
 ): ReturnType<typeof F.buildUnicodePropertyValueExpression> {
-	if (isNodeOfKind(input, TSKindId.UnicodePropertyValueExpression))
-		return input as unknown as ReturnType<typeof F.buildUnicodePropertyValueExpression>;
-	const _cfg = (
-		_isConfig(input) ? input : { unicodePropertyValue: input }
-	) as T.UnicodePropertyValueExpression.LooseConfig;
+	let _cfg = input as T.UnicodePropertyValueExpression.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.UnicodePropertyValueExpression))
+			return input as unknown as ReturnType<typeof F.buildUnicodePropertyValueExpression>;
+		_cfg = { unicodePropertyValue: input } as T.UnicodePropertyValueExpression.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.UnicodePropertyValueExpression, [_cfg], undefined, true);
 	return F.buildUnicodePropertyValueExpression({
 		unicodePropertyValueExpressionGroup: _resolve_unicode_property_value_expression_group(
@@ -1549,8 +1553,11 @@ export function coerceToTermGroup<const I extends T.TermGroup.Loose>(
 ): ReturnType<typeof F.buildTermGroup>;
 
 export function coerceToTermGroup(input: T.TermGroup.Loose): ReturnType<typeof F.buildTermGroup> {
-	if (isNodeOfKind(input, TSKindId.TermGroup)) return input as unknown as ReturnType<typeof F.buildTermGroup>;
-	const _cfg = (_isConfig(input) ? input : { content: input }) as T.TermGroup.LooseConfig;
+	let _cfg = input as T.TermGroup.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TermGroup)) return input as unknown as ReturnType<typeof F.buildTermGroup>;
+		_cfg = { content: input } as T.TermGroup.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.TermGroup, [_cfg], undefined, true);
 	return F.buildTermGroup({
 		content: _resolve9(_cfg.content, 'TermGroup.content'),
@@ -1591,9 +1598,12 @@ export function coerceToCountQuantifierArm<const I extends T.CountQuantifierArm.
 export function coerceToCountQuantifierArm(
 	input: T.CountQuantifierArm.Loose
 ): ReturnType<typeof F.buildCountQuantifierArm> {
-	if (isNodeOfKind(input, TSKindId.CountQuantifierArm))
-		return input as unknown as ReturnType<typeof F.buildCountQuantifierArm>;
-	const _cfg = (_isConfig(input) ? input : { decimalDigits: input }) as T.CountQuantifierArm.LooseConfig;
+	let _cfg = input as T.CountQuantifierArm.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.CountQuantifierArm))
+			return input as unknown as ReturnType<typeof F.buildCountQuantifierArm>;
+		_cfg = { decimalDigits: input } as T.CountQuantifierArm.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.CountQuantifierArm, [_cfg], undefined, true);
 	return F.buildCountQuantifierArm({
 		decimalDigits: _resolve_decimal_digits(_cfg.decimalDigits, 'CountQuantifierArm.decimalDigits'),
@@ -1668,9 +1678,12 @@ export function coerceToInlineFlagsGroupEnable<const I extends T.InlineFlagsGrou
 export function coerceToInlineFlagsGroupEnable(
 	input: T.InlineFlagsGroupEnable.Loose
 ): ReturnType<typeof F.buildInlineFlagsGroupEnable> {
-	if (isNodeOfKind(input, TSKindId.InlineFlagsGroupEnable))
-		return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupEnable>;
-	const _cfg = (_isConfig(input) ? input : { enabled: input }) as T.InlineFlagsGroupEnable.LooseConfig;
+	let _cfg = input as T.InlineFlagsGroupEnable.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.InlineFlagsGroupEnable))
+			return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupEnable>;
+		_cfg = { enabled: input } as T.InlineFlagsGroupEnable.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupEnable, [_cfg], undefined, true);
 	return F.buildInlineFlagsGroupEnable({
 		enabled: _resolve_flags(_cfg.enabled, 'InlineFlagsGroupEnable.enabled'),
@@ -1704,9 +1717,12 @@ export function coerceToInlineFlagsGroupDisable<const I extends T.InlineFlagsGro
 export function coerceToInlineFlagsGroupDisable(
 	input: T.InlineFlagsGroupDisable.Loose
 ): ReturnType<typeof F.buildInlineFlagsGroupDisable> {
-	if (isNodeOfKind(input, TSKindId.InlineFlagsGroupDisable))
-		return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupDisable>;
-	const _cfg = (_isConfig(input) ? input : { disabled: input }) as T.InlineFlagsGroupDisable.LooseConfig;
+	let _cfg = input as T.InlineFlagsGroupDisable.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.InlineFlagsGroupDisable))
+			return input as unknown as ReturnType<typeof F.buildInlineFlagsGroupDisable>;
+		_cfg = { disabled: input } as T.InlineFlagsGroupDisable.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.InlineFlagsGroupDisable, [_cfg], undefined, true);
 	return F.buildInlineFlagsGroupDisable({
 		disabled: _resolve_flags(_cfg.disabled, 'InlineFlagsGroupDisable.disabled'),

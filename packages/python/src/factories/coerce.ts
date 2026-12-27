@@ -7126,8 +7126,12 @@ export function coerceToRelativeImport<const I extends T.RelativeImport.Loose>(
 ): ReturnType<typeof F.buildRelativeImport>;
 
 export function coerceToRelativeImport(input: T.RelativeImport.Loose): ReturnType<typeof F.buildRelativeImport> {
-	if (isNodeOfKind(input, TSKindId.RelativeImport)) return input as unknown as ReturnType<typeof F.buildRelativeImport>;
-	const _cfg = (_isConfig(input) ? input : { level: input }) as T.RelativeImport.LooseConfig;
+	let _cfg = input as T.RelativeImport.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.RelativeImport))
+			return input as unknown as ReturnType<typeof F.buildRelativeImport>;
+		_cfg = { level: input } as T.RelativeImport.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.RelativeImport, [_cfg], undefined, true);
 	return F.buildRelativeImport({
 		level: _resolve_import_prefix(_cfg.level, 'RelativeImport.level'),
@@ -7264,9 +7268,12 @@ export function coerceToAssertStatement<const I extends T.AssertStatement.Loose>
 ): ReturnType<typeof F.buildAssertStatement>;
 
 export function coerceToAssertStatement(input: T.AssertStatement.Loose): ReturnType<typeof F.buildAssertStatement> {
-	if (isNodeOfKind(input, TSKindId.AssertStatement))
-		return input as unknown as ReturnType<typeof F.buildAssertStatement>;
-	const _cfg = (_isConfig(input) ? input : { condition: input }) as T.AssertStatement.LooseConfig;
+	let _cfg = input as T.AssertStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.AssertStatement))
+			return input as unknown as ReturnType<typeof F.buildAssertStatement>;
+		_cfg = { condition: input } as T.AssertStatement.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.AssertStatement, [_cfg], undefined, true);
 	return F.buildAssertStatement({
 		condition: _resolve_expression(_cfg.condition, 'AssertStatement.condition'),
@@ -7520,8 +7527,11 @@ export function coerceToTryStatement<const I extends T.TryStatement.Loose>(
 ): ReturnType<typeof F.buildTryStatement>;
 
 export function coerceToTryStatement(input: T.TryStatement.Loose): ReturnType<typeof F.buildTryStatement> {
-	if (isNodeOfKind(input, TSKindId.TryStatement)) return input as unknown as ReturnType<typeof F.buildTryStatement>;
-	const _cfg = (_isConfig(input) ? input : { body: input }) as T.TryStatement.LooseConfig;
+	let _cfg = input as T.TryStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TryStatement)) return input as unknown as ReturnType<typeof F.buildTryStatement>;
+		_cfg = { body: input } as T.TryStatement.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.TryStatement, [_cfg], undefined, true);
 	return F.buildTryStatement({
 		body: _resolve_suite(_cfg.body, 'TryStatement.body'),
@@ -7536,8 +7546,11 @@ export function coerceToExceptClause<const I extends T.ExceptClause.Loose>(
 ): ReturnType<typeof F.buildExceptClause>;
 
 export function coerceToExceptClause(input: T.ExceptClause.Loose): ReturnType<typeof F.buildExceptClause> {
-	if (isNodeOfKind(input, TSKindId.ExceptClause)) return input as unknown as ReturnType<typeof F.buildExceptClause>;
-	const _cfg = (_isConfig(input) ? input : { body: input }) as T.ExceptClause.LooseConfig;
+	let _cfg = input as T.ExceptClause.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ExceptClause)) return input as unknown as ReturnType<typeof F.buildExceptClause>;
+		_cfg = { body: input } as T.ExceptClause.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.ExceptClause, [_cfg], undefined, true);
 	return F.buildExceptClause({
 		group: typeof _cfg.group === 'string' ? true : _cfg.group,
@@ -7757,8 +7770,11 @@ export function coerceToExecStatement<const I extends T.ExecStatement.Loose>(
 ): ReturnType<typeof F.buildExecStatement>;
 
 export function coerceToExecStatement(input: T.ExecStatement.Loose): ReturnType<typeof F.buildExecStatement> {
-	if (isNodeOfKind(input, TSKindId.ExecStatement)) return input as unknown as ReturnType<typeof F.buildExecStatement>;
-	const _cfg = (_isConfig(input) ? input : { code: input }) as T.ExecStatement.LooseConfig;
+	let _cfg = input as T.ExecStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ExecStatement)) return input as unknown as ReturnType<typeof F.buildExecStatement>;
+		_cfg = { code: input } as T.ExecStatement.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [_cfg], undefined, true);
 	return F.buildExecStatement({
 		code: _resolve11(_cfg.code, 'ExecStatement.code'),
@@ -7973,8 +7989,11 @@ export function coerceToDottedName<const I extends T.DottedName.Loose>(
 ): FoldBuilt<FoldGiven<I, TSKindId.DottedName, 'name'>, TSKindId.DottedName, T.FoldFacts>;
 
 export function coerceToDottedName(input: T.DottedName.Loose): T.DottedName.Bound {
-	if (isNodeOfKind(input, TSKindId.DottedName)) return input as unknown as ReturnType<typeof F.buildDottedName>;
-	const _cfg = (_isConfig(input) ? input : { name: input }) as T.DottedName.LooseConfig;
+	let _cfg = input as T.DottedName.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.DottedName)) return input as unknown as ReturnType<typeof F.buildDottedName>;
+		_cfg = { name: input } as T.DottedName.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.DottedName, [_cfg], undefined, true);
 	return F.buildDottedName({
 		qualifier: _resolve_dotted_name(_cfg.qualifier, 'DottedName.qualifier'),
@@ -8109,8 +8128,11 @@ export function coerceToClassPattern<const I extends T.ClassPattern.Loose>(
 ): ReturnType<typeof F.buildClassPattern>;
 
 export function coerceToClassPattern(input: T.ClassPattern.Loose): ReturnType<typeof F.buildClassPattern> {
-	if (isNodeOfKind(input, TSKindId.ClassPattern)) return input as unknown as ReturnType<typeof F.buildClassPattern>;
-	const _cfg = (_isConfig(input) ? input : { type: input }) as T.ClassPattern.LooseConfig;
+	let _cfg = input as T.ClassPattern.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ClassPattern)) return input as unknown as ReturnType<typeof F.buildClassPattern>;
+		_cfg = { type: input } as T.ClassPattern.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [_cfg], undefined, true);
 	return F.buildClassPattern({
 		type: _resolve_dotted_name1(_cfg.type, 'ClassPattern.type'),
@@ -9026,8 +9048,11 @@ export function coerceToInterpolation<const I extends T.Interpolation.Loose>(
 ): ReturnType<typeof F.buildInterpolation>;
 
 export function coerceToInterpolation(input: T.Interpolation.Loose): ReturnType<typeof F.buildInterpolation> {
-	if (isNodeOfKind(input, TSKindId.Interpolation)) return input as unknown as ReturnType<typeof F.buildInterpolation>;
-	const _cfg = (_isConfig(input) ? input : { expression: input }) as T.Interpolation.LooseConfig;
+	let _cfg = input as T.Interpolation.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.Interpolation)) return input as unknown as ReturnType<typeof F.buildInterpolation>;
+		_cfg = { expression: input } as T.Interpolation.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.Interpolation, [_cfg], undefined, true);
 	return F.buildInterpolation({
 		expression: _resolve26(_cfg.expression, 'Interpolation.expression'),
@@ -9744,9 +9769,12 @@ export function coerceToPrintStatementChevron<const I extends T.PrintStatementCh
 export function coerceToPrintStatementChevron(
 	input: T.PrintStatementChevron.Loose
 ): ReturnType<typeof F.buildPrintStatementChevron> {
-	if (isNodeOfKind(input, TSKindId.PrintStatementChevron))
-		return input as unknown as ReturnType<typeof F.buildPrintStatementChevron>;
-	const _cfg = (_isConfig(input) ? input : { chevron: input }) as T.PrintStatementChevron.LooseConfig;
+	let _cfg = input as T.PrintStatementChevron.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.PrintStatementChevron))
+			return input as unknown as ReturnType<typeof F.buildPrintStatementChevron>;
+		_cfg = { chevron: input } as T.PrintStatementChevron.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.PrintStatementChevron, [_cfg], undefined, true);
 	return F.buildPrintStatementChevron({
 		chevron: _resolve_chevron(_cfg.chevron, 'PrintStatementChevron.chevron'),
@@ -11485,9 +11513,12 @@ export function coerceToExceptClauseExceptionNamed<const I extends T.ExceptClaus
 export function coerceToExceptClauseExceptionNamed(
 	input: T.ExceptClauseExceptionNamed.Loose
 ): ReturnType<typeof F.buildExceptClauseExceptionNamed> {
-	if (isNodeOfKind(input, TSKindId.ExceptClauseExceptionNamed))
-		return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionNamed>;
-	const _cfg = (_isConfig(input) ? input : { value: input }) as T.ExceptClauseExceptionNamed.LooseConfig;
+	let _cfg = input as T.ExceptClauseExceptionNamed.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ExceptClauseExceptionNamed))
+			return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionNamed>;
+		_cfg = { value: input } as T.ExceptClauseExceptionNamed.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [_cfg], undefined, true);
 	return F.buildExceptClauseExceptionNamed({
 		value: _resolve_expression(_cfg.value, 'ExceptClauseExceptionNamed.value'),
@@ -11932,9 +11963,12 @@ export function coerceToTypeParamTypeVar<const I extends T.TypeParamTypeVar.Loos
 ): ReturnType<typeof F.buildTypeParamTypeVar>;
 
 export function coerceToTypeParamTypeVar(input: T.TypeParamTypeVar.Loose): ReturnType<typeof F.buildTypeParamTypeVar> {
-	if (isNodeOfKind(input, TSKindId.TypeParamTypeVar))
-		return input as unknown as ReturnType<typeof F.buildTypeParamTypeVar>;
-	const _cfg = (_isConfig(input) ? input : { name: input }) as T.TypeParamTypeVar.LooseConfig;
+	let _cfg = input as T.TypeParamTypeVar.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TypeParamTypeVar))
+			return input as unknown as ReturnType<typeof F.buildTypeParamTypeVar>;
+		_cfg = { name: input } as T.TypeParamTypeVar.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [_cfg], undefined, true);
 	return F.buildTypeParamTypeVar({
 		name: _resolve_identifier(_cfg.name, 'TypeParamTypeVar.name'),
@@ -12299,9 +12333,12 @@ export function coerceToLambdaExpression<const I extends T.LambdaExpression.Loos
 ): FoldBuilt<FoldGiven<I, TSKindId.LambdaExpression, 'body'>, TSKindId.LambdaExpression, T.FoldFacts>;
 
 export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): T.LambdaExpression.Bound {
-	if (isNodeOfKind(input, TSKindId.LambdaExpression))
-		return input as unknown as ReturnType<typeof F.buildLambdaExpression>;
-	const _cfg = (_isConfig(input) ? input : { body: input }) as T.LambdaExpression.LooseConfig;
+	let _cfg = input as T.LambdaExpression.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.LambdaExpression))
+			return input as unknown as ReturnType<typeof F.buildLambdaExpression>;
+		_cfg = { body: input } as T.LambdaExpression.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [_cfg], undefined, true);
 	return F.buildLambdaExpression({
 		parameters:
@@ -12319,9 +12356,12 @@ export function coerceToFormatExpression<const I extends T.FormatExpression.Loos
 ): ReturnType<typeof F.buildFormatExpression>;
 
 export function coerceToFormatExpression(input: T.FormatExpression.Loose): ReturnType<typeof F.buildFormatExpression> {
-	if (isNodeOfKind(input, TSKindId.FormatExpression))
-		return input as unknown as ReturnType<typeof F.buildFormatExpression>;
-	const _cfg = (_isConfig(input) ? input : { expression: input }) as T.FormatExpression.LooseConfig;
+	let _cfg = input as T.FormatExpression.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.FormatExpression))
+			return input as unknown as ReturnType<typeof F.buildFormatExpression>;
+		_cfg = { expression: input } as T.FormatExpression.LooseConfig;
+	}
 	currentHandle()?.admit?.(TSKindId.FormatExpression, [_cfg], undefined, true);
 	return F.buildFormatExpression({
 		expression: _resolve26(_cfg.expression, 'FormatExpression.expression'),

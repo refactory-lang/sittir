@@ -475,9 +475,13 @@ function emitBranchFrom(
 				body.push(`  if (${builtTest}) ${holdsNoNode ? returnOwnNode(node, given, kindEntries, nodeMap) : `return input${asBound === '' ? ` as unknown as ${given}` : asBound};`}`);
 			}
 		} else if (directSlot !== undefined) {
+			const configType = `T.${typeName}.LooseConfig${inputOptional ? ' | undefined' : ''}`;
 			body.push(
-				`  if (isNodeOfKind(input, ${own})) return input as unknown as ${returnType};`,
-				`  const _cfg = (${inputOptional ? 'input === undefined || ' : ''}_isConfig(input) ? input : { ${quoteKey(directSlot.propertyName)}: input }) as T.${typeName}.LooseConfig${inputOptional ? ' | undefined' : ''};`,
+				`  let _cfg = input as ${configType};`,
+				`  if (${inputOptional ? 'input !== undefined && ' : ''}!_isConfig(input)) {`,
+				`    if (isNodeOfKind(input, ${own})) return input as unknown as ${returnType};`,
+				`    _cfg = { ${quoteKey(directSlot.propertyName)}: input } as ${configType};`,
+				'  }',
 				...admitStatement(node.kind, nodeMap, kindEntries, '[_cfg]', 'config')
 			);
 		} else {

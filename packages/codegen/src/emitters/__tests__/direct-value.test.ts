@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { looseModule, type LooseModule } from '../../__tests__/helpers/loose-module.ts';
 import { directSlotOf } from '../../compiler/model/from.ts';
@@ -8,7 +9,6 @@ import type { NodeMap } from '../../compiler/types.ts';
 const GRAMMARS = ['go', 'java', 'python', 'rust', 'typescript', 'csharp', 'regex', 'scm'] as const;
 
 interface DirectBuilder {
-	readonly kind: string;
 	readonly coercer: string;
 	readonly member: string;
 	readonly key: string;
@@ -19,8 +19,7 @@ type Model = Awaited<ReturnType<typeof emitReadyModel>>;
 function directBuildersOf({ nodeMap, kindEntries }: Model): readonly DirectBuilder[] {
 	return [...nodeMap.nodes].flatMap(([kind, node]) => {
 		const slot = classifyFromEmission(kind, node, { nodeMap, kindEntries }) === 'emit' ? directSlotOf(node, nodeMap) : undefined;
-		const entry = kindEntries.find((candidate) => candidate.kind === kind);
-		return slot === undefined || entry === undefined ? [] : [{ kind, coercer: node.fromFunctionName!, member: entry.member, key: slot.propertyName }];
+		return slot === undefined ? [] : [{ coercer: node.fromFunctionName!, member: findOwnKindEntry(kindEntries, kind)!.member, key: slot.propertyName }];
 	});
 }
 
