@@ -486,6 +486,82 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 		});
 	});
 
+	describe('a slot whose getter reads through the nodes that wrap its value', () => {
+		const inside = (holder: SlotSubject, of: QueryPlan): QueryPlan => ({ op: 'child', ...holder, of });
+		const orNone = (holder: SlotSubject, of: QueryPlan): QueryPlan => ({ op: 'or', of: [{ op: 'absent', ...holder }, inside(holder, of)] });
+		const over = (source: string, kind: KindName) => {
+			const { root, facet } = read(source);
+			const nodes = [...facet.$descendants.ofType(K[kind]!)] as object[];
+			return (where: Parameters<View['where']>[0], plan: QueryPlan) => {
+				const walked = new Set([...facet.$descendants.ofType(K[kind]!).where(where)].map((node) => sourceTextOf(node as object)));
+				const native = treeOf(root)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), plan);
+				const held = (holds: (node: object, i: number) => boolean | undefined) => nodes.filter(holds).map((node) => sourceTextOf(node));
+				return { walk: held((node) => walked.has(sourceTextOf(node)!)), native: held((_, i) => native[i]), javascript: held((node) => reads(node, onItself(plan))) };
+			};
+		};
+		const all = (selects: readonly string[]) => ({ walk: selects, native: selects, javascript: selects });
+
+		describe('a list inside two of them', () => {
+			const calls = over('fn f() { g(); g(a); g(a, b); }\n', 'CallExpression');
+			const [args, list, items] = [slotOf('CallExpression', 'arguments'), slotOf('Arguments', 'elements'), slotOf('ArgumentsElements', 'items')];
+			const each = (of: QueryPlan) => inside(args, inside(list, of));
+
+			it('compares the items, not the list with its delimiters', () => {
+				expect(calls((c) => c.arguments!.eq('b'), each({ op: 'eq', ...items, text: 'b' }))).toEqual(all(['g(a, b)']));
+				expect(calls((c) => c.arguments!.match(/^a$/), each({ op: 'match', ...items, pattern: '^a$' }))).toEqual(all(['g(a)', 'g(a, b)']));
+				expect(calls((c) => c.arguments!.eq('(a, b)'), each({ op: 'eq', ...items, text: '(a, b)' }))).toEqual(all([]));
+			});
+
+			it.each([
+				[0, 'a', ['g(a)', 'g(a, b)']],
+				[1, 'b', ['g(a, b)']],
+				[-1, 'a', ['g(a)']],
+				[2, 'b', []]
+			] as const)('at(%i) with the text %s is the item at that place', (at, text, selects) => {
+				expect(calls((c) => c.arguments!.at(at).eq(text), each({ op: 'eq', at, ...items, text }))).toEqual(all(selects));
+			});
+
+			it.each([
+				['eq', 0, { min: 0, below: 1 }, ['g()']],
+				['eq', 2, { min: 2, below: 3 }, ['g(a, b)']],
+				['lt', 2, { min: 0, below: 2 }, ['g()', 'g(a)']],
+				['gt', 0, { min: 1 }, ['g(a)', 'g(a, b)']],
+				['gte', 0, { min: 0 }, ['g()', 'g(a)', 'g(a, b)']]
+			] as const)('count().%s(%i) counts the items, and a list that is missing as none', (comparison, count, bounds, selects) => {
+				const step = bounds.min === 0 ? orNone : inside;
+				expect(calls((c) => c.arguments!.count()[comparison](count), step(args, step(list, { op: 'count', ...bounds, ...items })))).toEqual(all(selects));
+			});
+
+			it('no number is under 0, a missing list included', () => {
+				expect(calls((c) => c.arguments!.count().lt(0), each({ op: 'count', min: 0, below: 0, ...items }))).toEqual(all([]));
+			});
+		});
+
+		it('holds nothing where the outermost of them is missing', () => {
+			const [s, t] = ['fn s<T>() {}', 'fn t() {}'];
+			const functions = over(`${s}\n${t}\n`, 'FunctionItem');
+			const [parameters, list, items] = [slotOf('FunctionItem', 'typeParameters'), slotOf('TypeParameters', 'elements'), slotOf('TypeParametersElements', 'items')];
+			expect(functions((c) => c.typeParameters!.count().eq(0), orNone(parameters, orNone(list, { op: 'count', min: 0, below: 1, ...items })))).toEqual(all([t]));
+			expect(functions((c) => c.typeParameters!.eq('T'), inside(parameters, inside(list, { op: 'eq', ...items, text: 'T' })))).toEqual(all([s]));
+		});
+
+		it('takes places and counts from the list when each of its items is wrapped', () => {
+			const [x, y] = ['#[a] #[b] x: u8', 'y: u8'];
+			const fields = over(`struct S { ${x}, ${y} }\n`, 'AttributedFieldDeclaration');
+			const [items, attribute] = [slotOf('AttributedFieldDeclaration', 'attributeItems'), slotOf('AttributeItem', 'attribute')];
+			expect(fields((c) => c.attributeItems!.at(1).eq('b'), inside({ at: 1, ...items } as SlotSubject, { op: 'eq', ...attribute, text: 'b' }))).toEqual(all([x]));
+			expect(fields((c) => c.attributeItems!.at(0).eq('b'), inside({ at: 0, ...items } as SlotSubject, { op: 'eq', ...attribute, text: 'b' }))).toEqual(all([]));
+			expect(fields((c) => c.attributeItems!.count().eq(2), { op: 'count', min: 2, below: 3, ...items })).toEqual(all([x]));
+			expect(fields((c) => c.attributeItems!.count().eq(0), { op: 'count', min: 0, below: 1, ...items })).toEqual(all([y]));
+		});
+
+		it('asks a modifier of what is inside', () => {
+			const { facet } = read('mod m { static X: u8 = 0; }\nmod n { fn f() {} }\nmod o {}\n');
+			const found = facet.$descendants.ofType(K.ModItemInline!).where((c) => (c.body as unknown as { is(flag: string): unknown }).is('static'));
+			expect([...found].map((node) => sourceTextOf(node as object))).toEqual(['mod m { static X: u8 = 0; }']);
+		});
+	});
+
 	describe('a count of at least none', () => {
 		const { root, labelled } = read('type T = (u8, A);\nfn f() {}\n');
 		const nodes = ['statements[0].value.elements', 'statements[1].body'].map((label) => labelled.at(label) as object);

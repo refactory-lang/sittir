@@ -3433,8 +3433,14 @@ declare module '../types.js' {
 	interface ArrayAccess {
 		readonly __slotModifiers__?: { readonly index: 'prefix' };
 	}
+	interface MethodInvocation {
+		readonly __slotModifiers__?: { readonly arguments: 'prefix' };
+	}
 	interface ArgumentList {
 		readonly __slotModifiers__?: { readonly expressions: 'prefix' };
+	}
+	interface SwitchExpression {
+		readonly __slotModifiers__?: { readonly value: 'prefix' };
 	}
 	interface SwitchBlockStatementGroup {
 		readonly __slotModifiers__?: {
@@ -3463,6 +3469,7 @@ declare module '../types.js' {
 	interface DoStatement {
 		readonly __slotModifiers__?: {
 			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+			readonly condition: 'prefix';
 		};
 	}
 	interface ReturnStatement {
@@ -3471,20 +3478,41 @@ declare module '../types.js' {
 	interface YieldStatement {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
+	interface SynchronizedStatement {
+		readonly __slotModifiers__?: {
+			readonly value: 'prefix';
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
+	}
 	interface ThrowStatement {
 		readonly __slotModifiers__?: { readonly expression: 'prefix' };
 	}
+	interface CatchClause {
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
+	}
+	interface FinallyClause {
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
+	}
 	interface TryWithResourcesStatement {
-		readonly __slotModifiers__?: { readonly handlers: 'final' };
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+			readonly handlers: 'final';
+		};
 	}
 	interface IfStatement {
 		readonly __slotModifiers__?: {
+			readonly condition: 'prefix';
 			readonly consequence: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
 			readonly alternative: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
 		};
 	}
 	interface WhileStatement {
 		readonly __slotModifiers__?: {
+			readonly condition: 'prefix';
 			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
 		};
 	}
@@ -3501,11 +3529,20 @@ declare module '../types.js' {
 			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
 		};
 	}
+	interface Annotation {
+		readonly __slotModifiers__?: { readonly arguments: 'prefix' };
+	}
 	interface AnnotationArgumentList {
 		readonly __slotModifiers__?: { readonly contents: 'prefix' };
 	}
 	interface ElementValuePair {
 		readonly __slotModifiers__?: { readonly value: 'prefix' };
+	}
+	interface ElementValueArrayInitializer {
+		readonly __slotModifiers__?: { readonly elementValues: 'prefix' };
+	}
+	interface ModuleDeclaration {
+		readonly __slotModifiers__?: { readonly body: 'static' | 'transitive' };
 	}
 	interface ModuleBody {
 		readonly __slotModifiers__?: { readonly moduleDirectives: 'static' | 'transitive' };
@@ -3513,6 +3550,22 @@ declare module '../types.js' {
 	interface EnumBodyDeclarations {
 		readonly __slotModifiers__?: {
 			readonly classBodyDeclarations:
+				| 'abstract'
+				| 'default'
+				| 'final'
+				| 'nonSealed'
+				| 'readonly'
+				| 'sealed'
+				| 'static'
+				| 'strictfp'
+				| 'synchronized'
+				| 'transient'
+				| 'volatile';
+		};
+	}
+	interface ClassDeclaration {
+		readonly __slotModifiers__?: {
+			readonly body:
 				| 'abstract'
 				| 'default'
 				| 'final'
@@ -3542,9 +3595,40 @@ declare module '../types.js' {
 				| 'volatile';
 		};
 	}
+	interface StaticInitializer {
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
+	}
+	interface ConstructorDeclaration {
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
+	}
 	interface ConstructorBody {
 		readonly __slotModifiers__?: {
 			readonly statements: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
+	}
+	interface RecordDeclaration {
+		readonly __slotModifiers__?: {
+			readonly body:
+				| 'abstract'
+				| 'default'
+				| 'final'
+				| 'nonSealed'
+				| 'readonly'
+				| 'sealed'
+				| 'static'
+				| 'strictfp'
+				| 'synchronized'
+				| 'transient'
+				| 'volatile';
+		};
+	}
+	interface AnnotationTypeDeclaration {
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'sealed' | 'static' | 'strictfp';
 		};
 	}
 	interface AnnotationTypeBody {
@@ -3554,6 +3638,11 @@ declare module '../types.js' {
 	}
 	interface AnnotationTypeElementDeclaration {
 		readonly __slotModifiers__?: { readonly defaultValue: 'prefix' };
+	}
+	interface InterfaceDeclaration {
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'default' | 'final' | 'nonSealed' | 'sealed' | 'static' | 'strictfp' | 'synchronized';
+		};
 	}
 	interface InterfaceBody {
 		readonly __slotModifiers__?: {
@@ -3571,6 +3660,14 @@ declare module '../types.js' {
 	interface VariableDeclarator {
 		readonly __slotModifiers__?: { readonly value: 'prefix' };
 	}
+	interface ArrayInitializer {
+		readonly __slotModifiers__?: { readonly variableInitializers: 'prefix' };
+	}
+	interface CompactConstructorDeclaration {
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
+	}
 	interface ElementValues {
 		readonly __slotModifiers__?: { readonly items: 'prefix' };
 	}
@@ -3580,22 +3677,47 @@ declare module '../types.js' {
 	interface SwitchExpressionRule {
 		readonly __slotModifiers__?: { readonly body: 'prefix' };
 	}
+	interface ArrayCreationExpressionInitialized {
+		readonly __slotModifiers__?: { readonly value: 'prefix' };
+	}
 	interface CaseLabelConstant {
 		readonly __slotModifiers__?: { readonly labels: 'prefix' };
 	}
+	interface CaseLabelPattern {
+		readonly __slotModifiers__?: { readonly guard: 'prefix' };
+	}
+	interface ExplicitConstructorInvocationUnqualified {
+		readonly __slotModifiers__?: { readonly arguments: 'prefix' };
+	}
+	interface ExplicitConstructorInvocationQualified {
+		readonly __slotModifiers__?: { readonly arguments: 'prefix' };
+	}
 	interface ForStatementExpressions {
 		readonly __slotModifiers__?: { readonly inits: 'prefix' };
+	}
+	interface ObjectCreationExpressionQualified {
+		readonly __slotModifiers__?: { readonly arguments: 'prefix' };
 	}
 	interface ResourceDeclaration {
 		readonly __slotModifiers__?: { readonly value: 'prefix' };
 	}
 	interface TryStatementCatches {
-		readonly __slotModifiers__?: { readonly handlers: 'final' };
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+			readonly handlers: 'final';
+		};
 	}
 	interface TryStatementFinally {
-		readonly __slotModifiers__?: { readonly handlers: 'final' };
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+			readonly handlers: 'final';
+			readonly finallyClause: 'abstract' | 'final' | 'nonSealed' | 'reflective' | 'sealed' | 'static' | 'strictfp';
+		};
 	}
 	interface UpdateExpressionPrefix {
 		readonly __slotModifiers__?: { readonly argument: 'prefix' };
+	}
+	interface SwitchStatement {
+		readonly __slotModifiers__?: { readonly value: 'prefix' };
 	}
 }

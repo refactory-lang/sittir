@@ -3,7 +3,7 @@ import type { CountedHintOf, ModifiersHintOf, NarrowTo, SlotModifiersHintOf, Slo
 import type { PortableKind, PortableNamespace } from './portable.ts';
 import type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
-export type { ItemPlace, QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
+export type { ItemPlace, QueryPlan, QuerySlotEntry, QuerySlotPath, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
 /** A language's kind membership: which node types count as a given kind. */
 export interface KindMembership {

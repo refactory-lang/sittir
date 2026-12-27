@@ -3689,6 +3689,9 @@ declare module '../types.js' {
 	interface MatchStatement {
 		readonly __slotModifiers__?: { readonly subject: 'imaginary' | 'privateName' | 'trailingComma' };
 	}
+	interface CaseClause {
+		readonly __slotModifiers__?: { readonly guard: 'imaginary' | 'privateName' };
+	}
 	interface ForStatement {
 		readonly __slotModifiers__?: {
 			readonly target: 'privateName';
@@ -3704,6 +3707,9 @@ declare module '../types.js' {
 	interface WithItem {
 		readonly __slotModifiers__?: { readonly value: 'imaginary' | 'privateName' };
 	}
+	interface FunctionDefinition {
+		readonly __slotModifiers__?: { readonly returnType: 'imaginary' | 'privateName' };
+	}
 	interface ListSplat {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
@@ -3716,8 +3722,17 @@ declare module '../types.js' {
 			readonly locals: 'imaginary' | 'privateName';
 		};
 	}
+	interface TypeAliasStatement {
+		readonly __slotModifiers__?: { readonly value: 'imaginary' | 'privateName' };
+	}
+	interface TypeParameter {
+		readonly __slotModifiers__?: { readonly types: 'imaginary' | 'privateName' };
+	}
+	interface ArgumentList {
+		readonly __slotModifiers__?: { readonly arguments: 'imaginary' | 'privateName' };
+	}
 	interface DecoratedDefinition {
-		readonly __slotModifiers__?: { readonly definition: 'async' };
+		readonly __slotModifiers__?: { readonly decorators: 'imaginary' | 'privateName'; readonly definition: 'async' };
 	}
 	interface Decorator {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
@@ -3746,11 +3761,20 @@ declare module '../types.js' {
 	interface Patterns {
 		readonly __slotModifiers__?: { readonly items: 'privateName' };
 	}
+	interface TuplePattern {
+		readonly __slotModifiers__?: { readonly elements: 'privateName' };
+	}
+	interface ListPattern {
+		readonly __slotModifiers__?: { readonly elements: 'privateName' };
+	}
 	interface DefaultParameter {
 		readonly __slotModifiers__?: { readonly default: 'imaginary' | 'privateName' };
 	}
 	interface TypedDefaultParameter {
-		readonly __slotModifiers__?: { readonly default: 'imaginary' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly type: 'imaginary' | 'privateName';
+			readonly default: 'imaginary' | 'privateName';
+		};
 	}
 	interface SpreadPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
@@ -3801,7 +3825,10 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly object: 'imaginary' | 'privateName' };
 	}
 	interface Subscript {
-		readonly __slotModifiers__?: { readonly object: 'imaginary' | 'privateName'; readonly index: 'trailingComma' };
+		readonly __slotModifiers__?: {
+			readonly object: 'imaginary' | 'privateName';
+			readonly index: 'imaginary' | 'privateName';
+		};
 	}
 	interface Slice {
 		readonly __slotModifiers__?: {
@@ -3812,17 +3839,38 @@ declare module '../types.js' {
 	interface Call {
 		readonly __slotModifiers__?: { readonly callee: 'imaginary' | 'privateName' };
 	}
+	interface TypedParameter {
+		readonly __slotModifiers__?: { readonly type: 'imaginary' | 'privateName' };
+	}
 	interface Type {
 		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' };
 	}
 	interface SplatType {
 		readonly __slotModifiers__?: { readonly type: 'imaginary' | 'privateName' };
 	}
+	interface GenericType {
+		readonly __slotModifiers__?: { readonly typeParameter: 'imaginary' | 'privateName' };
+	}
 	interface UnionType {
 		readonly __slotModifiers__?: { readonly types: 'imaginary' | 'privateName' };
 	}
+	interface ConstrainedType {
+		readonly __slotModifiers__?: {
+			readonly baseType: 'imaginary' | 'privateName';
+			readonly constraint: 'imaginary' | 'privateName';
+		};
+	}
 	interface KeywordArgument {
 		readonly __slotModifiers__?: { readonly value: 'imaginary' | 'privateName' };
+	}
+	interface List {
+		readonly __slotModifiers__?: { readonly elements: 'imaginary' | 'privateName' };
+	}
+	interface Set {
+		readonly __slotModifiers__?: { readonly elements: 'imaginary' | 'privateName' };
+	}
+	interface Tuple {
+		readonly __slotModifiers__?: { readonly elements: 'imaginary' | 'privateName' };
 	}
 	interface Pair {
 		readonly __slotModifiers__?: {
@@ -3831,13 +3879,25 @@ declare module '../types.js' {
 		};
 	}
 	interface ListComprehension {
-		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly body: 'imaginary' | 'privateName';
+			readonly clauses: 'async' | 'trailingComma';
+		};
+	}
+	interface DictionaryComprehension {
+		readonly __slotModifiers__?: { readonly clauses: 'async' | 'trailingComma' };
 	}
 	interface SetComprehension {
-		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly body: 'imaginary' | 'privateName';
+			readonly clauses: 'async' | 'trailingComma';
+		};
 	}
 	interface GeneratorExpression {
-		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly body: 'imaginary' | 'privateName';
+			readonly clauses: 'async' | 'trailingComma';
+		};
 	}
 	interface ParenthesizedExpression {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
@@ -3870,6 +3930,12 @@ declare module '../types.js' {
 	interface Await {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
+	interface WithClauseWithItems {
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
+	}
+	interface Types {
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
+	}
 	interface ArgumentListElements {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
@@ -3890,6 +3956,15 @@ declare module '../types.js' {
 	}
 	interface PrintChevronArguments {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
+	}
+	interface PrintStatementChevron {
+		readonly __slotModifiers__?: {
+			readonly chevron: 'imaginary' | 'privateName';
+			readonly arguments: 'imaginary' | 'privateName';
+		};
+	}
+	interface PrintStatementPlain {
+		readonly __slotModifiers__?: { readonly arguments: 'imaginary' | 'privateName' };
 	}
 	interface ComprehensionClauses {
 		readonly __slotModifiers__?: { readonly contents: 'async' | 'trailingComma' };
@@ -3913,16 +3988,26 @@ declare module '../types.js' {
 		};
 	}
 	interface AssignmentUninitialized {
-		readonly __slotModifiers__?: { readonly name: 'privateName' };
+		readonly __slotModifiers__?: { readonly name: 'privateName'; readonly type: 'imaginary' | 'privateName' };
 	}
 	interface AssignmentTyped {
 		readonly __slotModifiers__?: {
 			readonly name: 'privateName';
+			readonly type: 'imaginary' | 'privateName';
 			readonly value: 'imaginary' | 'privateName' | 'trailingComma';
 		};
 	}
 	interface ExpressionStatementTuple {
 		readonly __slotModifiers__?: { readonly elements: 'imaginary' | 'privateName' };
+	}
+	interface WithClauseBare {
+		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
+	}
+	interface WithClauseParenthesized {
+		readonly __slotModifiers__?: { readonly withItems: 'imaginary' | 'privateName' };
+	}
+	interface SuiteBlock {
+		readonly __slotModifiers__?: { readonly block: 'async' };
 	}
 	interface ComparisonOperatorComparator {
 		readonly __slotModifiers__?: { readonly primaryExpression: 'imaginary' | 'privateName' };
@@ -3930,19 +4015,34 @@ declare module '../types.js' {
 	interface YieldFromClause {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
+	interface TypeParamTypeVar {
+		readonly __slotModifiers__?: { readonly bounds: 'imaginary' | 'privateName' };
+	}
 	interface ParenthesizedPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
+	}
+	interface ConstructorDeclaration {
+		readonly __slotModifiers__?: { readonly returnType: 'imaginary' | 'privateName' };
 	}
 	interface BlockClassDeclaration {
 		readonly __slotModifiers__?: { readonly statements: 'async' | 'privateName' };
 	}
+	interface SuiteBlockClassDeclaration {
+		readonly __slotModifiers__?: { readonly blockClassDeclaration: 'async' | 'privateName' };
+	}
 	interface DecoratedDefinitionClassDeclaration {
-		readonly __slotModifiers__?: { readonly definition: 'async' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly decorators: 'imaginary' | 'privateName';
+			readonly definition: 'async' | 'privateName';
+		};
 	}
 	interface AsPatternTarget {
 		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' };
 	}
 	interface FormatExpression {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' | 'trailingComma' };
+	}
+	interface MethodDeclaration {
+		readonly __slotModifiers__?: { readonly returnType: 'imaginary' | 'privateName' };
 	}
 }

@@ -22,6 +22,7 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	const tableOf = (rows: readonly (readonly [number, Expression])[]) => freeze(objectOf(rows.map(([kindId, value]) => t.pair({ key: num(kindId), value }))));
 	const slotEntry = (slot: QuerySlotInput): Expression => {
 		const base = [slot.accessor, slot.slot, slot.keyword, slot.storageKey];
+		if (slot.through !== undefined) return jsonOf([...base, slot.keywordKind, slot.blank === true ? true : undefined, slot.spellings, slot.through]);
 		if (slot.spellings !== undefined) return jsonOf([...base, slot.keywordKind, slot.blank === true ? true : undefined, slot.spellings]);
 		if (slot.blank === true) return jsonOf([...base, slot.keywordKind, true]);
 		return jsonOf(slot.keywordKind === undefined ? base : [...base, slot.keywordKind]);

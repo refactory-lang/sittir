@@ -196,6 +196,8 @@ pub enum PlanSpec {
         slots: Slots,
         #[serde(default)]
         anchor: Option<Anchor>,
+        #[serde(default)]
+        at: Option<i64>,
         of: Box<PlanSpec>,
     },
     Not { of: Box<PlanSpec> },
@@ -224,7 +226,7 @@ pub enum Plan {
     Count { slots: Slots, min: u64, below: Option<u64> },
     Delimiter(crate::types::Delimiter),
     Is { subject: Subject, types: Vec<crate::types::KindId> },
-    Child { slots: Slots, anchor: Option<Anchor>, of: Box<Plan> },
+    Child { slots: Slots, anchor: Option<Anchor>, at: Option<i64>, of: Box<Plan> },
     Not(Box<Plan>),
     And(Vec<Plan>),
     Or(Vec<Plan>),
@@ -282,7 +284,7 @@ impl Plan {
                 },
                 types,
             },
-            PlanSpec::Child { slots, anchor, of } => Plan::Child { slots, anchor, of: Box::new(Plan::compile(*of)?) },
+            PlanSpec::Child { slots, anchor, at, of } => Plan::Child { slots, anchor, at, of: Box::new(Plan::compile(*of)?) },
             PlanSpec::Not { of } => Plan::Not(Box::new(Plan::compile(*of)?)),
             PlanSpec::And { of } => Plan::And(of.into_iter().map(Plan::compile).collect::<Result<_, _>>()?),
             PlanSpec::Or { of } => Plan::Or(of.into_iter().map(Plan::compile).collect::<Result<_, _>>()?),
@@ -297,7 +299,7 @@ impl Plan {
     /// leaf when the read stamps one of its delimiters on the node, an `is`
     /// leaf when a node or unit the slot holds (or the node itself) has one of
     /// the types, and a child step when its condition holds on one of the
-    /// slot's nodes and units its anchor keeps. The kind of a node its
+    /// slot's nodes and units its place and anchor keep. The kind of a node its
     /// holder's read stores as a unit is that unit's id, which its coordinate
     /// doesn't carry.
     pub fn holds(&self, nodes: &mut dyn Nodes<'_>, at: &Kid, kind: crate::types::KindId, ctx: &QueryCtx<'_>) -> bool {
@@ -313,17 +315,21 @@ impl Plan {
             Plan::Delimiter(delimiter) => (ctx.delimiter)(nodes, at).is_some_and(|stamped| stamped.has(*delimiter)),
             Plan::Is { subject: Subject::Slots(slots), types } => any_hit(nodes, at, ctx, slots, |hit| hit.node.is_some_and(|(_, kind)| types.contains(&kind))),
             Plan::Is { subject: Subject::Own, types } => types.contains(&kind),
-            Plan::Child { slots, anchor, of } => {
+            Plan::Child { slots, anchor, at: place, of } => {
                 let mut held = Vec::new();
                 if !slot_hits(nodes, at, ctx, slots, &mut |hit| held.extend(hit.node)) {
                     return false;
                 }
-                let tested = match anchor {
+                let held = match place {
                     None => &held[..],
+                    Some(place) => place_in(held.len() as u64, *place).and_then(|place| held.get(usize::try_from(place).ok()?..)?.get(..1)).unwrap_or_default(),
+                };
+                let tested = match anchor {
+                    None => held,
                     Some(Anchor::First) => &held[..held.len().min(1)],
                     Some(Anchor::Last) => &held[held.len().saturating_sub(1)..],
                     Some(Anchor::Rest) => &held[held.len().min(1)..],
-                    Some(Anchor::Only) if held.len() == 1 => &held[..],
+                    Some(Anchor::Only) if held.len() == 1 => held,
                     Some(Anchor::Only) => &[],
                 };
                 let found = tested.iter().any(|&(index, kind)| {
@@ -353,15 +359,19 @@ fn hits_held(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
     slot_hits(nodes, at, ctx, slots, &mut |_| held += 1).then_some(held)
 }
 
+/// The index `place` names among `held` values, counted from the end when
+/// negative; `None` before the first.
+fn place_in(held: u64, place: i64) -> Option<u64> {
+    u64::try_from(place).ok().or_else(|| held.checked_sub(place.unsigned_abs()))
+}
+
 /// `any_hit` over the one value at `place`, counted from the end when
 /// negative, and over every value without one. A place past either end holds
 /// no value.
 fn hit_at(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, place: Option<i64>, mut test: impl FnMut(&Hit<'_>) -> bool) -> bool {
     let Some(place) = place else { return any_hit(nodes, at, ctx, slots, test) };
-    let place = match u64::try_from(place) {
-        Ok(place) => Some(place),
-        Err(_) => hits_held(nodes, at, ctx, slots).and_then(|held| held.checked_sub(place.unsigned_abs())),
-    };
+    let held = if place < 0 { hits_held(nodes, at, ctx, slots).unwrap_or(0) } else { 0 };
+    let place = place_in(held, place);
     let Some(place) = place else { return false };
     let mut index = 0;
     any_hit(nodes, at, ctx, slots, |hit| {

@@ -38,8 +38,12 @@ export const querySlots: QuerySlots = Object.freeze({
 	12: [['content', 0, undefined, '_content']],
 	33: [['definitions', 0, undefined, '_definitions']],
 	39: [['name', 0, undefined, '_name']],
-	40: [['stringContent', 0, undefined, '_string_content']],
-	41: [['stringContent', 0, undefined, '_string_content']],
+	40: [
+		['stringContent', 0, undefined, '_string_content', undefined, undefined, undefined, { steps: [[42, 0]], items: 1 }]
+	],
+	41: [
+		['stringContent', 0, undefined, '_string_content', undefined, undefined, undefined, { steps: [[42, 0]], items: 1 }]
+	],
 	42: [['contents', 0, undefined, '_content']],
 	43: [['elements', 0, undefined, '_elements']],
 	44: [
@@ -67,7 +71,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['prefix', 0, undefined, '_prefix'],
 		['name', 1, undefined, '_name'],
 		['type', 2, undefined, '_type'],
-		['parameters', 3, undefined, '_parameters']
+		['parameters', 3, undefined, '_parameters', undefined, undefined, undefined, { steps: [[43, 0]], items: 1 }]
 	],
 	54: [['quantifier', 0, undefined, '_quantifier']],
 	56: [

@@ -8,8 +8,8 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | --- | --- |
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
-| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at` and `count` are built; the node's own text and `some` aren't |
+| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition, and a slot's own view where the getter reads through a wrapper: it still gives the wrapper |
+| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at` and `count` are built, each on what the slot's getter gives; the node's own text and `some` aren't |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |

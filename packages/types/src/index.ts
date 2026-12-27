@@ -22,6 +22,7 @@ export type {
 	ItemPlace,
 	QueryPlan,
 	QuerySlotEntry,
+	QuerySlotPath,
 	NativeSlotReader,
 	NativeSlots,
 	QuerySlots,

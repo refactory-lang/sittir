@@ -19046,6 +19046,66 @@
 				}
 			}
 		},
+		"194": {
+			"body": {
+				"async": {
+					"types": [],
+					"kinds": [
+						208,
+						209
+					]
+				},
+				"byReference": {
+					"types": [],
+					"kinds": [
+						206
+					]
+				},
+				"const": {
+					"types": [],
+					"kinds": [
+						208,
+						209
+					]
+				},
+				"default": {
+					"types": [],
+					"kinds": [
+						208,
+						209
+					]
+				},
+				"mutable": {
+					"types": [],
+					"kinds": [
+						206,
+						222
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						212
+					]
+				},
+				"static": {
+					"types": [
+						206
+					],
+					"kinds": []
+				},
+				"unsafe": {
+					"types": [],
+					"kinds": [
+						194,
+						208,
+						209,
+						212,
+						213
+					]
+				}
+			}
+		},
 		"195": {
 			"declarations": {
 				"async": {
@@ -19499,6 +19559,176 @@
 					],
 					"kinds": []
 				}
+			},
+			"body": {
+				"async": {
+					"types": [],
+					"kinds": [
+						209,
+						492
+					]
+				},
+				"byReference": {
+					"types": [],
+					"kinds": [
+						206
+					]
+				},
+				"const": {
+					"types": [],
+					"kinds": [
+						209,
+						492
+					]
+				},
+				"default": {
+					"types": [],
+					"kinds": [
+						209,
+						492
+					]
+				},
+				"mutable": {
+					"types": [],
+					"kinds": [
+						206,
+						222
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						212
+					]
+				},
+				"static": {
+					"types": [
+						206
+					],
+					"kinds": []
+				},
+				"unsafe": {
+					"types": [],
+					"kinds": [
+						194,
+						209,
+						212,
+						213,
+						492
+					]
+				}
+			}
+		},
+		"213": {
+			"bounds": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
+					],
+					"kinds": []
+				}
+			},
+			"body": {
+				"async": {
+					"types": [],
+					"kinds": [
+						492,
+						494
+					]
+				},
+				"byReference": {
+					"types": [],
+					"kinds": [
+						206
+					]
+				},
+				"const": {
+					"types": [],
+					"kinds": [
+						492,
+						494
+					]
+				},
+				"default": {
+					"types": [],
+					"kinds": [
+						492,
+						494
+					]
+				},
+				"mutable": {
+					"types": [],
+					"kinds": [
+						206,
+						222
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						212
+					]
+				},
+				"static": {
+					"types": [
+						206
+					],
+					"kinds": []
+				},
+				"unsafe": {
+					"types": [],
+					"kinds": [
+						194,
+						212,
+						213,
+						492,
+						494
+					]
+				}
+			}
+		},
+		"214": {
+			"bounds": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
+					],
+					"kinds": []
+				}
 			}
 		},
 		"215": {
@@ -19601,6 +19831,31 @@
 			}
 		},
 		"220": {
+			"bounds": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
+					],
+					"kinds": []
+				}
+			},
 			"default": {
 				"exclusive": {
 					"types": [],
@@ -19612,6 +19867,33 @@
 					"types": [],
 					"kinds": [
 						387
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
+					],
+					"kinds": []
+				}
+			}
+		},
+		"221": {
+			"bounds": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
 					]
 				},
 				"unsigned": {
@@ -19988,6 +20270,39 @@
 				"writable": {
 					"types": [
 						378
+					],
+					"kinds": []
+				}
+			}
+		},
+		"240": {
+			"elements": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				},
+				"unsafe": {
+					"types": [],
+					"kinds": [
+						387
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
 					],
 					"kinds": []
 				}
@@ -20758,6 +21073,62 @@
 		},
 		"276": {
 			"expression": {
+				"async": {
+					"types": [],
+					"kinds": [
+						375,
+						376
+					]
+				},
+				"byte": {
+					"types": [],
+					"kinds": [
+						145,
+						147,
+						148,
+						149,
+						150
+					]
+				},
+				"exclusive": {
+					"types": [
+						379
+					],
+					"kinds": []
+				},
+				"move": {
+					"types": [],
+					"kinds": [
+						307,
+						308,
+						375,
+						376
+					]
+				},
+				"raw": {
+					"types": [
+						377,
+						378
+					],
+					"kinds": []
+				},
+				"static": {
+					"types": [],
+					"kinds": [
+						375,
+						376
+					]
+				},
+				"writable": {
+					"types": [
+						378
+					],
+					"kinds": []
+				}
+			}
+		},
+		"277": {
+			"elements": {
 				"async": {
 					"types": [],
 					"kinds": [
@@ -21921,6 +22292,123 @@
 				}
 			}
 		},
+		"313": {
+			"elements": {
+				"byReference": {
+					"types": [
+						321
+					],
+					"kinds": []
+				},
+				"byte": {
+					"types": [],
+					"kinds": [
+						145,
+						147,
+						148,
+						149,
+						150
+					]
+				},
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						321,
+						323
+					]
+				},
+				"mutable": {
+					"types": [
+						319
+					],
+					"kinds": []
+				}
+			}
+		},
+		"314": {
+			"elements": {
+				"byReference": {
+					"types": [
+						321
+					],
+					"kinds": []
+				},
+				"byte": {
+					"types": [],
+					"kinds": [
+						145,
+						147,
+						148,
+						149,
+						150
+					]
+				},
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						321,
+						323
+					]
+				},
+				"mutable": {
+					"types": [
+						319
+					],
+					"kinds": []
+				}
+			}
+		},
+		"315": {
+			"arguments": {
+				"byReference": {
+					"types": [
+						321
+					],
+					"kinds": []
+				},
+				"byte": {
+					"types": [],
+					"kinds": [
+						145,
+						147,
+						148,
+						149,
+						150
+					]
+				},
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						321,
+						323
+					]
+				},
+				"mutable": {
+					"types": [
+						319
+					],
+					"kinds": []
+				}
+			}
+		},
+		"316": {
+			"fields": {
+				"byReference": {
+					"types": [],
+					"kinds": [
+						417,
+						418
+					]
+				},
+				"mutable": {
+					"types": [],
+					"kinds": [
+						417,
+						418
+					]
+				}
+			}
+		},
 		"319": {
 			"pattern": {
 				"byReference": {
@@ -22461,6 +22949,14 @@
 			}
 		},
 		"375": {
+			"parameters": {
+				"mutable": {
+					"types": [],
+					"kinds": [
+						232
+					]
+				}
+			},
 			"returnType": {
 				"exclusive": {
 					"types": [],
@@ -22494,6 +22990,14 @@
 			}
 		},
 		"376": {
+			"parameters": {
+				"mutable": {
+					"types": [],
+					"kinds": [
+						232
+					]
+				}
+			},
 			"body": {
 				"async": {
 					"types": [],
@@ -22839,6 +23343,33 @@
 				}
 			}
 		},
+		"388": {
+			"bounds": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
+					],
+					"kinds": []
+				}
+			}
+		},
 		"389": {
 			"bounded": {
 				"exclusive": {
@@ -22869,6 +23400,91 @@
 						393
 					],
 					"kinds": []
+				}
+			},
+			"bounds": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
+					],
+					"kinds": []
+				}
+			}
+		},
+		"391": {
+			"body": {
+				"async": {
+					"types": [],
+					"kinds": [
+						208,
+						209
+					]
+				},
+				"byReference": {
+					"types": [],
+					"kinds": [
+						206
+					]
+				},
+				"const": {
+					"types": [],
+					"kinds": [
+						208,
+						209
+					]
+				},
+				"default": {
+					"types": [],
+					"kinds": [
+						208,
+						209
+					]
+				},
+				"mutable": {
+					"types": [],
+					"kinds": [
+						206,
+						222
+					]
+				},
+				"negative": {
+					"types": [],
+					"kinds": [
+						212
+					]
+				},
+				"static": {
+					"types": [
+						206
+					],
+					"kinds": []
+				},
+				"unsafe": {
+					"types": [],
+					"kinds": [
+						194,
+						208,
+						209,
+						212,
+						213
+					]
 				}
 			}
 		},
@@ -23540,10 +24156,68 @@
 					],
 					"kinds": []
 				}
+			},
+			"traitBounds": {
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						249
+					]
+				},
+				"unsigned": {
+					"types": [
+						61,
+						63,
+						65,
+						67,
+						69,
+						72
+					],
+					"kinds": []
+				},
+				"writable": {
+					"types": [
+						393
+					],
+					"kinds": []
+				}
 			}
 		},
 		"439": {
 			"pattern": {
+				"byReference": {
+					"types": [
+						321
+					],
+					"kinds": []
+				},
+				"byte": {
+					"types": [],
+					"kinds": [
+						145,
+						147,
+						148,
+						149,
+						150
+					]
+				},
+				"exclusive": {
+					"types": [],
+					"kinds": [
+						321,
+						323
+					]
+				},
+				"mutable": {
+					"types": [
+						319
+					],
+					"kinds": []
+				}
+			}
+		},
+		"441": {
+			"elements": {
 				"byReference": {
 					"types": [
 						321
@@ -23697,6 +24371,62 @@
 				}
 			},
 			"length": {
+				"async": {
+					"types": [],
+					"kinds": [
+						375,
+						376
+					]
+				},
+				"byte": {
+					"types": [],
+					"kinds": [
+						145,
+						147,
+						148,
+						149,
+						150
+					]
+				},
+				"exclusive": {
+					"types": [
+						379
+					],
+					"kinds": []
+				},
+				"move": {
+					"types": [],
+					"kinds": [
+						307,
+						308,
+						375,
+						376
+					]
+				},
+				"raw": {
+					"types": [
+						377,
+						378
+					],
+					"kinds": []
+				},
+				"static": {
+					"types": [],
+					"kinds": [
+						375,
+						376
+					]
+				},
+				"writable": {
+					"types": [
+						378
+					],
+					"kinds": []
+				}
+			}
+		},
+		"445": {
+			"elements": {
 				"async": {
 					"types": [],
 					"kinds": [

@@ -18,7 +18,7 @@ const NO_DELIMITERS = (): never => fail('query: a delimiter plan tests a list\'s
 export interface PlanSubjects {
 	readonly texts: (subject: QuerySubject & ItemPlace) => readonly string[];
 	readonly types?: (subject: QuerySubject) => readonly number[];
-	readonly children?: (subject: SlotSubject) => readonly PlanSubjects[];
+	readonly children?: (subject: SlotSubject & ItemPlace) => readonly PlanSubjects[];
 	readonly empty?: (subject: SlotSubject) => boolean;
 	readonly count?: (subject: SlotSubject) => number | undefined;
 	readonly delimiters?: () => readonly number[];

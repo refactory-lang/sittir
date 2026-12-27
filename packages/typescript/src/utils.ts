@@ -103,7 +103,18 @@ export const querySlots: QuerySlots = Object.freeze({
 		['statements', 1, undefined, '_statements']
 	],
 	190: [['moduleExportName', 0, undefined, '_module_export_name']],
-	191: [['exportSpecifiers', 0, undefined, '_export_specifiers']],
+	191: [
+		[
+			'exportSpecifiers',
+			0,
+			undefined,
+			'_export_specifiers',
+			undefined,
+			undefined,
+			undefined,
+			{ steps: [[370, 0]], items: 1 }
+		]
+	],
 	192: [
 		['typeOnly', 0, 'type', '_type_only', 51],
 		['name', 1, undefined, '_name'],
@@ -117,10 +128,21 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	197: [['content', 0, undefined, '_content']],
 	199: [['name', 0, undefined, '_name']],
-	200: [['importSpecifiers', 0, undefined, '_import_specifiers']],
+	200: [
+		[
+			'importSpecifiers',
+			0,
+			undefined,
+			'_import_specifiers',
+			undefined,
+			undefined,
+			undefined,
+			{ steps: [[371, 0]], items: 1 }
+		]
+	],
 	202: [
 		['operator', 0, undefined, '_operator'],
-		['elements', 1, undefined, '_elements']
+		['elements', 1, undefined, '_elements', undefined, undefined, undefined, { steps: [[385, 0]], items: 1 }]
 	],
 	204: [
 		['expression', 0, undefined, '_expression'],
@@ -146,13 +168,13 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	210: [['body', 0, undefined, '_body']],
 	211: [
-		['condition', 0, undefined, '_condition'],
+		['condition', 0, undefined, '_condition', undefined, undefined, undefined, { steps: [[232, 0]], items: 1 }],
 		['consequence', 1, undefined, '_consequence'],
-		['alternative', 2, undefined, '_alternative']
+		['alternative', 2, undefined, '_alternative', undefined, undefined, undefined, { steps: [[210, 0]], items: 1 }]
 	],
 	212: [
-		['value', 0, undefined, '_value'],
-		['body', 1, undefined, '_body']
+		['value', 0, undefined, '_value', undefined, undefined, undefined, { steps: [[232, 0]], items: 1 }],
+		['body', 1, undefined, '_body', undefined, undefined, undefined, { steps: [[227, 0]], items: 1 }]
 	],
 	213: [
 		['initializer', 0, undefined, '_initializer'],
@@ -168,21 +190,21 @@ export const querySlots: QuerySlots = Object.freeze({
 		['body', 4, undefined, '_body']
 	],
 	216: [
-		['condition', 0, undefined, '_condition'],
+		['condition', 0, undefined, '_condition', undefined, undefined, undefined, { steps: [[232, 0]], items: 1 }],
 		['body', 1, undefined, '_body']
 	],
 	217: [
 		['body', 0, undefined, '_body'],
-		['condition', 1, undefined, '_condition'],
+		['condition', 1, undefined, '_condition', undefined, undefined, undefined, { steps: [[232, 0]], items: 1 }],
 		['terminator', 2, undefined, '_terminator', undefined, true]
 	],
 	218: [
 		['body', 0, undefined, '_body'],
 		['handlers', 1, undefined, '_handlers'],
-		['finalizer', 2, undefined, '_finalizer']
+		['finalizer', 2, undefined, '_finalizer', undefined, undefined, undefined, { steps: [[231, 0]], items: 1 }]
 	],
 	219: [
-		['object', 0, undefined, '_object'],
+		['object', 0, undefined, '_object', undefined, undefined, undefined, { steps: [[232, 0]], items: 1 }],
 		['body', 1, undefined, '_body']
 	],
 	220: [
@@ -219,8 +241,8 @@ export const querySlots: QuerySlots = Object.freeze({
 	231: [['body', 0, undefined, '_body']],
 	232: [['expression', 0, undefined, '_expression']],
 	235: [['expression', 0, undefined, '_expression']],
-	236: [['properties', 0, undefined, '_properties']],
-	237: [['properties', 0, undefined, '_properties']],
+	236: [['properties', 0, undefined, '_properties', undefined, undefined, undefined, { steps: [[483, 0]], items: 1 }]],
+	237: [['properties', 0, undefined, '_properties', undefined, undefined, undefined, { steps: [[484, 0]], items: 1 }]],
 	238: [
 		['name', 0, undefined, '_name'],
 		['default', 1, undefined, '_default']
@@ -236,34 +258,94 @@ export const querySlots: QuerySlots = Object.freeze({
 		['name', 1, undefined, '_name']
 	],
 	243: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['heritage', 3, undefined, '_heritage'],
-		['body', 4, undefined, '_body']
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['heritage', 3, undefined, '_heritage', undefined, undefined, undefined, { steps: [[245, 0]], items: 1 }],
+		['body', 4, undefined, '_body', undefined, undefined, undefined, { steps: [[285, 0]], items: 1 }]
 	],
 	244: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['heritage', 3, undefined, '_heritage'],
-		['body', 4, undefined, '_body'],
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['heritage', 3, undefined, '_heritage', undefined, undefined, undefined, { steps: [[245, 0]], items: 1 }],
+		['body', 4, undefined, '_body', undefined, undefined, undefined, { steps: [[285, 0]], items: 1 }],
 		['terminator', 5, undefined, '_terminator', undefined, true]
 	],
 	245: [['content', 0, undefined, '_content']],
 	246: [
 		['async', 0, 'async', '_async', 66],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['parameters', 3, undefined, '_parameters'],
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 3, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 4, undefined, '_return_type'],
 		['body', 5, undefined, '_body']
 	],
 	247: [
 		['async', 0, 'async', '_async', 66],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['parameters', 3, undefined, '_parameters'],
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 3, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 4, undefined, '_return_type'],
 		['body', 5, undefined, '_body'],
 		['terminator', 6, undefined, '_terminator', undefined, true]
@@ -271,16 +353,46 @@ export const querySlots: QuerySlots = Object.freeze({
 	248: [
 		['async', 0, 'async', '_async', 66],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['parameters', 3, undefined, '_parameters'],
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 3, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 4, undefined, '_return_type'],
 		['body', 5, undefined, '_body']
 	],
 	249: [
 		['async', 0, 'async', '_async', 66],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['parameters', 3, undefined, '_parameters'],
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 3, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 4, undefined, '_return_type'],
 		['body', 5, undefined, '_body'],
 		['terminator', 6, undefined, '_terminator', undefined, true]
@@ -292,7 +404,22 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	255: [
 		['callee', 0, undefined, '_callee'],
-		['typeArguments', 1, undefined, '_type_arguments'],
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		],
 		['arguments', 2, undefined, '_arguments']
 	],
 	256: [['expression', 0, undefined, '_expression']],
@@ -337,8 +464,23 @@ export const querySlots: QuerySlots = Object.freeze({
 	283: [['expression', 0, undefined, '_expression']],
 	284: [
 		['function', 0, undefined, '_function'],
-		['typeArguments', 1, undefined, '_type_arguments'],
-		['arguments', 2, undefined, '_arguments']
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		],
+		['arguments', 2, undefined, '_arguments', undefined, undefined, undefined, { steps: [[282, 0]], items: 1 }]
 	],
 	285: [['members', 0, undefined, '_members']],
 	286: [['elements', 0, undefined, '_elements']],
@@ -360,8 +502,23 @@ export const querySlots: QuerySlots = Object.freeze({
 	300: [
 		['async', 0, 'async', '_async', 66],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['parameters', 3, undefined, '_parameters'],
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 3, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 4, undefined, '_return_type'],
 		['terminator', 5, undefined, '_terminator']
 	],
@@ -379,21 +536,66 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	304: [
 		['function', 0, undefined, '_function'],
-		['typeArguments', 1, undefined, '_type_arguments']
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		]
 	],
 	305: [['types', 0, undefined, '_types']],
 	306: [
 		['value', 0, undefined, '_value'],
-		['typeArguments', 1, undefined, '_type_arguments']
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		]
 	],
 	307: [['types', 0, undefined, '_type']],
 	308: [['content', 0, undefined, '_content']],
 	309: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['name', 1, undefined, '_name'],
-		['typeParameters', 2, undefined, '_type_parameters'],
-		['heritage', 3, undefined, '_heritage'],
-		['body', 4, undefined, '_body']
+		[
+			'typeParameters',
+			2,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['heritage', 3, undefined, '_heritage', undefined, undefined, undefined, { steps: [[245, 0]], items: 1 }],
+		['body', 4, undefined, '_body', undefined, undefined, undefined, { steps: [[285, 0]], items: 1 }]
 	],
 	310: [
 		['name', 0, undefined, '_name'],
@@ -409,43 +611,97 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	315: [
 		['name', 0, undefined, '_name'],
-		['typeParameters', 1, undefined, '_type_parameters'],
-		['extendsTypeClause', 2, undefined, '_extends_type_clause'],
+		[
+			'typeParameters',
+			1,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		[
+			'extendsTypeClause',
+			2,
+			undefined,
+			'_extends_type_clause',
+			undefined,
+			undefined,
+			undefined,
+			{ steps: [[316, 0]], items: 1 }
+		],
 		['body', 3, undefined, '_body']
 	],
 	316: [['types', 0, undefined, '_type']],
 	317: [
 		['const', 0, 'const', '_const', 12],
 		['name', 1, undefined, '_name'],
-		['body', 2, undefined, '_body']
+		[
+			'body',
+			2,
+			undefined,
+			'_body',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[318, 0],
+					[376, 0]
+				],
+				items: 2
+			}
+		]
 	],
-	318: [['elements', 0, undefined, '_elements']],
+	318: [['elements', 0, undefined, '_elements', undefined, undefined, undefined, { steps: [[376, 0]], items: 1 }]],
 	319: [
 		['name', 0, undefined, '_name'],
 		['value', 1, undefined, '_value']
 	],
 	320: [
 		['name', 0, undefined, '_name'],
-		['typeParameters', 1, undefined, '_type_parameters'],
+		[
+			'typeParameters',
+			1,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
 		['value', 2, undefined, '_value'],
 		['terminator', 3, undefined, '_terminator']
 	],
 	323: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['override', 2, 'override', '_override', 322],
 		['readonly', 3, 'readonly', '_readonly', 56],
 		['name', 4, undefined, '_name'],
-		['type', 5, undefined, '_type'],
+		['type', 5, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }],
 		['value', 6, undefined, '_value']
 	],
 	324: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['override', 2, 'override', '_override', 322],
 		['readonly', 3, 'readonly', '_readonly', 56],
 		['name', 4, undefined, '_name'],
-		['type', 5, undefined, '_type'],
+		['type', 5, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }],
 		['value', 6, undefined, '_value']
 	],
 	326: [['type', 0, undefined, '_type']],
@@ -453,18 +709,33 @@ export const querySlots: QuerySlots = Object.freeze({
 	328: [['asserts', 0, undefined, '_asserts']],
 	330: [
 		['name', 0, undefined, '_name'],
-		['type', 1, undefined, '_type']
+		['type', 1, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
 	331: [
 		['name', 0, undefined, '_name'],
-		['type', 1, undefined, '_type']
+		['type', 1, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
 	332: [['type', 0, undefined, '_type']],
 	333: [['type', 0, undefined, '_type']],
 	335: [
 		['abstract', 0, 'abstract', '_abstract', 70],
-		['typeParameters', 1, undefined, '_type_parameters'],
-		['parameters', 2, undefined, '_parameters'],
+		[
+			'typeParameters',
+			1,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 2, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['type', 3, undefined, '_type']
 	],
 	337: [['type', 0, undefined, '_type']],
@@ -481,7 +752,22 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	341: [
 		['type', 0, undefined, '_type'],
-		['typeArguments', 1, undefined, '_type_arguments']
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		]
 	],
 	342: [
 		['parameter', 0, undefined, '_parameter'],
@@ -500,7 +786,22 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	346: [
 		['function', 0, undefined, '_function'],
-		['typeArguments', 1, undefined, '_type_arguments']
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		]
 	],
 	347: [['expression', 0, undefined, '_expression']],
 	348: [['type', 0, undefined, '_type']],
@@ -510,15 +811,30 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	350: [['content', 0, undefined, '_content']],
 	352: [['type', 0, undefined, '_type']],
-	354: [['types', 0, undefined, '_types']],
+	354: [['types', 0, undefined, '_types', undefined, undefined, undefined, { steps: [[377, 0]], items: 1 }]],
 	355: [
 		['opening', 0, undefined, '_opening'],
-		['members', 1, undefined, '_members'],
+		['members', 1, undefined, '_members', undefined, undefined, undefined, { steps: [[400, 0]], items: 1 }],
 		['closing', 2, undefined, '_closing']
 	],
 	356: [
-		['typeParameters', 0, undefined, '_type_parameters'],
-		['parameters', 1, undefined, '_parameters'],
+		[
+			'typeParameters',
+			0,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 1, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 2, undefined, '_return_type']
 	],
 	357: [
@@ -528,14 +844,14 @@ export const querySlots: QuerySlots = Object.freeze({
 		['readonly', 3, 'readonly', '_readonly', 56],
 		['name', 4, undefined, '_name'],
 		['optional', 5, '?', '_optional', 119],
-		['type', 6, undefined, '_type']
+		['type', 6, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
-	358: [['elements', 0, undefined, '_elements']],
+	358: [['elements', 0, undefined, '_elements', undefined, undefined, undefined, { steps: [[378, 0]], items: 1 }]],
 	359: [
 		['const', 0, 'const', '_const', 12],
 		['name', 1, undefined, '_name'],
 		['constraint', 2, undefined, '_constraint'],
-		['default', 3, undefined, '_default']
+		['default', 3, undefined, '_default', undefined, undefined, undefined, { steps: [[360, 0]], items: 1 }]
 	],
 	360: [['type', 0, undefined, '_type']],
 	361: [
@@ -544,22 +860,63 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	362: [
 		['abstract', 0, 'abstract', '_abstract', 70],
-		['typeParameters', 1, undefined, '_type_parameters'],
-		['parameters', 2, undefined, '_parameters'],
-		['type', 3, undefined, '_type']
+		[
+			'typeParameters',
+			1,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 2, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
+		['type', 3, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
 	363: [
 		['readonly', 0, 'readonly', '_readonly', 56],
 		['name', 1, undefined, '_name'],
 		['indexType', 2, undefined, '_index_type'],
-		['type', 3, undefined, '_type']
+		['type', 3, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
 	364: [['element', 0, undefined, '_element']],
-	365: [['tupleTypeMembers', 0, undefined, '_tuple_type_members']],
+	365: [
+		[
+			'tupleTypeMembers',
+			0,
+			undefined,
+			'_tuple_type_members',
+			undefined,
+			undefined,
+			undefined,
+			{ steps: [[379, 0]], items: 1 }
+		]
+	],
 	366: [['type', 0, undefined, '_type']],
 	369: [
-		['typeParameters', 0, undefined, '_type_parameters'],
-		['parameters', 1, undefined, '_parameters'],
+		[
+			'typeParameters',
+			0,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 1, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 2, undefined, '_return_type']
 	],
 	370: [['items', 0, undefined, '_item']],
@@ -573,19 +930,34 @@ export const querySlots: QuerySlots = Object.freeze({
 	380: [['content', 0, undefined, '_content']],
 	381: [
 		['parameter', 0, undefined, '_parameter'],
-		['type', 1, undefined, '_type']
+		['type', 1, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
 	382: [['type', 0, undefined, '_type']],
 	385: [['items', 0, undefined, '_item']],
 	388: [
-		['elements', 0, undefined, '_elements'],
+		['elements', 0, undefined, '_elements', undefined, undefined, undefined, { steps: [[385, 0]], items: 1 }],
 		['trailingComma', 1, undefined, '_trailing_comma', undefined, true]
 	],
 	391: [
 		['source', 0, undefined, '_source'],
 		['attributes', 1, undefined, '_attributes'],
 		['qualifier', 2, undefined, '_qualifier'],
-		['typeArguments', 3, undefined, '_type_arguments']
+		[
+			'typeArguments',
+			3,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		]
 	],
 	392: [
 		['name', 0, undefined, '_name'],
@@ -598,9 +970,9 @@ export const querySlots: QuerySlots = Object.freeze({
 		['typeParameter', 1, undefined, '_type_parameter'],
 		['nameType', 2, undefined, '_name_type'],
 		['questionToken', 3, undefined, '_question_token'],
-		['type', 4, undefined, '_type'],
+		['type', 4, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }],
 		['terminator', 5, undefined, '_terminator'],
-		['members', 6, undefined, '_members']
+		['members', 6, undefined, '_members', undefined, undefined, undefined, { steps: [[400, 0]], items: 1 }]
 	],
 	399: [['name', 0, undefined, '_name']],
 	400: [['items', 0, undefined, '_item']],
@@ -615,7 +987,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['right', 2, undefined, '_right']
 	],
 	407: [
-		['decorators', 0, undefined, '_decorator'],
+		['decorators', 0, undefined, '_decorator', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['methodDefinition', 1, undefined, '_method_definition'],
 		['terminator', 2, undefined, '_terminator', undefined, true]
 	],
@@ -629,7 +1001,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	410: [['body', 0, undefined, '_body']],
 	411: [
-		['importClause', 0, undefined, '_import_clause'],
+		['importClause', 0, undefined, '_import_clause', undefined, undefined, undefined, { steps: [[197, 0]], items: 1 }],
 		['source', 1, undefined, '_source']
 	],
 	412: [['expression', 0, undefined, '_expression']],
@@ -652,17 +1024,47 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	419: [
 		['callee', 0, undefined, '_callee'],
-		['typeArguments', 1, undefined, '_type_arguments'],
-		['arguments', 2, undefined, '_arguments']
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		],
+		['arguments', 2, undefined, '_arguments', undefined, undefined, undefined, { steps: [[282, 0]], items: 1 }]
 	],
 	420: [
 		['callee', 0, undefined, '_callee'],
-		['arguments', 1, undefined, '_arguments']
+		['arguments', 1, undefined, '_arguments', undefined, undefined, undefined, { steps: [[272, 0]], items: 1 }]
 	],
 	421: [
 		['callee', 0, undefined, '_callee'],
-		['typeArguments', 1, undefined, '_type_arguments'],
-		['arguments', 2, undefined, '_arguments']
+		[
+			'typeArguments',
+			1,
+			undefined,
+			'_type_arguments',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[354, 0],
+					[377, 0]
+				],
+				items: 2
+			}
+		],
+		['arguments', 2, undefined, '_arguments', undefined, undefined, undefined, { steps: [[282, 0]], items: 1 }]
 	],
 	422: [['elements', 0, undefined, '_elements']],
 	423: [['elements', 0, undefined, '_elements']],
@@ -676,12 +1078,39 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	426: [['parameter', 0, undefined, '_parameter']],
 	427: [
-		['extendsClause', 0, undefined, '_extends_clause'],
-		['implementsClause', 1, undefined, '_implements_clause']
+		[
+			'extendsClause',
+			0,
+			undefined,
+			'_extends_clause',
+			undefined,
+			undefined,
+			undefined,
+			{ steps: [[305, 0]], items: 1 }
+		],
+		[
+			'implementsClause',
+			1,
+			undefined,
+			'_implements_clause',
+			undefined,
+			undefined,
+			undefined,
+			{ steps: [[307, 0]], items: 1 }
+		]
 	],
 	428: [
 		['identifier', 0, undefined, '_identifier'],
-		['importClauseGroup', 1, undefined, '_import_clause_group']
+		[
+			'importClauseGroup',
+			1,
+			undefined,
+			'_import_clause_group',
+			undefined,
+			undefined,
+			undefined,
+			{ steps: [[380, 0]], items: 1 }
+		]
 	],
 	429: [
 		['typeOnly', 0, 'type', '_type_only', 51],
@@ -689,7 +1118,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['terminator', 2, undefined, '_terminator']
 	],
 	430: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['content', 1, undefined, '_content']
 	],
 	431: [['source', 0, undefined, '_source']],
@@ -698,7 +1127,22 @@ export const querySlots: QuerySlots = Object.freeze({
 		['source', 1, undefined, '_source']
 	],
 	433: [
-		['exportClause', 0, undefined, '_export_clause'],
+		[
+			'exportClause',
+			0,
+			undefined,
+			'_export_clause',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[191, 0],
+					[370, 0]
+				],
+				items: 2
+			}
+		],
 		['source', 1, undefined, '_source']
 	],
 	434: [['content', 0, undefined, '_content']],
@@ -708,22 +1152,24 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	436: [
 		['name', 0, undefined, '_name'],
-		['type', 1, undefined, '_type'],
+		['type', 1, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }],
 		['value', 2, undefined, '_value']
 	],
 	437: [
 		['name', 0, undefined, '_name'],
-		['type', 1, undefined, '_type']
+		['type', 1, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
-	440: [['declarators', 0, undefined, '_declarators']],
+	440: [
+		['declarators', 0, undefined, '_declarators', undefined, undefined, undefined, { steps: [[399, 0]], items: 1 }]
+	],
 	441: [
 		['kind', 0, undefined, '_kind'],
-		['declarators', 1, undefined, '_declarators'],
+		['declarators', 1, undefined, '_declarators', undefined, undefined, undefined, { steps: [[399, 0]], items: 1 }],
 		['terminator', 2, undefined, '_terminator', undefined, true]
 	],
 	442: [
 		['async', 0, 'await', '_async', 67],
-		['declarators', 1, undefined, '_declarators'],
+		['declarators', 1, undefined, '_declarators', undefined, undefined, undefined, { steps: [[399, 0]], items: 1 }],
 		['terminator', 2, undefined, '_terminator', undefined, true]
 	],
 	443: [
@@ -744,12 +1190,12 @@ export const querySlots: QuerySlots = Object.freeze({
 		['trailingComma', 1, undefined, '_trailing_comma', undefined, true]
 	],
 	453: [
-		['decorators', 0, undefined, '_decorator'],
+		['decorators', 0, undefined, '_decorator', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['override', 2, 'override', '_override', 322],
 		['readonly', 3, 'readonly', '_readonly', 56],
 		['pattern', 4, undefined, '_pattern'],
-		['type', 5, undefined, '_type']
+		['type', 5, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
 	465: [
 		['key', 0, undefined, '_key'],
@@ -772,8 +1218,23 @@ export const querySlots: QuerySlots = Object.freeze({
 		['generator', 5, '*', '_generator', 3],
 		['name', 6, undefined, '_name'],
 		['optional', 7, '?', '_optional', 119],
-		['typeParameters', 8, undefined, '_type_parameters'],
-		['parameters', 9, undefined, '_parameters'],
+		[
+			'typeParameters',
+			8,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 9, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 10, undefined, '_return_type'],
 		['body', 11, undefined, '_body']
 	],
@@ -790,7 +1251,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['static', 1, 'static', '_static', 68],
 		['override', 2, 'override', '_override', 322],
 		['name', 3, undefined, '_name'],
-		['parameter', 4, undefined, '_parameter'],
+		['parameter', 4, undefined, '_parameter', undefined, undefined, undefined, { steps: [[452, 0]], items: 1 }],
 		['body', 5, undefined, '_body']
 	],
 	472: [
@@ -802,8 +1263,23 @@ export const querySlots: QuerySlots = Object.freeze({
 		['generator', 5, '*', '_generator', 3],
 		['name', 6, undefined, '_name'],
 		['optional', 7, '?', '_optional', 119],
-		['typeParameters', 8, undefined, '_type_parameters'],
-		['parameters', 9, undefined, '_parameters'],
+		[
+			'typeParameters',
+			8,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 9, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 10, undefined, '_return_type']
 	],
 	473: [
@@ -818,7 +1294,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['static', 1, 'static', '_static', 68],
 		['override', 2, 'override', '_override', 322],
 		['name', 3, undefined, '_name'],
-		['parameter', 4, undefined, '_parameter']
+		['parameter', 4, undefined, '_parameter', undefined, undefined, undefined, { steps: [[452, 0]], items: 1 }]
 	],
 	475: [
 		['name', 0, undefined, '_name'],
@@ -837,8 +1313,23 @@ export const querySlots: QuerySlots = Object.freeze({
 		['generator', 2, '*', '_generator', 3],
 		['name', 3, undefined, '_name'],
 		['optional', 4, '?', '_optional', 119],
-		['typeParameters', 5, undefined, '_type_parameters'],
-		['parameters', 6, undefined, '_parameters'],
+		[
+			'typeParameters',
+			5,
+			undefined,
+			'_type_parameters',
+			undefined,
+			undefined,
+			undefined,
+			{
+				steps: [
+					[358, 0],
+					[378, 0]
+				],
+				items: 2
+			}
+		],
+		['parameters', 6, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['returnType', 7, undefined, '_return_type']
 	],
 	478: [
@@ -851,10 +1342,10 @@ export const querySlots: QuerySlots = Object.freeze({
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['override', 1, 'override', '_override', 322],
 		['name', 2, undefined, '_name'],
-		['parameter', 3, undefined, '_parameter']
+		['parameter', 3, undefined, '_parameter', undefined, undefined, undefined, { steps: [[452, 0]], items: 1 }]
 	],
 	480: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['ambient', 1, 'declare', '_ambient', 49],
 		['accessibilityModifier', 2, undefined, '_accessibility_modifier'],
 		['static', 3, 'static', '_static', 68],
@@ -863,49 +1354,49 @@ export const querySlots: QuerySlots = Object.freeze({
 		['readonly', 6, 'readonly', '_readonly', 56],
 		['name', 7, undefined, '_name'],
 		['operator', 8, undefined, '_operator'],
-		['type', 9, undefined, '_type'],
+		['type', 9, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }],
 		['value', 10, undefined, '_value']
 	],
 	481: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['static', 2, 'static', '_static', 68],
 		['abstract', 3, 'abstract', '_abstract', 70],
 		['override', 4, 'override', '_override', 322],
 		['name', 5, undefined, '_name'],
-		['type', 6, undefined, '_type'],
+		['type', 6, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }],
 		['value', 7, undefined, '_value']
 	],
 	482: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['override', 2, 'override', '_override', 322],
 		['name', 3, undefined, '_name'],
-		['type', 4, undefined, '_type']
+		['type', 4, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }]
 	],
 	483: [['items', 0, undefined, '_item']],
 	484: [['items', 0, undefined, '_item']],
 	489: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
-		['parameters', 1, undefined, '_parameters'],
+		['parameters', 1, undefined, '_parameters', undefined, undefined, undefined, { steps: [[286, 0]], items: 1 }],
 		['body', 2, undefined, '_body']
 	],
 	493: [
-		['attributes', 0, undefined, '_attributes'],
+		['attributes', 0, undefined, '_attributes', undefined, undefined, undefined, { steps: [[283, 0]], items: 0 }],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['override', 2, 'override', '_override', 322],
 		['readonly', 3, 'readonly', '_readonly', 56],
-		['type', 4, undefined, '_type'],
+		['type', 4, undefined, '_type', undefined, undefined, undefined, { steps: [[326, 0]], items: 1 }],
 		['value', 5, undefined, '_value']
 	],
 	495: [
 		['receiver', 0, undefined, '_receiver'],
 		['formalParametersElementsReceiverGroup', 1, undefined, '_formal_parameters_elements_receiver_group']
 	],
-	496: [['elements', 0, undefined, '_elements']],
+	496: [['elements', 0, undefined, '_elements', undefined, undefined, undefined, { steps: [[373, 0]], items: 1 }]],
 	527: [
 		['opening', 0, undefined, '_opening'],
-		['members', 1, undefined, '_members'],
+		['members', 1, undefined, '_members', undefined, undefined, undefined, { steps: [[400, 0]], items: 1 }],
 		['closing', 2, undefined, '_closing']
 	]
 });

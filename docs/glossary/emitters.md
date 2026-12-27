@@ -7426,6 +7426,10 @@ How the parser delivers a slot's children, read from its values: a value with a 
 
 Each kind's slots, by stamped kind id: the accessor a node reads the slot through (`propertyName`), the slot's number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), the keyword when the slot holds that keyword's presence (`keywordPresenceValue`), and the key the node stores the slot under (`storageKeyOf`). The emitter writes each slot with all four places, so no reader's index moves when a keyword is absent. The storage key pairs an accessor with what the node data and its records are keyed by: node JSON writes a unit child's comments, which its parent's unit sides hold by storage key, under the accessor that reads the unit. The keyword is the one fact that tells a boolean slot from a text slot: the recorder gives such a slot a member with only `eq(boolean)`, and a portable read reads its `true` as the keyword's text, the source text the native walk reads. A query condition compiles on the client to these numbers, so the native evaluator knows no slot names and routes the slot by the read's own router. A slot that counts a repeated keyword needs the keyword's kind id, which its view yields once per keyword, so the emitter refuses one whose keyword has none (`counted-keyword-without-kind`). A slot with no field in its kind's native node cannot be numbered, and the emitter throws, as it does for a slot read as `is` (`RECORDER_FLAG_KEY`), the recorder's flag test. A kind with no slots has no row. Two nodes stamped with one kind id must agree on the row, and the emitter throws when they do not.
 
+### `packages/codegen/src/emitters/client-utils.ts::throughOf`
+
+A slot row's `through`, from `chainStepsOf`: each node's kind id and slot number, and the level that holds the list. Nothing for a slot whose accessor returns what it holds. A step without a kind id or a number stops the build, since a query would otherwise test the wrong node.
+
 ### `packages/codegen/src/emitters/client-utils.ts::RECORDER_FLAG_KEY`
 
 The member a `where` recorder tests a flag by (`common/src/query.ts::flagRef`), which no slot may be read as.

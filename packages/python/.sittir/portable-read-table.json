@@ -6660,6 +6660,24 @@
 				}
 			}
 		},
+		"161": {
+			"guard": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"162": {
 			"target": {
 				"privateName": {
@@ -6722,6 +6740,24 @@
 		},
 		"169": {
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"170": {
+			"returnType": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -6808,7 +6844,77 @@
 				}
 			}
 		},
+		"178": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"180": {
+			"types": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"182": {
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"183": {
+			"decorators": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			},
 			"definition": {
 				"async": {
 					"types": [],
@@ -6970,6 +7076,26 @@
 				}
 			}
 		},
+		"201": {
+			"elements": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"202": {
+			"elements": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"203": {
 			"default": {
 				"imaginary": {
@@ -6989,6 +7115,22 @@
 			}
 		},
 		"204": {
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			},
 			"default": {
 				"imaginary": {
 					"types": [],
@@ -7304,10 +7446,18 @@
 				}
 			},
 			"index": {
-				"trailingComma": {
+				"imaginary": {
 					"types": [],
 					"kinds": [
-						270
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
 					]
 				}
 			}
@@ -7364,6 +7514,24 @@
 				}
 			}
 		},
+		"229": {
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"230": {
 			"content": {
 				"imaginary": {
@@ -7400,6 +7568,24 @@
 				}
 			}
 		},
+		"232": {
+			"typeParameter": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"233": {
 			"types": {
 				"imaginary": {
@@ -7418,8 +7604,96 @@
 				}
 			}
 		},
+		"234": {
+			"baseType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			},
+			"constraint": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"236": {
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"237": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"238": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"239": {
+			"elements": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -7486,6 +7760,36 @@
 						225
 					]
 				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						248
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						248
+					]
+				}
+			}
+		},
+		"243": {
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						248
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						248
+					]
+				}
 			}
 		},
 		"244": {
@@ -7504,6 +7808,20 @@
 						225
 					]
 				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						248
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						248
+					]
+				}
 			}
 		},
 		"245": {
@@ -7520,6 +7838,20 @@
 					"types": [],
 					"kinds": [
 						225
+					]
+				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						248
+					]
+				},
+				"trailingComma": {
+					"types": [],
+					"kinds": [
+						248
 					]
 				}
 			}
@@ -7716,6 +8048,42 @@
 				}
 			}
 		},
+		"265": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"266": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"267": {
 			"items": {
 				"imaginary": {
@@ -7818,6 +8186,58 @@
 		},
 		"284": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"285": {
+			"chevron": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			},
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"286": {
+			"arguments": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -7954,10 +8374,42 @@
 						225
 					]
 				}
+			},
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
 			}
 		},
 		"304": {
 			"name": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			},
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -8002,6 +8454,54 @@
 					"types": [],
 					"kinds": [
 						225
+					]
+				}
+			}
+		},
+		"306": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"307": {
+			"withItems": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"309": {
+			"block": {
+				"async": {
+					"types": [],
+					"kinds": [
+						162,
+						167,
+						170
 					]
 				}
 			}
@@ -8060,8 +8560,44 @@
 				}
 			}
 		},
+		"321": {
+			"bounds": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
 		"325": {
 			"pattern": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			}
+		},
+		"327": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -8092,7 +8628,45 @@
 				}
 			}
 		},
+		"330": {
+			"blockClassDeclaration": {
+				"async": {
+					"types": [],
+					"kinds": [
+						162,
+						167,
+						327,
+						373
+					]
+				},
+				"override": {
+					"kind": 373
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						373
+					]
+				}
+			}
+		},
 		"331": {
+			"decorators": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
+					]
+				}
+			},
 			"definition": {
 				"async": {
 					"types": [],
@@ -8150,6 +8724,24 @@
 					"types": [],
 					"kinds": [
 						186
+					]
+				}
+			}
+		},
+		"373": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						101,
+						102,
+						103
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						225
 					]
 				}
 			}

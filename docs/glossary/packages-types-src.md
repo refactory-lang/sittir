@@ -634,7 +634,7 @@ The number of values the slot must hold fewer of, when it is set. A bound of zer
 
 ### `packages/types/src/query-plan.ts::ItemPlace`
 
-The place of the one value a text comparison reads, beside its slot. The slot's values are counted as an array's `at` counts them, from the end when the place is negative, a place past either end holding none. It narrows `eq` and `match` alone: a `child` step narrows by its `StepAnchor`, the vocabulary the build tables share.
+The place of the one value a text comparison reads, beside its slot. The slot's values are counted as an array's `at` counts them, from the end when the place is negative, a place past either end holding none. It narrows `eq`, `match` and a `child` step, the step for a list whose items an accessor reads through. The steps the generator writes narrow by their `StepAnchor`, the vocabulary the build tables share.
 
 ### `packages/types/src/query.ts::TextRef`
 
@@ -1411,6 +1411,10 @@ The exponent's sign.
 ### `packages/types/src/query-plan.ts::QuerySlotEntry`
 
 The row a node read and a query share for one slot, so the two number a kind's slots the same way.
+
+### `packages/types/src/query-plan.ts::QuerySlotPath`
+
+What lets a condition on a slot mean what the slot's accessor returns. The generator stamps it on the slot's row from the model's chain, so the recorder steps through the same nodes the accessor does and neither works them out. The node read has no use for it: it reads one slot of one node.
 
 ### `packages/types/src/query-plan.ts::SelfText`
 

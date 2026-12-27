@@ -5216,6 +5216,15 @@ declare module '../types.js' {
 			readonly statements: 'abstract' | 'async' | 'const' | 'disposable' | 'generator' | 'typeOnly';
 		};
 	}
+	interface ExportClause {
+		readonly __slotModifiers__?: { readonly exportSpecifiers: 'typeOnly' };
+	}
+	interface NamedImports {
+		readonly __slotModifiers__?: { readonly importSpecifiers: 'typeOnly' };
+	}
+	interface ImportAttribute {
+		readonly __slotModifiers__?: { readonly elements: 'computed' };
+	}
 	interface ExpressionStatement {
 		readonly __slotModifiers__?: {
 			readonly expression: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
@@ -5239,7 +5248,14 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly body: 'abstract' | 'async' | 'const' | 'generator' };
 	}
 	interface IfStatement {
-		readonly __slotModifiers__?: { readonly consequence: 'abstract' | 'async' | 'const' | 'generator' };
+		readonly __slotModifiers__?: {
+			readonly condition: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+			readonly consequence: 'abstract' | 'async' | 'const' | 'generator';
+			readonly alternative: 'abstract' | 'async' | 'const' | 'generator';
+		};
+	}
+	interface SwitchStatement {
+		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface ForStatement {
 		readonly __slotModifiers__?: {
@@ -5257,13 +5273,22 @@ declare module '../types.js' {
 		};
 	}
 	interface WhileStatement {
-		readonly __slotModifiers__?: { readonly body: 'abstract' | 'async' | 'const' | 'generator' };
+		readonly __slotModifiers__?: {
+			readonly condition: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+			readonly body: 'abstract' | 'async' | 'const' | 'generator';
+		};
 	}
 	interface DoStatement {
-		readonly __slotModifiers__?: { readonly body: 'abstract' | 'async' | 'const' | 'generator' };
+		readonly __slotModifiers__?: {
+			readonly body: 'abstract' | 'async' | 'const' | 'generator';
+			readonly condition: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
 	}
 	interface WithStatement {
-		readonly __slotModifiers__?: { readonly body: 'abstract' | 'async' | 'const' | 'generator' };
+		readonly __slotModifiers__?: {
+			readonly object: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+			readonly body: 'abstract' | 'async' | 'const' | 'generator';
+		};
 	}
 	interface ReturnStatement {
 		readonly __slotModifiers__?: {
@@ -5297,6 +5322,22 @@ declare module '../types.js' {
 			readonly expression: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}
+	interface Object {
+		readonly __slotModifiers__?: {
+			readonly properties:
+				| 'async'
+				| 'computed'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'privateName'
+				| 'readonly'
+				| 'static';
+		};
+	}
+	interface ObjectPattern {
+		readonly __slotModifiers__?: { readonly properties: 'computed' };
+	}
 	interface AssignmentPattern {
 		readonly __slotModifiers__?: {
 			readonly default: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
@@ -5312,11 +5353,32 @@ declare module '../types.js' {
 			readonly elements: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}
+	interface Class {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface ClassDeclaration {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface FunctionExpression {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface FunctionDeclaration {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface GeneratorFunction {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface GeneratorFunctionDeclaration {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
 	interface ArrowFunction {
 		readonly __slotModifiers__?: { readonly body: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface NewExpression {
-		readonly __slotModifiers__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName';
+			readonly typeArguments: 'abstract';
+		};
 	}
 	interface AwaitExpression {
 		readonly __slotModifiers__?: {
@@ -5376,6 +5438,12 @@ declare module '../types.js' {
 			readonly elements: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}
+	interface DecoratorCallExpression {
+		readonly __slotModifiers__?: {
+			readonly typeArguments: 'abstract';
+			readonly arguments: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
+	}
 	interface RestPattern {
 		readonly __slotModifiers__?: { readonly lhsExpression: 'optionalChain' | 'privateName' };
 	}
@@ -5389,6 +5457,9 @@ declare module '../types.js' {
 	}
 	interface NonNullExpression {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+	}
+	interface FunctionSignature {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
 	}
 	interface TypeAssertion {
 		readonly __slotModifiers__?: {
@@ -5409,10 +5480,16 @@ declare module '../types.js' {
 		};
 	}
 	interface InstantiationExpression {
-		readonly __slotModifiers__?: { readonly function: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly function: 'async' | 'generator' | 'optionalChain' | 'privateName';
+			readonly typeArguments: 'abstract';
+		};
 	}
 	interface ExtendsClauseSingle {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+			readonly typeArguments: 'abstract';
+		};
 	}
 	interface ImplementsClause {
 		readonly __slotModifiers__?: { readonly types: 'abstract' };
@@ -5420,23 +5497,41 @@ declare module '../types.js' {
 	interface AmbientDeclaration {
 		readonly __slotModifiers__?: { readonly content: 'abstract' | 'async' | 'const' | 'generator' | 'typeOnly' };
 	}
+	interface AbstractClassDeclaration {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface InterfaceDeclaration {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
 	interface EnumAssignment {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface TypeAliasDeclaration {
-		readonly __slotModifiers__?: { readonly value: 'abstract' };
+		readonly __slotModifiers__?: { readonly typeParameters: 'const'; readonly value: 'abstract' };
 	}
 	interface RequiredParameter {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly type: 'abstract';
+			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
 	}
 	interface OptionalParameter {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly type: 'abstract';
+			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
 	}
 	interface TypeAnnotation {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
 	interface AssertsAnnotation {
 		readonly __slotModifiers__?: { readonly asserts: 'asserts' };
+	}
+	interface TupleParameter {
+		readonly __slotModifiers__?: { readonly type: 'abstract' };
+	}
+	interface OptionalTupleParameter {
+		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
 	interface OptionalType {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
@@ -5445,7 +5540,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
 	interface ConstructorType {
-		readonly __slotModifiers__?: { readonly type: 'abstract' };
+		readonly __slotModifiers__?: { readonly typeParameters: 'const'; readonly type: 'abstract' };
 	}
 	interface TemplateType {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
@@ -5461,8 +5556,14 @@ declare module '../types.js' {
 			readonly alternative: 'abstract';
 		};
 	}
+	interface GenericType {
+		readonly __slotModifiers__?: { readonly typeArguments: 'abstract' };
+	}
 	interface TypePredicate {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
+	}
+	interface TypeQueryInstantiationExpression {
+		readonly __slotModifiers__?: { readonly typeArguments: 'abstract' };
 	}
 	interface LookupType {
 		readonly __slotModifiers__?: { readonly indexType: 'abstract' };
@@ -5470,17 +5571,53 @@ declare module '../types.js' {
 	interface ParenthesizedType {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
+	interface TypeArguments {
+		readonly __slotModifiers__?: { readonly types: 'abstract' };
+	}
+	interface ObjectType {
+		readonly __slotModifiers__?: {
+			readonly members:
+				| 'abstract'
+				| 'async'
+				| 'computed'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'privateName'
+				| 'readonly'
+				| 'static'
+				| 'typeOnly';
+		};
+	}
+	interface CallSignature {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface PropertySignature {
+		readonly __slotModifiers__?: { readonly type: 'abstract' };
+	}
+	interface TypeParameters {
+		readonly __slotModifiers__?: { readonly elements: 'const' };
+	}
+	interface TypeParameter {
+		readonly __slotModifiers__?: { readonly default: 'abstract' };
+	}
 	interface DefaultType {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
 	interface Constraint {
 		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
+	interface ConstructSignature {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const'; readonly type: 'abstract' };
+	}
 	interface IndexSignature {
-		readonly __slotModifiers__?: { readonly indexType: 'abstract' };
+		readonly __slotModifiers__?: { readonly indexType: 'abstract'; readonly type: 'abstract' };
+	}
+	interface TupleType {
+		readonly __slotModifiers__?: { readonly tupleTypeMembers: 'abstract' };
 	}
 	interface FunctionType {
-		readonly __slotModifiers__?: { readonly returnType: 'abstract' | 'asserts' };
+		readonly __slotModifiers__?: { readonly typeParameters: 'const'; readonly returnType: 'abstract' | 'asserts' };
 	}
 	interface ExportSpecifiers {
 		readonly __slotModifiers__?: { readonly items: 'typeOnly' };
@@ -5500,14 +5637,37 @@ declare module '../types.js' {
 	interface TupleTypeMembers {
 		readonly __slotModifiers__?: { readonly items: 'abstract' };
 	}
+	interface CatchClauseGroup {
+		readonly __slotModifiers__?: { readonly type: 'abstract' };
+	}
 	interface ImportAttributeElements {
 		readonly __slotModifiers__?: { readonly items: 'computed' };
+	}
+	interface ImportTypeAttributes {
+		readonly __slotModifiers__?: { readonly elements: 'computed' };
+	}
+	interface ImportType {
+		readonly __slotModifiers__?: { readonly typeArguments: 'abstract' };
 	}
 	interface MappedTypeTypeParameter {
 		readonly __slotModifiers__?: { readonly bounds: 'abstract' };
 	}
 	interface MappedType {
-		readonly __slotModifiers__?: { readonly nameType: 'abstract' };
+		readonly __slotModifiers__?: {
+			readonly nameType: 'abstract';
+			readonly type: 'abstract';
+			readonly members:
+				| 'abstract'
+				| 'async'
+				| 'computed'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'privateName'
+				| 'readonly'
+				| 'static'
+				| 'typeOnly';
+		};
 	}
 	interface ObjectTypeContent {
 		readonly __slotModifiers__?: {
@@ -5586,13 +5746,21 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface CallExpressionCall {
-		readonly __slotModifiers__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName';
+			readonly typeArguments: 'abstract';
+			readonly arguments: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
 	}
 	interface CallExpressionTemplateCall {
 		readonly __slotModifiers__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
 	}
 	interface CallExpressionMember {
-		readonly __slotModifiers__?: { readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly callee: 'async' | 'generator' | 'optionalChain' | 'privateName';
+			readonly typeArguments: 'abstract';
+			readonly arguments: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
 	}
 	interface UpdateExpressionPostfix {
 		readonly __slotModifiers__?: {
@@ -5604,8 +5772,14 @@ declare module '../types.js' {
 			readonly argument: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
 		};
 	}
+	interface ClassHeritageExtendsClause {
+		readonly __slotModifiers__?: { readonly implementsClause: 'abstract' };
+	}
 	interface ExportStatementDefaultDeclaration {
 		readonly __slotModifiers__?: { readonly content: 'abstract' | 'async' | 'const' | 'generator' | 'typeOnly' };
+	}
+	interface ExportStatementDefaultFromNamed {
+		readonly __slotModifiers__?: { readonly exportClause: 'typeOnly' };
 	}
 	interface ExportStatementDefaultDeclarationDefault {
 		readonly __slotModifiers__?: { readonly content: 'abstract' | 'async' | 'generator' };
@@ -5614,7 +5788,13 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface VariableDeclaratorPlain {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly type: 'abstract';
+			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
+	}
+	interface VariableDeclaratorDefinite {
+		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
 	interface ForInitializerBlockScoped {
 		readonly __slotModifiers__?: { readonly declarators: 'definite' };
@@ -5628,11 +5808,41 @@ declare module '../types.js' {
 	interface SetterParameters {
 		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
 	}
+	interface SetterParameter {
+		readonly __slotModifiers__?: { readonly type: 'abstract' };
+	}
+	interface MethodDefinitionPlain {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface MethodDefinitionSetter {
+		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
+	}
+	interface MethodSignaturePlain {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface MethodSignatureSetter {
+		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
+	}
+	interface AbstractMethodSignaturePlain {
+		readonly __slotModifiers__?: { readonly typeParameters: 'const' };
+	}
+	interface AbstractMethodSignatureSetter {
+		readonly __slotModifiers__?: { readonly parameter: 'override' | 'readonly' };
+	}
 	interface PublicFieldDefinitionPlain {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly type: 'abstract';
+			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
 	}
 	interface PublicFieldDefinitionAccessor {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly type: 'abstract';
+			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
+	}
+	interface PublicFieldDefinitionAccessorDefinite {
+		readonly __slotModifiers__?: { readonly type: 'abstract' };
 	}
 	interface ObjectProperties {
 		readonly __slotModifiers__?: {
@@ -5651,9 +5861,30 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'computed' };
 	}
 	interface ReceiverParameterDeclaration {
-		readonly __slotModifiers__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
+		readonly __slotModifiers__?: {
+			readonly type: 'abstract';
+			readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName';
+		};
 	}
 	interface FormalParametersElementsReceiver {
 		readonly __slotModifiers__?: { readonly receiver: 'override' | 'readonly' };
+	}
+	interface FormalParametersElementsReceiverGroup {
+		readonly __slotModifiers__?: { readonly elements: 'optional' | 'override' | 'readonly' };
+	}
+	interface InterfaceBody {
+		readonly __slotModifiers__?: {
+			readonly members:
+				| 'abstract'
+				| 'async'
+				| 'computed'
+				| 'generator'
+				| 'optional'
+				| 'override'
+				| 'privateName'
+				| 'readonly'
+				| 'static'
+				| 'typeOnly';
+		};
 	}
 }

@@ -19,10 +19,21 @@ export interface SlotSubject {
 }
 
 /**
+ * What a slot's accessor reads through, for a slot whose value is a node that only holds what the accessor returns: each
+ * such node's kind and the number of its slot, the outermost first. `items` is the level whose slot holds the list, counted
+ * from the slot itself as 0, or the last level where none does.
+ */
+export interface QuerySlotPath {
+	readonly steps: readonly (readonly [kind: number, slot: number])[];
+	readonly items: number;
+}
+
+/**
  * One slot of a kind: the accessor a node reads it through, its number (`SlotSubject`), the keyword
  * when the slot holds that keyword's presence (`undefined` otherwise), the key the node stores it under, the keyword's kind id
  * when its storage stamps one, `true` when the slot is an optional preference whose blank arm its accessor reads as `null`,
- * and, for a slot whose grammar spells a member more than one way, each other spelling mapped to the member its accessor reads.
+ * for a slot whose grammar spells a member more than one way, each other spelling mapped to the member its accessor reads,
+ * and what the accessor reads through (`QuerySlotPath`).
  */
 export type QuerySlotEntry = readonly [
 	accessor: string,
@@ -31,7 +42,8 @@ export type QuerySlotEntry = readonly [
 	storageKey: string,
 	keywordKind?: number,
 	blank?: true,
-	spellings?: Readonly<Record<string, string>>
+	spellings?: Readonly<Record<string, string>>,
+	through?: QuerySlotPath
 ];
 
 /** The node itself as a condition's subject, in place of a slot: its own text, or its own kind for an `is` leaf. */
@@ -42,7 +54,7 @@ export interface SelfText {
 /** What a comparison reads: a slot by its numbers, or the node's own text. */
 export type QuerySubject = SlotSubject | SelfText;
 
-/** Which of the values its slot holds a comparison reads: all of them, or with `at` the one at that place, counted from the end when negative, as an array's `at` counts. */
+/** Which of the values its slot holds a comparison or a `child` step reads: all of them, or with `at` the one at that place, counted from the end when negative, as an array's `at` counts. */
 export interface ItemPlace {
 	readonly at?: number;
 }
@@ -64,7 +76,7 @@ export type QueryPlan<S extends QuerySubject = SlotSubject> =
 	| ({ readonly op: 'present' | 'absent' } & SlotSubject)
 	| ({ readonly op: 'count'; readonly min: number; readonly below?: number } & SlotSubject)
 	| { readonly op: 'delimiter'; readonly delimiter: number }
-	| ({ readonly op: 'child'; readonly anchor?: StepAnchor; readonly of: QueryPlan<S> } & SlotSubject)
+	| ({ readonly op: 'child'; readonly anchor?: StepAnchor; readonly of: QueryPlan<S> } & SlotSubject & ItemPlace)
 	| ({ readonly op: 'is'; readonly types: readonly number[] } & (S | SelfText))
 	| { readonly op: 'not'; readonly of: QueryPlan<S> }
 	| { readonly op: 'and' | 'or'; readonly of: readonly QueryPlan<S>[] };

@@ -27,11 +27,11 @@ export const querySlots: QuerySlots = Object.freeze({
 	55: [['content', 0, undefined, '_content']],
 	56: [
 		['operator', 0, undefined, '_operator'],
-		['pattern', 1, undefined, '_pattern']
+		['pattern', 1, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]
 	],
 	57: [
 		['operator', 0, undefined, '_operator'],
-		['pattern', 1, undefined, '_pattern']
+		['pattern', 1, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]
 	],
 	58: [
 		['negation', 0, '^', '_negation', 83],
@@ -44,13 +44,13 @@ export const querySlots: QuerySlots = Object.freeze({
 		['start', 0, undefined, '_start'],
 		['end', 1, undefined, '_end']
 	],
-	62: [['pattern', 0, undefined, '_pattern']],
+	62: [['pattern', 0, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]],
 	63: [
 		['operator', 0, undefined, '_operator'],
 		['groupName', 1, undefined, '_group_name'],
-		['pattern', 2, undefined, '_pattern']
+		['pattern', 2, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]
 	],
-	64: [['pattern', 0, undefined, '_pattern']],
+	64: [['pattern', 0, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]],
 	67: [['lazy', 0, '?', '_lazy', 77]],
 	68: [['lazy', 0, '?', '_lazy', 77]],
 	69: [['lazy', 0, '?', '_lazy', 77]],
@@ -81,16 +81,16 @@ export const querySlots: QuerySlots = Object.freeze({
 	82: [['unicodePropertyName', 0, undefined, '_unicode_property_name']],
 	84: [
 		['enabled', 0, undefined, '_enabled'],
-		['pattern', 1, undefined, '_pattern']
+		['pattern', 1, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]
 	],
 	85: [
 		['enabled', 0, undefined, '_enabled'],
 		['disabled', 1, undefined, '_disabled'],
-		['pattern', 2, undefined, '_pattern']
+		['pattern', 2, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]
 	],
 	86: [
 		['disabled', 0, undefined, '_disabled'],
-		['pattern', 1, undefined, '_pattern']
+		['pattern', 1, undefined, '_pattern', undefined, undefined, undefined, { steps: [[51, 0]], items: 1 }]
 	]
 });
 

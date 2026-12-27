@@ -10061,6 +10061,37 @@
 				}
 			}
 		},
+		"191": {
+			"exportSpecifiers": {
+				"typeOnly": {
+					"types": [],
+					"kinds": [
+						192
+					]
+				}
+			}
+		},
+		"200": {
+			"importSpecifiers": {
+				"typeOnly": {
+					"types": [],
+					"kinds": [
+						414,
+						415
+					]
+				}
+			}
+		},
+		"202": {
+			"elements": {
+				"computed": {
+					"types": [],
+					"kinds": [
+						291
+					]
+				}
+			}
+		},
 		"204": {
 			"expression": {
 				"async": {
@@ -10208,6 +10239,43 @@
 			}
 		},
 		"211": {
+			"condition": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
+				}
+			},
 			"consequence": {
 				"abstract": {
 					"types": [
@@ -10235,6 +10303,74 @@
 						249
 					],
 					"kinds": []
+				}
+			},
+			"alternative": {
+				"abstract": {
+					"types": [
+						309
+					],
+					"kinds": []
+				},
+				"async": {
+					"types": [],
+					"kinds": [
+						214,
+						247,
+						249,
+						300
+					]
+				},
+				"const": {
+					"types": [],
+					"kinds": [
+						317
+					]
+				},
+				"generator": {
+					"types": [
+						249
+					],
+					"kinds": []
+				}
+			}
+		},
+		"212": {
+			"value": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
 				}
 			}
 		},
@@ -10470,6 +10606,43 @@
 			}
 		},
 		"216": {
+			"condition": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
+				}
+			},
 			"body": {
 				"abstract": {
 					"types": [
@@ -10529,9 +10702,83 @@
 					],
 					"kinds": []
 				}
+			},
+			"condition": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
+				}
 			}
 		},
 		"219": {
+			"object": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
+				}
+			},
 			"body": {
 				"abstract": {
 					"types": [
@@ -10827,6 +11074,76 @@
 				}
 			}
 		},
+		"236": {
+			"properties": {
+				"async": {
+					"types": [],
+					"kinds": [
+						469
+					]
+				},
+				"computed": {
+					"types": [],
+					"kinds": [
+						291,
+						469,
+						470,
+						471
+					]
+				},
+				"generator": {
+					"types": [],
+					"kinds": [
+						469
+					]
+				},
+				"optional": {
+					"types": [],
+					"kinds": [
+						469
+					]
+				},
+				"override": {
+					"types": [],
+					"kinds": [
+						469,
+						470,
+						471
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						469,
+						470,
+						471
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						469
+					]
+				},
+				"static": {
+					"types": [],
+					"kinds": [
+						470,
+						471
+					]
+				}
+			}
+		},
+		"237": {
+			"properties": {
+				"computed": {
+					"types": [],
+					"kinds": [
+						292
+					]
+				}
+			}
+		},
 		"238": {
 			"default": {
 				"async": {
@@ -10944,6 +11261,66 @@
 				}
 			}
 		},
+		"243": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"244": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"246": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"247": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"248": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"249": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
 		"250": {
 			"body": {
 				"async": {
@@ -11011,6 +11388,14 @@
 					"types": [],
 					"kinds": [
 						257
+					]
+				}
+			},
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
 					]
 				}
 			}
@@ -11573,6 +11958,53 @@
 				}
 			}
 		},
+		"284": {
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
+			"arguments": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
+				}
+			}
+		},
 		"289": {
 			"lhsExpression": {
 				"optionalChain": {
@@ -11696,6 +12128,16 @@
 					"types": [],
 					"kinds": [
 						257
+					]
+				}
+			}
+		},
+		"300": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
 					]
 				}
 			}
@@ -11871,6 +12313,14 @@
 						257
 					]
 				}
+			},
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
 			}
 		},
 		"306": {
@@ -11908,6 +12358,14 @@
 					"types": [],
 					"kinds": [
 						257
+					]
+				}
+			},
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
 					]
 				}
 			}
@@ -11958,6 +12416,26 @@
 				}
 			}
 		},
+		"309": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"315": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
 		"319": {
 			"value": {
 				"async": {
@@ -11998,6 +12476,14 @@
 			}
 		},
 		"320": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			},
 			"value": {
 				"abstract": {
 					"types": [],
@@ -12008,6 +12494,14 @@
 			}
 		},
 		"323": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
 			"value": {
 				"async": {
 					"types": [],
@@ -12047,6 +12541,14 @@
 			}
 		},
 		"324": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
 			"value": {
 				"async": {
 					"types": [],
@@ -12105,6 +12607,26 @@
 				}
 			}
 		},
+		"330": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
+		"331": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
 		"332": {
 			"type": {
 				"abstract": {
@@ -12126,6 +12648,14 @@
 			}
 		},
 		"335": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			},
 			"type": {
 				"abstract": {
 					"types": [],
@@ -12189,8 +12719,28 @@
 				}
 			}
 		},
+		"341": {
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
 		"342": {
 			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
+		"346": {
+			"typeArguments": {
 				"abstract": {
 					"types": [],
 					"kinds": [
@@ -12219,6 +12769,134 @@
 				}
 			}
 		},
+		"354": {
+			"types": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
+		"355": {
+			"members": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						362
+					]
+				},
+				"async": {
+					"types": [],
+					"kinds": [
+						472
+					]
+				},
+				"computed": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"generator": {
+					"types": [],
+					"kinds": [
+						472
+					]
+				},
+				"optional": {
+					"types": [],
+					"kinds": [
+						357,
+						472
+					]
+				},
+				"override": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						357,
+						363,
+						472
+					]
+				},
+				"static": {
+					"types": [],
+					"kinds": [
+						357,
+						473,
+						474
+					]
+				},
+				"typeOnly": {
+					"types": [],
+					"kinds": [
+						429
+					]
+				}
+			}
+		},
+		"356": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"357": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
+		"358": {
+			"elements": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"359": {
+			"default": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
 		"360": {
 			"type": {
 				"abstract": {
@@ -12239,8 +12917,44 @@
 				}
 			}
 		},
+		"362": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			},
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
 		"363": {
 			"indexType": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
+		"365": {
+			"tupleTypeMembers": {
 				"abstract": {
 					"types": [],
 					"kinds": [
@@ -12250,6 +12964,14 @@
 			}
 		},
 		"369": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			},
 			"returnType": {
 				"abstract": {
 					"types": [],
@@ -12340,12 +13062,42 @@
 				}
 			}
 		},
+		"381": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
 		"385": {
 			"items": {
 				"computed": {
 					"types": [],
 					"kinds": [
 						291
+					]
+				}
+			}
+		},
+		"388": {
+			"elements": {
+				"computed": {
+					"types": [],
+					"kinds": [
+						291
+					]
+				}
+			}
+		},
+		"391": {
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
 					]
 				}
 			}
@@ -12366,6 +13118,90 @@
 					"types": [],
 					"kinds": [
 						335
+					]
+				}
+			},
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
+			"members": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						362
+					]
+				},
+				"async": {
+					"types": [],
+					"kinds": [
+						472
+					]
+				},
+				"computed": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"generator": {
+					"types": [],
+					"kinds": [
+						472
+					]
+				},
+				"optional": {
+					"types": [],
+					"kinds": [
+						357,
+						472
+					]
+				},
+				"override": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						357,
+						363,
+						472
+					]
+				},
+				"static": {
+					"types": [],
+					"kinds": [
+						357,
+						473,
+						474
+					]
+				},
+				"typeOnly": {
+					"types": [],
+					"kinds": [
+						429
 					]
 				}
 			}
@@ -12921,6 +13757,51 @@
 						257
 					]
 				}
+			},
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
+			"arguments": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
+				}
 			}
 		},
 		"420": {
@@ -12978,6 +13859,51 @@
 						257,
 						258
 					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						257
+					]
+				}
+			},
+			"typeArguments": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
+			"arguments": {
+				"async": {
+					"types": [],
+					"kinds": [
+						246,
+						248,
+						250
+					]
+				},
+				"generator": {
+					"types": [
+						248
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						421
+					],
+					"kinds": [
+						257,
+						258
+					]
+				},
+				"prefix": {
+					"types": [
+						425
+					],
+					"kinds": []
 				},
 				"privateName": {
 					"types": [],
@@ -13065,6 +13991,16 @@
 				}
 			}
 		},
+		"427": {
+			"implementsClause": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
 		"430": {
 			"content": {
 				"abstract": {
@@ -13097,6 +14033,16 @@
 					"types": [],
 					"kinds": [
 						476
+					]
+				}
+			}
+		},
+		"433": {
+			"exportClause": {
+				"typeOnly": {
+					"types": [],
+					"kinds": [
+						192
 					]
 				}
 			}
@@ -13165,6 +14111,14 @@
 			}
 		},
 		"436": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
 			"value": {
 				"async": {
 					"types": [],
@@ -13199,6 +14153,16 @@
 					"types": [],
 					"kinds": [
 						257
+					]
+				}
+			}
+		},
+		"437": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
 					]
 				}
 			}
@@ -13249,6 +14213,16 @@
 				}
 			}
 		},
+		"453": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			}
+		},
 		"465": {
 			"value": {
 				"async": {
@@ -13288,7 +14262,93 @@
 				}
 			}
 		},
+		"469": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"471": {
+			"parameter": {
+				"override": {
+					"types": [],
+					"kinds": [
+						453
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						453
+					]
+				}
+			}
+		},
+		"472": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"474": {
+			"parameter": {
+				"override": {
+					"types": [],
+					"kinds": [
+						453
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						453
+					]
+				}
+			}
+		},
+		"477": {
+			"typeParameters": {
+				"const": {
+					"types": [],
+					"kinds": [
+						359
+					]
+				}
+			}
+		},
+		"479": {
+			"parameter": {
+				"override": {
+					"types": [],
+					"kinds": [
+						453
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						453
+					]
+				}
+			}
+		},
 		"480": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
 			"value": {
 				"async": {
 					"types": [],
@@ -13328,6 +14388,14 @@
 			}
 		},
 		"481": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
 			"value": {
 				"async": {
 					"types": [],
@@ -13362,6 +14430,16 @@
 					"types": [],
 					"kinds": [
 						257
+					]
+				}
+			}
+		},
+		"482": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
 					]
 				}
 			}
@@ -13437,6 +14515,14 @@
 			}
 		},
 		"493": {
+			"type": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						335
+					]
+				}
+			},
 			"value": {
 				"async": {
 					"types": [],
@@ -13487,6 +14573,108 @@
 					"types": [],
 					"kinds": [
 						493
+					]
+				}
+			}
+		},
+		"496": {
+			"elements": {
+				"optional": {
+					"types": [
+						324
+					],
+					"kinds": []
+				},
+				"override": {
+					"types": [],
+					"kinds": [
+						323,
+						324
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						323,
+						324
+					]
+				}
+			}
+		},
+		"527": {
+			"members": {
+				"abstract": {
+					"types": [],
+					"kinds": [
+						362
+					]
+				},
+				"async": {
+					"types": [],
+					"kinds": [
+						472
+					]
+				},
+				"computed": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"generator": {
+					"types": [],
+					"kinds": [
+						472
+					]
+				},
+				"optional": {
+					"types": [],
+					"kinds": [
+						357,
+						472
+					]
+				},
+				"override": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						357,
+						472,
+						473,
+						474
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						357,
+						363,
+						472
+					]
+				},
+				"static": {
+					"types": [],
+					"kinds": [
+						357,
+						473,
+						474
+					]
+				},
+				"typeOnly": {
+					"types": [],
+					"kinds": [
+						429
 					]
 				}
 			}
