@@ -1996,7 +1996,7 @@ One grammar's raw-node arms, by group. `kind` and `value` count the claimed kind
 
 ### `packages/tools/src/portable/feature-guard.ts::guardRows`
 
-The rows where a grammar's bindings and its composition disagree: a path or slot the bindings hold from a feature the grammar doesn't compose, and one a composed feature owns that the bindings hold nowhere. A slot counts only at the paths that take it (`Vocabulary.slots`), so a refinement that declares an inherited slot `never`, as a raw pointer does a reference's `lifetime`, asks for no claim there, and the path above it still does. Nor does a slot on a path the grammar doesn't compose: accessor annotations give a `type` to a getter and to an auto-accessor, and python has only the getter.
+The rows where a grammar's bindings and its composition disagree: a path or slot the bindings hold from a feature the grammar doesn't compose, and one a composed feature owns that the bindings hold nowhere. A slot counts only at the paths that take it (`Vocabulary.slots`), so a refinement that declares an inherited slot `never`, as a raw pointer does a reference's `lifetime`, asks for no claim there, and the path above it still does. Nor does a slot on a path the grammar doesn't compose: accessor annotations give a `type` to a getter and to an auto-accessor, and python has only the getter. A path here means all of a kind's `gates`: a refinement of a kind the grammar doesn't compose asks for no claim either.
 
 ### `packages/tools/src/portable/feature-guard.ts::heldBy`
 
