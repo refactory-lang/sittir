@@ -124,10 +124,10 @@ fn edges_are_the_listings<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, g
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let mut entries = 0;
     for source in edge_and_malformed_sources(name) {
-        let Some(root) = engine.parse_records::<N>(&source).ok().and_then(|read| read.root) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(&source).ok().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let table = RunTable::default();
-        let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+        let mut nodes = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
         for index in met(&mut nodes) {
             let (holder, kids) = (nodes.kid(index), nodes.kids(index));
             let placed: Vec<Kid> = kids.iter().filter(|kid| !nodes.is_unit(kid.index)).copied().collect();
@@ -166,11 +166,11 @@ fn edge_units_are_the_listings<G: EngineGrammar + Copy, N: HydrateNode>(name: &s
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let mut found = 0;
     for source in fixture_sources(name).into_iter().chain(sources.iter().map(|&source| source.to_owned())) {
-        let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}")).root else { continue };
+        let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"))) else { continue };
         let built = engine.written().built();
         let (listing, edges) = (RunTable::default(), RunTable::default());
-        let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &listing, <G as EngineGrammar>::read_shape()).expect("its root");
-        let mut alone = RunNodes::holding(&*built, source.as_bytes(), root, &edges, <G as EngineGrammar>::read_shape()).expect("its root");
+        let mut nodes = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &listing, <G as EngineGrammar>::read_shape()).expect("its root");
+        let mut alone = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &edges, <G as EngineGrammar>::read_shape()).expect("its root");
         for index in met(&mut nodes) {
             let Some(NodeSite::Record(at)) = nodes.site(index) else { continue };
             let record = alone.index_of(at).expect("the record");
@@ -208,10 +208,10 @@ fn a_unit_at_an_edge_is_its_listings_first_or_last_child() {
 fn a_separator_after_a_list_s_last_unit_stands_at_the_edge_in_its_place() {
     let unit_at_the_end = |source: &str| {
         let mut engine = Engine::new(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults()).expect("an engine");
-        let root = engine.parse_records::<sittir_typescript::render::AnyNode>(source).expect("a parse").root.expect("a root");
+        let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<sittir_typescript::render::AnyNode>(source).expect("a parse")).expect("a root");
         let built = engine.written().built();
         let table = RunTable::default();
-        let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
+        let mut nodes = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &table, <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
         let types = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == sittir_typescript::render::kind_ids::TYPES).expect("the type arguments");
         nodes.edge_unit(&types, Side::After).is_some()
     };
@@ -223,11 +223,11 @@ fn a_separator_after_a_list_s_last_unit_stands_at_the_edge_in_its_place() {
 fn edge_argument_reads(n: usize, side: Side) -> u64 {
     let source = format!("fn f() {{ g({}); }}\n", (0..n).map(|item| format!("a{item}")).collect::<Vec<_>>().join(", "));
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse")).expect("a root");
     let built = engine.written().built();
     let counted = Counted { arena: &*built, reads: Cell::new(0) };
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&counted, source.as_bytes(), root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&counted, sittir_parity_tests::source_bytes(&counted, read), root, &table, <sittir_rust::RustGrammar as EngineGrammar>::read_shape()).expect("its root");
     let arguments = met(&mut nodes).into_iter().max_by_key(|&index| nodes.kids(index).len()).expect("a node");
     assert!(nodes.kids(arguments).len() >= n, "the arguments hold every argument");
     let holder = nodes.kid(arguments);
@@ -242,11 +242,11 @@ fn edge_argument_reads(n: usize, side: Side) -> u64 {
 fn edge_unit_reads(n: usize, side: Side) -> u64 {
     let source = format!("let x: A<{}>;\n", vec!["number"; n].join(", "));
     let mut engine = Engine::new(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_typescript::render::AnyNode>(&source).expect("a parse").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<sittir_typescript::render::AnyNode>(&source).expect("a parse")).expect("a root");
     let built = engine.written().built();
     let counted = Counted { arena: &*built, reads: Cell::new(0) };
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&counted, source.as_bytes(), root, &table, <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&counted, sittir_parity_tests::source_bytes(&counted, read), root, &table, <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape()).expect("its root");
     let types = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == sittir_typescript::render::kind_ids::TYPES).expect("the type arguments");
     let before = counted.reads.get();
     nodes.edge_unit(&types, side).expect("a unit at the edge");
@@ -267,14 +267,14 @@ fn the_unit_at_a_list_s_edge_reads_the_arena_alike_at_any_list_length() {
 fn nodes_met_for_an_edge_unit(n: usize, side: Side) -> u32 {
     let source = format!("let x: A<{}, /* c */ T, {}>;\n", vec!["number"; n].join(", "), vec!["number"; n].join(", "));
     let mut engine = Engine::new(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_typescript::render::AnyNode>(&source).expect("a parse").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<sittir_typescript::render::AnyNode>(&source).expect("a parse")).expect("a root");
     let built = engine.written().built();
     let (listing, asked) = (RunTable::default(), RunTable::default());
     let shape = <sittir_typescript::TypeScriptGrammar as EngineGrammar>::read_shape();
-    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &listing, shape).expect("its root");
+    let mut nodes = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &listing, shape).expect("its root");
     let types = met(&mut nodes).into_iter().find(|&index| nodes.kid(index).grammar == sittir_typescript::render::kind_ids::TYPES).and_then(|index| nodes.site(index)).expect("the type arguments");
     let NodeSite::Record(at) = types else { panic!("{types:?} is a record") };
-    let mut alone = RunNodes::holding(&*built, source.as_bytes(), root, &asked, shape).expect("its root");
+    let mut alone = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &asked, shape).expect("its root");
     let list = alone.index_of(at).expect("the list");
     let holder = alone.kid(list);
     alone.edge_unit(&holder, side).expect("a unit at the edge").index.0
@@ -300,10 +300,10 @@ fn the_first_and_last_child_of_a_record_with_no_run_read_the_arena_alike_at_any_
 /// whether that node is an entry of a side.
 fn spelled_at_the_end<G: EngineGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, kind: KindId, source: &str) -> Option<(String, bool)> {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let root = engine.parse_records::<N>(source).expect("a parse").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a parse")).expect("a root");
     let built = engine.written().built();
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+    let mut nodes = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
     let holder = met(&mut nodes).into_iter().map(|index| nodes.kid(index)).find(|kid| kid.grammar == kind).unwrap_or_else(|| panic!("{source:?}: a {}", G::kind_name(kind)));
     let edge = std::iter::successors(nodes.spelled_edge(&holder, Side::After), |kid| if kid.entry() { None } else { nodes.spelled_edge(kid, Side::After) }).last();
     assert_eq!(nodes.refused(), None, "{source:?}");

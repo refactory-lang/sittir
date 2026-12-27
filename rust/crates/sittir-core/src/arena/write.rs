@@ -315,7 +315,8 @@ pub fn coordinate_cell<T: Clone>(sink: &mut RecordSink<'_, T>, coord: &NodeCoord
 ///
 /// `ArenaError::Unwritable` for a name with no site whose record names no
 /// own node at one, and for a site whose cell names no `TextRef`; under
-/// `read-debug-checks`, for a `span` the holder's cell does not give; else
+/// `read-debug-checks`, for a `span` of another length than the holder's
+/// cell's; else
 /// what reading the holder's cell, its side record or the leaf's sides, or
 /// writing a `TextRef`, refuses.
 fn read_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: crate::types::NodeId, span: crate::types::Span) -> Result<Address, ArenaError> {
@@ -325,7 +326,7 @@ fn read_text_ref<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, name: cra
     let [word, item] = name.site().or(own).ok_or(ArenaError::Unwritable("a read's record named at a kind not its own, which names no own node at a site"))?;
     let site = crate::types::NodeId::leaf(holder.0, word, item);
     let text = super::cell::site_text_ref(chunks, site)?.ok_or(ArenaError::Unwritable("a read's node at a site whose cell names no text"))?;
-    if crate::read::DEBUG_READ_CHECKS && super::leaf_span(chunks, holder, text)? != span {
+    if crate::read::DEBUG_READ_CHECKS && super::leaf_bytes(chunks, text)?.span.range().len() != span.range().len() {
         return Err(ArenaError::Unwritable("a placed leaf whose span is not its holder's cell's"));
     }
     let place = if own == Some([word, item]) { Place::record(holder) } else { Place::Node(site) };
@@ -708,8 +709,8 @@ mod tests {
         let source = chunks.intern(&format!("{}abc{}", " ".repeat(70), " ".repeat(17))).expect("a source");
         let mut read = crate::arena::ParsedWriter::new(chunks);
         read.open_read(source).expect("a read");
-        let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
-        let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 0, end: 90 }).expect("its span")), ..SideRecord::default() }
+        let text = read.read_text_ref(NAME, None, Span { start: 70, end: 73 }).expect("its TextRef");
+        let side = SideRecord { at: Some(read.slice(KindId::BLANK, None, Span { start: 0, end: 90 }).expect("its span")), ..SideRecord::default() }
             .write(&mut |words| read.push(words))
             .expect("a side record");
         let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;
@@ -984,8 +985,8 @@ mod tests {
         let source = chunks.intern(&format!("{}abc{}", " ".repeat(70), " ".repeat(17))).expect("a source");
         let mut read = crate::arena::ParsedWriter::new(chunks);
         read.open_read(source).expect("a read");
-        let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
-        let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 70, end: 73 }).expect("its span")), at_site: Some(crate::arena::site::CellSite { word: 3, item: 0 }), ..SideRecord::default() }
+        let text = read.read_text_ref(NAME, None, Span { start: 70, end: 73 }).expect("its TextRef");
+        let side = SideRecord { at: Some(read.slice(KindId::BLANK, None, Span { start: 70, end: 73 }).expect("its span")), at_site: Some(crate::arena::site::CellSite { word: 3, item: 0 }), ..SideRecord::default() }
             .write(&mut |words| read.push(words))
             .expect("a side record");
         let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;

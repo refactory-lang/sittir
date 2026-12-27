@@ -214,8 +214,9 @@ pub struct UnitRead<T> {
 /// One entry of a node's side as a read seats it, with where it came from.
 #[derive(Debug, Clone, PartialEq)]
 pub enum SideEntry<T> {
-    /// An extra or an `ERROR` of the source: its kind and the bytes it spans.
-    Source { entry: TriviaEntry<T>, kind: KindId, span: Span },
+    /// An extra or an `ERROR` of the source: its kind and the bytes it spans
+    /// there; none for one in a tree whose read has gone.
+    Source { entry: TriviaEntry<T>, kind: KindId, span: Option<Span> },
     /// A whitespace member of the side: a line break the source has beside
     /// one of its entries, or the blank line before a list item the source
     /// sets apart.
@@ -472,11 +473,11 @@ impl<'s> ReadCtx<'s> {
     /// its span, both measured from the holder; a layout run as it is.
     fn snapshot_entry<T: crate::trivia::FromTriviaText>(&self, snapshot: &SnapshotCtx<'_>, side: SideEntry<T>) -> TriviaEntry<T> {
         match side {
-            SideEntry::Source { kind, span, .. } => {
+            SideEntry::Source { kind, span: Some(span), .. } => {
                 let text = crate::trivia::TriviaText::of_snapshot(kind, self.source, span, snapshot.span_of(span));
                 TriviaEntry::new(SlotValue::Node(T::from_text(text)))
             }
-            SideEntry::Layout(entry) => entry,
+            SideEntry::Source { entry, span: None, .. } | SideEntry::Layout(entry) => entry,
         }
     }
 
@@ -2048,7 +2049,7 @@ mod tests {
     /// The entry a lookup seats for the extra of the source at `start..end`.
     fn extra(start: u32, end: u32) -> SideEntry<crate::trivia::TriviaText> {
         let span = Span { start, end };
-        SideEntry::Source { entry: TriviaEntry::new(SlotValue::Coord(NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(3), crate::types::NodeIndex(4), span))), kind: KindId(7), span }
+        SideEntry::Source { entry: TriviaEntry::new(SlotValue::Coord(NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(3), crate::types::NodeIndex(4), span))), kind: KindId(7), span: Some(span) }
     }
 
     /// The entry a lookup seats for the layout run `text`.

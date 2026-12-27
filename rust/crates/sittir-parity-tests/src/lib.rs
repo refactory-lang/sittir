@@ -433,6 +433,73 @@ pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_cor
     records
 }
 
+/// The read `parsed` as its holder names it, and the record it left for its
+/// root; none for a source whose root has no record.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn rooted(parsed: sittir_core::engine::ParsedRecords) -> Option<(sittir_core::arena::ReadIdentity, sittir_core::arena::Address)> {
+    parsed.root.map(|root| (parsed.identity(), root))
+}
+
+/// The records the live read `read` left in `built`, the node of the record
+/// at `record` the first the call names.
+///
+/// # Errors
+///
+/// What reading them refuses.
+///
+/// # Panics
+///
+/// For a record the read did not leave.
+#[cfg(feature = "arena")]
+pub fn records_of<'a, G: sittir_core::arena::RecordGrammar>(
+    engine: &'a sittir_core::engine::Engine<G>,
+    built: &'a sittir_core::arena::ArenaChunks,
+    read: sittir_core::arena::ReadIdentity,
+    record: sittir_core::arena::Address,
+) -> Result<sittir_core::engine::Records<'a, G>, sittir_core::arena::ArenaError> {
+    sittir_core::engine::Records::in_read(engine, built, read, record).map(|records| records.expect("a record its read left"))
+}
+
+/// The bytes the live read `read` was read from, as a navigation of its
+/// records reads them.
+///
+/// # Panics
+///
+/// On a read the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn source_bytes(arena: &dyn sittir_core::arena::ArenaRead, read: sittir_core::arena::ReadIdentity) -> sittir_core::arena::NamedBytes<'_> {
+    let source = sittir_core::arena::read_source(arena, read.at).expect("the read's source");
+    sittir_core::arena::NamedBytes::of(arena, source, Some(read.at)).expect("the source's text")
+}
+
+/// Where the record at `at`, which the live read `read` left, stood in its
+/// source.
+///
+/// # Panics
+///
+/// On a record the arena refuses, and one the read did not leave.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn stood(arena: &dyn sittir_core::arena::ArenaRead, read: sittir_core::arena::ReadIdentity, at: sittir_core::arena::Address) -> sittir_core::types::Span {
+    let bytes = sittir_core::arena::record_bytes(arena, at).expect("a parsed record's bytes");
+    source_bytes(arena, read).place(arena, at, bytes).expect("its place").expect("a place in the source")
+}
+
+/// Where the leaf whose `TextRef` is at `text`, which the live read `read`
+/// left, stood in its source.
+///
+/// # Panics
+///
+/// On a `TextRef` the arena refuses, and one the read did not leave.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn leaf_stood(arena: &dyn sittir_core::arena::ArenaRead, read: sittir_core::arena::ReadIdentity, text: sittir_core::arena::Address) -> sittir_core::types::Span {
+    let bytes = sittir_core::arena::leaf_bytes(arena, text).expect("a leaf's bytes");
+    source_bytes(arena, read).place(arena, text, bytes).expect("its place").expect("a place in the source")
+}
+
 /// The records the sides under the parsed record at `root` hold, its extras
 /// and `ERROR`s, by their bytes in the source.
 ///
@@ -441,12 +508,12 @@ pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_cor
 /// On a record, cell or row the arena refuses.
 #[cfg(feature = "arena")]
 #[must_use]
-pub fn side_records(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> std::collections::BTreeMap<(u32, u32), sittir_core::arena::Address> {
+pub fn side_records(arena: &dyn sittir_core::arena::ArenaRead, read: sittir_core::arena::ReadIdentity, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> std::collections::BTreeMap<(u32, u32), sittir_core::arena::Address> {
     records_under(arena, root, shape)
         .into_iter()
         .flat_map(|at| row_records(arena, at))
         .map(|at| {
-            let span = sittir_core::arena::record_span(arena, at).expect("an entry's bytes");
+            let span = stood(arena, read, at);
             ((span.start, span.end), at)
         })
         .collect()
@@ -706,7 +773,7 @@ fn levels_by_position<G: sittir_core::engine::EngineGrammar + Copy, B: sittir_co
 #[cfg(feature = "arena")]
 pub fn edge_chains<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::arena::HydrateNode>(name: &str, grammar: G, options: fn() -> sittir_core::options::ResolvedOptions, sources: &[String]) -> EdgeChains {
     use sittir_core::arena::EdgePart;
-    use sittir_core::engine::{Engine, EngineGrammar, Records};
+    use sittir_core::engine::{Engine, EngineGrammar};
     use sittir_core::options::Side;
     use sittir_core::render::SourceTable as _;
     let read_options = options();
@@ -714,9 +781,9 @@ pub fn edge_chains<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::
     for source in sources {
         let tree = parsed(grammar, options(), source);
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(source).expect("a read").root else { continue };
+        let Some((read, root)) = crate::rooted(engine.parse_records::<N>(source).expect("a read")) else { continue };
         let built = engine.written().built();
-        let Ok(records) = Records::over(&engine, &built, root) else { continue };
+        let Ok(records) = crate::records_of(&engine, &built, read, root) else { continue };
         let seating = records.seating();
         for (same, kid) in same_nodes::<G, _>(&tree, &records) {
             let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
@@ -1053,11 +1120,11 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         let mut units = Vec::new();
         let records = {
             let built = engine.written().built();
-            let over = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+            let over = crate::records_of(&engine, &built, read, root).expect("a tree over the records");
             let sittir_core::nodes::Navigation::Runs(mut ours) = over.nodes() else { unreachable!("records are navigated by their cells") };
             let mut theirs = tree.nodes();
             let mut records = std::collections::HashMap::new();
-            let entries = side_records(&*built, root, N::shape);
+            let entries = side_records(&*built, read, root, N::shape);
             let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
             while let Some((run, row)) = pending.pop() {
                 if let Some(at) = over.name_at(run).and_then(NodeId::as_record).map(sittir_core::arena::Address) {

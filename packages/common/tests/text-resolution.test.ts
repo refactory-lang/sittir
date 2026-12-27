@@ -52,6 +52,7 @@ const arenaOf = (): Arena =>
 				bump: () => undefined,
 				copy: never,
 				copiedChanged: never,
+				standing: never,
 				release: () => [],
 				reserve: () => undefined,
 				cross: () => undefined,

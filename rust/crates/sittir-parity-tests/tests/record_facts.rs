@@ -3,7 +3,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::{HydrateNode, RecordCells, RecordGrammar};
-use sittir_core::engine::{Backing as _, Engine, Records};
+use sittir_core::engine::{Backing as _, Engine};
 use sittir_core::nodes::Nodes as _;
 use sittir_core::options::ResolvedOptions;
 use sittir_parity_tests::{edge_and_malformed_sources, fixture_sources, parsed, tree_nodes, JAVA_CREATIONS};
@@ -18,9 +18,9 @@ fn named_against_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
     for source in sources {
         let source = source.as_ref();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(source).ok().and_then(|read| read.root) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
-        let records = Records::over(&engine, &built, root).expect("a tree over the records");
+        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let tree = parsed(grammar, options(), source);
         let (mut of_records, mut of_tree) = (records.nodes(), tree.nodes());
         for (index, in_tree) in tree_nodes(&tree, &records) {

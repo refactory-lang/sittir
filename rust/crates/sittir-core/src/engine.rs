@@ -495,11 +495,6 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// backer that holds no tree.
     fn reader_at<'t>(&'t self, nodes: &mut Navigation<'t>, index: NodeIndex) -> Option<tree_sitter::TreeCursor<'t>>;
 
-    /// The read's own side record of the read this backer's records were
-    /// left by: the read's identity. None for a backer over no records.
-    #[cfg(feature = "arena")]
-    fn read_side(&self) -> Option<crate::arena::Address>;
-
     /// The entries the engine's store keeps for `side` of the node at
     /// `index`, where its parse placed them (`PLACED_AT_PARSE`).
     #[cfg(feature = "arena")]
@@ -1096,11 +1091,6 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
         kind_text(self.grammar, kind, &crate::arena::ArenaChunks::new(G::shape), &TriviaStore::for_records(G::shape), &self.options)
     }
 
-    #[cfg(feature = "arena")]
-    fn read_side(&self) -> Option<crate::arena::Address> {
-        None
-    }
-
     fn node_names(&self) -> Option<&dyn crate::read::NodeNames> {
         None
     }
@@ -1132,11 +1122,9 @@ pub struct Records<'a, G: EngineGrammar> {
     /// How the grammar lays a record of each kind out, and its kind bits:
     /// what finds the node a site names.
     shape: crate::arena::ReadShape,
-    /// What names the source: the read's own side record, which each of its
-    /// records names, or,
-    /// for the records edits made, the entry of their base slices.
-    bytes: crate::arena::NamedBytes,
-    text: &'a [u8],
+    /// The bytes the records' slices lie in: a source's, or the text one
+    /// value has of its own, with the live read a call names.
+    bytes: crate::arena::NamedBytes<'a>,
     /// The facts of the source's bytes, kept with its entry.
     facts: &'a crate::byte_facts::ByteFacts,
     caches: ReadCaches,
@@ -1179,7 +1167,7 @@ impl<G: EngineGrammar> Records<'_, G> {
     /// record of the source holds.
     #[must_use]
     pub fn index_at(&self, site: crate::arena::NodeSite) -> Option<NodeIndex> {
-        crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape).index_at(site)
+        crate::arena::RunNodes::over(self.built, self.bytes, &self.table, self.shape).index_at(site)
     }
 }
 
@@ -1194,7 +1182,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn source(&self) -> crate::utf8::Text<'_> {
-        crate::utf8::Text::Bytes(self.text)
+        crate::utf8::Text::Bytes(self.bytes.text)
     }
 
     fn byte_facts(&self) -> &crate::byte_facts::ByteFacts {
@@ -1295,7 +1283,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn nodes(&self) -> Navigation<'_> {
-        Navigation::Runs(crate::arena::RunNodes::over(self.built, self.text, &self.table, self.shape))
+        Navigation::Runs(crate::arena::RunNodes::over(self.built, self.bytes, &self.table, self.shape))
     }
 
     fn node_index(&self, nodes: &mut Navigation<'_>, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<NodeIndex> {
@@ -1308,7 +1296,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn holds(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        matches!(at, crate::slot::NodeIdOrCoordinate::NodeId { id, .. } if crate::arena::RunNodes::bytes_of(self.built, crate::arena::Address(id.address())).is_ok_and(|bytes| bytes == self.bytes))
+        matches!(at, crate::slot::NodeIdOrCoordinate::NodeId { id, .. } if self.bytes.hold(self.built, crate::arena::Address(id.address())).is_ok_and(|held| held))
     }
 
     fn is_source_root(&self, nodes: &mut Navigation<'_>, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -1326,10 +1314,6 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
 
     fn reader_at<'t>(&'t self, _: &mut Navigation<'t>, _: NodeIndex) -> Option<tree_sitter::TreeCursor<'t>> {
         None
-    }
-
-    fn read_side(&self) -> Option<crate::arena::Address> {
-        self.bytes.read()
     }
 
     fn kept_side(&self, index: NodeIndex, side: TriviaSide) -> Vec<TriviaEntry<G::Trivia>> {
@@ -1377,23 +1361,9 @@ impl<G: EngineGrammar> crate::read::NodeNames for Records<'_, G> {
 
 #[cfg(feature = "arena")]
 impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
-    /// The records a read left in `built` of the source the record at
-    /// `record` was read from, as one call reads them through `engine`, the
-    /// node of `record` the first the call names (`NodeIndex::ROOT`).
-    ///
-    /// # Errors
-    ///
-    /// What reading the record or its source's entry refuses,
-    /// `ArenaError::Malformed` for a record that names no source and for a
-    /// record an `ERROR` holds.
-    pub fn over(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
-        let records = Self::of_read(engine, built, crate::arena::RunNodes::read_of(built, record)?)?;
-        crate::arena::RunNodes::holding(built, records.text, record, &records.table, records.shape)?;
-        Ok(records)
-    }
-
-    /// The records the read `read` left in `built`, as `over` reads them
-    /// from the record at `record`, once `read` is still the read its holder
+    /// The records the read `read` left in `built`, as one call reads them
+    /// through `engine`, the node of `record` the first the call names
+    /// (`NodeIndex::ROOT`), once `read` is still the read its holder
     /// named and `record` lies in its spans; `None` for a record outside
     /// them, which the read did not write.
     ///
@@ -1407,7 +1377,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             return Ok(None);
         }
         let records = Self::of_read(engine, built, read.at)?;
-        crate::arena::RunNodes::holding(built, records.text, record, &records.table, records.shape)?;
+        crate::arena::RunNodes::holding(built, records.bytes, record, &records.table, records.shape)?;
         Ok(Some(records))
     }
 
@@ -1418,26 +1388,24 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     ///
     /// What reading the read's side record and its source's entry refuses.
     pub fn of_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
-        Self::of_bytes(engine, built, crate::arena::NamedBytes::Read(read))
+        Self::of_bytes(engine, built, crate::arena::read_source(built, read)?, Some(read))
     }
 
-    /// The records of `built` whose nodes lie in `bytes`, as one call reads
-    /// them through `engine`, no node named yet.
+    /// The records of `built` whose slices lie in the text of the pool entry
+    /// at `entry`, with the live read `read` where a call names one, as one
+    /// call reads them through `engine`, no node named yet.
     ///
     /// # Errors
     ///
-    /// What reading what names the bytes, and their entry, refuses.
-    fn of_bytes(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, bytes: crate::arena::NamedBytes) -> Result<Self, crate::arena::ArenaError> {
-        let source = bytes.entry(built)?;
-        let text = crate::arena::source::text(built, source)?;
+    /// What reading the entry refuses.
+    fn of_bytes(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, entry: crate::arena::Address, read: Option<crate::arena::Address>) -> Result<Self, crate::arena::ArenaError> {
         Ok(Self {
             grammar: engine.grammar,
             built,
             table: crate::arena::RunTable::default(),
             shape: G::read_shape(),
-            bytes,
-            text,
-            facts: crate::arena::ArenaRead::byte_facts(built, source),
+            bytes: crate::arena::NamedBytes::of(built, entry, read)?,
+            facts: crate::arena::ArenaRead::byte_facts(built, entry),
             caches: ReadCaches::default(),
             options: &engine.options,
             store: engine.written.clone(),
@@ -1456,7 +1424,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     pub fn address_index(&self, nodes: &mut Navigation<'_>, address: crate::query::NamedAddress) -> Result<NodeIndex, String> {
         use crate::query::NamedAddress;
         let index = |name: crate::types::NodeId| {
-            if crate::arena::RunNodes::bytes_of(self.built, crate::arena::Address(name.address())).map_err(|e| e.to_string())? != self.bytes {
+            if !self.bytes.hold(self.built, crate::arena::Address(name.address())).map_err(|e| e.to_string())? {
                 return Err(format!("{name:?} names a node of another read than the one this call reads"));
             }
             self.index_named(name).ok_or_else(|| format!("{name:?} names no node its source's records hold"))
@@ -1823,7 +1791,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
         let text = seating.lookups.borrow_mut().kept_text(index);
         let written = seating.lookups.borrow_mut().written_span(index);
         let [leading, after] = [TriviaSide::Leading, TriviaSide::Trailing].map(side);
-        let source = |entry: &SideEntry<G::Trivia>| if let SideEntry::Source { kind, span, .. } = entry { Some((*kind, *span)) } else { None };
+        let source = |entry: &SideEntry<G::Trivia>| if let SideEntry::Source { kind, span: Some(span), .. } = entry { Some((*kind, *span)) } else { None };
         let ends = [leading.iter().find_map(source), after.iter().rev().find_map(source)];
         let with_sides = ends.iter().flatten().any(|&(kind, _)| kind == KindId::ERROR).then(|| {
             let own = seating.lookups.borrow_mut().kid(index)?.span();
@@ -2023,31 +1991,29 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// The index of the node this tree's read left `entry`'s record for; none
     /// for an entry that names no record.
     #[cfg(feature = "arena")]
-    fn read_index(&mut self, entry: &TriviaEntry<G::Trivia>) -> Option<NodeIndex> {
-        let TriviaEntry::Record(record) = entry else { return None };
+    fn read_place(&mut self, record: crate::arena::Address) -> Option<Span> {
         match &mut self.nodes {
-            Navigation::Runs(runs) => runs.index_of(record.record.at).ok(),
+            Navigation::Runs(runs) => runs.place_of(record).ok().flatten(),
             Navigation::Tree(_) => None,
         }
     }
 
     /// An entry of a side its parse placed, as the assignment gives it
-    /// (`placement_side`): a read's record (`read_index`) as its source, an
+    /// (`placement_side`): a read's record as its bytes, an
     /// `ERROR` as its text, which holds no sides, and a whitespace member as
     /// layout, kept only when `layout`.
     #[cfg(feature = "arena")]
     fn parse_placed(&mut self, entry: TriviaEntry<G::Trivia>, layout: bool) -> Option<SideEntry<G::Trivia>> {
-        let Some(kid) = self.read_index(&entry).and_then(|index| self.kid(index)) else {
+        let TriviaEntry::Record(mut record) = entry else {
             debug_assert!(entry.is_layout(), "a parse places records of its own read and whitespace members alone: {entry:?}");
             return layout.then_some(SideEntry::Layout(entry));
         };
-        let (kind, span) = (self.tree.read_ctx().stamped_kind(kid.grammar, kid.display), kid.span());
+        let (kind, span) = (record.record.kind, self.read_place(record.record.at));
         if kind == KindId::ERROR {
-            let text = TriviaText::of_error(self.tree.source(), span, self.tree.byte_facts());
+            let text = TriviaText::of_error(self.tree.source(), span?, self.tree.byte_facts());
             return Some(SideEntry::Source { kind, span, entry: TriviaEntry::new(SlotValue::Node(G::Trivia::from_text(text))) });
         }
-        let TriviaEntry::Record(mut record) = entry else { return None };
-        record.as_source = Some(crate::trivia::SourceEntry { span, read: self.tree.read_side()?, edges: None });
+        record.as_source = Some(crate::trivia::SourceEntry { span, edges: None });
         Some(SideEntry::Source { kind, span, entry: TriviaEntry::Record(record) })
     }
 
@@ -2163,10 +2129,10 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
                 let breaks = (before, crate::trivia_table::beyond_own_break(after, tree.options().ends_line(kid.grammar)));
                 if let crate::trivia_table::Assigned::Error(_) = assigned {
                     let text = TriviaText::of_error(tree.source(), kid.span(), tree.byte_facts());
-                    return Some((SideEntry::Source { kind: kid.grammar, span: kid.span(), entry: entry(SlotValue::Node(G::Trivia::from_text(text))) }, breaks));
+                    return Some((SideEntry::Source { kind: kid.grammar, span: Some(kid.span()), entry: entry(SlotValue::Node(G::Trivia::from_text(text))) }, breaks));
                 }
                 let coord = ctx.coordinate_of(&self.nodes.counted(kid));
-                Some((SideEntry::Source { kind: coord.kind?, span: coord.span, entry: entry(SlotValue::Coord(coord)) }, breaks))
+                Some((SideEntry::Source { kind: coord.kind?, span: Some(coord.span), entry: entry(SlotValue::Coord(coord)) }, breaks))
             })
             .collect();
         let mut seated = Vec::with_capacity(2 * entries.len());
@@ -2187,7 +2153,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     fn leading_start(&mut self, index: NodeIndex) -> Option<u32> {
         let passed = self.edge_items(index, TriviaSide::Leading);
         let starts = |entry: SideEntry<G::Trivia>| match entry {
-            SideEntry::Source { span, .. } => Some(span.start),
+            SideEntry::Source { span, .. } => span.map(|span| span.start),
             SideEntry::Layout(_) => None,
         };
         std::iter::once(index).chain(passed).flat_map(|node| self.seated(node, TriviaSide::Leading, false)).filter_map(starts).min()
@@ -2222,7 +2188,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     fn written_span(&mut self, index: NodeIndex) -> Option<Span> {
         let mut passed = [TriviaSide::Leading, TriviaSide::Trailing].into_iter().flat_map(|side| {
             let items = self.edge_items(index, side);
-            items.into_iter().flat_map(|item| self.seated(item, side, false)).filter_map(|entry| if let SideEntry::Source { span, .. } = entry { Some(span) } else { None }).collect::<Vec<_>>()
+            items.into_iter().flat_map(|item| self.seated(item, side, false)).filter_map(|entry| if let SideEntry::Source { span, .. } = entry { span } else { None }).collect::<Vec<_>>()
         });
         let first = passed.next()?;
         let over = |one: Span, other: Span| Span { start: one.start.min(other.start), end: one.end.max(other.end) };
@@ -3069,13 +3035,13 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
                 return self.made.get(place);
             }
         }
-        let bytes = crate::arena::RunNodes::bytes_of(self.built, crate::arena::Address(record)).ok()?;
-        let found = self.at.borrow().get(&bytes.at()).copied();
+        let entry = crate::arena::record_bytes(self.built, crate::arena::Address(record)).ok()?.entry;
+        let found = self.at.borrow().get(&entry).copied();
         let place = if let Some(place) = found {
             place
         } else {
-            let place = self.made.push(Records::of_bytes(self.engine, self.built, bytes).ok()?);
-            self.at.borrow_mut().insert(bytes.at(), place);
+            let place = self.made.push(Records::of_bytes(self.engine, self.built, entry, None).ok()?);
+            self.at.borrow_mut().insert(entry, place);
             place
         };
         self.last.set(Some((record, place)));

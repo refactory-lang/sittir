@@ -1182,7 +1182,7 @@ Reads the address of the read's own side record that a read record's side record
 
 ### `packages/common/src/record-cell.ts::decodePosition`
 
-The bytes a value with a text of its own took in the source of a read, `undefined` for one the read keeps no position of. The read's own side record names a second side record (`sidePositions`), which the read writes at its end, and that one's first field is a table of three words a row: the address of a comment's record, of a record inside one or of the `TextRef` of a leaf there, and the bytes it starts and ends at. The rows stand in the order of their addresses, so a row is found by halves. Rust reads the same table for `record_span` and `leaf_span`, and refuses rows out of order where it reads them all (`SideRecord::positions_at`); a lookup trusts it.
+The bytes a value with a text of its own took in the source of a read, `undefined` for one the read keeps no position of. The read's own side record names a second side record (`sidePositions`), which the read writes at its end, and that one's first field is a table of three words a row: the address of a comment's record, of a record inside one, of an opaque token's or of the `TextRef` of a leaf in a comment, and the bytes it starts and ends at. The rows stand in the order of their addresses, so a row is found by halves. Rust reads the same table for `record_span` and `leaf_span`, and refuses rows out of order where it reads them all (`SideRecord::positions_at`); a lookup trusts it.
 
 ### `packages/common/src/record-cell.ts::BuiltSide`
 
@@ -1232,11 +1232,11 @@ The `$verbatim` of a record's view: the spelling of an opaque token (`Arena::opa
 
 ### `packages/common/src/record-cell.ts::HeldSpan`
 
-A side record's span with whether it is the text its record keeps (`kept`, native's `SideRecord::keeps_text`): then `entry` is a pool entry of its own, which `span` covers whole, and says nothing of where the record stood. An `ERROR` that an edit carries on keeps its text too, as its slice of the source it was read in. `opaqueToken` says that the record is an opaque token (native's `SideRecord::opaque_token`), whose kept text is all that is known of it: none of its slots is available.
+A side record's span with whether it is the text its record keeps (`kept`, native's `SideRecord::keeps_text`): then `entry` is a pool entry of its own, which `span` covers whole, and says nothing of where the record stood. A comment's `entry` is the comment's own text too, and every record inside the comment has a slice of that same entry. An `ERROR` that an edit carries on keeps its text too, as its slice of the source it was read in. `opaqueToken` says that the record is an opaque token (native's `SideRecord::opaque_token`), whose kept text is all that is known of it: none of its slots is available.
 
 ### `packages/common/src/record-cell.ts::decodeSideSpan`
 
-The span the side record at `at` in `words` holds (`HeldSpan`), `undefined` when its mask names none, as for a builder's record and for a comment's, whose bytes its read's positions name (`decodePosition`). For a directive and an opaque token it is the text the record keeps, which a bit of the mask says. It steps past the fields before it in `sideBeforeDelimiter` order and reads the field as a `TextRef` (`decodeTextRef`). Native writes it as a slice of the blank kind, 3 words or 4 once its length takes a word of its own; the record's kind is its header's. A whole `TextRef` there is refused: a record's span names the part of its entry it covers.
+The span the side record at `at` in `words` holds (`HeldSpan`), `undefined` when its mask names none, as for a builder's record. For a comment's record it is the whole of the comment's own text, and for one inside a comment its part of that; where they stood in the source its read's positions say (`decodePosition`). For a directive and an opaque token it is the text the record keeps, which a bit of the mask says. It steps past the fields before it in `sideBeforeDelimiter` order and reads the field as a `TextRef` (`decodeTextRef`). Native writes it as a slice of the blank kind, 3 words or 4 once its length takes a word of its own; the record's kind is its header's. A whole `TextRef` there is refused: a record's span names the part of its entry it covers.
 
 ### `packages/common/src/record-cell.ts::decodeCell`
 
@@ -1508,6 +1508,10 @@ Whether each node addressed satisfies a `where` plan, all of them nodes of the o
 
 Bound as `TreeHandle.nodeLayout` of a tree in object storage, which gives each entry it answers the tree it is read through (`readOwnEntries`, `readOwnUnits`). Native only puts together what `triviaSide`, `unitSides` and `slotLayouts` answer, through one set of lookups, so the four can't differ.
 
+### `packages/common/src/engine.ts::NativeEngineLike::arenaStanding`
+
+Bound as `ArenaRecords.standing`. The answer is a flat list of numbers, since a list of objects would cost the arena a wrapper for each of them.
+
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaCopy`
 
 Bound as `ArenaRecords.copy`. Where to write, what to copy and the copies all travel in one typed array, so the arena can keep that array and pass it again. The addon borrows it for the call: an array it took by value would cost a reference to it, several times the rest of a small call.
@@ -1647,7 +1651,7 @@ What a `TextRef` holds (`TextRefFields`): its kind, its pool entry, and its slic
 
 ### `packages/common/src/built-arena.ts::Arena::leafSpan`
 
-The bytes a leaf that a cell of a read's record names took in its source, as Rust's `leaf_span` answers them. A leaf's `TextRef` is a slice of the source, and the slice says it. A leaf inside a comment has a text of its own, so that the comment keeps none of its source: its `TextRef` names a whole pool entry, and its read's positions say where it stood (`decodePosition`), by the address of its `TextRef`. A leaf the positions don't name is refused.
+The bytes a leaf that a cell of a read's record names took in its source, as Rust's `leaf_span` answers them. A leaf's `TextRef` is a slice of the source, and the slice says it. A leaf inside a comment is a slice of the comment's own text, so that the comment keeps none of its source: its `TextRef` names another entry than the source's, and its read's positions say where it stood (`decodePosition`), by the address of its `TextRef`. A leaf the positions don't name is refused.
 
 ### `packages/common/src/built-arena.ts::Arena::entry`
 
@@ -1687,7 +1691,7 @@ The address of the source entry a read's record was read from: the one its read'
 
 ### `packages/common/src/built-arena.ts::Arena::recordSpan`
 
-The bytes a read's record took in its source, as Rust's `record_span` answers them: the span its side record holds (`decodeSideSpan`), or, for a comment's record and one inside a comment, its position (`decodePosition`). Those records' cells hold texts of their own, so they name no slice of the source, and a comment that an edit keeps or that is placed elsewhere holds nothing of its input. A directive's side record holds the text it keeps in the span's place (`HeldSpan.kept`), so a directive has a position too. A record of a kind with no cells, an `ERROR` and a record of one token still have a span there, since that is where their text is. A builder's record names no read and is refused.
+The bytes a read's record took in its source, as Rust's `record_span` answers them: the span its side record holds (`decodeSideSpan`), or its position (`decodePosition`) where that span is of another entry than the source's. A comment has a text of its own, which its record and everything inside it are slices of, so a comment that an edit keeps or that is placed elsewhere holds nothing of its input. An opaque token has one as well. A record of a kind with no cells, an `ERROR` and a record of one token still have a span there, since that is where their text is. A builder's record names no read and is refused.
 
 ### `packages/common/src/built-arena.ts::Arena::readOf`
 
@@ -3866,6 +3870,12 @@ Writes the list cell at `word` of a drafted record: from a `ListChange` by its r
 
 Copies records and runs with everything under them (`NativeEngineLike.arenaCopy`). What a builder placed goes in the chunk the arena's builders append to. A copy that needs more room than the chunk has stops there and says how much; the arena then opens the next chunk and calls again. So only the arena opens chunks of built words, and each copied run of `longRunWords` or more gets a chunk of its own as a built one does. What a parse placed goes in the chunk native appends parsed records to: those of one tree are copied together, with a source side record of their own over the same source. When a call refuses, the arena drops the copies it had placed. The arena passes one array it keeps for all but the largest batches, because a new small typed array costs more than the crossing. A comment's record that is copied into another node's side is not copied here: its texts end in the string pool, which the arena writes.
 
+### `packages/common/src/built-arena.ts::ArenaRecords::standing`
+
+Where the comments a record's sides hold stand in the bytes the record was read with, and the bytes its template writes (`NativeEngineLike.arenaStanding`). A comment has a text of its own and its record says nothing of the place, so native code finds it by its text, going out from the value the comment belongs to. The arena asks once in an edit for each record the edit changes, when it makes the changed record's base slice. With `values` it asks again, for the place of a value that has a text of its own itself.
+
+One case is found wrong. A comment inside a token that is held as its kind alone, as in `(/*x*/) /*x*/`, is held nowhere, so a comment of the same spelling right after that token is found at the one inside it.
+
 ### `packages/common/src/built-arena.ts::ArenaRecords::copiedChanged`
 
 The changed records the last `copy` copied, each one's address and then its copy's. A changed record's replaced ranges stand in a table under its address, so the arena gives each copy rows of its own from these pairs. `copy` says how many there are, and this is only asked when there are any.
@@ -4147,6 +4157,14 @@ Whether the node is laid out anew by its template, so no byte of its base slice 
 Notes that the value at a word and item went from one to another. The answer is false where a range can't tell what happened, and the caller then lays the node out anew: the new value comes from another place of the same slice, or the old one's place isn't known.
 
 A value of the same kind over the same range needs no range, changed or not: it is a changed node at its own place, or the one that stood there put back. In a place replaced before, the range stays, and only its part changes when the kind does.
+
+### `packages/common/src/base-slice.ts::BaseRows::standingNode`
+
+Where the value at a word and item stood, once an edit asked for it (`takeStanding`); `undefined` for any other. Only a value with a text of its own, a comment's or an opaque token's, has a place here, since every other value's own words say its range.
+
+### `packages/common/src/base-slice.ts::BaseRows::takeStanding`
+
+Takes over where one value and the comments beside it stand, from ranges asked for with the values. Those are asked for when an edit replaces such a value, and not before, since most edits never do.
 
 ### `packages/common/src/base-slice.ts::BaseRows::keepSides`
 

@@ -153,7 +153,7 @@ fn cells_name_leaves<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn
         let site = super::site::node_site(arena, N::shape, crate::types::NodeId::leaf(at.0, shape.word, item))?;
         let Some(index) = runs.index_at(site) else { return Ok(false) };
         let kid = runs.kid(index);
-        if kid.span() != super::side::leaf_span(arena, at, text)? || (index != own && (kid.display != kind || runs.parent(index).is_none())) {
+        if Some(kid.span()) != runs.leaf_place(text)? || (index != own && (kid.display != kind || runs.parent(index).is_none())) {
             return Ok(false);
         }
     }

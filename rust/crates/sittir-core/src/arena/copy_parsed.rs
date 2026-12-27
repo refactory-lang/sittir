@@ -15,7 +15,7 @@ use std::ops::Range;
 use super::borrowed::{set_side_of, side_in};
 use super::cell::{header_of, CellWord, ListCell, RELEASED};
 use super::side::{copied_fields, positions_of, read_source, read_spans, PositionsAt, RowFields};
-use super::{text_span, Address, ArenaChunks, ArenaError, ArenaRead, ChunkKind, ParsedWriter, RecordSpace, RunNodes};
+use super::{Address, ArenaChunks, ArenaError, ArenaRead, ChunkKind, ParsedWriter, RecordSpace, RunNodes};
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
 use crate::types::{narrow, Span};
@@ -32,9 +32,11 @@ struct Named {
 /// The copying of one parsed tree's records as it goes on.
 struct ParsedCopier<'a> {
     writer: ParsedWriter<'a>,
-    /// The source side record of the records copied, and the copies' own.
+    /// The source side record of the records copied, and the copies' own,
+    /// with the source's entry.
     from: Address,
     to: Address,
+    source: Address,
     /// The spans the records copied lie in, and the one the last of them did.
     spans: Vec<Range<Address>>,
     near: usize,
@@ -86,6 +88,7 @@ impl ArenaChunks {
             writer,
             from,
             to,
+            source,
             spans,
             near: 0,
             naming: Vec::new(),
@@ -205,9 +208,8 @@ impl ParsedCopier<'_> {
     }
 
     /// The copy of the side record `side` of `record`, for its copy at
-    /// `copy`, with the position of one whose own side record names no span
-    /// of the source, also when it names a text that it keeps
-    /// (`side::kept_text`). Its rows are left to `copy_sides`: until then the
+    /// `copy`, with the position of one whose own side record names a text of
+    /// its own. Its rows are left to `copy_sides`: until then the
     /// copy names the side record under them.
     fn copy_side(&mut self, record: Address, side: Address, copy: Address) -> Result<Address, ArenaError> {
         if side == Address::NONE {
@@ -223,7 +225,7 @@ impl ParsedCopier<'_> {
         if let Some((text, _)) = text {
             self.writer.holds_text(text.entry())?;
         }
-        if text.is_none_or(|(_, kept)| kept) {
+        if text.is_none_or(|(text, _)| text.entry() != self.source) {
             self.keep_position(record, copy)?;
         }
         let len = narrow(words.len());
@@ -280,7 +282,7 @@ impl ParsedCopier<'_> {
     fn copy_text(&mut self, cell: CellWord) -> Result<u32, ArenaError> {
         let text = self.writer.live_text_ref(cell.address())?;
         let copy = self.writer.text_ref(&text)?;
-        if text_span(text).is_none() {
+        if text.entry() != self.source {
             self.keep_position(cell.address(), copy)?;
         }
         Ok(CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges())
@@ -294,7 +296,8 @@ pub(super) mod tests {
     use crate::arena::copy::Tail;
     use crate::arena::count::tests::{Builder, LEAF, PAIR};
     use crate::arena::count::{held, Held, OWNED, SATURATED};
-    use crate::arena::side::{read_positions, record_span, SideRecord};
+    use crate::arena::side::{read_positions, SideRecord};
+    use crate::arena::{text_span, TextRef};
     use crate::arena::{ArenaChunk, CHUNK_WORDS, MAX_BUILT_CHUNKS};
     use crate::trivia_table::TriviaSide;
     use crate::types::KindId;
@@ -356,37 +359,42 @@ pub(super) mod tests {
     }
 
     /// Writes `node` of the source `text`, one inside a comment when `own`,
-    /// whose texts are its own.
-    fn write_node(writer: &mut ParsedWriter<'_>, text: &str, node: &Node, own: bool, read: Address, written: &mut Written) -> Address {
+    /// that comment's own text and where it starts.
+    fn write_node(writer: &mut ParsedWriter<'_>, text: &str, node: &Node, own: Option<(TextRef, u32)>, read: Address, written: &mut Written) -> Address {
         let at = writer.alloc(4).expect("a record");
         written.records.push(at);
         let bytes = |bytes: &Range<u32>| Span { start: bytes.start, end: bytes.end };
+        let within = |bytes: Span| own.map_or(bytes, |(_, start)| Span { start: bytes.start - start, end: bytes.end - start });
+        let entry = own.map(|(text, _)| text.entry());
         let (mut child, mut list) = (0, vec![0]);
         for under in &node.under {
             match under {
                 Child(node) => child = cell(write_node(writer, text, node, own, read, written)).0,
                 Item(node) => list.push(cell(write_node(writer, text, node, own, read, written)).0),
-                Leaf(held) if own => {
-                    let leaf = writer.own_text_ref(LEAF, &text.as_bytes()[bytes(held).range()]).expect("a TextRef");
-                    written.positions.push((leaf, bytes(held)));
+                Leaf(held) => {
+                    let leaf = writer.read_text_ref(LEAF, entry, within(bytes(held))).expect("a TextRef");
+                    if own.is_some() {
+                        written.positions.push((leaf, bytes(held)));
+                    }
                     list.push(cell(leaf).0);
                 }
-                Leaf(held) => list.push(cell(writer.read_text_ref(LEAF, bytes(held)).expect("a TextRef")).0),
-                Comment(node) => drop(write_node(writer, text, node, true, read, written)),
-                Error(node) => drop(write_node(writer, text, node, false, read, written)),
+                Comment(node) => {
+                    let own = writer.kept_text(&text.as_bytes()[bytes(&node.bytes).range()]).expect("a text of its own");
+                    write_node(writer, text, node, Some((own, node.bytes.start)), read, written);
+                }
+                Error(node) => drop(write_node(writer, text, node, None, read, written)),
             }
         }
         list[0] = narrow(list.len() - 1);
         let list = if list[0] == 0 { CellWord(0) } else { ListCell::word(writer.push(&list).expect("a run")).expect("a list cell") };
-        let span = if own {
+        if own.is_some() {
             written.positions.push((at, bytes(&node.bytes)));
-            None
-        } else {
-            let span = writer.slice(KindId::BLANK, bytes(&node.bytes)).expect("a span");
+        }
+        let span = writer.slice(KindId::BLANK, entry, within(bytes(&node.bytes))).expect("a span");
+        if own.is_none_or(|(text, _)| text != span) {
             writer.holds_text(span.entry()).expect("held by the side record's span");
-            Some(span)
-        };
-        let side = SideRecord { at: span, read: Some(read), ..SideRecord::default() }.write_in(writer).expect("its side record");
+        }
+        let side = SideRecord { at: Some(span), read: Some(read), ..SideRecord::default() }.write_in(writer).expect("its side record");
         writer.names_read();
         writer.words_mut(at, 4).expect("its words").copy_from_slice(&[header(PAIR, 0), side.0, child, list.0]);
         at
@@ -399,7 +407,7 @@ pub(super) mod tests {
         let mut writer = ParsedWriter::new(arena);
         let read = writer.open_read(source).expect("its side record");
         let mut written = Written::default();
-        let at = write_node(&mut writer, text, root, false, read, &mut written);
+        let at = write_node(&mut writer, text, root, None, read, &mut written);
         let Written { records, positions } = written;
         for &(holder, side, entries) in sides {
             let cells: Vec<CellWord> = entries
@@ -448,7 +456,7 @@ pub(super) mod tests {
             let shape = (self.arena.shape)(kind).expect("a shape");
             let words = self.arena.words(at, shape.words).expect("its words").to_vec();
             let cells: Vec<String> = shape.cells.iter().map(|cell| if cell.run { self.list(CellWord(words[cell.word as usize])) } else { self.cell(CellWord(words[cell.word as usize])) }).collect();
-            format!("{:x}{cells:?}{}", words[0], self.side(at, Address(words[1])))
+            format!("{:x}{cells:?}{}", words[0], self.side(Address(words[1])))
         }
 
         pub fn cell(&mut self, cell: CellWord) -> String {
@@ -470,7 +478,7 @@ pub(super) mod tests {
             format!("{:?}", items.into_iter().map(|item| self.cell(item)).collect::<Vec<_>>())
         }
 
-        fn side(&mut self, of: Address, side: Address) -> String {
+        fn side(&mut self, side: Address) -> String {
             if side == Address::NONE {
                 return String::new();
             }
@@ -479,7 +487,7 @@ pub(super) mod tests {
             self.met.extend(fields.rows.next);
             let rows: Vec<String> = fields.rows.cells().map(|cell| self.list(cell)).collect();
             let keys: Vec<u32> = fields.rows.sites.iter().map(|&(key, _)| key).collect();
-            let bytes = fields.at.take().map(|at| (at.entry(), text_span(at))).or_else(|| fields.read.and_then(|read| Some((read_source(self.arena, read).ok()?, record_span(self.arena, of).ok()))));
+            let bytes = fields.at.take().map(|at| (at.entry(), text_span(at)));
             let read = fields.read.take().is_some();
             fields.rows = RowFields::default();
             let rest = if fields.is_empty() { String::new() } else { format!("{fields:?}") };

@@ -712,6 +712,7 @@ module.exports.arenaRenderToFile = nativeBinding.arenaRenderToFile
 module.exports.arenaSlotLayouts = nativeBinding.arenaSlotLayouts
 module.exports.arenaSlotSeparator = nativeBinding.arenaSlotSeparator
 module.exports.arenaSnapshotLayouts = nativeBinding.arenaSnapshotLayouts
+module.exports.arenaStanding = nativeBinding.arenaStanding
 module.exports.arenaStoredLayout = nativeBinding.arenaStoredLayout
 module.exports.arenaTextRefs = nativeBinding.arenaTextRefs
 module.exports.arenaWords = nativeBinding.arenaWords

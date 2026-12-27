@@ -31,7 +31,7 @@ fn nodes_left<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, engine: &mut 
     }
     let Some(root) = parse.root else { return 0 };
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, text, root, &table, <G as EngineGrammar>::read_shape()).unwrap_or_else(|refusal| panic!("{name} {source:?}: its root: {refusal}"));
+    let mut nodes = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, parse.identity()), root, &table, <G as EngineGrammar>::read_shape()).unwrap_or_else(|refusal| panic!("{name} {source:?}: its root: {refusal}"));
     let mut met = 0;
     nodes.walk(NodeIndex::ROOT, &mut |step, _| {
         met += u32::from(step == Step::Meet);
@@ -115,7 +115,7 @@ fn side_shapes<T: std::fmt::Debug>(entries: Vec<sittir_core::read::SideEntry<T>>
     entries
         .into_iter()
         .map(|entry| match entry {
-            sittir_core::read::SideEntry::Source { kind, span, .. } => format!("source {} {}..{}", kind.0, span.start, span.end),
+            sittir_core::read::SideEntry::Source { kind, span, .. } => format!("source {} {span:?}", kind.0),
             sittir_core::read::SideEntry::Layout(entry) => format!("layout {entry:?}"),
         })
         .collect()
@@ -130,9 +130,9 @@ where
     use sittir_core::trivia_table::TriviaSide;
     let tree = parsed(grammar, options(), source);
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let Some(root) = engine.parse_records::<N>(source).expect("a parse").root else { return Vec::new() };
+    let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a parse")) else { return Vec::new() };
     let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+    let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
     let (mut ours, mut theirs) = (records.nodes(), tree.nodes());
     let mut apart = Vec::new();
     let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
@@ -184,9 +184,9 @@ fn layouts_apart<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(na
             let tree = parsed(grammar, options(), source);
             let kept = tree.stored_layout();
             let mut engine = Engine::new(grammar, options()).expect("an engine");
-            let root = engine.parse_records::<N>(source).expect("a parse").root?;
+            let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a parse"))?;
             let built = engine.written().built();
-            let stored = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records").stored_layout();
+            let stored = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records").stored_layout();
             storing += usize::from(kept != sittir_core::layout::StoredLayout::default());
             (stored != kept).then(|| format!("{name} {source:?}: records {stored:?}, tree {kept:?}"))
         })
@@ -216,11 +216,11 @@ fn a_read_s_records_store_the_layout_its_tree_does() {
 fn errors_kept<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Vec<(usize, &str, i32)> {
     use sittir_core::types::KindId;
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let root = engine.parse_records::<N>(source).expect("a parse").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a parse")).expect("a root");
     let built = engine.written().built();
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, source.as_bytes(), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
-    let entries = sittir_parity_tests::side_records(&*built, root, G::shape).into_values();
+    let mut nodes = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, read), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+    let entries = sittir_parity_tests::side_records(&*built, read, root, G::shape).into_values();
     std::iter::once(root)
         .chain(entries)
         .filter(|&at| sittir_core::arena::ArenaRead::header_kind(&*built, at) == Ok(KindId::ERROR))
@@ -273,9 +273,9 @@ fn a_source_that_parses_to_an_error_alone_has_its_flanks_beside_its_text() {
         let tree = parsed(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), source);
         assert!(tree.nodes().kid(NodeIndex::ROOT).error(), "{source:?}: the root is an ERROR");
         let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-        let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
+        let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse")).expect("a root");
         let built = engine.written().built();
-        let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let flanks = records.flanks(&mut records.nodes());
         assert_eq!(flanks, tree.flanks(&mut tree.nodes()), "{source:?}: both storages");
         (flanks.before, flanks.after)
@@ -311,7 +311,7 @@ fn held_coordinate<G: EngineGrammar>(tree: &sittir_core::engine::ParsedTree<G>) 
 
 /// What a side of `records` holds of a read's comment: its record, the bytes
 /// it renders as its source, and its kind.
-fn held_record<G: sittir_core::arena::RecordGrammar>(records: &sittir_core::engine::Records<'_, G>) -> (sittir_core::arena::Address, sittir_core::types::Span, sittir_core::types::KindId) {
+fn held_record<G: sittir_core::arena::RecordGrammar>(records: &sittir_core::engine::Records<'_, G>) -> (sittir_core::arena::Address, Option<sittir_core::types::Span>, sittir_core::types::KindId) {
     use sittir_core::trivia::{RecordEntry, TriviaEntry};
     use sittir_core::trivia_table::TriviaSide;
     let mut nodes = records.nodes();
@@ -339,17 +339,17 @@ fn a_side_holds_a_read_s_comment_by_its_record_over_the_bytes_a_tree_s_coordinat
     let kept = held_coordinate(&parsed(grammar, options(), source));
     assert_eq!(kept.name(), None, "a tree's coordinate names its node by its tree and index");
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse")).expect("a root");
     let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("the records");
+    let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("the records");
     let (at, span, kind) = held_record(&records);
-    assert_eq!(records.index_named(sittir_core::types::NodeId::record(at.0)).map(|index| records.nodes().kid(index).span()), Some(span));
-    assert_eq!((span, Some(kind)), (kept.span, kept.kind));
+    assert_eq!(records.index_named(sittir_core::types::NodeId::record(at.0)).map(|index| records.nodes().kid(index).span()), span);
+    assert_eq!((span, Some(kind)), (Some(kept.span), kept.kind));
 }
 
 /// Each entry's record and the bytes it renders as its source; none for an
 /// entry that is no such record.
-fn entry_sources<T>(entries: &[sittir_core::trivia::TriviaEntry<T>]) -> Vec<Option<(sittir_core::arena::Address, sittir_core::types::Span)>> {
+fn entry_sources<T>(entries: &[sittir_core::trivia::TriviaEntry<T>]) -> Vec<Option<(sittir_core::arena::Address, Option<sittir_core::types::Span>)>> {
     use sittir_core::trivia::{RecordEntry, TriviaEntry};
     entries
         .iter()
@@ -370,9 +370,9 @@ fn a_read_s_record_answers_its_sides_by_its_address_as_a_built_record_does() {
     let parsed = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
     let (read, root) = (parsed.identity(), parsed.root.expect("a root"));
     let side_of = |at: Address, side: TriviaSide| engine.read_node(read, at, |tree, index| tree.trivia_side(index, side)).expect("a read").expect("the record's node");
-    let (at, side, assigned): (Address, TriviaSide, Vec<Option<(Address, sittir_core::types::Span)>>) = {
+    let (at, side, assigned): (Address, TriviaSide, Vec<Option<(Address, Option<sittir_core::types::Span>)>>) = {
         let built = engine.written().built();
-        let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let mut nodes = records.nodes();
         let mut met = Vec::new();
         nodes.walk(NodeIndex::ROOT, &mut |step, kid| {
@@ -418,7 +418,7 @@ fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
     let parse = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");
     let built = engine.written().built();
-    let whole = sittir_core::engine::Records::over(&engine, &built, root).expect("the records from the root's");
+    let whole = sittir_parity_tests::records_of(&engine, &built, parse.identity(), root).expect("the records from the root's");
     let mut records = Vec::new();
     whole.nodes().walk(NodeIndex::ROOT, &mut |step, kid| {
         if step == Step::Meet {
@@ -430,7 +430,7 @@ fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
     });
     let &(deepest, span, kind) = records.last().expect("a record below the root");
     assert_ne!(deepest, root);
-    let below = sittir_core::engine::Records::over(&engine, &built, deepest).expect("the records from one below the root");
+    let below = sittir_parity_tests::records_of(&engine, &built, parse.identity(), deepest).expect("the records from one below the root");
     assert_eq!(below.index_at(NodeSite::Record(deepest)), Some(NodeIndex::ROOT), "the first node the call names");
     assert_eq!(below.nodes().parent(NodeIndex::ROOT), None, "named on its own, it answers no parent, as a built node does");
     let kid = below.nodes().kid(NodeIndex::ROOT);
@@ -453,10 +453,10 @@ fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: Hydrate
     let mut kept = 0;
     for source in fixture_sources(name) {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(&source).expect("a parse").root else { continue };
+        let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).expect("a parse")) else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
-        let tree = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+        let tree = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let mut records = Vec::new();
         tree.nodes().walk(NodeIndex::ROOT, &mut |step, kid| {
             if step == Step::Meet && !kid.error() {
@@ -531,7 +531,7 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_positions_until_its_ow
     let positions_of = |built: &dyn sittir_core::arena::ArenaRead| sittir_core::arena::read_positions(built, parse.read).expect("the read's positions");
     let (deepest, positions) = {
         let built = engine.written().built();
-        let whole = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree from the root's record");
+        let whole = sittir_parity_tests::records_of(&engine, &built, parse.identity(), root).expect("a tree from the root's record");
         let mut records = Vec::new();
         whole.nodes().walk(NodeIndex::ROOT, &mut |step, kid| {
             if step == Step::Meet {
@@ -546,7 +546,7 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_positions_until_its_ow
     engine.written().release(Held::Record(root), true).expect("the root's release");
     {
         let built = engine.written().built();
-        sittir_core::engine::Records::over(&engine, &built, deepest).expect("a tree from the kept record");
+        sittir_parity_tests::records_of(&engine, &built, parse.identity(), deepest).expect("a tree from the kept record");
         assert_eq!(positions_of(&*built), positions, "the kept record keeps its read's positions");
     }
     engine.written().release(Held::Record(deepest), false).expect("the kept record's release");
@@ -555,18 +555,17 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_positions_until_its_ow
 
 /// The texts `engine` still holds of what the read of `source` left in its
 /// part `kept`, a comment or an opaque token, and inside it, the leaves' by
-/// their place and then those the records keep beside their cells, once that
-/// part alone is held: the one hold left of the input by then is its read's
+/// their place and then the records' own bytes, once that part alone is held: the one hold left of the input by then is its read's
 /// own side record's.
 fn kept_of_a_part<G: EngineGrammar + Copy, N: HydrateNode>(engine: &mut Engine<G>, source: &str, kept: &str) -> Vec<String> {
     use sittir_core::arena::count::Held;
-    use sittir_core::arena::{read_positions, record_span, Address, ArenaRead, ChunkKind, SideRecord};
+    use sittir_core::arena::{read_positions, Address, ArenaRead, ChunkKind, SideRecord};
     let parse = engine.parse_records::<N>(source).expect("a parse");
     let (record, texts, sides) = {
         let built = engine.written().built();
         let at = read_positions(&*built, parse.read).expect("the read's positions").into_iter().map(|(at, _)| at);
         let (texts, records): (Vec<_>, Vec<_>) = at.partition(|at| built.chunk_kind(at.chunk()) == Some(ChunkKind::TextRefs));
-        let record = records.iter().copied().find(|&at| &source[record_span(&*built, at).expect("its bytes").range()] == kept);
+        let record = records.iter().copied().find(|&at| &source[sittir_parity_tests::stood(&*built, parse.identity(), at).range()] == kept);
         let sides: Vec<_> = records.iter().map(|&at| Address(built.words(at, 2).expect("its header")[1])).collect();
         (record.expect("the part's record"), texts, sides)
     };
@@ -580,24 +579,25 @@ fn kept_of_a_part<G: EngineGrammar + Copy, N: HydrateNode>(engine: &mut Engine<G
     own.chain(beside).map(|text| String::from_utf8(text.to_vec()).expect("UTF-8")).collect()
 }
 
-/// A comment has texts of its own from its read on, in every leaf below it
-/// too, so one kept past the rest of its tree holds nothing of the input.
+/// A comment has a text of its own from its read on, which the records and
+/// leaves below it name their bytes in, so one kept past the rest of its tree
+/// holds nothing of the input.
 #[test]
 fn a_comment_kept_past_its_tree_holds_nothing_of_its_input() {
     let source = format!("fn f() {{\n    /// docs\n    g(1);\n}}\nconst A: &str = \"{}\";\n", "x".repeat(4 << 20));
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    assert_eq!(kept_of_a_part::<_, sittir_rust::render::AnyNode>(&mut engine, &source, "/// docs\n"), [" docs\n"]);
+    assert_eq!(kept_of_a_part::<_, sittir_rust::render::AnyNode>(&mut engine, &source, "/// docs\n"), [" docs\n", "/// docs\n", "/ docs\n"]);
 }
 
 /// A directive, whose slots hold neither the blanks between its tokens nor
-/// the comment behind them, keeps its whole text beside them, as an entry of
-/// its own.
+/// the comment behind them, has its whole text as an entry of its own. That
+/// comment has one too.
 #[test]
 fn a_directive_kept_past_its_tree_keeps_its_whole_text_and_nothing_else_of_its_input() {
     let source = format!("#line  1   // c\nclass C {{ string a = \"{}\"; }}\n", "x".repeat(4 << 20));
     let mut engine = Engine::new(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults()).expect("an engine");
     let kept = kept_of_a_part::<_, sittir_csharp::render::AnyNode>(&mut engine, &source, "#line  1   // c\n");
-    assert_eq!(kept, ["1", "\n", "#line  1   // c\n", "1"], "its line number and its line's end, then its own text and that of the part that holds the number");
+    assert_eq!(kept, ["1", "\n", "#line  1   // c\n", "1", "// c"], "its line number and its line's end, then its own text, that of the part that holds the number, and the comment's");
 }
 
 /// A token no slot of its kind spells, Python's `bf"`, keeps its text as an

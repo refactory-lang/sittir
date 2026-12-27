@@ -216,9 +216,9 @@ fn children_follow_the_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCell
     for source in fixture_sources(name) {
         let tree = parsed(grammar, options(), &source);
         let mut engine = shaped_engine(grammar, options());
-        let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}")).root else { continue };
+        let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"))) else { continue };
         let built = engine.written().built();
-        let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let (mut ours, mut theirs) = (records.nodes(), tree.nodes());
         let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
         while let Some((run, row)) = pending.pop() {

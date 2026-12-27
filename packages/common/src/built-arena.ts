@@ -22,7 +22,7 @@ import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decode
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { BaseRows, isSameSpan, isWithin, spanOver, withoutEnds, type NotedRange, type OuterSide } from './base-slice.ts';
+import { BaseRows, isSameSpan, withoutEnds, type NotedRange, type OuterSide } from './base-slice.ts';
 import { ReplacementTable } from './replacement-table.ts';
 import { lostFlanks } from './flanks.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -103,6 +103,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	bump(at: number): void;
 	copy(batch: WritableWords): number;
 	copiedChanged(): readonly number[];
+	standing(at: number, values: boolean): readonly number[];
 	release(at: number, held: number): void;
 	reserve(releases: number): void;
 	cross(): void;
@@ -141,6 +142,8 @@ export interface ParsedRecords {
 
 const FEWEST_ROWS_SWEPT = 1024;
 const NO_PLACES: readonly BuiltPlaceRow[] = [];
+const STANDING = ['leading', 'node', 'trailing'] as const;
+const STANDING_WORDS = 5;
 const LIVE_WORD = 0;
 const STRINGS_WRITTEN_WORD = 1;
 const ENTRY_SLOTS_WORD = 2;
@@ -532,6 +535,9 @@ export class Arena {
 	readonly #bump: ArenaRecords['bump'];
 	readonly #copy: ArenaRecords['copy'];
 	readonly #copiedChanged: ArenaRecords['copiedChanged'];
+	readonly #standingWords: ArenaRecords['standing'];
+	/** What native code found of each read's record the open edit asked about (`#standing`). */
+	readonly #found = new Map<number, readonly number[]>();
 	readonly #batch = new Uint32Array(COPIED_AT + 16);
 	readonly #release: (at: number, held: number, movesCount: boolean) => void;
 	readonly #reserve: ArenaRecords['reserve'];
@@ -592,7 +598,7 @@ export class Arena {
 	readonly #follows = (view: object): void => this.#follow(view as RecordHandle);
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, copy, copiedChanged, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
+		const { format, owner, kinds, words, textRefs, bump, copy, copiedChanged, standing, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -604,6 +610,7 @@ export class Arena {
 		this.#bump = bump;
 		this.#copy = copy;
 		this.#copiedChanged = copiedChanged;
+		this.#standingWords = standing;
 		this.#release = (at, held, movesCount) => {
 			if (movesCount) this.#releaseCount++;
 			this.#leafHolder = undefined;
@@ -1132,6 +1139,7 @@ export class Arena {
 	#closeTable(): void {
 		const table = this.#table;
 		this.#table = undefined;
+		this.#found.clear();
 		if (table !== undefined && this.#isHeld(table)) this.drop(table, this.format.held.table, false);
 	}
 
@@ -1886,9 +1894,10 @@ export class Arena {
 		return decodeTextRef(this.#textRefChunk(chunkOf(textRef, this.format), textRef).refs, wordOf(textRef, this.format), this.format);
 	}
 
-	/** The bytes the leaf whose TextRef at `textRef`, named by a cell of the read's record at `holder`, holds `fields` took in its source: its slice of the source, or, inside a comment, its position. */
-	leafSpan(holder: number, textRef: number, { offset, length }: TextRefFields = this.textRefFields(textRef)): ByteSpan {
-		return length === undefined ? this.#positionOf(this.readOf(holder), textRef) : { start: offset, end: offset + length };
+	/** The bytes the leaf whose TextRef at `textRef`, named by a cell of the read's record at `holder`, holds `fields` took in its source: its slice of the source, or, inside a comment, whose text is its own, its position. */
+	leafSpan(holder: number, textRef: number, { entry, offset, length }: TextRefFields = this.textRefFields(textRef)): ByteSpan {
+		const read = this.readOf(holder);
+		return length === undefined || entry !== this.#sourceOfRead(read) ? this.#positionOf(read, textRef) : { start: offset, end: offset + length };
 	}
 
 	/** Whether the cell at `word` and `item` of the read's record at `holder` names the record's own node, as its side record says. */
@@ -2144,7 +2153,7 @@ export class Arena {
 		const edges = cell & 3;
 		if (held.form === 'child') {
 			const { kind, at } = held;
-			if (this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.readText(at, this.recordSpan(at))) + edges;
+			if (this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.#heldText(this.#spanIn(this.#sideUnder(at))!, at)) + edges;
 			if (keeps && !this.parsed(at)) {
 				this.hold(at);
 				return cell;
@@ -2154,8 +2163,6 @@ export class Arena {
 			copies.push({ record, from: at, kind });
 			return builtCell(record.at, edges);
 		}
-		const fields = this.textRefFields(held.text);
-		if (fields.length !== undefined) return this.#textCell(fields.kind, this.textOfFields(fields, held.text)) + edges;
 		return builtCell(this.#copyTextRef(held.text), edges);
 	}
 
@@ -2176,7 +2183,8 @@ export class Arena {
 			const { record, from, kind } = copy;
 			this.#copyCells(record, from, kind, (cell, run) => (run ? this.#rowCopy(this.#rowCells(cell), copies) : this.#cellCopy(cell, copies)));
 			const side = this.#builtSideOf(from);
-			record.data[record.base + 1] = this.#sideOf({ ...side, base: side.base && this.#baseWith(record.at, side.base, this.#rowsOf(from, side.base).copy()), flanks: undefined, ...this.#keptText(from) });
+			const text = side.base === undefined ? this.#spanIn(this.#sideUnder(from)) : undefined;
+			record.data[record.base + 1] = this.#sideOf({ ...side, base: side.base && this.#baseWith(record.at, side.base, this.#rowsOf(from, side.base).copy()), flanks: undefined, ...(text && this.#holdingText(text)) });
 			const { layout, rows } = this.#sidesAt(from);
 			this.#copyRows(rows, copies);
 			this.#placeSides(record, layout, rows);
@@ -2586,7 +2594,9 @@ export class Arena {
 		if (this.parsed(at)) {
 			const held = this.#spanIn(under);
 			if (held === undefined || held.kept) return undefined;
-			return this.#baseWith(record.at, { entry: held.entry, span: this.#writtenSpan(at, held.span) }, this.#standingSides(at));
+			this.#openTable();
+			const { written, rows } = this.#standing(at);
+			return this.#baseWith(record.at, { entry: held.entry, span: written }, rows);
 		}
 		const { base } = this.#builtSideIn(under);
 		if (base === undefined) return undefined;
@@ -2618,56 +2628,21 @@ export class Arena {
 		return word === 0 ? undefined : this.#builtSideIn(word).base;
 	}
 
-	/** Where each side of the read's record at `at`, its own and its leaves' and units', stands, for one that has comments. */
-	#standingSides(at: number): BaseRows {
+	/** Where the sides of the read's record at `at` stand in its text, its own and those of its leaves, units and keywords, and with `values` each value with a text of its own; and the bytes its template writes, its own with the comments past them that the items at its edges hold. */
+	#standing(at: number, values = false): { readonly written: ByteSpan; readonly rows: BaseRows } {
+		const found = values ? this.#standingWords(at, true) : this.#foundOf(at);
 		const rows = new BaseRows();
-		const sides = decodeSideRows(this, this.#sideWordOf(at));
-		if (sides === undefined) return rows;
-		const stands = (row: number | undefined, word: number, item: number, side: 'leading' | 'trailing'): void => {
-			const span = row === undefined ? undefined : this.#entriesSpan(at, row);
-			if (span !== undefined) rows.stand(word, item, side, span);
-		};
-		stands(sides.leading, 0, 0, 'leading');
-		stands(sides.trailing, 0, 0, 'trailing');
-		for (const [key, row] of sides.sites) {
-			const { word, item, side } = siteOfKey(key, this.format);
-			stands(row, word, item, side);
-		}
-		return rows;
+		for (let n = 2; n < found.length; n += STANDING_WORDS) rows.stand(found[n]!, found[n + 1]!, STANDING[found[n + 2]!]!, { start: found[n + 3]!, end: found[n + 4]! });
+		return { written: { start: found[0]!, end: found[1]! }, rows };
 	}
 
-	/** The bytes the template of the read's record at `at`, over `span`, writes: `span`, with the comments past its ends that the items at its edges hold. */
-	#writtenSpan(at: number, span: ByteSpan): ByteSpan {
-		const { start, end } = span;
-		return { start: Math.min(start, this.#writtenEdge(at, span, 'leading') ?? start), end: Math.max(end, this.#writtenEdge(at, span, 'trailing') ?? end) };
-	}
-
-	/** Where the comments an item at the edge on `side` of the read's record at `at`, over `span`, holds there start or end; `undefined` with none. */
-	#writtenEdge(at: number, span: ByteSpan, side: 'leading' | 'trailing'): number | undefined {
-		const edge = side === 'leading' ? 'start' : 'end';
-		const kind = this.kindAt(at);
-		const words = this.words(at, this.#widthOf(kind));
-		const start = wordOf(at, this.format);
-		for (const place of this.writtenPlaces(kind) ?? []) {
-			if (!isCellPlace(place)) continue;
-			const [word, run] = place;
-			const items = run ? this.#rowCells(words[start + word]!) : undefined;
-			const item = items === undefined || side === 'leading' ? 0 : items.length - 1;
-			const held = decodeCell(this, items === undefined ? words[start + word]! : (items[item] ?? 0));
-			if (held.form === 'absent') continue;
-			const child = held.form === 'child' ? held.at : undefined;
-			const over = child !== undefined ? this.recordSpan(child) : held.form === 'leaf' ? this.#textSpan(held.text) : span;
-			if (over === undefined || over[edge] !== span[edge] || over.start === over.end) continue;
-			const own = this.#entriesSpan(at, this.#placedRow(this.#sideWordOf(child ?? at), child === undefined ? packedSite([word, item], this.format.nodeId) : 0, side) ?? 0);
-			if (own !== undefined && (held.form !== 'unit' || !isWithin(own, span))) return own[edge];
-			if (held.form !== 'unit') return child === undefined ? undefined : this.#writtenEdge(child, over, side);
-		}
-		return undefined;
-	}
-
-	#textSpan(text: number): ByteSpan | undefined {
-		const { offset, length } = this.textRefFields(text);
-		return length === undefined ? undefined : { start: offset, end: offset + length };
+	/** What native code finds of the read's record at `at`, asked for once in an edit: for the record's own changed copy and for the holder it stood in. */
+	#foundOf(at: number): readonly number[] {
+		const known = this.#found.get(at);
+		if (known !== undefined) return known;
+		const found = this.#standingWords(at, false);
+		if (this.#table !== undefined) this.#found.set(at, found);
+		return found;
 	}
 
 	/** Notes the ranges of its base slice that the edit replaced for the drafted `record`, a copy of the one at `from`: its slice ends at them where it lost a flank. */
@@ -2732,13 +2707,15 @@ export class Arena {
 		const [old, now] = [decodeCell(this, was), decodeCell(this, is)];
 		if (old.form === 'text' && this.#isSameEntry(was, is)) return true;
 		if ((old.form !== 'child' && old.form !== 'leaf') || now.form === 'absent') return false;
-		const former = { leaf: old.form === 'leaf', kind: old.kind, over: this.#sliceAt(old, base), own: () => (old.form === 'child' && this.parsed(old.at) ? this.recordSpan(old.at) : undefined), stood: () => this.#positionIn(from, old), sides: () => (old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
+		const over = this.#sliceAt(old, base);
+		if (over === undefined && this.parsed(from) && rows.standingNode(word, item) === undefined) rows.takeStanding(word, item, this.#standing(from, true).rows);
+		const former = { leaf: old.form === 'leaf', kind: old.kind, over, own: () => (over !== undefined && old.form === 'child' && this.parsed(old.at) ? this.#spanIn(this.#sideUnder(old.at))!.span : undefined), stood: () => rows.standingNode(word, item), sides: () => (over === undefined ? rows : old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
 		return rows.noteValue(word, item, former, { leaf: now.form !== 'child', kind: now.form === 'text' ? undefined : now.kind, over: this.#sliceAt(now, base) }, base.span, noted);
 	}
 
 	/** Where the sides of the record at `at` stand, or the ranges that replaced them; `undefined` for a changed record that keeps no base slice. */
 	#sidesOf(at: number): BaseRows | undefined {
-		if (this.parsed(at)) return this.#standingSides(at);
+		if (this.parsed(at)) return this.#standing(at).rows;
 		const base = this.#baseIn(at);
 		return base === undefined ? undefined : this.#rowsOf(at, base);
 	}
@@ -2748,28 +2725,11 @@ export class Arena {
 		if (cell.form === 'child') {
 			const held = this.#spanIn(this.#sideUnder(cell.at));
 			if (held === undefined || held.kept || held.entry !== entry) return undefined;
-			return this.parsed(cell.at) ? this.#writtenSpan(cell.at, held.span) : held.span;
+			return this.parsed(cell.at) ? this.#standing(cell.at).written : held.span;
 		}
-		return cell.form === 'leaf' && this.textRefFields(cell.text).entry === entry ? this.#textSpan(cell.text) : undefined;
-	}
-
-	/** Where the value `cell` of the read's record at `holder` stood, for one with a text of its own; `undefined` past its read. */
-	#positionIn(holder: number, cell: RecordCell): ByteSpan | undefined {
-		if (!this.parsed(holder) || (cell.form !== 'child' && cell.form !== 'leaf')) return undefined;
-		return decodePosition(this, this.readOf(holder), cell.form === 'child' ? cell.at : cell.text);
-	}
-
-	/** The bytes from the first to the last of the entries the row `row` holds, as the read of the record at `holder` positions them; `undefined` for a row of none. */
-	#entriesSpan(holder: number, row: number): ByteSpan | undefined {
-		const cells = this.#rowCells(row);
-		let span: ByteSpan | undefined;
-		for (let n = 0; n < cells.length; n++) {
-			const entry = decodeCell(this, cells[n]!);
-			if (entry.form === 'unit') continue;
-			const stood = entry.form === 'child' ? this.recordSpan(entry.at) : this.#positionIn(holder, entry)!;
-			span = spanOver(span, stood);
-		}
-		return span;
+		if (cell.form !== 'leaf') return undefined;
+		const { entry: of, offset, length } = this.textRefFields(cell.text);
+		return of !== entry || length === undefined ? undefined : { start: offset, end: offset + length };
 	}
 
 	/** Notes that `slot`, a side of the changed record at `holder` or of one of its sites, was written: the range the side stood over in the record it was copied from is replaced. A side whose range can't be told has the holder laid out anew. */
@@ -3571,23 +3531,30 @@ export class Arena {
 
 	/** The address of the source entry the read's record at `at` was read from, which its read's own side record names. */
 	sourceOf(at: number): number {
-		const read = this.readOf(at);
+		return this.#sourceOfRead(this.readOf(at));
+	}
+
+	#sourceOfRead(read: number): number {
 		const source = decodeSideSource(this.words(read, 1), wordOf(read, this.format), this.format);
 		if (source === undefined) throw new Error(`the read at ${read} names no source`);
 		return source;
 	}
 
-	/** The bytes the read's record at `at` took in its source: its side record's span, or, for a comment's and one inside a comment, whose cells hold texts of their own, its position. A directive's side record holds the text it keeps in place of its span (`SideSpan.kept`), so it has a position too. */
+	/** The bytes the read's record at `at` took in its source: its side record's span, or, for one over a text of its own, a comment's, one inside a comment or an opaque token's, its position. */
 	recordSpan(at: number): ByteSpan {
 		const side = this.#sideUnder(at);
+		const read = this.#readUnder(at, side);
 		const held = this.#spanIn(side);
-		return held === undefined || held.kept ? this.#positionOf(this.#readUnder(at, side), at) : held.span;
+		return held === undefined || held.entry !== this.#sourceOfRead(read) ? this.#positionOf(read, at) : held.span;
 	}
 
 	/** The text the record at `at` keeps beside its cells, a directive's or an opaque token's, held once more for a copy of that record; `undefined` for a record that keeps none. */
 	#keptText(at: number): Pick<BuiltSide, 'text' | 'opaqueToken'> | undefined {
 		const held = this.#spanIn(this.#sideUnder(at));
-		if (held === undefined || !(held.kept || this.kindAt(at) === ERROR_KIND_ID)) return undefined;
+		return held === undefined || !(held.kept || this.kindAt(at) === ERROR_KIND_ID) ? undefined : this.#holdingText(held);
+	}
+
+	#holdingText(held: HeldSpan): Pick<BuiltSide, 'text' | 'opaqueToken'> {
 		this.holdText(held.entry);
 		return { text: held, opaqueToken: held.opaqueToken };
 	}

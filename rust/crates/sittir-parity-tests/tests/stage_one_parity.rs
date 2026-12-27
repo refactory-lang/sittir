@@ -2,7 +2,7 @@
 //! does.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{header_of, text_span, ArenaRead, BodySlot, Cell, EdgePart, HydrateNode, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
+use sittir_core::arena::{header_of, ArenaRead, BodySlot, Cell, EdgePart, HydrateNode, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, ParsedTree, Records};
 use sittir_core::layout::SlotLayout;
 use sittir_core::options::ResolvedOptions;
@@ -193,9 +193,9 @@ fn a_node_named_by_its_record_has_the_edge_seams_its_coordinate_has() {
         for source in sources {
             let tree = sittir_parity_tests::parsed(grammar, options(), &source);
             let mut engine = Engine::new(grammar, options()).expect("an engine");
-            let Some(root) = engine.parse_records::<N>(&source).expect("a read").root else { continue };
+            let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).expect("a read")) else { continue };
             let built = engine.written().built();
-            let Ok(records) = Records::over(&engine, &built, root) else { continue };
+            let Ok(records) = sittir_parity_tests::records_of(&engine, &built, read, root) else { continue };
             let (in_tree, in_records) = (tree.seating(), records.seating());
             let mut nodes = tree.nodes();
             for (record, index) in sittir_parity_tests::tree_nodes(&tree, &records) {
@@ -269,9 +269,9 @@ fn an_edge_chain_at_a_root_after_leading_whitespace_is_read_from_the_whole_sourc
         let mut object = Vec::new();
         tree.seating().for_each_edge_level((&coordinate).into(), side, &mut |level| object.push(level.grammar));
         let mut engine = Engine::new(Grammar, options::defaults()).expect("an engine");
-        let root = engine.parse_records::<AnyNode>(source).expect("a read").root.expect("a root");
+        let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
         let built = engine.written().built();
-        let records = Records::over(&engine, &built, root).expect("the records");
+        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("the records");
         let name = records.node_names().and_then(|names| names.name(NodeIndex::ROOT)).expect("the root's name");
         let mut arena = Vec::new();
         records.seating().for_each_edge_level(NodeIdOrCoordinate::of(name), side, &mut |level| arena.push(level.grammar));
@@ -307,9 +307,9 @@ fn the_query_reads_the_stored_delimiter() {
 fn over_tree_and_records<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str, answer: impl FnOnce(&ParsedTree<G>, &Records<'_, G>)) {
     let tree = parsed(grammar, options(), source);
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let Some(root) = engine.parse_records::<N>(source).expect("a read").root else { return };
+    let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a read")) else { return };
     let built = engine.written().built();
-    let Ok(records) = Records::over(&engine, &built, root) else { return };
+    let Ok(records) = sittir_parity_tests::records_of(&engine, &built, read, root) else { return };
     answer(&tree, &records);
 }
 
@@ -425,11 +425,11 @@ fn depth_moves_agree_without_depth_member_rows() {
 /// What holds a placed side: its kind and span, a leaf's its `TextRef`'s,
 /// and no span for a unit, which its cell alone holds, or for a flag's
 /// keyword, its holder's bit.
-fn holder_of<N: RecordCells>(arena: &dyn ArenaRead, site: NodeSite) -> (KindId, Option<Span>) {
+fn holder_of<N: RecordCells>(arena: &dyn ArenaRead, read: sittir_core::arena::ReadIdentity, site: NodeSite) -> (KindId, Option<Span>) {
     match site {
         NodeSite::Record(at) => {
             let kind = header_of(arena.words(at, 1).expect("a header")[0]).0;
-            (kind, sittir_core::arena::record_span(arena, at).ok())
+            (kind, Some(sittir_parity_tests::stood(arena, read, at)))
         }
         NodeSite::Leaf(site) | NodeSite::Unit(site) => {
             let kind = header_of(arena.words(site.holder, 1).expect("a header")[0]).0;
@@ -439,7 +439,7 @@ fn holder_of<N: RecordCells>(arena: &dyn ArenaRead, site: NodeSite) -> (KindId, 
             let held = sittir_parity_tests::slot_cells(arena, words, cell);
             let value = Cell::decode(*held.get(site.item.0 as usize).expect("the site's item"), arena);
             match value.expect("a cell") {
-                Cell::Leaf { kind, text, .. } => (kind, text_span(arena.text_ref_at(text).expect("a leaf's TextRef"))),
+                Cell::Leaf { kind, text, .. } => (kind, Some(sittir_parity_tests::leaf_stood(arena, read, text))),
                 unit => (unit.kind().expect("a unit's kind"), None),
             }
         }
@@ -462,12 +462,12 @@ type PlacedSide = (KindId, Option<Span>, TriviaSide, KindId, Span);
 
 fn placed_sides<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> (Vec<PlacedSide>, Vec<Placed>) {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let (_, placed) = engine.parse_placed::<N>(source).expect("a read");
+    let (parsed, placed) = engine.parse_placed::<N>(source).expect("a read");
     let built = engine.written().built();
     let sides = placed
         .iter()
         .map(|one| {
-            let (kind, span) = holder_of::<N>(&*built, one.site);
+            let (kind, span) = holder_of::<N>(&*built, parsed.identity(), one.site);
             (kind, span, one.side, one.kind, one.span)
         })
         .collect();

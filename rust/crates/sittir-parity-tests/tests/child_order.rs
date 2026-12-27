@@ -12,7 +12,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::{header_of, slot_into, slots_into, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordSink, SlotNode, WriteCell};
-use sittir_core::engine::{Backing as _, Descendant, Engine, EngineGrammar as _, Records};
+use sittir_core::engine::{Backing as _, Descendant, Engine, EngineGrammar as _};
 use sittir_core::query::Plan;
 use sittir_core::nodes::{Kid, Nodes as _};
 use sittir_core::options::{KindFlags, ResolvedOptions};
@@ -48,11 +48,6 @@ fn tokens(text: &str) -> Vec<&str> {
     found
 }
 
-/// Where the parsed record at `at` starts in its source.
-fn start_of(arena: &dyn ArenaRead, at: Address) -> u32 {
-    sittir_core::arena::record_span(arena, at).expect("a parsed record's span").start
-}
-
 /// A Java creation's cells name its children in the order the source writes
 /// them, so with no tree left its template writes them in that order: the
 /// constructor type arguments, then the annotations in list order, then the
@@ -69,11 +64,11 @@ fn a_java_creation_s_cells_name_its_children_in_source_order_and_its_template_wr
     for source in JAVA_CREATIONS {
         let mut engine = Engine::new(sittir_java::JavaGrammar, sittir_java::render::options::defaults()).expect("an engine");
         let options = engine.options().clone();
-        let root = engine.parse_records::<AnyNode>(source).expect("a read").root.expect("a root");
+        let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         for holder in records_under(arena, root, AnyNode::shape) {
-            let starts: Vec<u32> = cell_children(arena, holder, AnyNode::shape).into_iter().map(|child| start_of(arena, child)).collect();
+            let starts: Vec<u32> = cell_children(arena, holder, AnyNode::shape).into_iter().map(|child| sittir_parity_tests::stood(arena, read, child).start).collect();
             assert!(starts.is_sorted(), "a record of {} names children starting at {starts:?} in its cells, in {source:?}", sittir_java::JavaGrammar::kind_name(header_of(arena.words(holder, 1).expect("a header")[0]).0));
         }
         let written = engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(rendered_text).expect("a render from templates");
@@ -106,10 +101,10 @@ fn slot_walk_against_navigation<G: RecordGrammar + Copy, N: HydrateNode + Record
     for source in sources {
         let source = source.as_ref();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(source).ok().and_then(|read| read.root) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
-        let over = Records::over(&engine, &built, root).expect("a tree over the records");
+        let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let mut nodes = over.nodes();
         let mut pending = vec![NodeIndex::ROOT];
         while let Some(index) = pending.pop() {
@@ -221,11 +216,11 @@ fn descendants_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + Recor
         let source = source.as_ref();
         let quoted = source.chars().take(60).collect::<String>();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(source).ok().and_then(|read| read.root) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         compared += 1;
-        let over = Records::over(&engine, &built, root).expect("a tree over the records");
+        let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let mut nodes = over.nodes();
         let navigated_text = |item: &Descendant| match *item {
             Descendant::Node(kid) => descendant_text::<G>(kid.display, false),
@@ -471,10 +466,10 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
         let source = source.as_ref();
         let quoted = source.chars().take(60).collect::<String>();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(source).ok().and_then(|read| read.root) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
-        let over = Records::over(&engine, &built, root).expect("a tree over the records");
+        let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let ctx = over.read_ctx();
         let mut rounds: Vec<Vec<SlotRead>> = Vec::new();
         let mut nodes = over.nodes();
@@ -653,10 +648,10 @@ fn an_absent_slot_and_an_empty_list_hold_nothing_and_are_available() {
     let source = "fn f() {}\n";
     let options = sittir_rust::render::options::defaults;
     let mut engine = Engine::new(sittir_rust::RustGrammar, options()).expect("an engine");
-    let root = engine.parse_records::<N>(source).expect("a read").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a read")).expect("a root");
     let built = engine.written().built();
     let arena: &dyn ArenaRead = &*built;
-    let over = Records::over(&engine, &built, root).expect("a tree over the records");
+    let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
     let ctx = over.read_ctx();
     let mut nodes = over.nodes();
     let (mut pending, mut block) = (vec![NodeIndex::ROOT], None);

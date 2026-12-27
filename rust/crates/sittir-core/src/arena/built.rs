@@ -3,6 +3,7 @@
 //! parsed trees its cells link are held for the render.
 
 
+use super::standing::{standing, Stands};
 use super::{admit, Address, ArenaError, ArenaRead, Cell, CellAt, CellWord, RecordGrammar};
 use crate::engine::{Engine, ReadSources};
 use crate::prepare::RenderContext;
@@ -13,6 +14,27 @@ use crate::trivia_store::TriviaStore;
 use crate::types::{KindId, NodeIndex};
 
 impl<G: RecordGrammar> Engine<G> {
+    /// Where what the sides of the record at `at` hold stands in its text,
+    /// and with `values` each value with a text of its own (`standing`), as
+    /// one array: the first and last byte its template writes, then for each
+    /// part the word and item of its site, both 0 for the record's own side,
+    /// the part's code (`Part`), and its first and last byte.
+    ///
+    /// # Errors
+    ///
+    /// What `standing` refuses.
+    pub fn standing_words(&self, at: Address, values: bool) -> Result<Vec<u32>, ArenaError> {
+        let built = self.written().built();
+        built.readable()?;
+        let found = standing(&*built, G::read_shape(), at, values)?;
+        let mut words = Vec::with_capacity(2 + 5 * found.parts.len());
+        words.extend([found.written.start, found.written.end]);
+        for Stands { site, part, span } in found.parts {
+            let (word, item) = site.map_or((0, 0), |site| (site.word, site.item));
+            words.extend([word, item, part as u32, span.start, span.end]);
+        }
+        Ok(words)
+    }
 
     /// What `f` answers of the node the read `read` left a record of at
     /// `at`, as `read_named` answers it.

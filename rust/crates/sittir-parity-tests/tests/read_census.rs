@@ -329,7 +329,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         tally.largest_read_bytes = tally.largest_read_bytes.max(built.allocated_bytes() as u64);
         tally.extents.clear();
         if let Some(root) = parsed.root {
-            let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
+            let read = parsed.read;
             let own_spans = SideRecord::read(arena, read).expect("the read's own side record").spans_and_positions;
             let spans_and_positions = SideRecord {
                 spans: sittir_core::arena::read_spans(arena, read).expect("the read's spans"),
@@ -460,7 +460,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, (at, extra): (Address, b
         allocated(tally, side_at, u64::from(len));
         side_words(&side, header_only, extra, kind == KindId::ERROR, tally);
     }
-    let holder_start = sittir_core::arena::record_span(arena, at).map_or(0, |span| span.start);
+    let holder_start = sittir_core::arena::record_bytes(arena, at).map_or(0, |bytes| bytes.span.start);
     if let Some(shape) = record_shape {
         let record = arena.words(at, shape.words.max(2)).expect("a record");
         let cell_words = u32::try_from(shape.cells.len()).expect("a record's cells fit a word count");
@@ -490,7 +490,7 @@ fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellS
     let form = match cell {
         Cell::Absent => "absent",
         Cell::Leaf { kind, text, .. } => {
-            let span = sittir_core::arena::leaf_span(arena, holder, text).expect("a read's leaf");
+            let span = sittir_core::arena::leaf_bytes(arena, text).expect("a read's leaf").span;
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(1);
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
@@ -948,10 +948,11 @@ fn holder_census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar:
     let mut broken = Vec::new();
     for source in sources {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(source).expect("a parsed tree").root else { continue };
+        let parsed = engine.parse_records::<N>(source).expect("a parsed tree");
+        let Some(root) = parsed.root else { continue };
         let mut built = engine.written().built_mut();
         let holders = holders_from::<N>(&*built, root);
-        let read = sittir_core::arena::RunNodes::read_of(&*built, root).expect("the root's source side record");
+        let read = parsed.read;
         let own = [Some(read), SideRecord::read(&*built, read).expect("the source side record").spans_and_positions];
         let mut wrong = Vec::new();
         for (&at, &held) in &holders {

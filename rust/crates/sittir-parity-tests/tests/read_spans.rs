@@ -7,7 +7,7 @@
 
 use std::ops::Range;
 
-use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, RecordCells as _, RunNodes};
+use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, ChunkKind, RecordCells as _, RunNodes};
 use sittir_core::engine::Engine;
 use sittir_core::types::{NodeId, NodeIndex};
 use sittir_parity_tests::fixture_sources;
@@ -29,12 +29,11 @@ fn records(engine: &Engine<RustGrammar>, root: Address) -> Vec<Address> {
     sittir_parity_tests::records_under(&*engine.written().built(), root, AnyNode::shape)
 }
 
-/// The chunks `found` lie in, in order.
-fn chunks_of(found: &[Address]) -> Vec<u32> {
-    let mut chunks: Vec<u32> = found.iter().map(|at| at.chunk()).collect();
-    chunks.sort_unstable();
-    chunks.dedup();
-    chunks
+/// The chunks the engine's reads wrote records, lists and side records in,
+/// in order.
+fn chunks_read(engine: &Engine<RustGrammar>) -> Vec<u32> {
+    let built = engine.written().built();
+    (1..64).filter(|&chunk| built.chunk_kind(chunk) == Some(ChunkKind::Words) && built.parsed_chunk(chunk)).collect()
 }
 
 fn spans(engine: &Engine<RustGrammar>, root: Address) -> Vec<Range<Address>> {
@@ -47,7 +46,7 @@ fn parse(engine: &mut Engine<RustGrammar>, source: &str) -> Address {
 }
 
 /// A read's spans hold its records, one for each run of the chunks it wrote
-/// them in numbered in turn: its `TextRef` chunk, which its first `TextRef`
+/// in numbered in turn: its `TextRef` chunk, which its first `TextRef`
 /// opens, takes a number between two of them as a build's chunk does.
 #[test]
 fn a_read_s_spans_hold_its_records_one_for_each_run_of_its_chunks_numbered_in_turn() {
@@ -55,7 +54,7 @@ fn a_read_s_spans_hold_its_records_one_for_each_run_of_its_chunks_numbered_in_tu
     let root = parse(&mut engine, &joined(150));
     let found = records(&engine, root);
     let spans = spans(&engine, root);
-    let chunks = chunks_of(&found);
+    let chunks = chunks_read(&engine);
     assert!(chunks.len() > 1, "the read took more than one chunk");
     assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
     assert!(found.iter().all(|at| spans.iter().any(|span| span.contains(at))), "every record lies in a span");
@@ -68,7 +67,7 @@ fn a_chunk_a_build_took_between_a_read_s_chunks_parts_its_spans() {
     let built = engine.written().built_mut().alloc_words(16).expect("a builder's chunk").chunk;
     let second = parse(&mut engine, &joined(150));
     let spans = spans(&engine, second);
-    let chunks = chunks_of(&records(&engine, second));
+    let chunks = chunks_read(&engine);
     assert!(chunks.windows(2).any(|pair| pair[0] < built && built < pair[1]), "the build's chunk lies between two of the reads' chunks {chunks:?}");
     assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
     let inside = Address::new(built, 0).expect("an address");
@@ -103,17 +102,18 @@ fn reads_between_builds_each_name_their_own_records_and_no_other() {
 }
 
 #[test]
-fn every_record_of_a_read_names_its_read_side_record_which_names_its_source_entry() {
+fn every_record_of_a_read_is_a_slice_of_its_source_or_of_an_extra_s_own_text() {
     let mut engine = engine();
     let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
     let root = parse.root.expect("a root");
     let found = records(&engine, root);
     let built = engine.written().built();
     assert!(found.len() > 2, "{found:?}");
-    for at in found {
-        assert_eq!(RunNodes::read_of(&*built, at), Ok(parse.read), "the record at {at:?}");
-        assert_eq!(RunNodes::source_of(&*built, at), Ok(parse.source), "the record at {at:?}");
-    }
+    let bytes: Vec<_> = found.iter().map(|&at| sittir_core::arena::record_bytes(&*built, at).expect("its bytes")).collect();
+    let (of_source, own): (Vec<_>, Vec<_>) = bytes.into_iter().partition(|bytes| bytes.entry == parse.source);
+    assert!(of_source.len() > 2, "{of_source:?}");
+    assert!(!own.is_empty(), "the comment's record");
+    assert!(own.iter().all(|bytes| built.entry_text(bytes.entry) == Ok(b"// c") && bytes.text(&*built) == Ok(b"// c")), "{own:?}");
 }
 
 #[test]

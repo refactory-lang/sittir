@@ -1519,8 +1519,8 @@ pub(super) fn positions_of(arena: &dyn ArenaRead, read: Address) -> Result<Optio
 }
 
 /// The bytes the value at `at` took in the source of the read whose own side
-/// record is at `read`: one with a text of its own, which that source's
-/// positions name (`SideRecord::positions`).
+/// record is at `read`: a record or a leaf's `TextRef` with a text of its
+/// own, which that read's positions name (`SideRecord::positions`).
 ///
 /// # Errors
 ///
@@ -1530,28 +1530,42 @@ pub(super) fn position_of(arena: &dyn ArenaRead, read: Address, at: Address) -> 
     positions_of(arena, read)?.map_or(Ok(None), |positions| positions.of(arena, at))?.ok_or(malformed("a value with no position in its source", at.0))
 }
 
-/// The bytes the parsed record at `at` took in its source: its side record's
-/// span, or, for a comment's and one inside a comment, whose cells hold texts
-/// of their own, its position (`position_of`), as it is for a directive and
-/// an opaque token, which keep their text (`kept_text`). For a changed record
-/// they are its base slice, a root's less its flanks.
+/// The bytes a record or a leaf is: `span` of the text of the pool entry at
+/// `entry`, the source it was read from or a text of its own.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Bytes {
+    pub entry: Address,
+    pub span: Span,
+}
+
+impl Bytes {
+    /// The bytes themselves.
+    ///
+    /// # Errors
+    ///
+    /// What reading the entry refuses, and `ArenaError::Malformed` for a span
+    /// past its text.
+    pub fn text(self, arena: &dyn ArenaRead) -> Result<&[u8], ArenaError> {
+        arena.entry_text(self.entry)?.get(self.span.range()).ok_or(malformed("a slice past its entry", self.entry.0))
+    }
+}
+
+/// The bytes the record at `at` is, as its side record says: for a changed
+/// record its base slice, a root's less its flanks.
 ///
 /// # Errors
 ///
-/// What reading its side record and `position_of` refuse, and
-/// `ArenaError::Malformed` for a record that no read wrote.
-pub fn record_span(arena: &dyn ArenaRead, at: Address) -> Result<Span, ArenaError> {
+/// What reading its side record refuses, and `ArenaError::Malformed` for a
+/// record a builder made of values alone, which has none.
+pub fn record_bytes(arena: &dyn ArenaRead, at: Address) -> Result<Bytes, ArenaError> {
     let side = super::side_of(arena, at)?;
-    match SideFacts::marked_text_at(arena, side)? {
-        Some((text, flags)) if flags & mask::KEEPS_TEXT == 0 => {
-            let span = super::text_span(text).ok_or(malformed("parsed record span", at.0))?;
-            if flags & (mask::TABLE | mask::FLANKS) != mask::TABLE | mask::FLANKS {
-                return Ok(span);
-            }
-            Ok(SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, text.entry())?, span))
-        }
-        Some(_) | None => position_of(arena, SideFacts::read_at(arena, side)?.ok_or(malformed("parsed record span", at.0))?, at),
+    let (text, flags) = SideFacts::marked_text_at(arena, side)?.ok_or(malformed("a record with no bytes", at.0))?;
+    let entry = text.entry();
+    let span = super::text_span(text).ok_or(malformed("parsed record span", at.0))?;
+    if flags & (mask::TABLE | mask::FLANKS) != mask::TABLE | mask::FLANKS {
+        return Ok(Bytes { entry, span });
     }
+    Ok(Bytes { entry, span: SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, entry)?, span) })
 }
 
 /// The text the record at `at` of a kind that keeps one
@@ -1566,19 +1580,16 @@ pub(super) fn kept_text(arena: &dyn ArenaRead, at: Address) -> Result<Option<Tex
     Ok(SideFacts::text_at(arena, super::side_of(arena, at)?)?.and_then(|(text, kept)| kept.then_some(text)))
 }
 
-/// The bytes the leaf whose `TextRef` is at `text`, named by a cell of the
-/// parsed record at `holder`, took in its source: its slice of the source,
-/// or, inside a comment, its position (`position_of`).
+/// The bytes the leaf whose `TextRef` is at `text` is.
 ///
 /// # Errors
 ///
-/// What reading the `TextRef`, the holder's side record and `position_of`
-/// refuse.
-pub fn leaf_span(arena: &dyn ArenaRead, holder: Address, text: Address) -> Result<Span, ArenaError> {
-    match super::text_span(arena.text_ref_at(text)?) {
-        Some(span) => Ok(span),
-        None => position_of(arena, super::RunNodes::read_of(arena, holder)?, text),
-    }
+/// What reading the `TextRef` and its entry refuses.
+pub fn leaf_bytes(arena: &dyn ArenaRead, text: Address) -> Result<Bytes, ArenaError> {
+    let named = arena.text_ref_at(text)?;
+    let entry = named.entry();
+    let span = super::text_span(named).map_or_else(|| arena.entry_text(entry).map(Span::whole), Ok)?;
+    Ok(Bytes { entry, span })
 }
 
 /// The spans of the read whose own side record is at `read`: the addresses

@@ -10,7 +10,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::{slot_values_into, Address, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, RecordCells, RecordGrammar, RecordShape, SideRecord, SlotHit};
-use sittir_core::engine::{Backing, Engine, EngineGrammar, Records};
+use sittir_core::engine::{Backing, Engine, EngineGrammar};
 use sittir_core::nodes::{Kid, Nodes};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::query::{slot_values, QueryCtx, Slots};
@@ -42,7 +42,7 @@ fn opaque(arena: &dyn ArenaRead, at: Address) -> bool {
 /// The decoder's values of the slot numbered `number` of the record at
 /// `at`, `slot` being that slot: a node by its kind and the bytes it spells,
 /// a text by its bytes; none where the slot is unavailable.
-fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRead, at: Address, number: usize, slot: Option<BodySlot>, opaque: bool, backing: &B, source: &[u8]) -> Option<Vec<Value>> {
+fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRead, at: Address, number: usize, slot: Option<BodySlot>, opaque: bool, backing: &B) -> Option<Vec<Value>> {
     let mut hits = Vec::new();
     let read = slot_values_into(arena, G::read_shape(), at, SlotId(u16::try_from(number).expect("a slot number")), &mut |hit| {
         hits.push(hit);
@@ -61,7 +61,7 @@ fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRea
                 SlotHit::Text(text) => (None, Some(text.to_vec())),
                 SlotHit::Node(node) => {
                     let bytes = match node.site {
-                        NodeSite::Record(record) => sittir_core::arena::record_span(arena, record).ok().map(|span| source[span.range()].to_vec()),
+                        NodeSite::Record(record) => sittir_core::arena::record_bytes(arena, record).and_then(|bytes| bytes.text(arena)).ok().map(<[u8]>::to_vec),
                         NodeSite::Leaf(site) => {
                             let shape = N::shape(arena.header_kind(site.holder).expect("a header")).expect("a holder's shape");
                             let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the leaf's cell");
@@ -145,10 +145,10 @@ struct SlotRead {
 /// of its slots read (`SlotRead`).
 fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, mut each: impl FnMut(KindId, RecordShape, bool, Vec<SlotRead>)) {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let Some(root) = engine.parse_records::<N>(source).ok().and_then(|read| read.root) else { return };
+    let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { return };
     let built = engine.written().built();
     let arena: &dyn ArenaRead = &*built;
-    let over = Records::over(&engine, &built, root).expect("a tree over the records");
+    let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
     let tree = parsed(grammar, options(), source);
     let in_tree = tree_nodes(&tree, &over);
     let ctx = over.read_ctx();
@@ -173,7 +173,7 @@ fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G
                 SlotRead {
                     number,
                     slot,
-                    decoder: decoded::<G, N, _>(arena, at, number, slot, opaque, &over, source.as_bytes()),
+                    decoder: decoded::<G, N, _>(arena, at, number, slot, opaque, &over),
                     records: queried(&over, &mut nodes, &kid, &slots, &|_| false),
                     object: tree_kid.map(|tree_kid| queried(&tree, &mut of_tree, &tree_kid, &slots, &missing)),
                 }

@@ -44,7 +44,7 @@ fn named(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
 }
 
 fn record_span(built: &ArenaChunks, at: Address) -> Span {
-    sittir_core::arena::record_span(built, at).expect("a parsed record's span")
+    sittir_core::arena::record_bytes(built, at).expect("a parsed record's span").span
 }
 
 /// The first parsed leaf of `kind` a record under the record at `root`

@@ -75,13 +75,36 @@ impl Hydrated {
 }
 
 /// A record its walk writes in place: where its words are, reserved when
-/// the walk started, and how many; and whether it is a comment's record or
-/// lies in one, so that its texts are its own and no slices of the source.
+/// the walk started, and how many; and, for an extra's record and one inside
+/// an extra, the extra's own text, which its bytes and its texts are slices
+/// of, and whether the record is that extra's, which holds the text.
 #[derive(Debug, Clone, Copy)]
 pub struct Draft {
     at: Address,
     words: u32,
-    in_comment: bool,
+    own: Option<OwnText>,
+    extra: bool,
+}
+
+/// The text an extra has of its own: the whole of its pool entry, `text` its
+/// slice as the extra's side record holds it, and where that starts in the
+/// source.
+#[derive(Debug, Clone, Copy)]
+struct OwnText {
+    text: TextRef,
+    start: u32,
+}
+
+impl OwnText {
+    /// The bytes `span` of the source as bytes of this text.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Malformed` for bytes that start before it.
+    fn within(self, span: Span) -> Result<Span, ArenaError> {
+        let start = span.start.checked_sub(self.start).ok_or(ArenaError::Malformed { what: "a text in an extra", word: span.start })?;
+        Ok(Span { start, end: start + (span.end - span.start) })
+    }
 }
 
 impl Draft {
@@ -263,23 +286,19 @@ pub trait HydrateInto: RecordSpace {
     /// side, is named by nothing.
     fn leaves_unwritten(&mut self, at: Address);
 
-    /// The read's `TextRef` of `kind` naming the bytes `span` of its source.
+    /// The facts of the text of the pool entry at `entry`, an extra's own.
+    fn keep_own_facts(&mut self, entry: Address, facts: crate::byte_facts::ByteFacts);
+
+    /// The read's `TextRef` of `kind` naming the bytes `span` of the pool
+    /// entry at `entry`, an extra's own, or, with none, of its source.
     ///
     /// # Errors
     ///
     /// What writing the `TextRef` refuses.
-    fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError>;
+    fn text_ref(&mut self, kind: KindId, entry: Option<Address>, span: Span) -> Result<Address, ArenaError>;
 
-    /// The read's `TextRef` of `kind` naming the pool entry of `text`: a
-    /// text of a comment's own, which holds nothing of the source.
-    ///
-    /// # Errors
-    ///
-    /// What interning the text and writing the `TextRef` refuse.
-    fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError>;
-
-    /// The text `text` a record keeps beside its cells, a comment's or an
-    /// opaque token's, which its side record holds.
+    /// The text `text` a record has of its own, an extra's or an opaque
+    /// token's, which its side record holds.
     ///
     /// # Errors
     ///
@@ -290,14 +309,14 @@ pub trait HydrateInto: RecordSpace {
     /// shape.
     fn shape(&self, kind: KindId) -> Option<super::RecordShape>;
 
-    /// The span `span` of a parsed record, a slice of its source's entry of
-    /// the blank kind, which its side record holds: one more hold of that
-    /// entry, taken as the tree ends.
+    /// The span `span` of a parsed record, a slice of the blank kind of the
+    /// pool entry at `entry`, an extra's own, or, with none, of its
+    /// source's, which its side record holds: one more hold of that entry.
     ///
     /// # Errors
     ///
     /// What `ParsedWriter::slice` and `ParsedWriter::holds_text` refuse.
-    fn span(&mut self, span: Span) -> Result<TextRef, ArenaError>;
+    fn span(&mut self, entry: Option<Address>, span: Span) -> Result<TextRef, ArenaError>;
 }
 
 impl HydrateInto for super::ParsedWriter<'_> {
@@ -321,12 +340,12 @@ impl HydrateInto for super::ParsedWriter<'_> {
         super::ParsedWriter::leaves_unwritten(self, at);
     }
 
-    fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
-        super::ParsedWriter::read_text_ref(self, kind, span)
+    fn keep_own_facts(&mut self, entry: Address, facts: crate::byte_facts::ByteFacts) {
+        super::ParsedWriter::keep_own_facts(self, entry, facts);
     }
 
-    fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError> {
-        super::ParsedWriter::own_text_ref(self, kind, text)
+    fn text_ref(&mut self, kind: KindId, entry: Option<Address>, span: Span) -> Result<Address, ArenaError> {
+        super::ParsedWriter::read_text_ref(self, kind, entry, span)
     }
 
     fn kept_text(&mut self, text: &[u8]) -> Result<TextRef, ArenaError> {
@@ -337,8 +356,8 @@ impl HydrateInto for super::ParsedWriter<'_> {
         super::ParsedWriter::shape(self, kind)
     }
 
-    fn span(&mut self, span: Span) -> Result<TextRef, ArenaError> {
-        let text = super::ParsedWriter::slice(self, KindId::BLANK, span)?;
+    fn span(&mut self, entry: Option<Address>, span: Span) -> Result<TextRef, ArenaError> {
+        let text = super::ParsedWriter::slice(self, KindId::BLANK, entry, span)?;
         super::ParsedWriter::holds_text(self, text.entry())?;
         Ok(text)
     }
@@ -369,6 +388,9 @@ struct OpenWalk {
     /// Whether the node is an extra or an `ERROR`, or lies under one: an
     /// entry a side holds whole, under which nothing is placed.
     within: bool,
+    /// The text of the extra the node is or lies in; none for a node that
+    /// is or lies in none, and for an `ERROR`.
+    text: Option<OwnText>,
     /// The site of the cell naming the record's own node, if one does.
     at_site: Option<CellSite>,
 }
@@ -400,20 +422,20 @@ impl HydrationRoom {
 
 impl OpenWalk {
     /// The walk of the record at `at`.
-    fn new(at: Address, node: Option<Kid>, own: i32, within: bool) -> OpenWalk {
-        OpenWalk { at, node, entries: Vec::new(), open: Vec::new(), last: None, early: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, at_site: None }
+    fn new(at: Address, node: Option<Kid>, own: i32, within: bool, text: Option<OwnText>) -> OpenWalk {
+        OpenWalk { at, node, entries: Vec::new(), open: Vec::new(), last: None, early: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, text, at_site: None }
     }
 
     /// This walk, ended, emptied in place as the walk of the record at `at`,
     /// keeping its vectors' room.
-    fn reset(&mut self, at: Address, node: Option<Kid>, own: i32, within: bool) {
+    fn reset(&mut self, at: Address, node: Option<Kid>, own: i32, within: bool, text: Option<OwnText>) {
         self.entries.clear();
         self.open.clear();
         self.early.clear();
         self.passes.clear();
         self.met.clear();
         (self.at, self.node, self.last) = (at, node, None);
-        (self.depth, self.own, self.within, self.at_site) = (own, own, within, None);
+        (self.depth, self.own, self.within, self.text, self.at_site) = (own, own, within, text, None);
     }
 
     /// Gives back each vector's room past `items` items, emptying a vector
@@ -787,14 +809,29 @@ impl<'a> Hydration<'a> {
         self.tree.words_mut(at, 1)?[0] = super::header(kind, 0);
         let entering = self.entering.take().or(self.met);
         let own = entering.map_or(0, |node| self.depth_of(node.grammar));
-        let within = self.walks[..self.open].last().is_some_and(|open| open.within) || entering.is_some_and(|node| node.entry());
+        let holder = self.walks[..self.open].last();
+        let within = holder.is_some_and(|open| open.within) || entering.is_some_and(|node| node.entry());
+        let around = holder.and_then(|open| open.text).filter(|_| kind != KindId::ERROR);
+        let extra = entering.filter(|node| node.extra && !node.error() && kind != KindId::ERROR);
+        let text = extra.map_or(Ok(around), |node| self.extra_text(node.span()).map(Some))?;
         match self.walks.get_mut(self.open) {
-            Some(walk) => walk.reset(at, entering, own, within),
-            None => self.walks.push(OpenWalk::new(at, entering, own, within)),
+            Some(walk) => walk.reset(at, entering, own, within, text),
+            None => self.walks.push(OpenWalk::new(at, entering, own, within, text)),
         }
         self.open += 1;
         self.opened = self.opened.max(self.open);
-        Ok(Draft { at, words, in_comment: within && kind != KindId::ERROR })
+        Ok(Draft { at, words, own: text, extra: extra.is_some() })
+    }
+
+    /// The text of the extra at `span`, met last, as its own: written once
+    /// for the extra's record, which holds it, with the facts of its bytes.
+    fn extra_text(&mut self, span: Span) -> Result<OwnText, ArenaError> {
+        let bytes = self.own_text(span)?;
+        let text = self.tree.kept_text(bytes)?;
+        if let Some(tokens) = self.tokens.as_ref().filter(|_| bytes.iter().any(|&byte| matches!(byte, b'\n' | b'\r'))) {
+            self.tree.keep_own_facts(text.entry(), tokens.of_extra(span));
+        }
+        Ok(OwnText { text, start: span.start })
     }
 
     /// The cell of `value`, held in a slot of `draft`: a record's address; a
@@ -811,7 +848,7 @@ impl<'a> Hydration<'a> {
             Hydrated::Text { span } => CellWord::of(self.text_ref(draft, KindId::BLANK, span)?, none),
             Hydrated::Leaf { kind, span, .. } => {
                 let text = self.text_ref(draft, kind, span)?;
-                if draft.in_comment {
+                if draft.own.is_some() {
                     self.positions.push((text, span));
                 }
                 CellWord::of(text, none)
@@ -821,20 +858,19 @@ impl<'a> Hydration<'a> {
     }
 
     /// The `TextRef` of `kind` for the bytes `span` of the source, which a
-    /// cell of `draft` is to name: a slice of the source, or, for a comment's
-    /// record and those inside it, a text of its own.
+    /// cell of `draft` is to name: a slice of the source, or, for an extra's
+    /// record and those inside it, of the extra's own text.
     fn text_ref(&mut self, draft: Draft, kind: KindId, span: Span) -> Result<Address, ArenaError> {
-        if !draft.in_comment {
-            return self.tree.text_ref(kind, span);
+        match draft.own {
+            Some(own) => self.tree.text_ref(kind, Some(own.text.entry()), own.within(span)?),
+            None => self.tree.text_ref(kind, None, span),
         }
-        let text = self.own_text(span)?;
-        self.tree.own_text_ref(kind, text)
     }
 
-    /// The bytes `span` of the source, which a comment or an opaque token is
+    /// The bytes `span` of the source, which an extra or an opaque token is
     /// to hold as its own.
     fn own_text(&self, span: Span) -> Result<&'a [u8], ArenaError> {
-        self.text.get(span.range()).ok_or(ArenaError::Malformed { what: "a comment's text", word: span.start })
+        self.text.get(span.range()).ok_or(ArenaError::Malformed { what: "an extra's text", word: span.start })
     }
 
     /// Keeps that the cell at `site` of `draft` holds the leaf or unit
@@ -1081,10 +1117,10 @@ impl<'a> Hydration<'a> {
 
     /// Ends the walk of the record `draft` of `kind`: writes its side record
     /// `side`, and answers what its holder holds, the record. The side record
-    /// names the bytes `span` of the source. That of a comment's record, or
-    /// of one inside a comment, names none, and `span` is its position
-    /// (`SideRecord::positions`). A directive's and an opaque token's name
-    /// the text they keep, and `span` is their position too.
+    /// names the bytes `span` of the source, or, for an extra's record and
+    /// one inside an extra, those bytes of the extra's own text, and for an
+    /// opaque token the text it keeps. Where such a one stood is its
+    /// position (`SideRecord::positions`).
     ///
     /// # Errors
     ///
@@ -1095,14 +1131,16 @@ impl<'a> Hydration<'a> {
         if shape.is_none() && kind != KindId::ERROR {
             return Err(ArenaError::Malformed { what: "a parsed record of a kind with no shape", word: u32::from(kind.0) }.into());
         }
-        let mut keeps_text = false;
-        let at = if side.opaque_token || (draft.in_comment && shape.is_some_and(|shape| !shape.cells.is_empty())) {
+        if side.opaque_token || draft.own.is_some() {
             self.positions.push((draft.at, span));
-            keeps_text = side.opaque_token || self.options.is_some_and(|options| options.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT));
-            keeps_text.then(|| self.own_text(span).and_then(|text| self.tree.kept_text(text))).transpose()?
-        } else {
-            Some(self.tree.span(span)?)
-        };
+        }
+        let keeps_text = side.opaque_token || (draft.own.is_some() && self.options.is_some_and(|options| options.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT)));
+        let at = Some(match draft.own {
+            Some(own) if draft.extra => own.text,
+            _ if side.opaque_token => self.own_text(span).and_then(|text| self.tree.kept_text(text))?,
+            Some(own) => self.tree.span(Some(own.text.entry()), own.within(span)?)?,
+            None => self.tree.span(None, span)?,
+        });
         let side = SideRecord { keeps_text, ..side };
         let found = opened(&self.walks[..self.open], draft.at);
         let names_read = if found.is_some() { self.read.is_some() } else { side.read.is_some() };
@@ -1422,7 +1460,7 @@ mod tests {
 
     /// A walk that met more nodes than a room keeps room for.
     fn wide(at: usize) -> OpenWalk {
-        let mut walk = OpenWalk::new(Address(crate::types::narrow(at)), None, 0, false);
+        let mut walk = OpenWalk::new(Address(crate::types::narrow(at)), None, 0, false, None);
         for index in 0..crate::types::narrow(4 * HydrationRoom::ITEMS) {
             let kid = Kid { index: NodeIndex(index), start: index, end: index + 1, count: 1, grammar: KindId(7), display: KindId(7), field: None, named: true, extra: false };
             walk.meet(kid, 0);

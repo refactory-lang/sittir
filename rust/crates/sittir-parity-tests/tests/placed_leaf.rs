@@ -36,7 +36,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
     let mut placed = 0;
     for source in read_fixtures(name) {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}")).root else { continue };
+        let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"))) else { continue };
         let leaves: Vec<(NodeCoordinate, Address, KindId)> = {
             let built = engine.written().built();
             sittir_parity_tests::records_under(&*built, root, N::shape)
@@ -44,7 +44,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
                 .flat_map(|holder| cells_of::<N>(&*built, holder).into_iter().map(move |(word, item, cell)| (holder, word, item, cell)))
                 .filter_map(|(holder, word, item, cell)| match cell {
                     Cell::Leaf { kind, text, .. } => {
-                        let span = sittir_core::arena::leaf_span(&*built, holder, text).expect("a read's leaf");
+                        let span = sittir_parity_tests::leaf_stood(&*built, read, text);
                         let name = NodeId::leaf(holder.0, word, item);
                         Some((NodeCoordinate { kind: Some(kind), ..NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span) }.named(Some(name)), text, kind))
                     }

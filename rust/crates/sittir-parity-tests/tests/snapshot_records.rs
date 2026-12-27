@@ -79,7 +79,7 @@ fn every_typescript_node_snapshots_as_its_sides_seated_alone() {
 /// which no reader of a snapshot asks for.
 #[cfg(feature = "arena")]
 fn records_agree<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::arena::HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions, sources: impl IntoIterator<Item = String>) -> (usize, Vec<String>) {
-    use sittir_core::engine::{Engine, Records};
+    use sittir_core::engine::Engine;
     use sittir_core::nodes::Nodes as _;
     let (mut agreed, mut apart) = (0, Vec::new());
     for source in sources {
@@ -88,9 +88,9 @@ fn records_agree<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::ar
             continue;
         }
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some(root) = engine.parse_records::<N>(&source).expect("a read").root else { continue };
+        let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).expect("a read")) else { continue };
         let built = engine.written().built();
-        let records = Records::over(&engine, &built, root).expect("records");
+        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("records");
         let rows = |of: Option<Result<sittir_core::layout::SnapshotLayouts<G::Trivia>, sittir_core::read::ReadError>>| {
             of.expect("a root")
                 .expect("a snapshot")

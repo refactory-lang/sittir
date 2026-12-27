@@ -64,17 +64,22 @@ describe.each(STORAGES)('a side write on a parsed node (%s storage)', (nodeStora
 });
 
 describe('a side write on a parsed node, in arena storage', () => {
-	it('crosses to native only to view the chunks its parse wrote and to give back a list it replaced, also for a unit', async () => {
+	it('crosses to native only to view the chunks its parse wrote, to give back a list it replaced and to ask once where the sides of each record it changes stand, also for a unit', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse('fn f() {\n    // why\n    a;\n}\n/* c */ ;\n');
 		const node = statement(root);
-		const comment = rs.build.lineComment(' new');
+		const [first, beside, again] = [' new', ' new', ' new'].map((text) => rs.build.lineComment(text));
+		const crossings = (): string[] => called.filter((name) => name !== 'readWords' && name !== 'arenaRelease');
 		called.length = 0;
-		written(node, { leading: [comment], trailing: [] });
-		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual([]);
+		written(node, { leading: [first], trailing: [] });
+		expect(crossings(), 'the statement, its block, the function and the root').toEqual(Array(4).fill('arenaStanding'));
 		called.length = 0;
-		root.$update((draft: any) => void draft.statements[1].$trivia.with({ trailing: [comment] }));
-		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual([]);
+		written(statement(root), { leading: [] });
+		expect(crossings(), 'records an edit made').toEqual([]);
+		called.length = 0;
+		root.$update((draft: any) => void draft.statements[1].$trivia.with({ trailing: [beside] }));
+		expect(crossings()).toEqual([]);
+		written(statement(root), { leading: [again] });
 		expect(String(root.$render())).toBe('fn f() {\n    // new\n    a;\n}\n\n/* c */ ; // new\n');
 	});
 

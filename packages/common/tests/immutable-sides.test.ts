@@ -268,7 +268,7 @@ describe('a comment of a read that is placed on another node or carried by an ed
 		});
 	});
 
-	it('is a record of its own at each place in arena storage, as the one a builder makes is', async () => {
+	it('is a record of its own at each place in arena storage, as the one a builder makes is, whose two records each keep the bytes they were read from', async () => {
 		using engine: any = await rust.createEngine({ nodeStorage: 'arena' });
 		const live = (): number => engine.diagnostics.arenaMemory().live;
 		const given = commentOf(engine.parse('fn a() {}\n/// doc\nfn f() {}\n').statements()[1]);
@@ -277,7 +277,8 @@ describe('a comment of a read that is placed on another node or carried by an ed
 			placed(engine, comment());
 			return live() - before;
 		};
-		expect(count(() => given)).toBe(count(() => engine.build.lineComment.docOuter(' doc')));
+		const own = count(() => given);
+		expect([count(() => given), own - count(() => engine.build.lineComment.docOuter(' doc'))]).toEqual([own, 2]);
 		const [one, two] = [placed(engine, given), placed(engine, given)].map(commentOf);
 		expect([one.$equals(one), one.$equals(two), given.$equals(one)]).toEqual([true, false, false]);
 	});

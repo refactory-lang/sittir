@@ -270,6 +270,18 @@ export declare function arenaSlotSeparator(engine: object, node: number, read: r
 export declare function arenaSnapshotLayouts(engine: object, node: number, holderByte: number | undefined | null, read: readonly [number, number] | undefined): [number, object][]
 
 /**
+ * r" Where what the sides of the record at `at` hold stands in the
+ * r" text its own bytes are of, each found by its text: the first and
+ * r" last byte its template writes, then for each part the word and
+ * r" item of its site, both 0 for the record's own side, 0 for the
+ * r" leading side, 1 for a value and 2 for the trailing side, and its
+ * r" first and last byte. A value is there with `values` alone, one
+ * r" that has a text of its own. Refuses an engine already disposed,
+ * r" and a record that names no bytes.
+ */
+export declare function arenaStanding(engine: object, at: number, values: boolean): Array<number>
+
+/**
  * r" `storedLayout` for the records of the source of the node a read
  * r" left that the key `node` names: `{ slots }`. A diagnostic.
  */

@@ -122,8 +122,19 @@ export class BaseRows {
 		return this.#at(NODE_ITSELF) !== undefined;
 	}
 
-	stand(word: number, item: number, side: OuterSide, span: ByteSpan): void {
-		this.#put(rowKey(word, item, STANDING_PARTS[side]), span);
+	stand(word: number, item: number, part: keyof typeof STANDING_PARTS, span: ByteSpan): void {
+		this.#put(rowKey(word, item, STANDING_PARTS[part]), span);
+	}
+
+	standingNode(word: number, item: number): ByteSpan | undefined {
+		return this.#at(rowKey(word, item, STANDING_PARTS.node));
+	}
+
+	takeStanding(word: number, item: number, from: BaseRows): void {
+		for (const part of Object.values(STANDING_PARTS)) {
+			const span = from.#at(rowKey(word, item, part));
+			if (span !== undefined) this.#put(rowKey(word, item, part), span);
+		}
 	}
 
 	edge(word: number, item: number, side: OuterSide, own: ByteSpan): number {

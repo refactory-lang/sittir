@@ -212,6 +212,18 @@ impl<'s> Tokens<'s> {
         }
     }
 
+    /// The facts of the text of the extra at `span`, the token met last, as
+    /// a text of its own.
+    #[must_use]
+    pub fn of_extra(&self, span: Span) -> ByteFacts {
+        let from = self.inside.partition_point(|found| found.at < span.start);
+        let inside: Vec<_> = self.inside[from..].iter().map(|found| TokenBreak { at: found.at - span.start, ..*found }).collect();
+        let text = self.source.get(span.range()).unwrap_or_default();
+        let kept = inside.iter().filter(|found| found.kept).map(|found| found.at as usize);
+        let spelling = if text.contains(&b'\r') { BreakSpelling::outside(text, kept) } else { BreakSpelling::Lf };
+        ByteFacts { inside, spelling, owes: Vec::new() }
+    }
+
     /// The facts, every token met.
     #[must_use]
     pub fn facts(mut self) -> ByteFacts {

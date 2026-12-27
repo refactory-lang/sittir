@@ -894,9 +894,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// bytes, is of a kind that swallows its `\r`
     /// (`options::KindFlags::SWALLOWS_CR`): after any other the next token
     /// holds the `\n`, as in a string whose escape takes the `\r` of a line's
-    /// end. The break a node starts inside of is layout where it is no byte
-    /// of a token (`token_breaks`), as behind the zero-width token that opens
-    /// a block.
+    /// end. A `\r` that ends both a node of such a kind and `source` is left
+    /// out too, as a text of that kind leaves it
+    /// (`line_endings::without_swallowed_cr`): a comment's own text ends
+    /// before the `\n` that follows it in its file. The break a node starts
+    /// inside of is layout where it is no byte of a token (`token_breaks`),
+    /// as behind the zero-width token that opens a block.
     fn at_whole_breaks(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, (source, span): (&[u8], crate::types::Span), sources: &dyn crate::render::SourceTable) -> std::ops::Range<usize> {
         let std::ops::Range { start, end } = span.range();
         if start == end {
@@ -906,7 +909,14 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let swallows = |kind: Option<crate::types::KindId>| kind.is_some_and(|kind| crate::render::RenderSink::kind_has(self, kind, crate::options::KindFlags::SWALLOWS_CR));
         let first = crate::types::Span { start: span.start, end: span.start + 1 };
         let starts = if from < start && Self::token_breaks(coord, first, sources).is_empty() { from } else { start };
-        let ends = if to < end && (swallows(crate::render::RenderSink::kind_of(self, coord)) || swallows(sources.spelled_end_kind(coord))) { to } else { end };
+        let own = swallows(crate::render::RenderSink::kind_of(self, coord));
+        let ends = if to < end && (own || swallows(sources.spelled_end_kind(coord))) {
+            to
+        } else if own && end == source.len() {
+            start + crate::line_endings::without_swallowed_cr(&source[start..end]).len()
+        } else {
+            end
+        };
         starts..ends
     }
 
@@ -3715,10 +3725,11 @@ mod sink_tests {
         }
     }
 
-    /// A node of `ab\r\nc`, a source that spells its line breaks `\r\n`: its
-    /// own kind, the kind of the last node with bytes under it, and the facts
-    /// of the source's bytes.
+    /// A node of `source`, which spells its line breaks `\r\n`: its own kind,
+    /// the kind of the last node with bytes under it, and the facts of the
+    /// source's bytes.
     struct Beside {
+        source: &'static str,
         kind: KindId,
         last: Option<KindId>,
         facts: crate::byte_facts::ByteFacts,
@@ -3726,7 +3737,7 @@ mod sink_tests {
 
     impl crate::render::SourceTable for Beside {
         fn source_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
-            Some(b"ab\r\nc")
+            Some(self.source.as_bytes())
         }
 
         fn kind_of(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
@@ -3749,18 +3760,23 @@ mod sink_tests {
     /// lies between its tokens.
     const BLOCK: KindId = KindId(3);
 
-    /// A slice of the bytes `start..end` of `ab\r\nc` (`Beside`), a node of
-    /// `kind` that ends in one of `last`, written with `newline`. The `\r` is
-    /// a byte of the token before the break, and the `\n` one of the token
-    /// after it, but where that starts with layout.
-    fn beside(kind: KindId, last: Option<KindId>, (start, end): (u32, u32), newline: &str) -> String {
+    /// `beside_in` of `ab\r\nc`.
+    fn beside(kind: KindId, last: Option<KindId>, span: (u32, u32), newline: &str) -> String {
+        beside_in("ab\r\nc", kind, last, span, newline)
+    }
+
+    /// A slice of the bytes `start..end` of `source` (`Beside`), a node of
+    /// `kind` that ends in one of `last`, written with `newline`. The `\r` at
+    /// 2 is a byte of the token before the break, and the `\n` one of the
+    /// token after it, but where that starts with layout.
+    fn beside_in(source: &'static str, kind: KindId, last: Option<KindId>, (start, end): (u32, u32), newline: &str) -> String {
         use crate::options::KindFlags;
         const FLAGS: &[KindFlags] = &[KindFlags::NONE, KindFlags::SWALLOWS_CR, KindFlags::LAYOUT_BREAKS, KindFlags::NONE];
         let options = crate::options::ResolvedOptions { newline: newline.to_owned(), kind_flags: FLAGS, ..crate::options::ResolvedOptions::default() };
         let coord = crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex::ROOT, crate::types::NodeIndex(1), crate::types::Span { start, end });
         let kept: &[u32] = if [LINE_BREAK, BLOCK].contains(&kind) { &[2] } else { &[2, 3] };
         let facts = crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Crlf, kept);
-        written_as(None, Some(&Beside { kind, last, facts }), &options, &mut |w| w.slice((&coord).into()).unwrap())
+        written_as(None, Some(&Beside { source, kind, last, facts }), &options, &mut |w| w.slice((&coord).into()).unwrap())
     }
 
     #[test]
@@ -3768,6 +3784,15 @@ mod sink_tests {
         for newline in ["\n", "\r\n"] {
             for (kind, last, expected) in [(COMMENT, None, "ab"), (TOKEN, Some(COMMENT), "ab"), (TOKEN, None, "ab\r"), (TOKEN, Some(TOKEN), "ab\r")] {
                 assert_eq!(beside(kind, last, (0, 3), newline), expected, "{newline:?}: {kind:?}, ending in {last:?}");
+            }
+        }
+    }
+
+    #[test]
+    fn a_slice_of_a_text_of_its_own_drops_the_carriage_return_both_end_in_where_its_kind_swallows_it() {
+        for newline in ["\n", "\r\n"] {
+            for (kind, last, span, expected) in [(COMMENT, None, (0, 3), "ab"), (COMMENT, None, (2, 3), ""), (COMMENT, None, (0, 2), "ab"), (TOKEN, Some(COMMENT), (0, 3), "ab\r"), (TOKEN, None, (0, 3), "ab\r")] {
+                assert_eq!(beside_in("ab\r", kind, last, span, newline), expected, "{newline:?}: {kind:?} over {span:?}, ending in {last:?}");
             }
         }
     }

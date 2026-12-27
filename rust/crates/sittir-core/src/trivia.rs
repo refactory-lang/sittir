@@ -66,14 +66,13 @@ pub struct RecordEntry<T> {
     pub as_source: Option<SourceEntry>,
 }
 
-/// What a record a read left renders as its source with: its bytes, the
-/// read's own side record, which names the source they index, and the seams
-/// prepare gave it.
+/// What a record a read left renders as its own bytes with: where those stood
+/// in the source, as the live read that left it says, and the seams prepare
+/// gave it.
 #[cfg(feature = "arena")]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SourceEntry {
-    pub span: crate::types::Span,
-    pub read: crate::arena::Address,
+    pub span: Option<crate::types::Span>,
     pub edges: Option<crate::slot::CoordinateEdges>,
 }
 
@@ -761,7 +760,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
             Self::Record(RecordEntry { record: RecordRef { kind, at }, as_source: Some(source), .. }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
-                unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", Some(source.span))?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
+                unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", source.span)?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
             }
             #[cfg(feature = "arena")]
             Self::Record(RecordEntry { record: RecordRef { kind, at }, .. }) => {

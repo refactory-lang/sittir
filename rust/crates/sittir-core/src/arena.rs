@@ -41,6 +41,7 @@ pub mod side;
 mod side_next;
 pub mod site;
 pub mod source;
+pub mod standing;
 pub mod text_ref;
 mod small;
 mod write;
@@ -72,7 +73,7 @@ pub use run_nodes::{slot_into, slots_into, NamedBytes, NodeSite, RunNodes, RunTa
 #[cfg(any(test, feature = "read-counts"))]
 pub use run_nodes::slot_values_into;
 pub use text_ref::TextRef;
-pub use side::{leaf_span, read_positions, read_source, record_span, read_spans, RowFields, SideRecord, SideSlot};
+pub use side::{leaf_bytes, read_positions, read_source, record_bytes, read_spans, Bytes, RowFields, SideRecord, SideSlot};
 
 /// A native node type's view over its records: a struct's is its
 /// `…Record<'a>`, a choice's an enum over its variants' views, chosen by the
@@ -114,7 +115,7 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 /// and what a chunk's metadata counts. It rises with each change of what one
 /// of them means, here and in `record-cell.ts`, whose engine starts on no
 /// other version.
-pub const CODEC_VERSION: u32 = 13;
+pub const CODEC_VERSION: u32 = 14;
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;

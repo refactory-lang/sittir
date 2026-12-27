@@ -95,7 +95,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
         return (answers, exceptions);
     };
     let built = engine.written().built();
-    let records = match Records::over(&engine, &built, root) {
+    let records = match sittir_parity_tests::records_of(&engine, &built, parsed.identity(), root) {
         Ok(records) => records,
         Err(why) => {
             refused(&mut answers, &format!("{why:?}"));
@@ -188,7 +188,8 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
                 .side_entries(kid.index, side, false)
                 .iter()
                 .map(|entry| match entry {
-                    SideEntry::Source { kind, span, .. } => format!("source {} {}", kind_text::<G>(*kind), span_text(span.start, span.end)),
+                    SideEntry::Source { kind, span: Some(span), .. } => format!("source {} {}", kind_text::<G>(*kind), span_text(span.start, span.end)),
+                    SideEntry::Source { kind, span: None, .. } => format!("source {} nowhere", kind_text::<G>(*kind)),
                     SideEntry::Layout(_) => "layout".to_owned(),
                 })
                 .collect();

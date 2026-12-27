@@ -149,20 +149,8 @@ impl<'a> ParsedWriter<'a> {
         Ok(())
     }
 
-    /// The `TextRef` of `kind` naming the pool entry of `text`, written into a
-    /// `TextRef` chunk (`text_ref`): a text of its own, no slice of the
-    /// parsed source.
-    ///
-    /// # Errors
-    ///
-    /// What writing the entry and `text_ref` refuse.
-    pub fn own_text_ref(&mut self, kind: KindId, text: &[u8]) -> Result<Address, ArenaError> {
-        let entry = self.chunks.pool_entry(text)?;
-        self.text_ref(&super::TextRef::Whole { kind, entry })
-    }
-
-    /// The text `text` that a parsed record keeps beside its cells
-    /// (`side::kept_text`), which its side record holds: a slice of the blank
+    /// The text `text` that a parsed record has of its own, which its side
+    /// record holds: an extra's, or an opaque token's. A slice of the blank
     /// kind over the whole of its pool entry, that entry held once more
     /// (`holds_text`).
     ///
@@ -175,14 +163,15 @@ impl<'a> ParsedWriter<'a> {
         Ok(kept)
     }
 
-    /// The `TextRef` of `kind` naming the bytes `span` of the parsed source
-    /// (`slice`), written into a `TextRef` chunk (`text_ref`).
+    /// The `TextRef` of `kind` naming the bytes `span` of the pool entry at
+    /// `entry`, or, with none, of the parsed source (`slice`), written into a
+    /// `TextRef` chunk (`text_ref`).
     ///
     /// # Errors
     ///
     /// What `slice` and `text_ref` refuse.
-    pub fn read_text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
-        self.text_ref(&self.slice(kind, span)?)
+    pub fn read_text_ref(&mut self, kind: KindId, entry: Option<Address>, span: Span) -> Result<Address, ArenaError> {
+        self.text_ref(&self.slice(kind, entry, span)?)
     }
 
     /// The layout of a record of `kind`, none for a kind with no record
@@ -191,15 +180,16 @@ impl<'a> ParsedWriter<'a> {
         (self.chunks.shape)(kind)
     }
 
-    /// The slice of kind `kind` of the parsed source's entry that spans
-    /// `span`.
+    /// The slice of kind `kind` that spans `span` of the pool entry at
+    /// `entry`, an extra's own, or, with none, of the parsed source's.
     ///
     /// # Errors
     ///
     /// `ArenaError::Unwritable` for a writer with no source open and a span
     /// that ends before it starts.
-    pub fn slice(&self, kind: KindId, span: Span) -> Result<super::TextRef, ArenaError> {
-        let entry = self.source.ok_or(ArenaError::Unwritable("a TextRef outside a parsed tree"))?;
+    pub fn slice(&self, kind: KindId, entry: Option<Address>, span: Span) -> Result<super::TextRef, ArenaError> {
+        let source = self.source.ok_or(ArenaError::Unwritable("a TextRef outside a parsed tree"))?;
+        let entry = entry.unwrap_or(source);
         let len = span.end.checked_sub(span.start).ok_or(ArenaError::Unwritable("a span that ends before it starts"))?;
         Ok(super::TextRef::Slice { kind, entry, offset: span.start, len })
     }
@@ -295,6 +285,12 @@ impl<'a> ParsedWriter<'a> {
     /// (`ParsedWriter::finish`).
     pub(crate) fn keep_facts(&mut self, facts: crate::byte_facts::ByteFacts) {
         self.facts = Some(facts);
+    }
+
+    /// The facts of the text of the pool entry at `entry`, an extra's own
+    /// (`kept_text`), kept with it at once.
+    pub(crate) fn keep_own_facts(&mut self, entry: Address, facts: crate::byte_facts::ByteFacts) {
+        self.chunks.keep_facts(entry, facts);
     }
 
     /// The record at `at` is named by nothing, and is released once the

@@ -292,11 +292,7 @@ fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> R
             let cell = Cell::Child { kind: record.record.kind, at: record.record.at, changed: crate::slot::ChangedEdges::default() };
             let Some(node) = view.parsed_node(cell)? else { continue };
             let at = node.at(None);
-            if prep.sources.renders_as_source(at) {
-                let span = at.span(prep.sources).ok_or(malformed("record source", record.record.at.0))?;
-                let read = super::RunNodes::read_of(view.arena(), record.record.at)?;
-                record.as_source = Some(crate::trivia::SourceEntry { span, read, edges: None });
-            }
+            record.as_source = prep.sources.renders_as_source(at).then(crate::trivia::SourceEntry::default);
         }
     }
     Ok(Some(trivia))

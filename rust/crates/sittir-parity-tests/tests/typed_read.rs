@@ -173,7 +173,7 @@ impl SideLookup for Table<'_> {
         let source = |at: sittir_core::types::NodeIndex| {
             let node = sittir_core::engine::node_at_index(self.tree, at)?;
             let coord = ctx.coordinate(&node, at);
-            Some(SideEntry::Source { kind: coord.kind?, span: coord.span, entry: sittir_core::trivia::TriviaEntry::new(SlotValue::Coord(coord)) })
+            Some(SideEntry::Source { kind: coord.kind?, span: Some(coord.span), entry: sittir_core::trivia::TriviaEntry::new(SlotValue::Coord(coord)) })
         };
         let mut entries: Vec<SideEntry<NoTrivia>> = self
             .trivia
@@ -552,7 +552,7 @@ fn a_seated_read_keeps_a_unit_stored_child_past_its_depth_a_coordinate_whose_hol
     let table = Table::of(&tree, source);
     let never = sittir_core::read::index_of(&find(&tree, kind::NEVER_TYPE, 0));
     let trailing = table.side(never, sittir_core::trivia_table::TriviaSide::Trailing, false).downcast::<Vec<SideEntry<NoTrivia>>>().unwrap();
-    assert!(matches!(trailing.as_slice(), [SideEntry::Source { span, .. }] if (span.start, span.end) == (12, 19)), "{trailing:?}");
+    assert!(matches!(trailing.as_slice(), [SideEntry::Source { span: Some(span), .. }] if (span.start, span.end) == (12, 19)), "{trailing:?}");
     let f: Typed = read_seated(source, kind::FUNCTION_ITEM, 0, Depth::ONE).unwrap();
     assert!(f.return_type.as_ref().and_then(SlotValue::coord).is_some_and(|coord| coord.index == never));
     let parameters = sittir_core::read::index_of(&find(&tree, kind::PARAMETERS, 0));

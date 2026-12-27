@@ -1401,6 +1401,20 @@ macro_rules! napi_engine {
                 Ok($crate::napi_engine::arena_copied_changed(engine_of(engine)?.written()))
             }
 
+            /// Where what the sides of the record at `at` hold stands in the
+            /// text its own bytes are of, each found by its text: the first and
+            /// last byte its template writes, then for each part the word and
+            /// item of its site, both 0 for the record's own side, 0 for the
+            /// leading side, 1 for a value and 2 for the trailing side, and its
+            /// first and last byte. A value is there with `values` alone, one
+            /// that has a text of its own. Refuses an engine already disposed,
+            /// and a record that names no bytes.
+            #[::napi_derive::napi]
+            pub fn arena_standing(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, at: f64, values: bool) -> ::napi::Result<Vec<u32>> {
+                let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
+                engine_of(engine)?.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+            }
+
             /// The bytes the built arena's chunks take, and of them the
             /// bytes their counts take: `{ chunks, counts }`. A diagnostic.
             #[::napi_derive::napi(ts_return_type = "{ chunks: number; counts: number; live: number }")]
