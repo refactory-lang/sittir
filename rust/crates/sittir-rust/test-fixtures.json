@@ -72719,7 +72719,7 @@
               }
             ]
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 236
           },
           "_unsafe": false
@@ -72737,7 +72737,7 @@
             "$type": 198,
             "_declarations": []
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 236,
             "_abi": {
               "$type": 332,
@@ -72761,7 +72761,7 @@
             "$type": 198,
             "_declarations": []
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 236,
             "_abi": {
               "$type": 332,
@@ -72787,7 +72787,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (foreign_mod_item extern_modifier: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier))))))))) statements: (foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)) statements: (foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)))",
+    "expectedReparseTree": "(source_file statements: (foreign_mod_item extern: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier))))))))) statements: (foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)) statements: (foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)))",
     "expectedSourceOut": "\nextern {\n  pub fn napi_module_register(mod_: *mut napi_module);\n}\n\nextern \"C\" {}\n\nunsafe extern \"C\" {}\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -72852,7 +72852,7 @@
           }
         ]
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 236
       },
       "_unsafe": false
@@ -72863,7 +72863,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier)))))))))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier)))))))))",
     "expectedSourceOut": "extern {\n  pub fn napi_module_register(mod_: *mut napi_module);\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -72881,7 +72881,7 @@
         "$type": 198,
         "_declarations": []
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 236,
         "_abi": {
           "$type": 332,
@@ -72905,7 +72905,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
     "expectedSourceOut": "extern \"C\" {}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -72923,7 +72923,7 @@
         "$type": 198,
         "_declarations": []
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 236,
         "_abi": {
           "$type": 332,
@@ -72947,7 +72947,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
     "expectedSourceOut": "unsafe extern \"C\" {}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -161279,7 +161279,7 @@
               }
             ]
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 236,
             "_abi": {
               "$type": 332,
@@ -161305,7 +161305,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))))) return_type: (primitive_type)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (static_item name: (identifier) type: (primitive_type)) declarations: (static_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) mutable: (mutable_specifier) name: (identifier) type: (primitive_type)))))",
+    "expectedReparseTree": "(source_file statements: (foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))))) return_type: (primitive_type)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (static_item name: (identifier) type: (primitive_type)) declarations: (static_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) mutable: (mutable_specifier) name: (identifier) type: (primitive_type)))))",
     "expectedSourceOut": "\nunsafe extern \"C\" {\n  safe fn f();\n  pub safe fn g(x: u8) -> u8;\n  unsafe fn h();\n  fn i();\n  safe static X: i32;\n  pub unsafe static mut Y: i32;\n}\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -161440,7 +161440,7 @@
           }
         ]
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 236,
         "_abi": {
           "$type": 332,
@@ -161464,7 +161464,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))))) return_type: (primitive_type)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (static_item name: (identifier) type: (primitive_type)) declarations: (static_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) mutable: (mutable_specifier) name: (identifier) type: (primitive_type))))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))))) return_type: (primitive_type)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (function_signature_item name: (identifier) parameters: (parameters)) declarations: (static_item name: (identifier) type: (primitive_type)) declarations: (static_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) mutable: (mutable_specifier) name: (identifier) type: (primitive_type))))",
     "expectedSourceOut": "unsafe extern \"C\" {\n  safe fn f();\n  pub safe fn g(x: u8) -> u8;\n  unsafe fn h();\n  fn i();\n  safe static X: i32;\n  pub unsafe static mut Y: i32;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -180761,7 +180761,7 @@
               }
             ]
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 236,
             "_abi": {
               "$type": 332,
@@ -180787,7 +180787,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (parameter name: (identifier) type: (primitive_type))))) body: (block)) statements: (impl_item type: (identifier) body: (extension_declaration_body declarations: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (self_parameter self: (self))))) body: (block)))) statements: (impl_item type: (identifier) body: (extension_declaration_body declarations: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (receiver_parameter_declaration name: (self) type: (reference_type type: (identifier)))))) body: (block)))) statements: (type_item name: (identifier) value: (function_type_pointer parameters: (parameters elements: (parameters_elements item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (primitive_type)) item: (attributed_parameter content: (primitive_type)))))) statements: (foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (variadic_parameter))))))))",
+    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (parameter name: (identifier) type: (primitive_type))))) body: (block)) statements: (impl_item type: (identifier) body: (extension_declaration_body declarations: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (self_parameter self: (self))))) body: (block)))) statements: (impl_item type: (identifier) body: (extension_declaration_body declarations: (method_declaration name: (identifier) parameters: (parameters elements: (parameters_elements_receiver receiver: (attributed_parameter_receiver attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (receiver_parameter_declaration name: (self) type: (reference_type type: (identifier)))))) body: (block)))) statements: (type_item name: (identifier) value: (function_type_pointer parameters: (parameters elements: (parameters_elements item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (primitive_type)) item: (attributed_parameter content: (primitive_type)))))) statements: (foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (variadic_parameter))))))))",
     "expectedSourceOut": "\nfn f(#[cfg(all())]\n#[allow(unused)] x: u8) {}\n\nimpl S {\n    fn f(#[cfg(all())] #[allow(unused)] &self) {}\n}\n\nimpl S {\n    fn f(#[cfg(all())] #[allow(unused)] self: &Self) {}\n}\n\ntype F = fn(#[cfg(all())]\n#[allow(unused)] u8, u8);\nunsafe extern \"C\" {\n    fn p(x: u8, #[cfg(all())]\n    #[allow(unused)] ...);\n}\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -185387,7 +185387,7 @@
           }
         ]
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 236,
         "_abi": {
           "$type": 332,
@@ -185411,7 +185411,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (variadic_parameter)))))))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list declarations: (function_signature_item name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter content: (parameter name: (identifier) type: (primitive_type))) item: (attributed_parameter attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)) tokens: (delim_token_tree_paren))))) attributes: (attribute_item attribute: (attribute path: (identifier) input: (attribute_input arguments: (delim_token_tree_paren tokens: (non_special_token (identifier)))))) content: (variadic_parameter)))))))",
     "expectedSourceOut": "unsafe extern \"C\" {\n    fn p(x: u8, #[cfg(all())]\n    #[allow(unused)] ...);\n}",
     "grammar": "rust",
     "kind": "roundtrip",
