@@ -26,13 +26,13 @@ const CEILINGS: &[(&str, u32)] = &[
     ("arena/built_write.rs", 2),
     ("arena/count.rs", 5),
     ("arena/memory.rs", 4),
-    ("engine.rs", 43),
+    ("engine.rs", 31),
     ("heap.rs", 2),
     ("layout.rs", 18),
     ("napi_engine.rs", 12),
     ("nodes.rs", 2),
     ("read.rs", 5),
-    ("trivia_store.rs", 26),
+    ("trivia_store.rs", 18),
     ("trivia_table/place.rs", 42),
 ];
 

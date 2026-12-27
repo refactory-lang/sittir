@@ -92,25 +92,6 @@ pub struct NodeLayout<T> {
     pub with_sides: Option<crate::types::Span>,
 }
 
-impl<T: HeapBytes> HeapBytes for NodeLayout<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { trivia, edges, at, span, flanks, trailing: _, text, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows, base, written, with_sides } = self;
-        trivia.heap_bytes()
-            + edges.heap_bytes()
-            + at.heap_bytes()
-            + span.heap_bytes()
-            + flanks.heap_bytes()
-            + text.heap_bytes()
-            + units.heap_bytes()
-            + slots.heap_bytes()
-            + captures.heap_bytes()
-            + unit_rows.heap_bytes()
-            + base.heap_bytes()
-            + written.heap_bytes()
-            + with_sides.heap_bytes()
-    }
-}
-
 /// The row of one unit child a read took inline, by the slot that holds it
 /// (its wire key) and its item in that slot.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -118,13 +99,6 @@ pub struct UnitRow {
     pub slot: &'static str,
     pub item: crate::types::ItemIndex,
     pub row: crate::types::NodeIndex,
-}
-
-impl HeapBytes for UnitRow {
-    fn heap_bytes(&self) -> usize {
-        let Self { slot, item: _, row: _ } = self;
-        slot.heap_bytes()
-    }
 }
 
 /// A list slot's layout: the class its separator gaps take before and after
@@ -318,23 +292,6 @@ impl ReplacedPart {
     pub const CODES: [Self; 5] = [Self::All, Self::Leading, Self::Node, Self::Trailing, Self::OtherKind];
 }
 
-impl HeapBytes for ReplacedRows {
-    fn heap_bytes(&self) -> usize {
-        let Self { whole: _, leading: _, trailing: _, slots } = self;
-        slots.heap_bytes()
-    }
-}
-
-impl HeapBytes for ReplacedRow {
-    fn heap_bytes(&self) -> usize {
-        let Self { slot, item: _, part: _, span: _ } = self;
-        match slot {
-            std::borrow::Cow::Borrowed(_) => 0,
-            std::borrow::Cow::Owned(slot) => slot.heap_bytes(),
-        }
-    }
-}
-
 /// A changed node's base slice, as its layout keeps it: `at` names the bytes,
 /// the node's own name in arena storage, where its record holds them, and the
 /// coordinate of the node it was changed from in object storage, and `span`
@@ -346,17 +303,6 @@ pub struct NodeBase {
     pub rows: ReplacedRows,
     /// A root's flanks (`NodeLayout::flanks`).
     pub flanks: crate::layout_kinds::Flanks,
-}
-
-impl HeapBytes for NodeBase {
-    fn heap_bytes(&self) -> usize {
-        let Self { at, span: _, rows, flanks } = self;
-        let at = match at {
-            crate::slot::NodeIdOrOwnedCoordinate::NodeId(_) => 0,
-            crate::slot::NodeIdOrOwnedCoordinate::Coordinate(at) => at.heap_bytes(),
-        };
-        at + rows.heap_bytes() + flanks.heap_bytes()
-    }
 }
 
 impl NodeBase {
@@ -387,13 +333,6 @@ pub struct UnitSides<T> {
     pub slot: String,
     pub item: crate::types::ItemIndex,
     pub trivia: NodeTrivia<T>,
-}
-
-impl<T: HeapBytes> HeapBytes for UnitSides<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { slot, item: _, trivia } = self;
-        slot.heap_bytes() + trivia.heap_bytes()
-    }
 }
 
 /// The sides `units` holds for the unit at item `item` of the slot `slot`.
@@ -994,12 +933,6 @@ mod tests {
     /// not any grammar's comment template.
     #[derive(Debug, Clone, PartialEq)]
     struct MockTrivia(String);
-
-    impl crate::heap::HeapBytes for MockTrivia {
-        fn heap_bytes(&self) -> usize {
-            self.0.capacity()
-        }
-    }
 
     crate::refuse_napi_codec!(MockTrivia);
     crate::grammar_nodes!(MockTrivia; MockTrivia);

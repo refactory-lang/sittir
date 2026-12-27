@@ -4,7 +4,7 @@ import { createEngine } from '@sittir/common';
 import { isErrorNode } from '@sittir/common/utils';
 import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
 import { unitSidesOf } from '../../common/src/node-data.ts';
-import { writeUnitSides } from '../../common/src/utils.ts';
+import { writeUnitSides } from '../../common/src/sides.ts';
 import rust from '../src/index.ts';
 
 const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, unknown>;
@@ -114,7 +114,7 @@ describe("a built record's sides are written into its record in the arena, with 
 		const link = copy.left().$link;
 		expect(shape(arena.leafSide(to, word!, item!, 'leading', link)!)).toEqual(['/* l */']);
 		expect(arena.leafSide(to, rightWord!, 0, 'leading', link)).toBeUndefined();
-		arena.writeLeafSide(to, word!, item!, 'leading', [{ $type: rs.kinds.BlockComment, $record: arenaRefOf(rs.build.blockComment(rs.build.blockCommentRegular(' n ')))!.at! }]);
+		arena.writeLeafSide(to, word!, item!, 'leading', [{ $type: rs.kinds.BlockComment, $record: arenaRefOf(rs.build.blockComment(rs.build.blockCommentRegular(' n ')))!.at! }], copy);
 		expect(shape(arena.leafSide(from, word!, item!, 'leading', left.$link)!)).toEqual(['/* l */']);
 		expect(shape(arena.leafSide(to, word!, item!, 'leading', link)!)).toEqual(['/* n */']);
 		assignment[Symbol.dispose]();

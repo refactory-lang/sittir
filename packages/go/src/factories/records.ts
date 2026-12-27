@@ -27,6 +27,8 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
+	triviaLeading,
+	triviaTrailing,
 	handleUpdate,
 	handleToString,
 	leafLiteral,
@@ -37,8 +39,6 @@ import {
 	storeListOptions,
 	leafText,
 	RELEASE_COUNT,
-	leafLeading,
-	leafTrailing,
 	handleRender,
 	handleEngine,
 	handleDispose
@@ -104,7 +104,7 @@ function leafSourceFileText(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -2491,7 +2491,7 @@ function leafIdentifier(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -2583,7 +2583,7 @@ function leafRawStringLiteralContent(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -2623,7 +2623,7 @@ function leafInterpretedStringLiteralContent(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -4172,7 +4172,7 @@ function leafFloatLiteralHex(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -4695,7 +4695,7 @@ function leafIntLiteralDecimal(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 

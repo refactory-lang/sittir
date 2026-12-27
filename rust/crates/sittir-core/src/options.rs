@@ -216,13 +216,6 @@ pub struct EdgeArm {
     pub strength: Option<crate::spacing::SeamStrength>,
 }
 
-impl HeapBytes for EdgeArm {
-    fn heap_bytes(&self) -> usize {
-        let Self { arm: _, strength: _ } = self;
-        0
-    }
-}
-
 impl From<crate::slot::SeamArm> for EdgeArm {
     fn from(seam: crate::slot::SeamArm) -> Self {
         EdgeArm { arm: seam.arm, strength: Some(seam.strength) }
@@ -235,13 +228,6 @@ impl From<crate::slot::SeamArm> for EdgeArm {
 pub struct Edges {
     pub before: Option<EdgeArm>,
     pub after: Option<EdgeArm>,
-}
-
-impl HeapBytes for Edges {
-    fn heap_bytes(&self) -> usize {
-        let Self { before, after } = self;
-        before.heap_bytes() + after.heap_bytes()
-    }
 }
 
 impl Edges {
@@ -773,13 +759,6 @@ pub fn indent_unit(source: &str) -> Option<String> {
 pub struct InferredOptions {
     pub indent: Option<String>,
     pub edges: Vec<(SiteId, KindId)>,
-}
-
-impl HeapBytes for InferredOptions {
-    fn heap_bytes(&self) -> usize {
-        let Self { indent, edges } = self;
-        indent.heap_bytes() + edges.heap_bytes()
-    }
 }
 
 impl InferredOptions {

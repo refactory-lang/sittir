@@ -3,7 +3,6 @@
 //! is render-invisible and picking one would be a guess, or an `ERROR` node,
 //! which renders as its text between the sides a caller gave it.
 
-use crate::heap::HeapBytes;
 use crate::layout::{NodeLayout, TriviaRole};
 use crate::prepare::{LayoutTarget, Prepare, RenderContext};
 use crate::render::{Render, RenderError, RenderResult, RenderSink};
@@ -33,22 +32,6 @@ impl<T> VerbatimNode<T> {
             Self::Text(text) => text,
             Self::Error(error) => &error.text,
         }
-    }
-}
-
-impl<T: HeapBytes> HeapBytes for VerbatimNode<T> {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Text(text) => text.heap_bytes(),
-            Self::Error(error) => error.heap_bytes(),
-        }
-    }
-}
-
-impl<T: HeapBytes> HeapBytes for ErrorNode<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { text, facts, layout } = self;
-        text.heap_bytes() + facts.heap_bytes() + layout.heap_bytes()
     }
 }
 

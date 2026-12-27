@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { writeUnitSides } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
 const IRREGULAR = 'fn f() {\n    a();  // keep\n\n    b();\n}\n\n\nfn g() {}\n';
@@ -191,30 +190,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 	});
 
 	describe("a side written to a parsed node's unit", () => {
-		const assignmentIn = (root: Root) => {
-			const assignment = root.$query().$descendants.ofType(engine.kinds.CompoundAssignmentExpr).at(0);
-			if (assignment === undefined || typeof assignment !== 'object') throw new Error('expected a compound assignment');
-			return assignment;
-		};
 		const block = (text: string) => build.blockComment(build.blockCommentRegular(text));
-
-		it('inserts a leading side where the unit starts, and every other byte stays', () => {
-			const root = engine.parse('fn f() {\n    x  +=  1;\n}\n');
-			writeUnitSides(assignmentIn(root), [{ slot: '_operator', item: 0, leading: [block(' c ')] }]);
-			rendersAs(root, 'fn f() {\n    x  /* c */ +=  1;\n}\n');
-		});
-
-		it('finds the unit by the parse, past its text inside a comment', () => {
-			const root = engine.parse('fn f() {\n    x /* += */ +=  1;\n}\n');
-			writeUnitSides(assignmentIn(root), [{ slot: '_operator', item: 0, trailing: [block(' t ')] }]);
-			rendersAs(root, 'fn f() {\n    x /* += */ += /* t */  1;\n}\n');
-		});
-
-		it('keeps the gap after a trailing side tight where the source wrote none', () => {
-			const root = engine.parse('fn f() {\n    x +=1;\n}\n');
-			writeUnitSides(assignmentIn(root), [{ slot: '_operator', item: 0, trailing: [block(' t ')] }]);
-			rendersAs(root, 'fn f() {\n    x += /* t */1;\n}\n');
-		});
 
 		it.fails("finds a list's unit by counting the list's items", () => {
 			const root = engine.parse('fn f() {\n    x();  ;\n}\n');
@@ -224,12 +200,6 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 				draft.statements[1].$trivia.with({ leading: [block(' c ')] });
 			});
 			rendersAs(root, 'fn f() {\n    x();  /* c */ ;\n}\n');
-		});
-
-		it('breaks a line written before the unit mid-line at the levels down to its holder', () => {
-			const root = engine.parse('fn f() { if c { x += 1; } }\n');
-			writeUnitSides(assignmentIn(root), [{ slot: '_operator', item: 0, leading: [build.lineComment(' c')] }]);
-			rendersAs(root, 'fn f() { if c { x // c\n        += 1; } }\n');
 		});
 
 	});

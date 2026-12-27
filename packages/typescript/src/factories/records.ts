@@ -29,6 +29,8 @@ import {
 	nodeEquals,
 	RECEIVER,
 	SELF,
+	triviaLeading,
+	triviaTrailing,
 	handleUpdate,
 	handleToString,
 	leafLiteral,
@@ -40,8 +42,6 @@ import {
 	storeListOptions,
 	leafText,
 	RELEASE_COUNT,
-	leafLeading,
-	leafTrailing,
 	handleRender,
 	handleEngine,
 	handleDispose
@@ -2065,7 +2065,7 @@ function leafUnescapedDoubleStringFragment(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -2105,7 +2105,7 @@ function leafUnescapedSingleStringFragment(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -2224,7 +2224,7 @@ function leafRegexPattern(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -2261,7 +2261,7 @@ function leafRegexFlags(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -2299,7 +2299,7 @@ function leafIdentifier(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -5587,7 +5587,7 @@ function leafNumberDecimal(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -7816,7 +7816,7 @@ function leafJsxText(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -7853,7 +7853,7 @@ function leafTemplateChars(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -8103,7 +8103,7 @@ function leafTernaryQmark(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -8140,7 +8140,7 @@ function leafErrorRecovery(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 

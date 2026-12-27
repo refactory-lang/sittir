@@ -269,12 +269,10 @@ fn each_node_under_a_root_written_through_its_template_renders_alike_in_both_sto
     children_alike("scm", &Renders { grammar: sittir_scm::ScmGrammar, options: sittir_scm::render::options::defaults, native: sittir_scm::render::render_node_parts });
 }
 
-/// A break inside a range a side of a parsed node replaces indents by the
-/// levels the templates from the first node of its line down to that node
-/// open, which a render counts by writing each node holding it through its
-/// template (`SpacingWriter::levels_toward`). Only a node with a record has
-/// a template in arena storage, so a node holding a named node with no
-/// record would end that count early there alone. Every node the grammar
+/// A render that reads templates (`SourceTable::reads_templates`) writes a node
+/// through its template only where it has a record, so a node holding a named
+/// node with no record would write that one as its source in arena storage
+/// alone. Every node the grammar
 /// reads through a template (`ReadNode::router`) that holds a named node
 /// has a record; a kind it reads as its source, an `ERROR` and an extra,
 /// with what lies in them, both storages write as their source.

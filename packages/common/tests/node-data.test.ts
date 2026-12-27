@@ -203,9 +203,8 @@ describe('the tree token a parsed object holds', () => {
 /** A live tree whose table answers each side as `<index>:<side>`. */
 function tableTree(id: number) {
 	const token = mintTreeToken(id);
-	const written: string[] = [];
-	registerTree(token, { id, triviaSide: (index, side) => [{ side: `${index}:${side}` }], writeTriviaSide: (index, side) => written.push(`${index}:${side}`) });
-	return { token, written };
+	registerTree(token, { id, triviaSide: (index, side) => [{ side: `${index}:${side}` }] });
+	return { token };
 }
 
 describe('sideOf', () => {

@@ -95,11 +95,8 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
                 .map(|kid| (kid.start, kid.end))
                 .collect();
             let stored = records
-                .place(run)
-                .and_then(|place| match place {
-                    Place::Node(_) => engine.written().side(place, side, &*built).expect("a placed side"),
-                    Place::RootLeaf => None,
-                })
+                .name_at(run)
+                .and_then(|name| engine.written().side(Place::Node(name), side, &*built).expect("a placed side"))
                 .unwrap_or_default();
             let placed: Vec<Option<Bytes>> = stored
                 .iter()
@@ -129,7 +126,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
             let looked_up = shape_of(seated.iter().map(|entry| match entry {
                 SideEntry::Source { .. } => Some('R'),
                 SideEntry::Layout(TriviaEntry::Value(SlotValue::Node(member))) => Some(member_letter(member)),
-                SideEntry::Layout(_) | SideEntry::Written(_) => None,
+                SideEntry::Layout(_) => None,
             }));
             if !fixed_token_or_presence && !inside_a_unit && in_place.len() == placed.len() && placed.iter().all(Option::is_some) && written != looked_up {
                 let kid = theirs.kid(row);
@@ -138,7 +135,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
             if side == TriviaSide::Trailing {
                 let looked_up = seated.last().map_or(LayoutKinds::NONE, |entry| match entry {
                     SideEntry::Layout(entry) => blank_line_of(entry),
-                    SideEntry::Source { .. } | SideEntry::Written(_) => LayoutKinds::NONE,
+                    SideEntry::Source { .. } => LayoutKinds::NONE,
                 });
                 let set_apart = records.set_apart(run).unwrap_or(LayoutKinds::NONE);
                 if set_apart != looked_up {
@@ -224,11 +221,8 @@ fn placed_entries<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(grammar:
     while let Some(at) = pending.pop() {
         for side in [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner] {
             placed += records
-                .place(at)
-                .and_then(|place| match place {
-                    Place::Node(_) => engine.written().side(place, side, &*built).expect("a placed side"),
-                    Place::RootLeaf => None,
-                })
+                .name_at(at)
+                .and_then(|name| engine.written().side(Place::Node(name), side, &*built).expect("a placed side"))
                 .map_or(0, |entries| entries.iter().filter(|entry| matches!(entry, TriviaEntry::Record(_))).count());
         }
         pending.extend(nodes.kids(at).iter().map(|kid| kid.index));
@@ -332,8 +326,8 @@ fn a_placed_error_is_the_entry_a_built_side_holds_for_it() {
     let mut runs = RunNodes::holding(&*built, text, root, &table, <sittir_python::PythonGrammar as EngineGrammar>::read_shape()).expect("its root");
     let error = runs.kids(NodeIndex::ROOT).iter().find(|kid| kid.grammar == sittir_core::types::KindId::ERROR).copied().expect("the source's ERROR");
     let Some(sittir_core::arena::NodeSite::Record(at)) = runs.site(error.index) else { panic!("the ERROR has a record of its own") };
-    let Some(place @ Place::Node(_)) = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records").place(NodeIndex::ROOT) else { panic!("the root's place") };
-    let stored = engine.written().side(place, TriviaSide::Inner, &*built).expect("a placed side").expect("the root's inner side");
+    let name = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records").name_at(NodeIndex::ROOT).expect("the root's name");
+    let stored = engine.written().side(Place::Node(name), TriviaSide::Inner, &*built).expect("a placed side").expect("the root's inner side");
     assert_eq!(stored.len(), 1, "the root's inner holds the ERROR alone");
     let TriviaEntry::Record(entry) = &stored[0] else { panic!("the ERROR is named by its record, as a built side names it: {:?}", stored[0]) };
     assert_eq!((entry.record.kind, entry.record.at), (sittir_core::types::KindId::ERROR, at), "the entry names the ERROR's own record");

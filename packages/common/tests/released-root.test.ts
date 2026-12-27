@@ -45,7 +45,7 @@ const ends: Readonly<Record<string, (engine: Engine<RustAPI>) => Taken>> = {
 const edits: Readonly<Record<string, (taken: Taken, engine: any) => unknown>> = {
 	'an edit of the root': ({ root }) => root.$update((draft: any) => void draft.statements.pop()),
 	'an edit of a child': ({ child }) => child.$update((draft: any) => void (draft.name = 'z')),
-	'a comment set on a child': ({ child }) => child.$trivia.leading('// z'),
+	'a comment set on a child': ({ child }) => child.$update((draft: any) => void draft.$trivia.with({ leading: ['// z'] })),
 	'a child put into a builder': ({ child }, { build }) => build.block({ statements: [child] }),
 	'a leaf put into a builder': ({ leaf }, { build }) => build.functionItem({ name: leaf, parameters: [], body: build.block() })
 };

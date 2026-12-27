@@ -12,9 +12,7 @@ export interface RouteStep {
 
 export const LINK: unique symbol = Symbol('sittir.link');
 
-export const NO_READ_ROUTES = ['a built owner', "a side's record its holder's read did not leave"] as const;
-export type NoReadRoute = (typeof NO_READ_ROUTES)[number];
-export const OTHER_READ: NoReadRoute = NO_READ_ROUTES[1];
+export const BUILT_OWNER = 'a built owner';
 
 export interface TreeOwner<S> {
 	start: S;
@@ -28,7 +26,7 @@ export interface Link {
 	readonly item: number;
 	readonly at: number;
 	readonly allocation: number;
-	readonly read: ReadIdentity | NoReadRoute;
+	readonly read: ReadIdentity | typeof BUILT_OWNER;
 	readonly root: RouteRoot;
 }
 

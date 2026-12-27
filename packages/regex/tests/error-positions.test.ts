@@ -56,11 +56,15 @@ describe.each(['object', 'arena'] as const)('an ERROR read in %s storage', (node
 
 	it('written as a side entry, it renders with no gap the grammar does not admit', async () => {
 		const re = await createEngine(regex, { nodeStorage });
-		type Sides = { leading(...items: unknown[]): { $render(): unknown }; trailing(...items: unknown[]): { $render(): unknown } };
-		const root = () => (re.parse(')') as unknown as { $trivia: Sides }).$trivia;
+		type Root = { $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void; $render(): unknown };
+		const written = (sides: object): string => {
+			const root = re.parse(')') as unknown as Root;
+			root.$update((draft) => draft.$trivia.with(sides));
+			return String(root.$render());
+		};
 		const entry = () => sideEntryOf(re.parse('a)b'));
-		expect(String(root().trailing(entry()).$render())).toBe(')a)');
-		expect(String(root().leading(entry()).$render())).toBe('a))');
-		expect(String(root().trailing(entry(), entry()).$render())).toBe(')a)a)');
+		expect(written({ trailing: [entry()] })).toBe(')a)');
+		expect(written({ leading: [entry()] })).toBe('a))');
+		expect(written({ trailing: [entry(), entry()] })).toBe(')a)a)');
 	});
 });

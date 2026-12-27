@@ -217,9 +217,8 @@ impl<'a> ParsedWriter<'a> {
     /// its handle's, the source's entry takes the holds of the tree's
     /// `TextRef`s and spans (`holds_text`), and each side record that names
     /// the source side record holds a count of it in place of the writer's,
-    /// so the source, its spans, its positions and its replaced ranges live
-    /// as long as one of the tree's records does. A tree whose end is refused
-    /// before any count leaves the writer is given back as `abandon` gives
+    /// so the source, its spans and its positions live as long as one of the
+    /// tree's records does. A tree whose end is refused before any count leaves the writer is given back as `abandon` gives
     /// one back, and a writer that opened no source gives back the count
     /// `ArenaChunks::intern` took of `source`, as `abandon` does.
     ///

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { writeUnitSides } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
 describe.each(['object', 'arena'] as const)('a keyword at the edge of a list item (%s storage)', async (nodeStorage) => {
@@ -41,9 +40,9 @@ describe.each(['object', 'arena'] as const)('a keyword at the edge of a list ite
 		['leading', 'type A = Vec</* old */ u8>;\n', '/* new */ u8']
 	] as const)('renders a %s comment written to it once, over %j', (side, source, expected) => {
 		const root = rs.parse(source);
-		const item = first(root.$query().$descendants.ofType(rs.kinds.TypeArgument).at(0));
-		writeUnitSides(item, [{ slot: '_content', item: 0, [side]: [rs.build.blockComment(' new ')] }]);
-		expect(item.$render()).toBe(expected);
+		const types = () => first(root.$query().$descendants.ofType(rs.kinds.TypeArguments).at(0));
+		types().$update((draft) => void (draft as any).elements[0].content.$trivia.with({ [side]: [rs.build.blockComment(' new ')] }));
+		expect(String(root.$render())).toContain(expected);
 		expect(String(root.$render()).match(/new/g)).toHaveLength(1);
 		expect(String(root.$render())).not.toContain('old');
 	});

@@ -56,8 +56,8 @@ import {
 	listOption,
 	readInterior,
 	storedSlotRead,
-	objectLeading,
-	objectTrailing,
+	triviaLeading,
+	triviaTrailing,
 	triviaWith,
 	handleUpdate,
 	handleWithEdits,
@@ -71,7 +71,7 @@ import {
 	handleToString,
 	handleSave,
 	leafLiteral,
-	objectInner,
+	triviaInner,
 	restItems,
 	blankArmRead
 } from '@sittir/common/utils';
@@ -213,9 +213,9 @@ function objectProgram$view(data: NodeData, handle: EngineHandle | undefined, ro
 	};
 	node.$with = { shebang: $with$shebang, statements: $with$statements, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -263,7 +263,7 @@ function objectHashBangLine$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -321,7 +321,7 @@ function objectNamespaceExport$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { moduleExportName: $with$moduleExportName, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -469,9 +469,9 @@ function objectExportClause$view(
 	};
 	node.$with = { exportSpecifiers: $with$exportSpecifiers, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -538,7 +538,7 @@ function objectExportSpecifier$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { typeOnly: $with$typeOnly, name: $with$name, alias: $with$alias, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -628,7 +628,7 @@ function objectImportStatement$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -675,7 +675,7 @@ function objectImportClause$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -724,7 +724,7 @@ function objectNamespaceImport$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -863,9 +863,9 @@ function objectNamedImports$view(
 	};
 	node.$with = { importSpecifiers: $with$importSpecifiers, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -930,7 +930,7 @@ function objectImportAttribute$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { operator: $with$operator, elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -988,7 +988,7 @@ function objectExpressionStatement$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1063,7 +1063,7 @@ function objectVariableDeclaration$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1127,7 +1127,7 @@ function objectLexicalDeclaration$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { kind: $with$kind, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1191,7 +1191,7 @@ function objectUsingDeclaration$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { async: $with$async, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1264,9 +1264,9 @@ function objectStatementBlock$view(data: NodeData, handle: EngineHandle | undefi
 	};
 	node.$with = { statements: $with$statements, terminator: $with$terminator, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -1344,7 +1344,7 @@ function objectElseClause$view(data: NodeData, handle: EngineHandle | undefined,
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1428,7 +1428,7 @@ function objectIfStatement$view(data: NodeData, handle: EngineHandle | undefined
 		alternative: $with$alternative,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1496,7 +1496,7 @@ function objectSwitchStatement$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { value: $with$value, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1572,7 +1572,7 @@ function objectForStatement$view(data: NodeData, handle: EngineHandle | undefine
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1653,7 +1653,7 @@ function objectForInStatement$view(data: NodeData, handle: EngineHandle | undefi
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1713,7 +1713,7 @@ function objectWhileStatement$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { condition: $with$condition, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1779,7 +1779,7 @@ function objectDoStatement$view(data: NodeData, handle: EngineHandle | undefined
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { body: $with$body, condition: $with$condition, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1848,7 +1848,7 @@ function objectTryStatement$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { body: $with$body, handlers: $with$handlers, finalizer: $with$finalizer, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1906,7 +1906,7 @@ function objectWithStatement$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { object: $with$object, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -1960,7 +1960,7 @@ function objectBreakStatement$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { label: $with$label, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2018,7 +2018,7 @@ function objectContinueStatement$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { label: $with$label, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2064,7 +2064,7 @@ function objectDebuggerStatement$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2122,7 +2122,7 @@ function objectReturnStatement$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2176,7 +2176,7 @@ function objectThrowStatement$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2236,7 +2236,7 @@ function objectLabeledStatement$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { label: $with$label, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2288,9 +2288,9 @@ function objectSwitchBody$view(data: NodeData, handle: EngineHandle | undefined,
 	};
 	node.$with = { cases: $with$cases, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -2347,7 +2347,7 @@ function objectSwitchCase$view(data: NodeData, handle: EngineHandle | undefined,
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { labels: $with$labels, statements: $with$statements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2401,7 +2401,7 @@ function objectSwitchDefault$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { statements: $with$statements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2477,7 +2477,7 @@ function objectCatchClause$view(data: NodeData, handle: EngineHandle | undefined
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2569,7 +2569,7 @@ function objectFinallyClause$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2620,7 +2620,7 @@ function objectParenthesizedExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2669,7 +2669,7 @@ function objectYieldExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -2805,9 +2805,9 @@ function objectObject$view(
 	};
 	node.$with = { properties: $with$properties, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -2953,9 +2953,9 @@ function objectObjectPattern$view(
 	};
 	node.$with = { properties: $with$properties, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -3017,7 +3017,7 @@ function objectAssignmentPattern$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, default: $with$default, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -3081,7 +3081,7 @@ function objectObjectAssignmentPattern$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, default: $with$default, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -3133,9 +3133,9 @@ function objectArray$view(data: NodeData, handle: EngineHandle | undefined, rout
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -3190,9 +3190,9 @@ function objectArrayPattern$view(data: NodeData, handle: EngineHandle | undefine
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -3315,7 +3315,7 @@ function objectClass$view(data: NodeData, handle: EngineHandle | undefined, rout
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -3457,7 +3457,7 @@ function objectClassDeclaration$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -3504,7 +3504,7 @@ function objectClassHeritage$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -3628,7 +3628,7 @@ function objectFunctionExpression$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -3764,7 +3764,7 @@ function objectFunctionDeclaration$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -3888,7 +3888,7 @@ function objectGeneratorFunction$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4031,7 +4031,7 @@ function objectGeneratorFunctionDeclaration$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4090,7 +4090,7 @@ function objectArrowFunction$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { async: $with$async, content: $with$content, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4167,7 +4167,7 @@ function objectNewExpression$view(data: NodeData, handle: EngineHandle | undefin
 		arguments: $with$arguments,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4216,7 +4216,7 @@ function objectAwaitExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4287,7 +4287,7 @@ function objectMemberExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { object: $with$object, property: $with$property, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4350,7 +4350,7 @@ function objectSubscriptExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { object: $with$object, optionalChain: $with$optionalChain, index: $with$index, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4413,7 +4413,7 @@ function objectLhsExpression$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4471,7 +4471,7 @@ function objectAssignmentExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4540,7 +4540,7 @@ function objectAugmentedAssignmentExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { left: $with$left, operator: $with$operator, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4585,7 +4585,7 @@ function objectSpreadElement$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4658,7 +4658,7 @@ function objectTernaryExpression$view(
 		alternative: $with$alternative,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4713,7 +4713,7 @@ function objectUnaryExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { operator: $with$operator, argument: $with$argument, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4767,7 +4767,7 @@ function objectSequenceExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expressions: $with$expressions, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4836,7 +4836,7 @@ function objectEscapeSequence$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4886,7 +4886,7 @@ function objectTemplateString$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4937,7 +4937,7 @@ function objectTemplateSubstitution$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -4988,7 +4988,7 @@ function objectRegex$view(data: NodeData, handle: EngineHandle | undefined, rout
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { pattern: $with$pattern, flags: $with$flags, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5059,7 +5059,7 @@ function objectPrivatePropertyIdentifier$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5123,9 +5123,9 @@ function objectArguments$view(data: NodeData, handle: EngineHandle | undefined, 
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -5175,7 +5175,7 @@ function objectDecorator$view(data: NodeData, handle: EngineHandle | undefined, 
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5274,7 +5274,7 @@ function objectDecoratorCallExpression$view(
 		arguments: $with$arguments,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5326,9 +5326,9 @@ function objectClassBody$view(data: NodeData, handle: EngineHandle | undefined, 
 	};
 	node.$with = { members: $with$members, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -5384,9 +5384,9 @@ function objectFormalParameters$view(
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -5475,7 +5475,7 @@ function objectClassStaticBlock$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { terminator: $with$terminator, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5544,7 +5544,7 @@ function objectRestPattern$view(data: NodeData, handle: EngineHandle | undefined
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { lhsExpression: $with$lhsExpression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5598,7 +5598,7 @@ function objectPair$view(data: NodeData, handle: EngineHandle | undefined, route
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { key: $with$key, value: $with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5650,7 +5650,7 @@ function objectPairPattern$view(data: NodeData, handle: EngineHandle | undefined
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { key: $with$key, value: $with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5699,7 +5699,7 @@ function objectComputedPropertyName$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5750,7 +5750,7 @@ function objectNonNullExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5871,7 +5871,7 @@ function objectFunctionSignature$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5925,7 +5925,7 @@ function objectTypeAssertion$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -5979,7 +5979,7 @@ function objectAsExpression$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6041,7 +6041,7 @@ function objectSatisfiesExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6118,7 +6118,7 @@ function objectInstantiationExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { function: $with$function, typeArguments: $with$typeArguments, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6168,7 +6168,7 @@ function objectExtendsClause$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { types: $with$types, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6243,7 +6243,7 @@ function objectExtendsClauseSingle$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { value: $with$value, typeArguments: $with$typeArguments, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6297,7 +6297,7 @@ function objectImplementsClause$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { types: $with$types, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6348,7 +6348,7 @@ function objectAmbientDeclaration$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6481,7 +6481,7 @@ function objectAbstractClassDeclaration$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6532,7 +6532,7 @@ function objectModule$view(data: NodeData, handle: EngineHandle | undefined, rou
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6586,7 +6586,7 @@ function objectInternalModule$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6697,7 +6697,7 @@ function objectInterfaceDeclaration$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6753,7 +6753,7 @@ function objectExtendsTypeClause$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { types: $with$types, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6822,7 +6822,7 @@ function objectEnumDeclaration$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { const: $with$const, name: $with$name, body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -6954,9 +6954,9 @@ function objectEnumBody$view(
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -7014,7 +7014,7 @@ function objectEnumAssignment$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, value: $with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7115,7 +7115,7 @@ function objectTypeAliasDeclaration$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7228,7 +7228,7 @@ function objectRequiredParameter$view(
 		value: $with$value,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7339,7 +7339,7 @@ function objectOptionalParameter$view(
 		value: $with$value,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7384,7 +7384,7 @@ function objectTypeAnnotation$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7429,7 +7429,7 @@ function objectAsserts$view(data: NodeData, handle: EngineHandle | undefined, ro
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7507,7 +7507,7 @@ function objectAssertsAnnotation$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { asserts: $with$asserts, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7567,7 +7567,7 @@ function objectTupleParameter$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7631,7 +7631,7 @@ function objectOptionalTupleParameter$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7676,7 +7676,7 @@ function objectOptionalType$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7721,7 +7721,7 @@ function objectRestType$view(data: NodeData, handle: EngineHandle | undefined, r
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7824,7 +7824,7 @@ function objectConstructorType$view(
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7869,7 +7869,7 @@ function objectTemplateType$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7923,7 +7923,7 @@ function objectTemplateLiteralType$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -7975,7 +7975,7 @@ function objectInferType$view(data: NodeData, handle: EngineHandle | undefined, 
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, bounds: $with$bounds, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8060,7 +8060,7 @@ function objectConditionalType$view(
 		alternative: $with$alternative,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8120,7 +8120,7 @@ function objectGenericType$view(data: NodeData, handle: EngineHandle | undefined
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, typeArguments: $with$typeArguments, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8174,7 +8174,7 @@ function objectTypePredicate$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { parameter: $with$parameter, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8264,7 +8264,7 @@ function objectTypePredicateAnnotation$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { typePredicate: $with$typePredicate, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8333,7 +8333,7 @@ function objectTypeQueryMemberExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { object: $with$object, operator: $with$operator, property: $with$property, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8402,7 +8402,7 @@ function objectTypeQuerySubscriptExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { object: $with$object, optionalChain: $with$optionalChain, index: $with$index, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8483,7 +8483,7 @@ function objectTypeQueryInstantiationExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { function: $with$function, typeArguments: $with$typeArguments, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8544,7 +8544,7 @@ function objectTypeQuery$view(data: NodeData, handle: EngineHandle | undefined, 
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8591,7 +8591,7 @@ function objectIndexTypeQuery$view(data: NodeData, handle: EngineHandle | undefi
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8645,7 +8645,7 @@ function objectLookupType$view(data: NodeData, handle: EngineHandle | undefined,
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { objectType: $with$objectType, indexType: $with$indexType, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8708,7 +8708,7 @@ function objectLiteralType$view(data: NodeData, handle: EngineHandle | undefined
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8757,7 +8757,7 @@ function objectParenthesizedType$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -8887,7 +8887,7 @@ function objectTypeArguments$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { types: $with$types, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	holdOwnedItems(node, '_types', '_item', list, viewNode, given);
 	return node;
@@ -8958,7 +8958,7 @@ function objectObjectType$view(data: NodeData, handle: EngineHandle | undefined,
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { members: $with$members, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9050,7 +9050,7 @@ function objectCallSignature$view(data: NodeData, handle: EngineHandle | undefin
 		returnType: $with$returnType,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9147,7 +9147,7 @@ function objectPropertySignature$view(
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9287,7 +9287,7 @@ function objectTypeParameters$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	holdOwnedItems(node, '_elements', '_item', list, viewNode, given, objectTypeParameters$wrapper);
 	return node;
@@ -9369,7 +9369,7 @@ function objectTypeParameter$view(data: NodeData, handle: EngineHandle | undefin
 		default: $with$default,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9414,7 +9414,7 @@ function objectDefaultType$view(data: NodeData, handle: EngineHandle | undefined
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9465,7 +9465,7 @@ function objectConstraint$view(data: NodeData, handle: EngineHandle | undefined,
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { operator: $with$operator, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9574,7 +9574,7 @@ function objectConstructSignature$view(
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9655,7 +9655,7 @@ function objectIndexSignature$view(data: NodeData, handle: EngineHandle | undefi
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9700,7 +9700,7 @@ function objectArrayType$view(data: NodeData, handle: EngineHandle | undefined, 
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { element: $with$element, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9849,9 +9849,9 @@ function objectTupleType$view(
 	};
 	node.$with = { tupleTypeMembers: $with$tupleTypeMembers, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -9900,7 +9900,7 @@ function objectReadonlyType$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -9993,7 +9993,7 @@ function objectFunctionType$view(data: NodeData, handle: EngineHandle | undefine
 		returnType: $with$returnType,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -10122,7 +10122,7 @@ function objectExportSpecifiers$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectExportSpecifiers$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given, contents, objectExportSpecifiers$wrapper);
@@ -10240,7 +10240,7 @@ function objectImportSpecifiers$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectImportSpecifiers$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -10360,7 +10360,7 @@ function objectFormalParametersElements$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectFormalParametersElements$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -10413,7 +10413,7 @@ function objectEnumBodyElementName$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -10529,7 +10529,7 @@ function objectEnumBodyElements$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectEnumBodyElements$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -10647,7 +10647,7 @@ function objectTypes$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectTypes$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -10775,7 +10775,7 @@ function objectTypeParametersElements$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectTypeParametersElements$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given, contents, objectTypeParametersElements$wrapper);
@@ -10907,7 +10907,7 @@ function objectTupleTypeMembers$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectTupleTypeMembers$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -10958,7 +10958,7 @@ function objectImportClauseGroup$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11022,7 +11022,7 @@ function objectCatchClauseGroup$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { parameter: $with$parameter, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11074,7 +11074,7 @@ function objectGetAccessorSignature$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11200,7 +11200,7 @@ function objectImportAttributeElements$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectImportAttributeElements$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -11330,9 +11330,9 @@ function objectImportTypeAttributes$view(
 	};
 	node.$with = { elements: $with$elements, trailingComma: $with$trailingComma, [RECEIVER]: node };
 	node.$trivia = {
-		leading: objectLeading,
-		trailing: objectTrailing,
-		inner: objectInner,
+		leading: triviaLeading,
+		trailing: triviaTrailing,
+		inner: triviaInner,
 		with: triviaWith,
 		[RECEIVER]: node
 	};
@@ -11421,7 +11421,7 @@ function objectImportType$view(data: NodeData, handle: EngineHandle | undefined,
 		typeArguments: $with$typeArguments,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11485,7 +11485,7 @@ function objectMappedTypeTypeParameter$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, bounds: $with$bounds, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11532,7 +11532,7 @@ function objectMappedTypeReadonlyToken$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { sign: $with$sign, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11579,7 +11579,7 @@ function objectMappedTypeQuestionToken$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { sign: $with$sign, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11696,7 +11696,7 @@ function objectMappedType$view(data: NodeData, handle: EngineHandle | undefined,
 		members: $with$members,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11741,7 +11741,7 @@ function objectForBinding$view(data: NodeData, handle: EngineHandle | undefined,
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -11934,7 +11934,7 @@ function objectObjectTypeContent$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, separator: $with$separator, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectObjectTypeContent$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -12075,7 +12075,7 @@ function objectLiteralTypeNegativeNumber$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { value: $with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12130,7 +12130,7 @@ function objectNumberHex$view(data: NodeData, handle: EngineHandle | undefined, 
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12256,7 +12256,7 @@ function objectNumberFloatPoint$view(
 		exponent: $with$exponent,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12366,7 +12366,7 @@ function objectNumberFloatLeadingPoint$view(
 		exponent: $with$exponent,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12475,7 +12475,7 @@ function objectNumberFloatScientific$view(
 		exponent: $with$exponent,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12530,7 +12530,7 @@ function objectNumberLegacyOctal$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12596,7 +12596,7 @@ function objectNumberBinary$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12651,7 +12651,7 @@ function objectNumberOctal$view(data: NodeData, handle: EngineHandle | undefined
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { radixPrefix: $with$radixPrefix, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12706,7 +12706,7 @@ function objectNumberBigintHex$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12761,7 +12761,7 @@ function objectNumberBigintBinary$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12816,7 +12816,7 @@ function objectNumberBigintOctal$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12871,7 +12871,7 @@ function objectNumberBigintDecimal$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12929,7 +12929,7 @@ function objectBinaryExpressionIn$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { left: $with$left, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -12998,7 +12998,7 @@ function objectBinaryExpressionDefault$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { left: $with$left, operator: $with$operator, right: $with$right, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13094,7 +13094,7 @@ function objectClassBodyMemberMethod$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13159,7 +13159,7 @@ function objectClassBodyMemberMethodSig$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { methodSignature: $with$methodSignature, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13216,7 +13216,7 @@ function objectClassBodyMemberDeclaration$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { member: $with$member, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13316,7 +13316,7 @@ function objectAmbientDeclarationGlobal$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { body: $with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13387,7 +13387,7 @@ function objectImportStatementClause$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { importClause: $with$importClause, source: $with$source, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13436,7 +13436,7 @@ function objectYieldExpressionDelegate$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { expression: $with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13493,7 +13493,7 @@ function objectImportSpecifierName$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { typeOnly: $with$typeOnly, name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13560,7 +13560,7 @@ function objectImportSpecifierRenamed$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { typeOnly: $with$typeOnly, export: $with$export, name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13618,7 +13618,7 @@ function objectExportStatementAssignment$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { value: $with$value, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13676,7 +13676,7 @@ function objectExportStatementNamespaceExport$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13773,7 +13773,7 @@ function objectCallExpressionCall$view(
 		arguments: $with$arguments,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13843,7 +13843,7 @@ function objectCallExpressionTemplateCall$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { callee: $with$callee, arguments: $with$arguments, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13940,7 +13940,7 @@ function objectCallExpressionMember$view(
 		arguments: $with$arguments,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -13990,7 +13990,7 @@ function objectStringDouble$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14040,7 +14040,7 @@ function objectStringSingle$view(data: NodeData, handle: EngineHandle | undefine
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14097,7 +14097,7 @@ function objectUpdateExpressionPostfix$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { argument: $with$argument, operator: $with$operator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14152,7 +14152,7 @@ function objectUpdateExpressionPrefix$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { operator: $with$operator, argument: $with$argument, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14201,7 +14201,7 @@ function objectArrowFunctionParameter$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { parameter: $with$parameter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14294,7 +14294,7 @@ function objectClassHeritageExtendsClause$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { extendsClause: $with$extendsClause, implementsClause: $with$implementsClause, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14371,7 +14371,7 @@ function objectImportClauseDefaultImport$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { identifier: $with$identifier, importClauseGroup: $with$importClauseGroup, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14435,7 +14435,7 @@ function objectExportStatementDefaultFrom$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { typeOnly: $with$typeOnly, content: $with$content, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14511,7 +14511,7 @@ function objectExportStatementDefaultDeclaration$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { attributes: $with$attributes, content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14560,7 +14560,7 @@ function objectExportStatementDefaultFromAll$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { source: $with$source, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14630,7 +14630,7 @@ function objectExportStatementDefaultFromNamespace$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { namespaceExport: $with$namespaceExport, source: $with$source, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14712,7 +14712,7 @@ function objectExportStatementDefaultFromNamed$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { exportClause: $with$exportClause, source: $with$source, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14798,7 +14798,7 @@ function objectExportStatementDefaultDeclarationDefault$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14856,7 +14856,7 @@ function objectExportStatementDefaultDeclarationDefaultValue$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { value: $with$value, automaticSemicolon: $with$automaticSemicolon, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -14932,7 +14932,7 @@ function objectVariableDeclaratorPlain$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, type: $with$type, value: $with$value, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15002,7 +15002,7 @@ function objectVariableDeclaratorDefinite$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15101,7 +15101,7 @@ function objectForDeclarationFunctionScoped$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15180,7 +15180,7 @@ function objectForDeclarationBlockScoped$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { kind: $with$kind, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15250,7 +15250,7 @@ function objectForDeclarationDisposable$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { async: $with$async, declarators: $with$declarators, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15316,7 +15316,7 @@ function objectForInitializerBlockScoped$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { kind: $with$kind, declarators: $with$declarators, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15377,7 +15377,7 @@ function objectForInitializerFunctionScoped$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { declarators: $with$declarators, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15434,7 +15434,7 @@ function objectForInitializerDisposable$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { async: $with$async, declarators: $with$declarators, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15531,7 +15531,7 @@ function objectSetterParameters$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { parameter: $with$parameter, trailingComma: $with$trailingComma, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15634,7 +15634,7 @@ function objectSetterParameter$view(
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15806,7 +15806,7 @@ function objectMethodDefinitionPlain$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15896,7 +15896,7 @@ function objectMethodDefinitionGetter$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -15993,7 +15993,7 @@ function objectMethodDefinitionSetter$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16145,7 +16145,7 @@ function objectMethodSignaturePlain$view(
 		returnType: $with$returnType,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16225,7 +16225,7 @@ function objectMethodSignatureGetter$view(
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16314,7 +16314,7 @@ function objectMethodSignatureSetter$view(
 		parameter: $with$parameter,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16381,7 +16381,7 @@ function objectImportAliasEntityName$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { name: $with$name, path: $with$path, terminator: $with$terminator, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16463,7 +16463,7 @@ function objectImportAliasExternalModuleReference$view(
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16615,7 +16615,7 @@ function objectAbstractMethodSignaturePlain$view(
 		returnType: $with$returnType,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16691,7 +16691,7 @@ function objectAbstractMethodSignatureGetter$view(
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16776,7 +16776,7 @@ function objectAbstractMethodSignatureSetter$view(
 		parameter: $with$parameter,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -16924,7 +16924,7 @@ function objectPublicFieldDefinitionPlain$view(
 		value: $with$value,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -17050,7 +17050,7 @@ function objectPublicFieldDefinitionAccessor$view(
 		value: $with$value,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -17156,7 +17156,7 @@ function objectPublicFieldDefinitionAccessorDefinite$view(
 		type: $with$type,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -17282,7 +17282,7 @@ function objectObjectProperties$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectObjectProperties$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -17410,7 +17410,7 @@ function objectObjectPatternProperties$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectObjectPatternProperties$listRead);
 	else holdBuiltItems(node, '_item', viewNode, given);
@@ -17531,7 +17531,7 @@ function objectConstructorDeclaration$view(
 		body: $with$body,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -17637,7 +17637,7 @@ function objectReceiverParameterDeclaration$view(
 		value: $with$value,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -17715,7 +17715,7 @@ function objectFormalParametersElementsReceiver$view(
 		formalParametersElementsReceiverGroup: $with$formalParametersElementsReceiverGroup,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -17866,7 +17866,7 @@ function objectFormalParametersElementsReceiverGroup$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	holdOwnedItems(node, '_elements', '_item', list, viewNode, given);
 	return node;
@@ -17941,7 +17941,7 @@ function objectQualifiedIdentifier$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { qualifier: $with$qualifier, name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -18017,7 +18017,7 @@ function objectInterfaceBody$view(data: NodeData, handle: EngineHandle | undefin
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { members: $with$members, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
 }
@@ -18143,7 +18143,7 @@ function objectOrTypeExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { types: $with$types, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectOrTypeExpression$listRead);
 	else holdBuiltItems(node, '_types', viewNode, given);
@@ -18263,7 +18263,7 @@ function objectAndTypeExpression$view(
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = { types: $with$types, delimiter: $with$delimiter, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	if (given === undefined) holdReadItems(node, objectAndTypeExpression$listRead);
 	else holdBuiltItems(node, '_types', viewNode, given);

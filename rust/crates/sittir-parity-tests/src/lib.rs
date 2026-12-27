@@ -328,7 +328,7 @@ pub enum PlacedCell {
 }
 
 #[cfg(feature = "arena")]
-impl<T: Clone + sittir_core::heap::HeapBytes> sittir_core::arena::WriteCell<T> for PlacedCell {
+impl<T: Clone> sittir_core::arena::WriteCell<T> for PlacedCell {
     fn write_cell(&self, sink: &mut sittir_core::arena::RecordSink<'_, T>) -> Result<sittir_core::arena::CellWord, sittir_core::arena::ArenaError> {
         match self {
             Self::Node(coordinate) => sittir_core::arena::coordinate_cell(sink, coordinate),
@@ -382,7 +382,7 @@ impl Rebuilt {
     /// # Errors
     ///
     /// What the record writer refuses.
-    pub fn write<T: Clone + sittir_core::heap::HeapBytes>(&self, sink: &mut sittir_core::arena::RecordSink<'_, T>) -> Result<sittir_core::arena::CellWord, sittir_core::arena::ArenaError> {
+    pub fn write<T: Clone>(&self, sink: &mut sittir_core::arena::RecordSink<'_, T>) -> Result<sittir_core::arena::CellWord, sittir_core::arena::ArenaError> {
         use sittir_core::arena::{write_list, write_record, write_slot};
         write_record(sink, self.kind, self.words, None, |slot, item| slot.parse().ok().map(|word| (word, item)), |sink, words, _| {
             for (word, coordinate) in &self.singles {
@@ -401,7 +401,7 @@ impl Rebuilt {
     /// # Panics
     ///
     /// On a node the record writer refuses.
-    pub fn written<T: Clone + sittir_core::heap::HeapBytes + sittir_core::arena::WriteCell<T>>(&self, chunks: &mut sittir_core::arena::ArenaChunks, store: &sittir_core::trivia_store::TriviaStore<T>) -> sittir_core::arena::Address {
+    pub fn written<T: Clone + sittir_core::arena::WriteCell<T>>(&self, chunks: &mut sittir_core::arena::ArenaChunks, store: &sittir_core::trivia_store::TriviaStore<T>) -> sittir_core::arena::Address {
         use sittir_core::arena::{ArenaError, Cell, RecordSink};
         let mut unlinked = |_: &sittir_core::slot::NodeCoordinate| Err(ArenaError::Unwritable("a node no read left"));
         let cell = self.write(&mut RecordSink::built(chunks, store, &mut unlinked)).expect("a built record");
@@ -1017,8 +1017,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     /// When the read refuses, or leaves its root no record.
     pub fn of<N: sittir_core::read::ReadNode + sittir_core::arena::HydrateNode + sittir_core::arena::RecordCells>(grammar: G, options: &sittir_core::options::ResolvedOptions, tree: &sittir_core::engine::ParsedTree<G>) -> Self {
         use sittir_core::nodes::Nodes;
-        use sittir_core::trivia_store::Place;
-        use sittir_core::types::NodeIndex;
+        use sittir_core::types::{NodeId, NodeIndex};
         let mut engine = sittir_core::engine::Engine::new(grammar, options.clone()).expect("an engine");
         let parsed = engine.parse_records::<N>(source_str(tree)).expect("a parse");
         let (read, root) = (parsed.identity(), parsed.root.expect("a root"));
@@ -1030,7 +1029,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
             let mut records = std::collections::HashMap::new();
             let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
             while let Some((run, row)) = pending.pop() {
-                if let Some(at) = over.place(run).and_then(Place::as_record) {
+                if let Some(at) = over.name_at(run).and_then(NodeId::as_record).map(sittir_core::arena::Address) {
                     records.insert(row, at);
                 }
                 if ours.is_unit(run) {

@@ -95,7 +95,7 @@ struct FunctionWithoutBody {
     parameters: SlotValue<Params>,
 }
 
-#[derive(Debug, Node)]
+#[derive(Debug, Clone, PartialEq, Node)]
 #[node(kind = kind::PARAMETERS)]
 struct ParamsWithoutTokenList {
     #[wire(key = "$_layout")]
@@ -103,7 +103,7 @@ struct ParamsWithoutTokenList {
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
 }
 
-#[derive(Debug, Node)]
+#[derive(Debug, Clone, PartialEq, Node)]
 #[node(kind = kind::SOURCE_FILE)]
 struct OneFunction {
     #[wire(key = "$_layout")]

@@ -34,7 +34,6 @@ export interface RecordCodecConstants {
 	readonly HELD_RUN: number;
 	readonly HELD_SIDE: number;
 	readonly HELD_TEXT: number;
-	readonly HELD_REPLACED: number;
 	readonly HELD_TABLE: number;
 	readonly HELD_DROPPED: number;
 	readonly ARENA_CHUNK_SHIFT: number;
@@ -71,11 +70,6 @@ export interface RecordCodecConstants {
 	readonly SIDE_TRAILING: number;
 	readonly SIDE_INNER: number;
 	readonly SIDE_SITE_SIDE_BITS: number;
-	readonly SIDE_FIELD_REPLACED: number;
-	readonly SIDE_WORDS_REPLACED: number;
-	readonly SIDE_REPLACED_SIDE_BITS: number;
-	readonly SIDE_REPLACED_SLOT: number;
-	readonly SIDE_REPLACED_SITE_SHIFT: number;
 	readonly SIDE_FIELD_FLANKS: number;
 	readonly SIDE_FIELD_SLOTS: number;
 	readonly SIDE_WORDS_SLOT_ENTRY: number;
@@ -177,7 +171,7 @@ export interface CellFormat {
 	readonly headerWords: number;
 	readonly countOwned: number;
 	readonly countSaturated: number;
-	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number; readonly replaced: number; readonly table: number; readonly dropped: number };
+	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number; readonly table: number; readonly dropped: number };
 	readonly chunkShift: number;
 	readonly firstChunkWords: number;
 	readonly longRunWords: number;
@@ -193,7 +187,6 @@ export interface CellFormat {
 	readonly sideDelimiter: number;
 	readonly sideSource: SideField;
 	readonly sideRead: SideField;
-	readonly sideReplaced: { readonly bit: number; readonly entryWords: number; readonly sideBits: number; readonly slot: number; readonly siteShift: number };
 	readonly sourceEntry: { readonly headBytes: number };
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
@@ -245,7 +238,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 11;
+const RECORD_CODEC_VERSION = 12;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',
@@ -273,7 +266,6 @@ const CODEC_KEYS = [
 	'HELD_RUN',
 	'HELD_SIDE',
 	'HELD_TEXT',
-	'HELD_REPLACED',
 	'HELD_TABLE',
 	'HELD_DROPPED',
 	'ARENA_CHUNK_SHIFT',
@@ -310,11 +302,6 @@ const CODEC_KEYS = [
 	'SIDE_TRAILING',
 	'SIDE_INNER',
 	'SIDE_SITE_SIDE_BITS',
-	'SIDE_FIELD_REPLACED',
-	'SIDE_WORDS_REPLACED',
-	'SIDE_REPLACED_SIDE_BITS',
-	'SIDE_REPLACED_SLOT',
-	'SIDE_REPLACED_SITE_SHIFT',
 	'SIDE_FIELD_FLANKS',
 	'SIDE_FIELD_SLOTS',
 	'SIDE_WORDS_SLOT_ENTRY',
@@ -352,7 +339,6 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 	if (missing.length > 0) throw new Error(`the native addon exports no ${missing.join(', ')}, which reading arena records needs`);
 	const codec = exported as RecordCodecConstants;
 	const sideBeforeDelimiter: (SideField | SideSpanField)[] = [
-		{ bit: codec.SIDE_FIELD_REPLACED, words: 1 },
 		{ bit: codec.SIDE_FIELD_AT, span: true },
 		{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
 		{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
@@ -376,7 +362,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		headerWords: codec.RECORD_HEADER_WORDS,
 		countOwned: codec.COUNT_OWNED,
 		countSaturated: codec.COUNT_SATURATED,
-		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, replaced: codec.HELD_REPLACED, table: codec.HELD_TABLE, dropped: codec.HELD_DROPPED },
+		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, table: codec.HELD_TABLE, dropped: codec.HELD_DROPPED },
 		chunkShift: codec.ARENA_CHUNK_SHIFT,
 		firstChunkWords: codec.ARENA_FIRST_CHUNK_WORDS,
 		longRunWords: codec.ARENA_LONG_RUN_WORDS,
@@ -389,13 +375,6 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
 		sideSource: { bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
 		sideRead: { bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ },
-		sideReplaced: {
-			bit: codec.SIDE_FIELD_REPLACED,
-			entryWords: codec.SIDE_WORDS_REPLACED,
-			sideBits: codec.SIDE_REPLACED_SIDE_BITS,
-			slot: codec.SIDE_REPLACED_SLOT,
-			siteShift: codec.SIDE_REPLACED_SITE_SHIFT
-		},
 		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,

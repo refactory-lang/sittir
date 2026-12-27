@@ -189,7 +189,9 @@ export const reported = parsing.parse('', { errors: 'report' });
 declare const trivia: TriviaSetter<FakeNode, NoEmptyForm>;
 declare const errorNode: ErrorNode;
 export const triviaItems: readonly (NoEmptyForm | ErrorNode)[] = trivia.leading();
-export const reattached: FakeNode = trivia.trailing(errorNode);
+export const reattached: FakeNode = trivia.with({ trailing: [errorNode] });
+// @ts-expect-error a position is read, and changed through `with` or `$update`
+trivia.trailing(errorNode);
 
 // The error guard narrows a trivia item to the ERROR node, exposing its text.
 const firstItem = trivia.leading()[0];

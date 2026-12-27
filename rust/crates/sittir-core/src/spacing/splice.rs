@@ -133,7 +133,7 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// The writer's levels when the slice began.
     opened_at: usize,
     /// The indentation of the range this node fills, when it fills one
-    /// (`SpacingWriter::hole_indent`).
+    /// (`SpacingWriter::fill_indent`).
     indent: Option<(Vec<u8>, usize)>,
     /// Each node of the slice whose template is open, by where it starts and
     /// the levels open at its first token, once that has passed.
@@ -160,7 +160,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// template.
     pub(super) fn write(w: &'s mut SpacingWriter<'a, O>, sources: &'a dyn SourceTable, (at, source, span): (NodeIdOrOwnedCoordinate, &'a [u8], Span), rows: &ReplacedRows, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let opened_at = w.levels();
-        let indent = w.hole_indent.clone();
+        let indent = w.fill_indent.clone();
         let through = starts_replaced(rows, span);
         let mut splice = Splice {
             w,
@@ -527,7 +527,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// The slice is written to its end: the writer takes on the levels its
     /// bytes leave open.
     fn end(&mut self) {
-        self.w.hole_indent.clone_from(&self.indent);
+        self.w.fill_indent.clone_from(&self.indent);
         for _ in 0..std::mem::take(&mut self.levels).depth() {
             self.w.indent();
         }
@@ -1051,10 +1051,6 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         if let Some(w) = self.live() {
             w.drop_held_breaks();
         }
-    }
-
-    fn count_levels(&mut self, nodes: &[usize]) {
-        self.w.count_levels(nodes);
     }
 
     fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {

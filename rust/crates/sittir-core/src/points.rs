@@ -49,13 +49,6 @@ pub struct PointSpan {
     pub end: Point,
 }
 
-impl HeapBytes for PointSpan {
-    fn heap_bytes(&self) -> usize {
-        let Self { start: _, end: _ } = self;
-        0
-    }
-}
-
 /// `{ row, column }`, both required.
 #[cfg(feature = "napi-bindings")]
 impl ::napi::bindgen_prelude::FromNapiValue for Point {

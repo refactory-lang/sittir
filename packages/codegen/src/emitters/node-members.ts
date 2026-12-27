@@ -95,7 +95,7 @@ export function triviaPositionsOf(kind: string, ctx: InnerSideCtx): TriviaPositi
 
 export function triviaInnerImports(ctx: InnerSideCtx): readonly string[] {
 	if (emptyForms(ctx).size === 0) return [];
-	return ['objectInner'];
+	return [SIDE_READERS.inner];
 }
 
 export function hoistReader(hops: readonly string[], receiver: string): string {
@@ -136,9 +136,11 @@ export function receivedMembers(member: '$with' | '$trivia', entries: readonly s
 	return `  node.${member} = { ${[...entries, '[RECEIVER]: node'].join(', ')} };`;
 }
 
-export function triviaMembers(trivia: TriviaPositions | undefined, member: (side: TriviaSide) => string, copies = true): string {
+const SIDE_READERS: Readonly<Record<TriviaSide, string>> = { leading: 'triviaLeading', trailing: 'triviaTrailing', inner: 'triviaInner' };
+
+export function triviaMembers(trivia: TriviaPositions | undefined, copies = true): string {
 	if (trivia === undefined) return '  (node as { [SELF]?: object })[SELF] = node;';
-	return receivedMembers('$trivia', [...triviaSides(trivia).map((side) => `${side}: ${member(side)}`), ...(copies ? ['with: triviaWith'] : [])]);
+	return receivedMembers('$trivia', [...triviaSides(trivia).map((side) => `${side}: ${SIDE_READERS[side]}`), ...(copies ? ['with: triviaWith'] : [])]);
 }
 
 export function setterMember(name: string): string {
@@ -177,8 +179,6 @@ export function withLines(name: string, kind: string, inputs: readonly HeldRead[
 		'}'
 	];
 }
-
-const OBJECT_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'objectLeading', trailing: 'objectTrailing', inner: 'objectInner' };
 
 export interface ObjectView {
 	readonly members: string;
@@ -229,7 +229,7 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 		'    [Symbol.dispose]: objectDispose',
 		'  };',
 		receivedMembers('$with', setters.map((name) => `${name}: ${setterMember(name)}`)),
-		triviaMembers(trivia, (side) => OBJECT_TRIVIA[side]),
+		triviaMembers(trivia),
 		'  if (data.$_layout?.at !== undefined) showPosition(node);',
 		...(list?.postlude ?? []),
 		'  return node;',

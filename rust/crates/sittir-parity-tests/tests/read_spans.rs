@@ -11,7 +11,6 @@ use std::ops::Range;
 use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, RunNodes, MAX_CHUNKS};
 use sittir_core::engine::Engine;
 use sittir_core::nodes::Nodes;
-use sittir_core::trivia_store::Place;
 use sittir_core::types::{NodeId, NodeIndex};
 use sittir_parity_tests::fixture_sources;
 use sittir_rust::render::AnyNode;
@@ -34,7 +33,7 @@ fn records(engine: &Engine<RustGrammar>, root: Address) -> Vec<Address> {
     let mut nodes = tree.nodes();
     let (mut pending, mut found) = (vec![NodeIndex::ROOT], Vec::new());
     while let Some(at) = pending.pop() {
-        if let Some(record) = tree.place(at).and_then(Place::as_record) {
+        if let Some(record) = tree.name_at(at).and_then(NodeId::as_record).map(Address) {
             found.push(record);
         }
         pending.extend(nodes.kids(at).iter().map(|kid| kid.index));

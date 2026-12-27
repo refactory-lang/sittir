@@ -55,8 +55,6 @@ pub mod field {
     pub const SITES: u32 = super::mask::SITES;
     pub const SITE_WORDS: u32 = 2;
     pub const NEXT: u32 = super::mask::NEXT;
-    pub const REPLACED: u32 = super::mask::REPLACED;
-    pub const REPLACED_WORDS: u32 = 4;
     /// The fields after a list's settings, up to a parsed node's run, each
     /// one's mask bit, the words a slot entry takes and the one that holds
     /// its separator (`optional_kind`), and the bits a node's
@@ -136,7 +134,6 @@ pub(crate) mod mask {
     pub const INNER: u32 = 1 << 21;
     pub const SITES: u32 = 1 << 22;
     pub const NEXT: u32 = 1 << 23;
-    pub const REPLACED: u32 = 1 << 24;
     pub const SPANS_AND_POSITIONS: u32 = 1 << 25;
     pub const TRAILING_CHOICE: u32 = 1 << 26;
     /// Set only beside `AT` (`super::read_mask`).
@@ -151,7 +148,7 @@ pub(crate) mod mask {
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
     /// Every field a side record holds.
-    pub const ALL: u32 = (1 << 31) - 1;
+    pub const ALL: u32 = (1 << 31) - 1 - (1 << 24);
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -724,98 +721,6 @@ pub struct SideSlot {
     pub space_after: Option<KindId>,
 }
 
-/// A range of a read's source that a write replaced: the node whose side
-/// it is, by its record's address and its site; the side; where its bytes
-/// start in the original source; and the row whose entries now supply
-/// them. It is four words, its key word the node's packed site above the
-/// side, with a bit kept for a slot.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Replaced {
-    pub node: crate::types::NodeId,
-    pub side: TriviaSide,
-    pub offset: u32,
-    pub row: CellWord,
-}
-
-impl Replaced {
-    /// The bits of the key word that hold the side (`TriviaSide::code`).
-    pub const SIDE_BITS: u32 = 2;
-    /// The bit of the key word that names a slot rather than a side.
-    pub const SLOT: u32 = 1 << Self::SIDE_BITS;
-    /// Where the node's packed site starts in the key word, above the side
-    /// and the slot bit.
-    pub const SITE_SHIFT: u32 = Self::SIDE_BITS + 1;
-
-    /// Its words: the record's address, the key, the offset and the row.
-    #[must_use]
-    pub fn words(self) -> [u32; field::REPLACED_WORDS as usize] {
-        [self.node.address(), self.node.packed_site() << Self::SITE_SHIFT | self.side.code(), self.offset, self.row.0]
-    }
-
-    /// The entry `words` hold (`words`).
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Malformed` for a slot's key, which no write makes, and
-    /// for a key naming no side or no site.
-    pub fn of_words([at, key, offset, row]: [u32; field::REPLACED_WORDS as usize]) -> Result<Self, ArenaError> {
-        let side = TriviaSide::of_code(key & ((1 << Self::SITE_SHIFT) - 1)).ok_or(malformed("replaced range side", key))?;
-        let node = crate::types::NodeId::of_packed(at, key >> Self::SITE_SHIFT).ok_or(malformed("replaced range node", key))?;
-        Ok(Self { node, side, offset, row: CellWord(row) })
-    }
-
-    /// The entries of the list whose cell is `list`: none for the empty list.
-    ///
-    /// # Errors
-    ///
-    /// What reading the run refuses, and what `of_words` refuses.
-    pub fn read(arena: &dyn ArenaRead, list: CellWord) -> Result<Vec<Self>, ArenaError> {
-        super::ListCell::of_word(list, arena)?.items(arena, field::REPLACED_WORDS)?.map(|words| Self::of_words(words.try_into().map_err(|_| malformed("replaced range words", list.0))?)).collect()
-    }
-}
-
-/// The read whose source the record at `holder` was read from: its own
-/// side record, and the cell of its list of replaced ranges
-/// (`SideRecord::replaced`), the word after its mask; none for a record no
-/// read left.
-///
-/// # Errors
-///
-/// What reading the record's side record, its source's entry and the
-/// read's side record refuses.
-pub fn replaced_list(arena: &dyn ArenaRead, holder: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
-    SideFacts::read_at(arena, super::borrowed::side_of(arena, holder)?)?.map_or(Ok(None), |read| replaced_list_of_read(arena, read))
-}
-
-/// `replaced_list` of the read whose own side record is at `read`.
-///
-/// # Errors
-///
-/// What reading the read's side record refuses.
-pub fn replaced_list_of_read(arena: &dyn ArenaRead, read: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
-    if arena.word(read)? & mask::REPLACED == 0 {
-        return Ok(None);
-    }
-    let list = arena.word(read.offset(1).ok_or(malformed("read side record", read.0))?)?;
-    Ok(Some((read, CellWord(list))))
-}
-
-/// The source side record at `source` takes the list of replaced ranges whose
-/// cell is `list`, in place of the empty one it opened with.
-///
-/// # Errors
-///
-/// `ArenaError::Malformed` for a side record that holds no empty list, and
-/// what reaching its words refuses.
-pub(super) fn fill_replaced(space: &mut dyn RecordSpace, source: Address, list: CellWord) -> Result<(), ArenaError> {
-    let words = space.words_mut(source, 2)?;
-    if words[0] & mask::REPLACED == 0 || words[1] != 0 {
-        return Err(malformed("source side record", words[0]));
-    }
-    words[1] = list.0;
-    Ok(())
-}
-
 /// Puts into `words` the side record of a parsed record's fields at `at` as
 /// a copy of the record holds it: it names the source side record at `to`
 /// where the original names the one at `from`, and each record its run names
@@ -873,11 +778,11 @@ pub(super) fn copied_fields(arena: &dyn ArenaRead, at: Address, from: Address, t
 }
 
 /// The mask of a read's own side record (`SideRecord::of_read`).
-const READ_SIDE_MASK: u32 = mask::REPLACED | mask::SOURCE | mask::SPANS_AND_POSITIONS;
+const READ_SIDE_MASK: u32 = mask::SOURCE | mask::SPANS_AND_POSITIONS;
 
-/// The words of a read's own side record: its mask, its list of replaced
-/// ranges, its source's entry and the side record of its spans and positions.
-const READ_SIDE_WORDS: u32 = 4;
+/// The words of a read's own side record: its mask, its source's entry and the
+/// side record of its spans and positions.
+const READ_SIDE_WORDS: u32 = 3;
 
 /// What a side record holds.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -953,11 +858,6 @@ pub struct SideRecord {
     /// write never writes them: they are a side record of their own
     /// (`RowFields::words`).
     pub rows: RowFields,
-    /// A read's own side record: the list of ranges of its source that
-    /// writes replaced (`Replaced`), a run of entries; the empty list until
-    /// a write replaces one. Every read writes it, one word, first after
-    /// the mask.
-    pub replaced: Option<CellWord>,
     /// A read's own side record: the side record holding the read's spans
     /// and positions, which the read's end writes; none until then
     /// (`SideRecord::fill_spans_and_positions`).
@@ -1113,10 +1013,6 @@ impl SideRecord {
         }
         let mut flags = 0;
         let mut words = |words: &[u32]| words.iter().for_each(|&word| put(word));
-        if let Some(list) = self.replaced {
-            flags |= mask::REPLACED;
-            words(&[list.0]);
-        }
         if let Some(span) = self.at {
             if !matches!(span, TextRef::Slice { kind: KindId::BLANK, .. }) {
                 return Err(ArenaError::Unwritable("a record's span that is not a slice of the blank kind"));
@@ -1293,12 +1189,11 @@ impl SideRecord {
         Self::lists_at(arena, at)?.positions.map_or(Ok(Vec::new()), |positions| positions.positions(arena))
     }
 
-    /// A source side record as it opens: its source's entry `source`, its
-    /// empty list of replaced ranges, and the word its end fills with the
-    /// side record of its spans and positions.
+    /// A source side record as it opens: its source's entry `source`, and the
+    /// word its end fills with the side record of its spans and positions.
     #[must_use]
     pub fn of_read(source: Address) -> SideRecord {
-        SideRecord { replaced: Some(CellWord(0)), source: Some(source.0), spans_and_positions: Some(Address::NONE), ..SideRecord::default() }
+        SideRecord { source: Some(source.0), spans_and_positions: Some(Address::NONE), ..SideRecord::default() }
     }
 
     /// Fills the read's own side record at `read` (`SideRecord::of_read`)
@@ -1375,7 +1270,6 @@ impl SideRecord {
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
             found.keep(&field);
             match field {
-                Field::Replaced(list) => record.replaced = Some(CellWord(list)),
                 Field::At(words) => record.at = Some(read_span(words)?),
                 Field::Edges([before, after]) => record.edges = Some(Edges { before: read_edge(before)?, after: read_edge(after)? }),
                 Field::Span([start_row, start_column, end_row, end_column]) => {
@@ -1760,8 +1654,7 @@ pub(super) enum Width {
 
 /// The fields before a side record's slots, in the order it holds them:
 /// each one's mask bit and its width.
-const BEFORE_SLOTS: [(u32, Width); 10] = [
-    (mask::REPLACED, Width::Words(1)),
+const BEFORE_SLOTS: [(u32, Width); 9] = [
     (mask::AT, Width::TextRef),
     (mask::EDGES, Width::Words(field::EDGES_WORDS)),
     (mask::SPAN, Width::Words(field::SPAN_WORDS)),
@@ -1791,7 +1684,6 @@ fn pass_fields_before(fields: &mut Fields<'_>, flags: u32, bit: u32) -> Result<(
 /// A field of a side record of other fields than rows, as the words it
 /// takes hold it.
 enum Field<'a> {
-    Replaced(u32),
     At(&'a [u32]),
     Edges([u32; field::EDGES_WORDS as usize]),
     Span([u32; field::SPAN_WORDS as usize]),
@@ -1816,10 +1708,6 @@ enum Field<'a> {
 /// record at `at` holds them after its mask, each with the words it takes.
 fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: impl FnMut(Field<'a>) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
     let has = |bit: u32| flags & bit != 0;
-    if has(mask::REPLACED) {
-        let [list] = fields.array()?;
-        visit(Field::Replaced(list))?;
-    }
     if has(mask::AT) {
         let head = fields.head()?;
         visit(Field::At(fields.take(TextRef::words_of(head))?))?;
@@ -2314,7 +2202,6 @@ mod tests {
             spans: vec![Address(5)..Address(40), Address(3 << crate::arena::CHUNK_SHIFT)..Address(5 << crate::arena::CHUNK_SHIFT)],
             positions: vec![(Address(4), Span { start: 0, end: 4 }), (Address(9), Span { start: 1, end: 1 }), (Address(70_000), Span { start: 4, end: 11 })],
             rows: RowFields::default(),
-            replaced: Some(CellWord(0)),
             spans_and_positions: Some(Address(66)),
         }
     }
@@ -2402,30 +2289,6 @@ mod tests {
     }
 
     #[test]
-    fn a_read_s_own_side_record_names_its_list_of_replaced_ranges_in_its_first_word() {
-        let mut arena = Arena::new();
-        let read = SideRecord { spans: vec![Address(4)..Address(9)], positions: vec![(Address(6), Span { start: 3, end: 5 })], replaced: Some(CellWord(0)), ..SideRecord::default() };
-        let at = read.write_in(&mut arena).expect("written");
-        let words = arena.words(at, 2).expect("its words");
-        assert_ne!(words[0] & field::REPLACED, 0, "its mask holds the list");
-        assert_eq!(words[1], 0, "an empty list is its first word after the mask");
-        let back = SideRecord::read(&arena, at).expect("read back");
-        assert_eq!(back.replaced, Some(CellWord(0)));
-        assert_eq!(SideRecord::positions_at(&arena, at), Ok(vec![(Address(6), Span { start: 3, end: 5 })]));
-    }
-
-    #[test]
-    fn a_replaced_range_keeps_its_node_side_offset_and_row_in_four_words_and_refuses_a_slot() {
-        use crate::types::NodeId;
-        for (node, side) in [(NodeId::record(40), TriviaSide::Leading), (NodeId::leaf(40, 3, 2), TriviaSide::Trailing), (NodeId::record(40), TriviaSide::Inner)] {
-            let entry = Replaced { node, side, offset: 17, row: CellWord(0x99 << 2) };
-            assert_eq!(Replaced::of_words(entry.words()), Ok(entry));
-        }
-        let [at, key, offset, row] = Replaced { node: NodeId::record(40), side: TriviaSide::Leading, offset: 17, row: CellWord(0) }.words();
-        assert!(Replaced::of_words([at, key | Replaced::SLOT, offset, row]).is_err(), "a slot, which no write replaces yet");
-    }
-
-    #[test]
     fn one_site_s_rows_read_alone_are_the_ones_the_whole_read_holds_for_it() {
         let mut arena = Arena::new();
         let sites = (0..40).flat_map(|item| [(RowFields::site_key(3, item, 0), CellWord((100 + item) << 2)), (RowFields::site_key(3, item, 1), CellWord((200 + item) << 2))]).collect();
@@ -2505,7 +2368,6 @@ mod tests {
         let at = record.write(&mut |words| arena.push(words)).expect("room");
         let edges = record.edges.expect("edges");
         let firsts = [
-            record.replaced.expect("a list").0,
             {
                 let mut span = [0; 3];
                 record.at.expect("a span").write(&mut span);

@@ -7,7 +7,7 @@
 // entry leaves every count as it was before the write.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { snapshotOf, writeTrivia } from '@sittir/common/utils';
+import { writeTrivia } from '../../../common/src/sides.ts';
 import { arenaRefOf } from '../../../common/src/built-ref.ts';
 import python from '../../../python/src/index.ts';
 import { disposeNativeEngines, loadSlotAccessorOf, materializeHoldingTree } from '../../src/validate/common.ts';
@@ -75,17 +75,17 @@ describe.each(['object', 'arena'] as const)('a held copy of a read node, built i
 	it("a copy of a comment on another read's side behaves as the comment's handle there, once the tree it came from is released", async () => {
 		const outcomes = await Promise.all((['handle', 'copy'] as const).map(async (form) => {
 			using made = await createEngine(python, { nodeStorage });
-			const engine = made as unknown as Engine & { diagnostics: { parseAndRead(source: string): { root: object } } };
+			const engine = made as unknown as Engine;
 			const root = engine.parse(`# c\n${SOURCE}`, { depth: Infinity });
 			const comment = root.statements()[0]!.$trivia.leading()[0]!;
-			const { root: holder } = engine.diagnostics.parseAndRead('y = 2\n');
-			writeTrivia(holder, { leading: [placedForms(comment)[form]] } as never);
+			const holder = engine.parse('y = 2\n');
+			(holder.statements()[0] as unknown as { $update(edit: (draft: any) => void): void }).$update((draft) => void draft.$trivia.with({ leading: [placedForms(comment)[form]] }));
 			root[Symbol.dispose]?.();
 			engine.parse('pass\n');
-			return outcome(() => JSON.stringify(snapshotOf(holder)));
+			return outcome(() => String(engine.render(holder)));
 		}));
 		expect(outcomes[1]).toBe(outcomes[0]);
-		expect(outcomes[0]).toContain('"_content":" c"');
+		expect(outcomes[0]).toBe('# c\ny = 2\n');
 	});
 });
 
@@ -98,8 +98,8 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		const read = arenaRefOf(comment)!.at!;
 		const sided = () => {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
-			const { arena, at } = arenaRefOf(built)! as unknown as { arena: { writeSide(at: number, side: string, entries: readonly object[], read: undefined): void }; at: number };
-			arena.writeSide(at, 'leading', [{ $node: read, $type: comment.$type, $span: { start: 0, end: 3 } }], undefined);
+			const { arena, at } = arenaRefOf(built)! as unknown as { arena: { writeSide(at: number, side: string, entries: readonly object[], holder: object): void }; at: number };
+			arena.writeSide(at, 'leading', [{ $node: read, $type: comment.$type, $span: { start: 0, end: 3 } }], built);
 			return built;
 		};
 		const texts = releaseRounds(engine, [sided, sided, () => engine.build.module({ statements: [statement] })]);
@@ -116,16 +116,16 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		const other = engine.parse('y = 2\n', { depth: Infinity });
 		const released = arenaRefOf(other)!.at!;
 		other[Symbol.dispose]?.();
-		type Kept = { writeSide(at: number, side: string, entries: readonly object[], read: undefined): void; withKeptSides(sides: object, use: () => void): void; refuseReleased(at: number): void };
+		type Kept = { writeSide(at: number, side: string, entries: readonly object[], holder: object): void; withKeptSides(sides: object, use: () => void): void; refuseReleased(at: number): void };
 		const entries = [
 			{ $record: owned, $type: python.kinds.Module },
 			{ $node: live, $type: elements.$type, $span: { start: 0, end: 11 } },
 			{ $node: released, $type: python.kinds.Module, $span: { start: 0, end: 6 } }
 		];
-		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries, undefined), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
+		for (const write of [(arena: Kept, at: number, holder: object) => arena.writeSide(at, 'leading', entries, holder), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: Kept; at: number };
-			expect(() => write(arena, at)).toThrow(/was released/);
+			expect(() => write(arena, at, built)).toThrow(/was released/);
 			built[Symbol.dispose]();
 		}
 		const { arena } = arenaRefOf(root)! as unknown as { arena: Kept };
@@ -139,18 +139,18 @@ describe('a side of a built record naming a read record by its coordinate', () =
 	it('frees every TextRef it wrote when it refuses a later text', async () => {
 		using made = await createEngine(python, { nodeStorage: 'arena' });
 		const engine = made as unknown as Engine;
-		type Kept = { readonly format: { readonly textRef: { readonly lengthBits: number } }; writeSide(at: number, side: string, entries: readonly object[], read: undefined): void; withKeptSides(sides: object, use: () => void): void; textRef(kind: number, text: string): number; dropCell(cell: number, list: boolean): void };
+		type Kept = { readonly format: { readonly textRef: { readonly lengthBits: number } }; writeSide(at: number, side: string, entries: readonly object[], holder: object): void; withKeptSides(sides: object, use: () => void): void; textRef(kind: number, text: string): number; dropCell(cell: number, list: boolean): void };
 		const { format } = arenaRefOf(engine.build.expressionStatement(engine.build.identifier('b')))!.arena as unknown as Kept;
 		const entries = [
 			{ $type: python.kinds.Comment, $text: '# c' },
 			{ $type: 2 ** (32 - format.textRef.lengthBits), $text: '# d' }
 		];
-		for (const write of [(arena: Kept, at: number) => arena.writeSide(at, 'leading', entries, undefined), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
+		for (const write of [(arena: Kept, at: number, holder: object) => arena.writeSide(at, 'leading', entries, holder), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: Kept; at: number };
 			const written = vi.spyOn(arena, 'textRef');
 			const dropped = vi.spyOn(arena, 'dropCell');
-			expect(() => write(arena, at)).toThrow(/a TextRef's head holds a kind/);
+			expect(() => write(arena, at, built)).toThrow(/a TextRef's head holds a kind/);
 			const placed = written.mock.results.flatMap((result) => (result.type === 'return' ? [result.value as number] : []));
 			expect(placed.length).toBeGreaterThan(0);
 			expect(dropped.mock.calls.map(([cell]) => cell >>> 2).sort()).toEqual(placed.sort());

@@ -1,29 +1,29 @@
 import type { CellSite } from './record-cell.ts';
-import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
-import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, plainCoordinate, refuseErrorEntry, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
+import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, TriviaEntry } from '@sittir/types';
+import { mapTriviaEntries } from './trivia.ts';
+import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, refuseReleasedCoordinate, sideOf, slotOf, slotSeparatorOf, textOf, toDetachedNodeData, toNodeData, treeHandleOf, writtenSides } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
+import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
-import { isCoordinate, readNode, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
+import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { flanksLeft } from './flanks.ts';
-import { childView, hydrateWith, isTypedNode, linked, linkOf, opaqueText, readChild, refusePartOfOpaque, standsAt, storedSlotRead, viewsOf, wasReadAt, type WrapNode } from './stored-slot.ts';
+import { childView, hydrateWith, isTypedNode, linked, opaqueText, readChild, refusePartOfOpaque, standsAt, storedSlotRead, viewsOf, type WrapNode } from './stored-slot.ts';
 import { objectDispose, objectsOf, type NodeData, type SlotChange } from './object-storage.ts';
 import { TREE, treeOf, treeTokenOf } from './tree-token.ts';
 import { NODE_BRAND } from './node-brand.ts';
 import { spelledForm } from './interior.ts';
-import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
+import { hydrateTriviaEntry, sideRead, writeTrivia } from './sides.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { refuseJSON } from './json-refusal.ts';
 import { nodeEquals } from './equals.ts';
-import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
+import { cacheOf, chosenSeparatorOf, recordSlot, recordSlots, storedSlotValues } from './record-view.ts';
 import { draftInScope } from './draft.ts';
 import type { ListChange } from './draft-list.ts';
-import { calledOn, dataOf, HANDLE, INPUT, isHandle, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, refuseExpired, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
-import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref.ts';
-import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
+import { calledOn, dataOf, HANDLE, INPUT, isHandle, isObjectNode, isRecordPosition, optionSetter, RECEIVER, receiverOf, SELF, setterOf, type Held, type LeafHandle, type ObjectLink, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
+import { arenaRefOf } from './built-ref.ts';
+import { builtRecordOf, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
 export { fillsSlot } from './arm-check.ts';
@@ -33,8 +33,6 @@ export { readStored, spelledMember } from './spelled.ts';
 export { hoistElements, hoistRead, hoistThrough } from './hoist-read.ts';
 export { ERROR_KIND_ID, ERROR_KIND_NAME } from './error-kind.ts';
 export type { ErrorNode };
-
-type Scoped = <R>(fn: () => R) => R;
 
 const NO_SAVE_ENGINE = 'node has no engine; write it with engine.write(path, node)';
 
@@ -108,35 +106,20 @@ export function triviaWith(this: Received<object> | undefined, sides: unknown): 
 	return editorOf(node).withDraft(node, (draft: { readonly $trivia: { with(sides: unknown): void } }) => draft.$trivia.with(sides));
 }
 
-export function leafLeading(this: Received<LeafHandle>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
-	const node = receiverOf(this, '$trivia.leading');
-	return triviaSide(node, handleOf(node), 'leading', items);
+function readerOf(side: TriviaSideName): (this: Received<object> | undefined, ...given: unknown[]) => readonly TriviaEntry[] {
+	return function (...given) {
+		const node = receiverOf(this, `$trivia.${side}`);
+		if (given.length > 0) {
+			const copy = 'with' in this! ? `node.$trivia.with({ ${side}: […] }) returns a changed copy, and ` : '';
+			throw new TypeError(`$trivia.${side}() reads the comments of a node and takes none: ${copy}node.$update((draft) => draft.$trivia.with({ ${side}: […] })) changes the node`);
+		}
+		return sideRead(node, handleOf(node), side);
+	};
 }
 
-export function leafTrailing(this: Received<LeafHandle>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
-	const node = receiverOf(this, '$trivia.trailing');
-	return triviaSide(node, handleOf(node), 'trailing', items);
-}
-
-export function leafInner(this: Received<LeafHandle>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
-	const node = receiverOf(this, '$trivia.inner');
-	return triviaInner(node, handleOf(node), items);
-}
-
-export function objectLeading(this: Received<Held>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
-	const node = receiverOf(this, '$trivia.leading');
-	return triviaSide(node, node[HANDLE], 'leading', items);
-}
-
-export function objectTrailing(this: Received<Held>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
-	const node = receiverOf(this, '$trivia.trailing');
-	return triviaSide(node, node[HANDLE], 'trailing', items);
-}
-
-export function objectInner(this: Received<Held>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
-	const node = receiverOf(this, '$trivia.inner');
-	return triviaInner(node, node[HANDLE], items);
-}
+export const triviaLeading = readerOf('leading');
+export const triviaTrailing = readerOf('trailing');
+export const triviaInner = readerOf('inner');
 
 export function objectRender(this: Held): string {
 	return renderText(this[HANDLE], this);
@@ -185,7 +168,7 @@ export function leafView(data: NodeData, handle: EngineHandle | undefined, route
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
 	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -243,169 +226,6 @@ export function storesNothingIn(node: AnyUntypedNode, region: readonly string[] 
 	};
 	const counted = (key: string): boolean => key.charCodeAt(0) === 95 && (region === undefined || region.includes(key));
 	return opaqueText(node) === undefined && !storedSlotValues(node).some(([key, value]) => counted(key) && owns(value));
-}
-
-const scopedBy = (handle: EngineHandle | undefined): Scoped => (handle === undefined ? (fn) => fn() : (fn) => inEngine(handle, fn));
-
-export function writeTrivia(node: object, trivia: NodeTrivia): void {
-	refuseErrorEntry(node);
-	if (trivia.inner !== undefined && trivia.inner.length > 0 && !isEmptyNode(node as AnyUntypedNode)) {
-		const { $type } = node as AnyUntypedNode;
-		throw new Error(`trivia: ${engineOf(node)?.trivia.kindName($type) ?? String($type)} is not empty; attach to a child with leading/trailing`);
-	}
-	const sited = sitedLeaf(node);
-	const leaf = sited === undefined ? undefined : builtLeafOf(sited);
-	if (sited !== undefined && leaf !== undefined) {
-		refuseReleasedLeaf(sited, leaf.arena);
-		const [holder, word, item] = siteOf(sited.$site);
-		writeSiteSides(leaf.arena, [holder!, word!, item!], sited, trivia, wireSides(node, trivia));
-		return;
-	}
-	const at = tableAt(node);
-	if (at === undefined) {
-		refuseArenaEntries(trivia);
-		if (isObjectNode(node)) return objectsOf(node[HANDLE]).writeSides(node, trivia as TriviaSides<unknown>);
-		const own = triviaOf(node);
-		setTriviaOf(node as AnyUntypedNode, own === undefined ? trivia : { ...own, ...trivia });
-		return;
-	}
-	const wired = wireSides(node, trivia);
-	const read = liveIdentityOf(at.tree, node);
-	for (const side of TRIVIA_SIDES) {
-		const entries = trivia[side];
-		const wire = wired[side];
-		if (entries === undefined || wire === undefined) continue;
-		at.tree.writeTriviaSide(at.index, read, side, wire, node);
-		holdSideEntries(at.tree, `${at.index}:${side}`, namedEntries(at.tree, entries, wire));
-	}
-}
-
-function liveIdentityOf(tree: TreeHandle, node: object): ReadIdentity | undefined {
-	if (tree.arena !== undefined) return tree.arena.readOfView(node);
-	refuseExpired(node);
-	return undefined;
-}
-
-export function leafWireSides(leaf: object): TriviaSides<WireNode> | undefined {
-	const own = writtenSides(leaf);
-	return own === undefined ? undefined : wireSides(leaf, own);
-}
-
-function wireSides(node: object, trivia: NodeTrivia): TriviaSides<WireNode> {
-	return mapTriviaEntries(trivia as TriviaSides<TriviaEntry>, (entries, side) => entries.map(entryWire(node, side)));
-}
-
-function namedEntries(tree: TreeHandle, entries: readonly TriviaEntry[], wire: readonly WireNode[]): readonly TriviaEntry[] {
-	return tree.arena === undefined ? entries.filter((_, item) => isCoordinate(wire[item])) : entries;
-}
-
-function writeSiteSides(arena: Arena, [holder, word, item]: readonly [holder: number, word: number, item: number], leaf: object, trivia: NodeTrivia, wired: TriviaSides<WireNode>): void {
-	for (const side of TRIVIA_SIDES) {
-		const entries = trivia[side];
-		const wire = wired[side];
-		if (entries === undefined || wire === undefined) continue;
-		arena.writeLeafSide(holder, word, item, side, wire, leaf);
-		holdSideEntries(arena.tree, `${holder}.${word}.${item}:${side}`, entries);
-	}
-}
-
-export function writeUnitSides(node: object, units: readonly UnitSidesWire[]): void {
-	const at = tableAt(node);
-	if (at?.tree.writeUnitSides === undefined) {
-		for (const unit of units) refuseArenaEntries(unit);
-		if (isObjectNode(node)) objectsOf(node[HANDLE]).writeUnitSides(node, units);
-		else setUnitSides(node, units);
-		return;
-	}
-	const named: TriviaEntry[] = [];
-	const wired = units.map((unit) => ({
-		...unit,
-		...mapTriviaEntries(unit as TriviaSides<TriviaEntry>, (entries, side) => {
-			const wire = entries.map(entryWire(node, side, unit));
-			named.push(...namedEntries(at.tree, entries, wire));
-			return wire;
-		})
-	}));
-	at.tree.writeUnitSides(at.index, liveIdentityOf(at.tree, node), wired, node);
-	holdSideEntries(at.tree, `${at.index}:units`, named);
-}
-
-function entryWire(node: object, side: TriviaSideName, unit?: UnitSidesWire): (entry: TriviaEntry) => WireNode {
-	const tree = treeOf(node);
-	const built = arenaRefOf(node)?.arena;
-	const arena = built ?? (tree === undefined ? undefined : treeArena(tree));
-	const holder = built?.engine() ?? engineOf(node);
-	let held: ReadonlySet<number | undefined> | undefined;
-	const isOwn = (entry: object): boolean => {
-		held ??= new Set((unit === undefined ? sideEntries(node, side) : unitSideEntries(node, unit.slot, unit.item, side)).entries.map((each) => (typeof each === 'object' ? treeHandleOf(each) : undefined)));
-		if (held.has(treeHandleOf(entry)) && treeTokenOf(entry) === treeTokenOf(node)) return true;
-		const link = isObjectNode(node) ? linkOf(node) : null;
-		return wasReadAt(entry, unit === undefined || link === null ? link : linked(link, unit.slot, unit.item), side);
-	};
-	return (entry) => {
-		if (typeof entry === 'number') return entry;
-		if (arena === undefined) refuseExpired(entry);
-		const named = sideEntryOf(entry, arena, holder);
-		if (named === undefined) return toNodeData(snapshotOf(entry) as AnyUntypedNode, PLAIN_KINDS);
-		if (arena !== undefined) return named;
-		if (isOwn(entry) || entry.$type === ERROR_KIND_ID) return plainCoordinate(named as NodeCoordinate) as unknown as WireNode;
-		return toDetachedNodeData(entry as AnyUntypedNode, PLAIN_KINDS);
-	};
-}
-
-function triviaWriter(target: object, handle: EngineHandle | undefined) {
-	const node = target as AnyUntypedNode;
-	if (handle === undefined) throw new Error(NO_ENGINE);
-	const facts: TriviaFacts = handle.current.trivia;
-	const scoped = scopedBy(handle);
-	const kind = (): string => facts.kindName(node.$type) ?? String(node.$type);
-	const read = (side: TriviaSideName): readonly TriviaEntry[] => entryViews(node, handle, sideEntries(node, side), side);
-	const write = (side: TriviaSideName, items: readonly unknown[]): AnyUntypedNode => {
-		writeTrivia(node, { [side]: scoped(() => items.map((item) => triviaEntryOf(item, handle.current))) });
-		return node;
-	};
-	const inner = (items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] => {
-		refuseInnerSide(facts, kind());
-		return items.length === 0 ? read('inner') : write('inner', items);
-	};
-	return {
-		set: (side: TriviaSideName, items: readonly unknown[]): AnyUntypedNode => {
-			if (side === 'inner') refuseInnerSide(facts, kind());
-			return write(side, items);
-		},
-		side: (position: 'leading' | 'trailing', items: readonly unknown[]): AnyUntypedNode | readonly TriviaEntry[] =>
-			items.length === 0 ? read(position) : write(position, items),
-		inner
-	};
-}
-
-export function setSides(node: object, handle: EngineHandle, sides: TriviaSides<unknown>): void {
-	const writer = triviaWriter(node, handle);
-	for (const side of TRIVIA_SIDES) if (sides[side] !== undefined) writer.set(side, sides[side]);
-}
-
-export function sideRead(node: object, handle: EngineHandle, side: TriviaSideName): readonly TriviaEntry[] {
-	const writer = triviaWriter(node, handle);
-	return (side === 'inner' ? writer.inner([]) : writer.side(side, [])) as readonly TriviaEntry[];
-}
-
-export function unitSideRead(node: object, handle: EngineHandle, slot: string, item: number, side: TriviaSideName): readonly TriviaEntry[] {
-	return entryViews(node, handle, unitSideEntries(node, slot, item, side), side, (link) => linked(link, slot, item));
-}
-
-function entryViews(node: object, handle: EngineHandle, { entries, tree }: SideEntries, side: TriviaSideName, holderIn = (link: ObjectLink): ObjectLink => link): readonly TriviaEntry[] {
-	if (handle.arena === undefined && isObjectNode(node)) {
-		const link = linkOf(node);
-		return viewsOf(entries, handle, link === null ? null : holderIn(link), side, (handle as TreeEngineHandle).view) as readonly TriviaEntry[];
-	}
-	const hydrated = entries.map((entry) => hydrateTriviaEntry(entry, tree));
-	return hydrated.every((entry, at) => entry === entries[at]) ? entries : hydrated;
-}
-
-export function hydrateTriviaEntry(entry: unknown, tree?: TreeHandle): TriviaEntry {
-	if (isCoordinate(entry)) return hydrateStored(entry) as TriviaEntry;
-	const from = tree ?? (typeof entry === 'object' && entry !== null && !isTypedNode(entry) ? treeOf(entry) : undefined);
-	return (from === undefined ? entry : hydrateOn(from, entry)) as TriviaEntry;
 }
 
 export function patchesByCopy(source: object): boolean {
@@ -476,33 +296,8 @@ export function hasSlot(this: object, name: string): boolean {
 	return typeof read === 'function' && (read as () => unknown).call(this) !== undefined;
 }
 
-/** `node.$trivia.leading(...)` and `.trailing(...)`: set the position and return the node, or read it with no items. */
-export function triviaSide(
-	node: object,
-	handle: EngineHandle | undefined,
-	position: 'leading' | 'trailing',
-	items: readonly unknown[]
-): AnyUntypedNode | readonly TriviaEntry[] {
-	return triviaWriter(node, handle).side(position, items);
-}
-
-/** `node.$trivia.inner(...)`: the inner side of a kind with an inner site. */
-export function triviaInner(
-	node: object,
-	handle: EngineHandle | undefined,
-	items: readonly unknown[]
-): AnyUntypedNode | readonly TriviaEntry[] {
-	return triviaWriter(node, handle).inner(items);
-}
-
 export function applySetter(args: readonly unknown[], set: (...args: never[]) => unknown): unknown {
 	return (set as (...values: readonly unknown[]) => unknown)(...args);
-}
-
-export function handleTrivia(node: RecordPosition, wrap: (data: object, tree: TreeHandle) => unknown, side: string, items: readonly unknown[]): unknown {
-	if (node.$tree.arena === undefined) return rowTrivia(node, wrap, side, items);
-	const handle = handleOf(node);
-	return side === 'inner' ? triviaInner(node, handle, items) : triviaSide(node, handle, side as 'leading' | 'trailing', items);
 }
 
 type KindPredicate = (kind: number) => boolean;
@@ -1123,7 +918,7 @@ export {
 	type InteriorSlot,
 	type ProjectedInterior
 } from './interior.ts';
-export { mapTriviaEntries };
+export { hydrateTriviaEntry, mapTriviaEntries };
 export { nodeEquals };
 export * from './runtime.ts';
 export {
@@ -1139,8 +934,6 @@ export {
 	recordSlot,
 	recordSlots,
 	rowData,
-	rowOf,
-	rowTrivia,
 	builtInputs,
 	carryRoute,
 	chosenSeparatorOf,

@@ -351,9 +351,9 @@ impl<T: Prepare, const ADJACENT: bool> Prepare for SlotValue<T, ADJACENT> {
     /// A coordinate is checked here and its slice discarded: the render is
     /// refused before a byte is written rather than part way through, and
     /// the sink re-resolves at write time against the same table; a built
-    /// record has no slice, and renders through its record. A
-    /// coordinate whose range holds a write is read one level into its
-    /// node (`read_coordinate`), which renders from its template, and
+    /// record has no slice, and renders through its record. Where the render
+    /// reads templates, a coordinate whose node has a record is read one
+    /// level into it (`read_templated`), which renders from its template, and
     /// prepared as one. Otherwise it takes its kind's edges: its stamped
     /// kind's, or, for a display kind with no edge row of its own, its
     /// grammar kind's, the kind its node renders by. A read node whose
@@ -372,7 +372,7 @@ impl<T: Prepare, const ADJACENT: bool> Prepare for SlotValue<T, ADJACENT> {
                     if !ctx.sources.is_built((&*coord).into()) {
                         coord.resolve(ctx.sources)?;
                     }
-                    if let Some(mut node) = read_edited::<T>(coord, ctx)? {
+                    if let Some(mut node) = read_templated::<T>(coord, ctx)? {
                         if let (Some(seated), Some(edges)) = (coord.edges, node.gap_edges()) {
                             seat_read_node(edges, seated);
                         }
@@ -445,7 +445,7 @@ pub fn seated_edges(edges: Edges) -> Option<CoordinateEdges> {
     (seated.before.is_some() || seated.after.is_some()).then_some(seated)
 }
 
-/// The base edges of the node an edited coordinate was read into take each
+/// The base edges of the node a coordinate was read into take each
 /// side its holder seated on the coordinate.
 pub fn seat_read_node(edges: &mut Edges, seated: CoordinateEdges) {
     if seated.before.is_some() {
@@ -456,18 +456,16 @@ pub fn seat_read_node(edges: &mut Edges, seated: CoordinateEdges) {
     }
 }
 
-/// The node a coordinate names, read one level into `T` when it renders
-/// through its template (`SourceTable::renders_through_template`), or when
-/// the render reads templates (`SourceTable::reads_templates`) and `T` reads
-/// the node as one with a record (`Prepare::reads_record`), its changed
-/// edges carried into the read (`ReadCtx::with_changed`); `None` for any
-/// other, or when `T` reads nothing.
-pub(crate) fn read_edited<T: Prepare>(coord: &NodeCoordinate, ctx: &RenderContext<'_>) -> Result<Option<T>, CoordinateError> {
-    let through = ctx.sources.renders_through_template(coord.into());
-    if !through && !ctx.sources.reads_templates() {
+/// The node a coordinate names, read one level into `T` when the render reads
+/// templates (`SourceTable::reads_templates`) and `T` reads the node as one
+/// with a record (`Prepare::reads_record`), its changed edges carried into
+/// the read (`ReadCtx::with_changed`); `None` for any other, or when `T`
+/// reads nothing.
+pub(crate) fn read_templated<T: Prepare>(coord: &NodeCoordinate, ctx: &RenderContext<'_>) -> Result<Option<T>, CoordinateError> {
+    if !ctx.sources.reads_templates() {
         return Ok(None);
     }
-    read_one_level::<T>(coord, ctx, |grammar, display| through || T::reads_record(grammar, display))
+    read_one_level::<T>(coord, ctx, |grammar, display| T::reads_record(grammar, display))
 }
 
 /// The node `coord` names, read one level into `T` when `admits` takes its
@@ -487,10 +485,9 @@ fn read_one_level<T: Prepare>(coord: &NodeCoordinate, ctx: &RenderContext<'_>, a
     node.transpose().map_err(|error| unread(coord, &error))
 }
 
-/// The parsed node `at` names, written into `w` as a render writes a node
-/// whose own inner side a write replaced: read one level into `T`, prepared, and rendered from its
-/// template, each node under it as the render's table decides; as its
-/// source bytes when the table says it renders as them
+/// The parsed node `at` names, written into `w`: read one level into `T`,
+/// prepared, and rendered from its template, each node under it as the
+/// render's table decides; as its source bytes when the table says it renders as them
 /// (`SourceTable::renders_as_source`), as a record's render writes it
 /// (`RecordGrammar::render_entry`).
 ///
@@ -508,7 +505,7 @@ pub fn render_read_node<T: Prepare + crate::render::Render>(at: crate::slot::Nod
     node.render(w)
 }
 
-/// The refusal of a render whose edited coordinate `coord` its read refused.
+/// The refusal of a render whose coordinate `coord` its read refused.
 #[must_use]
 pub fn unread(coord: &NodeCoordinate, error: &crate::read::ReadError) -> CoordinateError {
     CoordinateError::Unread { handle: coord.handle(), detail: format!("{error:?}") }

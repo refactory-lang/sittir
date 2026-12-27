@@ -4316,7 +4316,7 @@ function objectMembersOf(typeName: string): string {
 	return `object${typeName}`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'TREE', 'INPUT', 'ERROR_KIND_ID', 'startOf', 'placeSlot', 'callSetter', 'objectSlot', 'objectSlots', 'objectList', 'ownedList', 'listLength', 'listSeparatorOf', 'listOption', 'readInterior', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLoneDelimiter', 'storedSlotRead', 'objectLeading', 'objectTrailing', 'triviaWith', 'handleUpdate', 'handleWithEdits', 'objectRender', 'objectEngine', 'objectDispose', 'showPosition', 'leafView', 'interiorLeafView', 'errorView', 'handleToString', 'handleSave', 'renderText', 'leafLiteral'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'TREE', 'INPUT', 'ERROR_KIND_ID', 'startOf', 'placeSlot', 'callSetter', 'objectSlot', 'objectSlots', 'objectList', 'ownedList', 'listLength', 'listSeparatorOf', 'listOption', 'readInterior', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLoneDelimiter', 'storedSlotRead', 'triviaLeading', 'triviaTrailing', 'triviaWith', 'handleUpdate', 'handleWithEdits', 'objectRender', 'objectEngine', 'objectDispose', 'showPosition', 'leafView', 'interiorLeafView', 'errorView', 'handleToString', 'handleSave', 'renderText', 'leafLiteral'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'ListViewWrapper', 'NodeData', 'ObjectLink', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

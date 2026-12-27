@@ -101,13 +101,8 @@ export interface AnyUntypedNode {
 
 	/** Render this node to source text. */
 	$render?: () => string;
-	/** The node's trivia positions (`leading`, `trailing`); see {@link TriviaSetter}.
-	 *
-	 * `any[]` in the base type so per-grammar narrowed signatures
-	 * (`(LineComment | BlockComment | ...)[]`) remain assignable —
-	 * function parameters are contravariant, and `unknown` would
-	 * reject narrower argument types. A leaf has no `with`, so the base type
-	 * promises none. */
+	/** The node's trivia positions (`leading`, `trailing`); see {@link TriviaSetter}. A leaf has no `with`, so the base
+	 * type promises none. */
 	$trivia?: Omit<TriviaSetter, 'with'>;
 }
 
@@ -168,18 +163,13 @@ export type TriviaItem<Trivia> = Trivia | ErrorNode;
 export type GrammarTriviaEntry<Trivia> = TriviaItem<Trivia> | string;
 
 /**
- * The trivia positions of a node: `leading` and `trailing`. Called with items, a position
- * sets its entries, keeps the other position, and returns the node, so calls chain; called
- * with none, it returns the entries the position holds. An item is a trivia node or the
- * text of a comment. A parsed alias envelope and its content are one source node whose
- * comments belong to the envelope: the content's positions read none, and a write through
- * the content lands on the envelope.
+ * The trivia positions of a node: `leading` and `trailing`. Each returns the entries the position holds and takes no
+ * arguments. A changed copy is made with `with`, and the node itself is changed through its `$update`. A parsed alias
+ * envelope and its content are one source node whose comments belong to the envelope: the content's positions read none.
  */
 export interface TriviaSetter<Self = AnyUntypedNode, Trivia = any> {
 	leading(): readonly TriviaItem<Trivia>[];
-	leading(...items: GrammarTriviaEntry<Trivia>[]): Self;
 	trailing(): readonly TriviaItem<Trivia>[];
-	trailing(...items: GrammarTriviaEntry<Trivia>[]): Self;
 	/**
 	 * Returns a copy of the node with the sides named replaced, and leaves the node as it was. An empty array clears a
 	 * side; a side that is absent or `undefined` keeps what the node holds. Given no side, it returns the node itself.

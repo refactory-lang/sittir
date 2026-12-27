@@ -186,9 +186,6 @@ export declare function arenaCopy(engine: object, batch: Uint32Array): number
  */
 export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan: string | undefined | null, depth: number | undefined | null, read: readonly [number, number] | undefined): string
 
-/** r" `isEmpty` for the node a read left that the key `node` names. */
-export declare function arenaIsEmpty(engine: object, node: number, read: readonly [number, number] | undefined): boolean
-
 /**
  * r" The bytes the built arena's chunks take, and of them the
  * r" bytes their counts take: `{ chunks, counts }`. A diagnostic.
@@ -326,15 +323,6 @@ export declare const CELL_BLANK_UNIT: number
 export type ChildPosition = number
 
 /**
- * A second tree over the nodes and the source of the live tree
- * `treeId`, with the sides written to that one so far as its own
- * (`ParsedTree::copied`): the id it answers names the same nodes by
- * the same indexes. `disposeTree` drops it. Refuses a tree that is
- * not live.
- */
-export declare function copyTree(treeId: TreeId): TreeId
-
-/**
  * r" The flag of a built entry's count byte the handle its
  * r" builder returned holds (`count::OWNED`).
  */
@@ -406,12 +394,10 @@ export declare const HELD_DROPPED: number
 
 /**
  * r" The tags `arenaRelease` reads (`count::held`): a record, a
- * r" run, a side record, a `TextRef` or pool entry, a read's list
- * r" of replaced ranges.
+ * r" run, a side record, a `TextRef` or pool entry, a result's
+ * r" replacement table.
  */
 export declare const HELD_RECORD: number
-
-export declare const HELD_REPLACED: number
 
 export declare const HELD_RUN: number
 
@@ -420,13 +406,6 @@ export declare const HELD_SIDE: number
 export declare const HELD_TABLE: number
 
 export declare const HELD_TEXT: number
-
-/**
- * Whether the node at `index` of the live tree `treeId` is empty:
- * no child of it has width. Refuses a tree that is not live and an
- * index naming no node of it.
- */
-export declare function isEmpty(treeId: TreeId, index: NodeIndex): boolean
 
 /**
  * r" The bits a kind takes in a record header and a `TextRef` head,
@@ -574,16 +553,6 @@ export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | 
 export declare function readEntryText(engine: object, entry: number, start?: number | undefined | null, end?: number | undefined | null, limit?: number | undefined | null): string
 
 /**
- * r" The bytes of the unit the key `node` names, a site of a
- * r" record the read `read` left (as `with_read_node` takes it), in
- * r" that read's source, as `{ start, end }`. Refuses an engine
- * r" already disposed, a number that is no key, a read no longer
- * r" the one named, a name whose record lies outside it, and a site
- * r" the source's parse finds no unit at.
- */
-export declare function readUnitSpan(engine: object, node: number, read: readonly [number, number] | undefined): import('@sittir/types').ByteSpan
-
-/**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with
  * r" no copy: for a chunk of its records, `data`, a `Uint32Array`
  * r" over every word of it; for a `TextRef` chunk, `refs`; and
@@ -593,10 +562,8 @@ export declare function readUnitSpan(engine: object, node: number, read: readonl
  * r" wrote. A chunk's memory never moves while the
  * r" chunk lives, so a view taken once stays good and shows every
  * r" later write: the entries a later read appends past an earlier
- * r" one's in the open chunk they share, and a word written in
- * r" place, such as a read's list of replaced ranges. A reader
- * r" keeps no copy of such a word. Freeing the chunk, or disposing
- * r" the engine, detaches both. Refuses an engine already disposed
+ * r" one's in the open chunk they share. Freeing the chunk, or
+ * r" disposing the engine, detaches both. Refuses an engine already disposed
  * r" and a runtime that does not allow external array buffers.
  */
 export declare function readWords(engine: object, chunk: number): { allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null
@@ -738,13 +705,6 @@ export declare const SIDE_FIELD_POSITIONS: number
 
 export declare const SIDE_FIELD_READ: number
 
-/**
- * r" A read's own side record's list of replaced ranges: its mask
- * r" bit, the words of one entry, and its key word's layout
- * r" (`arena::side::Replaced`).
- */
-export declare const SIDE_FIELD_REPLACED: number
-
 export declare const SIDE_FIELD_RUN: number
 
 export declare const SIDE_FIELD_SEPARATOR_KIND: number
@@ -791,12 +751,6 @@ export declare const SIDE_INNER: number
  */
 export declare const SIDE_LEADING: number
 
-export declare const SIDE_REPLACED_SIDE_BITS: number
-
-export declare const SIDE_REPLACED_SITE_SHIFT: number
-
-export declare const SIDE_REPLACED_SLOT: number
-
 export declare const SIDE_SITE_SIDE_BITS: number
 
 export declare const SIDE_SLOT_ENTRY_SEPARATOR: number
@@ -810,8 +764,6 @@ export declare const SIDE_WORDS_EDGES: number
 export declare const SIDE_WORDS_POSITION: number
 
 export declare const SIDE_WORDS_READ: number
-
-export declare const SIDE_WORDS_REPLACED: number
 
 export declare const SIDE_WORDS_SITE: number
 
@@ -907,10 +859,9 @@ export declare function treeMemory(): { trees: number; counted: number; reported
 
 /**
  * The entries of `side` (`leading`, `trailing` or `inner`) of the
- * node at `index` of the live tree `treeId`: the ones a write gave
- * it, else the ones the tree's trivia placement assigns it. Refuses a
- * tree that is not live, an index naming no node of it, and any
- * other side.
+ * node at `index` of the live tree `treeId`: the ones the tree's
+ * trivia placement assigns it. Refuses a tree that is not live, an
+ * index naming no node of it, and any other side.
  */
 export declare function triviaSide(treeId: TreeId, index: NodeIndex, side: string): import('@sittir/types').WireNode[]
 
@@ -928,20 +879,3 @@ export declare function unitSides(treeId: TreeId, index: NodeIndex): import('@si
  * (`save_rendered`), answering whether it wrote.
  */
 export declare function writeText(path: string, text: string, create: boolean): boolean
-
-/**
- * Replace `side` of the node at `index` of the live tree `treeId`
- * with `entries`. A built record among them (`{ $type, $record }`)
- * is a record of this engine's built arena, and renders from it
- * wherever the side renders. Refuses as `triviaSide` does.
- */
-export declare function writeTriviaSide(treeId: number, index: number, side: string, entries: import('@sittir/types').WireNode[]): void
-
-/**
- * Replace each side `units` gives (`{ slot, item, leading?,
- * trailing?, inner? }`) of a unit child of the node at `index` of
- * the live tree `treeId`, as `writeTriviaSide` replaces a node's
- * side; the unit sides `units` does not give stay. Refuses as
- * `writeTriviaSide` does, and a unit no child of the node is.
- */
-export declare function writeUnitSides(treeId: number, index: number, units: import('@sittir/types').UnitSidesWire[]): void

@@ -28,11 +28,10 @@ const noRead = (): never => {
 };
 const NO_READS: Pick<
 	Records,
-	'read' | 'parse' | 'unitSpan' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator'
+	'read' | 'parse' | 'query' | 'snapshotLayouts' | 'slotLayouts' | 'slotSeparator'
 > = {
 	read: () => undefined,
 	parse: noRead,
-	unitSpan: noRead,
 	query: { descendants: noRead, planHolds: noRead },
 	snapshotLayouts: noRead,
 	slotLayouts: noRead,
@@ -537,7 +536,7 @@ describe('a built arena', () => {
 		const node = build.tupleExpressionElements({ delimiter: Delimiter.Trailing }, build.identifier('a'), build.identifier('b'));
 		const { arena } = arenaRefOf(node)!;
 		const at = builtRecordOf(node, arena)!;
-		arena.writeLeafSide(at, 2, 0, 'leading', [3]);
+		arena.writeLeafSide(at, 2, 0, 'leading', [3], node);
 		const copy = arena.view(arena.copy(node, node.$type));
 		const copiedAt = builtRecordOf(copy, arena)!;
 		expect(copiedAt).not.toBe(at);
@@ -550,7 +549,7 @@ describe('a built arena', () => {
 		const under = sideUnderRows(arena, side!);
 		expect([under === side, under === sideUnderRows(arena, ownSide!)]).toEqual([false, false]);
 		expect(decodeBuiltSide(arena.words(under, 1), wordOf(under, format!), format!)).toEqual({ delimiter: Delimiter.Trailing, separator: undefined, slots: undefined });
-		arena.writeLeafSide(at, 2, 0, 'leading', [5]);
+		arena.writeLeafSide(at, 2, 0, 'leading', [5], node);
 		expect([at, copiedAt].map((holder) => arena.leafSide(holder, 2, 0, 'leading', null))).toEqual([[5], [3]]);
 	});
 

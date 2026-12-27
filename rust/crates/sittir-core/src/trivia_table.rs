@@ -68,14 +68,6 @@ impl TriviaSide {
     }
 }
 
-impl HeapBytes for TriviaSide {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Leading | Self::Trailing | Self::Inner => 0,
-        }
-    }
-}
-
 
 /// An entry the assignment gives a side: an extra or an `ERROR` by its
 /// descendant index, or an extra that is a layout member
@@ -93,14 +85,6 @@ impl Assigned {
     pub fn index(self) -> NodeIndex {
         match self {
             Self::Extra(at) | Self::Error(at) | Self::Member(at) => at,
-        }
-    }
-}
-
-impl HeapBytes for Assigned {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Extra(_) | Self::Error(_) | Self::Member(_) => 0,
         }
     }
 }
@@ -550,16 +534,6 @@ impl Walk {
     pub fn span(&self, index: NodeIndex) -> (u32, u32) {
         self.spans.get(index)
     }
-}
-
-/// Whether the node at `index` is empty: no child of it holds sides
-/// (`Kid::holder`), a named unit with no offsets holding them unless
-/// `zero_width` says its kind has no text in a source, so the assignment
-/// gives it the trivia between its own tokens as `inner`.
-#[must_use]
-pub fn is_empty(nodes: &mut dyn Nodes<'_>, index: NodeIndex, zero_width: &dyn Fn(KindId) -> bool) -> bool {
-    let kids = nodes.kids(index);
-    !kids.iter().any(|kid| kid.holder() || (kid.named && !kid.entry() && nodes.is_unit(kid.index) && !zero_width(kid.grammar)))
 }
 
 /// The walk under the node at descendant `index` of the tree `nodes`

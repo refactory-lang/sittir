@@ -120,18 +120,17 @@ export namespace wrap {
 		output: string[],
 		node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
 		kindEntries: readonly KindEnumEntry[],
-		ctx: EmitWrapConfig,
-		shared: HandleShared
+		ctx: EmitWrapConfig
 	): boolean {
 		const { nodeMap } = ctx;
 		if (!node.rawFactoryName) return false;
 		if (node.modelType === 'supertypeEnvelope') {
 			const list = envelopeListOf(node, nodeMap);
-			if (list === undefined) return viewPlaces(output, node, kindEntries, ctx, shared);
+			if (list === undefined) return viewPlaces(output, node, kindEntries, ctx);
 			output.push(emitEnvelopeOverListHandle(node, list, kindEntries));
 			return true;
 		}
-		return viewPlaces(output, node, kindEntries, ctx, shared);
+		return viewPlaces(output, node, kindEntries, ctx);
 	}
 }
 
@@ -139,13 +138,12 @@ function viewPlaces(
 	output: string[],
 	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: EmitWrapConfig,
-	shared: HandleShared
+	ctx: EmitWrapConfig
 ): boolean {
 	const { nodeMap } = ctx;
 	const places = recordPlacesOf(node, nodeMap);
 	if (places === undefined) return false;
-	output.push(emitRecordHandle(node, kindEntries, ctx, places, shared));
+	output.push(emitRecordHandle(node, kindEntries, ctx, places));
 	return true;
 }
 
@@ -250,10 +248,6 @@ function accessorSlotsOf(node: AuthoredCompound | AssembledList | AssembledAlias
 		const hoist = hoistOf(node, accessor, kindEntries, nodeMap);
 		return hoist === undefined ? accessor : { ...accessor, hoist };
 	});
-}
-
-export interface HandleShared {
-	inner: boolean;
 }
 
 function handleReadExpr({ slot, config }: AccessorSlot, places: RecordPlaces): string {
@@ -366,7 +360,7 @@ function handleListParts(node: AuthoredCompound | AssembledList | AssembledAlias
 	return plan.viewPlan === undefined || owner === undefined ? NO_LIST : ownerListParts(plan.viewPlan, owner, places, prefix);
 }
 
-function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], ctx: EmitWrapConfig, places: RecordPlaces, shared: HandleShared): string {
+function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindEntries: readonly KindEnumEntry[], ctx: EmitWrapConfig, places: RecordPlaces): string {
 	const { nodeMap } = ctx;
 	const parsedType = declaredParsedType(node);
 	const plan = seatPlanOf(node, ctx, kindEntries);
@@ -392,7 +386,6 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 	}
 	const list = handleListParts(node, plan, kindEntries, nodeMap, places, prefix);
 	const trivia = triviaPositionsOf(node.kind, ctx);
-	if (trivia?.inner === true) shared.inner = true;
 	const stamp = envelopesOverList(node, nodeMap).length > 0 ? [] : typeStampLines(node, kindEntries);
 	return [
 		...functions,
@@ -428,7 +421,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
 		receivedMembers('$with', ctx.settersOf(node.kind).map((name) => `${name}: O.${setterMember(name)}`)),
-		triviaMembers(trivia, (side) => `$trivia$${side}`),
+		triviaMembers(trivia),
 		...(isInterior ? [`  node.$verbatim = opaqueTextOf(${['node', ...requiredTextWord(accessors, places)].join(', ')});`] : []),
 		...presence,
 		...list.after,
@@ -442,15 +435,6 @@ function requiredTextWord(accessors: readonly AccessorSlot[], places: RecordPlac
 	return required === undefined ? [] : [required.word];
 }
 
-function handleSharedLines(shared: HandleShared): string[] {
-	const trivia = (side: string): string[] => [
-		`function $trivia$${side}(this: Received<RecordPosition>, ...items: unknown[]): unknown {`,
-		`  return handleTrivia(receiverOf(this, '$trivia.${side}'), _wrap, '${side}', items);`,
-		'}'
-	];
-	return [...trivia('leading'), ...trivia('trailing'), ...(shared.inner ? trivia('inner') : [])];
-}
-
 export class WrapEmitter implements CodegenEmitter<string> {
 	readonly #ctx: EmitWrapConfig;
 	readonly #kindEntries: readonly KindEnumEntry[];
@@ -459,7 +443,6 @@ export class WrapEmitter implements CodegenEmitter<string> {
 	readonly #rootKind: string | undefined;
 	readonly #views: string[] = [];
 	readonly #viewKinds = new Set<string>();
-	readonly #shared: HandleShared = { inner: false };
 	#rootTreeTypeName: string | undefined;
 	#rootMember: string | undefined;
 
@@ -485,7 +468,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 	}
 
 	#emitView(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>): void {
-		if (wrap.view(this.#views, node, this.#kindEntries, this.#ctx, this.#shared)) this.#viewKinds.add(node.kind);
+		if (wrap.view(this.#views, node, this.#kindEntries, this.#ctx)) this.#viewKinds.add(node.kind);
 	}
 
 	dispatchNode(kind: string, node: AssembledNode): void {
@@ -597,7 +580,6 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			''
 		];
 		for (const source of this.#views) lines.push(source, '');
-		if (this.#views.length > 0) lines.push(...handleSharedLines(this.#shared), '');
 		lines.push(
 			'function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {',
 			'  switch (data.$type) {',
@@ -650,7 +632,6 @@ const WRAP_UTILS = [
 	'handleSave',
 	'handleSnapshot',
 	'handleToString',
-	'handleTrivia',
 	'handleUpdate',
 	'handleWithEdits',
 	'hoistElements',
@@ -678,5 +659,8 @@ const WRAP_UTILS = [
 	'recordPresent',
 	'refuseJSON',
 	'rowData',
+	'triviaInner',
+	'triviaLeading',
+	'triviaTrailing',
 	'triviaWith'
 ];

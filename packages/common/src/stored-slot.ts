@@ -108,16 +108,6 @@ export function standsAt(node: unknown, link: ObjectLink, key: string, item: num
 	return own != null && own.link === link && own.key === key && own.item === item;
 }
 
-export function wasReadAt(node: unknown, link: ObjectLink | null, key: string): boolean {
-	const own = isHeld(node) ? (node as Partial<Held>).$link : undefined;
-	return own != null && own.key === key && isSamePlace(own.link, link);
-}
-
-function isSamePlace(one: ObjectLink | null, other: ObjectLink | null): boolean {
-	if (one === null || other === null) return false;
-	return one === other || (one.key === other.key && one.item === other.item && isSamePlace(one.link, other.link));
-}
-
 /** Whether `node` is typed: it carries the methods `withMethods` attaches, so a wrap or a builder produced it. */
 export function isTypedNode(node: object): boolean {
 	return typeof (node as { readonly $render?: unknown }).$render === 'function';

@@ -2,10 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { addressOf, cellFormatOf, nativeEngineOf } from '@sittir/common/engine';
-import { recordOf, snapshotOf, treeOf, writeTrivia } from '@sittir/common/utils';
+import { recordOf, treeOf } from '@sittir/common/utils';
 import { sideEntryOf } from '../../common/src/built-arena.ts';
 import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
-import { coordinateIndex, coordinateOf, keyName, sitedLeaf } from '../../common/src/node-data.ts';
+import { writeTrivia } from '../../common/src/sides.ts';
+import { coordinateIndex, coordinateOf, keyName, sitedLeaf, unitSidesOf } from '../../common/src/node-data.ts';
 import { getActiveBackend } from '../src/backend.js';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
@@ -65,7 +66,7 @@ function arenaEngine() {
 	};
 }
 
-const writtenEntry = (node: object) => sideEntryOf(node, arenaRefOf(node)!.arena, arenaRefOf(node)!.arena.engine())!;
+const writtenEntry = (node: object) => sideEntryOf(node, arenaRefOf(node)!.arena)!;
 
 const recordEngine = () => rust.createEngine();
 
@@ -158,9 +159,9 @@ describe('a built arena rendered natively', () => {
 		const [holder, word, item] = siteOf(sitedLeaf(statement.name())!.$site);
 		const arena = arenaRefOf(statement)!.arena;
 		const entry = writtenEntry(b.blockComment(b.blockCommentRegular(' c ')));
-		expect(() => arena.writeLeafSide(0, word!, item!, 'leading', [entry])).toThrow(/record address 0/);
+		expect(() => arena.writeLeafSide(0, word!, item!, 'leading', [entry], statement)).toThrow(/record address 0/);
 		expect(rs.render(statement).toString()).toBe('fn x() {}');
-		arena.writeLeafSide(holder!, word!, item!, 'leading', [entry]);
+		arena.writeLeafSide(holder!, word!, item!, 'leading', [entry], statement);
 		expect(rs.render(statement).toString()).toBe('fn /* c */ x() {}');
 	});
 
@@ -274,27 +275,14 @@ describe('a built arena rendered natively', () => {
 			expect((treeOf(leaf)!.arena!.named(at as never) as { $text(): string }).$text()).toBe('f');
 		});
 
-		it("reads back as its builder's node from a parsed unit's side", async () => {
+		it("reads back as its builder's node from a unit's side", async () => {
 			const engine = await recordEngine();
-			const block = (engine.parse('fn f() {\n    ;\n    x();\n}\n').statements()[0] as unknown as { body(): object }).body();
-			const tree = treeOf(block)!;
-			const holder = (block as { readonly $at: number }).$at;
-			const read = tree.arena!.readOfView(block);
-			const key = (site: readonly [number, number]): number => coordinateIndex({ $node: holder, $site: site, $span: { start: 0, end: 0 }, $type: 0 } as never, tree.arena!.format.nodeId);
-			const sites = Array.from({ length: 16 }, (_, word) => [word + 1, 0] as const);
-			const comments = sites.map(() => engine.build.blockComment(engine.build.blockCommentRegular(' c ')));
-			const unit = sites.findIndex((site, n) => {
-				try {
-					tree.writeTriviaSide!(key(site), read, 'leading', [writtenEntry(comments[n]!)]);
-				} catch {
-					return false;
-				}
-				return (tree.unitSides!(holder, block) as readonly unknown[]).length > 0 || (tree.writeTriviaSide!(key(site), read, 'leading', []), false);
-			});
-			expect(unit).not.toBe(-1);
-			const [entry, ...rest] = (tree.unitSides!(holder, block) as readonly { leading: readonly { $equals(other: unknown): boolean }[] }[])[0]!.leading;
-			expect([rest.length, entry?.$equals(comments[unit])]).toEqual([0, true]);
-			expect(JSON.stringify(snapshotOf(block))).toContain('" c "');
+			const root = engine.parse('fn f() {\n    ;\n    x();\n}\n');
+			const block = () => (root.statements()[0] as unknown as { body(): { $update(edit: (draft: any) => void): void } }).body();
+			const comment = engine.build.blockComment(engine.build.blockCommentRegular(' c '));
+			block().$update((draft) => void draft.statements[0].$trivia.with({ leading: [comment] }));
+			const units = unitSidesOf(block()) as unknown as readonly { readonly slot: string; readonly item: number; readonly leading: readonly { $equals(other: unknown): boolean }[] }[];
+			expect(units.map(({ slot, item, leading }) => [slot, item, leading.length, leading[0]!.$equals(comment)])).toEqual([['_statements', 0, 1, true]]);
 		});
 	});
 

@@ -5,19 +5,19 @@ import { decodeIndex, isCoordinate, type TreeHandle } from '../src/read.ts';
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });
 
-type Sides = Required<Pick<TreeHandle, 'triviaSide' | 'writeTriviaSide'>>;
+type Sides = Required<Pick<TreeHandle, 'triviaSide'>>;
 
 /** The descendant indexes of a parsed source file's statements, and its tree's trivia sides. */
 function parsed(source: string): { statements: number[]; sides: Sides } {
 	const { root, tree } = rs.diagnostics.parseAndRead(source);
 	const handle: TreeHandle = tree;
-	const { triviaSide, writeTriviaSide } = handle;
-	if (triviaSide === undefined || writeTriviaSide === undefined) throw new Error('a parsed tree reads its trivia sides');
+	const { triviaSide } = handle;
+	if (triviaSide === undefined) throw new Error('a parsed tree reads its trivia sides');
 	const statements = (root as unknown as { _statements: unknown[] })._statements.map((statement) => {
 		if (!isCoordinate(statement)) throw new Error('expected a coordinate');
 		return decodeIndex(statement.$treeHandle);
 	});
-	return { statements, sides: { triviaSide, writeTriviaSide } };
+	return { statements, sides: { triviaSide } };
 }
 
 describe('the trivia table through the tree handle', () => {
@@ -28,16 +28,6 @@ describe('the trivia table through the tree handle', () => {
 		expect([comment.$type, comment.$span]).toEqual([rs.kinds.LineComment, { start: 0, end: 4 }]);
 		expect(layout).toBe(rs.kinds.Blankline);
 		expect(rest).toEqual([]);
-	});
-
-	it("reads a write to a statement's side back, and leaves its sibling's sides as the parse placed them", () => {
-		const { statements, sides } = parsed('fn f() {}\n// c\nfn g() {}\n');
-		const [f = -1, g = -1] = statements;
-		const placed = sides.triviaSide(f, 'trailing');
-		expect(sides.triviaSide(g, 'leading')).not.toEqual([]);
-		sides.writeTriviaSide(g, undefined, 'leading', []);
-		expect(sides.triviaSide(g, 'leading')).toEqual([]);
-		expect(sides.triviaSide(f, 'trailing')).toEqual(placed);
 	});
 
 	it('refuses a side that is none of the three', () => {

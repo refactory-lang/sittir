@@ -22,7 +22,8 @@ import { storedNodeOf, StoredNode } from './stored-node.ts';
 import { refusePartOfOpaque, storedSlotRead } from './stored-slot.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
-import { isNode, isNodeValue, rebuilt, setSides, setSlots, sideRead, unitSideRead, withOptions, writeUnitSides, type SlotChange } from './utils.ts';
+import { setSides, sideRead, unitSideRead, writeUnitSides } from './sides.ts';
+import { isNode, isNodeValue, rebuilt, setSlots, withOptions, type SlotChange } from './utils.ts';
 import { checkFilled } from './verify-structure.ts';
 
 type Slots = Readonly<Record<string, unknown>>;
@@ -1167,8 +1168,10 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#placesUnitSides(holder: DraftItem, slot: string, held: unknown, stored: readonly UnitSidesWire[]): boolean {
+		if (held instanceof DraftList ? [...held.touched()].some(isUnit) : isUnit(held)) return true;
+		if (held instanceof DraftList && !held.changed && this.#handle.arena !== undefined) return false;
 		const key = this.#keyOf(holder.kind, slot);
-		return stored.some((unit) => unit.slot === key) || (held instanceof DraftList ? [...held.touched()].some(isUnit) : isUnit(held));
+		return stored.some((unit) => unit.slot === key);
 	}
 
 	#placeUnitSides(holder: DraftItem, made: unknown, parts: readonly string[], changes: ReadonlyMap<string, unknown>): void {

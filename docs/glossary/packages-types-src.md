@@ -98,15 +98,15 @@ An ERROR region read as a value. `$text()` returns the region's own bytes, a met
 
 ### `packages/types/src/core-types.ts::TriviaSetter`
 
-`$trivia` over a grammar's trivia union: called with entries (rest arguments are leading, or one `{ leading, trailing }` object) or through `leading`/`trailing`, it rebuilds the node; called with no arguments, `leading`/`trailing` read the stored entries. With its defaults (`Self = AnyUntypedNode`, `Trivia = any`) it is the loose `$trivia` every `AnyUntypedNode` may carry, so a grammar's narrower setter is assignable to it. `with(sides)` returns a changed copy, or the node itself when no side is given; it returns `Self`, as the in-place setters do.
+`$trivia` over a grammar's trivia union: `leading()` and `trailing()` read the entries of a side and take no arguments. With its defaults (`Self = AnyUntypedNode`, `Trivia = any`) it is the loose `$trivia` every `AnyUntypedNode` may carry, so a grammar's narrower setter is assignable to it. `with(sides)` returns a changed copy, or the node itself when no side is given; its type is `Self`.
 
 ### `packages/types/src/engine-api.ts::NodeMethods`
 
-The members every built and wrapped node carries: `$render`, `toString` (its text, so a node renders inside a template string) and `$trivia` over the grammar's trivia union (`Trivia`, defaulting to `any` like `TriviaSetter`'s). The polymorphic `this` makes it self-referential, because a `$trivia` position setter writes the node's own trivia and hands back that same node, typed as the same kind. NodeNs' default `Built` is the node with these methods. `$update(callback)`, typed by the grammar's default builder namespace `Build`: the callback's `draft` and `build` come from the node it is called on through a generic `this`, so one signature serves every kind and a union of kinds gets a union of drafts. A generated grammar gives every node type `NodeMethods<typeof ir>`; `Build` defaults to `unknown` for a node type written without a grammar.
+The members every built and wrapped node carries: `$render`, `toString` (its text, so a node renders inside a template string) and `$trivia` over the grammar's trivia union (`Trivia`, defaulting to `any` like `TriviaSetter`'s). The polymorphic `this` makes it self-referential, because `$trivia.with` gives a node typed as the same kind. NodeNs' default `Built` is the node with these methods. `$update(callback)`, typed by the grammar's default builder namespace `Build`: the callback's `draft` and `build` come from the node it is called on through a generic `this`, so one signature serves every kind and a union of kinds gets a union of drafts. A generated grammar gives every node type `NodeMethods<typeof ir>`; `Build` defaults to `unknown` for a node type written without a grammar.
 
 ### `packages/types/src/engine-api.ts::GrammarInnerTrivia`
 
-The inner trivia of a node that realizes empty: `inner()` reads its inner entries and `inner(...items)` rebuilds the node with them. `with(sides)` takes `inner` beside the outer sides, for a node of an empty form.
+The inner trivia of a node that realizes empty: `inner()` reads its inner entries. `with(sides)` takes `inner` beside the outer sides, for a node of an empty form.
 
 ### `packages/types/src/engine-api.ts::LanguageAPI`
 
@@ -3880,7 +3880,7 @@ As `leading`, for a part that holds nothing else.
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia::with`
 
-Names sides and gives each its whole content, where a node's `$trivia.leading(…)` sets one side: a draft has one way to change comments, and it says by omission which sides stay.
+Names sides and gives each its whole content, as a node's `$trivia.with` does: there is one way to change comments, and it says by omission which sides stay.
 
 ### `packages/types/src/draft-surface.ts::DraftCallback`
 

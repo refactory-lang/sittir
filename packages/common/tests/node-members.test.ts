@@ -13,9 +13,8 @@ import {
 	rebuilt,
 	renderText,
 	seatWith,
-	triviaInner,
-	triviaSide
 } from '../src/utils.ts';
+import { setSides, sideRead } from '../src/sides.ts';
 
 const comment = (text: string): AnyUntypedNode => factoryNode({ $type: 9, $text: text });
 const facts = (inner: readonly string[] = []) => ({
@@ -63,31 +62,31 @@ describe('rebuilt', () => {
 	});
 });
 
-describe('trivia positions', () => {
-	it('set a position and keep the other, return the node, and read back with no items', () => {
+describe('the sides of a node', () => {
+	it('are written one by one, each keeping the others, and read back', () => {
 		const handle = handleOf();
 		const node = factoryNode({ $type: 1 }) as AnyUntypedNode;
-		expect(triviaSide(node, handle, 'leading', [comment('// a')])).toBe(node);
-		expect(triviaSide(node, handle, 'trailing', [comment('// b')])).toBe(node);
+		setSides(node, handle, { leading: [comment('// a')] });
+		setSides(node, handle, { trailing: [comment('// b')] });
 		expect(node.$_layout?.trivia?.leading).toHaveLength(1);
-		expect(triviaSide(node, handle, 'trailing', [])).toBe(node.$_layout?.trivia?.trailing);
-		expect(triviaSide(factoryNode({ $type: 1 }) as AnyUntypedNode, handle, 'leading', [])).toEqual([]);
+		expect(sideRead(node, handle, 'trailing')).toBe(node.$_layout?.trivia?.trailing);
+		expect(sideRead(factoryNode({ $type: 1 }) as AnyUntypedNode, handle, 'leading')).toEqual([]);
 	});
 
-	it('refuse with no engine', () => {
+	it('are not read with no engine', () => {
 		const node = factoryNode({ $type: 1 }) as AnyUntypedNode;
-		expect(() => triviaSide(node, undefined, 'leading', [])).toThrow('node has no engine');
+		expect(() => sideRead(node, undefined, 'leading')).toThrow('node has no engine');
 	});
 
-	it('write inner entries only to an empty node of a kind with an inner site', () => {
+	it('hold inner entries only on an empty node of a kind with an inner site', () => {
 		const handle = handleOf(['block']);
 		const empty = factoryNode({ $type: 1, _statements: [] }) as unknown as AnyUntypedNode;
-		expect(triviaInner(empty, handle, [comment('// x')])).toBe(empty);
+		setSides(empty, handle, { inner: [comment('// x')] });
 		expect(empty.$_layout?.trivia?.inner).toHaveLength(1);
-		expect(triviaInner(empty, handle, [])).toHaveLength(1);
+		expect(sideRead(empty, handle, 'inner')).toHaveLength(1);
 		const full = factoryNode({ $type: 1, _statements: [1] }) as unknown as AnyUntypedNode;
-		expect(() => triviaInner(full, handle, [comment('// x')])).toThrow('not empty');
-		expect(() => triviaInner(factoryNode({ $type: 2 }) as AnyUntypedNode, handle, [comment('// x')])).toThrow('no inner site');
+		expect(() => setSides(full, handle, { inner: [comment('// x')] })).toThrow('not empty');
+		expect(() => setSides(factoryNode({ $type: 2 }) as AnyUntypedNode, handle, { inner: [comment('// x')] })).toThrow('no inner site');
 	});
 });
 

@@ -9,6 +9,8 @@ import {
 	refuseJSON,
 	nodeEquals,
 	RECEIVER,
+	triviaLeading,
+	triviaTrailing,
 	handleUpdate,
 	handleToString,
 	leafLiteral,
@@ -19,8 +21,6 @@ import {
 	storeList,
 	leafText,
 	RELEASE_COUNT,
-	leafLeading,
-	leafTrailing,
 	handleRender,
 	handleEngine,
 	handleDispose
@@ -98,7 +98,7 @@ function leafIdentifier(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -136,7 +136,7 @@ function leafImmediateIdentifier(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 
@@ -307,7 +307,7 @@ function leafStringContentText(
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 

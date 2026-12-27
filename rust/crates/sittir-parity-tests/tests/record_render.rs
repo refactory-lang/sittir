@@ -410,36 +410,30 @@ fn an_error_inside_a_token_of_one_piece_renders_as_its_source_in_both_storages()
 }
 
 #[test]
-fn a_node_s_inside_is_its_own_and_its_first_item_keeps_its_leading_comment_while_a_write_of_it_is_refused() {
+fn a_node_s_inside_is_its_own_and_its_first_item_keeps_its_leading_comment() {
     use sittir_core::nodes::Nodes;
     use sittir_core::trivia_table::TriviaSide::{Inner, Leading};
     type TypeScript = Renders<sittir_typescript::TypeScriptGrammar, sittir_typescript::render::AnyNode>;
     let renders: TypeScript = Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts };
     let mut engine = renders.engine();
     let source = "x([/* A */ a, /* B */ b]);\n";
-    let mut tree = TypeScript::parse(&mut engine, source);
+    let tree = TypeScript::parse(&mut engine, source);
     let array = node_spanning(&tree, source, "array", "[/* A */ a, /* B */ b]");
     let first = |nodes: &mut dyn Nodes<'_>, at: NodeIndex| nodes.kids(at).iter().find(|kid| kid.named && !kid.extra).expect("a first item").index;
     let commented = |entries: &[sittir_core::trivia::TriviaEntry<_>]| entries.iter().any(|entry| !entry.is_layout());
     let over = renders.read(&tree);
     let name = over.name(array).expect("the array has a record");
-    let refusal = "trivia: array is not empty; attach to a child with leading/trailing";
-    for written in [false, true] {
-        if written {
-            assert_eq!(tree.write_trivia_side(array, Inner, Vec::new()).expect_err("an inner side of a node with items"), refusal, "object storage");
-        }
-        let item = first(&mut tree.nodes(), array);
-        assert_eq!((tree.trivia_side(array, Inner).len(), commented(&tree.trivia_side(item, Leading))), (0, true), "object storage, written: {written}");
-        let read = over
-            .engine
-            .read_named(over.read, name, |records, at| {
-                let item = first(&mut records.nodes(), at);
-                (records.trivia_side(at, Inner).len(), commented(&records.trivia_side(item, Leading)))
-            })
-            .expect("the records read")
-            .expect("a read wrote the record");
-        assert_eq!(read, (0, true), "arena storage, written: {written}");
-    }
+    let item = first(&mut tree.nodes(), array);
+    assert_eq!((tree.trivia_side(array, Inner).len(), commented(&tree.trivia_side(item, Leading))), (0, true), "object storage");
+    let read = over
+        .engine
+        .read_named(over.read, name, |records, at| {
+            let item = first(&mut records.nodes(), at);
+            (records.trivia_side(at, Inner).len(), commented(&records.trivia_side(item, Leading)))
+        })
+        .expect("the records read")
+        .expect("a read wrote the record");
+    assert_eq!(read, (0, true), "arena storage");
 }
 
 #[test]

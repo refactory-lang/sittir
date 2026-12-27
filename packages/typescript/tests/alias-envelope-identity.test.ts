@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { writeUnitSides } from '@sittir/common/utils';
+import { writeUnitSides } from '../../common/src/sides.ts';
 import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });

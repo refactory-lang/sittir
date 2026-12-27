@@ -143,7 +143,7 @@ macro_rules! napi_engine {
                 }
             }
             if let Some(tree) = LIVE_TREES.with(|trees| trees.borrow_mut().remove(&tree_id)) {
-                let _ = $crate::napi_engine::dispose(&env, tree);
+                drop(tree);
             }
         }
 
@@ -151,20 +151,6 @@ macro_rules! napi_engine {
         /// taken.
         fn next_tree_id() -> ::napi::Result<$crate::engine::TreeClaim> {
             $crate::engine::claim_tree_id().ok_or_else(|| ::napi::Error::from_reason(format!("this process exhausted its {} tree ids", $crate::engine::MAX_TREE_ID)))
-        }
-
-        /// A second tree over the nodes and the source of the live tree
-        /// `treeId`, with the sides written to that one so far as its own
-        /// (`ParsedTree::copied`): the id it answers names the same nodes by
-        /// the same indexes. `disposeTree` drops it. Refuses a tree that is
-        /// not live.
-        #[::napi_derive::napi]
-        pub fn copy_tree(env: ::napi::Env, tree_id: $crate::types::TreeId) -> ::napi::Result<TreeId> {
-            let claim = next_tree_id()?;
-            let copy_id = claim.id();
-            let copy = with_live_tree(&env, tree_id, |parsed| parsed.copied(claim).map_err(::napi::Error::from_reason))?;
-            LIVE_TREES.with(|trees| $crate::engine::change_trees(trees).map(|mut trees| trees.insert(copy_id, copy))).map_err(::napi::Error::from_reason)?;
-            with_live_tree(&env, copy_id, |_| Ok(copy_id.0))
         }
 
         /// Runs `f` on the live tree `tree_id`, refusing a tree that is not
@@ -531,10 +517,9 @@ macro_rules! napi_engine {
         }
 
         /// The entries of `side` (`leading`, `trailing` or `inner`) of the
-        /// node at `index` of the live tree `treeId`: the ones a write gave
-        /// it, else the ones the tree's trivia placement assigns it. Refuses a
-        /// tree that is not live, an index naming no node of it, and any
-        /// other side.
+        /// node at `index` of the live tree `treeId`: the ones the tree's
+        /// trivia placement assigns it. Refuses a tree that is not live, an
+        /// index naming no node of it, and any other side.
         #[::napi_derive::napi(ts_return_type = "import('@sittir/types').WireNode[]")]
         pub fn trivia_side(
             env: ::napi::Env,
@@ -544,45 +529,6 @@ macro_rules! napi_engine {
         ) -> ::napi::Result<Vec<$crate::trivia::TriviaEntry<<$grammar as $crate::engine::EngineGrammar>::Trivia>>> {
             let side = $crate::napi_engine::trivia_side_from_wire(&side)?;
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.trivia_side(index, side)))
-        }
-
-        /// Replace `side` of the node at `index` of the live tree `treeId`
-        /// with `entries`. A built record among them (`{ $type, $record }`)
-        /// is a record of this engine's built arena, and renders from it
-        /// wherever the side renders. Refuses as `triviaSide` does.
-        #[::napi_derive::napi(ts_args_type = "treeId: number, index: number, side: string, entries: import('@sittir/types').WireNode[]")]
-        pub fn write_trivia_side(
-            env: ::napi::Env,
-            tree_id: $crate::types::TreeId,
-            index: $crate::types::NodeIndex,
-            side: String,
-            entries: Vec<$crate::trivia::TriviaEntry<<$grammar as $crate::engine::EngineGrammar>::Trivia>>,
-        ) -> ::napi::Result<()> {
-            let side = $crate::napi_engine::trivia_side_from_wire(&side)?;
-            let store = with_live_node(&env, tree_id, index, |parsed, index| {
-                parsed.write_trivia_side(index, side, entries).map_err(::napi::Error::from_reason)?;
-                Ok(parsed.store().clone())
-            })?;
-            $crate::napi_engine::settle(&env, &store)
-        }
-
-        /// Replace each side `units` gives (`{ slot, item, leading?,
-        /// trailing?, inner? }`) of a unit child of the node at `index` of
-        /// the live tree `treeId`, as `writeTriviaSide` replaces a node's
-        /// side; the unit sides `units` does not give stay. Refuses as
-        /// `writeTriviaSide` does, and a unit no child of the node is.
-        #[::napi_derive::napi(ts_args_type = "treeId: number, index: number, units: import('@sittir/types').UnitSidesWire[]")]
-        pub fn write_unit_sides(
-            env: ::napi::Env,
-            tree_id: $crate::types::TreeId,
-            index: $crate::types::NodeIndex,
-            units: Vec<$crate::layout::UnitSides<<$grammar as $crate::engine::EngineGrammar>::Trivia>>,
-        ) -> ::napi::Result<()> {
-            let store = with_live_node(&env, tree_id, index, |parsed, index| {
-                parsed.write_unit_sides(index, units).map_err(::napi::Error::from_reason)?;
-                Ok(parsed.store().clone())
-            })?;
-            $crate::napi_engine::settle(&env, &store)
         }
 
         /// The text `span` covers in the source of the live tree `treeId`:
@@ -599,14 +545,6 @@ macro_rules! napi_engine {
                     ::napi::Error::from_reason(format!("{}..{} is not a span of tree {tree_id}'s source", span.start, span.end))
                 })
             })
-        }
-
-        /// Whether the node at `index` of the live tree `treeId` is empty:
-        /// no child of it has width. Refuses a tree that is not live and an
-        /// index naming no node of it.
-        #[::napi_derive::napi]
-        pub fn is_empty(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<bool> {
-            with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.is_empty(index)))
         }
 
         /// How much of its layout the live tree `treeId` stores apart from
@@ -869,8 +807,8 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const COUNT_SATURATED: u32 = $crate::arena::count::SATURATED as u32;
             /// The tags `arenaRelease` reads (`count::held`): a record, a
-            /// run, a side record, a `TextRef` or pool entry, a read's list
-            /// of replaced ranges.
+            /// run, a side record, a `TextRef` or pool entry, a result's
+            /// replacement table.
             #[::napi_derive::napi]
             pub const HELD_RECORD: u32 = $crate::arena::count::held::RECORD;
             #[::napi_derive::napi]
@@ -879,8 +817,6 @@ macro_rules! napi_engine {
             pub const HELD_SIDE: u32 = $crate::arena::count::held::SIDE;
             #[::napi_derive::napi]
             pub const HELD_TEXT: u32 = $crate::arena::count::held::TEXT;
-            #[::napi_derive::napi]
-            pub const HELD_REPLACED: u32 = $crate::arena::count::held::REPLACED;
             #[::napi_derive::napi]
             pub const HELD_TABLE: u32 = $crate::arena::count::held::TABLE;
             /// Set beside a tag in a release batch: the caller already
@@ -988,19 +924,6 @@ macro_rules! napi_engine {
             pub const SIDE_INNER: u32 = $crate::trivia_table::TriviaSide::Inner.code();
             #[::napi_derive::napi]
             pub const SIDE_SITE_SIDE_BITS: u32 = $crate::arena::side::RowFields::SIDE_BITS;
-            /// A read's own side record's list of replaced ranges: its mask
-            /// bit, the words of one entry, and its key word's layout
-            /// (`arena::side::Replaced`).
-            #[::napi_derive::napi]
-            pub const SIDE_FIELD_REPLACED: u32 = $crate::arena::side::field::REPLACED;
-            #[::napi_derive::napi]
-            pub const SIDE_WORDS_REPLACED: u32 = $crate::arena::side::field::REPLACED_WORDS;
-            #[::napi_derive::napi]
-            pub const SIDE_REPLACED_SIDE_BITS: u32 = $crate::arena::side::Replaced::SIDE_BITS;
-            #[::napi_derive::napi]
-            pub const SIDE_REPLACED_SLOT: u32 = $crate::arena::side::Replaced::SLOT;
-            #[::napi_derive::napi]
-            pub const SIDE_REPLACED_SITE_SHIFT: u32 = $crate::arena::side::Replaced::SITE_SHIFT;
             /// A side record's fields after a list's settings, up to a parsed
             /// node's run, the words a slot entry takes and the one that holds
             /// its separator, a node's packed word's kind mask and its alias
@@ -1170,20 +1093,6 @@ macro_rules! napi_engine {
                 })
             }
 
-            /// The bytes of the unit the key `node` names, a site of a
-            /// record the read `read` left (as `with_read_node` takes it), in
-            /// that read's source, as `{ start, end }`. Refuses an engine
-            /// already disposed, a number that is no key, a read no longer
-            /// the one named, a name whose record lies outside it, and a site
-            /// the source's parse finds no unit at.
-            #[::napi_derive::napi(ts_return_type = "import('@sittir/types').ByteSpan")]
-            pub fn read_unit_span(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<$crate::types::Span> {
-                let engine = engine_of(engine)?;
-                let name = $crate::napi_engine::named_key(node)?;
-                let read = $crate::napi_engine::supplied_read(&engine, name, read)?;
-                engine.read_unit_span(read, name).map_err(|e| ::napi::Error::from_reason(e.to_string()))
-            }
-
             /// `slotLayouts` for the node a read left that the key `node` names.
             #[::napi_derive::napi(ts_return_type = "import('@sittir/types').SlotLayoutWire[]")]
             pub fn arena_slot_layouts(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<Vec<$crate::layout::SlotLayout>> {
@@ -1201,12 +1110,6 @@ macro_rules! napi_engine {
             #[::napi_derive::napi(ts_return_type = "import('../src/types.ts').TSKindId | null")]
             pub fn arena_slot_separator(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<Option<$crate::types::KindId>> {
                 with_read_node(engine, node, read, |tree, index| Ok(tree.slot_separator(index)))
-            }
-
-            /// `isEmpty` for the node a read left that the key `node` names.
-            #[::napi_derive::napi]
-            pub fn arena_is_empty(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, #[napi(ts_arg_type = "readonly [number, number] | undefined")] read: $crate::napi_engine::RouteRead) -> ::napi::Result<bool> {
-                with_read_node(engine, node, read, |tree, index| Ok(tree.is_empty(index)))
             }
 
             /// `descendants` for a node a read left records of in the built
@@ -1269,10 +1172,8 @@ macro_rules! napi_engine {
             /// wrote. A chunk's memory never moves while the
             /// chunk lives, so a view taken once stays good and shows every
             /// later write: the entries a later read appends past an earlier
-            /// one's in the open chunk they share, and a word written in
-            /// place, such as a read's list of replaced ranges. A reader
-            /// keeps no copy of such a word. Freeing the chunk, or disposing
-            /// the engine, detaches both. Refuses an engine already disposed
+            /// one's in the open chunk they share. Freeing the chunk, or
+            /// disposing the engine, detaches both. Refuses an engine already disposed
             /// and a runtime that does not allow external array buffers.
             #[::napi_derive::napi(ts_return_type = "{ allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null")]
             pub fn read_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, chunk: f64) -> ::napi::Result<Option<$crate::napi_engine::Made>> {
@@ -2226,34 +2127,6 @@ pub fn take_freed<T>(_store: &crate::trivia_store::TriviaStore<T>) -> Option<Vec
     None
 }
 
-/// Drops `tree`, then settles its store (`settle`) when that freed what a
-/// view into the store's buffers may read: a built record a side of the
-/// tree held (`ParsedTree::release_sides`).
-///
-/// # Errors
-///
-/// What `settle` refuses.
-#[cfg(feature = "arena")]
-pub fn dispose<G: crate::engine::EngineGrammar>(env: &napi::Env, mut tree: crate::engine::ParsedTree<G>) -> napi::Result<()> {
-    if !tree.release_sides() {
-        return Ok(());
-    }
-    let store = crate::engine::Backing::store(&tree).clone();
-    drop(tree);
-    settle(env, &store)
-}
-
-/// Drops `tree`: without the arena no chunk is freed.
-///
-/// # Errors
-///
-/// None.
-#[cfg(not(feature = "arena"))]
-pub fn dispose<G: crate::engine::EngineGrammar>(_env: &napi::Env, tree: crate::engine::ParsedTree<G>) -> napi::Result<()> {
-    drop(tree);
-    Ok(())
-}
-
 /// The entries a release batch names (`arena_release`): each pair of
 /// numbers an address and its form, with whether its caller already dropped
 /// its count to zero (`held::DROPPED`).
@@ -2379,10 +2252,6 @@ where
         self.table(at).source_of(at)
     }
 
-    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        std::ptr::addr_eq(self.table(one), self.table(other)) && self.table(one).same_source(one, other)
-    }
-
     fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
         self.table(at).byte_facts(at)
     }
@@ -2419,16 +2288,8 @@ where
         self.table(at).frames(at)
     }
 
-    fn holes(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, crate::render::RenderError> {
-        self.table(at).holes(at)
-    }
-
     fn slot_layouts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         self.table(at).slot_layouts(at)
-    }
-
-    fn renders_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.table(at).renders_through_template(at)
     }
 
     fn renders_as_source(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {

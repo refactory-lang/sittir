@@ -134,7 +134,8 @@ export interface NodeMethods<Build = unknown> {
 	 * language, and what it changes is written into the tree once it returns. A callback that changes nothing leaves the
 	 * tree and its views as they were. After a change every node read from the tree before it is out of date, this one
 	 * too unless it is the root: read them again from the root, which a caller who edits through a child keeps, above all
-	 * across an `await`.
+	 * across an `await`. To change many nodes of one tree, change them all in one callback on the root: reading a list
+	 * again after each change makes every item of it again.
 	 *
 	 * @param callback - A synchronous function that changes the draft; what it returns is ignored.
 	 * @throws When the node's engine is disposed, when the node was released or read before another change of its tree,
@@ -156,7 +157,7 @@ export interface SavesFile {
 }
 
 /**
- * The trivia a node holds: its leading and trailing sides, read and written through `$trivia`. Every node
+ * The trivia a node holds: its leading and trailing sides, read through `$trivia`. Every node
  * holds them but a node of an extra's kind and the nodes it is made of: an extra gets no extras. A leaf has no
  * `$trivia.with`: its sides change through `$update`.
  */
@@ -166,7 +167,6 @@ export interface HoldsTrivia<Trivia = any, Leaf extends boolean = false> {
 
 export interface GrammarInnerTrivia<N, Trivia> {
 	inner(): readonly TriviaItem<Trivia>[];
-	inner(...items: GrammarTriviaEntry<Trivia>[]): N;
 	/**
 	 * Returns a copy of the node with the sides named replaced, the inner side included, and leaves the node as it was.
 	 * An empty array clears a side; a side that is absent or `undefined` keeps what the node holds.

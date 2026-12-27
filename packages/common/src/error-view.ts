@@ -1,24 +1,14 @@
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { handleDispose, OWN_LINK, RECEIVER, receiverOf, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+import { handleDispose, OWN_LINK, RECEIVER, type RecordHandle, type RecordPosition } from './handle.ts';
 import { nodeEquals } from './equals.ts';
 import { refuseJSON } from './json-refusal.ts';
 import type { TreeHandle } from './read.ts';
 import { positionWords } from './record-view.ts';
 import type { WrapNode } from './stored-slot.ts';
-import { handleEngine, handleOf, handleQuery, handleRender, handleSnapshot, handleToString, handleUpdate, triviaSide } from './utils.ts';
+import { handleEngine, handleQuery, handleRender, handleSnapshot, handleToString, handleUpdate, triviaLeading, triviaTrailing } from './utils.ts';
 
 function errorText(this: RecordHandle): string {
 	return this.$tree.arena!.errorText(this);
-}
-
-function leading(this: Received<RecordPosition>, ...items: unknown[]): unknown {
-	const node = receiverOf(this, '$trivia.leading');
-	return triviaSide(node, handleOf(node), 'leading', items);
-}
-
-function trailing(this: Received<RecordPosition>, ...items: unknown[]): unknown {
-	const node = receiverOf(this, '$trivia.trailing');
-	return triviaSide(node, handleOf(node), 'trailing', items);
 }
 
 function viewError(data: RecordPosition, tree: TreeHandle): object {
@@ -46,7 +36,7 @@ function viewError(data: RecordPosition, tree: TreeHandle): object {
 		$update: handleUpdate,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$trivia = { leading, trailing, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, [RECEIVER]: node };
 	return node;
 }
 

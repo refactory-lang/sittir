@@ -4,7 +4,6 @@ import { blankArmStored } from './blank-arm.ts';
 import { spelledMember } from './spelled.ts';
 import { arenaRefOf } from './built-ref.ts';
 import type { TextRefFields } from './text-ref.ts';
-import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
 import { treeNativeSlots, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
 import { type Arena } from './built-arena.ts';
@@ -114,30 +113,12 @@ function recordListSetting(holder: RecordPosition, decode: (words: ChunkWords, a
 	return decode(words, start, held.records.format);
 }
 
-const rows = new WeakMap<object, Record<string, unknown>>();
-
-export function rowOf(node: RecordPosition, wrap: (data: object, tree: TreeHandle) => unknown): Record<string, unknown> {
-	const known = rows.get(node);
-	if (known !== undefined) return known;
-	const row = wrap(rowData(node) as object, node.$tree) as Record<string, unknown>;
-	undoIfFillFails(rows, node, undefined);
-	rows.set(node, row);
-	return row;
-}
-
 /** The read data of a read's record in the built arena whose kind has no view: its kind and source text. */
 export function rowData(stub: RecordPosition): unknown {
 	const at = coordinateOf(stub);
 	if (at === undefined) throw new Error('a record view names no row');
 	if (stub.$tree.arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
 	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined, positionWords(stub), undefined, undefined, stub.$tree.arena.linkOf(stub));
-}
-
-type Members = Readonly<Record<string, (...args: unknown[]) => unknown>>;
-
-/** A handle's trivia `side` read or written with `items`, through its row's `$trivia`. */
-export function rowTrivia(node: RecordPosition, wrap: (data: object, tree: TreeHandle) => unknown, side: string, items: readonly unknown[]): unknown {
-	return (rowOf(node, wrap).$trivia as Members)[side]!(...items);
 }
 
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which it takes from the arena when asked, by `text` when its caller read its TextRef, else by `span` from the source, and its coordinate, which names it by its holder and site. */

@@ -1,6 +1,6 @@
 //! The native record writer: a native node's records, children before
 //! parents, in a built arena, with the side record of each node's layout and
-//! its print settings, and its trivia moved into the store of written sides.
+//! its print settings, and its trivia moved into the store of sides.
 //! A parsed tree's records are written by direct hydration (`hydrate`); this
 //! writer writes built records from native nodes, as the record fuzz and the
 //! render parity tests build them, in the form the engine's builders write:
@@ -8,7 +8,6 @@
 //!
 //! The derive writes each node type's `WriteCell` through these helpers.
 
-use crate::heap::HeapBytes;
 use super::{Address, ArenaError, ArenaChunks, BuiltWriter, Cell, CellWord, SideRecord, SideSlot};
 use crate::layout::{NodeLayout, UnitSides};
 use crate::record::HEADER_WORDS;
@@ -63,7 +62,7 @@ enum LeafSides<T> {
     Copied(Vec<(TriviaSide, Vec<CompactEntry>)>),
 }
 
-impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
+impl<'a, T: Clone> RecordSink<'a, T> {
     /// A built write's sink into `chunks`, its trivia kept in `store`.
     pub fn built(chunks: &'a mut ArenaChunks, store: &'a TriviaStore<T>, link: &'a mut Link<'a>) -> Self
     where
@@ -242,7 +241,7 @@ impl<T, C: WriteCell<T> + ?Sized> WriteCell<T> for Box<C> {
     }
 }
 
-impl<T: Clone + HeapBytes, C: WriteCell<T>, const ADJACENT: bool> WriteCell<T> for SlotValue<C, ADJACENT> {
+impl<T: Clone, C: WriteCell<T>, const ADJACENT: bool> WriteCell<T> for SlotValue<C, ADJACENT> {
     fn write_cell(&self, sink: &mut RecordSink<'_, T>) -> Result<CellWord, ArenaError> {
         match self {
             SlotValue::Coord(coord) => coordinate_cell(sink, coord),
@@ -253,7 +252,7 @@ impl<T: Clone + HeapBytes, C: WriteCell<T>, const ADJACENT: bool> WriteCell<T> f
 
 /// Bare text is a captured string's cell, a `TextRef` of the blank kind. An
 /// `ERROR` node keeps its kind and its sides, as a built leaf (`leaf_cell`).
-impl<T: Clone + HeapBytes> WriteCell<T> for VerbatimNode<T> {
+impl<T: Clone> WriteCell<T> for VerbatimNode<T> {
     fn write_cell(&self, sink: &mut RecordSink<'_, T>) -> Result<CellWord, ArenaError> {
         match self {
             Self::Text(text) => CellWord::of(sink.writer.text_ref(KindId::BLANK, text)?, ChangedEdges::default()),
@@ -264,7 +263,7 @@ impl<T: Clone + HeapBytes> WriteCell<T> for VerbatimNode<T> {
 
 /// Detached trivia text is a `TextRef` of its kind, as a verbatim node is:
 /// its snapshot span and its adjacency are not kept.
-impl<T: Clone + HeapBytes> WriteCell<T> for TriviaText {
+impl<T: Clone> WriteCell<T> for TriviaText {
     fn write_cell(&self, sink: &mut RecordSink<'_, T>) -> Result<CellWord, ArenaError> {
         CellWord::of(sink.writer.text_ref(self.kind, &self.text)?, ChangedEdges::default())
     }
@@ -281,7 +280,7 @@ impl<T: Clone + HeapBytes> WriteCell<T> for TriviaText {
 /// `ArenaError::Unwritable` for a coordinate with no stamped kind, one
 /// naming a node of a tree, and a parsed leaf the link resolves, which only
 /// a builder places; else what `read_text_ref` refuses.
-pub fn coordinate_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, coord: &NodeCoordinate) -> Result<CellWord, ArenaError> {
+pub fn coordinate_cell<T: Clone>(sink: &mut RecordSink<'_, T>, coord: &NodeCoordinate) -> Result<CellWord, ArenaError> {
     let kind = coord.kind.ok_or(ArenaError::Unwritable("a coordinate with no stamped kind"))?;
     let changed = coord.changed();
     if let Some(name) = coord.name() {
@@ -356,7 +355,7 @@ fn bare_leaf<T>(layout: &NodeLayout<T>) -> bool {
 ///
 /// `ArenaError::Unwritable` for a leaf read from a tree, or one with a layout
 /// fact its cell and its site cannot hold; else what the arena refuses.
-pub fn leaf_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, kind: KindId, text: &str, layout: Option<&NodeLayout<T>>) -> Result<CellWord, ArenaError> {
+pub fn leaf_cell<T: Clone>(sink: &mut RecordSink<'_, T>, kind: KindId, text: &str, layout: Option<&NodeLayout<T>>) -> Result<CellWord, ArenaError> {
     let (changed, trivia) = match layout {
         None => (ChangedEdges::default(), None),
         Some(layout) if layout.at.is_some() => return Err(ArenaError::Unwritable("a node read from a tree in a built record")),
@@ -379,7 +378,7 @@ pub fn leaf_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, kind: KindI
 /// site: a record written as a child leaves them out of its side record and
 /// the answered cell holds them; a record written as a root, with no holder,
 /// keeps them in its side record. The node's trivia and its units' move into
-/// the store of written sides, keyed by its record.
+/// the store of sides, keyed by its record.
 ///
 /// # Errors
 ///
@@ -388,7 +387,7 @@ pub fn leaf_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, kind: KindI
 /// stamped word; else what `cells` or the arena refuses. A refused write
 /// gives back the counts its cells took (`release_cells_of`), and once its
 /// record is placed, releases the record.
-pub fn write_record<T: Clone + HeapBytes>(
+pub fn write_record<T: Clone>(
     sink: &mut RecordSink<'_, T>,
     kind: KindId,
     words: u32,
@@ -444,7 +443,7 @@ pub fn write_record<T: Clone + HeapBytes>(
 /// # Errors
 ///
 /// What the value's `write_cell` refuses.
-pub fn write_slot<T: Clone + HeapBytes, C: WriteCell<T>>(sink: &mut RecordSink<'_, T>, value: &C, slot: &str) -> Result<CellWord, ArenaError> {
+pub fn write_slot<T: Clone, C: WriteCell<T>>(sink: &mut RecordSink<'_, T>, value: &C, slot: &str) -> Result<CellWord, ArenaError> {
     let cell = value.write_cell(sink)?;
     keep_leaf_site(sink, slot, ItemIndex(0));
     Ok(cell)
@@ -459,7 +458,7 @@ pub fn write_slot<T: Clone + HeapBytes, C: WriteCell<T>>(sink: &mut RecordSink<'
 /// items a node's name gives, where it has no site; else what an item's
 /// `write_cell` or the arena refuses. A refused list gives back the counts
 /// its items' cells took (`release_cells`).
-pub fn write_list<'i, T: Clone + HeapBytes, C: WriteCell<T> + 'i>(sink: &mut RecordSink<'_, T>, items: impl IntoIterator<Item = &'i C>, slot: &str) -> Result<CellWord, ArenaError> {
+pub fn write_list<'i, T: Clone, C: WriteCell<T> + 'i>(sink: &mut RecordSink<'_, T>, items: impl IntoIterator<Item = &'i C>, slot: &str) -> Result<CellWord, ArenaError> {
     let items = items.into_iter();
     let mut cells = Vec::with_capacity(items.size_hint().0);
     let written = items.enumerate().try_for_each(|(item, value)| {
@@ -482,7 +481,7 @@ pub fn write_list<'i, T: Clone + HeapBytes, C: WriteCell<T> + 'i>(sink: &mut Rec
 
 /// Keeps the sides of the leaf just written, the value at `item` of the
 /// slot `slot`, for its holder to keep at this site.
-fn keep_leaf_site<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, slot: &str, item: ItemIndex) {
+fn keep_leaf_site<T: Clone>(sink: &mut RecordSink<'_, T>, slot: &str, item: ItemIndex) {
     if let Some(sides) = sink.leaf.take() {
         sink.leaves.push((slot.to_owned(), item, sides));
     }
@@ -493,7 +492,7 @@ fn keep_leaf_site<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, slot: &str
 /// # Errors
 ///
 /// What the arena refuses.
-pub fn captured_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, text: &str) -> Result<CellWord, ArenaError> {
+pub fn captured_cell<T: Clone>(sink: &mut RecordSink<'_, T>, text: &str) -> Result<CellWord, ArenaError> {
     CellWord::of(sink.writer.text_ref(KindId::BLANK, text)?, ChangedEdges::default())
 }
 
@@ -503,7 +502,7 @@ pub fn captured_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, text: &
 /// # Errors
 ///
 /// What the arena refuses.
-pub fn opaque_token<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, side: &mut SideRecord, text: &str) -> Result<(), ArenaError> {
+pub fn opaque_token<T: Clone>(sink: &mut RecordSink<'_, T>, side: &mut SideRecord, text: &str) -> Result<(), ArenaError> {
     side.at = Some(sink.writer.kept_text(text)?);
     side.opaque_token = true;
     Ok(())

@@ -37,13 +37,6 @@ pub struct NodeCoordinate {
     pub carried: Option<Box<CoordinateCarried>>,
 }
 
-impl HeapBytes for NodeCoordinate {
-    fn heap_bytes(&self) -> usize {
-        let Self { tree: _, index: _, end: _, span: _, kind: _, edges, carried } = self;
-        edges.heap_bytes() + carried.heap_bytes()
-    }
-}
-
 /// What a coordinate carries past its place in a tree, kept off the read's
 /// own path in one box (`NodeCoordinate::carried`): what JavaScript wrote on
 /// a coordinate it sent back, the node's name where its records outlive
@@ -60,13 +53,6 @@ pub struct CoordinateCarried {
     /// The derived facet the delimiter token its name names renders in,
     /// which its holder's prepare chose (`delimiters::fill`).
     pub(crate) facet: Option<String>,
-}
-
-impl HeapBytes for CoordinateCarried {
-    fn heap_bytes(&self) -> usize {
-        let Self { changed: ChangedEdges { leading: _, trailing: _ }, name: _, facet } = self;
-        facet.as_ref().map_or(0, String::capacity)
-    }
 }
 
 /// The edges of a node whose neighbour is not the one its source had there.
@@ -114,13 +100,6 @@ impl HeapBytes for SeamArm {
 pub struct CoordinateEdges {
     pub before: Option<SeamArm>,
     pub after: Option<SeamArm>,
-}
-
-impl HeapBytes for CoordinateEdges {
-    fn heap_bytes(&self) -> usize {
-        let Self { before, after } = self;
-        before.heap_bytes() + after.heap_bytes()
-    }
 }
 
 /// A parsed node as a source table is asked about it and a render writes it:
@@ -511,15 +490,6 @@ pub enum SlotValue<T, const ADJACENT: bool = false> {
     Coord(NodeCoordinate),
     /// The content is in this message.
     Node(T),
-}
-
-impl<T: HeapBytes, const ADJACENT: bool> HeapBytes for SlotValue<T, ADJACENT> {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Coord(coord) => coord.heap_bytes(),
-            Self::Node(node) => node.heap_bytes(),
-        }
-    }
 }
 
 impl<T, const ADJACENT: bool> SlotValue<T, ADJACENT> {

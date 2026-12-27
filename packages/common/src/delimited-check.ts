@@ -6,7 +6,8 @@ import { dataOf } from './handle.ts';
 import { enterPath, Leave, type NodeDataLayout, sidesOf } from './node-data.ts';
 import { storedSlotValues } from './record-view.ts';
 import { handleArenaOf } from './built-ref.ts';
-import { isNode, nodeText, spanOf, writeTrivia } from './utils.ts';
+import { writeTrivia } from './sides.ts';
+import { isNode, nodeText, spanOf } from './utils.ts';
 
 export interface DelimitedSpec {
 	readonly kind: string;

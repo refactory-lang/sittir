@@ -190,7 +190,6 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
                 .map(|entry| match entry {
                     SideEntry::Source { kind, span, .. } => format!("source {} {}", kind_text::<G>(*kind), span_text(span.start, span.end)),
                     SideEntry::Layout(_) => "layout".to_owned(),
-                    SideEntry::Written(_) => "written".to_owned(),
                 })
                 .collect();
             if !entries.is_empty() {

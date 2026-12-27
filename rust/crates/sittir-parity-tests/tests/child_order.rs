@@ -24,8 +24,7 @@ use sittir_core::nodes::{Kid, Nodes as _};
 use sittir_core::options::{KindFlags, ResolvedOptions};
 use sittir_core::read::{ReadNode, Router};
 use sittir_core::slot::{ChangedEdges, NodeCoordinate};
-use sittir_core::trivia_store::Place;
-use sittir_core::types::{narrow, ChildPosition, FieldId, KindId, NodeIndex};
+use sittir_core::types::{ChildPosition, FieldId, KindId, NodeId, NodeIndex, narrow};
 use sittir_parity_tests::{cell_children, edge_and_malformed_sources, fixture_sources, parsed, plain_read, records_under, rendered_text, tree_nodes, JAVA_CREATIONS};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -161,7 +160,7 @@ fn slot_walk_against_run_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
         while let Some(index) = pending.pop() {
             let kids: Vec<Kid> = nodes.kids(index).iter().copied().collect();
             pending.extend(kids.iter().map(|kid| kid.index));
-            let Some(holder) = over.place(index).and_then(Place::as_record) else { continue };
+            let Some(holder) = over.name_at(index).and_then(NodeId::as_record).map(Address) else { continue };
             let side = SideRecord::read(arena, Address(arena.words(holder, 2).expect("a header")[1])).expect("a side record");
             if !side.run.is_empty() {
                 continue;
@@ -542,7 +541,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
         while let Some(index) = pending.pop() {
             pending.extend(nodes.kids(index).iter().map(|kid| kid.index));
             let kid = nodes.kid(index);
-            let Some(at) = over.place(index).and_then(Place::as_record) else {
+            let Some(at) = over.name_at(index).and_then(NodeId::as_record).map(Address) else {
                 counts[3] += 1;
                 continue;
             };
@@ -730,7 +729,7 @@ fn run_walk_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
         while let Some(index) = pending.pop() {
             let kids: Vec<Kid> = nodes.kids(index).iter().copied().collect();
             pending.extend(kids.iter().map(|kid| kid.index));
-            let Some(holder) = over.place(index).and_then(Place::as_record) else { continue };
+            let Some(holder) = over.name_at(index).and_then(NodeId::as_record).map(Address) else { continue };
             let side = SideRecord::read(arena, Address(arena.words(holder, 2).expect("a header")[1])).expect("a side record");
             if side.run.is_empty() {
                 continue;
@@ -878,7 +877,7 @@ fn an_absent_slot_and_an_empty_list_hold_nothing_and_are_available() {
         pending.extend(nodes.kids(index).iter().map(|kid| kid.index));
         let kid = nodes.kid(index);
         if G::kind_name(ctx.stamped_kind(kid.grammar, kid.display)) == "block" {
-            block = Some((index, ctx.stamped_kind(kid.grammar, kid.display), over.place(index).and_then(Place::as_record).expect("a block's record")));
+            block = Some((index, ctx.stamped_kind(kid.grammar, kid.display), over.name_at(index).and_then(NodeId::as_record).map(Address).expect("a block's record")));
         }
     }
     let (index, kind, at) = block.expect("a block");

@@ -6,7 +6,7 @@
 //! [`cell`] encodes and decodes one slot's cell and [`side`] a record's side
 //! record. The record writer (`write_record`) writes a native node's
 //! records, children before parents. A built record's trivia is outside the arena, in the
-//! engine's store of written sides (`trivia_store`), and what a render's
+//! engine's store of sides (`trivia_store`), and what a render's
 //! prepare fills is in its overlay (`Prepared`). An engine's built records
 //! are in its `ArenaChunks`, which JavaScript's builders write.
 //!
@@ -45,7 +45,6 @@ pub mod text_ref;
 mod small;
 mod write;
 
-use crate::heap::HeapBytes;
 use std::collections::HashMap;
 use std::fmt;
 use std::sync::Arc;
@@ -73,7 +72,7 @@ pub use run_nodes::{slot_into, slots_into, NamedBytes, NodeSite, RunNodes, RunTa
 #[cfg(any(test, feature = "read-counts"))]
 pub use run_nodes::slot_values_into;
 pub use text_ref::TextRef;
-pub use side::{leaf_span, read_positions, read_source, record_span, replaced_list_of_read, read_spans, replaced_list, Replaced, RowFields, SideRecord, SideSlot};
+pub use side::{leaf_span, read_positions, read_source, record_span, read_spans, RowFields, SideRecord, SideSlot};
 
 /// A native node type's view over its records: a struct's is its
 /// `…Record<'a>`, a choice's an enum over its variants' views, chosen by the
@@ -115,7 +114,7 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 /// and what a chunk's metadata counts. It rises with each change of what one
 /// of them means, here and in `record-cell.ts`, whose engine starts on no
 /// other version.
-pub const CODEC_VERSION: u32 = 11;
+pub const CODEC_VERSION: u32 = 12;
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;
@@ -182,12 +181,6 @@ impl Address {
     }
 }
 
-impl HeapBytes for Address {
-    fn heap_bytes(&self) -> usize {
-        0
-    }
-}
-
 /// What a chunk number names while it is handed out: each hand-out of a
 /// number, a fresh one or one that came back, takes the arena's next, so an
 /// address in a chunk whose number came back names a new allocation.
@@ -229,9 +222,6 @@ pub enum ArenaError {
     /// A `repeat1` slot of `owner`, by its wire key, whose list holds no
     /// item.
     EmptyList { owner: &'static str, key: &'static str },
-    /// A render over arenas lent read-only met the node at `index`, of kind
-    /// `kind`, whose record only a write could give it.
-    ReadOnly { index: crate::types::NodeIndex, kind: crate::types::KindId },
     /// A list slot holding a leaf at `item`, past the leaf items a list slot
     /// names (`NodeId::SITE_ITEMS`).
     LeafItemPastNames { item: u32 },
@@ -239,9 +229,6 @@ pub enum ArenaError {
     /// at `holder`, asked of a row named on its own: a row's parent is known
     /// only from the node a walk reached it through.
     RowParentUnknown { holder: Address, word: u32 },
-    /// An inner side written to a node of the kind `kind` names that is not
-    /// empty (`engine::refuses_inner`).
-    NotEmpty { kind: &'static str },
 }
 
 /// A record entry whose arena, or the store that holds its sides, is gone.
@@ -261,7 +248,6 @@ impl fmt::Display for ArenaError {
             ArenaError::Released(at) => write!(f, "the node at {} was released: the chunk its record was in is freed", at.0),
             ArenaError::MissingField(key) => write!(f, "Missing field `{key}`"),
             ArenaError::EmptyList { owner, key } => write!(f, "{} on {owner}.{key}", crate::non_empty::EmptyList),
-            ArenaError::ReadOnly { index, kind } => write!(f, "a render over arenas lent read-only met node {} of kind {}, which has no record to read", index.0, kind.0),
             ArenaError::LeafItemPastNames { item } => write!(
                 f,
                 "a list slot holds a leaf at item {item}, past the {} leaf items a list slot holds in arena storage, whose node names give an item {} bits; object storage holds the list",
@@ -269,7 +255,6 @@ impl fmt::Display for ArenaError {
                 crate::types::NodeId::ITEM_BITS
             ),
             ArenaError::RowParentUnknown { holder, word } => write!(f, "the row at word {word} of the run of record {} was named on its own, so no walk reached it through its parent", holder.0),
-            ArenaError::NotEmpty { kind } => f.write_str(&crate::engine::not_empty(kind)),
         }
     }
 }
@@ -281,13 +266,6 @@ impl std::error::Error for ArenaError {}
 struct Chunk<T: ChunkUnit> {
     mem: Arc<ChunkMem<T>>,
     written: u32,
-}
-
-impl<T: ChunkUnit> HeapBytes for Chunk<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { mem, written: _ } = self;
-        crate::heap::ARC_COUNTS + std::mem::size_of::<ChunkMem<T>>() + mem.byte_len()
-    }
 }
 
 impl<T: ChunkUnit> Chunk<T> {
@@ -367,13 +345,6 @@ pub struct Arena {
     /// The shared chunk records are appended to; an oversize run's chunk is
     /// never it.
     open: u32,
-}
-
-impl HeapBytes for Arena {
-    fn heap_bytes(&self) -> usize {
-        let Self { chunks, open: _ } = self;
-        chunks.heap_bytes()
-    }
 }
 
 impl Default for Arena {

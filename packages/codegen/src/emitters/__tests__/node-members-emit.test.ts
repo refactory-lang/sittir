@@ -34,7 +34,7 @@ describe('the object builders of a grammar', () => {
 		expect(view).toContain('(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {');
 		for (const member of ['$link: route,', '$with: undefined as unknown as object,', 'callee: objectCallExpression$callee,', '$render: objectRender,', '$trivia: undefined as unknown as object,', '$engine: handle && objectEngine,', '$update: handleUpdate,', '$withEdits: handleWithEdits,', '[HANDLE]: handle,', '[INPUT]: data,']) expect(view).toContain(member);
 		expect(view).toContain('node.$with = { callee: $with$callee, keyword: $with$keyword, operator: $with$operator, [RECEIVER]: node };');
-		expect(view).toContain('node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };');
+		expect(view).toContain('node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };');
 		expect(view).not.toMatch(/_callee|=>|withMethods|withAccessors|defineProperty/);
 	});
 
@@ -79,13 +79,13 @@ describe('objectViewLines', () => {
 
 	it('adds the inner side only where the kind has one, and never a named gap', () => {
 		expect(textOf({ trivia: { inner: false } })).not.toContain('inner:');
-		expect(textOf({ trivia: { inner: true } })).toContain('inner: objectInner, with: triviaWith, [RECEIVER]: node');
+		expect(textOf({ trivia: { inner: true } })).toContain('inner: triviaInner, with: triviaWith, [RECEIVER]: node');
 		expect(textOf({ trivia: { inner: true } })).not.toContain('innerAt');
 	});
 
 	it('writes no $trivia for a kind that holds no trivia, and always holds the engine handle its shared members read', () => {
 		const text = textOf({});
-		expect(text).not.toMatch(/\$trivia|objectLeading/);
+		expect(text).not.toMatch(/\$trivia|triviaLeading/);
 		expect(text).toContain('[HANDLE]: handle,');
 		expect(text).toContain('$render: objectRender,');
 	});

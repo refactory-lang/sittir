@@ -104,7 +104,7 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 		const rust = await open('rust', '\n');
 		const whole = rust.parse('impl A {\n  const default fn b() {\n    // c');
 		expect(rust.isErrorNode(whole)).toBe(true);
-		whole.$trivia.trailing('/* d */');
+		whole.$update((draft: any) => void draft.$trivia.with({ trailing: ['/* d */'] }));
 		expect(String(rust.render(whole))).toBe('impl A {\n  const default fn b() {\n    // c\n/* d */');
 	});
 
@@ -124,8 +124,7 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 
 		it.each([
 			['a changed copy', (root: any) => root.$trivia.with({ trailing: ['# d'] })],
-			['an update', (root: any) => updated(root, (draft) => draft.$trivia.with({ trailing: ['# d'] }))],
-			['a setter', (root: any) => root.$trivia.trailing('# d')]
+			['an update', (root: any) => updated(root, (draft) => draft.$trivia.with({ trailing: ['# d'] }))]
 		])('starts a new line in a file that holds nothing else, after %s', async (_, edit) => {
 			const engine = await open('python', '\n');
 			expect(twice(engine, edit(engine.parse(ERROR)))).toBe(`${ERROR}\n# d`);

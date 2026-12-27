@@ -96,14 +96,6 @@ pub enum Depth {
     All,
 }
 
-impl HeapBytes for Depth {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Levels(_) | Self::All => 0,
-        }
-    }
-}
-
 impl Depth {
     /// One level: the node's own slots, each child with structure a coordinate.
     pub const ONE: Depth = Depth::Levels(NonZeroU32::MIN);
@@ -228,20 +220,17 @@ pub enum SideEntry<T> {
     /// one of its entries, or the blank line before a list item the source
     /// sets apart.
     Layout(TriviaEntry<T>),
-    /// An entry a write gave the side.
-    Written(TriviaEntry<T>),
 }
 
 impl<T> SideEntry<T> {
     pub fn into_entry(self) -> TriviaEntry<T> {
         match self {
-            SideEntry::Source { entry, .. } | SideEntry::Layout(entry) | SideEntry::Written(entry) => entry,
+            SideEntry::Source { entry, .. } | SideEntry::Layout(entry) => entry,
         }
     }
 }
 
-/// The sides of a tree's nodes: its trivia table and its writes
-/// (`ParsedTree::trivia_side`).
+/// The sides of a tree's nodes (`ParsedTree::trivia_side`).
 pub trait SideLookup {
     /// The entries of `side` of the node at `index` as a
     /// `Vec<SideEntry<T>>` of the grammar's trivia type, without the layout
@@ -261,7 +250,7 @@ pub trait SideLookup {
     /// The first byte of the extras and `ERROR`s the leading side of the node
     /// at `index` holds as its source has them, which lie before the node:
     /// the points a snapshot measures on that side. None where the side holds
-    /// none, a write replaced it, or the lookup measures none.
+    /// none, or the lookup measures none.
     fn leading_start(&self, index: NodeIndex) -> Option<u32> {
         let _ = index;
         None
@@ -480,15 +469,14 @@ impl<'s> ReadCtx<'s> {
     }
 
     /// A seated entry in a snapshot: an extra as its text, an `ERROR` with
-    /// its span, both measured from the holder; a layout run or a written
-    /// entry as it is.
+    /// its span, both measured from the holder; a layout run as it is.
     fn snapshot_entry<T: crate::trivia::FromTriviaText>(&self, snapshot: &SnapshotCtx<'_>, side: SideEntry<T>) -> TriviaEntry<T> {
         match side {
             SideEntry::Source { kind, span, .. } => {
                 let text = crate::trivia::TriviaText::of_snapshot(kind, self.source, span, snapshot.span_of(span));
                 TriviaEntry::new(SlotValue::Node(T::from_text(text)))
             }
-            SideEntry::Layout(entry) | SideEntry::Written(entry) => entry,
+            SideEntry::Layout(entry) => entry,
         }
     }
 
@@ -1366,16 +1354,6 @@ pub fn flags_of<T: crate::trivia::FromTriviaText + 'static>(
         .collect()
 }
 
-/// The unit child `routed` names at the slot keyed `key`, at its item `item`
-/// there: the child `units_of` reads by that key and item.
-#[must_use]
-pub fn unit_child(routed: &Routed, key: &str, item: ItemIndex) -> Option<NodeIndex> {
-    unit_items(&routed.routes, routed.slots.elided).into_iter().enumerate().find_map(|(at, found)| match (routed.routes[at], found) {
-        (Route::Slot { slot, scalar: true }, Some(found)) if found == item && routed.slots.keys[slot.index()] == key => Some(routed.children[at].index),
-        _ => None,
-    })
-}
-
 impl<T: ReadNode> ReadNode for Box<T> {
     fn admits(grammar: KindId, display: KindId) -> bool {
         T::admits(grammar, display)
@@ -2063,34 +2041,39 @@ mod tests {
         assert_eq!(ctx.at_of(&root), Origin::Snapshot(PointSpan { start: Point::ZERO, end: lines.point(Span::whole(source).end).unwrap() }));
     }
 
-    /// A lookup that gives every node one leading extra, one layout run and
-    /// one written entry.
-    struct OneOfEach;
+    /// The entry a lookup seats for the extra of the source at `start..end`.
+    fn extra(start: u32, end: u32) -> SideEntry<crate::trivia::TriviaText> {
+        let span = Span { start, end };
+        SideEntry::Source { entry: TriviaEntry::new(SlotValue::Coord(NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(3), crate::types::NodeIndex(4), span))), kind: KindId(7), span }
+    }
 
-    impl SideLookup for OneOfEach {
+    /// The entry a lookup seats for the layout run `text`.
+    fn layout_run(text: &str) -> SideEntry<crate::trivia::TriviaText> {
+        SideEntry::Layout(TriviaEntry::new(SlotValue::Node(crate::trivia::TriviaText { kind: KindId(7), text: text.into(), span: None, before: None, after: None, facts: None })))
+    }
+
+    /// A lookup that gives every node two leading extras with a layout run
+    /// between them.
+    struct RunBetweenExtras;
+
+    impl SideLookup for RunBetweenExtras {
         fn side(&self, _: NodeIndex, side: TriviaSide, edge_changed: bool) -> Box<dyn std::any::Any> {
-            let text = |text: &str| TriviaEntry::new(SlotValue::Node(crate::trivia::TriviaText { kind: KindId(7), text: text.into(), span: None, before: None, after: None, facts: None }));
-            let entries: Vec<SideEntry<crate::trivia::TriviaText>> = match side {
-                TriviaSide::Leading if !edge_changed => vec![
-                    SideEntry::Source { entry: TriviaEntry::new(SlotValue::Coord(NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(3), crate::types::NodeIndex(4), Span { start: 4, end: 8 }))), kind: KindId(7), span: Span { start: 4, end: 8 } },
-                    SideEntry::Layout(text("\n")),
-                    SideEntry::Written(text("// w")),
-                ],
+            let entries = match side {
+                TriviaSide::Leading if !edge_changed => vec![extra(4, 8), layout_run("\n"), extra(9, 10)],
                 _ => Vec::new(),
             };
             Box::new(entries)
         }
     }
 
-    /// A lookup that gives every node a leading side of one layout run and
-    /// one written entry: a run at the side's outer edge.
+    /// A lookup that gives every node a leading side of one layout run and one
+    /// extra: a run at the side's outer edge.
     struct EdgeRun;
 
     impl SideLookup for EdgeRun {
         fn side(&self, _: NodeIndex, side: TriviaSide, _: bool) -> Box<dyn std::any::Any> {
-            let text = |text: &str| TriviaEntry::new(SlotValue::Node(crate::trivia::TriviaText { kind: KindId(7), text: text.into(), span: None, before: None, after: None, facts: None }));
-            let entries: Vec<SideEntry<crate::trivia::TriviaText>> = match side {
-                TriviaSide::Leading => vec![SideEntry::Layout(text(" ")), SideEntry::Written(text("// w"))],
+            let entries = match side {
+                TriviaSide::Leading => vec![layout_run(" "), extra(0, 1)],
                 _ => Vec::new(),
             };
             Box::new(entries)
@@ -2109,8 +2092,8 @@ mod tests {
             let side = ctx.layout::<crate::trivia::TriviaText>(NodeIndex(3), at.clone(), false).trivia.and_then(|trivia| trivia.leading).expect("a seated leading side");
             side.into_iter().map(|entry| entry.value().and_then(SlotValue::node).map(|text| text.text.clone()).expect("a snapshot entry is text")).collect::<Vec<_>>()
         };
-        assert_eq!(leading(NodeIndex::ROOT), [" ", "// w"], "a node inside the snapshot keeps the run its neighbour faces");
-        assert_eq!(leading(NodeIndex(3)), ["// w"], "the snapshot's own node drops the run toward a neighbour outside it");
+        assert_eq!(leading(NodeIndex::ROOT), [" ", "a"], "a node inside the snapshot keeps the run its neighbour faces");
+        assert_eq!(leading(NodeIndex(3)), ["a"], "the snapshot's own node drops the run toward a neighbour outside it");
     }
 
     #[test]
@@ -2119,20 +2102,20 @@ mod tests {
         let source = "a\n  // x\nb";
         let lines = LineTable::new(source.as_bytes());
         let measure = SnapshotCtx::new(&lines, Some(2), NodeIndex::ROOT);
-        let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar).snapshot(measure).with_sides(&OneOfEach);
+        let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar).snapshot(measure).with_sides(&RunBetweenExtras);
         let at = Origin::Snapshot(PointSpan { start: Point::ZERO, end: Point::ZERO });
         let leading = ctx.layout::<crate::trivia::TriviaText>(NodeIndex(3), at, false).trivia.and_then(|trivia| trivia.leading).expect("a seated leading side");
         let texts: Vec<_> = leading.into_iter().map(|entry| entry.value().and_then(SlotValue::node).cloned().expect("a snapshot entry is text")).collect();
         assert_eq!(texts, [
             crate::trivia::TriviaText { kind: KindId(7), text: "// x".into(), span: Some(PointSpan { start: Point { row: 0, column: 2 }, end: Point { row: 0, column: 6 } }), before: None, after: None, facts: None },
             crate::trivia::TriviaText { kind: KindId(7), text: "\n".into(), span: None, before: None, after: None, facts: None },
-            crate::trivia::TriviaText { kind: KindId(7), text: "// w".into(), span: None, before: None, after: None, facts: None },
+            crate::trivia::TriviaText { kind: KindId(7), text: "b".into(), span: Some(PointSpan { start: Point { row: 1, column: 0 }, end: Point { row: 1, column: 1 } }), before: None, after: None, facts: None },
         ]);
     }
 
     #[test]
     fn a_live_read_seats_a_side_as_the_lookup_gives_it_and_drops_a_changed_edges_runs_through_it() {
-        let mut ctx = ReadCtx::new("", crate::types::TreeId(1), |grammar, _| grammar).with_sides(&OneOfEach);
+        let mut ctx = ReadCtx::new("", crate::types::TreeId(1), |grammar, _| grammar).with_sides(&RunBetweenExtras);
         let at = || Origin::Tree(NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(3), crate::types::NodeIndex(4), Span { start: 0, end: 0 }));
         let leading = ctx.layout::<crate::trivia::TriviaText>(NodeIndex(3), at(), false).trivia.and_then(|trivia| trivia.leading);
         assert_eq!(leading.map(|entries| entries.len()), Some(3));

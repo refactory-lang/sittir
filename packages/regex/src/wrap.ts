@@ -12,7 +12,6 @@ import {
 	handleSave,
 	handleSnapshot,
 	handleToString,
-	handleTrivia,
 	handleUpdate,
 	handleWithEdits,
 	hoistRead,
@@ -23,13 +22,14 @@ import {
 	opaqueTextOf,
 	positionWords,
 	readInterior,
-	receiverOf,
 	recordFlag,
 	refuseJSON,
 	rowData,
+	triviaLeading,
+	triviaTrailing,
 	triviaWith
 } from '@sittir/common/utils';
-import type { NodeData, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
+import type { NodeData, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
 import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types';
 import { TSKindId } from './kinds.js';
@@ -84,7 +84,7 @@ function viewPattern(data: RecordPosition, tree: TreeHandle): T.Pattern.Parsed {
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Pattern.Parsed;
 }
 
@@ -117,7 +117,7 @@ function viewAlternation(data: RecordPosition, tree: TreeHandle): T.Alternation.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { terms: O.$with$terms, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Alternation.Parsed;
 }
 
@@ -150,7 +150,7 @@ function viewTerm(data: RecordPosition, tree: TreeHandle): T.Term.Parsed {
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { termGroups: O.$with$termGroups, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Term.Parsed;
 }
 
@@ -183,7 +183,7 @@ function viewLookaroundAssertion(data: RecordPosition, tree: TreeHandle): T.Look
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LookaroundAssertion.Parsed;
 }
 
@@ -229,7 +229,7 @@ function viewLookaheadAssertion(data: RecordPosition, tree: TreeHandle): T.Looka
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { operator: O.$with$operator, pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LookaheadAssertion.Parsed;
 }
 
@@ -275,7 +275,7 @@ function viewLookbehindAssertion(data: RecordPosition, tree: TreeHandle): T.Look
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { operator: O.$with$operator, pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LookbehindAssertion.Parsed;
 }
 
@@ -334,7 +334,7 @@ function viewCharacterClass(data: RecordPosition, tree: TreeHandle): T.Character
 		trailing: O.$with$trailing,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CharacterClass.Parsed;
 }
 
@@ -367,7 +367,7 @@ function viewPosixCharacterClass(data: RecordPosition, tree: TreeHandle): T.Posi
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { posixClassName: O.$with$posixClassName, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.PosixCharacterClass.Parsed;
 }
 
@@ -404,7 +404,7 @@ function viewClassRange(data: RecordPosition, tree: TreeHandle): T.ClassRange.Pa
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { start: O.$with$start, end: O.$with$end, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ClassRange.Parsed;
 }
 
@@ -446,7 +446,7 @@ function viewAnonymousCapturingGroup(data: RecordPosition, tree: TreeHandle): T.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AnonymousCapturingGroup.Parsed;
 }
 
@@ -496,7 +496,7 @@ function viewNamedCapturingGroup(data: RecordPosition, tree: TreeHandle): T.Name
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { operator: O.$with$operator, groupName: O.$with$groupName, pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.NamedCapturingGroup.Parsed;
 }
 
@@ -538,7 +538,7 @@ function viewNonCapturingGroup(data: RecordPosition, tree: TreeHandle): T.NonCap
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.NonCapturingGroup.Parsed;
 }
 
@@ -571,7 +571,7 @@ function viewZeroOrMore(data: RecordPosition, tree: TreeHandle): T.ZeroOrMore.Pa
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { lazy: O.$with$lazy, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ZeroOrMore.Parsed;
 }
 
@@ -604,7 +604,7 @@ function viewOneOrMore(data: RecordPosition, tree: TreeHandle): T.OneOrMore.Pars
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { lazy: O.$with$lazy, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.OneOrMore.Parsed;
 }
 
@@ -637,7 +637,7 @@ function viewOptional(data: RecordPosition, tree: TreeHandle): T.Optional.Parsed
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { lazy: O.$with$lazy, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Optional.Parsed;
 }
 
@@ -674,7 +674,7 @@ function viewCountQuantifier(data: RecordPosition, tree: TreeHandle): T.CountQua
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: O.$with$content, lazy: O.$with$lazy, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CountQuantifier.Parsed;
 }
 
@@ -707,7 +707,7 @@ function viewBackreferenceEscape(data: RecordPosition, tree: TreeHandle): T.Back
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { groupName: O.$with$groupName, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.BackreferenceEscape.Parsed;
 }
 
@@ -740,7 +740,7 @@ function viewNamedGroupBackreference(data: RecordPosition, tree: TreeHandle): T.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { groupName: O.$with$groupName, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.NamedGroupBackreference.Parsed;
 }
 
@@ -773,7 +773,7 @@ function viewCharacterClassEscape(data: RecordPosition, tree: TreeHandle): T.Cha
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CharacterClassEscape.Parsed;
 }
 
@@ -817,7 +817,7 @@ function viewUnicodePropertyValueExpression(
 		unicodePropertyValue: O.$with$unicodePropertyValue,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.UnicodePropertyValueExpression.Parsed;
 }
 
@@ -851,7 +851,7 @@ function viewIdentityEscape(data: RecordPosition, tree: TreeHandle): T.IdentityE
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: O.$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IdentityEscape.Parsed;
 }
@@ -910,7 +910,7 @@ function viewTermGroup(data: RecordPosition, tree: TreeHandle): T.TermGroup.Pars
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: O.$with$content, quantifier: O.$with$quantifier, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TermGroup.Parsed;
 }
 
@@ -943,7 +943,7 @@ function viewCountQuantifierGroup(data: RecordPosition, tree: TreeHandle): T.Cou
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { decimalDigits: O.$with$decimalDigits, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CountQuantifierGroup.Parsed;
 }
 
@@ -984,7 +984,7 @@ function viewCountQuantifierArm(data: RecordPosition, tree: TreeHandle): T.Count
 		countQuantifierGroup: O.$with$countQuantifierGroup,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CountQuantifierArm.Parsed;
 }
 
@@ -1025,7 +1025,7 @@ function viewCharacterClassEscapeArm(data: RecordPosition, tree: TreeHandle): T.
 		unicodePropertyValueExpression: O.$with$unicodePropertyValueExpression,
 		[RECEIVER]: node
 	};
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CharacterClassEscapeArm.Parsed;
 }
 
@@ -1061,7 +1061,7 @@ function viewUnicodePropertyValueExpressionGroup(
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { unicodePropertyName: O.$with$unicodePropertyName, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.UnicodePropertyValueExpressionGroup.Parsed;
 }
 
@@ -1107,7 +1107,7 @@ function viewInlineFlagsGroupEnable(data: RecordPosition, tree: TreeHandle): T.I
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { enabled: O.$with$enabled, pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.InlineFlagsGroupEnable.Parsed;
 }
 
@@ -1157,7 +1157,7 @@ function viewInlineFlagsGroupToggle(data: RecordPosition, tree: TreeHandle): T.I
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { enabled: O.$with$enabled, disabled: O.$with$disabled, pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.InlineFlagsGroupToggle.Parsed;
 }
 
@@ -1203,15 +1203,8 @@ function viewInlineFlagsGroupDisable(data: RecordPosition, tree: TreeHandle): T.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { disabled: O.$with$disabled, pattern: O.$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, with: triviaWith, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.InlineFlagsGroupDisable.Parsed;
-}
-
-function $trivia$leading(this: Received<RecordPosition>, ...items: unknown[]): unknown {
-	return handleTrivia(receiverOf(this, '$trivia.leading'), _wrap, 'leading', items);
-}
-function $trivia$trailing(this: Received<RecordPosition>, ...items: unknown[]): unknown {
-	return handleTrivia(receiverOf(this, '$trivia.trailing'), _wrap, 'trailing', items);
 }
 
 function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {

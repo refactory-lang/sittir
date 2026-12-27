@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { sharedEngine } from '@sittir/common/testing';
-import { LINK, readStored, sideOf, snapshotOf, writeTrivia, type Link } from '@sittir/common/utils';
-import { dataOf, INPUT, NO_READ_ROUTES, type NoReadRoute } from '../../common/src/handle.ts';
+import { LINK, readStored, sideOf, snapshotOf, type Link } from '@sittir/common/utils';
+import { BUILT_OWNER, dataOf, INPUT } from '../../common/src/handle.ts';
 import type { ReadIdentity } from '../../common/src/read.ts';
 import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
@@ -182,7 +182,7 @@ type RoutedArena = {
 	words(at: number, length: number): unknown;
 	node(at: number): object;
 	readonly format: CellFormat;
-	readonly tree: Record<'snapshotLayouts' | 'slotLayouts' | 'slotSeparator' | 'writeTriviaSide' | 'writeUnitSides', (...args: unknown[]) => unknown>;
+	readonly tree: Record<'snapshotLayouts' | 'slotLayouts' | 'slotSeparator', (...args: unknown[]) => unknown>;
 };
 const routeOf = (node: unknown): Routed => node as Routed;
 const arenaOf = (node: unknown): RoutedArena => (node as { readonly $tree: { readonly arena: RoutedArena } }).$tree.arena;
@@ -318,27 +318,15 @@ describe('the route a view carries, in arena storage', () => {
 		const [copied] = letOf(one).$trivia.leading();
 		const { root } = routeOf(one).$link!;
 		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.root === root)).toEqual([true, true, true]);
-		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.read)).toEqual([NO_READ_ROUTES[0], NO_READ_ROUTES[0], NO_READ_ROUTES[0]]);
+		expect([left, placed, copied].map((entry) => routeOf(entry).$link!.read)).toEqual([BUILT_OWNER, BUILT_OWNER, BUILT_OWNER]);
 		expect([routeOf(left).$cellWord! < -1, routeOf(left).$cellWord === routeOf(placed).$cellWord, routeOf(left).$item, routeOf(placed).$item]).toEqual([true, true, 0, 1]);
 	});
 
-	it("a built record a read's side holds names no read, so what it holds from another read still answers", () => {
-		const holder = engine.parse('fn outer() {}\n').statements()[0]!;
-		const donor = engine.parse('fn inner() {\n    g();\n}\n').statements()[0]!;
-		if (!engine.is.functionItem(donor)) throw new Error('expected a function');
-		writeTrivia(holder as object, { leading: [donor.$with.name(engine.build.identifier('renamed'))] } as never);
-		const [placed] = (holder as unknown as { readonly $trivia: { leading(): readonly unknown[] } }).$trivia.leading();
-		const body = (placed as typeof donor).body();
-		expect(JSON.stringify(body.$snapshot())).toContain('"g"');
-		expect(String(body.$render())).toContain('g();');
-		expect([routeOf(placed).$link?.read, routeOf(body).$link?.read]).toEqual([NO_READ_ROUTES[1], NO_READ_ROUTES[1]]);
-	});
 });
 
 const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, (...args: unknown[]) => unknown>;
 const READ_ARGUMENT: Readonly<Record<string, number>> = {
 	arenaDescendants: 7,
-	arenaIsEmpty: 2,
 	arenaPlanHolds: 3,
 	arenaRender: 6,
 	arenaRenderAt: 6,
@@ -346,8 +334,7 @@ const READ_ARGUMENT: Readonly<Record<string, number>> = {
 	arenaSlotLayouts: 2,
 	arenaSlotSeparator: 2,
 	arenaSnapshotLayouts: 3,
-	arenaStoredLayout: 2,
-	readUnitSpan: 2
+	arenaStoredLayout: 2
 };
 const READS_ARGUMENT: Readonly<Record<string, number>> = { render: 3, renderToFile: 5 };
 
@@ -428,7 +415,7 @@ describe('the route a query gives a node, in arena storage', () => {
 		if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
 		const shared = item.$with.name(engine.build.identifier('g')).body();
 		const [first] = nodesOf(shared.$query().$children);
-		expect([routeOf(first).$link!.read, stepsTo(routeOf(first).$link).length]).toEqual([NO_READ_ROUTES[0], 2]);
+		expect([routeOf(first).$link!.read, stepsTo(routeOf(first).$link).length]).toEqual([BUILT_OWNER, 2]);
 	});
 
 	it('shares one link among the hits of a batch that one holder holds', () => {
@@ -619,21 +606,13 @@ describe('the read a native entry is given, in arena storage', async () => {
 		expect(taking('reads?')).toEqual(Object.keys(READS_ARGUMENT));
 	});
 
-	it('is missing for the two routes that name no read, and for no other', () => {
+	it('is missing for the route that names no read, and for no other', () => {
 		const source = 'fn f() {\n    let a = b; // x\n}\n';
 		const renamed = () => functionIn(source).item.$with.name(engine.build.identifier('g'));
-		const { item: holder } = functionIn(source);
-		writeTrivia(holder as object, { leading: [renamed()] } as never);
-		const views: Readonly<Record<NoReadRoute, unknown>> = {
-			'a built owner': renamed().body(),
-			"a side's record its holder's read did not leave": (holder.$trivia.leading()[0] as unknown as ReturnType<typeof renamed>).body()
-		};
-		expect(Object.keys(views)).toEqual([...NO_READ_ROUTES]);
-		for (const [route, view] of Object.entries(views)) {
-			expect(routeOf(view).$link!.read).toBe(route);
-			const reads = readsGiven(() => askEach(view as object));
-			expect([route, reads.length > 2, reads.every((read) => read === undefined)]).toEqual([route, true, true]);
-		}
+		const view = renamed().body();
+		expect(routeOf(view).$link!.read).toBe(BUILT_OWNER);
+		const unnamed = readsGiven(() => askEach(view));
+		expect([unnamed.length > 2, unnamed.every((given) => given === undefined)]).toEqual([true, true]);
 
 		const { root } = functionIn('fn f<T>(a: i32,  b: u8) -> T {\n    // one\n    let v = [g(1), h(2, 3)]; /* two */\n    if v { k(); }\n    ;\n    v\n}\n');
 		const read = routeOf(root).$link!.read;

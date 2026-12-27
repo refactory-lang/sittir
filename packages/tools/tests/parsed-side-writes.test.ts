@@ -1,7 +1,6 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { writeTrivia, writeUnitSides } from '../../common/src/utils.ts';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
@@ -18,7 +17,11 @@ for (const [name, value] of Object.entries(addon)) {
 	};
 }
 
-const statement = (root: any, n = 0): any => root.$query().$descendants.ofType(rust.kinds.ExpressionStatement).at(n);
+const statement = (root: any, n = 0): any => [...root.statements()[0].body().statements()].at(n);
+
+const written = (node: any, sides: object): void => {
+	node.$update((draft: any) => void draft.$trivia.with(sides));
+};
 
 describe.each(STORAGES)('a side write on a parsed node (%s storage)', (nodeStorage) => {
 	it.each([
@@ -29,53 +32,50 @@ describe.each(STORAGES)('a side write on a parsed node (%s storage)', (nodeStora
 		using engine: any = await createEngine(language as any, { nodeStorage });
 		const root = engine.parse(source);
 		const node = root.$query().$descendants.ofType((language as any).kinds.ExpressionStatement).at(0);
-		writeTrivia(node, { leading: [...node.$trivia.leading()] });
+		written(node, { leading: [...node.$trivia.leading()] });
 		expect(String(root.$render())).toBe(source);
 	});
 
 	it('is the side the next read gives, and replaces the bytes its parse placed there from where they start to where the node ends', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root = rs.parse('fn f() {\n    // why\n    a;\n}\n');
-		const node = statement(root);
-		expect(node.$trivia.leading()).toHaveLength(1);
-		writeTrivia(node, { leading: [] });
-		writeTrivia(node, { trailing: [] });
-		expect(node.$trivia.leading()).toEqual([]);
+		expect(statement(root).$trivia.leading()).toHaveLength(1);
+		written(statement(root), { leading: [] });
+		written(statement(root), { trailing: [] });
+		expect(statement(root).$trivia.leading()).toEqual([]);
 		expect(String(root.$render())).toBe('fn f() {\n    a;\n}\n');
-		writeTrivia(node, { leading: [rs.build.lineComment(' new')], trailing: [rs.build.blockComment(rs.build.blockCommentRegular(' t '))] });
+		written(statement(root), { leading: [rs.build.lineComment(' new')], trailing: [rs.build.blockComment(rs.build.blockCommentRegular(' t '))] });
 		expect(String(root.$render())).toBe('fn f() {\n    // new\n    a; /* t */\n}\n');
 	});
 
 	it('renders the node it is written to from its entries and leaves every other node as its source', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root = rs.parse('fn f() {\n    g(/* inside */);\n    h();\n}\n\nfn k() {}\n');
-		statement(root, 1).$update((draft: any) => {
-			draft.$trivia.with({ leading: [rs.build.lineComment(' written')] });
-		});
+		written(statement(root, 1), { leading: [rs.build.lineComment(' written')] });
 		expect(String(root.$render())).toBe('fn f() {\n    g(/* inside */);\n    // written\n    h();\n}\n\nfn k() {}\n');
 	});
 
-	it("writes a unit's side at the bytes the unit spans", async () => {
+	it("writes a unit's side, and its holder anew between the holder's parts", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root = rs.parse('fn a() {}\n/* c */ ;\nfn b() {}\n');
-		writeUnitSides(root, [{ slot: '_statements', item: 1, trailing: [rs.build.lineComment(' t')] }]);
-		expect(String(root.$render())).toBe('fn a() {}\n/* c */ ; // t\nfn b() {}\n');
+		root.$update((draft: any) => void draft.statements[1].$trivia.with({ trailing: [rs.build.lineComment(' t')] }));
+		expect(String(root.$render())).toBe('fn a() {}\n\n/* c */ ; // t\nfn b() {}\n');
 	});
 });
 
 describe('a side write on a parsed node, in arena storage', () => {
-	it('crosses to native only to view the chunks its parse wrote and to give back a list it replaced, and for a unit, the bytes the unit spans', async () => {
+	it('crosses to native only to view the chunks its parse wrote and to give back a list it replaced, also for a unit', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse('fn f() {\n    // why\n    a;\n}\n/* c */ ;\n');
 		const node = statement(root);
 		const comment = rs.build.lineComment(' new');
 		called.length = 0;
-		writeTrivia(node, { leading: [comment], trailing: [] });
+		written(node, { leading: [comment], trailing: [] });
 		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual([]);
 		called.length = 0;
-		writeUnitSides(root, [{ slot: '_statements', item: 1, trailing: [comment] }]);
-		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual(['readUnitSpan']);
-		expect(String(root.$render())).toBe('fn f() {\n    // new\n    a;\n}\n/* c */ ; // new\n');
+		root.$update((draft: any) => void draft.statements[1].$trivia.with({ trailing: [comment] }));
+		expect(called.filter((name) => name !== 'readWords' && name !== 'arenaRelease')).toEqual([]);
+		expect(String(root.$render())).toBe('fn f() {\n    // new\n    a;\n}\n\n/* c */ ; // new\n');
 	});
 
 	it('refuses an inner side on a node that is not empty, as the trivia surface does', async () => {
@@ -83,7 +83,6 @@ describe('a side write on a parsed node, in arena storage', () => {
 		const root = ts.parse('x([/* A */ a, /* B */ b]);\n');
 		const array = root.$query().$descendants.ofType(typescript.kinds.Array).at(0);
 		expect(() => array.$trivia.with({ inner: [ts.build.comment('/* c */')] })).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
-		expect(() => writeTrivia(array, { inner: [ts.build.comment('/* c */')] })).toThrow('trivia: array is not empty; attach to a child with leading/trailing');
 		expect(String(root.$render())).toBe('x([/* A */ a, /* B */ b]);\n');
 	});
 });

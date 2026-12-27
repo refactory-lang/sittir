@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
+import { triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions } from './node-members.ts';
 
 import type { RecordLayout, RecordPlace } from './record-layout.ts';
 import { nodeRecordLayout } from './render-module.ts';
@@ -19,9 +19,9 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'storeListOptions',
 	'leafText',
 	'RELEASE_COUNT',
-	'leafLeading',
-	'leafTrailing',
-	'leafInner',
+	'triviaLeading',
+	'triviaTrailing',
+	'triviaInner',
 	'handleRender',
 	'handleToString',
 	'handleEngine',
@@ -164,8 +164,6 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 	return [`  throw new Error(${asciiJson(`${node.kind} has no record view, so a record engine cannot build it yet`)});`];
 }
 
-const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeading', trailing: 'leafTrailing', inner: 'leafInner' };
-
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
 		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number, link: Link | null): object {`,
@@ -188,7 +186,7 @@ function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions 
 		UPDATE_MEMBER_LINE,
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
-		triviaMembers(trivia, (side) => LEAF_TRIVIA[side], false),
+		triviaMembers(trivia, false),
 		'  return node;',
 		'}'
 	];

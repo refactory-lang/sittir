@@ -134,6 +134,41 @@ describe.each(['object', 'arena'] as const)('an edit writes its own range of the
 	it.each(comments)('writes a comment %s', (...one) => prints(one));
 	it.each(gone)('leaves %s in the place of a value whose comments go', (...one) => prints(one));
 	it.each([...apart, ...beside])('keeps apart %s', (...one) => prints(one));
+
+	it('moves what stands after a longer value by its difference, and no farther', () => {
+		const { build, kinds, parse } = engines.rust;
+		const source = 'fn f() { x  +=  1; }\nfn 東京() {}\n';
+		const byteOf = (text: string): number => Buffer.from(text.slice(0, text.indexOf('東京'))).length;
+		const edited = (edit: (assignment: any) => void): string => {
+			const root = parse(source);
+			edit(partOf(engines.rust, root, 'CompoundAssignmentExpr'));
+			expect(byteOf(String(root.statements()[1].$render()))).toBe(3);
+			return String(root.$render());
+		};
+		expect(byteOf(source)).toBe(24);
+		const name = edited((assignment) => assignment.$update((d: any) => { d.left = build.identifier('long'); }));
+		expect(name).toBe('fn f() { long  +=  1; }\nfn 東京() {}\n');
+		expect(byteOf(name)).toBe(27);
+		const whole = parse(source);
+		partOf(engines.rust, whole, 'ExpressionStatementTerminated').$update((d: any) => { d.expression = build.compoundAssignmentExpr({ left: 'long', operator: kinds.PlusEq, right: build.integerLiteral(1) }); });
+		expect(String(whole.$render())).toBe('fn f() { long += 1; }\nfn 東京() {}\n');
+	});
+
+	it('keeps two calls of one text apart, and two results of one edit', () => {
+		const { build, parse } = engines.rust;
+		const source = 'fn m() { [f(x), f(x)]; }\n';
+		const root = parse(source);
+		const other = partOf(engines.rust, root, 'ArrayExpression').$withEdits((d: any) => { d.elements[0].arguments[0] = build.identifier('z'); });
+		const calls = (): any[] => array(root).elements();
+		calls()[0].$update((d: any) => { d.arguments[0] = build.identifier('long'); });
+		const alone = (): readonly string[] => calls().map((call) => String(call.$render()));
+		for (let print = 0; print < 2; print++) {
+			expect(alone()).toEqual(['f(long)', 'f(x)']);
+			expect(String(root.$render())).toBe('fn m() { [f(long), f(x)]; }\n');
+			expect(String(other.$render())).toBe('[f(z), f(x)]');
+		}
+		expect(alone()).toEqual(['f(long)', 'f(x)']);
+	});
 });
 
 /** The rows of an object tree's changed nodes, from `node` down. */

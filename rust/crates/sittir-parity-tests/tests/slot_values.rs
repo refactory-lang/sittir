@@ -14,8 +14,7 @@ use sittir_core::engine::{Backing, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::query::{slot_values, QueryCtx, Slots};
-use sittir_core::trivia_store::Place;
-use sittir_core::types::{KindId, NodeIndex, SlotId};
+use sittir_core::types::{KindId, NodeId, NodeIndex, SlotId};
 use sittir_parity_tests::{edge_and_malformed_sources, fixture_sources, parsed, slot_cells, tree_nodes, JAVA_CREATIONS};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -159,7 +158,7 @@ fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G
     while let Some(index) = pending.pop() {
         let kids = nodes.kids(index);
         pending.extend(kids.iter().rev().map(|kid| kid.index));
-        let Some(at) = over.place(index).and_then(Place::as_record) else { continue };
+        let Some(at) = over.name_at(index).and_then(NodeId::as_record).map(Address) else { continue };
         let kind = arena.header_kind(at).expect("a header");
         let Some(shape) = N::shape(kind) else { continue };
         let kid = nodes.kid(index);

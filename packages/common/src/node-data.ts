@@ -3,7 +3,7 @@ import { ERROR_KIND_ID } from './error-kind.ts';
 import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { rowsWire, type NodeBase, type NodeBaseWire } from './node-base.ts';
 import { decodeIndex, isCoordinate, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
-import { assertHoldsTree, copyTreeToken, holdsTree, holdsWrittenSides, holdTreeOn, nativeHandleOf, nodeNameOf, releaseTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
+import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, nodeNameOf, releaseTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
@@ -218,7 +218,7 @@ function forEachParsedObject(value: unknown, visit: (node: Record<string, unknow
 	}
 }
 
-export function forEachReadObject(value: ReadOutput, visit: (node: Record<string, unknown>) => void): void {
+function forEachReadObject(value: ReadOutput, visit: (node: Record<string, unknown>) => void): void {
 	const work: unknown[] = [value];
 	while (work.length > 0) {
 		const next = work.pop();
@@ -309,7 +309,7 @@ export function holdsSlots(node: object): boolean {
 }
 
 /** A coordinate as node data: its four fields, holding no tree. */
-export function plainCoordinate(coordinate: { readonly $treeHandle: number; readonly $end: number; readonly $span: { readonly start: number; readonly end: number }; readonly $type?: number }): Record<string, unknown> {
+function plainCoordinate(coordinate: { readonly $treeHandle: number; readonly $end: number; readonly $span: { readonly start: number; readonly end: number }; readonly $type?: number }): Record<string, unknown> {
 	return { $treeHandle: coordinate.$treeHandle, $end: coordinate.$end, $span: { start: coordinate.$span.start, end: coordinate.$span.end }, $type: coordinate.$type };
 }
 
@@ -347,21 +347,17 @@ export function refuseErrorEntry(node: object): void {
 
 /** A tree whose trivia table answers for a node: the tree and the node's index in it. */
 interface TableAt {
-	readonly tree: TreeHandle & Required<Pick<TreeHandle, 'triviaSide' | 'writeTriviaSide'>>;
+	readonly tree: TreeHandle & Required<Pick<TreeHandle, 'triviaSide'>>;
 	readonly index: number;
 }
 
-function writesSides(tree: TreeHandle | undefined): tree is TableAt['tree'] {
-	return tree?.triviaSide !== undefined && tree.writeTriviaSide !== undefined;
-}
+const holdsSides = (tree: TreeHandle | undefined): tree is TableAt['tree'] => tree?.triviaSide !== undefined;
 
-function tableOf(tree: TreeHandle | undefined, index: number | undefined): TableAt | undefined {
-	return writesSides(tree) && index !== undefined ? { tree, index } : undefined;
-}
-
-export function tableAt(node: object, built: ArenaRef | undefined = arenaRefOf(node)): TableAt | undefined {
-	if (built === undefined) return tableOf(treeOf(node), indexOf(node));
-	return built.at === undefined ? undefined : { tree: built.arena.tree, index: built.at };
+function tableAt(node: object, built: ArenaRef | undefined): TableAt | undefined {
+	if (built !== undefined) return built.at === undefined ? undefined : { tree: built.arena.tree, index: built.at };
+	const tree = treeOf(node);
+	const index = indexOf(node);
+	return holdsSides(tree) && index !== undefined ? { tree, index } : undefined;
 }
 
 /**
@@ -784,8 +780,8 @@ export function writtenSides(node: object, resolved?: ArenaRef): NodeTrivia | un
  * write is read there instead. A built node crosses as its storage and the
  * sides it holds.
  */
-export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object, named?: object[], crossed?: CrossedNode[]): AnyUntypedNode {
-	return toNodeValue(node, view, rootEdges(node), true, owner, named, crossed) as AnyUntypedNode;
+export function toNodeData(node: AnyUntypedNode, view: KindView, owner?: object, named?: object[]): AnyUntypedNode {
+	return toNodeValue(node, view, rootEdges(node), true, owner, named) as AnyUntypedNode;
 }
 
 /**
@@ -896,23 +892,6 @@ function setLayout<K extends keyof CrossingLayout>(out: Record<string, unknown>,
 	layout[key] = value;
 }
 
-export interface CrossedNode {
-	readonly at: Record<string, unknown>;
-	readonly token: TreeToken;
-}
-
-export function nameNativeTrees(crossed: readonly CrossedNode[]): void {
-	for (const { at, token } of crossed) at.$treeHandle = nativeHandleOf(token, at.$treeHandle as number);
-}
-
-function coordinateCrossing(coordinate: Parameters<typeof plainCoordinate>[0], token: TreeToken | undefined, { crossed }: NodeValueWalk): Record<string, unknown> {
-	const at = plainCoordinate(coordinate);
-	if (token === undefined) return at;
-	at.$treeHandle = nativeHandleOf(token, coordinate.$treeHandle);
-	crossed?.push({ at, token });
-	return at;
-}
-
 function withChanged(out: Record<string, unknown>, changed: ChangedEdges): Record<string, unknown> {
 	if (changed.leading || changed.trailing) setLayout(out, 'changed', changed);
 	return out;
@@ -969,14 +948,13 @@ interface NodeValueWalk {
 	readonly fold: boolean;
 	readonly owner: object | undefined;
 	readonly named: object[] | undefined;
-	readonly crossed: CrossedNode[] | undefined;
 	readonly work: (NodeValueTask | (() => void))[];
 	readonly path: Set<object>;
 }
 
-function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, owner?: object, named?: object[], crossed?: CrossedNode[]): unknown {
+function toNodeValue(value: unknown, view: KindView, changed: ChangedEdges, fold: boolean, owner?: object, named?: object[]): unknown {
 	const root: Record<string, unknown> = {};
-	const walk: NodeValueWalk = { view, fold, owner, named, crossed, work: [{ value, changed, bearer: undefined, holder: root, key: 'value', slot: undefined }], path: new Set() };
+	const walk: NodeValueWalk = { view, fold, owner, named, work: [{ value, changed, bearer: undefined, holder: root, key: 'value', slot: undefined }], path: new Set() };
 	while (walk.work.length > 0) {
 		const task = walk.work.pop()!;
 		if (typeof task === 'function') task();
@@ -1016,7 +994,7 @@ function nodeValueStep(task: NodeValueTask, walk: NodeValueWalk): unknown {
 			return withChanged({ $node: named.$node, $site: named.$site, $span: { start: at.$span.start, end: at.$span.end }, $type: at.$type }, edges);
 		}
 		if (typeof at.$treeHandle !== 'number') throw new Error(`the kind ${at.$type} node in ${slot === undefined ? 'the render root' : `slot ${slot}`} names no tree by its handle, so no render reads it`);
-		return fold ? withChanged(coordinateCrossing(at, treeTokenOf(data), walk), edges) : nodeValueStep({ ...task, value: hydrateStored(value) }, walk);
+		return fold ? withChanged(plainCoordinate(at), edges) : nodeValueStep({ ...task, value: hydrateStored(value) }, walk);
 	}
 	enterPath(path, data);
 	const out: Record<string, unknown> = {};
@@ -1059,8 +1037,7 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 	}
 	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryOf));
 	const base = fold ? given?.base : undefined;
-	const token = base === undefined ? undefined : treeTokenOf(base.at);
-	if (token !== undefined && !holdsWrittenSides(token)) setLayout(out, 'base', { at: coordinateCrossing(base!.at, token, walk) as unknown as NodeCoordinate, rows: rowsWire(base!) });
+	if (base !== undefined && treeTokenOf(base.at) !== undefined) setLayout(out, 'base', { at: plainCoordinate(base.at) as unknown as NodeCoordinate, rows: rowsWire(base) });
 	if ((edges.leading || edges.trailing) && (out.$_layout as NodeDataLayout | undefined)?.trivia !== undefined) setLayout(out, 'changed', edges);
 	if (holdsSlots(out)) delete out.$text;
 }

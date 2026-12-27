@@ -224,7 +224,7 @@ describe('a view after its chunk is freed, arena storage', () => {
 });
 
 describe('the release count across a side written over, arena storage', () => {
-	type SideWriter = { readonly releaseCount: number; writeSide(at: number, side: 'leading' | 'trailing', entries: readonly object[]): void };
+	type SideWriter = { readonly releaseCount: number; writeSide(at: number, side: 'leading' | 'trailing', entries: readonly object[], holder: object): void };
 	const builtFn = (rs: Node, name: string): Node => rs.build.functionItem({ name: rs.build.identifier(name), parameters: rs.build.parameters(), body: rs.build.block() });
 
 	it('a side written over that keeps every row it held leaves the count', async () => {
@@ -235,7 +235,7 @@ describe('the release count across a side written over, arena storage', () => {
 		const { arena, at } = arenaRefOf(fn)! as unknown as { arena: SideWriter; at: number };
 		const count = arena.releaseCount;
 		const held = builtFn(rs, 'g');
-		arena.writeSide(at, 'trailing', [{ $record: arenaRefOf(held)!.at, $handle: held, $type: rs.kinds.FunctionItem }]);
+		arena.writeSide(at, 'trailing', [{ $record: arenaRefOf(held)!.at, $handle: held, $type: rs.kinds.FunctionItem }], fn);
 		expect(arena.releaseCount).toBe(count);
 		expect([name.$text(), fn.$trivia.leading().length, fn.$trivia.trailing().length]).toEqual(['f', 1, 1]);
 	});
@@ -246,11 +246,11 @@ describe('the release count across a side written over, arena storage', () => {
 		const held = builtFn(rs, 'g');
 		const name = held.name();
 		const { arena, at } = arenaRefOf(fn)! as unknown as { arena: SideWriter; at: number };
-		arena.writeSide(at, 'leading', [{ $record: arenaRefOf(held)!.at, $handle: held, $type: rs.kinds.FunctionItem }]);
+		arena.writeSide(at, 'leading', [{ $record: arenaRefOf(held)!.at, $handle: held, $type: rs.kinds.FunctionItem }], fn);
 		expect(name.$text()).toBe('g');
 		const other = builtFn(rs, 'h');
-		arena.writeSide(at, 'trailing', [{ $record: arenaRefOf(other)!.at, $handle: other, $type: rs.kinds.FunctionItem }]);
-		arena.writeSide(at, 'leading', []);
+		arena.writeSide(at, 'trailing', [{ $record: arenaRefOf(other)!.at, $handle: other, $type: rs.kinds.FunctionItem }], fn);
+		arena.writeSide(at, 'leading', [], fn);
 		expect(() => name.$text()).toThrow(RELEASED);
 		expect(fn.$trivia.trailing()).toHaveLength(1);
 	});

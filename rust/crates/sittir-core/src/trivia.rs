@@ -6,7 +6,6 @@
 //! entries are its line layout: an entry with no breaking layout entry
 //! between it and its owner shares the owner's line.
 
-use crate::heap::HeapBytes;
 use crate::layout_kinds::LayoutKinds;
 use crate::render::{Render, RenderResult, RenderSink};
 use crate::types::KindId;
@@ -20,16 +19,6 @@ pub enum TriviaEntry<T> {
     Value(SlotValue<T>),
     #[cfg(feature = "arena")]
     Record(RecordEntry<T>),
-}
-
-impl<T: HeapBytes> HeapBytes for TriviaEntry<T> {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Value(value) => value.heap_bytes(),
-            #[cfg(feature = "arena")]
-            Self::Record(entry) => entry.heap_bytes(),
-        }
-    }
 }
 
 impl<T> TriviaEntry<T> {
@@ -66,14 +55,6 @@ pub struct RecordRef {
     pub at: crate::arena::Address,
 }
 
-#[cfg(feature = "arena")]
-impl HeapBytes for RecordRef {
-    fn heap_bytes(&self) -> usize {
-        let Self { kind: _, at: _ } = self;
-        0
-    }
-}
-
 /// A built record a side holds. Read from a store, it holds that store,
 /// which holds the record's own sides and reaches the arena that wrote it.
 #[cfg(feature = "arena")]
@@ -94,16 +75,6 @@ pub struct SourceEntry {
     pub span: crate::types::Span,
     pub read: crate::arena::Address,
     pub edges: Option<crate::slot::CoordinateEdges>,
-}
-
-/// The store a record entry holds is a handle on its engine's store, whose
-/// rows are counted where they are written.
-#[cfg(feature = "arena")]
-impl<T> HeapBytes for RecordEntry<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { record, store: _, as_source: _ } = self;
-        record.heap_bytes()
-    }
 }
 
 impl<T: Render + 'static> Render for TriviaEntry<T> {
@@ -263,13 +234,6 @@ pub struct TriviaText {
     pub facts: Option<Box<crate::byte_facts::ByteFacts>>,
 }
 
-impl HeapBytes for TriviaText {
-    fn heap_bytes(&self) -> usize {
-        let Self { kind: _, text, span, before, after, facts } = self;
-        text.heap_bytes() + span.heap_bytes() + before.heap_bytes() + after.heap_bytes() + facts.heap_bytes()
-    }
-}
-
 impl TriviaText {
     /// The entry of `kind` with `text` and nothing else: no place in a
     /// snapshot and no adjacency.
@@ -363,13 +327,6 @@ pub struct NodeTrivia<T> {
     pub inner: Option<Vec<TriviaEntry<T>>>,
 }
 
-impl<T: HeapBytes> HeapBytes for NodeTrivia<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { leading, trailing, inner } = self;
-        leading.heap_bytes() + trailing.heap_bytes() + inner.heap_bytes()
-    }
-}
-
 impl<T> Default for NodeTrivia<T> {
     fn default() -> Self {
         Self {
@@ -435,21 +392,21 @@ impl<T: FromTriviaText> FromTriviaText for Box<T> {
 }
 
 /// What a grammar's trivia type provides to frame a coordinate: its render,
-/// its prepare walk, its heap count and, with the bindings, its wire decode.
+/// its prepare walk and, with the bindings, its wire decode.
 #[cfg(not(feature = "napi-bindings"))]
-pub trait TriviaItem: Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes {}
+pub trait TriviaItem: Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes {}
 
 #[cfg(not(feature = "napi-bindings"))]
-impl<T: Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes> TriviaItem for T {}
+impl<T: Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes> TriviaItem for T {}
 
 #[cfg(feature = "napi-bindings")]
 pub trait TriviaItem:
-    Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames
+    Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames
 {
 }
 
 #[cfg(feature = "napi-bindings")]
-impl<T: Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames>
+impl<T: Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames>
     TriviaItem for T
 {
 }
@@ -506,12 +463,11 @@ macro_rules! refuse_napi_codec {
     };
 }
 
-/// Trivia that frames what a node renders: its leading entries before, its
-/// trailing entries after, and its inner entries where its inner site is.
+/// Trivia that frames what a node renders: its leading entries before and its
+/// trailing entries after.
 pub trait Framing {
     fn frame_leading(&self, w: &mut dyn RenderSink) -> RenderResult;
     fn frame_trailing(&self, w: &mut dyn RenderSink) -> RenderResult;
-    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult;
 }
 
 impl<T: Render + TriviaSeam> Framing for NodeTrivia<T> {
@@ -521,10 +477,6 @@ impl<T: Render + TriviaSeam> Framing for NodeTrivia<T> {
 
     fn frame_trailing(&self, w: &mut dyn RenderSink) -> RenderResult {
         self.render_trailing(w)
-    }
-
-    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult {
-        self.render_inner(w)
     }
 }
 
@@ -536,7 +488,6 @@ pub trait FramedTrivia: Framing + std::fmt::Debug {
     fn boxed_clone(&self) -> Box<dyn FramedTrivia>;
     fn as_any(&self) -> &dyn std::any::Any;
     fn into_any(self: Box<Self>) -> Box<dyn std::any::Any>;
-    fn same_as(&self, other: &dyn FramedTrivia) -> bool;
 }
 
 /// The sides a coordinate's bytes render between: its node's own, when it
@@ -560,86 +511,6 @@ impl Frames {
     }
 }
 
-/// A parsed node, as what fills the hole of its inner side: the node,
-/// written through its template (`RenderSink::render_through_template`).
-#[derive(Debug, Clone)]
-pub struct ThroughTemplate {
-    pub at: crate::slot::NodeIdOrOwnedCoordinate,
-}
-
-impl Framing for ThroughTemplate {
-    fn frame_leading(&self, _: &mut dyn RenderSink) -> RenderResult {
-        Ok(())
-    }
-
-    fn frame_trailing(&self, _: &mut dyn RenderSink) -> RenderResult {
-        Ok(())
-    }
-
-    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult {
-        w.render_through_template(self.at.at())
-    }
-}
-
-impl FramedTrivia for ThroughTemplate {
-    fn prepare(&mut self, _: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
-        Ok(())
-    }
-
-    fn boxed_clone(&self) -> Box<dyn FramedTrivia> {
-        Box::new(self.clone())
-    }
-
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
-    fn into_any(self: Box<Self>) -> Box<dyn std::any::Any> {
-        self
-    }
-
-    fn same_as(&self, other: &dyn FramedTrivia) -> bool {
-        other.as_any().downcast_ref::<Self>().is_some_and(|other| other.at == self.at)
-    }
-}
-
-/// A range of a parsed node's source that a side of the read's list of
-/// replaced ranges replaces, and what fills it through the writer: a
-/// leading or trailing side's written entries, with that side's seams; for
-/// an inner side, the node that holds it, whose bytes are the range,
-/// through its template, whose seams an inner side's are.
-///
-/// `line` is where the node whose side it is starts, whose line a line the
-/// writer breaks inside the hole indents to; `after_node` whether the text
-/// before the hole is that node's, so the line end it holds is kept
-/// (`RenderSink::end_lines_after`): a trailing side's, save a unit's, whose
-/// hole follows the unit's own text. `node` names that node, and `from` the
-/// first node of its line within the sliced node when that is another node:
-/// a line the writer breaks inside the hole indents one unit more for each
-/// level the templates from `from` down to `node` open.
-#[derive(Debug)]
-pub struct Hole {
-    pub range: std::ops::Range<u32>,
-    pub side: crate::trivia_table::TriviaSide,
-    pub fill: Box<dyn FramedTrivia>,
-    pub line: u32,
-    pub after_node: bool,
-    pub node: crate::slot::NodeIdOrOwnedCoordinate,
-    pub from: Option<crate::slot::NodeIdOrOwnedCoordinate>,
-}
-
-impl Hole {
-    /// Writes what fills the range, as its side's owner frames it
-    /// (`Framing`).
-    pub fn fill(&self, w: &mut dyn RenderSink) -> RenderResult {
-        match self.side {
-            crate::trivia_table::TriviaSide::Leading => self.fill.frame_leading(w),
-            crate::trivia_table::TriviaSide::Trailing => self.fill.frame_trailing(w),
-            crate::trivia_table::TriviaSide::Inner => self.fill.frame_inner(w),
-        }
-    }
-}
-
 impl<T: TriviaItem> FramedTrivia for NodeTrivia<T> {
     fn prepare(&mut self, ctx: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
         crate::prepare::Prepare::prepare(self, ctx)
@@ -655,10 +526,6 @@ impl<T: TriviaItem> FramedTrivia for NodeTrivia<T> {
 
     fn into_any(self: Box<Self>) -> Box<dyn std::any::Any> {
         self
-    }
-
-    fn same_as(&self, other: &dyn FramedTrivia) -> bool {
-        other.as_any().downcast_ref::<Self>() == Some(self)
     }
 }
 

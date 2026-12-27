@@ -1,6 +1,6 @@
 //! What a record's view reads through, and the slot and list views a node's
 //! view hands out for its cells. A view renders after prepare, through shared
-//! borrows of the arenas, the trees, the store of written sides and the
+//! borrows of the arenas, the trees, the store of sides and the
 //! prepared overlay; every word it reads is bounds-checked, and a cell no
 //! writer writes renders as a record refusal (`RenderError::Record`).
 
@@ -18,9 +18,9 @@ use crate::view::{KindOf, KindTest, Slot};
 
 /// The node a render's root record renders as: its own, for a parsed record
 /// its source renders (`SourceTable::renders_as_source`), as a native read of
-/// it renders; none for a built record, or a parsed one that renders
-/// through its template (`SourceTable::renders_through_template`), which
-/// render through their views.
+/// it renders; none for a built record, or a parsed one in a render that
+/// reads templates (`SourceTable::reads_templates`), which render through
+/// their views.
 ///
 /// # Errors
 ///
@@ -35,19 +35,18 @@ pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<
     Ok(sources.renders_as_source(at).then_some(at))
 }
 
-/// Whether the parsed node `at` names, held by `cell`, renders through its
-/// record rather than as its source bytes: it renders through its template
-/// (`SourceTable::renders_through_template`), or the render reads templates
+/// Whether the parsed node `cell` holds renders through its record rather
+/// than as its source bytes: the render reads templates
 /// (`SourceTable::reads_templates`) and the node has a record, read or not,
 /// which a leaf and a unit never do.
 #[must_use]
-pub fn through_record(sources: &dyn SourceTable, at: NodeIdOrCoordinate<'_>, cell: Cell) -> bool {
-    sources.renders_through_template(at) || (sources.reads_templates() && matches!(cell, Cell::Child { .. }))
+pub fn through_record(sources: &dyn SourceTable, cell: Cell) -> bool {
+    sources.reads_templates() && matches!(cell, Cell::Child { .. })
 }
 
 /// What a record's view reads through: the arena its record is in and, for
 /// a record a read left, a node of its source; the arena its links reach; the
-/// render's sources, its store of written sides and its prepared overlay.
+/// render's sources, its store of sides and its prepared overlay.
 pub struct RecordCtx<'a, T> {
     arena: &'a dyn ArenaRead,
     node: Option<NodeId>,
@@ -770,7 +769,7 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> Render for Reco
             SlotCell::Refused(refused) => Err(RenderError::Record(refused.clone())),
             &SlotCell::Parsed(row, cell) => {
                 let at = self.at(row);
-                if !through_record(self.ctx.sources, at, cell) && self.ctx.prepared.facet(self.site).is_none() {
+                if !through_record(self.ctx.sources, cell) && self.ctx.prepared.facet(self.site).is_none() {
                     return crate::slot::write_coordinate(at, ADJACENT, w);
                 }
                 self.edited(cell).map_err(RenderError::Record)?.render(w)

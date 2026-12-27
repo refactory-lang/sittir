@@ -41,14 +41,10 @@ export interface TreeHandle {
 	query?: TreeQuery;
 	/** A snapshot's layout of the node at descendant `index` and of each node under it a read gives a layout, as `[row, layout]` pairs, measured from the byte `holderByte`, or from where it or its leading side begins (`snapshotOf`). `read` is the read the node's route starts at, `undefined` for a route from a built owner. */
 	snapshotLayouts?(index: number, read: ReadIdentity | undefined, holderByte?: number): readonly (readonly [number, object])[];
-	/** The entries of `side` of the node at descendant `index`: the ones a write gave it, else the ones the tree's trivia table assigns it, each reached from `holder`, the view whose side it is, which an arena's tree needs. */
+	/** The entries of `side` of the node at descendant `index`, each reached from `holder`, the view whose side it is, which an arena's tree needs. */
 	triviaSide?(index: number, side: TriviaSideName, holder?: object): WireNode[] | undefined;
-	/** Replaces `side` of the node at descendant `index`, reached through `read`, with `entries`. */
-	writeTriviaSide?(index: number, read: ReadIdentity | undefined, side: TriviaSideName, entries: readonly WireNode[], holder?: object): void;
 	/** The sides of the unit children of the node at descendant `index`, by slot and item (`NodeLayout.units`), each entry reached from `holder`, the node's view, which an arena's tree needs. */
 	unitSides?(index: number, holder?: object): UnitSidesWire[];
-	/** Replaces every side of the unit children of the node at descendant `index`, reached through `read`, with `units`, by slot and item (`NodeLayout.units`). */
-	writeUnitSides?(index: number, read: ReadIdentity | undefined, units: readonly UnitSidesWire[], holder?: object): void;
 	/** The stored layout of each list slot of the node at descendant `index`, reached through `read`, that stores any (`NodeLayout.slots`). */
 	slotLayouts?(index: number, read: ReadIdentity | undefined): SlotLayoutWire[];
 	/** What `triviaSide`, `unitSides` and `slotLayouts` give for the node at descendant `index`, its flanks when it is the root, and the text of a directive that keeps it, in one call. Only a tree in object storage has it. */
@@ -58,7 +54,7 @@ export interface TreeHandle {
 	/** The built arena whose records this handle's views read, for the handle a built arena reads through (`Arena.tree`). */
 	arena?: Arena;
 	token?: TreeToken;
-	/** The handle for the copies of this tree's nodes that hold `token`: it reads the same nodes, and has sides of its own. Only a tree in object storage has it. */
+	/** The handle for the copies of this tree's nodes that hold `token`: it reads the same nodes, each as another node. Only a tree in object storage has it. */
 	copied?(token: TreeToken): TreeHandle;
 }
 

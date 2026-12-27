@@ -67,7 +67,7 @@ pub trait DelimiterToken {
     }
     /// The token read as opaque text: its delimiters are its source's.
     fn opaque(&self) -> bool;
-    /// The token came from source and no write replaced it.
+    /// The token came from source.
     fn read(&self) -> bool;
     /// The text of the facet that decides whether the content's free text is
     /// checked (a python string's prefix), when the token holds one.

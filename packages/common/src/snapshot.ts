@@ -1,9 +1,9 @@
 import type { Snapshot } from '@sittir/types';
 import { isCoordinate, readNode, type TreeHandle } from './read.ts';
-import { coordinateIndex, coordinateOf, enterPath, isDataKey, isStorageKey, mapSideEntries, mapUnitSides, nodeText, sidesOf, slotsOf, unitSidesOf } from './node-data.ts';
+import { coordinateIndex, coordinateOf, enterPath, holdParsedCoordinate, isDataKey, isStorageKey, mapSideEntries, mapUnitSides, nodeText, sidesOf, slotsOf, unitSidesOf } from './node-data.ts';
 import { treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';
-import { recordEntryNode, isRecordEntry, readCoordinate } from './built-arena.ts';
+import { isRecordEntry } from './built-arena.ts';
 import { linkUnder, storedSlotValues } from './record-view.ts';
 import { dataOf, NO_STEP, resolveRoot, type Link } from './handle.ts';
 import { hydrateOn } from './engine-scope.ts';
@@ -102,11 +102,13 @@ function measureOf(tree: SnapshotTree, row: number, value: object): Measure {
 }
 
 function detachedLayout(layout: Record<string, unknown>, { tree, own, link }: Measure): Record<string, unknown> {
-	const route = link === null ? undefined : { link, step: NO_STEP };
+	const { arena } = tree;
 	const visit = (entry: unknown): unknown => {
-		if (isRecordEntry(entry)) return snapshotIn(recordEntryNode(entry, tree, route), undefined);
-		if (isCoordinate(entry)) return snapshotIn('$node' in entry ? hydrateOn(tree, tree.arena?.named(entry as never, link) ?? entry) : readCoordinate(tree, entry, own), undefined);
-		return entry;
+		if (arena !== undefined && isRecordEntry(entry)) return snapshotIn(arena.node(entry.$record, link, NO_STEP), undefined);
+		if (!isCoordinate(entry)) return entry;
+		if (arena !== undefined) return snapshotIn(hydrateOn(tree, arena.named(entry as never, link)), undefined);
+		if (own !== undefined) holdParsedCoordinate(entry, own);
+		return snapshotIn(entry, undefined);
 	};
 	if (isRecord(layout.trivia)) layout.trivia = mapSideEntries(layout.trivia as TriviaSides<unknown>, visit);
 	if (Array.isArray(layout.units)) layout.units = mapUnitSides(layout.units, visit);

@@ -6,7 +6,6 @@
 //! boundary and would be serialized dead weight on every hop.
 
 use crate::tree_sitter;
-use crate::heap::HeapBytes;
 use serde::{Deserialize, Serialize};
 
 /// A byte offset, descendant index or count that tree-sitter produced, or
@@ -691,13 +690,6 @@ impl napi::bindgen_prelude::TypeName for Source {
 pub struct Span {
     pub start: u32,
     pub end: u32,
-}
-
-impl HeapBytes for Span {
-    fn heap_bytes(&self) -> usize {
-        let Self { start: _, end: _ } = self;
-        0
-    }
 }
 
 impl Span {

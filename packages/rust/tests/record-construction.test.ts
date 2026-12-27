@@ -84,7 +84,7 @@ function nameOwnNode(arena: Arena, holder: number, site: readonly [number, numbe
 	if (under === rows) throw new Error("the read's record holds no side record of rows");
 	const start = wordOf(under, format);
 	const mask = arena.words(under, 1)[start]!;
-	if ((mask & format.sideAt) === 0 || (mask & format.sideReplaced.bit) !== 0) throw new Error("the read's record's side record starts with its span");
+	if ((mask & format.sideAt) === 0) throw new Error("the read's record's side record starts with its span");
 	const width = textRefWords(arena.words(under, 2)[start + 1]!, format);
 	const span = Array.from(arena.words(under, 1 + width).subarray(start + 1, start + 1 + width));
 	const own = arena.push([format.sideAt | format.sideRead.bit | format.sideRun.atSite.bit, ...span, arena.readOf(holder), packedSite(site, format.nodeId)], 1);
@@ -596,9 +596,12 @@ describe('record construction', () => {
 	});
 
 	describe('sides written on a built record', () => {
-		const sides = (node: { readonly $trivia?: TriviaSetter }): TriviaSetter => {
+		const sides = (node: { readonly $trivia?: Pick<TriviaSetter, 'leading' | 'trailing'> }): Pick<TriviaSetter, 'leading' | 'trailing'> => {
 			if (node.$trivia === undefined) throw new Error('the node holds trivia positions');
 			return node.$trivia;
+		};
+		const write = (node: object, given: { readonly leading?: readonly unknown[]; readonly trailing?: readonly unknown[] }): void => {
+			(node as { $update(edit: (draft: any) => void): void }).$update((draft) => void draft.$trivia.with(given));
 		};
 		const call = (engine: typeof objects, name: string) => {
 			const b = engine.build;
@@ -613,7 +616,7 @@ describe('record construction', () => {
 		it('render where the record is held, as the object builders render them', () => {
 			const written = (engine: typeof objects) => {
 				const noted = call(engine, 'noted');
-				sides(noted).leading('// note');
+				write(noted, { leading: ['// note'] });
 				return fn(engine, [call(engine, 'kept'), noted]);
 			};
 			const rendered = text(records, written(records));
@@ -623,7 +626,7 @@ describe('record construction', () => {
 
 		it('leave every other record as it was', () => {
 			const kept = call(records, 'kept');
-			sides(call(records, 'noted')).leading('// note');
+			write(call(records, 'noted'), { leading: ['// note'] });
 			expect(sides(kept).leading()).toEqual([]);
 			expect(text(records, fn(records, [kept]))).toBe(text(objects, fn(objects, [call(objects, 'kept')])));
 		});
@@ -631,7 +634,7 @@ describe('record construction', () => {
 		const isWhereItWent = (engine: typeof objects) => (): void => {
 			const placed = call(engine, 'placed');
 			const parents = [fn(engine, [placed]), fn(engine, [call(engine, 'other'), placed])];
-			sides(placed).leading('// note');
+			write(placed, { leading: ['// note'] });
 			expect(parents.map((parent) => text(engine, parent).includes('// note'))).toEqual([true, false]);
 		};
 		it('render in the parent the node went into, written after the parents were built, and not in one that holds a copy: records', isWhereItWent(records));
@@ -643,8 +646,7 @@ describe('record construction', () => {
 				const note = b.blockComment(b.blockCommentRegular(' note '));
 				const doc = b.lineComment(b.lineCommentRegular(' doc'));
 				const noted = call(engine, 'noted');
-				sides(noted).leading(note);
-				sides(noted).trailing(doc);
+				write(noted, { leading: [note], trailing: [doc] });
 				return { fn: fn(engine, [noted]), noted, note, doc };
 			};
 			const built = written(records);
@@ -662,8 +664,10 @@ describe('record construction', () => {
 				if (typeof statement !== 'object') throw new Error('the body holds a statement node');
 				const b = engine.build;
 				const note = b.blockComment(b.blockCommentRegular(' parsed '));
-				sides(statement).leading(note);
-				return { file, statement, note };
+				write(statement, { leading: [note] });
+				const [sided] = functionItemOf(engine, file).body().statements();
+				if (typeof sided !== 'object') throw new Error('the body holds a statement node');
+				return { file, statement: sided, note };
 			};
 			const parsed = written(records);
 			const rendered = text(records, parsed.file);

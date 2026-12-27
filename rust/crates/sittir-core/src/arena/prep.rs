@@ -51,7 +51,7 @@ pub fn prepare_root<T, N: PrepareRecord<T> + super::RecordCells>(reads: Option<&
 
 /// What a record's prepare reads and writes besides the record: the overlay
 /// it fills, beside the built arena that holds the records reads left, the
-/// built arena, the render's trees and the store of written sides, which
+/// built arena, the render's trees and the store of sides, which
 /// it only reads.
 pub struct RecordPrep<'r, T> {
     prepared: &'r mut Prepared<T>,
@@ -59,31 +59,12 @@ pub struct RecordPrep<'r, T> {
     built: &'r dyn ArenaRead,
     sources: &'r dyn SourceTable,
     store: &'r TriviaStore<T>,
-    /// The list of replaced ranges of the read last asked about, by its
-    /// own side record (`RecordPrep::replaced`).
-    replaced: std::cell::Cell<Option<(Address, super::CellWord)>>,
 }
 
 impl<'r, T> RecordPrep<'r, T> {
     #[must_use]
     pub fn new(prepared: &'r mut Prepared<T>, reads: Option<&'r dyn ArenaRead>, built: &'r dyn ArenaRead, sources: &'r dyn SourceTable, store: &'r TriviaStore<T>) -> Self {
-        Self { prepared, reads, built, sources, store, replaced: std::cell::Cell::new(None) }
-    }
-
-    /// The list of replaced ranges of the read whose own side record is at
-    /// `read` (`TriviaStore::list_of_read`), read once a render for each
-    /// read it prepares a record of; the empty list for a record of no
-    /// read's.
-    fn replaced(&self, read: Option<Address>) -> Result<super::CellWord, ArenaError> {
-        let Some(read) = read else { return Ok(super::CellWord(0)) };
-        if let Some((known, list)) = self.replaced.get() {
-            if known == read {
-                return Ok(list);
-            }
-        }
-        let list = self.store.list_of_read(read, self.built)?;
-        self.replaced.set(Some((read, list)));
-        Ok(list)
+        Self { prepared, reads, built, sources, store }
     }
 
     /// The view context of the source `node` lies in, the built arena for
@@ -226,12 +207,12 @@ impl RecordKey {
         prep.view(self.node)?.side(self.side_at)
     }
 
-    /// The sides writes gave the node at `place` (`TriviaStore::sides`),
+    /// The sides the store holds of the node at `place` (`TriviaStore::sides`),
     /// the record's header read from the key and `rows` its side record's
     /// rows when `place` is the record's.
     fn stored_sides<T: Clone + crate::trivia::FromTriviaText>(&self, prep: &RecordPrep<'_, T>, place: Place, side: &super::SideRecord) -> Result<Option<NodeTrivia<T>>, ArenaError> {
         match self.at {
-            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows, prep.replaced(side.read)?, prep.built),
+            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows, prep.built),
             _ => prep.store.sides(place, prep.built),
         }
     }
@@ -375,7 +356,7 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
             .collect()
     }
 
-    /// Its own sides and its units' sides as a read or a write left them:
+    /// Its own sides and its units' sides:
     /// a parsed node's from its tree, a built node's from the store.
     fn own_sides(&self, prep: &RecordPrep<'_, T>) -> Result<OwnSides<T>, ArenaError> {
         if self.enveloped() {
@@ -384,7 +365,7 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         let side = self.key.side(prep)?;
         let units = |id: crate::types::NodeId| -> Result<Vec<UnitSides<T>>, ArenaError> {
             let holder = Address(id.address());
-            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.replaced(side.read)?, prep.built)? } else { prep.store.units(holder, prep.built)? };
+            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.built)? } else { prep.store.units(holder, prep.built)? };
             units
                 .into_iter()
                 .map(|(word, item, trivia)| {
@@ -452,16 +433,12 @@ impl<'r, T: Prepare + TriviaSeam + Clone + crate::trivia::FromTriviaText + 'stat
         Ok(default.chosen(self.trailing(prep)?))
     }
 
-    /// Those its side record holds, but for a parsed root whose inner side a
-    /// write gave, whose entries no stamp lies beside.
+    /// Those its side record holds.
     fn flanks(&self, prep: &RecordPrep<'r, T>) -> crate::layout_kinds::Flanks {
-        let PrepPlace::Stored(place) = self.key.place else { return crate::layout_kinds::Flanks::default() };
-        let held = || -> Result<crate::layout_kinds::Flanks, ArenaError> {
-            let side = self.key.side(prep)?;
-            let written = side.read.is_some() && TriviaStore::<T>::edited(place, crate::trivia_table::TriviaSide::Inner, prep.replaced(side.read)?, prep.built)?;
-            Ok(if written { crate::layout_kinds::Flanks::default() } else { side.flanks })
-        };
-        held().unwrap_or_default()
+        if self.enveloped() {
+            return crate::layout_kinds::Flanks::default();
+        }
+        self.key.side(prep).map(|side| side.flanks).unwrap_or_default()
     }
 
     fn base_mut<'s>(&'s mut self, prep: &'s mut RecordPrep<'r, T>) -> Option<&'s mut crate::layout::NodeBase> {
@@ -595,7 +572,7 @@ fn prepare_item_in_place<T: Clone + 'static, N: PrepareRecord<T> + Prepare + Hyd
     let Some(row) = item.row else { return N::prepare_record(prep, item.at, ctx) };
     let at = row.at(None);
     at.resolve(ctx.sources)?;
-    if super::view::through_record(ctx.sources, at, item.at.cell) {
+    if super::view::through_record(ctx.sources, item.at.cell) {
         let record = item.at;
         if let Some(seated) = prep.prepared.coordinate_edges(item.site) {
             if N::takes_gaps(record.cell) {
@@ -753,7 +730,7 @@ where
         for item in items.into_iter().flatten() {
             if let Some(row) = item.row {
                 let at = Self::node_at(prep, item, row);
-                if !super::view::through_record(ctx.sources, at, item.at.cell) && prep.prepared.facet(item.site).is_none() {
+                if !super::view::through_record(ctx.sources, item.at.cell) && prep.prepared.facet(item.site).is_none() {
                     crate::slot::write_coordinate(at, ADJACENT, w)?;
                     continue;
                 }

@@ -22,9 +22,6 @@ pub enum RenderError {
     Record(crate::arena::ArenaError),
     /// No delimiter a composite derives fits its content.
     Delimiter(crate::delimiters::DelimiterRefusal),
-    /// The render that counts holes' levels has each count it asked for,
-    /// and goes no further.
-    Measured,
     /// A range an edit replaced of a changed node's base slice names a slot
     /// its template does not come to in the order of the ranges.
     Unfilled,
@@ -39,7 +36,6 @@ impl fmt::Display for RenderError {
             #[cfg(feature = "arena")]
             Self::Record(e) => fmt::Display::fmt(e, f),
             Self::Delimiter(refusal) => fmt::Display::fmt(refusal, f),
-            Self::Measured => f.write_str("the render that counts holes' levels has each count"),
             Self::Unfilled => f.write_str("a replaced range names a slot its node's template does not write there"),
         }
     }
@@ -170,17 +166,6 @@ pub struct EdgeLevel {
 pub trait SourceTable {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]>;
 
-    /// Whether `one` and `other` are nodes of one source as a tree or a read
-    /// holds it: of one tree, or left by one read. Two reads of one text are
-    /// two sources. A table that knows no more compares the texts it slices
-    /// by address.
-    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        match (self.source_of(one), self.source_of(other)) {
-            (Some(one), Some(other)) => std::ptr::eq(one, other),
-            _ => false,
-        }
-    }
-
     /// What the writer asks of the bytes of `at`'s source, whichever slice of
     /// them it writes (`byte_facts`). A table that does not know answers
     /// none: no line is known to begin inside a token, and no break to be a
@@ -251,8 +236,7 @@ pub trait SourceTable {
     }
 
     /// The sides of the node a coordinate names, as its tree's trivia table
-    /// and writes give them (`ParsedTree::trivia_side`), or `None` when it has
-    /// none. A table of bare sources knows no sides.
+    /// gives them (`ParsedTree::trivia_side`), or `None` when it has none. A table of bare sources knows no sides.
     fn sides(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Box<dyn crate::trivia::FramedTrivia>> {
         let _ = coord;
         None
@@ -266,19 +250,6 @@ pub trait SourceTable {
         crate::trivia::Frames { own: self.sides(coord), items: Vec::new() }
     }
 
-    /// The ranges of a coordinate's bytes that the sides of its read's list
-    /// of replaced ranges replace, each with the side that fills it, in the
-    /// order a template writes them; none where the list names no side of a
-    /// node inside it. A table of bare sources knows no list.
-    ///
-    /// # Errors
-    ///
-    /// A table that ends the render at the coordinate's slice refuses.
-    fn holes(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, RenderError> {
-        let _ = coord;
-        Ok(Vec::new())
-    }
-
     /// The stored layout of each list slot of the node a coordinate names
     /// (`layout::SlotLayout`), as its tree measures it; none for a table of
     /// bare sources.
@@ -287,29 +258,19 @@ pub trait SourceTable {
         Vec::new()
     }
 
-    /// Whether the parsed node a coordinate names renders through its
-    /// template: its read's list of replaced ranges replaces its own inner
-    /// side. A table that holds no tree answers no.
-    fn renders_through_template(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        let _ = coord;
-        false
-    }
-
     /// Whether a read node from the node a coordinate names renders as that
-    /// coordinate, its source bytes, each side its read's list replaces a
-    /// hole in them: a parsed node that does not render through its template
-    /// (`renders_through_template`). A table that holds no tree, or one a
-    /// render reads templates through on purpose, answers no.
+    /// coordinate, its source bytes: a parsed node this table holds. A table
+    /// that holds no tree, or one a render reads templates through on
+    /// purpose, answers no.
     fn renders_as_source(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         let _ = coord;
         false
     }
 
     /// Whether a render through this table reads each parsed node it meets
-    /// that has a record and renders it from its template, as it does a node
-    /// whose own inner side a write replaced (`renders_through_template`); a
-    /// leaf or a unit still writes its source bytes. Only a table a render
-    /// reads templates through on purpose (`ThroughTemplates`) answers yes.
+    /// that has a record and renders it from its template; a leaf or a unit
+    /// still writes its source bytes. Only a table a render reads templates
+    /// through on purpose (`ThroughTemplates`) answers yes.
     fn reads_templates(&self) -> bool {
         false
     }
@@ -390,11 +351,11 @@ pub trait SourceTable {
         None
     }
 
-    /// Writes the parsed node `at` names into `w` as a render writes a node
-    /// whose own inner side a write replaced, under `options` over `table`: through its template,
-    /// each node under it as `table` decides, which no side admits as an
-    /// entry; as its source bytes when `table` says it renders as them
-    /// (`renders_as_source`). A table that reads no node refuses.
+    /// Writes the parsed node `at` names into `w` through its template, under
+    /// `options` over `table`, each node under it as `table` decides, which
+    /// no side admits as an entry; as its source bytes when `table` says it
+    /// renders as them (`renders_as_source`). A table that reads no node
+    /// refuses.
     ///
     /// # Errors
     ///
@@ -414,10 +375,6 @@ pub struct ThroughTemplates<'a>(pub &'a dyn SourceTable);
 impl SourceTable for ThroughTemplates<'_> {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]> {
         self.0.source_of(at)
-    }
-
-    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.0.same_source(one, other)
     }
 
     fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
@@ -456,16 +413,8 @@ impl SourceTable for ThroughTemplates<'_> {
         self.0.frames(coord)
     }
 
-    fn holes(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, RenderError> {
-        self.0.holes(coord)
-    }
-
     fn slot_layouts(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         self.0.slot_layouts(coord)
-    }
-
-    fn renders_through_template(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.0.renders_through_template(coord)
     }
 
     fn renders_as_source(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -571,7 +520,7 @@ impl fmt::Display for CoordinateError {
                 "handle {handle} names tree {tree_id}, which is not live in this language's table (never parsed on this thread, or already released)"
             ),
             Self::BadSpan { handle, detail } => write!(f, "handle {handle}: {detail}"),
-            Self::Unread { handle, detail } => write!(f, "handle {handle}: the node holds a write, and its read failed: {detail}"),
+            Self::Unread { handle, detail } => write!(f, "handle {handle}: the node's read failed: {detail}"),
             Self::Node { id, detail } => write!(f, "node {id:?}: {detail}"),
             #[cfg(feature = "arena")]
             Self::Record(e) => fmt::Display::fmt(e, f),
@@ -847,13 +796,6 @@ pub trait RenderSink {
         let _ = coord;
         Ok(crate::trivia::Frames::default())
     }
-    /// The holes in a coordinate's bytes, from the tree table this writer
-    /// holds (`SourceTable::holes`), each fill prepared as a frame is; a sink
-    /// with no table answers none.
-    fn holes(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, RenderError> {
-        let _ = coord;
-        Ok(Vec::new())
-    }
     /// Writes the built record `record`, which the store `held` answered, as
     /// a trivia entry here, through this sink's tree table
     /// (`SourceTable::render_record_entry`). Refuses a sink that holds no
@@ -1020,13 +962,6 @@ pub trait RenderSink {
     /// body's start, and where it is a list's flank. A sink that holds no
     /// seam does nothing.
     fn drop_held_breaks(&mut self) {}
-    /// Notes, for each of `nodes`, the levels the next line indents: the
-    /// nodes a render that counts holes' levels counts here
-    /// (`SpacingWriter::levels_toward`), by their place in its list. A sink
-    /// that keeps no depth notes nothing.
-    fn count_levels(&mut self, nodes: &[usize]) {
-        let _ = nodes;
-    }
     /// Writes a changed node over its base slice `base`: the bytes it had,
     /// each range its edits replaced filled by `body`, the node's template,
     /// which hands each slot's value to `splice_slot`. A sink with no source

@@ -179,8 +179,7 @@ impl ArenaChunks {
     }
 
     /// Copies the parsed records that are owed, those of one tree together
-    /// (`copy_parsed`), and owes what their sides hold of a builder's or of
-    /// another tree's.
+    /// (`copy_parsed`).
     fn copy_owed_parsed(&mut self, batch: &mut [u32]) -> Result<(), ArenaError> {
         let mut owed = Vec::with_capacity(self.copying.parsed.len());
         for (cell, to) in std::mem::take(&mut self.copying.parsed) {
@@ -194,11 +193,8 @@ impl ArenaChunks {
         for asked in owed.chunk_by(|(one, ..), (next, ..)| one == next) {
             let records: Vec<Address> = asked.iter().map(|(_, cell, _)| cell.address()).collect();
             let copied = self.copy_parsed(asked[0].0, &records)?;
-            for (&(_, cell, to), copy) in asked.iter().zip(copied.records) {
+            for (&(_, cell, to), copy) in asked.iter().zip(copied) {
                 *self.word_at(to, batch)? = CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges();
-            }
-            for (cell, row, word) in copied.owed {
-                self.owe(cell, false, Word::Held(row, word));
             }
         }
         Ok(())

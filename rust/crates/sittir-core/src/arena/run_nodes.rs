@@ -611,8 +611,7 @@ impl<'t> RunNodes<'t> {
     }
 
     /// The read's own side record the parsed record at `at` names: the
-    /// read's identity, which its errors, sides, replaced ranges and release
-    /// are keyed by.
+    /// read's identity, which its errors, sides and release are keyed by.
     ///
     /// # Errors
     ///

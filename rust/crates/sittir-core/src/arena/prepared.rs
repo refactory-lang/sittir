@@ -5,7 +5,7 @@
 //! A fact of a node itself is keyed by the node's place: its own kind's
 //! edges, its print settings, its defaulted units and its prepared sides.
 //! Every other fact of its layout is read where
-//! it is kept: its side record, the store of written sides, or its tree. A fact a holder writes about the child it
+//! it is kept: its side record, the store of sides, or its tree. A fact a holder writes about the child it
 //! holds at one site (a gap fill, a seat) is keyed by that site, so a node
 //! placed at two sites gets each site's facts, as each native copy does.
 

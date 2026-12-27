@@ -7,7 +7,7 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import type { AnyUntypedNode, TriviaEntry } from '@sittir/types';
 import { createEngine } from '@sittir/common';
-import { writeTrivia } from '@sittir/common/utils';
+import { writeTrivia } from '../../common/src/sides.ts';
 import { languageByName } from '../src/languages.ts';
 import { treeIdCounter } from '../src/tree-id-counter.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';

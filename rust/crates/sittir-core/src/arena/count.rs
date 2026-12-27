@@ -1,8 +1,8 @@
 //! The counts of a built arena's entries. Every allocation in a word chunk
-//! is an entry with a count: a record, a run, a side record or a read's
-//! list of replaced ranges. The counts are kept beside the chunk, never in
-//! its words, in native memory JavaScript's builders write when they place
-//! an entry and native code decrements when it releases one.
+//! is an entry with a count: a record, a run, a side record or a result's
+//! replacement table. The counts are kept beside the chunk, never in its
+//! words, in native memory JavaScript's builders write when they place an
+//! entry and native code decrements when it releases one.
 //!
 //! A word chunk's meta holds its live entries, its placed entries, a bitmap
 //! with a bit set at each entry's first word, a rank directory, one `u16`
@@ -428,8 +428,7 @@ pub mod held {
     pub const RUN: u32 = 1;
     pub const SIDE: u32 = 2;
     pub const TEXT: u32 = 3;
-    pub const REPLACED: u32 = 4;
-    pub const TABLE: u32 = 5;
+    pub const TABLE: u32 = 4;
     /// Set beside a tag in a batch release: its caller already dropped the
     /// entry's count to zero (`ArenaChunks::release_batch`).
     pub const DROPPED: u32 = 1 << 8;
@@ -475,9 +474,6 @@ pub enum Held {
     /// freed, the last live one of its chunk, or an entry whose last hold it
     /// gave back (`text_given_back`).
     Text(Address),
-    /// A read's list of replaced ranges, which its side record names: its
-    /// entries are no cells, and each holds its row.
-    Replaced(Address),
     /// A result's replacement table (`replacement`), which the side record of
     /// each changed record of the result names: it holds its rows. Or the
     /// rows a table gave up, their count set to 0, which name nothing.
@@ -496,7 +492,6 @@ impl Held {
             held::RUN => Ok(Held::Run(at)),
             held::SIDE => Ok(Held::Side(at)),
             held::TEXT => Ok(Held::Text(at)),
-            held::REPLACED => Ok(Held::Replaced(at)),
             held::TABLE => Ok(Held::Table(at)),
             _ => Err(malformed("held entry tag", tag)),
         }
@@ -504,7 +499,7 @@ impl Held {
 
     fn at(self) -> Address {
         match self {
-            Held::Record(at) | Held::Run(at) | Held::Side(at) | Held::Text(at) | Held::Replaced(at) | Held::Table(at) => at,
+            Held::Record(at) | Held::Run(at) | Held::Side(at) | Held::Text(at) | Held::Table(at) => at,
         }
     }
 }
@@ -739,22 +734,6 @@ impl ArenaChunks {
         }
         *byte |= OWNED;
         Ok(())
-    }
-
-    /// Holds the record at `at` once more for a holder that takes the handle
-    /// naming it: moves the count that handle holds (`OWNED`), a builder's
-    /// or a parse's root's, else takes one more (`hold`).
-    ///
-    /// # Errors
-    ///
-    /// As `hold`.
-    pub fn adopt(&mut self, at: Address) -> Result<(), ArenaError> {
-        let byte = self.table(at.chunk())?.count(at.word())?;
-        if *byte & OWNED != 0 {
-            *byte &= !OWNED;
-            return Ok(());
-        }
-        self.hold(at)
     }
 
     /// Takes one more count of the record at `at` for a holder that only
@@ -1106,16 +1085,6 @@ impl ArenaChunks {
                     if let Some(table) = side.table {
                         self.drop_count(Held::Table(table), walk)?;
                     }
-                    if let Some(list) = side.replaced.filter(|list| list.0 != 0) {
-                        self.drop_count(Held::Replaced(list.address()), walk)?;
-                    }
-                }
-            }
-            Held::Replaced(at) => {
-                for entry in super::side::Replaced::read(self, ListCell::word(at)?)? {
-                    if entry.row.0 != 0 {
-                        self.drop_count(Held::Run(entry.row.address()), walk)?;
-                    }
                 }
             }
             Held::Table(at) => {
@@ -1246,7 +1215,7 @@ impl ArenaChunks {
 }
 
 #[cfg(test)]
-pub(super) mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::arena::cell::header;
     use crate::arena::{CellShape, ChunkMem};
@@ -1314,10 +1283,14 @@ pub(super) mod tests {
             self.place(&[header(LEAF, 0), 0], OWNED | 1)
         }
 
+        pub fn adopt(&mut self, at: Address) {
+            adopt(&mut self.arena, at);
+        }
+
         pub fn pair(&mut self, child: Address, list: Address) -> Address {
             for held in [child, list] {
                 if held != Address::NONE && self.arena.chunk(held.chunk()).is_some() && list != held {
-                    self.arena.adopt(held).expect("held");
+                    self.adopt(held);
                 }
             }
             let list = if list == Address::NONE { 0 } else { list.0 << 2 };
@@ -1326,7 +1299,7 @@ pub(super) mod tests {
 
         pub fn run(&mut self, items: &[Address]) -> Address {
             for &item in items {
-                self.arena.adopt(item).expect("held");
+                self.adopt(item);
             }
             let mut words = vec![u32::try_from(items.len()).expect("a length")];
             words.extend(items.iter().map(|item| item.0 << 2));
@@ -1335,6 +1308,18 @@ pub(super) mod tests {
 
         pub fn release(&mut self, at: Address, owned: bool) -> Result<(), ArenaError> {
             self.arena.release(Held::Record(at), owned)
+        }
+    }
+
+    /// Holds the record at `at` for a holder that takes the handle naming it,
+    /// as a builder does: the count that handle holds becomes the holder's,
+    /// else the holder takes one more.
+    pub(crate) fn adopt(arena: &mut ArenaChunks, at: Address) {
+        let byte = arena.table(at.chunk()).expect("a words chunk").count(at.word()).expect("its count");
+        if *byte & OWNED != 0 {
+            *byte &= !OWNED;
+        } else {
+            arena.hold(at).expect("held");
         }
     }
 
@@ -1456,10 +1441,10 @@ pub(super) mod tests {
         use crate::arena::side::RowFields;
         let mut built = Builder::new();
         let side = built.leaf();
-        built.arena.adopt(side).expect("the side holds it");
+        built.adopt(side);
         let text = crate::arena::BuiltWriter::new(&mut built.arena).text_ref(LEAF, "// a").expect("a leaf's TextRef");
         let read = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut built.arena), &[header(LEAF, 0), 0]).expect("a parsed record");
-        built.arena.adopt(read).expect("the side holds it");
+        built.adopt(read);
         let row = built.place(&[3, side.0 << 2, text.0 << 2, read.0 << 2], 1);
         let rows = RowFields { leading: Some(ListCell::word(row).expect("a cell")), ..RowFields::default() };
         let rows = built.place(&rows.words().expect("its words"), 1);
@@ -1487,27 +1472,6 @@ pub(super) mod tests {
     }
 
     #[test]
-    fn a_released_read_side_record_drops_its_list_of_replaced_ranges_and_each_entry_s_row() {
-        use crate::arena::side::{Replaced, SideRecord};
-        use crate::trivia_table::TriviaSide;
-        let mut built = Builder::new();
-        let (comment, other) = (built.leaf(), built.leaf());
-        let (row, other_row) = (built.run(&[comment]), built.run(&[other]));
-        let entries = [
-            Replaced { node: crate::types::NodeId::record(4), side: TriviaSide::Leading, offset: 3, row: ListCell::word(row).expect("a cell") },
-            Replaced { node: crate::types::NodeId::leaf(4, 2, 1), side: TriviaSide::Trailing, offset: 9, row: ListCell::word(other_row).expect("a cell") },
-        ];
-        let words: Vec<u32> = std::iter::once(2).chain(entries.iter().flat_map(|entry| entry.words())).collect();
-        let list = built.place(&words, 1);
-        let read = SideRecord { spans: vec![Address(4)..Address(9)], replaced: Some(ListCell::word(list).expect("a cell")), ..SideRecord::default() };
-        let read = read.write(&mut |words| Ok(built.place(words, 1))).expect("written");
-        built.arena.release(Held::Side(read), false).expect("released");
-        for (at, what) in [(read, "the read's side record"), (list, "its list"), (row, "an entry's row"), (comment, "what that row names"), (other_row, "another entry's row"), (other, "what that row names")] {
-            assert!(built.arena.released(at), "{what}");
-        }
-    }
-
-    #[test]
     fn a_handle_that_holds_no_count_releases_nothing_and_a_count_below_zero_refuses() {
         let mut built = Builder::new();
         let leaf = built.leaf();
@@ -1522,7 +1486,7 @@ pub(super) mod tests {
     fn a_saturated_count_spends_its_overflow_first() {
         let mut built = Builder::new();
         let leaf = built.leaf();
-        built.arena.adopt(leaf).expect("moved");
+        built.adopt(leaf);
         *built.arena.table(built.chunk).expect("a table").count(leaf.word()).expect("its count") = SATURATED;
         built.arena.bump(leaf, 2).expect("bumped");
         built.release(leaf, false).expect("the overflow");
