@@ -103,7 +103,7 @@ export function isCoordinate(value: unknown): value is NodeCoordinate {
  */
 export function readNode(tree: TreeHandle, coordinate: NodeCoordinate, depth?: number): unknown {
 	const named = coordinate as unknown as { readonly $node?: number; readonly $site?: CellSite; readonly $span: NodeCoordinate['$span']; readonly $type: number };
-	if (named.$node !== undefined && tree.arena !== undefined) return tree.arena.named({ ...named, $node: named.$node });
+	if (named.$node !== undefined && tree.arena !== undefined) return tree.arena.named(named as Parameters<Arena['named']>[0]);
 	if (tree.read === undefined) throw new Error('readNode: this tree has no native read');
 	const owner = decodeTree(coordinate.$treeHandle);
 	if (owner !== tree.id) throw new Error(`readNode: the coordinate names another tree (${owner}), not this one (${String(tree.id)})`);

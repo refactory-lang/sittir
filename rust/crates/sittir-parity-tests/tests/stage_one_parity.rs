@@ -193,7 +193,7 @@ fn a_node_named_by_its_record_has_the_edge_seams_its_coordinate_has() {
         for source in sources {
             let tree = sittir_parity_tests::parsed(grammar, options(), &source);
             let mut engine = Engine::new(grammar, options()).expect("an engine");
-            let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).expect("a read")) else { continue };
+            let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(&source).expect("a read")) else { continue };
             let built = engine.written().built();
             let Ok(records) = sittir_parity_tests::records_of(&engine, &built, read, root) else { continue };
             let (in_tree, in_records) = (tree.seating(), records.seating());
@@ -269,7 +269,7 @@ fn an_edge_chain_at_a_root_after_leading_whitespace_is_read_from_the_whole_sourc
         let mut object = Vec::new();
         tree.seating().for_each_edge_level((&coordinate).into(), side, &mut |level| object.push(level.grammar));
         let mut engine = Engine::new(Grammar, options::defaults()).expect("an engine");
-        let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
+        let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
         let built = engine.written().built();
         let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("the records");
         let name = records.node_names().and_then(|names| names.name(NodeIndex::ROOT)).expect("the root's name");
@@ -307,7 +307,7 @@ fn the_query_reads_the_stored_delimiter() {
 fn over_tree_and_records<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str, answer: impl FnOnce(&ParsedTree<G>, &Records<'_, G>)) {
     let tree = parsed(grammar, options(), source);
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a read")) else { return };
+    let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(source).expect("a read")) else { return };
     let built = engine.written().built();
     let Ok(records) = sittir_parity_tests::records_of(&engine, &built, read, root) else { return };
     answer(&tree, &records);

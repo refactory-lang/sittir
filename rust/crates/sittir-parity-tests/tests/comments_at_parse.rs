@@ -211,7 +211,7 @@ fn a_parse_places_each_extra_and_error_on_the_side_the_tree_s_placement_assigns_
 /// `source`.
 fn placed_entries<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> usize {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a parse")).expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<N>(source).expect("a parse")).expect("a root");
     let built = engine.written().built();
     let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
     let mut nodes = records.nodes();

@@ -18,7 +18,7 @@ fn named_against_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells, S: 
     for source in sources {
         let source = source.as_ref();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
         let tree = parsed(grammar, options(), source);

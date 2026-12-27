@@ -605,7 +605,7 @@ impl<T: Clone> TriviaStore<T> {
     /// entries' counts stay with its caller.
     #[cfg(feature = "arena")]
     pub fn write_kept_sides_in(&self, chunks: &mut crate::arena::ArenaChunks, holder: Address, sides: &[(Place, TriviaSide, Vec<CompactEntry>)]) -> Result<(), ArenaError> {
-        if chunks.read_record(holder) {
+        if crate::arena::stands_as_read(chunks, holder)? {
             return Err(ArenaError::Unwritable(READ_SIDE));
         }
         let mut rows = Vec::with_capacity(sides.len());
@@ -1091,7 +1091,11 @@ mod tests {
         let header = crate::arena::header(KindId(2), 0);
         let layout = crate::arena::cell::HeaderLayout { trailing: crate::layout_kinds::LayoutKinds::BLANKLINE, ..crate::arena::cell::HeaderLayout::default() };
         let stamped = layout.onto(header).expect("a header");
-        let read = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[stamped, 0]).expect("a read's record");
+        let entry = chunks.intern("a read's text").expect("a text");
+        let mut writer = crate::arena::ParsedWriter::new(&mut chunks);
+        let bytes = crate::arena::TextRef::Slice { kind: KindId::BLANK, entry, offset: 0, len: 1 };
+        let side = crate::arena::SideRecord { at: Some(bytes), ..crate::arena::SideRecord::default() }.write_in(&mut writer).expect("its side record");
+        let read = crate::arena::RecordSpace::push(&mut writer, &[stamped, side.0]).expect("a read's record");
         (built, read)
     }
 

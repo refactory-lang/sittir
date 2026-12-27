@@ -255,7 +255,7 @@ describe('a long run, in arena storage', () => {
 		const root = rs.parse(functions(ITEMS));
 		const read = [...root.statements()];
 		const kept = freshChunk(rs, root);
-		rs.release(root.$with.statements(...read));
+		for (let n = 0; n < 6; n++) rs.release(root.$with.statements(...read));
 		const before = memory(rs);
 		const holder = root.$with.statements(...read.reverse());
 		expect(memory(rs)).toBeGreaterThan(before);

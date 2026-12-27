@@ -1,6 +1,6 @@
 import type { TreeMember, TreeToken } from '@sittir/types';
 import type { TreeHandle } from './read.ts';
-import { dataOf, isHandle, resolveRoot } from './handle.ts';
+import { dataOf, isHandle, isObjectNode, isRecordPosition, readOfLink, resolveRoot, type ObjectLink } from './handle.ts';
 
 export type { TreeToken };
 
@@ -45,8 +45,12 @@ export function treeTokenOf(node: object): TreeToken | undefined {
 	if (tree === undefined || !isHandle(node)) return undefined;
 	if (tree.arena === undefined) return tree.token;
 	resolveRoot(node);
-	const at = (node as { readonly $at?: unknown }).$at;
-	return typeof at === 'number' && tree.arena.parsed(at) ? tree.token : undefined;
+	return isRecordPosition(node) && readOfLink(node.$link) !== undefined ? tree.token : undefined;
+}
+
+export function treeStandsAsRead(node: object, link: ObjectLink | null | undefined = isObjectNode(node) ? node.$link : undefined): boolean {
+	const token = (dataOf(node) as Holder)[TREE];
+	return (token == null || !isCopyToken(token)) && (link == null || link.root.read);
 }
 
 /**

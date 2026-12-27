@@ -59,7 +59,7 @@ Rules:
 
 - **Children and descendants are what stands in the slots:** no punctuation, no comments, and no flag such as `static`. A value that is one fixed word, such as rust's `i32` or python's `pass`, comes as the number of its kind, as its accessor gives it. They come in the order in which the form holds its slots, which on every source of the corpora is the order of the code.
 - **A union of kinds** has the slots that all of them have.
-- **Only code that was read can be searched.** A built node, a draft and the changed copy that `$with` returns have no text of their own yet: render it, parse the text and search that. The same goes for a part of a changed copy that nobody touched: it is refused, "changed after it was parsed" (the user, 2026-12-25), because an answer from the old text wouldn't fit the new tree. *Until the TextRef switch it still answers from the old text.*
+- **Only code that was read can be searched.** A built node, a draft and the changed copy that `$with` returns have no text of their own yet: render it, parse the text and search that. The same goes for a part of a changed copy that nobody touched: it is refused, "changed after it was parsed" (the user, 2026-12-25), because an answer from the old text wouldn't fit the new tree.
 - **An unknown name** on `$query()` is refused, and so is writing to it. Symbols and `then` read as `undefined`, so nothing breaks when JavaScript itself looks for them.
 - **A kind is asked for** by its number, by a supertype, or by a [portable path](#5-portable-paths). A path the language doesn't have finds nothing. Something that is no kind is an error.
 

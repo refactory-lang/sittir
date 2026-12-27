@@ -7,13 +7,12 @@
 // of a built leaf of the same kind and text placed the same way), both, or
 // only its text, kind and span. Whether the placed node $equals the read's is
 // recorded apart, as an observation. Object storage is the oracle: its answers
-// equal the records', except for the span and the query address of a leaf's
-// row, which records place by the leaf's TextRef, its sides copied to its site,
-// giving up the coordinate it was parsed at.
+// equal the records'. A placed node has no span and no query address in either:
+// it stands where nothing was read.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { coordinateOf, nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { nodeAddressOf, spanOf, treeOf } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
 const records = await sharedEngine(() => createEngine(rust));
@@ -60,12 +59,12 @@ const sidesOfNode = (rs: Engine, node: Placed): { readonly leading: readonly str
 
 function observe(rs: Engine, placed: Placed, read: Placed, holder: Holder, slot: Slot): Observed {
 	const changed = holder.$with.parameters!(neighbour(rs)) as Holder;
-	const coordinate = coordinateOf(placed) as { readonly $span: { readonly start: number; readonly end: number } } | undefined;
+	const span = spanOf(placed);
 	return {
 		kind: rs.kinds[placed.$type] as string,
 		kindIsRead: placed.$type === read.$type,
 		text: placed.$text?.() ?? rs.render(placed as never).toString(),
-		span: coordinate === undefined ? 'none' : `${coordinate.$span.start}..${coordinate.$span.end}`,
+		span: span === undefined ? 'none' : `${span.start}..${span.end}`,
 		leading: sidesOf(rs, placed.$trivia.leading()),
 		trailing: sidesOf(rs, placed.$trivia.trailing()),
 		inner: sidesOf(rs, placed.$trivia.inner?.() ?? []),
@@ -116,12 +115,6 @@ const rowKey = (source: string, slot: Slot, path: Path): string => `${JSON.strin
 
 const TEXT_ONLY = 'text, kind and span only';
 
-const oracleOf = (key: string, row: unknown): unknown => {
-	if (!key.includes(` ${SLOTS.name.what} `)) return row;
-	const { observed, identity, classified } = row as { readonly observed: Observed; readonly identity: object; readonly classified: string };
-	return { observed: { ...observed, span: undefined }, identity: { ...identity, queryAddress: undefined }, classified };
-};
-
 const EXCEPTIONS: readonly string[] = [];
 
 function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly equals: Record<string, boolean> } {
@@ -171,7 +164,7 @@ describe('a read node placed under a built holder', () => {
 		const held = rowsOf(records);
 		await expect(JSON.stringify(held.rows, null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-parity.json');
 		const alike = rowsOf(objects).rows;
-		const parted = Object.keys(held.rows).filter((key) => JSON.stringify(oracleOf(key, held.rows[key])) !== JSON.stringify(oracleOf(key, alike[key])));
+		const parted = Object.keys(held.rows).filter((key) => JSON.stringify(held.rows[key]) !== JSON.stringify(alike[key]));
 		expect(Object.keys(alike)).toEqual(Object.keys(held.rows));
 		expect(parted).toEqual(EXCEPTIONS);
 		await expect(JSON.stringify(Object.fromEntries(parted.map((key) => [key, { records: held.rows[key], objects: alike[key] }])), null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-exceptions.json');

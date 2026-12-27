@@ -145,7 +145,7 @@ struct SlotRead {
 /// of its slots read (`SlotRead`).
 fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, mut each: impl FnMut(KindId, RecordShape, bool, Vec<SlotRead>)) {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { return };
+    let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { return };
     let built = engine.written().built();
     let arena: &dyn ArenaRead = &*built;
     let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");

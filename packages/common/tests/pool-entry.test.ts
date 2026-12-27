@@ -1,12 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { recordOf } from '@sittir/common/utils';
+import { routeReadOf } from '../src/record-view.ts';
 import rust from '../../rust/src/index.ts';
 
-type ReadArena = {
-	readOf(at: number): number;
-	sourceOf(at: number): number;
-};
+type ReadArena = { sourceOf(read: readonly [number, number]): number };
 
 const arenaOf = (root: unknown): ReadArena => (root as { $tree: { arena: ReadArena } }).$tree.arena;
 
@@ -21,8 +18,9 @@ describe('two reads of one text share its pool entry and nothing else', () => {
 		const one = rs.parse(MALFORMED);
 		const other = rs.parse(MALFORMED);
 		const arena = arenaOf(one);
-		expect(arena.sourceOf(recordOf(one)!)).toBe(arena.sourceOf(recordOf(other)!));
-		expect(arena.readOf(recordOf(one)!)).not.toBe(arena.readOf(recordOf(other)!));
+		const reads = [one, other].map((root) => routeReadOf(root)!);
+		expect(arena.sourceOf(reads[0]!)).toBe(arena.sourceOf(reads[1]!));
+		expect(reads[0]).not.toEqual(reads[1]);
 	});
 
 	it.each([

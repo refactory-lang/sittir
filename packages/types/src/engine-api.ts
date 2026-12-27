@@ -397,7 +397,7 @@ export interface EngineDiagnostics<TRoot = unknown, TTree extends object = objec
 	 *
 	 * @param node - A node read from a live tree of this engine, as it was read.
 	 * @returns The node's text, its line endings spelled as `render` spells them.
-	 * @throws For a node built or edited, a node whose tree is gone, and a node whose read or render refuses.
+	 * @throws For a node of a tree that was built or edited, also where nobody changed the node, a node whose tree is gone, and a node whose read or render refuses.
 	 */
 	renderTemplates(node: AnyUntypedNode): string;
 	/** Parses and retains a tree without reading any of it, adopting its style under `options.adoptStyle`. */
@@ -534,8 +534,8 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A parsed
 	 * leaf has no `$query` member; its facet has no slots and nothing below it.
 	 *
-	 * @throws When `node` holds no parsed tree: it was built, changed after it was parsed, or copied
-	 * without its tree. Render it, parse the text, and query the root that `parse` returns. Also when its
+	 * @throws When `node` holds no parsed tree: it was built, it or anything else in its tree was changed
+	 * after it was parsed, or it was copied without its tree. Render it, parse the text, and query the root that `parse` returns. Also when its
 	 * tree's engine is disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;

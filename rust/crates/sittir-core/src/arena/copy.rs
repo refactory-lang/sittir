@@ -1,9 +1,9 @@
 //! Copies of a record or a list with every record, run and side record under
 //! it, each held once, so no record is its source's and the copy's at once.
-//! What a builder placed is placed anew where builders write next; the
-//! records of one parsed tree are copied together and take a source side
-//! record of their own (`ArenaChunks::copy_parsed`). A copy names every
-//! `TextRef` its source does, held once more.
+//! A read's record is copied as a builder's is, by its kind's shape, where
+//! builders write next. A copy names the bytes its source names, in a
+//! `TextRef` of its own for each leaf and with one more hold of their text,
+//! and nothing of the read that left its source.
 //!
 //! JavaScript opens every chunk builders write in. So a copy stops at an
 //! entry the open chunk has no room for, keeps what it still owes, and goes
@@ -15,8 +15,8 @@
 
 use super::cell::{header_of, CellWord, ListCell, RELEASED};
 use super::count::held;
-use super::side::{RowFields, SideFacts, SideRecord};
-use super::{Address, ArenaChunks, ArenaError, ArenaRead, ChunkMem, RunNodes, ARENA_RELEASED, LONG_RUN_WORDS};
+use super::side::{copied_fields, RowFields, SideFacts};
+use super::{Address, ArenaChunks, ArenaError, ArenaRead, ChunkMem, ARENA_RELEASED, LONG_RUN_WORDS};
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
 use crate::types::narrow;
@@ -46,7 +46,7 @@ enum Word {
 /// What an entry of a copy is made from.
 #[derive(Debug, Clone, Copy)]
 enum Source {
-    /// The record this cell names, which a builder placed.
+    /// The record this cell names.
     Record(CellWord),
     /// The run this list cell names.
     Run(CellWord),
@@ -64,9 +64,6 @@ pub(super) struct Copying {
     /// The entries it still owes, the next one last, each with the word to
     /// name it in.
     owed: Vec<(Source, Word)>,
-    /// The parsed records whose copies it still owes, each by the cell naming
-    /// it, with the word to name its copy in.
-    parsed: Vec<(CellWord, Word)>,
     /// What something an entry it placed holds was refused for.
     refused: Option<ArenaError>,
     /// The changed records it copied, each with its copy, whose side record
@@ -133,7 +130,6 @@ impl ArenaChunks {
     fn ask(&mut self, batch: &mut [u32]) {
         let (pairs, rest) = batch.as_chunks_mut::<2>();
         self.copying.owed.clear();
-        self.copying.parsed.clear();
         self.copying.changed.clear();
         self.copying.refused = rest.first().map(|&odd| malformed("copied pair", odd));
         for (n, [cell, form]) in pairs.iter_mut().enumerate().rev() {
@@ -145,20 +141,13 @@ impl ArenaChunks {
     }
 
     /// Copies each entry owed until none is, one is refused, or the chunk
-    /// has no room for the next: what builders placed first, then every
-    /// parsed record.
+    /// has no room for the next.
     fn copy_owed(&mut self, batch: &mut [u32], tail: &mut Tail) -> Result<u32, ArenaError> {
         loop {
             if let Some(refusal) = self.copying.refused.take() {
                 return Err(refusal);
             }
-            let Some((source, to)) = self.copying.owed.pop() else {
-                if self.copying.parsed.is_empty() {
-                    return Ok(0);
-                }
-                self.copy_owed_parsed(batch)?;
-                continue;
-            };
+            let Some((source, to)) = self.copying.owed.pop() else { return Ok(0) };
             let step = match source {
                 Source::Record(cell) => self.copy_record(cell, tail)?,
                 Source::Run(cell) => self.copy_run(cell, tail)?,
@@ -178,28 +167,6 @@ impl ArenaChunks {
         }
     }
 
-    /// Copies the parsed records that are owed, those of one tree together
-    /// (`copy_parsed`).
-    fn copy_owed_parsed(&mut self, batch: &mut [u32]) -> Result<(), ArenaError> {
-        let mut owed = Vec::with_capacity(self.copying.parsed.len());
-        for (cell, to) in std::mem::take(&mut self.copying.parsed) {
-            let at = cell.address();
-            if ArenaRead::word(self, at)? & RELEASED != 0 {
-                return Err(ArenaError::Released(at));
-            }
-            owed.push((RunNodes::read_of(self, at)?, cell, to));
-        }
-        owed.sort_by_key(|&(side, ..)| side);
-        for asked in owed.chunk_by(|(one, ..), (next, ..)| one == next) {
-            let records: Vec<Address> = asked.iter().map(|(_, cell, _)| cell.address()).collect();
-            let copied = self.copy_parsed(asked[0].0, &records)?;
-            for (&(_, cell, to), copy) in asked.iter().zip(copied) {
-                *self.word_at(to, batch)? = CellWord::of(copy, ChangedEdges::default())?.0 | cell.edges();
-            }
-        }
-        Ok(())
-    }
-
     fn word_at<'a>(&'a mut self, word: Word, batch: &'a mut [u32]) -> Result<&'a mut u32, ArenaError> {
         match word {
             Word::Asked(at) => batch.get_mut(at),
@@ -216,7 +183,7 @@ impl ArenaChunks {
         let cell = CellWord(std::mem::take(word));
         let at = cell.address();
         if self.words_mem(at.chunk()).is_some() {
-            return self.owe(cell, list, to);
+            return self.copying.owed.push((if list { Source::Run(cell) } else { Source::Record(cell) }, to));
         }
         if at.chunk() == 0 {
             *word = cell.0;
@@ -225,19 +192,6 @@ impl ArenaChunks {
         match self.copy_text_ref(at, None).and_then(|copy| CellWord::of(copy, ChangedEdges::default())) {
             Ok(copy) => *word = copy.0 | cell.edges(),
             Err(refusal) => self.copying.refused = Some(refusal),
-        }
-    }
-
-    /// Owes the word `to` the copy of the record `cell` names, or of the run
-    /// for a `list`: a list's run is a builder's in every copy, whose holder
-    /// a builder's is too.
-    fn owe(&mut self, cell: CellWord, list: bool, to: Word) {
-        if list {
-            self.copying.owed.push((Source::Run(cell), to));
-        } else if self.parsed_chunk(cell.address().chunk()) {
-            self.copying.parsed.push((cell, to));
-        } else {
-            self.copying.owed.push((Source::Record(cell), to));
         }
     }
 
@@ -281,7 +235,7 @@ impl ArenaChunks {
             return Err(ArenaError::Released(from));
         }
         let (kind, 0) = header_of(header) else { return Err(malformed("copied record flags", header)) };
-        let shape = (self.shape)(kind).ok_or(malformed("copied record kind", u32::from(kind.0)))?;
+        let shape = self.record_layout(from, kind)?.ok_or(malformed("copied record kind", u32::from(kind.0)))?;
         let len = shape.words.max(HEADER_WORDS);
         let Some(at) = self.room(tail, len)? else { return Ok(Step::Wants(len)) };
         let mut words = self.read_words(from, len)?;
@@ -329,22 +283,20 @@ impl ArenaChunks {
         Ok(Step::Placed(at.0))
     }
 
-    /// Copies a side record of no rows, which holds its span's entry once
-    /// more. A builder's holds no count.
+    /// Copies a side record of no rows, which holds the entry of its bytes
+    /// and the table it names once more.
     fn copy_side(&mut self, from: Address, tail: &mut Tail) -> Result<Step, ArenaError> {
-        let side = SideRecord::read(self, from)?;
         let mut words = std::mem::take(&mut self.copying.words);
-        words.clear();
-        side.write(&mut |written| {
-            words.extend_from_slice(written);
-            Ok(Address::NONE)
-        })?;
+        let holds = copied_fields(self, from, &mut words)?;
         let len = narrow(words.len());
-        let Some(at) = self.room(tail, len)? else { return Ok(Step::Wants(len)) };
-        if let Some(span) = side.at {
-            self.hold_text(span.entry())?;
+        let Some(at) = self.room(tail, len)? else {
+            self.copying.words = words;
+            return Ok(Step::Wants(len));
+        };
+        if let Some(entry) = holds.text {
+            self.hold_text(entry)?;
         }
-        if let Some(table) = side.table {
+        if let Some(table) = holds.table {
             self.hold(table)?;
         }
         self.place_words(at, words, tail)?;
@@ -371,10 +323,10 @@ impl ArenaChunks {
 mod tests {
     use super::*;
     use crate::arena::cell::{header, HeaderLayout};
-    use crate::arena::copy_parsed::tests::{node, parse, parsed_live, Spelling, Under};
+    use crate::arena::read_copies::{node, parse, parsed_live, Spelling, Under};
     use crate::arena::count::tests::{Builder, LEAF, PAIR};
     use crate::arena::count::{Held, OWNED};
-    use crate::arena::{BuiltWriter, ParsedWriter, RecordSpace, CHUNK_WORDS};
+    use crate::arena::{BuiltWriter, ParsedWriter, RecordSpace, SideRecord, CHUNK_WORDS};
     use crate::layout_kinds::LayoutKinds;
     use crate::types::KindId;
 

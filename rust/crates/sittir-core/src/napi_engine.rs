@@ -861,10 +861,6 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_WORDS_SOURCE: u32 = $crate::arena::side::field::SOURCE_WORDS;
             #[::napi_derive::napi]
-            pub const SIDE_FIELD_READ: u32 = $crate::arena::side::field::READ;
-            #[::napi_derive::napi]
-            pub const SIDE_WORDS_READ: u32 = $crate::arena::side::field::READ_WORDS;
-            #[::napi_derive::napi]
             pub const SIDE_FIELD_CHANGED_LEADING: u32 = $crate::arena::side::field::CHANGED_LEADING;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_CHANGED_TRAILING: u32 = $crate::arena::side::field::CHANGED_TRAILING;
@@ -1016,7 +1012,7 @@ macro_rules! napi_engine {
             ) -> ::napi::Result<R> {
                 let engine = engine_of(engine)?;
                 let name = $crate::napi_engine::named_key(node)?;
-                let read = $crate::napi_engine::supplied_read(&engine, name, read)?;
+                let read = $crate::napi_engine::supplied_read(name, read)?;
                 engine
                     .read_named(read, name, f)
                     .map_err(|e| ::napi::Error::from_reason(e.to_string()))?
@@ -1123,7 +1119,7 @@ macro_rules! napi_engine {
                 let depth = depth.map(|levels| $crate::napi_engine::checked_whole::<u32>(levels, "depth")).transpose()?;
                 let plan = plan.map(|json| $crate::napi_engine::compile_plan(&json)).transpose()?;
                 let from: $crate::query::NamedAddress = ::serde_json::from_str(&from).map_err(|e| ::napi::Error::from_reason(format!("not a node address: {e}")))?;
-                let read = $crate::napi_engine::supplied_read(&engine, from.name(), read)?;
+                let read = $crate::napi_engine::supplied_read(from.name(), read)?;
                 let batch = engine
                     .descendants_of(read, from, &kinds.unwrap_or_default(), plan.as_ref(), resume.as_deref(), limit.max(1), depth)
                     .map_err(::napi::Error::from_reason)?;
@@ -1143,7 +1139,7 @@ macro_rules! napi_engine {
                 let plan = $crate::napi_engine::compile_plan(&plan)?;
                 let addresses: Vec<$crate::query::NamedAddress> = ::serde_json::from_str(&addresses).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
                 let Some(first) = addresses.first() else { return Ok(Vec::new()) };
-                let read = $crate::napi_engine::supplied_read(&engine, first.name(), read)?;
+                let read = $crate::napi_engine::supplied_read(first.name(), read)?;
                 engine.plan_holds_of(read, &addresses, &plan).map_err(::napi::Error::from_reason)
             }
 
@@ -1374,12 +1370,12 @@ macro_rules! napi_engine {
             /// Copies what each pair of `batch` names, a cell and its form, a
             /// record's (`held` 0) or a run's (1), with every record, run and
             /// side record under it, and puts the copy's cell in its source's
-            /// place. The records of one parsed tree are copied together and
-            /// share nothing with it but the source. Four words before the
-            /// pairs say where to write what builders placed: the words chunk
-            /// they append to, its first free word, how many of its blocks are
-            /// ranked, and 1 for a batch that goes on; the word and the blocks
-            /// are moved on past what the call placed. Answers 0 once every
+            /// place. A copy of a record a read left shares nothing with that
+            /// read but the text both name. Four words before the pairs say
+            /// where to write: the words chunk builders append to, its first
+            /// free word, how many of its blocks are ranked, and 1 for a batch
+            /// that goes on; the word and the blocks are moved on past what the
+            /// call placed. Answers 0 once every
             /// copy is whole, else the words the next entry needs: the same
             /// batch then goes on in a chunk with that room, and for
             /// `longRunWords` or more in one of just that length. A cell whose
@@ -2328,7 +2324,7 @@ where
             return Err(RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another engine's")));
         }
         let arena = self.built.readable().map_err(RenderError::Record)?;
-        crate::arena::render_record_entry(self.grammar, arena, record, store, self.trees, &crate::prepare::RenderContext::new(options, self), w)
+        crate::arena::render_record_entry(self.grammar, arena, record, store, &crate::prepare::RenderContext::new(options, self), w)
     }
 
     fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -2508,22 +2504,15 @@ pub fn refuse_other_reads<G: crate::engine::EngineGrammar>(_engine: &crate::engi
     Ok(())
 }
 
-/// The read a call over `name` reads: the one its route starts at, or, for a
-/// route that names none, the one `name`'s record names
-/// (`Engine::read_holding`).
+/// The read a call over `name` reads: the one its route starts at.
 ///
 /// # Errors
 ///
-/// A name whose record names no read.
+/// A route that starts at no read, a built or a changed tree's: no record
+/// says which read left it.
 #[cfg(feature = "arena")]
-pub fn supplied_read<G: crate::arena::RecordGrammar>(engine: &crate::engine::Engine<G>, name: crate::types::NodeId, RouteRead(read): RouteRead) -> napi::Result<crate::arena::ReadIdentity> {
-    match read {
-        Some(read) => Ok(read),
-        None => engine
-            .read_holding(name)
-            .map_err(|e| napi::Error::from_reason(e.to_string()))?
-            .ok_or_else(|| napi::Error::from_reason(format!("no read wrote the record at {}", name.address()))),
-    }
+pub fn supplied_read(name: crate::types::NodeId, RouteRead(read): RouteRead) -> napi::Result<crate::arena::ReadIdentity> {
+    read.ok_or_else(|| napi::Error::from_reason(format!("the route of the node at {} starts at no read", name.address())))
 }
 
 /// The key of the node `tree`, made for one call over a source's records,

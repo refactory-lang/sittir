@@ -10,7 +10,7 @@ use std::borrow::Cow;
 use std::marker::PhantomData;
 
 use super::view::ParsedNode;
-use super::{checked_record, place_of, Address, PrepPlace, ArenaRead, ArenaError, Cell, HydrateNode, Prepared, RecordCtx, RecordView};
+use super::{place_of, Address, PrepPlace, ArenaRead, ArenaError, Cell, HydrateNode, Prepared, RecordCtx, RecordView};
 use crate::layout::{SlotLayout, UnitSides};
 use crate::options::{ArmSite, Edges, Side};
 use crate::delimiters::{DelimiterSlot, DelimiterToken, SetFacet, TokenFacts};
@@ -20,7 +20,6 @@ use crate::prepare::{
     any_run_set, coord_seat, coordinate_edges, fill_coordinate_gap, fill_gaps, fill_item_runs, fill_node_gap, fill_seats, seat_coordinate, seat_node, seat_read_node, seat_site, ArmOf, FromKindId, GapItems,
     LayoutTarget, Prepare, PresentItems, RenderContext, RenderSlot, SeatItems, SeatSlot, Setting, SlotTarget, UnitSlot,
 };
-use crate::record::HEADER_WORDS;
 use crate::render::{RenderError, SourceTable};
 use crate::slot::{NodeIdOrCoordinate, SeamArm};
 use crate::trivia::{NodeTrivia, TriviaSeam};
@@ -187,10 +186,8 @@ impl RecordKey {
         let view = prep.view(at.node)?;
         match at.cell {
             Cell::Child { kind, at: record, .. } if claims(kind) => {
-                let view = view.child(record)?;
-                let (words, side_at) = checked_record(view, record, HEADER_WORDS, kind)?;
-                let place = place_of(view, record);
-                Ok(Self { node: view.node(), at: Some(record), side_at, header: super::header_word(words), place })
+                let (view, header, side_at) = view.child_header(record, kind)?;
+                Ok(Self { node: view.node(), at: Some(record), side_at, header, place: place_of(view, record) })
             }
             Cell::Leaf { kind, .. } if claims(kind) => Ok(Self { node: None, at: None, side_at: Address::NONE, header: 0, place: super::built_leaf_place(at.site)? }),
             Cell::NamedLeaf { kind, id, .. } if claims(kind) => {

@@ -144,19 +144,49 @@ impl<'a, T> RecordCtx<'a, T> {
         Self::parsed(node, self.reads, self.sources, self.store, self.prepared)
     }
 
-    /// The context the record a child cell names at `at` is read in: the
-    /// source of a record a read left, which a built record's cell names as
-    /// it names a built one; else this one.
+    /// The context the record a child cell names at `at` is read in: that of
+    /// the text a record that stands as its read left it names; else this
+    /// one.
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of the
     /// record.
     pub fn child(self, at: Address) -> Result<Self, ArenaError> {
-        if self.node.is_none() && self.arena.read_record(at) {
+        if self.node.is_none() && super::side::stands_as_read(self.arena, at)? {
             return self.of_source(NodeId::record(at.0));
         }
         Ok(self)
+    }
+
+    /// The context the record of `kind` a child cell names at `at` is read
+    /// in (`child`), with its header word and the address of its side record,
+    /// all from one read of its header.
+    ///
+    /// # Errors
+    ///
+    /// As `child`, and `ArenaError::Malformed` for a header of another kind.
+    pub(super) fn child_header(self, at: Address, kind: KindId) -> Result<(Self, u32, Address), ArenaError> {
+        let (header, side, mask) = super::header_side_mask(self.arena, at)?;
+        let found = super::kind_of(header)?;
+        if found != kind {
+            return Err(malformed("record kind", u32::from(found.0)));
+        }
+        let read = self.node.is_none() && super::side::side_stands_as_read(self.arena, side, mask)?;
+        let ctx = if read { self.of_source(NodeId::record(at.0))? } else { self };
+        ctx.refuse_released(at)?;
+        Ok((ctx, header, side))
+    }
+
+    /// Refuses the built record at `at` once it is released, in a build with
+    /// debug assertions.
+    #[cfg_attr(not(debug_assertions), allow(unused_variables))]
+    fn refuse_released(self, at: Address) -> Result<(), ArenaError> {
+        #[cfg(debug_assertions)]
+        if self.node.is_none() && self.arena.released(at) {
+            return Err(malformed("released record", at.0));
+        }
+        Ok(())
     }
 
     #[must_use]
@@ -282,26 +312,22 @@ impl<'a, T> RecordCtx<'a, T> {
     pub fn parsed_node(self, cell: Cell) -> Result<Option<ParsedNode>, ArenaError> {
         Ok(match cell {
             Cell::NamedLeaf { kind, id, .. } => Some(ParsedNode { id, kind, changed: ChangedEdges::default() }),
-            Cell::Child { kind, at, changed } => self.parsed_child(at, kind)?.map(|_| ParsedNode { id: NodeId::record(at.0), kind, changed }),
+            Cell::Child { kind, at, changed } => self.child_header(at, kind)?.0.node.map(|_| ParsedNode { id: NodeId::record(at.0), kind, changed }),
             _ => None,
         })
     }
 
-    /// The context a child cell's parsed record of `kind` is read in
-    /// (`child`); `None` for a built record.
-    fn parsed_child(self, at: Address, kind: KindId) -> Result<Option<Self>, ArenaError> {
-        let ctx = self.child(at)?;
-        if ctx.node.is_none() {
-            return Ok(None);
-        }
-        checked_record(ctx, at, crate::record::HEADER_WORDS, kind)?;
-        Ok(Some(ctx))
-    }
-
-    /// The id of the node a read left at `place`; none for a built node.
+    /// The id of the node at `place`, this context the one its record is read
+    /// in, when it stands as its read left it: its own, or for an envelope's
+    /// content its envelope's; none for a built node.
     #[must_use]
     pub fn read_node(self, place: PrepPlace) -> Option<NodeId> {
-        place.read_node(self.reads)
+        self.node?;
+        match place {
+            PrepPlace::Stored(Place::Node(id)) => Some(id),
+            PrepPlace::Content(Site { holder: Place::Node(id), .. }) => super::side::stands_as_read(self.arena, Address(id.address())).ok()?.then_some(id),
+            _ => None,
+        }
     }
 }
 
@@ -523,13 +549,7 @@ pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: Kin
     if found != kind {
         return Err(malformed("record kind", u32::from(found.0)));
     }
-    #[cfg(debug_assertions)]
-    if ctx.node.is_none() && ctx.arena.released(at) {
-        return Err(malformed("released record", at.0));
-    }
-    if ctx.node.is_some() && !ctx.arena.parsed_chunk(at.chunk()) {
-        return Err(malformed("record address", at.0));
-    }
+    ctx.refuse_released(at)?;
     Ok((words, side))
 }
 

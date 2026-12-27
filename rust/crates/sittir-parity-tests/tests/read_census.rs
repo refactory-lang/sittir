@@ -121,11 +121,6 @@ struct TextRefCensus {
     /// their words.
     own_chunks: u64,
     own_chunk_words: u64,
-    /// Reads whose records' side records name more than one read.
-    reads_with_several_sources: u64,
-    /// The read every record's side record names, for the read being walked.
-    #[serde(skip)]
-    named_reads: HashSet<u32>,
     /// Where `SITTIR_CENSUS_LEAVES` names a file, one line per leaf and
     /// captured-text cell, in walk order: `form source holder holder-kind
     /// holder-start slot-key kind start end`, a captured text's kind 0.
@@ -345,14 +340,10 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             }
             let mut seen = HashSet::new();
             let mut pending = vec![(root, false)];
-            tally.textref.named_reads.clear();
             while let Some((at, extra)) = pending.pop() {
                 if seen.insert(at) {
                     walk_record(arena, (at, extra), &grammar, &mut tally, &mut pending, (label, text));
                 }
-            }
-            if tally.textref.named_reads.len() > 1 {
-                tally.textref.reads_with_several_sources += 1;
             }
         }
         for n in (1..MAX_CHUNKS).filter(|&n| arena.parsed_chunk(n)) {
@@ -448,7 +439,6 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, (at, extra): (Address, b
             pending.extend(row.cells(arena).expect("its entries").filter_map(|entry| if let Ok(Cell::Child { at, .. }) = Cell::decode(entry, arena) { Some((at, true)) } else { None }));
         }
     }
-    tally.textref.named_reads.extend(side.read.map(|read| read.0));
     if extra {
         tally.records_extra += 1;
     }
@@ -537,7 +527,7 @@ fn encoded(side: &SideRecord) -> Vec<u32> {
 
 type Clear = fn(&mut SideRecord);
 
-const SIDE_FIELDS: [(&str, Clear); 14] = [
+const SIDE_FIELDS: [(&str, Clear); 13] = [
     ("at", |side| side.at = None),
     ("edges", |side| side.edges = None),
     ("span", |side| side.span = None),
@@ -546,7 +536,6 @@ const SIDE_FIELDS: [(&str, Clear); 14] = [
     ("flanks", |side| side.flanks = sittir_core::layout_kinds::Flanks::default()),
     ("slots", |side| side.slots.clear()),
     ("source", |side| side.source = None),
-    ("read", |side| side.read = None),
     ("depth", |side| side.depth = 0),
     ("at_site", |side| side.at_site = None),
     ("spans", |side| side.spans.clear()),

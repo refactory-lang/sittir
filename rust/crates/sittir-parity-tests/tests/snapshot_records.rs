@@ -88,7 +88,7 @@ fn records_agree<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::ar
             continue;
         }
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).expect("a read")) else { continue };
+        let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(&source).expect("a read")) else { continue };
         let built = engine.written().built();
         let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("records");
         let rows = |of: Option<Result<sittir_core::layout::SnapshotLayouts<G::Trivia>, sittir_core::read::ReadError>>| {

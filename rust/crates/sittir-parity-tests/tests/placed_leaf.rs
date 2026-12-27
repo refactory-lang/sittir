@@ -36,7 +36,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
     let mut placed = 0;
     for source in read_fixtures(name) {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = sittir_parity_tests::rooted(engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"))) else { continue };
+        let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"))) else { continue };
         let leaves: Vec<(NodeCoordinate, Address, KindId)> = {
             let built = engine.written().built();
             sittir_parity_tests::records_under(&*built, root, N::shape)

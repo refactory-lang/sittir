@@ -249,7 +249,7 @@ describe('the route a view carries, in arena storage', () => {
 		}
 	});
 
-	it("each native node-key call names the read its view's route starts at, a built owner's none, and a view no route reached refuses", () => {
+	it("each native node-key call names the read its view's route starts at, none is made for a changed copy, and a view no route reached refuses", () => {
 		const root = engine.parse('fn f(a: i32) {\n    // c\n    g();\n}\n');
 		const arena = arenaOf(root);
 		const { read } = routeOf(root).$link!;
@@ -265,11 +265,9 @@ describe('the route a view carries, in arena storage', () => {
 			expect(reads().every((each) => each === read)).toBe(true);
 			for (const spy of spies) spy.mockClear();
 			snapshotOf(item.$with.name(engine.build.identifier('g')));
-			expect(reads().length).toBeGreaterThan(0);
-			expect(reads().every((each) => each === undefined)).toBe(true);
+			expect(reads()).toEqual([]);
 			const bare = arena.node(routeOf(item).$at!);
 			expect(() => arena.readOfView(bare)).toThrow(/no route/);
-			expect(() => (bare as { $snapshot(): unknown }).$snapshot()).toThrow(/no route/);
 		} finally {
 			for (const spy of spies) spy.mockRestore();
 		}
@@ -410,12 +408,12 @@ describe('the route a query gives a node, in arena storage', () => {
 		expect([nameOf(last), routeTo(last)]).toEqual([nameOf(lets[89]!), routeTo(lets[89]!)]);
 	});
 
-	it("keeps the receiver's root when that names no read", () => {
+	it('starts at no part of a changed copy: nothing it holds was read where it stands now', () => {
 		const [, item] = engine.parse(source).statements();
 		if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
-		const shared = item.$with.name(engine.build.identifier('g')).body();
-		const [first] = nodesOf(shared.$query().$children);
-		expect([routeOf(first).$link!.read, stepsTo(routeOf(first).$link).length]).toEqual([BUILT_OWNER, 2]);
+		const kept = item.$with.name(engine.build.identifier('g')).body();
+		expect([routeOf(kept).$link!.read, kept.$query, kept.$snapshot]).toEqual([BUILT_OWNER, undefined, undefined]);
+		expect(() => engine.query(kept)).toThrow(/holds no parsed tree/);
 	});
 
 	it('shares one link among the hits of a batch that one holder holds', () => {
@@ -472,7 +470,7 @@ describe("the check of a view's route, in arena storage", () => {
 		visit(root);
 		visit(edited);
 		visit(shared);
-		for (const hit of [...nodesOf(root.$query().$descendants), ...nodesOf(shared.body().$query().$descendants)]) visit(hit);
+		for (const hit of nodesOf(root.$query().$descendants)) visit(hit);
 		expect(checked).toBeGreaterThan(400);
 		expect([...sided].sort()).toEqual(['inner', 'leading', 'trailing', 'trailing of a leaf']);
 	});
@@ -611,8 +609,10 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const renamed = () => functionIn(source).item.$with.name(engine.build.identifier('g'));
 		const view = renamed().body();
 		expect(routeOf(view).$link!.read).toBe(BUILT_OWNER);
-		const unnamed = readsGiven(() => askEach(view));
-		expect([unnamed.length > 2, unnamed.every((given) => given === undefined)]).toEqual([true, true]);
+		expect(readsGiven(() => String(view.$render()))).toEqual([undefined]);
+		expect(readsGiven(() => {
+			for (const ask of [engine.query, engine.diagnostics.renderTemplates]) expect(() => ask(view)).toThrow();
+		})).toEqual([]);
 
 		const { root } = functionIn('fn f<T>(a: i32,  b: u8) -> T {\n    // one\n    let v = [g(1), h(2, 3)]; /* two */\n    if v { k(); }\n    ;\n    v\n}\n');
 		const read = routeOf(root).$link!.read;

@@ -30,6 +30,10 @@ export interface Link {
 	readonly root: RouteRoot;
 }
 
+export function readOfLink(link: Link | null | undefined): ReadIdentity | undefined {
+	return link == null || typeof link.read === 'string' ? undefined : link.read;
+}
+
 export interface RouteRoot extends Link {
 	link: Link | null;
 	word: number;
@@ -59,6 +63,7 @@ export interface ObjectRoot extends ObjectLink {
 	held: object | undefined;
 	heldAt: number;
 	born: number;
+	readonly read: boolean;
 }
 
 interface LinkedObject {
@@ -338,10 +343,3 @@ export function isLeafLiteral(value: unknown): value is LeafLiteral {
 	return typeof value === 'object' && value !== null && LEAF_TEXT in value;
 }
 
-export function isParsedPosition(value: unknown): value is RecordPosition {
-	if (!isRecordPosition(value)) return false;
-	const { arena } = value.$tree;
-	if (arena === undefined) return true;
-	resolveRoot(value);
-	return arena.parsed(value.$at);
-}

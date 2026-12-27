@@ -60,19 +60,20 @@ describe('$snapshot()', () => {
 		expect(first.built).toBe(`{"$type":${engine.kinds.LineComment},"_content":{"$type":${engine.kinds.LineCommentRegular},"$text":" c"}}`);
 		for (const [name, snapshot] of each) expect(snapshot, name).toEqual(first);
 	});
-	it('a clean node under a built parent is measured from its own start', () => {
+	it('a node a read left is measured no more once a built parent holds it', () => {
 		const root = engine.parse('\n\nfn f() {}\n', WHOLE);
 		const built = engine.build.sourceFile({ statements: [root.statements()[0]!] });
 		const data = JSON.parse(JSON.stringify(snapshotOf(built)));
-		expect(data._statements[0].$_layout.span).toEqual({ start: { row: 0, column: 0 }, end: { row: 0, column: 9 } });
+		expect(data._statements[0]).toMatchObject({ $type: engine.kinds.FunctionItem, _name: { $text: 'f' } });
+		expect(data._statements[0].$_layout).toBeUndefined();
 	});
-	it('a clean node under a built parent is measured from where its leading comment begins', () => {
+	it('a node a read left keeps its comment, without a span, once a built parent holds it', () => {
 		const root = engine.parse('// c\nfn f() {}\n', WHOLE);
 		const built = engine.build.sourceFile({ statements: [root.statements()[0]!] });
 		const data = JSON.parse(JSON.stringify(snapshotOf(built)));
 		const fn = data._statements[0];
-		expect(fn.$_layout.span).toEqual({ start: { row: 1, column: 0 }, end: { row: 1, column: 9 } });
-		expect(fn.$_layout.trivia.leading[0].span).toEqual({ start: { row: 0, column: 0 }, end: { row: 0, column: 4 } });
+		expect(fn.$_layout.span).toBeUndefined();
+		expect(fn.$_layout.trivia.leading).toEqual([{ $type: engine.kinds.LineComment, _content: { $type: engine.kinds.LineCommentRegular, $text: ' c' } }]);
 	});
 	it.each([
 		['a doc comment', 'struct S {\n    /// a\n    x: u8,\n}\n', 'struct S {\n    /// a\n    x: u8,\n}\n'],

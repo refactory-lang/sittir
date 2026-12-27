@@ -3,7 +3,7 @@ import { ERROR_KIND_ID } from './error-kind.ts';
 import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
 import { rowsWire, type NodeBase, type NodeBaseWire } from './node-base.ts';
 import { decodeIndex, isCoordinate, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
-import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, nodeNameOf, releaseTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
+import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, nodeNameOf, releaseTreeOn, treeOf, treeStandsAsRead, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
@@ -39,7 +39,7 @@ function setLayoutIn(node: object, part: NodeLayout & NodeDataLayout): void {
  * The byte range of a parsed node in the source its tree was read from, or `undefined` for a node that was built. Internal: a node's position is not part of the public node surface, and the range belongs to the version of the tree the node was read from, so it says nothing about the node after an edit.
  */
 export function spanOf(node: object): ByteSpan | undefined {
-	const span = coordinateOf(node)?.$span;
+	const span = treeStandsAsRead(node) ? coordinateOf(node)?.$span : undefined;
 	return span === undefined ? undefined : { start: span.start, end: span.end };
 }
 
@@ -52,8 +52,8 @@ export function sourceTextOf(node: object, tree: TreeHandle | undefined = treeOf
 	const at = coordinateOf(node);
 	if (at === undefined || tree === undefined) return undefined;
 	const span = { start: at.$span.start, end: at.$span.end };
-	const read = (at as { readonly $node?: number }).$node;
-	return read !== undefined && tree.arena !== undefined ? tree.arena.readText(read, span) : tree.text?.(span);
+	const named = (at as { readonly $node?: number }).$node;
+	return named !== undefined && tree.arena !== undefined ? tree.arena.readText(named, span, tree.arena.readOfView(node)!) : tree.text?.(span);
 }
 
 export function mapSideEntries<S extends TriviaSides<unknown>>(sides: S, each: (entry: unknown) => unknown): S {
@@ -117,7 +117,7 @@ export function parseErrorsOf(node: object): readonly ErrorRegion[] | undefined 
 	const tree = treeOf(node);
 	const at = coordinateOf(node);
 	if (tree?.arena === undefined || at === undefined || !('$node' in at)) return tree?.errors;
-	return tree.arena.errorsOf(coordinateIndex(at, tree.arena.format.nodeId), tree.arena.readOfView(node)) as readonly ErrorRegion[];
+	return tree.arena.errorsOf(tree.arena.readOfView(node)) as readonly ErrorRegion[];
 }
 
 /** The trivia a node owns: its layout's, read or written. */
@@ -818,10 +818,8 @@ const BOTH_EDGES: ChangedEdges = { leading: true, trailing: true };
  * unless it is its tree's root, whose edges are the document's.
  */
 export function rootEdges(node: object): ChangedEdges {
-	const index = indexOf(node);
-	if (index === undefined) return BOTH_EDGES;
-	const arena = treeOf(node)?.arena;
-	return (arena === undefined ? index === 0 : arena.isRoot(index)) ? NO_EDGES : BOTH_EDGES;
+	const record = arenaRefOf(node);
+	return (record === undefined ? indexOf(node) === 0 : record.at !== undefined && record.arena.isRoot(record.at)) ? NO_EDGES : BOTH_EDGES;
 }
 
 function isPresent(value: unknown): boolean {

@@ -433,11 +433,27 @@ pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_cor
     records
 }
 
+/// Lets go of the tree `parsed` left, as its handle does: its root, and the
+/// read's own side record, which no record names.
+///
+/// # Panics
+///
+/// On a release the arena refuses.
+#[cfg(feature = "arena")]
+pub fn release_parsed<G: sittir_core::engine::EngineGrammar>(engine: &sittir_core::engine::Engine<G>, parsed: &sittir_core::engine::ParsedRecords) {
+    use sittir_core::arena::count::Held;
+    let written = engine.written();
+    if let Some(root) = parsed.root {
+        written.release(Held::Record(root), true).expect("the root's release");
+        written.release(Held::Side(parsed.read), false).expect("the release of the read's own side record");
+    }
+}
+
 /// The read `parsed` as its holder names it, and the record it left for its
 /// root; none for a source whose root has no record.
 #[cfg(feature = "arena")]
 #[must_use]
-pub fn rooted(parsed: sittir_core::engine::ParsedRecords) -> Option<(sittir_core::arena::ReadIdentity, sittir_core::arena::Address)> {
+pub fn rooted(parsed: &sittir_core::engine::ParsedRecords) -> Option<(sittir_core::arena::ReadIdentity, sittir_core::arena::Address)> {
     parsed.root.map(|root| (parsed.identity(), root))
 }
 
@@ -781,7 +797,7 @@ pub fn edge_chains<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::
     for source in sources {
         let tree = parsed(grammar, options(), source);
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = crate::rooted(engine.parse_records::<N>(source).expect("a read")) else { continue };
+        let Some((read, root)) = crate::rooted(&engine.parse_records::<N>(source).expect("a read")) else { continue };
         let built = engine.written().built();
         let Ok(records) = crate::records_of(&engine, &built, read, root) else { continue };
         let seating = records.seating();

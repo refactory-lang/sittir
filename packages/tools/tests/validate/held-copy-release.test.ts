@@ -89,7 +89,7 @@ describe.each(['object', 'arena'] as const)('a held copy of a read node, built i
 	});
 });
 
-describe('a side of a built record naming a read record by its coordinate', () => {
+describe('a side of a built record naming a read record by its address', () => {
 	it('copies the comment there, so releasing the built record leaves the read one held', async () => {
 		using made = await createEngine(python, { nodeStorage: 'arena' });
 		const engine = made as unknown as Engine;
@@ -99,7 +99,7 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		const sided = () => {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));
 			const { arena, at } = arenaRefOf(built)! as unknown as { arena: { writeSide(at: number, side: string, entries: readonly object[], holder: object): void }; at: number };
-			arena.writeSide(at, 'leading', [{ $node: read, $type: comment.$type, $span: { start: 0, end: 3 } }], built);
+			arena.writeSide(at, 'leading', [{ $record: read, $type: comment.$type }], built);
 			return built;
 		};
 		const texts = releaseRounds(engine, [sided, sided, () => engine.build.module({ statements: [statement] })]);
@@ -119,8 +119,8 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		type Kept = { writeSide(at: number, side: string, entries: readonly object[], holder: object): void; withKeptSides(sides: object, use: () => void): void; refuseReleased(at: number): void };
 		const entries = [
 			{ $record: owned, $type: python.kinds.Module },
-			{ $node: live, $type: elements.$type, $span: { start: 0, end: 11 } },
-			{ $node: released, $type: python.kinds.Module, $span: { start: 0, end: 6 } }
+			{ $record: live, $type: elements.$type },
+			{ $record: released, $type: python.kinds.Module }
 		];
 		for (const write of [(arena: Kept, at: number, holder: object) => arena.writeSide(at, 'leading', entries, holder), (arena: Kept) => arena.withKeptSides({ leading: entries }, () => undefined)]) {
 			const built = engine.build.expressionStatement(engine.build.identifier('a'));

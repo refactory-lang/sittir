@@ -555,9 +555,9 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		name: node.name && String(node.name()),
 		own: node.$text?.(),
 		changed: node.$with?.name && String(node.$with.name(node.name())),
-		beside: node.$trivia?.leading?.().map(String),
-		snapshot: typeof node.$snapshot === 'function' && typeof node.$snapshot().$type
+		beside: node.$trivia?.leading?.().map(String)
 	});
+	const askedOfAParse = (node: any): readonly string[] => ['$query', '$snapshot'].filter((member) => node[member] !== undefined);
 
 	it.each<[title: string, verbs: readonly ('create' | 'render')[], pick: (root: any, build: any) => unknown]>([
 		['a root it built', ['create', 'render'], (root, build) => build.sourceFile({ statements: root.statements().map((statement: any) => statement.$with.name(build.identifier('z'))) })],
@@ -566,7 +566,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		['a statement of that file', ['render'], (root) => root.statements()[0]],
 		['a leaf of that file', ['render'], (root) => root.statements()[0].name()],
 		['a leaf it built', ['render'], (_, build) => build.identifier('z')]
-	])('a render interceptor reads %s as the callback that returned it did', async (_, verbs, pick) => {
+	])('a render interceptor reads %s as the callback that returned it did, and asks nothing of a parse: the file printed is a copy of its own', async (_, verbs, pick) => {
 		const seen: unknown[] = [];
 		let reads = false;
 		const engine = await createEngine(rust, {
@@ -576,7 +576,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 					render: ({ node }, next) => {
 						if (reads) {
 							reads = false;
-							seen.push(readOf(node));
+							seen.push([readOf(node), askedOfAParse(node)]);
 						}
 						return next();
 					}
@@ -596,7 +596,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 				using rendered = engine.render(((build: unknown) => pick(root, build)) as never);
 				expect(rendered.toString()).toBe(printed);
 			}
-			expect(seen.splice(0)).toEqual([expected]);
+			expect(seen.splice(0)).toEqual([[expected, []]]);
 		}
 	});
 

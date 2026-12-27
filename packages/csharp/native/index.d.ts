@@ -156,12 +156,12 @@ export declare function arenaCopiedChanged(engine: object): Array<number>
  * r" Copies what each pair of `batch` names, a cell and its form, a
  * r" record's (`held` 0) or a run's (1), with every record, run and
  * r" side record under it, and puts the copy's cell in its source's
- * r" place. The records of one parsed tree are copied together and
- * r" share nothing with it but the source. Four words before the
- * r" pairs say where to write what builders placed: the words chunk
- * r" they append to, its first free word, how many of its blocks are
- * r" ranked, and 1 for a batch that goes on; the word and the blocks
- * r" are moved on past what the call placed. Answers 0 once every
+ * r" place. A copy of a record a read left shares nothing with that
+ * r" read but the text both name. Four words before the pairs say
+ * r" where to write: the words chunk builders append to, its first
+ * r" free word, how many of its blocks are ranked, and 1 for a batch
+ * r" that goes on; the word and the blocks are moved on past what the
+ * r" call placed. Answers 0 once every
  * r" copy is whole, else the words the next entry needs: the same
  * r" batch then goes on in a chunk with that room, and for
  * r" `longRunWords` or more in one of just that length. A cell whose
@@ -701,8 +701,6 @@ export declare const SIDE_FIELD_OPAQUE_TOKEN: number
 
 export declare const SIDE_FIELD_POSITIONS: number
 
-export declare const SIDE_FIELD_READ: number
-
 export declare const SIDE_FIELD_SEPARATOR_KIND: number
 
 export declare const SIDE_FIELD_SITES: number
@@ -758,8 +756,6 @@ export declare const SIDE_WORDS_AT_SITE: number
 export declare const SIDE_WORDS_EDGES: number
 
 export declare const SIDE_WORDS_POSITION: number
-
-export declare const SIDE_WORDS_READ: number
 
 export declare const SIDE_WORDS_SITE: number
 

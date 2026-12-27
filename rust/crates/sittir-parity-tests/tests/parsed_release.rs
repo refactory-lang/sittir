@@ -1,6 +1,6 @@
 //! A parsed root is released as a built one is: its handle's count drops,
-//! and every entry the parse left with it, its source included, is released
-//! with it, each by its one holder. Every fixture source of every grammar,
+//! that of the read's own side record with it, and every entry the parse left,
+//! its source included, is released with them, each by its one holder. Every fixture source of every grammar,
 //! parsed and its root released, leaves the arena as it was before the
 //! parse, and a second release of the root does nothing. The `TextRef` chunk
 //! native writers append to stays open until a new one replaces it, so it is
@@ -34,7 +34,7 @@ fn every_parse_is_released_whole<G: EngineGrammar + Copy, N: HydrateNode>(name: 
         let before = engine.written().built().allocated_bytes();
         let parse = engine.parse_records::<N>(source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"));
         let Some(root) = parse.root else { continue };
-        engine.written().release(Held::Record(root), true).unwrap_or_else(|refusal| panic!("{name} {source:?}: releasing its root: {refusal}"));
+        sittir_parity_tests::release_parsed(&engine, &parse);
         engine.written().release(Held::Record(root), true).unwrap_or_else(|refusal| panic!("{name} {source:?}: releasing its root again: {refusal}"));
         let after = engine.written().built().allocated_bytes();
         if after != before {

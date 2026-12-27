@@ -17,7 +17,7 @@ import type {
 } from '@sittir/types';
 import { decodeIndex, decodeTree, isCoordinate, readObject, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { coordinateOf, holdParsedCoordinate, holdParsedTree, indexOf, namedReads, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
-import { mintTreeToken, registerTree, type TreeToken } from './tree-token.ts';
+import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
@@ -740,18 +740,18 @@ export function createNativeEngine<
 		};
 		const writeText: TextWriter = (path, text, create) => engine.writeText(path, text, create);
 
-		function readRendered(node: object, options: object | undefined, templates: boolean): string {
+		function readRendered(node: object, at: number, options: object | undefined, templates: boolean): string {
 			const { arenaRenderAt } = engine;
 			if (arenaRenderAt === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 			const changed = rootEdges(node);
-			return arenaRenderAt.call(engine, indexOf(node)!, changed.leading, changed.trailing, options, templates, routeReadOf(node));
+			return arenaRenderAt.call(engine, at, changed.leading, changed.trailing, options, templates, routeReadOf(node));
 		}
 
 		function renderTemplates(node: AnyUntypedNode): string {
-			const at = coordinateOf(node);
+			const at = treeStandsAsRead(node) ? coordinateOf(node) : undefined;
 			if (at === undefined) throw new Error('renderTemplates renders a node as a read gave it, and this one was built or edited');
+			if ('$node' in at) return readRendered(node, indexOf(node)!, undefined, true);
 			const changed = rootEdges(node);
-			if ('$node' in at) return readRendered(node, undefined, true);
 			return engine.renderAt(decodeTree(at.$treeHandle), decodeIndex(at.$treeHandle), changed.leading, changed.trailing, undefined, true);
 		}
 
@@ -768,7 +768,7 @@ export function createNativeEngine<
 				if (at !== undefined) {
 					const live = (): number => {
 						const record = built.arena.liveAt(node as object);
-						if (!built.arena.parsed(record)) built.arena.writeReplacements();
+						built.arena.writeReplacements();
 						return record;
 					};
 					const text = (): string => arenaRender.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, perCall, built.arena.readOfView(node as object));
@@ -792,7 +792,7 @@ export function createNativeEngine<
 			}
 			const named = typeof node === 'number' ? undefined : coordinateOf(node);
 			if (named !== undefined && '$node' in named) {
-				const text = (): string => readRendered(node as object, perCall, false);
+				const text = (): string => readRendered(node as object, indexOf(node as object)!, perCall, false);
 				return createRenderHandle(text, (path, create) => writeText(path, text(), create), writeText);
 			}
 			const nodes: object[] = [];
@@ -915,9 +915,10 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaSlotSeparator === undefined
 	)
 		throw new Error(ARENA_FEATURE_REFUSED);
-	const discardRead = ({ root }: ParsedRecords) => {
+	const discardRead = ({ root, read }: ParsedRecords) => {
 		if (root === null) return;
 		arenaRelease.call(engine, root, format.held.record);
+		arenaRelease.call(engine, read, format.held.side);
 		crossReleases.call(engine);
 	};
 	return grantBuilderBytes(

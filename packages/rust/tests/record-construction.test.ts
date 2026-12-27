@@ -87,7 +87,7 @@ function nameOwnNode(arena: Arena, holder: number, site: readonly [number, numbe
 	if ((mask & format.sideAt) === 0) throw new Error("the read's record's side record starts with its span");
 	const width = textRefWords(arena.words(under, 2)[start + 1]!, format);
 	const span = Array.from(arena.words(under, 1 + width).subarray(start + 1, start + 1 + width));
-	const own = arena.push([format.sideAt | format.sideRead.bit | format.sideAtSite.bit, ...span, arena.readOf(holder), packedSite(site, format.nodeId)], 1);
+	const own = arena.push([format.sideAt | format.sideAtSite.bit, ...span, packedSite(site, format.nodeId)], 1);
 	(arena.words(rows, 2) as unknown as Uint32Array)[wordOf(rows, format) + 1] = own;
 }
 
@@ -280,10 +280,10 @@ describe('record construction', () => {
 		}
 	});
 
-	it("asks of no setter's node whether a read made it", () => {
+	it("asks of no setter's node whether it stands as a read left it, when no side says anything of it", () => {
 		const b = records.build;
 		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
-		const reads = vi.spyOn(Arena.prototype, 'parsed');
+		const reads = vi.spyOn(Arena.prototype, 'standsAsRead');
 		try {
 			const renamed = fn.$with.name(b.identifier('g'));
 			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toEqual([]);

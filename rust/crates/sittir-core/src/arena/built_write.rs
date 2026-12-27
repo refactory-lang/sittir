@@ -32,7 +32,6 @@ pub struct ParsedWriter<'a> {
     chunks: &'a mut ArenaChunks,
     spans: Vec<std::ops::Range<Address>>,
     open: Option<usize>,
-    naming: u32,
     read: Option<Address>,
     /// The records the walk wrote and nothing names: what lay inside a unit,
     /// and an extra no side holds.
@@ -65,7 +64,7 @@ enum Taken {
 impl<'a> ParsedWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
     pub fn new(chunks: &'a mut ArenaChunks) -> Self {
-        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), positions: Vec::new(), facts: None, text_ref_spans: Vec::new(), source: None, holds: 0, held: Vec::new() }
+        Self { chunks, spans: Vec::new(), open: None, read: None, unwritten: Vec::new(), positions: Vec::new(), facts: None, text_ref_spans: Vec::new(), source: None, holds: 0, held: Vec::new() }
     }
 
     /// The addresses the writer's records lie in, one range for each run of
@@ -73,12 +72,6 @@ impl<'a> ParsedWriter<'a> {
     #[must_use]
     pub fn spans(&self) -> Vec<std::ops::Range<Address>> {
         self.spans.clone()
-    }
-
-    /// One more side record the writer wrote names the read's own side
-    /// record.
-    pub fn names_read(&mut self) {
-        self.naming += 1;
     }
 
     /// Writes the source side record, naming the source's entry `source`,
@@ -119,16 +112,6 @@ impl<'a> ParsedWriter<'a> {
             _ => self.text_ref_spans.push(at..Address(at.0 + text.words())),
         }
         Ok(at)
-    }
-
-    /// What the live `TextRef` at `at`, this tree's or another's, names, for
-    /// a copy of it that `text_ref` writes.
-    ///
-    /// # Errors
-    ///
-    /// What reading the `TextRef` refuses.
-    pub(super) fn live_text_ref(&mut self, at: Address) -> Result<super::TextRef, ArenaError> {
-        self.chunks.live_text_ref(at)
     }
 
     /// One more hold of the live pool entry `entry`, for a `TextRef` or a
@@ -205,11 +188,12 @@ impl<'a> ParsedWriter<'a> {
     /// record is `root`: it writes the side record of the source's spans and
     /// positions, which the source side record names
     /// (`SideRecord::fill_spans_and_positions`), the root's one count becomes
-    /// its handle's, the source's entry takes the holds of the tree's
-    /// `TextRef`s and spans (`holds_text`), and each side record that names
-    /// the source side record holds a count of it in place of the writer's,
-    /// so the source, its spans and its positions live as long as one of the
-    /// tree's records does. A tree whose end is refused before any count leaves the writer is given back as `abandon` gives
+    /// its handle's, and the source's entry takes the holds of the tree's
+    /// `TextRef`s and spans (`holds_text`). The one count of the source side
+    /// record is the root's handle's too, which drops it as it lets the root
+    /// go or the first edit of the tree replaces it: no record names it. A
+    /// read that left no root gives it back here. A tree whose end is refused
+    /// before any count leaves the writer is given back as `abandon` gives
     /// one back, and a writer that opened no source gives back the count
     /// `ArenaChunks::intern` took of `source`, as `abandon` does.
     ///
@@ -228,11 +212,10 @@ impl<'a> ParsedWriter<'a> {
             self.chunks.keep_facts(source, facts);
         }
         self.chunks.hold_text_more(source, self.holds)?;
-        if let Some(read) = self.read {
-            self.chunks.hold_more(read, self.naming)?;
-            self.chunks.release(super::count::Held::Side(read), false)?;
-        } else {
-            self.chunks.release(super::count::Held::Text(source), false)?;
+        match self.read {
+            Some(read) if root.is_none() => self.chunks.release(super::count::Held::Side(read), false)?,
+            Some(_) => {}
+            None => self.chunks.release(super::count::Held::Text(source), false)?,
         }
         for record in self.unwritten {
             self.chunks.release(super::count::Held::Record(record), false)?;

@@ -160,11 +160,11 @@ describe.each(['object', 'arena'] as const)('a copy of a parsed node, in %s stor
 			expect(String(made)).toBe(text);
 		});
 
-		it('names the errors of the source it was parsed from', () => {
+		it('names the errors of the source it was parsed from in object storage, and none in arena storage, where it names no read', () => {
 			const root = engine.parse('fn k(a: T) { a( }\nfn l() {}\n');
 			const made = copy(root.statements()[0])();
 			expect(root.$errors.length).toBeGreaterThan(0);
-			expect(parseErrorsOf(made.parameters()[0])).toEqual(root.$errors);
+			expect(parseErrorsOf(made.parameters()[0])).toEqual(nodeStorage === 'object' ? root.$errors : undefined);
 		});
 	});
 

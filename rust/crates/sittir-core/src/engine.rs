@@ -2737,7 +2737,7 @@ impl<G: EngineGrammar> Engine<G> {
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
         let root = if root.is_error() {
-            let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
+            let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
                 Ok(root) => Some(root),
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -2745,7 +2745,7 @@ impl<G: EngineGrammar> Engine<G> {
             root
         } else {
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
-            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::WHITESPACE, &mut writer, &mut placed, &mut apart, &mut self.room) {
+            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, grammar.surface_kinds(), G::WHITESPACE, &mut writer, &mut placed, &mut apart, &mut self.room) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -2800,8 +2800,9 @@ impl<G: EngineGrammar> Engine<G> {
 
 /// What an arena parse leaves: the root's record, none for a root its
 /// reader writes none for, the source's entry, the read's own side record,
-/// which every record of the read names, the allocation identity of the
-/// chunk that holds it, and the parse's `ERROR` and `MISSING` regions.
+/// whose one count the root's holder gives back with the root's, the
+/// allocation identity of the chunk that holds it, and the parse's `ERROR`
+/// and `MISSING` regions.
 #[cfg(feature = "arena")]
 #[derive(Debug)]
 pub struct ParsedRecords {
@@ -2987,7 +2988,7 @@ impl<'a, G: EngineGrammar> SourceRecords<'a, G> {
 impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceRecords<'a, G> {
     fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::arena::ArenaRead;
-        if self.built.read_record(record.at) && G::shape(record.kind).is_none() {
+        if G::shape(record.kind).is_none() {
             let bytes = || -> Result<_, crate::arena::ArenaError> {
                 let at = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, record.at)?)?.at;
                 let (at, span) = at.and_then(|at| Some((at, crate::arena::text_span(at)?))).ok_or(crate::arena::ArenaError::Malformed { what: "parsed record span", word: record.at.0 })?;
@@ -3012,7 +3013,7 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
         use crate::arena::ArenaRead;
         let crate::slot::NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
         let record = crate::arena::Address(id.address());
-        if id.site().is_some() || self.built.read_record(record) {
+        if id.site().is_some() || crate::arena::stands_as_read(self.built, record).ok()? {
             return None;
         }
         self.built.header_kind(record).ok()

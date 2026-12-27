@@ -46,8 +46,6 @@ export interface RecordCodecConstants {
 	readonly SIDE_WORDS_SPAN: number;
 	readonly SIDE_FIELD_SOURCE: number;
 	readonly SIDE_WORDS_SOURCE: number;
-	readonly SIDE_FIELD_READ: number;
-	readonly SIDE_WORDS_READ: number;
 	readonly SIDE_FIELD_CHANGED_LEADING: number;
 	readonly SIDE_FIELD_CHANGED_TRAILING: number;
 	readonly SIDE_FIELD_DELIMITER: number;
@@ -167,7 +165,6 @@ export interface CellFormat {
 	readonly sideBeforeDelimiter: readonly (SideField | SideSpanField)[];
 	readonly sideDelimiter: number;
 	readonly sideSource: SideField;
-	readonly sideRead: SideField;
 	readonly sourceEntry: { readonly headBytes: number };
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
@@ -225,7 +222,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 14;
+const RECORD_CODEC_VERSION = 15;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',
@@ -265,8 +262,6 @@ const CODEC_KEYS = [
 	'SIDE_WORDS_SPAN',
 	'SIDE_FIELD_SOURCE',
 	'SIDE_WORDS_SOURCE',
-	'SIDE_FIELD_READ',
-	'SIDE_WORDS_READ',
 	'SIDE_FIELD_CHANGED_LEADING',
 	'SIDE_FIELD_CHANGED_TRAILING',
 	'SIDE_FIELD_DELIMITER',
@@ -325,8 +320,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
 		{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
 		{ bit: codec.SIDE_FIELD_TABLE, words: 1 },
-		{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
-		{ bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ }
+		{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE }
 	];
 	return {
 		blankUnit: codec.CELL_BLANK_UNIT,
@@ -356,7 +350,6 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sideBeforeDelimiter,
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
 		sideSource: { bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
-		sideRead: { bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ },
 		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
@@ -750,10 +743,6 @@ export function sideFieldWords(field: SideField | SideSpanField, words: ArrayLik
 
 export function decodeSideSource(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
 	return sideAddress(words, at, format, format.sideSource, 'source');
-}
-
-export function decodeSideRead(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
-	return sideAddress(words, at, format, format.sideRead, 'read');
 }
 
 export function decodePosition(records: RecordWords, read: number, at: number): ByteSpan | undefined {

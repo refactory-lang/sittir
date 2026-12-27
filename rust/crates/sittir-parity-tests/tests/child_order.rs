@@ -64,7 +64,7 @@ fn a_java_creation_s_cells_name_its_children_in_source_order_and_its_template_wr
     for source in JAVA_CREATIONS {
         let mut engine = Engine::new(sittir_java::JavaGrammar, sittir_java::render::options::defaults()).expect("an engine");
         let options = engine.options().clone();
-        let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
+        let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         for holder in records_under(arena, root, AnyNode::shape) {
@@ -101,7 +101,7 @@ fn slot_walk_against_navigation<G: RecordGrammar + Copy, N: HydrateNode + Record
     for source in sources {
         let source = source.as_ref();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
@@ -216,7 +216,7 @@ fn descendants_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + Recor
         let source = source.as_ref();
         let quoted = source.chars().take(60).collect::<String>();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         compared += 1;
@@ -466,7 +466,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
         let source = source.as_ref();
         let quoted = source.chars().take(60).collect::<String>();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
@@ -648,7 +648,7 @@ fn an_absent_slot_and_an_empty_list_hold_nothing_and_are_available() {
     let source = "fn f() {}\n";
     let options = sittir_rust::render::options::defaults;
     let mut engine = Engine::new(sittir_rust::RustGrammar, options()).expect("an engine");
-    let (read, root) = sittir_parity_tests::rooted(engine.parse_records::<N>(source).expect("a read")).expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<N>(source).expect("a read")).expect("a root");
     let built = engine.written().built();
     let arena: &dyn ArenaRead = &*built;
     let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");

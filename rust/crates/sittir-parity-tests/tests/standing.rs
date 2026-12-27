@@ -143,7 +143,7 @@ fn compared<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, o
     let (mut records, mut parts, mut differing) = (0, 0, Vec::new());
     for source in sources {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
-        let Some((read, root)) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted) else { continue };
+        let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
         let built = engine.written().built();
         let positions = Positions::<N> { arena: &*built, read, node: std::marker::PhantomData };
         for at in sittir_parity_tests::records_under(&*built, root, N::shape) {
@@ -175,7 +175,7 @@ fn compared<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, o
 /// beside it.
 fn alike<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Option<String> {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let (read, root) = engine.parse_records::<N>(source).ok().and_then(sittir_parity_tests::rooted)?;
+    let (read, root) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted)?;
     let built = engine.written().built();
     let positions = Positions::<N> { arena: &*built, read, node: std::marker::PhantomData };
     let mut comments = Vec::new();

@@ -8,7 +8,6 @@ import {
 	decodeListCell,
 	decodeSideAtSite,
 	decodeSideDelimiter,
-	decodeSideRead,
 	decodeSideSpan,
 	decodeSideSource,
 	decodeTextRef,
@@ -41,7 +40,6 @@ const fixture = JSON.parse(
 		} | null;
 		readonly delimiter: number | null;
 		readonly source: number | null;
-		readonly read: number | null;
 		readonly atSite?: { readonly word: number; readonly item: number };
 		readonly words: readonly number[];
 	}[];
@@ -123,12 +121,11 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		expect(decodeSideDelimiter(words, 0, format!)).toBe(1);
 	});
 
-	it("reads each side record's span, source, read, delimiters setting and own node's site past the fields before it", () => {
+	it("reads each side record's span, source, delimiters setting and own node's site past the fields before it", () => {
 		for (const side of fixture.sides) {
 			const span = side.span === null ? undefined : { entry: side.span.entry, span: { start: side.span.start, end: side.span.endByte }, kept: false, opaqueToken: false };
 			expect(decodeSideSpan(side.words, 0, format!)).toEqual(span);
 			expect(decodeSideSource(side.words, 0, format!)).toBe(side.source ?? undefined);
-			expect(decodeSideRead(side.words, 0, format!)).toBe(side.read ?? undefined);
 			expect(decodeSideDelimiter(side.words, 0, format!)).toBe(side.delimiter ?? undefined);
 			expect(decodeSideAtSite(side.words, 0, format!)).toEqual(side.atSite === undefined ? undefined : [side.atSite.word, side.atSite.item]);
 			expect(decodeBuiltSide(side.words, 0, format!).delimiter).toBe(side.delimiter ?? undefined);

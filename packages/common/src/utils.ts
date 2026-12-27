@@ -10,7 +10,7 @@ import { undoIfFillFails } from './list-fills.ts';
 import { flanksLeft } from './flanks.ts';
 import { childView, hydrateWith, isTypedNode, linked, opaqueText, readChild, refusePartOfOpaque, standsAt, storedSlotRead, viewsOf, type WrapNode } from './stored-slot.ts';
 import { objectDispose, objectsOf, type NodeData, type SlotChange } from './object-storage.ts';
-import { TREE, treeOf, treeTokenOf } from './tree-token.ts';
+import { TREE, treeOf, treeStandsAsRead, treeTokenOf } from './tree-token.ts';
 import { NODE_BRAND } from './node-brand.ts';
 import { spelledForm } from './interior.ts';
 import { hydrateTriviaEntry, sideRead, writeTrivia } from './sides.ts';
@@ -64,7 +64,7 @@ export function handleQuery(this: Positioned): object {
 }
 
 export function handleSnapshot(this: object): unknown {
-	if (coordinateOf(this) === undefined) throw new Error('$snapshot: this node holds no parsed tree: it was changed after it was read');
+	if (coordinateOf(this) === undefined || !treeStandsAsRead(this)) throw new Error('$snapshot: this node holds no parsed tree: it was changed after it was read');
 	return snapshotOf(this);
 }
 
@@ -139,14 +139,15 @@ export function objectText(this: Held): string {
 	return textOf(this[INPUT]);
 }
 
-function positionIn({ $_layout: layout }: NodeData): { readonly at: unknown } | undefined {
-	return layout?.at === undefined ? undefined : { at: layout.at };
+function positionIn(data: NodeData, route: ObjectLink | null | undefined): { readonly at: unknown } | undefined {
+	const at = data.$_layout?.at;
+	return at === undefined || !treeStandsAsRead(data, route) ? undefined : { at };
 }
 
 export function showPosition(node: object): void {
 	const read = node as { -readonly [K in keyof Held]: Held[K] } & { $_layout?: unknown; $query?: unknown; $snapshot?: unknown };
-	read.$_layout = positionIn(read[INPUT]);
-	if (read[HANDLE] === undefined) return;
+	read.$_layout = positionIn(read[INPUT], read.$link);
+	if (read.$_layout === undefined || read[HANDLE] === undefined) return;
 	read.$query = objectQuery;
 	read.$snapshot = handleSnapshot;
 }
@@ -154,7 +155,7 @@ export function showPosition(node: object): void {
 export function leafView(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): Held & { $trivia: object } {
 	const node = {
 		$type: data.$type,
-		$_layout: positionIn(data),
+		$_layout: positionIn(data, route),
 		$link: route,
 		$text: objectText,
 		$render: objectRender,
@@ -277,7 +278,7 @@ export type NodeAddress = { readonly handle: number } | { readonly $node: number
 
 /** The address a query names `node` by; `undefined` for a node no read gave. */
 export function nodeAddressOf(node: AnyUntypedNode): NodeAddress | undefined {
-	const named = coordinateOf(node);
+	const named = treeStandsAsRead(node) ? coordinateOf(node) : undefined;
 	if (named === undefined) return undefined;
 	refuseReleasedCoordinate(node, named);
 	return coordinateAddress(named);

@@ -44,28 +44,25 @@
 			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": 2,
 			"source": null,
-			"read": null,
 			"words": [135, 5, 12, 3, 0, 2147483679, 1, 2, 3, 0, 2]
 		},
-		{ "span": null, "delimiter": 0, "source": null, "read": null, "words": [128, 0] },
-		{ "span": { "entry": 12, "start": 3, "endByte": 8 }, "delimiter": null, "source": null, "read": null, "words": [1, 5, 12, 3] },
+		{ "span": null, "delimiter": 0, "source": null, "words": [128, 0] },
+		{ "span": { "entry": 12, "start": 3, "endByte": 8 }, "delimiter": null, "source": null, "words": [1, 5, 12, 3] },
 		{
 			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": 2,
 			"source": null,
-			"read": 49161,
-			"words": [131201, 5, 12, 3, 49161, 2]
+			"words": [129, 5, 12, 3, 2]
 		},
-		{ "span": null, "delimiter": null, "source": 3, "read": null, "words": [33558528, 3, 0] },
+		{ "span": null, "delimiter": null, "source": 3, "words": [33558528, 3, 0] },
 		{
 			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": null,
 			"source": null,
-			"read": null,
 			"atSite": { "word": 4, "item": 0 },
 			"words": [268443649, 5, 12, 3, 4294967294, 4]
 		},
-		{ "span": { "entry": 12, "start": 0, "endByte": 70000 }, "delimiter": null, "source": null, "read": 49161, "words": [131073, 65534, 12, 0, 70000, 49161] }
+		{ "span": { "entry": 12, "start": 0, "endByte": 70000 }, "delimiter": null, "source": null, "words": [1, 65534, 12, 0, 70000] }
 	],
 	"addresses": [
 		{ "chunk": 0, "word": 2, "address": 2 },

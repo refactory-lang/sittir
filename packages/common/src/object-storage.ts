@@ -131,8 +131,8 @@ function ownData(node: object): NodeData {
 	return toDetachedNodeData(node as AnyUntypedNode, PLAIN_KINDS) as unknown as NodeData;
 }
 
-function newStart(born: number): ObjectRoot {
-	const start: ObjectRoot = { link: null, key: '', item: -1, root: undefined as unknown as ObjectRoot, owner: undefined, held: undefined, heldAt: NOT_HELD, born };
+function newStart(born: number, read = false): ObjectRoot {
+	const start: ObjectRoot = { link: null, key: '', item: -1, root: undefined as unknown as ObjectRoot, owner: undefined, held: undefined, heldAt: NOT_HELD, born, read };
 	start.root = start;
 	return start;
 }
@@ -357,7 +357,7 @@ export class ObjectStorage {
 	}
 
 	parsedRoot(data: NodeData): object {
-		const start = newStart(this.time);
+		const start = newStart(this.time, true);
 		if (this.#commits.length > 0) this.#register(start);
 		return this.#handle!.view(data, this.#handle, start);
 	}

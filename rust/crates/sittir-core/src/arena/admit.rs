@@ -10,7 +10,7 @@ use super::small::{SmallMap, SmallStack};
 
 use super::{Address, ArenaError, ArenaRead, Cell, SideRecord, TextRef};
 use crate::record::HEADER_WORDS;
-use crate::types::{FieldId, KindId, NodeId};
+use crate::types::{FieldId, KindId};
 
 /// Where a record of one kind keeps its cells: its width in words, parsed
 /// and built alike, and each slot's cell, by the stamps its node type
@@ -171,19 +171,17 @@ enum Step {
 /// shapes by `shape`: each is read once, its header naming a kind `shape`
 /// knows and its cell's, its side record and every cell decoding, and no
 /// cell naming a record the walk has entered and not left, so no chain of
-/// cells cycles. A cell linking a parsed node is left to its tree's arena,
-/// which only a native writer writes; the trees those cells link are
-/// answered, each once, in order: the parsed arenas a render of the root
-/// reaches. Kind fields take `bits` bits.
+/// cells cycles. The walk stops at a record that stands as its read left it
+/// (`stands_as_read`), which a native writer wrote with all under it, and
+/// checks its kind alone.
 ///
 /// # Errors
 ///
 /// The first word that breaks one of these: `ArenaError::OutOfBounds` for
 /// words the arena never wrote, `ArenaError::Malformed` for any other.
-pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<RecordShape>) -> Result<Vec<NodeId>, ArenaError> {
+pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<RecordShape>) -> Result<(), ArenaError> {
     let mut walked = SmallMap::<Address, Walked>::new();
     let mut pending = SmallStack::new();
-    let mut linked = Vec::new();
     let mut side = SideRecord::default();
     pending.push(Step::Enter(root, arena.header_kind(root)?));
     while let Some(step) = pending.pop() {
@@ -202,21 +200,23 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
             Walked::Left(_) => continue,
             Walked::Met => {}
         }
-        let kind = arena.header_kind(at)?;
+        let (kind, side_at, _) = super::record_words(arena, at, record.words)?;
         if kind != named {
             return Err(malformed("record kind", u32::from(kind.0)));
         }
         *walk = Walked::Entered;
         pending.push(Step::Leave(at, kind));
-        arena.words(at, record.words.max(HEADER_WORDS))?;
-        side.read_over(arena, super::borrowed::side_of(arena, at)?)?;
+        side.read_over(arena, side_at)?;
         if side.opaque_token {
             admit_opaque(arena, at, record, side.at)?;
         }
         super::cell::record_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
             match Cell::decode(word, arena)? {
-                Cell::Child { at: child, .. } if arena.read_record(child) => linked.push(NodeId::record(child.0)),
-                Cell::Child { kind, at: child, .. } => pending.push(Step::Enter(child, kind)),
+                Cell::Child { kind, at: child, .. } => {
+                    if !super::side::stands_as_read(arena, child)? {
+                        pending.push(Step::Enter(child, kind));
+                    }
+                }
                 Cell::Leaf { kind, text, .. } => {
                     shape(kind).ok_or(malformed("built leaf kind", u32::from(kind.0)))?;
                     arena.resolve_text(text)?;
@@ -229,9 +229,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
             Ok(())
         })?;
     }
-    linked.sort_unstable();
-    linked.dedup();
-    Ok(linked)
+    Ok(())
 }
 
 /// Refuses an opaque token the record at `at` contradicts, `shape` its kind's
@@ -307,7 +305,7 @@ mod tests {
         let leaf = image.record(LEAF, HEADER_WORDS, &[]);
         let inner = pair(&mut image, leaf);
         let outer = pair(&mut image, inner);
-        assert_eq!(admit(&image, outer, shape), Ok(Vec::new()));
+        assert_eq!(admit(&image, outer, shape), Ok(()));
     }
 
     #[test]
@@ -319,7 +317,7 @@ mod tests {
             let leaf = image.text_ref(&text);
             pair(&mut image, leaf)
         });
-        assert_eq!(admit(&image, admitted, shape), Ok(Vec::new()));
+        assert_eq!(admit(&image, admitted, shape), Ok(()));
         assert_eq!(admit(&image, unknown, shape), Err(ArenaError::Malformed { what: "built leaf kind", word: 40 }));
         assert!(matches!(admit(&image, past, shape), Err(ArenaError::Malformed { what: "TextRef slice", .. })));
     }
@@ -343,7 +341,7 @@ mod tests {
         let over_rows = BuiltImage::words(&mut image, &[mask::NEXT, rows.0]);
         let [first, second, refused] = [rows, alone, over_rows].map(|side| image.record(LEAF, HEADER_WORDS, &[(1, side.0)]));
         let admitted = image.record(FORK, 4, &[(2, cell(first)), (3, cell(second))]);
-        assert_eq!(admit(&image, admitted, shape), Ok(Vec::new()));
+        assert_eq!(admit(&image, admitted, shape), Ok(()));
         let after = image.record(FORK, 4, &[(2, cell(first)), (3, cell(refused))]);
         assert_eq!(admit(&image, after, shape), Err(ArenaError::Malformed { what: "side record of rows over another", word: mask::NEXT }));
     }
@@ -363,7 +361,7 @@ mod tests {
         let (whole, cut) = (marked(&mut image, 2), marked(&mut image, 1));
         let captured = image.text_ref(&TextRef::Whole { kind: KindId::BLANK, entry });
         let opaque = image.record(TOKEN, 3, &[(1, whole.0)]);
-        assert_eq!(admit(&image, opaque, shape), Ok(Vec::new()));
+        assert_eq!(admit(&image, opaque, shape), Ok(()));
         for (kind, words, held, refusal) in [
             (LEAF, HEADER_WORDS, vec![(1, whole.0)], "opaque token kind"),
             (TOKEN, 3, vec![(1, whole.0), (2, cell(captured))], "opaque token model word"),
@@ -379,7 +377,7 @@ mod tests {
         let mut image = BuiltImage::new();
         let leaf = image.record(LEAF, HEADER_WORDS, &[]);
         let shared = image.record(FORK, 4, &[(2, cell(leaf)), (3, cell(leaf))]);
-        assert_eq!(admit(&image, shared, shape), Ok(Vec::new()));
+        assert_eq!(admit(&image, shared, shape), Ok(()));
     }
 
     #[test]
@@ -398,7 +396,7 @@ mod tests {
         assert!(Address(long >> 2).chunk() > leaf.chunk() && Address(short >> 2).chunk() > leaf.chunk());
         for holder in held {
             assert!(holder.chunk() < leaf.chunk());
-            assert_eq!(admit(&image, holder, shape), Ok(Vec::new()));
+            assert_eq!(admit(&image, holder, shape), Ok(()));
         }
     }
 
@@ -413,7 +411,7 @@ mod tests {
         let mut writer = BuiltWriter::new(&mut chunks);
         let holder = writer.record(&[header(PAIR, 0), 0, cell(leaf)], true).expect("placed");
         assert!(holder.chunk() < leaf.chunk(), "the holder's chunk took a number freed before the child's chunk opened");
-        assert_eq!(admit(&chunks, holder, shape), Ok(Vec::new()));
+        assert_eq!(admit(&chunks, holder, shape), Ok(()));
     }
 
     #[test]

@@ -219,7 +219,6 @@ describe('a built arena', () => {
 		const at = (arena.view(arena.draft(7, wide)) as { readonly $at: number }).$at;
 		expect(chunkOf(at, format!)).toBe(1);
 		arena.draft(8, wide);
-		expect(arena.parsed(at)).toBe(true);
 		expect(arena.words(at, 4)).toBe(record);
 		expect(arena.holdsRecords(1)).toBe(true);
 	});

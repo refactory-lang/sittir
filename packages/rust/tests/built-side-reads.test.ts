@@ -73,7 +73,7 @@ describe("a built record's side is read from its record in the arena, with no na
 	});
 });
 
-describe("a built record's sides are written into its record in the arena, with no native call but the release of what an update replaced", () => {
+describe("a built record's sides are written into its record in the arena, with no native call but the release of what an update replaced and one copy of the comments a changed copy keeps", () => {
 	it("writes a record's own side, a leaf's site and a copy's sites", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const comment = rs.build.lineComment(' c');
@@ -91,7 +91,7 @@ describe("a built record's sides are written into its record in the arena, with 
 		const held = statement.content().expression();
 		const before = calls;
 		const copy = held.$with.right(rs.build.identifier('c'));
-		expect(calls - before).toBe(0);
+		expect(calls - before).toBe(1);
 		expect(shape(statement.$trivia.leading())).toEqual([rs.kinds.Newline, '// c\n']);
 		expect(String(copy.$render())).toBe('/* l */ a = c');
 	});

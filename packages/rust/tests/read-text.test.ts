@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { chunkOf, wordOf } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import rust from '../src/index.ts';
 
 const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, unknown>;
@@ -68,8 +69,8 @@ describe.each(['object', 'arena'] as const)("a read leaf's text after writes aro
 });
 
 type ReadArena = {
-	sourceOf(at: number): number;
-	readText(at: number, span: { readonly start: number; readonly end: number }): string;
+	sourceOf(read: readonly [number, number]): number;
+	readText(at: number, span: { readonly start: number; readonly end: number }, read: readonly [number, number]): string;
 	readonly format: Parameters<typeof chunkOf>[1];
 };
 
@@ -83,7 +84,7 @@ describe("a read's text is read through one view of the string chunk its source 
 		expect(nameOf(alpha).$text()).toBe('alpha');
 		const beta = rs.parse('fn beta() {}\n');
 		const arena = arenaOf(alpha);
-		const [a, b] = [alpha, beta].map((root) => arena.sourceOf(recordOf(root)!));
+		const [a, b] = [alpha, beta].map((root) => arena.sourceOf(routeReadOf(root)!));
 		expect(chunkOf(b!, arena.format)).toBe(chunkOf(a!, arena.format));
 		expect(wordOf(b!, arena.format)).toBeGreaterThan(wordOf(a!, arena.format));
 		const name = nameOf(beta);
@@ -97,7 +98,7 @@ describe("a read's text is read through one view of the string chunk its source 
 		const small = rs.parse('fn alpha() {}\n');
 		const long = rs.parse(Array.from({ length: 2000 }, (_, n) => `fn f${n}() {}\n`).join(''));
 		const arena = arenaOf(small);
-		const [a, b] = [small, long].map((root) => arena.sourceOf(recordOf(root)!));
+		const [a, b] = [small, long].map((root) => arena.sourceOf(routeReadOf(root)!));
 		expect(chunkOf(b!, arena.format)).not.toBe(chunkOf(a!, arena.format));
 		expect(wordOf(b!, arena.format)).toBe(0);
 		expect(long.statements()[1999].name().$text()).toBe('f1999');
@@ -108,22 +109,22 @@ describe("a read's text is read through one view of the string chunk its source 
 		const plain = rs.parse('fn alpha() {}\n');
 		const wide = rs.parse('fn é() {}\n');
 		const arena = arenaOf(plain);
-		const [a, b] = [plain, wide].map((root) => recordOf(root)!);
-		expect([arena.readText(a!, { start: 3, end: 8 }), arena.readText(a!, { start: 3, end: 8 }), arena.readText(a!, { start: 0, end: 2 })]).toEqual(['alpha', 'alpha', 'fn']);
-		expect([arena.readText(b!, { start: 3, end: 5 }), arena.readText(b!, { start: 3, end: 5 })]).toEqual(['é', 'é']);
-		expect(() => arena.readText(a!, { start: 3, end: 99 })).toThrow(/is not a span/);
-		expect(() => arena.readText(a!, { start: 8, end: 3 })).toThrow(/is not a span/);
+		const [ofPlain, ofWide] = [plain, wide].map((root) => (start: number, end: number) => arena.readText(recordOf(root)!, { start, end }, routeReadOf(root)!));
+		expect([ofPlain!(3, 8), ofPlain!(3, 8), ofPlain!(0, 2)]).toEqual(['alpha', 'alpha', 'fn']);
+		expect([ofWide!(3, 5), ofWide!(3, 5)]).toEqual(['é', 'é']);
+		expect(() => ofPlain!(3, 99)).toThrow(/is not a span/);
+		expect(() => ofPlain!(8, 3)).toThrow(/is not a span/);
 	});
 
 	it("refuses a released read's text once its chunk is freed, and reads a later read's text", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const alpha = rs.parse('fn alpha() {}\n');
 		const arena = arenaOf(alpha);
-		const at = recordOf(alpha)!;
-		expect(arena.readText(at, { start: 3, end: 8 })).toBe('alpha');
+		const [at, read] = [recordOf(alpha)!, routeReadOf(alpha)!];
+		expect(arena.readText(at, { start: 3, end: 8 }, read)).toBe('alpha');
 		alpha[Symbol.dispose]();
 		const gamma = rs.parse('fn gamma() {}\n');
-		expect(() => arena.readText(at, { start: 3, end: 8 })).toThrow(/released/);
-		expect(arena.readText(recordOf(gamma)!, { start: 3, end: 8 })).toBe('gamma');
+		expect(() => arena.readText(at, { start: 3, end: 8 }, read)).toThrow(/released/);
+		expect(arena.readText(recordOf(gamma)!, { start: 3, end: 8 }, routeReadOf(gamma)!)).toBe('gamma');
 	});
 });

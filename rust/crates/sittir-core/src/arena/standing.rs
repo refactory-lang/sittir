@@ -51,7 +51,7 @@ pub struct Standing {
 /// side of which holds an entry its text does not spell beside its value.
 pub fn standing(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool) -> Result<Standing, ArenaError> {
     let own = record_bytes(arena, at)?;
-    let text = Text { arena, shape, entry: own.entry, text: arena.entry_text(own.entry)? };
+    let text = Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)? };
     let written = Span { start: text.edge(at, own.span, Side::Before)?, end: text.edge(at, own.span, Side::After)? };
     let (_, _, rows) = RowFields::of_record(arena, at)?;
     let rows = rows.unwrap_or_default();
@@ -111,7 +111,7 @@ struct Text<'a> {
     arena: &'a dyn ArenaRead,
     shape: ReadShape,
     entry: Address,
-    text: &'a [u8],
+    bytes: &'a [u8],
 }
 
 impl Text<'_> {
@@ -124,7 +124,7 @@ impl Text<'_> {
         }
         let text = own.text(self.arena)?;
         let from = from as usize;
-        let beside = if side == Side::Before { self.text.get(..from) } else { self.text.get(from..) };
+        let beside = if side == Side::Before { self.bytes.get(..from) } else { self.bytes.get(from..) };
         let beside = beside.ok_or(malformed("a place past a text", self.entry))?;
         if text.is_empty() {
             return Ok(Some(Span { start: narrow(from), end: narrow(from) }));

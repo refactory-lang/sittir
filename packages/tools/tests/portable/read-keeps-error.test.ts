@@ -120,6 +120,20 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 
 	for (const [source] of MOVED) it.todo(`${JSON.stringify(source)} builds back exactly once a rebuilt node renders its source runs, in both storages`);
 
+	it.each(['fn a() {}\nfn f() {\n    let @ mut x = 1;\n}\n', 'fn a() {}\nmod m {\n    fn f(& @ self) {}\n    fn k() {}\n}\n'])('%j carries the node that holds the ERROR, and no node around it, also after an edit beside it', (source) => {
+		const carriedBy = (edit: boolean): readonly unknown[] => {
+			const root = rs.engine.parse(source);
+			const [first] = root.statements();
+			if (first === undefined || !rs.engine.is.functionItem(first)) throw new Error('expected a function');
+			if (edit) first.$update((draft) => void (draft.name = rs.engine.build.identifier('z')));
+			const carried: unknown[] = [];
+			rs.read(root, (node, carry) => carried.push([node.$type, carry]));
+			return carried;
+		};
+		expect(carriedBy(false)).toHaveLength(1);
+		expect(carriedBy(true)).toEqual(carriedBy(false));
+	});
+
 	it("rebuilds a comment between a self parameter's tokens without it, carrying nothing", () => {
 		expect(roundTrip.rust('fn f(&mut /*c*/ self) {}\n')).toEqual({ carried: [], built: 'fn f(&mut self) {}\n' });
 	});

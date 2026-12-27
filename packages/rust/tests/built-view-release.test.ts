@@ -20,16 +20,11 @@ const remade = {
 	leaf: 'y',
 	edited: 'z()',
 	sided: '{\n    y() /* c */;\n    x();\n}',
-	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, $text: '/* kept */' }] } },
+	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, _content: { $type: TSKindId.BlockCommentRegular, $text: ' kept ' } }] } },
 	sited: false,
 	namedRender: 'f /* kept */()',
 	typeName: { $type: TSKindId.Identifier, $text: 'Foo' },
 	typedRender: 'Foo()'
-};
-
-const placedName = {
-	parsedName: { $type: TSKindId.Identifier, $text: 'f', $trivia: { trailing: [{ $type: TSKindId.BlockComment, _content: { $type: TSKindId.BlockCommentRegular, $text: ' kept ' } }] } },
-	sited: true
 };
 
 describe('a built view its arena makes anew once its builder is collected', () => {
@@ -37,6 +32,6 @@ describe('a built view its arena makes anew once its builder is collected', () =
 		['objects', false],
 		['records', true]
 	])('is the node its builder made, on %s, a parsed name with a side of its own a built leaf on records, its side copied to its site', (construction, records) => {
-		expect(released(construction)).toEqual(records ? { ...remade, ...placedName, editedBuilt: true } : { ...remade, editedBuilt: false });
+		expect(released(construction)).toEqual({ ...remade, sited: records, editedBuilt: records });
 	}, 60_000);
 });

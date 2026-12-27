@@ -39,14 +39,6 @@ impl PrepPlace {
             Self::Content(_) => None,
         }
     }
-
-    /// The id of a node a read left, as `reads` holds it: its own, or for
-    /// an envelope's content its envelope's; none for a built node.
-    #[must_use]
-    pub fn read_node(self, reads: Option<&dyn super::ArenaRead>) -> Option<crate::types::NodeId> {
-        let (Self::Stored(Place::Node(id)) | Self::Content(Site { holder: Place::Node(id), .. })) = self else { return None };
-        reads?.read_record(super::Address(id.address())).then_some(id)
-    }
 }
 
 impl From<Place> for PrepPlace {

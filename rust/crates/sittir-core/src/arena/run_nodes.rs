@@ -563,17 +563,6 @@ impl<'t> RunNodes<'t> {
     pub fn depth_move(&mut self, index: NodeIndex, kinds: crate::trivia_table::SurfaceKinds) -> Result<i32, ArenaError> {
         self.answering(|walk| walk.depth_move(index, kinds))
     }
-
-    /// The read's own side record the parsed record at `at` names: the
-    /// read's identity, which its errors, sides and release are keyed by.
-    ///
-    /// # Errors
-    ///
-    /// What reading the record refuses, and `ArenaError::Malformed` for a
-    /// record that names no read.
-    pub fn read_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
-        SideFacts::read_at(arena, super::side_of(arena, at)?)?.ok_or(malformed("parsed record read", at))
-    }
 }
 
 /// The bytes the spans of a navigation index: the text of the pool entry at

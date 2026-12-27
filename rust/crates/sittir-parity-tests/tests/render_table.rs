@@ -258,10 +258,9 @@ fn a_records_sides_read_its_header_once() {
 #[test]
 fn a_calls_records_read_the_engines_options_through_a_borrow() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
+    let read = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").read;
     let built = engine.written().built();
-    let side = SideRecord::read(&*built, Address(built.words(root, 2).expect("a header")[1])).expect("a side record");
-    let records = sittir_core::engine::Records::of_read(&engine, &built, side.read.expect("a read")).expect("the read's records");
+    let records = sittir_core::engine::Records::of_read(&engine, &built, read).expect("the read's records");
     assert!(std::ptr::eq(sittir_core::engine::Backing::options(&records), engine.options()), "the call's records hold their own copy of the engine's options");
 }
 
@@ -370,7 +369,7 @@ fn a_rebuilt_list_renders_reading_side_facts_in_proportion_to_its_items() {
 
 /// The chunk lookups a prepare of a built list of built calls makes per
 /// built record. It only falls.
-const PREPARE_LOOKUPS_A_BUILT_RECORD: u32 = 27;
+const PREPARE_LOOKUPS_A_BUILT_RECORD: u32 = 22;
 
 #[test]
 fn a_built_records_prepare_reads_its_words_and_sides_once() {

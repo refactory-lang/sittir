@@ -507,7 +507,6 @@ describe.each(['object', 'arena'] as const)('a node and the tree it was placed i
 
 describe('$update in arena storage, with the addresses of the tree it replaced used again', () => {
 	const SOURCE = 'fn a() { x; }\nfn b() { y; }\nfn c() { z; }\n';
-	type ReadArena = { readOf(at: number): number };
 
 	async function parsedAt(engine: any, at: number): Promise<any> {
 		for (let n = 0; n < 1 << 20; n++) {
@@ -541,14 +540,11 @@ describe('$update in arena storage, with the addresses of the tree it replaced u
 	it("renders the updated tree and what it left unchanged once the replaced root's addresses are used again", async () => {
 		using engine: any = await rust.createEngine({ nodeStorage: 'arena' });
 		const root = engine.parse(SOURCE);
-		const arena: ReadArena = root.$tree.arena;
-		const read = arena.readOf(recordOf(root)!);
 		update(root.statements()[0], renamed('n'));
 		const kept = root.statements()[1];
 		await nextTurn();
 		for (let n = 0; n < 2000; n++) engine.parse(`fn q${n}() { w${n}; }\n`)[Symbol.dispose]();
 		await nextTurn();
-		expect(arena.readOf(recordOf(kept)!)).toBe(read);
 		expect([String(root), String(kept.$render()), kept.name().$text()]).toEqual([SOURCE.replace('fn a', 'fn n'), 'fn b() { y; }', 'b']);
 	});
 });

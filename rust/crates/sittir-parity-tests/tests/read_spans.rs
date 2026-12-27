@@ -1,16 +1,16 @@
-//! A read's identity is its read side record: every record of the read
-//! names it, and it names the read's source entry, which names no read. It
-//! names the addresses the read's records lie in: one range for each run of
-//! chunks its writer wrote in turn. A range holds no record of another read
+//! A read's identity is its own side record, which its root's holder keeps
+//! and no record names. It names the read's source entry, which names no
+//! read, and the addresses the read's records lie in: one range for each run
+//! of chunks its writer wrote in turn. A range holds no record of another read
 //! or of a build, whatever numbers the read's chunks took.
 #![cfg(feature = "arena")]
 
 use std::ops::Range;
 
-use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, ChunkKind, RecordCells as _, RunNodes};
-use sittir_core::engine::Engine;
+use sittir_core::arena::{read_positions, read_spans, Address, ArenaRead as _, ChunkKind, RecordCells as _};
+use sittir_core::engine::{Engine, ParsedRecords};
 use sittir_core::types::{NodeId, NodeIndex};
-use sittir_parity_tests::fixture_sources;
+use sittir_parity_tests::{fixture_sources, release_parsed};
 use sittir_rust::render::AnyNode;
 use sittir_rust::RustGrammar;
 
@@ -36,13 +36,16 @@ fn chunks_read(engine: &Engine<RustGrammar>) -> Vec<u32> {
     (1..64).filter(|&chunk| built.chunk_kind(chunk) == Some(ChunkKind::Words) && built.parsed_chunk(chunk)).collect()
 }
 
-fn spans(engine: &Engine<RustGrammar>, root: Address) -> Vec<Range<Address>> {
-    let built = engine.written().built();
-    read_spans(&*built, RunNodes::read_of(&*built, root).expect("the root's read")).expect("the read's spans")
+fn spans(engine: &Engine<RustGrammar>, parsed: &ParsedRecords) -> Vec<Range<Address>> {
+    read_spans(&*engine.written().built(), parsed.read).expect("the read's spans")
 }
 
-fn parse(engine: &mut Engine<RustGrammar>, source: &str) -> Address {
-    engine.parse_records::<AnyNode>(source).expect("a parse").root.expect("a root")
+fn parse(engine: &mut Engine<RustGrammar>, source: &str) -> ParsedRecords {
+    engine.parse_records::<AnyNode>(source).expect("a parse")
+}
+
+fn root_of(parsed: &ParsedRecords) -> Address {
+    parsed.root.expect("a root")
 }
 
 /// A read's spans hold its records, one for each run of the chunks it wrote
@@ -51,9 +54,9 @@ fn parse(engine: &mut Engine<RustGrammar>, source: &str) -> Address {
 #[test]
 fn a_read_s_spans_hold_its_records_one_for_each_run_of_its_chunks_numbered_in_turn() {
     let mut engine = engine();
-    let root = parse(&mut engine, &joined(150));
-    let found = records(&engine, root);
-    let spans = spans(&engine, root);
+    let parsed = parse(&mut engine, &joined(150));
+    let found = records(&engine, root_of(&parsed));
+    let spans = spans(&engine, &parsed);
     let chunks = chunks_read(&engine);
     assert!(chunks.len() > 1, "the read took more than one chunk");
     assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
@@ -66,14 +69,14 @@ fn a_chunk_a_build_took_between_a_read_s_chunks_parts_its_spans() {
     let first = parse(&mut engine, "fn f() {}\n");
     let built = engine.written().built_mut().alloc_words(16).expect("a builder's chunk").chunk;
     let second = parse(&mut engine, &joined(150));
-    let spans = spans(&engine, second);
+    let spans = spans(&engine, &second);
     let chunks = chunks_read(&engine);
     assert!(chunks.windows(2).any(|pair| pair[0] < built && built < pair[1]), "the build's chunk lies between two of the reads' chunks {chunks:?}");
     assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
     let inside = Address::new(built, 0).expect("an address");
     assert!(!spans.iter().any(|span| span.contains(&inside)), "no span holds the build's chunk");
-    assert!(records(&engine, second).iter().all(|at| spans.iter().any(|span| span.contains(at))), "every record lies in a span");
-    assert!(!records(&engine, first).iter().any(|at| spans.iter().any(|span| span.contains(at))), "no span holds the read before's records");
+    assert!(records(&engine, root_of(&second)).iter().all(|at| spans.iter().any(|span| span.contains(at))), "every record lies in a span");
+    assert!(!records(&engine, root_of(&first)).iter().any(|at| spans.iter().any(|span| span.contains(at))), "no span holds the read before's records");
 }
 
 #[test]
@@ -85,9 +88,9 @@ fn reads_between_builds_each_name_their_own_records_and_no_other() {
         roots.push(parse(&mut engine, &joined(n)));
         builds.push(engine.written().built_mut().alloc_words(16).expect("a builder's chunk").chunk);
     }
-    for (n, &root) in roots.iter().enumerate() {
-        let spans = spans(&engine, root);
-        for (m, &other) in roots.iter().enumerate() {
+    for (n, parsed) in roots.iter().enumerate() {
+        let spans = spans(&engine, parsed);
+        for (m, other) in roots.iter().map(root_of).enumerate() {
             let held = records(&engine, other).iter().filter(|at| spans.iter().any(|span| span.contains(at))).count();
             assert_eq!(held == records(&engine, other).len(), n == m, "read {n}'s spans {spans:?} against read {m}'s records");
             if n != m {
@@ -141,37 +144,33 @@ fn a_read_side_record_lies_in_its_reads_first_span_and_names_its_spans_and_posit
 
 #[test]
 fn two_reads_of_one_text_are_two_reads_and_one_outlives_the_others_release() {
-    use sittir_core::arena::count::Held;
     let mut engine = engine();
     let source = "fn f() {\n    // c\n    g(1);\n}\n";
     let (one, two) = (engine.parse_records::<AnyNode>(source).expect("a parse"), engine.parse_records::<AnyNode>(source).expect("a parse"));
     assert_ne!(one.read, two.read);
-    let (first, second) = (one.root.expect("a root"), two.root.expect("a root"));
     let (kept, positions) = {
         let built = engine.written().built();
         (read_spans(&*built, two.read).expect("its spans"), read_positions(&*built, two.read).expect("its positions"))
     };
-    engine.written().release(Held::Record(first), true).expect("the first root's release");
+    release_parsed(&engine, &one);
     let built = engine.written().built();
-    assert!(records(&engine, second).iter().all(|&at| RunNodes::read_of(&*built, at) == Ok(two.read)), "the second read's records name the second read");
     assert_eq!(read_spans(&*built, two.read), Ok(kept));
     assert_eq!(read_positions(&*built, two.read), Ok(positions));
 }
 
 #[test]
-fn releasing_a_read_releases_its_source_entry_through_its_read_side_record() {
-    use sittir_core::arena::count::Held;
+fn releasing_a_read_releases_its_source_entry_with_its_own_side_record() {
     let mut engine = engine();
     let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
     {
         let built = engine.written().built();
-        assert!(built.chunk(parse.read.chunk()).is_some(), "the read side record's chunk is live with the read");
+        assert!(built.chunk(parse.read.chunk()).is_some(), "the chunk of its own side record is live with the read");
         assert!(built.string_chunk(parse.source.chunk()).is_some(), "the entry's chunk is live with the read");
     }
-    engine.written().release(Held::Record(parse.root.expect("a root")), true).expect("the root's release");
+    release_parsed(&engine, &parse);
     let built = engine.written().built();
-    assert!(built.chunk(parse.read.chunk()).is_none(), "the read side record's chunk is freed with the read's records");
-    assert!(built.string_chunk(parse.source.chunk()).is_none(), "the entry's chunk is freed once the read side record gives back its count");
+    assert!(built.chunk(parse.read.chunk()).is_none(), "the chunk of its own side record is freed with the read's records");
+    assert!(built.string_chunk(parse.source.chunk()).is_none(), "the entry's chunk is freed once the read's own side record gives back its count");
 }
 
 #[test]
@@ -188,7 +187,6 @@ fn a_small_read_in_a_new_engine_takes_less_memory_than_one_shared_chunk() {
 /// builder words chunks are opened and sealed until the last fresh number is
 /// handed out, and the next tree takes the numbers a released one freed.
 fn read_until_at(engine: &mut Engine<RustGrammar>, read: Address) -> sittir_core::engine::ParsedRecords {
-    use sittir_core::arena::count::Held;
     use sittir_core::arena::MAX_BUILT_CHUNKS;
     {
         let mut built = engine.written().built_mut();
@@ -199,7 +197,7 @@ fn read_until_at(engine: &mut Engine<RustGrammar>, read: Address) -> sittir_core
         if next.read == read {
             return next;
         }
-        engine.written().release(Held::Record(next.root.expect("a root")), true).expect("a release");
+        release_parsed(engine, &next);
     }
     panic!("no read landed at {read:?}");
 }
@@ -209,14 +207,13 @@ fn read_until_at(engine: &mut Engine<RustGrammar>, read: Address) -> sittir_core
 /// whose read answers the same name as its own.
 #[test]
 fn a_released_read_s_name_refuses_even_once_another_read_sits_at_its_address() {
-    use sittir_core::arena::count::Held;
     use sittir_core::arena::ArenaError;
     let mut engine = engine();
     let one = engine.parse_records::<AnyNode>("fn f() {\n    g(1);\n}\n").expect("a parse");
     let (read, root) = (one.identity(), one.root.expect("a root"));
     let name = NodeId::record(root.0);
     assert_eq!(engine.read_named(read, name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "live");
-    engine.written().release(Held::Record(root), true).expect("the root's release");
+    release_parsed(&engine, &one);
     assert_eq!(engine.read_named(read, name, |_, index| index), Err(ArenaError::Released(one.read)), "released");
     let two = read_until_at(&mut engine, one.read);
     assert_eq!(two.root, Some(root), "the later read's root sits at the released root's address");
@@ -242,7 +239,6 @@ fn a_live_read_reads_no_name_another_read_wrote() {
 /// step hands a released place inside a live chunk to another record.
 #[test]
 fn two_reads_in_one_chunk_each_refuse_once_released_in_either_order() {
-    use sittir_core::arena::count::Held;
     use sittir_core::arena::ArenaError;
     for first in [0, 1] {
         let mut engine = engine();
@@ -250,30 +246,29 @@ fn two_reads_in_one_chunk_each_refuse_once_released_in_either_order() {
         assert_eq!(reads[0].read.chunk(), reads[1].read.chunk(), "both directories lie in one chunk");
         let named = |engine: &Engine<RustGrammar>, n: usize| engine.read_named(reads[n].identity(), NodeId::record(reads[n].root.expect("a root").0), |_, index| index);
         let second = 1 - first;
-        engine.written().release(Held::Record(reads[first].root.expect("a root")), true).expect("a release");
+        release_parsed(&engine, &reads[first]);
         assert_eq!(named(&engine, first), Err(ArenaError::Released(reads[first].read)), "released first: read {first}");
         assert_eq!(named(&engine, second), Ok(Some(NodeIndex::ROOT)), "the other, read {second}, still answers");
-        engine.written().release(Held::Record(reads[second].root.expect("a root")), true).expect("a release");
+        release_parsed(&engine, &reads[second]);
         assert_eq!(named(&engine, second), Err(ArenaError::Released(reads[second].read)), "released second: read {second}");
     }
 }
 
 #[test]
 fn a_released_read_s_slots_are_not_handed_out_again_while_its_chunk_lives() {
-    use sittir_core::arena::count::Held;
     let mut engine = engine();
     let parsed = |engine: &mut Engine<RustGrammar>| engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse");
     let (one, held) = (parsed(&mut engine), parsed(&mut engine));
     let root = one.root.expect("a root");
     assert_eq!(one.read.chunk(), held.read.chunk(), "both reads lie in one chunk");
-    engine.written().release(Held::Record(root), true).expect("the first read's release");
+    release_parsed(&engine, &one);
     let mut later = 0;
     loop {
         let next = parsed(&mut engine);
         let at = next.root.expect("a root");
         assert_ne!(at, root, "read {later} took the released root's slot");
         assert_ne!(next.read, one.read, "read {later} took the released directory's slot");
-        engine.written().release(Held::Record(at), true).expect("a later read's release");
+        release_parsed(&engine, &next);
         if next.read.chunk() != one.read.chunk() {
             break;
         }

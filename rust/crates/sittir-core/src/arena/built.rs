@@ -65,23 +65,6 @@ impl<G: RecordGrammar> Engine<G> {
         Ok(Some(f(&tree, index)))
     }
 
-    /// The read the record `name` names says it was left by, for a caller
-    /// that holds no read to supply: one whose view reaches its owner only
-    /// through a route. `None` for a name whose record lies in no chunk a
-    /// read wrote.
-    ///
-    /// # Errors
-    ///
-    /// What reading the record's side record refuses.
-    pub fn read_holding(&self, name: crate::types::NodeId) -> Result<Option<crate::arena::ReadIdentity>, ArenaError> {
-        let built = self.written().built();
-        built.readable()?;
-        let record = Address(name.address());
-        if !built.read_record(record) {
-            return Ok(None);
-        }
-        Ok(built.read_identity(crate::arena::RunNodes::read_of(&*built, record)?))
-    }
 }
 
 impl<G: RecordGrammar> Engine<G> {
@@ -161,28 +144,6 @@ impl<G: RecordGrammar> Engine<G> {
         crate::engine::Backing::plan_holds_over(&tree, addresses, |nodes, address| tree.address_index(nodes, address), plan)
     }
 
-    /// The built record at `at`, of the arena `arena`, rendered as a
-    /// render root whose `changed` edges have no neighbour, under `ctx`.
-    /// The records it reaches are admitted first; each parsed tree a cell
-    /// links is held from `trees` for the render, and every tree's source
-    /// and every trivia entry's record are read through `ctx`'s table.
-    ///
-    /// # Errors
-    ///
-    /// `RenderError::Record` for an address naming no record and for words
-    /// `admit` refuses, `RenderError::Coordinate` for a linked tree `trees`
-    /// does not hold, else what the record's render refuses.
-    pub fn render_arena(
-        &self,
-        arena: &dyn ArenaRead,
-        at: Address,
-        changed: ChangedEdges,
-        trees: &ReadSources<'_, G>,
-        ctx: &RenderContext<'_>,
-    ) -> Result<Vec<u8>, RenderError> {
-        let root = admitted_root::<G>(arena, at, changed, trees)?;
-        G::render_record(self.grammar(), root, None, arena, self.written(), ctx)
-    }
     /// The record at `at` of the engine's built arena `built`, a built one
     /// or one a read left, rendered under `options` as a render root whose
     /// `changed` edges have no neighbour, from the arena alone: a built
@@ -251,9 +212,9 @@ fn admitted_leaf<G: RecordGrammar>(arena: &dyn ArenaRead, kind: KindId, text: Ad
 }
 
 /// The built record `record` of `arena` written into `w` as a trivia entry
-/// in the side that holds it, under `ctx`: admitted, the parsed trees it
-/// links held from `trees`, and rendered as the record its grammar renders
-/// as an entry (`RecordGrammar::render_entry`), its sides from `store`.
+/// in the side that holds it, under `ctx`: admitted, and rendered as the
+/// record its grammar renders as an entry (`RecordGrammar::render_entry`),
+/// its sides from `store`.
 ///
 /// # Errors
 ///
@@ -264,14 +225,13 @@ pub fn render_record_entry<G: RecordGrammar>(
     arena: &dyn ArenaRead,
     record: RecordRef,
     store: &TriviaStore<G::Trivia>,
-    trees: &ReadSources<'_, G>,
     ctx: &RenderContext<'_>,
     w: &mut dyn RenderSink,
 ) -> RenderResult {
     if arena.header_kind(record.at).map_err(RenderError::Record)? != record.kind {
         return Err(RenderError::Record(ArenaError::Malformed { what: "trivia entry kind", word: u32::from(record.kind.0) }));
     }
-    let root = admitted_root::<G>(arena, record.at, ChangedEdges::default(), trees)?;
+    let root = admitted_root::<G>(arena, record.at, ChangedEdges::default())?;
     G::render_entry(grammar, root, None, arena, store, ctx, w)
 }
 
@@ -338,25 +298,26 @@ pub(crate) fn named_root<G: RecordGrammar>(built: &super::ArenaChunks, id: crate
 }
 
 /// The record at `at` of the engine's built arena `built` as a render root
-/// whose `changed` edges have no neighbour: a record a read left names its
-/// source, and a built one is admitted.
+/// whose `changed` edges have no neighbour: a record that stands as its read
+/// left it is read in the text it names, and any other is admitted. Every
+/// record a read wrote names its bytes, so a word of a read's chunk that
+/// reads as one without a side record is none.
 fn root_at<G: RecordGrammar>(built: &super::ArenaChunks, at: Address, changed: ChangedEdges) -> Result<CellAt, RenderError> {
     let kind = built.header_kind(at).map_err(RenderError::Record)?;
-    let node = if built.read_record(at) {
+    let node = if super::side::stands_as_read(built, at).map_err(RenderError::Record)? {
         Some(crate::types::NodeId::record(at.0))
     } else {
+        if built.parsed_chunk(at.chunk()) && super::side_of(built, at).map_err(RenderError::Record)? == Address::NONE {
+            return Err(RenderError::Record(ArenaError::Malformed { what: "record address", word: at.0 }));
+        }
         admit(built, at, G::shape).map_err(RenderError::Record)?;
         None
     };
     Ok(CellAt { cell: Cell::Child { kind, at, changed }, node, site: None })
 }
 
-fn admitted_root<G: RecordGrammar>(arena: &dyn ArenaRead, at: Address, changed: ChangedEdges, trees: &ReadSources<'_, G>) -> Result<CellAt, RenderError> {
+fn admitted_root<G: RecordGrammar>(arena: &dyn ArenaRead, at: Address, changed: ChangedEdges) -> Result<CellAt, RenderError> {
     let kind = arena.header_kind(at).map_err(RenderError::Record)?;
-    let linked = admit(arena, at, G::shape).map_err(RenderError::Record)?;
-    for id in linked {
-        let node = crate::slot::NodeIdOrCoordinate::of(id);
-        trees.holding(node).ok_or_else(|| node.unknown())?;
-    }
+    admit(arena, at, G::shape).map_err(RenderError::Record)?;
     Ok(CellAt { cell: Cell::Child { kind, at, changed }, node: None, site: None })
 }
