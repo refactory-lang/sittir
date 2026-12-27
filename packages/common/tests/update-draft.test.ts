@@ -2,6 +2,7 @@ import { setImmediate as nextTurn } from 'node:timers/promises';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Engine } from '@sittir/types';
 import { recordOf } from '@sittir/common/utils';
+import { dataOf } from '../src/handle.ts';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 import { promiseLike } from './support/promise-like.ts';
@@ -164,6 +165,18 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(root.$snapshot()).toEqual(parse(FILE).$snapshot());
 		update(statements[0], renamed('z'));
 		expect(text(root)).toBe(FILE.replace('fn f', 'fn z'));
+	});
+
+	it.runIf(nodeStorage === 'object')('reads what it left alone no second time, however often the tree is changed', () => {
+		const root: any = engine.parse('fn a() {}\nfn b() {}\nfn c() {}\n');
+		const read = (): object[] => root.statements().map((item: object) => dataOf(item));
+		const [, ...before] = read();
+		for (const name of ['x', 'y']) {
+			update(root.statements()[0], renamed(name));
+			const [, ...after] = read();
+			expect(after.map((data, at) => data === before[at])).toEqual([true, true]);
+		}
+		expect(String(root)).toBe('fn y() {}\nfn b() {}\nfn c() {}\n');
 	});
 
 	it('ends the views of the tree it changed: none updates it, and in arena storage none reads', () => {

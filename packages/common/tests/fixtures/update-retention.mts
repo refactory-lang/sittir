@@ -15,6 +15,7 @@
 // because a collection can only be forced under `--expose-gc`.
 import rust, { type RustAPI } from '../../../rust/src/index.ts';
 import type { Engine } from '@sittir/types';
+import { dataOf } from '../../src/handle.ts';
 import { recordOf } from '../../src/record-view.ts';
 import { treeTokenOf } from '../../src/tree-token.ts';
 
@@ -37,6 +38,7 @@ const CASES: Readonly<Record<string, Case>> = {
 		rename(root.statements()[0], 'z');
 		return { kept: [root, root.statements()], dropped };
 	},
+	'a changed copy, of what the root it was made from was read as': (root) => ({ kept: root.$with.statements(...root.statements()), dropped: root.$tree?.arena === undefined ? (dataOf(root) as { readonly _statements: object[] })._statements : root }),
 	'a view of an updated root, of the views it replaced': (root) => {
 		const dropped = root.statements()[1];
 		for (const name of ['x', 'y', 'z']) rename(root.statements()[0], name);

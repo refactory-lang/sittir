@@ -196,7 +196,7 @@ The link one step below `link`: item `item` of `key`, -1 in a slot of one value.
 
 ### `packages/common/src/stored-slot.ts::readChild`
 
-What a stored coordinate names, read from its live tree (`liveTreeOf`): the native read's data in object storage, a view in arena storage.
+What a stored coordinate names, read from its live tree (`liveTreeOf`): the native read's data in object storage, a view in arena storage. Object storage keeps the data with the coordinate object, which stays in its holder's data as long as nothing takes its place. So an update, which ends every view of its tree, has only what it changed read again: the next read of a list costs a view for each item and no native call. Nothing writes into data that was read: a node that changes gets data of its own.
 
 ### `packages/common/src/stored-slot.ts::childView`
 
@@ -494,11 +494,11 @@ The shared TypeScript contract of a grammar addon. Record lookup, deep hydration
 
 ### `packages/common/src/engine.ts::createNativeEngine`
 
-Creates a grammar's native engine with object or arena reads. Its diagnostic parse retains a tree immediately and reads the root on demand; any first root read stamps parse errors and is cached by depth. Public parsing still requests and wraps that root. Tree tokens retain native storage independently of engine disposal, and render handles retain their node's trees.
+Creates a grammar's native engine with object or arena reads. Its diagnostic parse retains a tree immediately and reads the root on demand; any root read stamps the parse errors. Public parsing still requests and wraps that root. Tree tokens retain native storage independently of engine disposal, and render handles retain their node's trees.
 
 Renders through the calling engine's native instance, so that engine supplies render defaults for object nodes and record views alike. A view of a built record (`handleArenaOf`) renders from its arena's chunks, which the render handle borrows for one native call each time it renders (`arenaRender`); the arena holds every parsed tree its records name. A view read from a parsed tree supplies its tree and record address; its tree reader owns storage access and carries no render callback. Either renders as a render root whose edges have no neighbour (`rootEdges`). Deferred render handles retain the input node, keeping every source tree it names alive until the render finishes, and name the native tree of each parsed node when they run (`nameNativeTrees`).
 
-Parses and registers a native tree, retaining its token in the bound read closures. The returned root getter performs the first root read at the requested depth. Code retaining only the tree can query metadata, hydrate records and render natively without exporting root data. All root reads stamp the parse's error regions and share the depth cache.
+Parses and registers a native tree, retaining its token in the bound read closures. The returned root getter reads the root at the requested depth. Code retaining only the tree can query metadata, hydrate records and render natively without exporting root data. All root reads stamp the parse's error regions. The tree keeps none of them: its root's data names every item of the file, and an edited tree has data of its own.
 
 ### `packages/common/src/utils.ts::isNode`
 

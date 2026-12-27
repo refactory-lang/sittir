@@ -721,20 +721,11 @@ export function createNativeEngine<
 				if (typeof node === 'object') holdParsedTree(node, token);
 				return node;
 			};
-			const roots = new Map<number, unknown>();
 			const tree: TreeHandle = {
 				id: parsed.id,
 				token,
 				text: (span) => engine.text(parsed.id, span),
-				read: (index, depth = 1) => {
-					if (index !== 0) return readObjectAt(index, depth);
-					let cached = roots.get(depth);
-					if (cached === undefined) {
-						cached = Object.assign(readObject(readObjectAt(0, depth), 'the root'), { $errors: errors });
-						roots.set(depth, cached);
-					}
-					return cached;
-				},
+				read: (index, depth = 1) => (index === 0 ? Object.assign(readObject(readObjectAt(0, depth), 'the root'), { $errors: errors }) : readObjectAt(index, depth)),
 				errors,
 				snapshotLayouts: (index, _read, holderByte) => engine.snapshotLayouts(sides(), index, holderByte),
 				triviaSide: (index, side) => readOwnEntries(tree, engine.triviaSide(sides(), index, side), token),

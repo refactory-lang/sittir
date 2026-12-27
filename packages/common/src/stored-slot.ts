@@ -22,9 +22,16 @@ export function linkOf(node: Held): ObjectLink | null {
 	return link;
 }
 
+const dataRead = new WeakMap<NodeCoordinate, object>();
+
 export function readChild(coordinate: NodeCoordinate): unknown {
 	const tree = liveTreeOf(coordinate);
-	return tree.arena === undefined ? readNode(tree, coordinate) : hydrateStored(coordinate);
+	if (tree.arena !== undefined) return hydrateStored(coordinate);
+	const known = dataRead.get(coordinate);
+	if (known !== undefined) return known;
+	const data = readNode(tree, coordinate);
+	if (isHeld(data)) dataRead.set(coordinate, data);
+	return data;
 }
 
 export function childView(stored: unknown, handle: EngineHandle | undefined, route: ObjectLink | null, view: ViewNode, given?: unknown): unknown {
