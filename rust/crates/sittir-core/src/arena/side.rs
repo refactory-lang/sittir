@@ -1979,6 +1979,50 @@ mod tests {
     }
 
     #[test]
+    fn the_shared_fixture_s_changed_side_records_are_written_as_it_holds_them() {
+        let fixture: serde_json::Value = serde_json::from_str(include_str!("cell-forms.json")).expect("the fixture parses");
+        let word = |value: &serde_json::Value| u32::try_from(value.as_u64().expect("a word")).expect("a word");
+        let words_of = |value: &serde_json::Value| value.as_array().expect("words").iter().map(word).collect::<Vec<u32>>();
+        let kind = |word: u32| word.checked_sub(1).map(|kind| KindId(u16::try_from(kind).expect("a kind")));
+        for form in fixture["changedSides"].as_array().expect("side records") {
+            let name = &form["name"];
+            let base = &form["base"];
+            let [entry, start, end, table] = ["entry", "start", "end", "table"].map(|field| word(&base[field]));
+            let record = SideRecord {
+                at: Some(TextRef::Slice { kind: KindId::BLANK, entry: Address(entry), offset: start, len: end - start }),
+                table: Some(Address(table)),
+                trailing_choice: form["trailingChoice"].as_bool(),
+                delimiter: form["delimiter"].as_u64().map(|bits| match bits {
+                    1 => Delimiter::LEADING,
+                    2 => Delimiter::TRAILING,
+                    _ => panic!("{name}: a setting this test doesn't know"),
+                }),
+                separator_kind: form["separator"].as_u64().map(|kind| KindId(u16::try_from(kind).expect("a kind"))),
+                flanks: crate::layout_kinds::Flanks::of_word(form.get("flanks").map_or(0, word)).expect("flanks"),
+                slots: form["slots"].as_array().map_or_else(Vec::new, |slots| {
+                    let each = slots.iter().map(|slot| <[u32; SLOT_WORDS as usize]>::try_from(words_of(slot)).expect("a slot's words"));
+                    each.map(|[word, before, after, separator, space_before, space_after]| SideSlot {
+                        word,
+                        before: kind(before),
+                        after: kind(after),
+                        separator: kind(separator),
+                        space_before: kind(space_before),
+                        space_after: kind(space_after),
+                    })
+                    .collect()
+                }),
+                ..SideRecord::default()
+            };
+            let mut arena = Arena::new();
+            let at = record.write_in(&mut arena).expect("written");
+            let expected = words_of(&form["words"]);
+            assert_eq!(arena.words(at, crate::types::narrow(expected.len())).expect("its words"), expected.as_slice(), "{name}");
+            assert_eq!(SideRecord::read(&arena, at), Ok(record), "{name}");
+            assert!(arena.words(at, 1 + crate::types::narrow(expected.len())).is_err(), "{name}: no word follows");
+        }
+    }
+
+    #[test]
     fn no_word_of_a_read_s_spans_names_a_chunk() {
         let mut arena = Arena::new();
         let root = Address::new(2, 0).expect("an address");

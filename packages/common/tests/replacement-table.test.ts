@@ -1,9 +1,11 @@
+import { createEngine } from '@sittir/common';
 import type { ByteSpan } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { BaseRows, REPLACED_PARTS, withoutEnds, type FormerValue, type NotedRange, type PresentValue } from '../src/base-slice.ts';
 import { cellFormatOf, tableRowWords } from '../src/record-cell.ts';
 import { ReplacementTable } from '../src/replacement-table.ts';
 import { getActiveBackend } from '../../rust/src/backend.ts';
+import rust from '../../rust/src/index.ts';
 
 const { all, leading, node, trailing, otherKind } = REPLACED_PARTS;
 const SLICE = { start: 0, end: 90 };
@@ -197,5 +199,35 @@ describe('a replacement table', () => {
 		expect(words(3, 7, all)).toEqual([24, 5, 9, ((3 << itemBits) | 7) << 3]);
 		expect(words(3, 7, trailing)).toEqual([24, 5, 9, (((3 << itemBits) | 7) << 3) | 3]);
 		expect(words(2 ** wordBits - 1, 2 ** itemBits - 1, otherKind)[3]).toBe(2 ** (wordBits + itemBits + 3) - 4);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('two nodes that one edit changed, in %s storage', (nodeStorage) => {
+	const SOURCE = 'fn a( x:X ) {}\n\nfn b( y:Y ) {}\n\nfn c( ) {}\n';
+
+	it('print the bytes of their own the edit left, whichever of them goes first, and leave nothing behind', async () => {
+		using engine: any = await createEngine(rust, { nodeStorage });
+		const live = (): number => (nodeStorage === 'arena' ? engine.diagnostics.arenaMemory().live : 0);
+		const after = (...dropped: readonly string[]): readonly unknown[] => {
+			const root = engine.parse(SOURCE);
+			root.$update((draft: any) => {
+				draft.statements[0].name = 'p';
+				draft.statements[1].name = 'q';
+			});
+			const seen: unknown[] = [String(root)];
+			for (const name of dropped) {
+				root.$update((draft: any) => void draft.statements.splice(draft.statements.findIndex((fn: any) => fn.name.text === name), 1));
+				seen.push(String(root));
+			}
+			seen.push(live());
+			engine.release(root);
+			return [...seen, live()];
+		};
+		const [P, Q, C] = ['fn p( x:X ) {}\n', 'fn q( y:Y ) {}\n', 'fn c( ) {}\n'];
+		const [first, second] = [after('p', 'q'), after('q', 'p')];
+		expect(first.slice(0, 3).map((text) => String(text).replace(/\n+/g, '\n'))).toEqual([P + Q + C, Q + C, C]);
+		expect(second.slice(0, 3).map((text) => String(text).replace(/\n+/g, '\n'))).toEqual([P + Q + C, P + C, C]);
+		expect(first.slice(3)).toEqual(second.slice(3));
+		expect(first.at(-1)).toBe(0);
 	});
 });

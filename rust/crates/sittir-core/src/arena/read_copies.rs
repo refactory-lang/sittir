@@ -354,6 +354,25 @@ fn a_copy_reads_on_when_its_original_s_chunks_are_freed_and_their_numbers_come_b
     assert_eq!(spelled(&arena, next.records[0]).0, stays);
 }
 
+#[test]
+fn a_copy_of_a_copy_is_whole_and_reads_on_when_the_tree_and_the_first_copy_are_gone() {
+    let mut arena = Builder::new().arena;
+    let tree = parsed(&mut arena);
+    let source = read_source(&arena, tree.side).expect("its source");
+    let node = spelled(&arena, tree.records[NODE]).0;
+    let first = copy_all(&mut arena, &[tree.records[NODE]]).expect("copied")[0];
+    let second = copy_all(&mut arena, &[first]).expect("copied")[0];
+    tree.release(&mut arena);
+    let ((one, own), (other, copied)) = (spelled(&arena, first), spelled(&arena, second));
+    assert_eq!((&one, &other), (&node, &node));
+    assert!(copied.iter().all(|at| !own.contains(at)), "no entry is both copies'");
+    arena.release(Held::Record(first), false).expect("released");
+    assert_eq!(spelled(&arena, second).0, node);
+    arena.release(Held::Record(second), false).expect("released");
+    assert_eq!(live(&arena), (0, 0, 0));
+    assert!(arena.text_holds(source).is_err(), "the source gone with the last that names it");
+}
+
 /// An extra no reader reads has a kind with no shape, so its record is its
 /// text alone.
 #[test]

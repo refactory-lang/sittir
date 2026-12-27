@@ -506,6 +506,26 @@ describe.each(['built', 'parsed'] as const)('an $update that fails in arena stor
 	});
 });
 
+describe.each(['built', 'parsed'] as const)('a $withEdits that fails in arena storage, on a tree %s', (origin) => {
+	it.each(FAILURES)('makes no tree and leaves the one it was called on as it was when the callback %s', async (_, setup, refusal) => {
+		using rs = await opened('runtime');
+		const { root } = grown(rs, origin);
+		const { edit, donor } = setup(rs);
+		const child = root.statements()[1];
+		const [text, name, words, census] = [String(rs.render(root)), nameOf(child), wordsOf(root), censusOf(root)];
+		for (let time = 0; time < 2; time++) expect(() => edited(root, edit)).toThrow(refusal);
+		expect(wordsLeft(root, words)).toEqual(words);
+		if (donor === undefined) expect(censusOf(root)).toEqual(census);
+		expect([String(rs.render(root)), nameOf(child)]).toEqual([text, name]);
+		const copy = edited(root, (draft) => void (draft.statements[1].name = 'w'));
+		expect([nameOf(copy.statements()[1]), nameOf(root.statements()[1])]).toEqual(['w', name]);
+		if (donor !== undefined) rs.release(donor);
+		rs.release(root);
+		expect(nameOf(copy.statements()[1])).toBe('w');
+		expect(released(rs, copy)).toEqual(EMPTY);
+	});
+});
+
 const MOVED_FAILURES: readonly (readonly [title: string, edit: Callback, refusal: string])[] = [
 	[
 		"leaves a hole after an item whose list's items it moved",

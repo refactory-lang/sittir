@@ -3,12 +3,13 @@
 // the root, a holder no accessor hands out among them. The two storages give
 // the same nodes the same routes. In each, the route is the one the node's
 // own accessors give it, and a filter, a later batch or a start below the
-// root changes none. Every node the parser's tree holds is one a slot of its
+// root changes none. The children of each node are the same in both, words
+// among them. Every node the parser's tree holds is one a slot of its
 // holder stores: a node without a route is a node object storage finds in that
 // tree and the arena's records do not hold.
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { isNode, nodeAddressOf } from '@sittir/common/utils';
+import { isNode, nodeAddressOf, spanOf } from '@sittir/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import type { Arena } from '../../common/src/built-arena.ts';
 import type { Held, ObjectLink, RouteStep } from '../../common/src/handle.ts';
@@ -24,7 +25,7 @@ const STORAGES = ['object', 'arena'] as const;
 const NO_ROUTE = 'no route';
 
 type Node = { readonly $type: number; readonly $with?: object } & Readonly<Record<string, unknown>>;
-type Query = { readonly $descendants: Iterable<unknown> & { ofType(kind: number): Iterable<unknown> } };
+type Query = { readonly $children: Iterable<unknown>; readonly $descendants: Iterable<unknown> & { ofType(kind: number): Iterable<unknown> } };
 type Root = Node & { readonly $tree?: { readonly arena?: Arena }; $query(): Query };
 
 function stepsOf(node: Node, arena: Arena | undefined): readonly RouteStep[] | undefined {
@@ -73,6 +74,13 @@ class Routes {
 
 const nodesIn = (values: Iterable<unknown>): Node[] => [...values].filter((value): value is Node => isNode(value));
 const addressOf = (node: Node): string => JSON.stringify(nodeAddressOf(node as never));
+const placeOf = (node: Node): string => `${node.$type} at ${JSON.stringify(spanOf(node as never))}`;
+
+/** The children of `node`, a node by its kind and its place in the source and a word by its text. */
+function childrenOf(node: Root): string {
+	const children = node.$query === undefined ? [] : [...node.$query().$children];
+	return `${placeOf(node)}: ${children.map((child) => (isNode(child) ? placeOf(child as Node) : JSON.stringify(child))).join(', ')}`;
+}
 
 describe.each(['rust', 'typescript', 'python', 'go', 'java', 'csharp', 'regex', 'scm'])('the routes a query gives the nodes of the %s corpus', (grammar) => {
 	it(
@@ -81,14 +89,16 @@ describe.each(['rust', 'typescript', 'python', 'go', 'java', 'csharp', 'regex', 
 			const language = await languageByName(grammar);
 			const engines = await Promise.all(STORAGES.map((nodeStorage) => createEngine(language, { nodeStorage })));
 			const differ = new Map<string, unknown>();
-			const compared = { nodes: 0, byAccessors: 0, below: 0 };
+			const compared = { nodes: 0, byAccessors: 0, below: 0, children: 0 };
 			const names = await loadStorageKindNameFromId(grammar);
 			const unstoredIn = new Set<string | undefined>();
 			for (const { name, source } of loadCorpusEntries(grammar)) {
+				const children: string[][] = [];
 				const lists = engines.map((engine, at) => {
 					const root = engine.parse(source as never) as unknown as Root;
 					const routes = new Routes(root);
 					const hits = nodesIn(root.$query().$descendants);
+					children[at] = [root, ...(hits as Root[])].map(childrenOf);
 					const found = hits.map((hit) => routes.of(hit));
 					const accessed = routes.byAccessors(root);
 					let stored: Node | undefined;
@@ -113,6 +123,9 @@ describe.each(['rust', 'typescript', 'python', 'go', 'java', 'csharp', 'regex', 
 					return kept;
 				});
 				compared.nodes += lists[0]!.length;
+				compared.children += children[0]!.length;
+				const listed = children[0]!.findIndex((list, index) => list !== children[1]![index]);
+				if (listed >= 0) differ.set(`${name} by its children`, [children[0]![listed], children[1]![listed]]);
 				const other = lists[0]!.findIndex((route, index) => route !== lists[1]![index]);
 				if (lists[0]!.length !== lists[1]!.length || other >= 0) differ.set(`${name} in the two storages`, [lists[0]![other], lists[1]![other]]);
 			}

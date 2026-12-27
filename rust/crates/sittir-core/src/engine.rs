@@ -923,16 +923,6 @@ pub trait Backing<G: EngineGrammar>: Sized {
         G::Trivia::from_layout(TriviaText::of(kind, (table.text_of)(kind)))
     }
 
-    /// The whitespace member a run reads as: among the grammar's layout kinds
-    /// whose text holds a line break when the run holds one, and none when it
-    /// does not, the one of its seam rank (`classify_whitespace`).
-    fn layout_kind(&self, run: &[u8]) -> Option<KindId> {
-        let (table, kinds) = self.grammar().whitespace();
-        let breaks = run.contains(&b'\n');
-        let class: Vec<KindId> = kinds.iter().copied().filter(|&kind| (table.text_of)(kind).contains('\n') == breaks).collect();
-        crate::classify::classify_whitespace(run, &class, table)
-    }
-
     /// This tree's sides and source table for one call (`Seating`).
     #[must_use]
     fn seating(&self) -> Seating<'_, G, Self> {

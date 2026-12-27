@@ -976,18 +976,28 @@ fn holder_census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar:
     (sources.len(), broken)
 }
 
+/// Sources with a node that could be held at more than one place: errors in
+/// errors, a comment between two units, one between two nodes.
+const SHARED_PLACES: [&str; 4] = ["($)", "fn f() { ; /* a */ ; // b\n ; }\n", "fn f() {} /* a */ fn g(/* b */) {}\n", "macro_rules! m { ($) => { /* c */ }; }\n"];
+/// Directives, each of which keeps its own text, with a comment in it.
+const DIRECTIVES: [&str; 3] = ["#line 1 // c\n", "#region a // b\nclass C { ; /* c */ }\n#endregion // d\n", "#if A // b\nclass C { }\n#endif\n"];
+
 #[test]
 fn every_entry_a_parsed_tree_leaves_has_one_holder_counted_and_its_root_reaches_them() {
     use sittir_parity_tests::{edge_and_malformed_sources as edge, fixture_sources as fixtures};
+    let with = |mut sources: Vec<String>, more: &[&str]| {
+        sources.extend(more.iter().map(|source| (*source).to_owned()));
+        sources
+    };
     let checked = [
         ("python", holder_census::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, &edge("python"))),
         ("regex", holder_census::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, &edge("regex"))),
-        ("rust", holder_census::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &edge("rust"))),
+        ("rust", holder_census::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, &with(edge("rust"), &SHARED_PLACES))),
         ("scm", holder_census::<_, sittir_scm::render::AnyNode>(sittir_scm::ScmGrammar, sittir_scm::render::options::defaults, &edge("scm"))),
         ("typescript", holder_census::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, &edge("typescript"))),
         ("go", holder_census::<_, sittir_go::render::AnyNode>(sittir_go::GoGrammar, sittir_go::render::options::defaults, &fixtures("go"))),
         ("java", holder_census::<_, sittir_java::render::AnyNode>(sittir_java::JavaGrammar, sittir_java::render::options::defaults, &fixtures("java"))),
-        ("csharp", holder_census::<_, sittir_csharp::render::AnyNode>(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, &fixtures("csharp"))),
+        ("csharp", holder_census::<_, sittir_csharp::render::AnyNode>(sittir_csharp::CsharpGrammar, sittir_csharp::render::options::defaults, &with(fixtures("csharp"), &DIRECTIVES))),
     ];
     for (name, (sources, broken)) in checked {
         assert!(sources > 0, "{name} has edge and malformed sources");

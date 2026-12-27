@@ -64,6 +64,39 @@
 		},
 		{ "span": { "entry": 12, "start": 0, "endByte": 70000 }, "delimiter": null, "source": null, "words": [1, 65534, 12, 0, 70000] }
 	],
+	"changedSides": [
+		{ "name": "the longest slice of three words", "base": { "entry": 12, "start": 9, "end": 65542, "table": 501 }, "words": [9, 65533, 12, 9, 501] },
+		{ "name": "the shortest slice of four words", "base": { "entry": 12, "start": 9, "end": 65543, "table": 501 }, "words": [9, 65534, 12, 9, 65534, 501] },
+		{
+			"name": "a separator after the last item beside a slice of three words",
+			"base": { "entry": 12, "start": 9, "end": 65542, "table": 501 },
+			"trailingChoice": true,
+			"words": [603979785, 65533, 12, 9, 501]
+		},
+		{
+			"name": "no separator after the last item and a delimiters setting beside a slice of four words",
+			"base": { "entry": 12, "start": 9, "end": 65543, "table": 501 },
+			"trailingChoice": false,
+			"delimiter": 2,
+			"words": [67109001, 65534, 12, 9, 65534, 501, 2]
+		},
+		{
+			"name": "every setting of a list and two slots beside a slice of four words",
+			"base": { "entry": 12, "start": 0, "end": 65534, "table": 501 },
+			"trailingChoice": true,
+			"delimiter": 1,
+			"separator": 12,
+			"flanks": 8,
+			"slots": [[2, 1, 0, 9, 0, 4], [7, 0, 0, 0, 0, 0]],
+			"words": [603980745, 65534, 12, 0, 65534, 501, 1, 12, 8, 2, 2, 1, 0, 9, 0, 4, 7, 0, 0, 0, 0, 0]
+		},
+		{
+			"name": "one slot beside a short slice",
+			"base": { "entry": 12, "start": 3, "end": 8, "table": 501 },
+			"slots": [[9, 0, 0, 0, 1, 0]],
+			"words": [73, 5, 12, 3, 501, 1, 9, 0, 0, 0, 1, 0]
+		}
+	],
 	"addresses": [
 		{ "chunk": 0, "word": 2, "address": 2 },
 		{ "chunk": 3, "word": 9, "address": 49161 },

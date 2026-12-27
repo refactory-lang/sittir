@@ -43,6 +43,12 @@ const fixture = JSON.parse(
 		readonly atSite?: { readonly word: number; readonly item: number };
 		readonly words: readonly number[];
 	}[];
+	readonly changedSides: readonly (Partial<Pick<BuiltSide, 'trailingChoice' | 'delimiter' | 'separator' | 'flanks'>> & {
+		readonly name: string;
+		readonly base: { readonly entry: number; readonly start: number; readonly end: number; readonly table: number };
+		readonly slots?: readonly (readonly number[])[];
+		readonly words: readonly number[];
+	})[];
 	readonly addresses: readonly { readonly chunk: number; readonly word: number; readonly address: number }[];
 };
 
@@ -130,6 +136,13 @@ describe('the record cell decoder reads what the native codec writes', () => {
 			expect(decodeSideAtSite(side.words, 0, format!)).toEqual(side.atSite === undefined ? undefined : [side.atSite.word, side.atSite.item]);
 			expect(decodeBuiltSide(side.words, 0, format!).delimiter).toBe(side.delimiter ?? undefined);
 		}
+	});
+
+	it.each(fixture.changedSides.map((form) => [form.name, form] as const))("writes and reads a changed record's side record as the codec does: %s", (_, { base, slots, trailingChoice, delimiter, separator, flanks, words }) => {
+		const { entry, start, end, table } = base;
+		const side: BuiltSide = { delimiter, separator, trailingChoice, flanks, slots: slots && [slots.length, ...slots.flat()], base: { entry, span: { start, end }, table } };
+		expect(decodeBuiltSide([7, ...words], 1, format!)).toEqual({ ...side, base: { ...side.base, kept: false, opaqueToken: false } });
+		expect(builtSideWords(side, format!)).toEqual(words);
 	});
 
 	it("writes what a copy keeps of a side record, its list's settings and trailing choice, its document's flanks and its slots' layouts, and reads each back", () => {
