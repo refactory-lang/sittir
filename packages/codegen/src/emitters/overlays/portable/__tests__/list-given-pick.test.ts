@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
-import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
+import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
@@ -36,7 +36,7 @@ const portable = async () => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(rules);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules, supertypes: [] });
-	const input = { grammar: 'g', bindings: await readBindings(CLAIMS.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+	const input = { grammar: 'g', bindings: await readBindings(CLAIMS.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: declaredVocabulary({ 'pattern.construct': { name: false, a: { arity: 'list' }, b: { arity: 'list' } } }) };
 	return emitPortable(input, nodeMap, kindEntries, new Map());
 };
 

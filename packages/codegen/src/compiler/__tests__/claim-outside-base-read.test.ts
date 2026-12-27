@@ -13,7 +13,7 @@ import type { GrammarName } from '@sittir/model/grammars';
 import go from '../../../../go/src/index.ts';
 import typescript from '../../../../typescript/src/index.ts';
 
-const NAMES_ON_STATEMENT = '(import_statement module_specifier: (import_statement_clause)) @declaration.import.clause';
+const FUNCTION_VALUE_AS_FIELD = '(variable_declarator_plain value: (arrow_function)) @declaration.member.field';
 
 vi.mock('../../bindings/input.ts', async (importOriginal) => {
 	const actual = await importOriginal<typeof import('../../bindings/input.ts')>();
@@ -22,7 +22,7 @@ vi.mock('../../bindings/input.ts', async (importOriginal) => {
 		grammarInput: async (...[grammar, raw, record, scmPath, vocabulary]: Parameters<typeof actual.grammarInput>) => {
 			if (grammar !== 'typescript') return actual.grammarInput(grammar, raw, record, scmPath, vocabulary);
 			const claimed = join(mkdtempSync(join(tmpdir(), 'sittir-outside-base-')), 'bindings.scm');
-			writeFileSync(claimed, `${readFileSync(scmPath ?? bindingsPath(grammar), 'utf8')}\n${NAMES_ON_STATEMENT}\n`);
+			writeFileSync(claimed, `${readFileSync(scmPath ?? bindingsPath(grammar), 'utf8')}\n${FUNCTION_VALUE_AS_FIELD}\n`);
 			return actual.grammarInput(grammar, raw, record, claimed, vocabulary);
 		}
 	};
@@ -58,11 +58,12 @@ async function readsOf(language: Language, grammar: GrammarName, kindName: strin
 }
 
 describe('a claim outside its kind\'s base path reads where its test holds', () => {
-	it('typescript: the form that imports names, claimed on import_statement as declaration.import.clause, reads so, and an import of a module alone as the base', async () => {
-		expect(await readsOf(typescript, 'typescript', 'import_statement', ["import x from 'm';", "import { y } from 'm';", "import 'm';"])).toEqual([
-			'declaration.import.clause',
-			'declaration.import.clause',
-			'statement.import'
+	it('typescript: a variable that holds an arrow function, claimed as declaration.member.field, reads so, and any other variable as the base', async () => {
+		expect(await readsOf(typescript, 'typescript', 'variable_declarator_plain', ['const f = () => 1;', 'let g: F = () => 1;', 'const n = 1;', 'let m;'])).toEqual([
+			'declaration.member.field',
+			'declaration.member.field',
+			'declaration.variable',
+			'declaration.variable'
 		]);
 	}, FULL_PIPELINE_TIMEOUT);
 

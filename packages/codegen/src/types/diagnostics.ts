@@ -70,6 +70,8 @@ export const PICK_DIAGNOSTIC_CODES = [
 	'portable-claim-unread',
 	'portable-kind-uncaptured',
 	'portable-modifier-unwritten',
+	'portable-slot-undeclared',
+	'portable-slot-unread',
 	'portable-kind-armless',
 	'portable-kind-unclaimed',
 	'portable-value-unshaped',

@@ -72,6 +72,12 @@ export interface ClaimFact {
 	readonly token?: string;
 }
 
+export interface EmptySlotFact {
+	readonly owner: string;
+	readonly name: string;
+	readonly line: number;
+}
+
 export interface UnclaimedFact {
 	readonly kind: string;
 	readonly reason: string | null;
@@ -161,6 +167,7 @@ export interface BindingFacts {
 	readonly containers: readonly ContainerFact[];
 	readonly templates: readonly TemplateFact[];
 	readonly unclaimed: readonly UnclaimedFact[];
+	readonly emptySlots?: readonly EmptySlotFact[];
 	readonly modifiersByPath?: ReadonlyMap<string, ReadonlySet<string>>;
 }
 export interface ModelNode {
@@ -527,6 +534,7 @@ export function bindFacts(
 			dropped: c.dropped.map((x) => bindSelector(x, rename, fieldNameOf, c.kind))
 		})),
 		templates: facts.templates,
-		unclaimed: facts.unclaimed.map((u) => ({ ...u, kind: rename(u.kind) }))
+		unclaimed: facts.unclaimed.map((u) => ({ ...u, kind: rename(u.kind) })),
+		...(facts.emptySlots === undefined ? {} : { emptySlots: facts.emptySlots.map((slot) => ({ ...slot, owner: rename(slot.owner) })) })
 	};
 }
