@@ -33796,15 +33796,306 @@
     "wrappedText": "import()\nimport (\"fmt\")\nimport \"goodbye\"\n"
   },
   {
+    "expectedOutput": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int\n}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{}\n",
+    "grammar": "go",
+    "input": {
+      "$errors": [],
+      "$type": 145,
+      "_package": {
+        "$type": 146,
+        "_name": {
+          "$text": "main",
+          "$type": 1
+        },
+        "_terminator": 89
+      },
+      "_statements": {
+        "$type": 260,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 152,
+            "_declarators": {
+              "$type": 278,
+              "_name": [
+                {
+                  "$text": "s1",
+                  "$type": 1
+                }
+              ],
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 231,
+                    "_body": {
+                      "$type": 232,
+                      "_elements": {
+                        "$type": 258,
+                        "_delimiter": 2,
+                        "_item": [
+                          {
+                            "$type": 234,
+                            "_key": {
+                              "$type": 233,
+                              "_content": {
+                                "$text": "name",
+                                "$type": 1
+                              }
+                            },
+                            "_value": {
+                              "$type": 233,
+                              "_content": {
+                                "$type": 240,
+                                "_elements": [
+                                  {
+                                    "$text": "Frank",
+                                    "$type": 87
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "$type": 234,
+                            "_key": {
+                              "$type": 233,
+                              "_content": {
+                                "$text": "Age",
+                                "$type": 1
+                              }
+                            },
+                            "_value": {
+                              "$type": 233,
+                              "_content": {
+                                "$type": 240,
+                                "_elements": [
+                                  {
+                                    "$text": "5 months",
+                                    "$type": 87
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "_type": {
+                      "$text": "Person",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 152,
+            "_declarators": {
+              "$type": 278,
+              "_name": [
+                {
+                  "$text": "s2",
+                  "$type": 1
+                }
+              ],
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 231,
+                    "_body": {
+                      "$type": 232,
+                      "_elements": {
+                        "$type": 258,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$type": 234,
+                            "_key": {
+                              "$type": 233,
+                              "_content": {
+                                "$text": "i",
+                                "$type": 1
+                              }
+                            },
+                            "_value": {
+                              "$type": 233,
+                              "_content": {
+                                "$text": "5",
+                                "$type": 123
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "_type": {
+                      "$type": 176,
+                      "_members": {
+                        "$type": 178,
+                        "_field_declarations": {
+                          "$type": 254,
+                          "_delimiter": 2,
+                          "_item": [
+                            {
+                              "$type": 280,
+                              "_name": [
+                                {
+                                  "$text": "i",
+                                  "$type": 1
+                                }
+                              ],
+                              "_type": 17
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 152,
+            "_declarators": {
+              "$type": 278,
+              "_name": [
+                {
+                  "$text": "s3",
+                  "$type": 1
+                }
+              ],
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 231,
+                    "_body": {
+                      "$type": 232
+                    },
+                    "_type": {
+                      "$type": 238,
+                      "_name": {
+                        "$text": "Time",
+                        "$type": 1
+                      },
+                      "_qualifier": {
+                        "$text": "time",
+                        "$type": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "$type": 152,
+            "_declarators": {
+              "$type": 278,
+              "_name": [
+                {
+                  "$text": "g1",
+                  "$type": 1
+                }
+              ],
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$type": 231,
+                    "_body": {
+                      "$type": 232
+                    },
+                    "_type": {
+                      "$type": 170,
+                      "_type": {
+                        "$text": "Foo",
+                        "$type": 1
+                      },
+                      "_type_arguments": {
+                        "$type": 171,
+                        "_type_elems": {
+                          "$type": 253,
+                          "_delimiter": 0,
+                          "_item": [
+                            {
+                              "$type": 182,
+                              "_content": 29
+                            },
+                            {
+                              "$type": 182,
+                              "_content": {
+                                "$type": 170,
+                                "_type": {
+                                  "$text": "Bar",
+                                  "$type": 1
+                                },
+                                "_type_arguments": {
+                                  "$type": 171,
+                                  "_type_elems": {
+                                    "$type": 253,
+                                    "_delimiter": 0,
+                                    "_item": [
+                                      {
+                                        "$type": 182,
+                                        "_content": 17
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (identifier) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content)))) item: (keyed_element key: (literal_element (identifier)) value: (literal_element (interpreted_string_literal elements: (interpreted_string_literal_content)))))))))) (source_file_text) item: (const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text)))) body: (literal_value elements: (literal_value_elements item: (keyed_element key: (literal_element (identifier)) value: (literal_element (int_literal_decimal))))))))) (source_file_text) item: (const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (qualified_type qualifier: (identifier) name: (identifier)) body: (literal_value))))) (source_file_text) item: (const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type))))))))) body: (literal_value))))) (source_file_text)))",
-    "expectedSourceOut": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int\n}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{ }\n",
+    "expectedSourceOut": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int\n}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int\n}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{ }\n"
+    "wrappedText": "\npackage main\n\nconst s1 = Person{name: \"Frank\", Age: \"5 months\",}\n\nconst s2 = struct {\n  i int\n}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]]{}\n"
   },
   {
     "expectedOutput": "package main\n\n",
@@ -33980,15 +34271,88 @@
     "wrappedText": "const s3 = time.Time{}\n"
   },
   {
+    "expectedOutput": "const g1 = Foo[float64, Bar[int]]{}",
+    "grammar": "go",
+    "input": {
+      "$type": 152,
+      "_declarators": {
+        "$type": 278,
+        "_name": [
+          {
+            "$text": "g1",
+            "$type": 1
+          }
+        ],
+        "_values": {
+          "$type": 167,
+          "_expression": [
+            {
+              "$type": 231,
+              "_body": {
+                "$type": 232
+              },
+              "_type": {
+                "$type": 170,
+                "_type": {
+                  "$text": "Foo",
+                  "$type": 1
+                },
+                "_type_arguments": {
+                  "$type": 171,
+                  "_type_elems": {
+                    "$type": 253,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 182,
+                        "_content": 29
+                      },
+                      {
+                        "$type": 182,
+                        "_content": {
+                          "$type": 170,
+                          "_type": {
+                            "$text": "Bar",
+                            "$type": 1
+                          },
+                          "_type_arguments": {
+                            "$type": 171,
+                            "_type_elems": {
+                              "$type": 253,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 182,
+                                  "_content": 17
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "const_declaration",
+    "source": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(const_declaration declarators: (const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type))))))))) body: (literal_value)))))",
-    "expectedSourceOut": "const g1 = Foo[float64, Bar[int]]{ }",
+    "expectedSourceOut": "const g1 = Foo[float64, Bar[int]]{}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "const_declaration",
     "sourceIn": "const g1 = Foo[float64, Bar[int]] { }",
     "wrappedOffset": 0,
-    "wrappedText": "const g1 = Foo[float64, Bar[int]]{ }\n"
+    "wrappedText": "const g1 = Foo[float64, Bar[int]]{}\n"
   },
   {
     "expectedOutput": "s1 = Person{name: \"Frank\", Age: \"5 months\",}",
@@ -34132,15 +34496,85 @@
     "wrappedText": "const s3 = time.Time{}\n"
   },
   {
+    "expectedOutput": "g1 = Foo[float64, Bar[int]]{}",
+    "grammar": "go",
+    "input": {
+      "$type": 278,
+      "_name": [
+        {
+          "$text": "g1",
+          "$type": 1
+        }
+      ],
+      "_values": {
+        "$type": 167,
+        "_expression": [
+          {
+            "$type": 231,
+            "_body": {
+              "$type": 232
+            },
+            "_type": {
+              "$type": 170,
+              "_type": {
+                "$text": "Foo",
+                "$type": 1
+              },
+              "_type_arguments": {
+                "$type": 171,
+                "_type_elems": {
+                  "$type": 253,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 182,
+                      "_content": 29
+                    },
+                    {
+                      "$type": 182,
+                      "_content": {
+                        "$type": 170,
+                        "_type": {
+                          "$text": "Bar",
+                          "$type": 1
+                        },
+                        "_type_arguments": {
+                          "$type": 171,
+                          "_type_elems": {
+                            "$type": 253,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$type": 182,
+                                "_content": 17
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "const_spec_explicit",
+    "source": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(const_spec_explicit name: (identifier) values: (expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type))))))))) body: (literal_value))))",
-    "expectedSourceOut": "g1 = Foo[float64, Bar[int]]{ }",
+    "expectedSourceOut": "g1 = Foo[float64, Bar[int]]{}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "const_spec_explicit",
     "sourceIn": "g1 = Foo[float64, Bar[int]] { }",
     "wrappedOffset": 6,
-    "wrappedText": "const g1 = Foo[float64, Bar[int]]{ }\n"
+    "wrappedText": "const g1 = Foo[float64, Bar[int]]{}\n"
   },
   {
     "expectedOutput": "Person{name: \"Frank\", Age: \"5 months\",}",
@@ -34266,15 +34700,76 @@
     "wrappedText": "foo(5)\na := time.Time{}\n"
   },
   {
+    "expectedOutput": "Foo[float64, Bar[int]]{}",
+    "grammar": "go",
+    "input": {
+      "$type": 167,
+      "_expression": [
+        {
+          "$type": 231,
+          "_body": {
+            "$type": 232
+          },
+          "_type": {
+            "$type": 170,
+            "_type": {
+              "$text": "Foo",
+              "$type": 1
+            },
+            "_type_arguments": {
+              "$type": 171,
+              "_type_elems": {
+                "$type": 253,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 182,
+                    "_content": 29
+                  },
+                  {
+                    "$type": 182,
+                    "_content": {
+                      "$type": 170,
+                      "_type": {
+                        "$text": "Bar",
+                        "$type": 1
+                      },
+                      "_type_arguments": {
+                        "$type": 171,
+                        "_type_elems": {
+                          "$type": 253,
+                          "_delimiter": 0,
+                          "_item": [
+                            {
+                              "$type": 182,
+                              "_content": 17
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "expression_list",
+    "source": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(expression_list expression: (composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type))))))))) body: (literal_value)))",
-    "expectedSourceOut": "Foo[float64, Bar[int]]{ }",
+    "expectedSourceOut": "Foo[float64, Bar[int]]{}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "expression_list",
     "sourceIn": "Foo[float64, Bar[int]] { }",
     "wrappedOffset": 12,
-    "wrappedText": "foo(5)\na := Foo[float64, Bar[int]]{ }\n"
+    "wrappedText": "foo(5)\na := Foo[float64, Bar[int]]{}\n"
   },
   {
     "expectedOutput": "Person{name: \"Frank\", Age: \"5 months\",}",
@@ -34390,15 +34885,71 @@
     "wrappedText": "foo(5)\na := time.Time{}\n"
   },
   {
+    "expectedOutput": "Foo[float64, Bar[int]]{}",
+    "grammar": "go",
+    "input": {
+      "$type": 231,
+      "_body": {
+        "$type": 232
+      },
+      "_type": {
+        "$type": 170,
+        "_type": {
+          "$text": "Foo",
+          "$type": 1
+        },
+        "_type_arguments": {
+          "$type": 171,
+          "_type_elems": {
+            "$type": 253,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 182,
+                "_content": 29
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 170,
+                  "_type": {
+                    "$text": "Bar",
+                    "$type": 1
+                  },
+                  "_type_arguments": {
+                    "$type": 171,
+                    "_type_elems": {
+                      "$type": 253,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$type": 182,
+                          "_content": 17
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "composite_literal",
+    "source": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(composite_literal type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type)) item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (primitive_type))))))))) body: (literal_value))",
-    "expectedSourceOut": "Foo[float64, Bar[int]]{ }",
+    "expectedSourceOut": "Foo[float64, Bar[int]]{}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "composite_literal",
     "sourceIn": "Foo[float64, Bar[int]] { }",
     "wrappedOffset": 12,
-    "wrappedText": "foo(5)\na := Foo[float64, Bar[int]]{ }\n"
+    "wrappedText": "foo(5)\na := Foo[float64, Bar[int]]{}\n"
   },
   {
     "expectedOutput": "{name: \"Frank\", Age: \"5 months\",}",
@@ -34537,15 +35088,25 @@
     "wrappedText": "foo(5)\na := T {}\n"
   },
   {
+    "expectedOutput": "{}",
+    "grammar": "go",
+    "input": {
+      "$type": 232
+    },
+    "kind": "render",
+    "pattern": "literal_value",
+    "source": "\npackage main\n\nconst s1 = Person{\n  name: \"Frank\",\n  Age: \"5 months\",\n}\n\nconst s2 = struct{i int;}{i: 5}\n\nconst s3 = time.Time{}\n\nconst g1 = Foo[float64, Bar[int]] { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(literal_value)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "literal_value",
     "sourceIn": "{ }",
     "wrappedOffset": 14,
-    "wrappedText": "foo(5)\na := T { }\n"
+    "wrappedText": "foo(5)\na := T {}\n"
   },
   {
     "expectedOutput": "name: \"Frank\", Age: \"5 months\",",
@@ -63114,15 +63675,451 @@
     "wrappedText": "func g() []d {\n\treturn new(T)\n}\n"
   },
   {
+    "expectedOutput": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct {\n  Person\n}\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}\n",
+    "grammar": "go",
+    "input": {
+      "$errors": [],
+      "$type": 145,
+      "_package": {
+        "$type": 146,
+        "_name": {
+          "$text": "main",
+          "$type": 1
+        },
+        "_terminator": 89
+      },
+      "_statements": {
+        "$type": 260,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 165,
+            "_declarators": {
+              "$type": 166,
+              "_name": {
+                "$text": "s1",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 176,
+                "_members": {
+                  "$type": 178
+                }
+              }
+            }
+          },
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 165,
+            "_declarators": {
+              "$type": 166,
+              "_name": {
+                "$text": "s2",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 176,
+                "_members": {
+                  "$type": 178,
+                  "_field_declarations": {
+                    "$type": 254,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 281,
+                        "_type": {
+                          "$text": "Person",
+                          "$type": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 165,
+            "_declarators": {
+              "$type": 166,
+              "_name": {
+                "$text": "s2",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 176,
+                "_members": {
+                  "$type": 178,
+                  "_field_declarations": {
+                    "$type": 254,
+                    "_delimiter": 2,
+                    "_item": [
+                      {
+                        "$type": 280,
+                        "_name": [
+                          {
+                            "$text": "f",
+                            "$type": 1
+                          },
+                          {
+                            "$text": "g",
+                            "$type": 1
+                          }
+                        ],
+                        "_type": 17
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 165,
+            "_declarators": {
+              "$type": 166,
+              "_name": {
+                "$text": "s3",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 176,
+                "_members": {
+                  "$type": 178,
+                  "_field_declarations": {
+                    "$type": 254,
+                    "_delimiter": 2,
+                    "_item": [
+                      {
+                        "$_layout": {
+                          "trivia": {
+                            "leading": [
+                              {
+                                "$type": 102,
+                                "_content": " an embedded struct"
+                              }
+                            ],
+                            "trailing": [
+                              140
+                            ]
+                          }
+                        },
+                        "$type": 281,
+                        "_type": {
+                          "$type": 238,
+                          "_name": {
+                            "$text": "s1",
+                            "$type": 1
+                          },
+                          "_qualifier": {
+                            "$text": "p",
+                            "$type": 1
+                          }
+                        }
+                      },
+                      {
+                        "$_layout": {
+                          "trivia": {
+                            "leading": [
+                              {
+                                "$type": 102,
+                                "_content": " a tag"
+                              }
+                            ]
+                          }
+                        },
+                        "$type": 280,
+                        "_name": [
+                          {
+                            "$text": "h",
+                            "$type": 1
+                          }
+                        ],
+                        "_tag": {
+                          "$type": 239,
+                          "_raw_string_literal_content": {
+                            "$text": "json:\"h\"",
+                            "$type": 86
+                          }
+                        },
+                        "_type": 17
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$_layout": {
+              "trivia": {
+                "trailing": [
+                  140
+                ]
+              }
+            },
+            "$type": 165,
+            "_declarators": {
+              "$type": 166,
+              "_name": {
+                "$text": "g1",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 176,
+                "_members": {
+                  "$type": 178,
+                  "_field_declarations": {
+                    "$type": 254,
+                    "_delimiter": 2,
+                    "_item": [
+                      {
+                        "$type": 280,
+                        "_name": [
+                          {
+                            "$text": "normal",
+                            "$type": 1
+                          }
+                        ],
+                        "_type": {
+                          "$type": 170,
+                          "_type": {
+                            "$text": "Array",
+                            "$type": 1
+                          },
+                          "_type_arguments": {
+                            "$type": 171,
+                            "_type_elems": {
+                              "$type": 253,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 182,
+                                  "_content": {
+                                    "$text": "T",
+                                    "$type": 1
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "$type": 280,
+                        "_name": [
+                          {
+                            "$text": "nested",
+                            "$type": 1
+                          }
+                        ],
+                        "_type": {
+                          "$type": 170,
+                          "_type": {
+                            "$text": "Array",
+                            "$type": 1
+                          },
+                          "_type_arguments": {
+                            "$type": 171,
+                            "_type_elems": {
+                              "$type": 253,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 182,
+                                  "_content": {
+                                    "$type": 170,
+                                    "_type": {
+                                      "$text": "Array",
+                                      "$type": 1
+                                    },
+                                    "_type_arguments": {
+                                      "$type": 171,
+                                      "_type_elems": {
+                                        "$type": 253,
+                                        "_delimiter": 0,
+                                        "_item": [
+                                          {
+                                            "$type": 182,
+                                            "_content": {
+                                              "$text": "T",
+                                              "$type": 1
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "$type": 165,
+            "_declarators": {
+              "$type": 166,
+              "_name": {
+                "$text": "g2",
+                "$type": 1
+              },
+              "_type_parameters": {
+                "$type": 159,
+                "_type_parameter_declarations": {
+                  "$type": 251,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 160,
+                      "_bounds": {
+                        "$type": 331,
+                        "_content": {
+                          "$text": "any",
+                          "$type": 1
+                        }
+                      },
+                      "_name": [
+                        {
+                          "$text": "T",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "U",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    {
+                      "$type": 160,
+                      "_bounds": {
+                        "$type": 331,
+                        "_content": {
+                          "$type": 180
+                        }
+                      },
+                      "_name": [
+                        {
+                          "$text": "V",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    {
+                      "$type": 160,
+                      "_bounds": {
+                        "$type": 331,
+                        "_content": {
+                          "$type": 170,
+                          "_type": {
+                            "$text": "Foo",
+                            "$type": 1
+                          },
+                          "_type_arguments": {
+                            "$type": 171,
+                            "_type_elems": {
+                              "$type": 253,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 182,
+                                  "_content": {
+                                    "$type": 170,
+                                    "_type": {
+                                      "$text": "Bar",
+                                      "$type": 1
+                                    },
+                                    "_type_arguments": {
+                                      "$type": 171,
+                                      "_type_elems": {
+                                        "$type": 253,
+                                        "_delimiter": 0,
+                                        "_item": [
+                                          {
+                                            "$type": 182,
+                                            "_content": {
+                                              "$text": "T",
+                                              "$type": 1
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "_name": [
+                        {
+                          "$text": "W",
+                          "$type": 1
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              "_value": {
+                "$type": 176,
+                "_members": {
+                  "$type": 178
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (type_declaration declarators: (type_spec name: (identifier) value: (struct_type members: (field_declaration_list)))) (source_file_text) item: (type_declaration declarators: (type_spec name: (identifier) value: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_embedded type: (identifier)) (source_file_text)))))) (source_file_text) item: (type_declaration declarators: (type_spec name: (identifier) value: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) name: (identifier) type: (primitive_type)) (source_file_text)))))) (source_file_text) item: (type_declaration declarators: (type_spec name: (identifier) value: (struct_type members: (field_declaration_list (comment_line) (field_declarations item: (field_declaration_embedded type: (qualified_type qualifier: (identifier) name: (identifier))) (source_file_text) (comment_line) item: (field_declaration_named name: (identifier) type: (primitive_type) tag: (raw_string_literal (raw_string_literal_content))) (source_file_text)))))) (source_file_text) item: (type_declaration declarators: (type_spec name: (identifier) value: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))) (source_file_text) item: (field_declaration_named name: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))) (source_file_text)))))) (source_file_text) item: (type_declaration declarators: (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) value: (struct_type members: (field_declaration_list)))) (source_file_text)))",
-    "expectedSourceOut": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct {\n  Person\n}\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n",
+    "expectedSourceOut": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct {\n  Person\n}\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct {\n  Person\n}\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+    "wrappedText": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct {\n  Person\n}\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}\n"
   },
   {
     "expectedOutput": "package main\n\n",
@@ -63456,15 +64453,136 @@
     "wrappedText": "type g1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n"
   },
   {
+    "expectedOutput": "type g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}",
+    "grammar": "go",
+    "input": {
+      "$type": 165,
+      "_declarators": {
+        "$type": 166,
+        "_name": {
+          "$text": "g2",
+          "$type": 1
+        },
+        "_type_parameters": {
+          "$type": 159,
+          "_type_parameter_declarations": {
+            "$type": 251,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 160,
+                "_bounds": {
+                  "$type": 331,
+                  "_content": {
+                    "$text": "any",
+                    "$type": 1
+                  }
+                },
+                "_name": [
+                  {
+                    "$text": "T",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "U",
+                    "$type": 1
+                  }
+                ]
+              },
+              {
+                "$type": 160,
+                "_bounds": {
+                  "$type": 331,
+                  "_content": {
+                    "$type": 180
+                  }
+                },
+                "_name": [
+                  {
+                    "$text": "V",
+                    "$type": 1
+                  }
+                ]
+              },
+              {
+                "$type": 160,
+                "_bounds": {
+                  "$type": 331,
+                  "_content": {
+                    "$type": 170,
+                    "_type": {
+                      "$text": "Foo",
+                      "$type": 1
+                    },
+                    "_type_arguments": {
+                      "$type": 171,
+                      "_type_elems": {
+                        "$type": 253,
+                        "_delimiter": 0,
+                        "_item": [
+                          {
+                            "$type": 182,
+                            "_content": {
+                              "$type": 170,
+                              "_type": {
+                                "$text": "Bar",
+                                "$type": 1
+                              },
+                              "_type_arguments": {
+                                "$type": 171,
+                                "_type_elems": {
+                                  "$type": 253,
+                                  "_delimiter": 0,
+                                  "_item": [
+                                    {
+                                      "$type": 182,
+                                      "_content": {
+                                        "$text": "T",
+                                        "$type": 1
+                                      }
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "_name": [
+                  {
+                    "$text": "W",
+                    "$type": 1
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "_value": {
+          "$type": 176,
+          "_members": {
+            "$type": 178
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "type_declaration",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(type_declaration declarators: (type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) value: (struct_type members: (field_declaration_list))))",
-    "expectedSourceOut": "type g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}",
+    "expectedSourceOut": "type g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "type_declaration",
     "sourceIn": "type g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}",
     "wrappedOffset": 0,
-    "wrappedText": "type g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+    "wrappedText": "type g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}\n"
   },
   {
     "expectedOutput": "s1 struct {}",
@@ -63760,15 +64878,133 @@
     "wrappedText": "type g1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n"
   },
   {
+    "expectedOutput": "g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}",
+    "grammar": "go",
+    "input": {
+      "$type": 166,
+      "_name": {
+        "$text": "g2",
+        "$type": 1
+      },
+      "_type_parameters": {
+        "$type": 159,
+        "_type_parameter_declarations": {
+          "$type": 251,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 160,
+              "_bounds": {
+                "$type": 331,
+                "_content": {
+                  "$text": "any",
+                  "$type": 1
+                }
+              },
+              "_name": [
+                {
+                  "$text": "T",
+                  "$type": 1
+                },
+                {
+                  "$text": "U",
+                  "$type": 1
+                }
+              ]
+            },
+            {
+              "$type": 160,
+              "_bounds": {
+                "$type": 331,
+                "_content": {
+                  "$type": 180
+                }
+              },
+              "_name": [
+                {
+                  "$text": "V",
+                  "$type": 1
+                }
+              ]
+            },
+            {
+              "$type": 160,
+              "_bounds": {
+                "$type": 331,
+                "_content": {
+                  "$type": 170,
+                  "_type": {
+                    "$text": "Foo",
+                    "$type": 1
+                  },
+                  "_type_arguments": {
+                    "$type": 171,
+                    "_type_elems": {
+                      "$type": 253,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$type": 182,
+                          "_content": {
+                            "$type": 170,
+                            "_type": {
+                              "$text": "Bar",
+                              "$type": 1
+                            },
+                            "_type_arguments": {
+                              "$type": 171,
+                              "_type_elems": {
+                                "$type": 253,
+                                "_delimiter": 0,
+                                "_item": [
+                                  {
+                                    "$type": 182,
+                                    "_content": {
+                                      "$text": "T",
+                                      "$type": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "_name": [
+                {
+                  "$text": "W",
+                  "$type": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_value": {
+        "$type": 176,
+        "_members": {
+          "$type": 178
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "type_spec",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(type_spec name: (identifier) type_parameters: (type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))) value: (struct_type members: (field_declaration_list)))",
-    "expectedSourceOut": "g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}",
+    "expectedSourceOut": "g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "type_spec",
     "sourceIn": "g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}",
     "wrappedOffset": 5,
-    "wrappedText": "type g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+    "wrappedText": "type g2[T, U any, V interface {}, W Foo[Bar[T]]] struct {}\n"
   },
   {
     "expectedOutput": "struct {}",
@@ -65692,26 +66928,233 @@
     "wrappedText": "type i1 interface { T }\n"
   },
   {
+    "expectedOutput": "[T, U any, V interface {}, W Foo[Bar[T]]]",
+    "grammar": "go",
+    "input": {
+      "$type": 159,
+      "_type_parameter_declarations": {
+        "$type": 251,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 160,
+            "_bounds": {
+              "$type": 331,
+              "_content": {
+                "$text": "any",
+                "$type": 1
+              }
+            },
+            "_name": [
+              {
+                "$text": "T",
+                "$type": 1
+              },
+              {
+                "$text": "U",
+                "$type": 1
+              }
+            ]
+          },
+          {
+            "$type": 160,
+            "_bounds": {
+              "$type": 331,
+              "_content": {
+                "$type": 180
+              }
+            },
+            "_name": [
+              {
+                "$text": "V",
+                "$type": 1
+              }
+            ]
+          },
+          {
+            "$type": 160,
+            "_bounds": {
+              "$type": 331,
+              "_content": {
+                "$type": 170,
+                "_type": {
+                  "$text": "Foo",
+                  "$type": 1
+                },
+                "_type_arguments": {
+                  "$type": 171,
+                  "_type_elems": {
+                    "$type": 253,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 182,
+                        "_content": {
+                          "$type": 170,
+                          "_type": {
+                            "$text": "Bar",
+                            "$type": 1
+                          },
+                          "_type_arguments": {
+                            "$type": 171,
+                            "_type_elems": {
+                              "$type": 253,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 182,
+                                  "_content": {
+                                    "$text": "T",
+                                    "$type": 1
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "_name": [
+              {
+                "$text": "W",
+                "$type": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "type_parameter_list",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(type_parameter_list (type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier)))))))))))))",
-    "expectedSourceOut": "[T, U any, V interface{}, W Foo[Bar[T]]]",
+    "expectedSourceOut": "[T, U any, V interface {}, W Foo[Bar[T]]]",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "type_parameter_list",
     "sourceIn": "[T, U any, V interface{}, W Foo[Bar[T]]]",
     "wrappedOffset": 12,
-    "wrappedText": "func (r T) m[T, U any, V interface{}, W Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+    "wrappedText": "func (r T) m[T, U any, V interface {}, W Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+  },
+  {
+    "expectedOutput": "T, U any, V interface {}, W Foo[Bar[T]]",
+    "grammar": "go",
+    "input": {
+      "$type": 251,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 160,
+          "_bounds": {
+            "$type": 331,
+            "_content": {
+              "$text": "any",
+              "$type": 1
+            }
+          },
+          "_name": [
+            {
+              "$text": "T",
+              "$type": 1
+            },
+            {
+              "$text": "U",
+              "$type": 1
+            }
+          ]
+        },
+        {
+          "$type": 160,
+          "_bounds": {
+            "$type": 331,
+            "_content": {
+              "$type": 180
+            }
+          },
+          "_name": [
+            {
+              "$text": "V",
+              "$type": 1
+            }
+          ]
+        },
+        {
+          "$type": 160,
+          "_bounds": {
+            "$type": 331,
+            "_content": {
+              "$type": 170,
+              "_type": {
+                "$text": "Foo",
+                "$type": 1
+              },
+              "_type_arguments": {
+                "$type": 171,
+                "_type_elems": {
+                  "$type": 253,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 182,
+                      "_content": {
+                        "$type": 170,
+                        "_type": {
+                          "$text": "Bar",
+                          "$type": 1
+                        },
+                        "_type_arguments": {
+                          "$type": 171,
+                          "_type_elems": {
+                            "$type": 253,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$type": 182,
+                                "_content": {
+                                  "$text": "T",
+                                  "$type": 1
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "_name": [
+            {
+              "$text": "W",
+              "$type": 1
+            }
+          ]
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_parameter_declarations",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(type_parameter_declarations item: (type_parameter_declaration name: (identifier) name: (identifier) bounds: (type_constraint type: (identifier))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type))) item: (type_parameter_declaration name: (identifier) bounds: (type_constraint type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (generic_type type: (identifier) type_arguments: (type_arguments (type_elems item: (type_elem type: (identifier))))))))))))",
-    "expectedSourceOut": "T, U any, V interface{}, W Foo[Bar[T]]",
+    "expectedSourceOut": "T, U any, V interface {}, W Foo[Bar[T]]",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "type_parameter_declarations",
     "sourceIn": "T, U any, V interface{}, W Foo[Bar[T]]",
     "wrappedOffset": 13,
-    "wrappedText": "func (r T) m[T, U any, V interface{}, W Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+    "wrappedText": "func (r T) m[T, U any, V interface {}, W Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "T, U any",
@@ -65752,15 +67195,37 @@
     "wrappedText": "func (r T) m[T, U any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
+    "expectedOutput": "V interface {}",
+    "grammar": "go",
+    "input": {
+      "$type": 160,
+      "_bounds": {
+        "$type": 331,
+        "_content": {
+          "$type": 180
+        }
+      },
+      "_name": [
+        {
+          "$text": "V",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "type_parameter_declaration",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(type_parameter_declaration name: (identifier) bounds: (type_constraint type: (interface_type)))",
-    "expectedSourceOut": "V interface{}",
+    "expectedSourceOut": "V interface {}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "type_parameter_declaration",
     "sourceIn": "V interface{}",
     "wrappedOffset": 13,
-    "wrappedText": "func (r T) m[V interface{}](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+    "wrappedText": "func (r T) m[V interface {}](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "W Foo[Bar[T]]",
@@ -65860,15 +67325,28 @@
     "wrappedText": "func (r T) m[V any](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
+    "expectedOutput": "interface {}",
+    "grammar": "go",
+    "input": {
+      "$type": 331,
+      "_content": {
+        "$type": 180
+      }
+    },
+    "kind": "render",
+    "pattern": "type_constraint",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(type_constraint type: (interface_type))",
-    "expectedSourceOut": "interface{}",
+    "expectedSourceOut": "interface {}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "type_constraint",
     "sourceIn": "interface{}",
     "wrappedOffset": 15,
-    "wrappedText": "func (r T) m[V interface{}](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
+    "wrappedText": "func (r T) m[V interface {}](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
     "expectedOutput": "Foo[Bar[T]]",
@@ -65934,15 +67412,25 @@
     "wrappedText": "func (r T) m[V Foo[Bar[T]]](a A) {\n\tx := new(42)\n\ty := new(f(x))\n\tz := make(5)\n\tnew, err := g()\n}\n"
   },
   {
+    "expectedOutput": "interface {}",
+    "grammar": "go",
+    "input": {
+      "$type": 180
+    },
+    "kind": "render",
+    "pattern": "interface_type",
+    "source": "\npackage main\n\ntype s1 struct {}\n\ntype s2 struct { Person }\n\ntype s2 struct {\n  f, g int\n}\n\ntype s3 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n\ntype g1 struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}\n\ntype g2[T, U any, V interface{}, W Foo[Bar[T]]] struct {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(interface_type)",
-    "expectedSourceOut": "interface{}",
+    "expectedSourceOut": "interface {}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "interface_type",
     "sourceIn": "interface{}",
     "wrappedOffset": 8,
-    "wrappedText": "type i1 interface{}\n"
+    "wrappedText": "type i1 interface {}\n"
   },
   {
     "expectedOutput": "\npackage main\n\ntype i1 interface {}\n\ntype i1 interface {\n  io.Reader\n}\n\ntype i2 interface {\n  i1\n  io.Reader\n  SomeMethod(s string) error\n  OtherMethod(int, ...bool) bool\n}\n\ntype SignedInteger interface {\n  int | int8 | ~uint | ~uint8\n}\n",
@@ -73243,15 +74731,306 @@
     "wrappedText": "type i1 interface { C }\n"
   },
   {
+    "expectedOutput": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
+    "grammar": "go",
+    "input": {
+      "$errors": [],
+      "$type": 145,
+      "_package": {
+        "$type": 146,
+        "_name": {
+          "$text": "p",
+          "$type": 1
+        },
+        "_terminator": 89
+      },
+      "_statements": {
+        "$type": 260,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 157,
+            "_body": {
+              "$type": 186,
+              "_statements": {
+                "$type": 187,
+                "_delimiter": 2,
+                "_item": [
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "a",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "b",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$text": "1",
+                          "$type": 123
+                        },
+                        {
+                          "$text": "2",
+                          "$type": 123
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "nil",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "true",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$text": "a",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "b",
+                          "$type": 1
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "new",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "make",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$text": "1",
+                          "$type": 123
+                        },
+                        {
+                          "$text": "2",
+                          "$type": 123
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$type": 197,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "int",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "iota",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 167,
+                      "_expression": [
+                        {
+                          "$text": "1",
+                          "$type": 123
+                        },
+                        {
+                          "$text": "2",
+                          "$type": 123
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "$type": 285,
+                    "_body": {
+                      "$type": 186
+                    },
+                    "_clause": {
+                      "$type": 289,
+                      "_iterable": {
+                        "$text": "m",
+                        "$type": 1
+                      },
+                      "_key": {
+                        "$text": "i",
+                        "$type": 1
+                      },
+                      "_value": {
+                        "$text": "v",
+                        "$type": 1
+                      }
+                    }
+                  },
+                  {
+                    "$type": 285,
+                    "_body": {
+                      "$type": 186
+                    },
+                    "_clause": {
+                      "$type": 289,
+                      "_iterable": {
+                        "$text": "m",
+                        "$type": 1
+                      },
+                      "_key": {
+                        "$text": "string",
+                        "$type": 1
+                      }
+                    }
+                  },
+                  {
+                    "$type": 214,
+                    "_cases": [],
+                    "_name": {
+                      "$text": "v",
+                      "$type": 1
+                    },
+                    "_value": {
+                      "$text": "x",
+                      "$type": 1
+                    }
+                  },
+                  {
+                    "$type": 217,
+                    "_cases": [
+                      {
+                        "$type": 218,
+                        "_communication": {
+                          "$type": 193,
+                          "_content": {
+                            "$type": 300,
+                            "_names": {
+                              "$type": 266,
+                              "_identifier": [
+                                {
+                                  "$text": "v",
+                                  "$type": 1
+                                },
+                                {
+                                  "$text": "ok",
+                                  "$type": 1
+                                }
+                              ]
+                            },
+                            "_values": {
+                              "$type": 236,
+                              "_argument": {
+                                "$text": "c",
+                                "$type": 1
+                              },
+                              "_operator": 43
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "_name": {
+              "$text": "f",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 161,
+              "_elements": {
+                "$type": 252,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "m",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$type": 183,
+                      "_key": 16,
+                      "_value": 17
+                    }
+                  },
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "c",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$type": 274,
+                      "_element": 17
+                    }
+                  },
+                  {
+                    "$type": 162,
+                    "_name": [
+                      {
+                        "$text": "x",
+                        "$type": 1
+                      }
+                    ],
+                    "_type": {
+                      "$text": "any",
+                      "$type": 1
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (map_type key: (primitive_type) value: (primitive_type))) item: (parameter_declaration name: (identifier) type: (channel_type_bidirectional element: (primitive_type))) item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (identifier) expression: (identifier))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) value: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (type_switch_statement name: (identifier) value: (identifier)) (source_file_text) item: (select_statement cases: (communication_case communication: (receive_statement (receive_statement_define names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (unary_expression argument: (identifier)))))) (source_file_text)))) (source_file_text)))",
-    "expectedSourceOut": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
+    "expectedSourceOut": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+    "wrappedText": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
   },
   {
     "expectedOutput": "package p\n\n",
@@ -73280,26 +75059,578 @@
     "wrappedText": "package p\n\n"
   },
   {
+    "expectedOutput": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
+    "grammar": "go",
+    "input": {
+      "$type": 260,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 157,
+          "_body": {
+            "$type": 186,
+            "_statements": {
+              "$type": 187,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "b",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$text": "1",
+                        "$type": 123
+                      },
+                      {
+                        "$text": "2",
+                        "$type": 123
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "nil",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "true",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$text": "a",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "b",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "new",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "make",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$text": "1",
+                        "$type": 123
+                      },
+                      {
+                        "$text": "2",
+                        "$type": 123
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": 197,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "int",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "iota",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 167,
+                    "_expression": [
+                      {
+                        "$text": "1",
+                        "$type": 123
+                      },
+                      {
+                        "$text": "2",
+                        "$type": 123
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": 285,
+                  "_body": {
+                    "$type": 186
+                  },
+                  "_clause": {
+                    "$type": 289,
+                    "_iterable": {
+                      "$text": "m",
+                      "$type": 1
+                    },
+                    "_key": {
+                      "$text": "i",
+                      "$type": 1
+                    },
+                    "_value": {
+                      "$text": "v",
+                      "$type": 1
+                    }
+                  }
+                },
+                {
+                  "$type": 285,
+                  "_body": {
+                    "$type": 186
+                  },
+                  "_clause": {
+                    "$type": 289,
+                    "_iterable": {
+                      "$text": "m",
+                      "$type": 1
+                    },
+                    "_key": {
+                      "$text": "string",
+                      "$type": 1
+                    }
+                  }
+                },
+                {
+                  "$type": 214,
+                  "_cases": [],
+                  "_name": {
+                    "$text": "v",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$text": "x",
+                    "$type": 1
+                  }
+                },
+                {
+                  "$type": 217,
+                  "_cases": [
+                    {
+                      "$type": 218,
+                      "_communication": {
+                        "$type": 193,
+                        "_content": {
+                          "$type": 300,
+                          "_names": {
+                            "$type": 266,
+                            "_identifier": [
+                              {
+                                "$text": "v",
+                                "$type": 1
+                              },
+                              {
+                                "$text": "ok",
+                                "$type": 1
+                              }
+                            ]
+                          },
+                          "_values": {
+                            "$type": 236,
+                            "_argument": {
+                              "$text": "c",
+                              "$type": 1
+                            },
+                            "_operator": 43
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 161,
+            "_elements": {
+              "$type": 252,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "m",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$type": 183,
+                    "_key": 16,
+                    "_value": 17
+                  }
+                },
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "c",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$type": 274,
+                    "_element": 17
+                  }
+                },
+                {
+                  "$type": 162,
+                  "_name": [
+                    {
+                      "$text": "x",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": {
+                    "$text": "any",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file_statements",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file_statements item: (function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (map_type key: (primitive_type) value: (primitive_type))) item: (parameter_declaration name: (identifier) type: (channel_type_bidirectional element: (primitive_type))) item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (identifier) expression: (identifier))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) value: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (type_switch_statement name: (identifier) value: (identifier)) (source_file_text) item: (select_statement cases: (communication_case communication: (receive_statement (receive_statement_define names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (unary_expression argument: (identifier)))))) (source_file_text)))) (source_file_text))",
-    "expectedSourceOut": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
+    "expectedSourceOut": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "source_file_statements",
     "sourceIn": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+    "wrappedText": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+  },
+  {
+    "expectedOutput": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 157,
+      "_body": {
+        "$type": 186,
+        "_statements": {
+          "$type": 187,
+          "_delimiter": 2,
+          "_item": [
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "b",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$text": "1",
+                    "$type": 123
+                  },
+                  {
+                    "$text": "2",
+                    "$type": 123
+                  }
+                ]
+              }
+            },
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "nil",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "true",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "b",
+                    "$type": 1
+                  }
+                ]
+              }
+            },
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "new",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "make",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$text": "1",
+                    "$type": 123
+                  },
+                  {
+                    "$text": "2",
+                    "$type": 123
+                  }
+                ]
+              }
+            },
+            {
+              "$type": 197,
+              "_names": {
+                "$type": 266,
+                "_identifier": [
+                  {
+                    "$text": "int",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "iota",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_values": {
+                "$type": 167,
+                "_expression": [
+                  {
+                    "$text": "1",
+                    "$type": 123
+                  },
+                  {
+                    "$text": "2",
+                    "$type": 123
+                  }
+                ]
+              }
+            },
+            {
+              "$type": 285,
+              "_body": {
+                "$type": 186
+              },
+              "_clause": {
+                "$type": 289,
+                "_iterable": {
+                  "$text": "m",
+                  "$type": 1
+                },
+                "_key": {
+                  "$text": "i",
+                  "$type": 1
+                },
+                "_value": {
+                  "$text": "v",
+                  "$type": 1
+                }
+              }
+            },
+            {
+              "$type": 285,
+              "_body": {
+                "$type": 186
+              },
+              "_clause": {
+                "$type": 289,
+                "_iterable": {
+                  "$text": "m",
+                  "$type": 1
+                },
+                "_key": {
+                  "$text": "string",
+                  "$type": 1
+                }
+              }
+            },
+            {
+              "$type": 214,
+              "_cases": [],
+              "_name": {
+                "$text": "v",
+                "$type": 1
+              },
+              "_value": {
+                "$text": "x",
+                "$type": 1
+              }
+            },
+            {
+              "$type": 217,
+              "_cases": [
+                {
+                  "$type": 218,
+                  "_communication": {
+                    "$type": 193,
+                    "_content": {
+                      "$type": 300,
+                      "_names": {
+                        "$type": 266,
+                        "_identifier": [
+                          {
+                            "$text": "v",
+                            "$type": 1
+                          },
+                          {
+                            "$text": "ok",
+                            "$type": 1
+                          }
+                        ]
+                      },
+                      "_values": {
+                        "$type": 236,
+                        "_argument": {
+                          "$text": "c",
+                          "$type": 1
+                        },
+                        "_operator": 43
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 161,
+        "_elements": {
+          "$type": 252,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "m",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$type": 183,
+                "_key": 16,
+                "_value": 17
+              }
+            },
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "c",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$type": 274,
+                "_element": 17
+              }
+            },
+            {
+              "$type": 162,
+              "_name": [
+                {
+                  "$text": "x",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$text": "any",
+                "$type": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "function_declaration",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(function_declaration name: (identifier) parameters: (parameter_list elements: (parameter_list_elements item: (parameter_declaration name: (identifier) type: (map_type key: (primitive_type) value: (primitive_type))) item: (parameter_declaration name: (identifier) type: (channel_type_bidirectional element: (primitive_type))) item: (parameter_declaration name: (identifier) type: (identifier)))) body: (block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (identifier) expression: (identifier))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) value: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (type_switch_statement name: (identifier) value: (identifier)) (source_file_text) item: (select_statement cases: (communication_case communication: (receive_statement (receive_statement_define names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (unary_expression argument: (identifier)))))) (source_file_text))))",
-    "expectedSourceOut": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
+    "expectedSourceOut": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "function_declaration",
     "sourceIn": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
     "wrappedOffset": 0,
-    "wrappedText": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+    "wrappedText": "func f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
   },
   {
     "expectedOutput": "(m map[string]int, c chan int, x any)",
@@ -73572,48 +75903,499 @@
     "wrappedText": "type c1 chan int\n"
   },
   {
+    "expectedOutput": "{\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 186,
+      "_statements": {
+        "$type": 187,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "a",
+                  "$type": 1
+                },
+                {
+                  "$text": "b",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$text": "1",
+                  "$type": 123
+                },
+                {
+                  "$text": "2",
+                  "$type": 123
+                }
+              ]
+            }
+          },
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "nil",
+                  "$type": 1
+                },
+                {
+                  "$text": "true",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$text": "a",
+                  "$type": 1
+                },
+                {
+                  "$text": "b",
+                  "$type": 1
+                }
+              ]
+            }
+          },
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "new",
+                  "$type": 1
+                },
+                {
+                  "$text": "make",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$text": "1",
+                  "$type": 123
+                },
+                {
+                  "$text": "2",
+                  "$type": 123
+                }
+              ]
+            }
+          },
+          {
+            "$type": 197,
+            "_names": {
+              "$type": 266,
+              "_identifier": [
+                {
+                  "$text": "int",
+                  "$type": 1
+                },
+                {
+                  "$text": "iota",
+                  "$type": 1
+                }
+              ]
+            },
+            "_values": {
+              "$type": 167,
+              "_expression": [
+                {
+                  "$text": "1",
+                  "$type": 123
+                },
+                {
+                  "$text": "2",
+                  "$type": 123
+                }
+              ]
+            }
+          },
+          {
+            "$type": 285,
+            "_body": {
+              "$type": 186
+            },
+            "_clause": {
+              "$type": 289,
+              "_iterable": {
+                "$text": "m",
+                "$type": 1
+              },
+              "_key": {
+                "$text": "i",
+                "$type": 1
+              },
+              "_value": {
+                "$text": "v",
+                "$type": 1
+              }
+            }
+          },
+          {
+            "$type": 285,
+            "_body": {
+              "$type": 186
+            },
+            "_clause": {
+              "$type": 289,
+              "_iterable": {
+                "$text": "m",
+                "$type": 1
+              },
+              "_key": {
+                "$text": "string",
+                "$type": 1
+              }
+            }
+          },
+          {
+            "$type": 214,
+            "_cases": [],
+            "_name": {
+              "$text": "v",
+              "$type": 1
+            },
+            "_value": {
+              "$text": "x",
+              "$type": 1
+            }
+          },
+          {
+            "$type": 217,
+            "_cases": [
+              {
+                "$type": 218,
+                "_communication": {
+                  "$type": 193,
+                  "_content": {
+                    "$type": 300,
+                    "_names": {
+                      "$type": 266,
+                      "_identifier": [
+                        {
+                          "$text": "v",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "ok",
+                          "$type": 1
+                        }
+                      ]
+                    },
+                    "_values": {
+                      "$type": 236,
+                      "_argument": {
+                        "$text": "c",
+                        "$type": 1
+                      },
+                      "_operator": 43
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(block statements: (statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (identifier) expression: (identifier))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) value: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (type_switch_statement name: (identifier) value: (identifier)) (source_file_text) item: (select_statement cases: (communication_case communication: (receive_statement (receive_statement_define names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (unary_expression argument: (identifier)))))) (source_file_text)))",
-    "expectedSourceOut": "{\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
+    "expectedSourceOut": "{\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}",
     "wrappedOffset": 9,
-    "wrappedText": "func f() {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+    "wrappedText": "func f() {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {}\n\tfor string := range m {}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "go",
+    "input": {
+      "$type": 186
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(block)",
-    "expectedSourceOut": "{\n}",
+    "expectedSourceOut": "{}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n\t}",
     "wrappedOffset": 9,
-    "wrappedText": "func f() {\n}\n"
+    "wrappedText": "func f() {}\n"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "go",
+    "input": {
+      "$type": 186
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(block)",
-    "expectedSourceOut": "{\n}",
+    "expectedSourceOut": "{}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n\t}",
     "wrappedOffset": 9,
-    "wrappedText": "func f() {\n}\n"
+    "wrappedText": "func f() {}\n"
+  },
+  {
+    "expectedOutput": "a, b := 1, 2\nnil, true := a, b\nnew, make := 1, 2\nint, iota := 1, 2\nfor i, v := range m {}\nfor string := range m {}\nswitch v := x.(type) {\n}\nselect {\ncase v, ok := <-c:\n}\n",
+    "grammar": "go",
+    "input": {
+      "$type": 187,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "a",
+                "$type": 1
+              },
+              {
+                "$text": "b",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$text": "1",
+                "$type": 123
+              },
+              {
+                "$text": "2",
+                "$type": 123
+              }
+            ]
+          }
+        },
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "nil",
+                "$type": 1
+              },
+              {
+                "$text": "true",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$text": "a",
+                "$type": 1
+              },
+              {
+                "$text": "b",
+                "$type": 1
+              }
+            ]
+          }
+        },
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "new",
+                "$type": 1
+              },
+              {
+                "$text": "make",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$text": "1",
+                "$type": 123
+              },
+              {
+                "$text": "2",
+                "$type": 123
+              }
+            ]
+          }
+        },
+        {
+          "$type": 197,
+          "_names": {
+            "$type": 266,
+            "_identifier": [
+              {
+                "$text": "int",
+                "$type": 1
+              },
+              {
+                "$text": "iota",
+                "$type": 1
+              }
+            ]
+          },
+          "_values": {
+            "$type": 167,
+            "_expression": [
+              {
+                "$text": "1",
+                "$type": 123
+              },
+              {
+                "$text": "2",
+                "$type": 123
+              }
+            ]
+          }
+        },
+        {
+          "$type": 285,
+          "_body": {
+            "$type": 186
+          },
+          "_clause": {
+            "$type": 289,
+            "_iterable": {
+              "$text": "m",
+              "$type": 1
+            },
+            "_key": {
+              "$text": "i",
+              "$type": 1
+            },
+            "_value": {
+              "$text": "v",
+              "$type": 1
+            }
+          }
+        },
+        {
+          "$type": 285,
+          "_body": {
+            "$type": 186
+          },
+          "_clause": {
+            "$type": 289,
+            "_iterable": {
+              "$text": "m",
+              "$type": 1
+            },
+            "_key": {
+              "$text": "string",
+              "$type": 1
+            }
+          }
+        },
+        {
+          "$type": 214,
+          "_cases": [],
+          "_name": {
+            "$text": "v",
+            "$type": 1
+          },
+          "_value": {
+            "$text": "x",
+            "$type": 1
+          }
+        },
+        {
+          "$type": 217,
+          "_cases": [
+            {
+              "$type": 218,
+              "_communication": {
+                "$type": 193,
+                "_content": {
+                  "$type": 300,
+                  "_names": {
+                    "$type": 266,
+                    "_identifier": [
+                      {
+                        "$text": "v",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "ok",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_values": {
+                    "$type": 236,
+                    "_argument": {
+                      "$text": "c",
+                      "$type": 1
+                    },
+                    "_operator": 43
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "statement_list",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(statement_list item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (identifier) expression: (identifier))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (short_var_declaration names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (expression_list expression: (int_literal_decimal) expression: (int_literal_decimal))) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) value: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (for_statement_range clause: (range_clause_define key: (identifier) iterable: (identifier)) body: (block)) (source_file_text) item: (type_switch_statement name: (identifier) value: (identifier)) (source_file_text) item: (select_statement cases: (communication_case communication: (receive_statement (receive_statement_define names: (identifier_list identifier: (identifier) identifier: (identifier)) values: (unary_expression argument: (identifier)))))) (source_file_text))",
-    "expectedSourceOut": "a, b := 1, 2\nnil, true := a, b\nnew, make := 1, 2\nint, iota := 1, 2\nfor i, v := range m {\n}\nfor string := range m {\n}\nswitch v := x.(type) {\n}\nselect {\ncase v, ok := <-c:\n}\n",
+    "expectedSourceOut": "a, b := 1, 2\nnil, true := a, b\nnew, make := 1, 2\nint, iota := 1, 2\nfor i, v := range m {}\nfor string := range m {}\nswitch v := x.(type) {\n}\nselect {\ncase v, ok := <-c:\n}\n",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "statement_list",
     "sourceIn": "a, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n",
     "wrappedOffset": 11,
-    "wrappedText": "func f() { a, b := 1, 2\nnil, true := a, b\nnew, make := 1, 2\nint, iota := 1, 2\nfor i, v := range m {\n}\nfor string := range m {\n}\nswitch v := x.(type) {\n}\nselect {\ncase v, ok := <-c:\n}\n }\n"
+    "wrappedText": "func f() { a, b := 1, 2\nnil, true := a, b\nnew, make := 1, 2\nint, iota := 1, 2\nfor i, v := range m {}\nfor string := range m {}\nswitch v := x.(type) {\n}\nselect {\ncase v, ok := <-c:\n}\n }\n"
   },
   {
     "expectedOutput": "a, b := 1, 2",
@@ -74083,26 +76865,78 @@
     "wrappedText": "foo(5)\na := 1, 2\n"
   },
   {
+    "expectedOutput": "for i, v := range m {}",
+    "grammar": "go",
+    "input": {
+      "$type": 285,
+      "_body": {
+        "$type": 186
+      },
+      "_clause": {
+        "$type": 289,
+        "_iterable": {
+          "$text": "m",
+          "$type": 1
+        },
+        "_key": {
+          "$text": "i",
+          "$type": 1
+        },
+        "_value": {
+          "$text": "v",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "for_statement_range",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(for_statement_range clause: (range_clause_define key: (identifier) value: (identifier) iterable: (identifier)) body: (block))",
-    "expectedSourceOut": "for i, v := range m {\n}",
+    "expectedSourceOut": "for i, v := range m {}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "for_statement_range",
     "sourceIn": "for i, v := range m {\n\t}",
     "wrappedOffset": 11,
-    "wrappedText": "func f() { for i, v := range m {\n}\n }\n"
+    "wrappedText": "func f() { for i, v := range m {}\n }\n"
+  },
+  {
+    "expectedOutput": "for string := range m {}",
+    "grammar": "go",
+    "input": {
+      "$type": 285,
+      "_body": {
+        "$type": 186
+      },
+      "_clause": {
+        "$type": 289,
+        "_iterable": {
+          "$text": "m",
+          "$type": 1
+        },
+        "_key": {
+          "$text": "string",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "for_statement_range",
+    "source": "\npackage p\n\nfunc f(m map[string]int, c chan int, x any) {\n\ta, b := 1, 2\n\tnil, true := a, b\n\tnew, make := 1, 2\n\tint, iota := 1, 2\n\tfor i, v := range m {\n\t}\n\tfor string := range m {\n\t}\n\tswitch v := x.(type) {\n\t}\n\tselect {\n\tcase v, ok := <-c:\n\t}\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(for_statement_range clause: (range_clause_define key: (identifier) iterable: (identifier)) body: (block))",
-    "expectedSourceOut": "for string := range m {\n}",
+    "expectedSourceOut": "for string := range m {}",
     "grammar": "go",
     "kind": "roundtrip",
     "pattern": "for_statement_range",
     "sourceIn": "for string := range m {\n\t}",
     "wrappedOffset": 11,
-    "wrappedText": "func f() { for string := range m {\n}\n }\n"
+    "wrappedText": "func f() { for string := range m {}\n }\n"
   },
   {
     "expectedOutput": "i, v := range m",

@@ -1614,92 +1614,273 @@
     "wrappedText": "fn _f() { let _ = 10; }"
   },
   {
+    "expectedOutput": "\nlet _ = async | | ();\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 225,
+          "_mutable": false,
+          "_name": 440,
+          "_value": {
+            "$type": 382,
+            "_async": true,
+            "_body": 281,
+            "_move": false,
+            "_parameters": {
+              "$type": 302
+            },
+            "_static": false
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nlet _ = async || ();\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (unit_expression))))",
-    "expectedSourceOut": "\nlet _ = async || ();\n",
+    "expectedSourceOut": "\nlet _ = async | | ();\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nlet _ = async || ();\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nlet _ = async || ();\n"
+    "wrappedText": "\nlet _ = async | | ();\n"
+  },
+  {
+    "expectedOutput": "let _ = async | | ();",
+    "grammar": "rust",
+    "input": {
+      "$type": 225,
+      "_mutable": false,
+      "_name": 440,
+      "_value": {
+        "$type": 382,
+        "_async": true,
+        "_body": 281,
+        "_move": false,
+        "_parameters": {
+          "$type": 302
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "let_declaration",
+    "source": "\nlet _ = async || ();\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (unit_expression)))",
-    "expectedSourceOut": "let _ = async || ();",
+    "expectedSourceOut": "let _ = async | | ();",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_declaration",
     "sourceIn": "let _ = async || ();",
     "wrappedOffset": 0,
-    "wrappedText": "let _ = async || ();"
+    "wrappedText": "let _ = async | | ();"
+  },
+  {
+    "expectedOutput": "async | | ()",
+    "grammar": "rust",
+    "input": {
+      "$type": 382,
+      "_async": true,
+      "_body": 281,
+      "_move": false,
+      "_parameters": {
+        "$type": 302
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_expr",
+    "source": "\nlet _ = async || ();\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (unit_expression))",
-    "expectedSourceOut": "async || ()",
+    "expectedSourceOut": "async | | ()",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "async || ()",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = async || (); }"
+    "wrappedText": "fn _f() { let _ = async | | (); }"
+  },
+  {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\nlet _ = async || ();\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
+  },
+  {
+    "expectedOutput": "\nlet a = async move | | async move {};\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 225,
+          "_mutable": false,
+          "_name": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 382,
+            "_async": true,
+            "_body": {
+              "$type": 310,
+              "_body": {
+                "$type": 313,
+                "_statements": []
+              },
+              "_move": true
+            },
+            "_move": true,
+            "_parameters": {
+              "$type": 302
+            },
+            "_static": false
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nlet a = async move || async move {};\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (let_declaration name: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (async_block body: (block)))))",
-    "expectedSourceOut": "\nlet a = async move || async move {};\n",
+    "expectedSourceOut": "\nlet a = async move | | async move {};\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nlet a = async move || async move {};\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nlet a = async move || async move {};\n"
+    "wrappedText": "\nlet a = async move | | async move {};\n"
+  },
+  {
+    "expectedOutput": "let a = async move | | async move {};",
+    "grammar": "rust",
+    "input": {
+      "$type": 225,
+      "_mutable": false,
+      "_name": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 382,
+        "_async": true,
+        "_body": {
+          "$type": 310,
+          "_body": {
+            "$type": 313,
+            "_statements": []
+          },
+          "_move": true
+        },
+        "_move": true,
+        "_parameters": {
+          "$type": 302
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "let_declaration",
+    "source": "\nlet a = async move || async move {};\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(let_declaration name: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (async_block body: (block))))",
-    "expectedSourceOut": "let a = async move || async move {};",
+    "expectedSourceOut": "let a = async move | | async move {};",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_declaration",
     "sourceIn": "let a = async move || async move {};",
     "wrappedOffset": 0,
-    "wrappedText": "let a = async move || async move {};"
+    "wrappedText": "let a = async move | | async move {};"
+  },
+  {
+    "expectedOutput": "async move | | async move {}",
+    "grammar": "rust",
+    "input": {
+      "$type": 382,
+      "_async": true,
+      "_body": {
+        "$type": 310,
+        "_body": {
+          "$type": 313,
+          "_statements": []
+        },
+        "_move": true
+      },
+      "_move": true,
+      "_parameters": {
+        "$type": 302
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_expr",
+    "source": "\nlet a = async move || async move {};\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (async_block body: (block)))",
-    "expectedSourceOut": "async move || async move {}",
+    "expectedSourceOut": "async move | | async move {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "async move || async move {}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = async move || async move {}; }"
+    "wrappedText": "fn _f() { let _ = async move | | async move {}; }"
+  },
+  {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\nlet a = async move || async move {};\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
   },
   {
     "expectedOutput": "async move {}",
@@ -90613,15 +90794,270 @@
     "wrappedText": "fn _f() { let _ = {}; }"
   },
   {
+    "expectedOutput": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = | | baz && quux {}\n\nif a && let b = | | c || d && e {}\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                174
+              ]
+            }
+          },
+          "$type": 182,
+          "_content": {
+            "$type": 287,
+            "_condition": {
+              "$type": 288,
+              "_pattern": {
+                "$type": 316,
+                "_elements": {
+                  "$type": 446,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 332,
+                      "_elements": [
+                        {
+                          "$text": "Bacon",
+                          "$type": 159
+                        }
+                      ],
+                      "_string_open": {
+                        "$text": "\"",
+                        "$type": 117
+                      }
+                    },
+                    {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  ]
+                }
+              },
+              "_value": {
+                "$text": "dish",
+                "$type": 1
+              }
+            },
+            "_consequence": {
+              "$type": 313,
+              "_statements": []
+            }
+          }
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                174
+              ]
+            }
+          },
+          "$type": 182,
+          "_content": {
+            "$type": 287,
+            "_condition": {
+              "$type": 289,
+              "_left": {
+                "$type": 288,
+                "_pattern": {
+                  "$type": 318,
+                  "_arguments": {
+                    "$type": 354,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 332,
+                        "_elements": [
+                          {
+                            "$text": "chained",
+                            "$type": 159
+                          }
+                        ],
+                        "_string_open": {
+                          "$text": "\"",
+                          "$type": 117
+                        }
+                      }
+                    ]
+                  },
+                  "_type": {
+                    "$text": "Some",
+                    "$type": 1
+                  }
+                },
+                "_value": {
+                  "$text": "a",
+                  "$type": 1
+                }
+              },
+              "_right": [
+                {
+                  "$text": "b",
+                  "$type": 1
+                },
+                {
+                  "$type": 288,
+                  "_pattern": {
+                    "$type": 316,
+                    "_elements": {
+                      "$type": 446,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$text": "C",
+                          "$type": 1
+                        },
+                        {
+                          "$text": "D",
+                          "$type": 1
+                        }
+                      ]
+                    }
+                  },
+                  "_value": {
+                    "$text": "e",
+                    "$type": 1
+                  }
+                }
+              ]
+            },
+            "_consequence": {
+              "$type": 313,
+              "_statements": []
+            }
+          }
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                174
+              ]
+            }
+          },
+          "$type": 182,
+          "_content": {
+            "$type": 287,
+            "_condition": {
+              "$type": 289,
+              "_left": {
+                "$text": "foo",
+                "$type": 1
+              },
+              "_right": [
+                {
+                  "$type": 288,
+                  "_pattern": {
+                    "$text": "bar",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$type": 382,
+                    "_async": false,
+                    "_body": {
+                      "$type": 270,
+                      "_left": {
+                        "$text": "baz",
+                        "$type": 1
+                      },
+                      "_operator": 79,
+                      "_right": {
+                        "$text": "quux",
+                        "$type": 1
+                      }
+                    },
+                    "_move": false,
+                    "_parameters": {
+                      "$type": 302
+                    },
+                    "_static": false
+                  }
+                }
+              ]
+            },
+            "_consequence": {
+              "$type": 313,
+              "_statements": []
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 287,
+            "_condition": {
+              "$type": 289,
+              "_left": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_right": [
+                {
+                  "$type": 288,
+                  "_pattern": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$type": 382,
+                    "_async": false,
+                    "_body": {
+                      "$type": 270,
+                      "_left": {
+                        "$text": "c",
+                        "$type": 1
+                      },
+                      "_operator": 80,
+                      "_right": {
+                        "$type": 270,
+                        "_left": {
+                          "$text": "d",
+                          "$type": 1
+                        },
+                        "_operator": 79,
+                        "_right": {
+                          "$text": "e",
+                          "$type": 1
+                        }
+                      }
+                    },
+                    "_move": false,
+                    "_parameters": {
+                      "$type": 302
+                    },
+                    "_static": false
+                  }
+                }
+              ]
+            },
+            "_consequence": {
+              "$type": 313,
+              "_statements": []
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (expression_statement (if_expression condition: (let_condition pattern: (tuple_pattern elements: (tuple_pattern_elements item: (string_literal string_open: (string_open) elements: (string_content)) item: (identifier))) value: (identifier)) consequence: (block))) statements: (expression_statement (if_expression condition: (let_chain left: (let_condition pattern: (tuple_struct_pattern type: (identifier) arguments: (patterns item: (string_literal string_open: (string_open) elements: (string_content)))) value: (identifier)) right: (identifier) right: (let_condition pattern: (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier))) value: (identifier))) consequence: (block))) statements: (expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))) consequence: (block))) statements: (expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))) consequence: (block))))",
-    "expectedSourceOut": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n",
+    "expectedSourceOut": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = | | baz && quux {}\n\nif a && let b = | | c || d && e {}\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+    "wrappedText": "\nif let (\"Bacon\", b) = dish {}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {}\n\nif foo && let bar = | | baz && quux {}\n\nif a && let b = | | c || d && e {}\n"
   },
   {
     "expectedOutput": "if let (\"Bacon\", b) = dish {}",
@@ -90779,26 +91215,142 @@
     "wrappedText": "if let Some(\"chained\") = a && b && let (C, D) = e {}\n"
   },
   {
+    "expectedOutput": "if foo && let bar = | | baz && quux {}",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 287,
+        "_condition": {
+          "$type": 289,
+          "_left": {
+            "$text": "foo",
+            "$type": 1
+          },
+          "_right": [
+            {
+              "$type": 288,
+              "_pattern": {
+                "$text": "bar",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 382,
+                "_async": false,
+                "_body": {
+                  "$type": 270,
+                  "_left": {
+                    "$text": "baz",
+                    "$type": 1
+                  },
+                  "_operator": 79,
+                  "_right": {
+                    "$text": "quux",
+                    "$type": 1
+                  }
+                },
+                "_move": false,
+                "_parameters": {
+                  "$type": 302
+                },
+                "_static": false
+              }
+            }
+          ]
+        },
+        "_consequence": {
+          "$type": 313,
+          "_statements": []
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))) consequence: (block)))",
-    "expectedSourceOut": "if foo && let bar = || baz && quux {}",
+    "expectedSourceOut": "if foo && let bar = | | baz && quux {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "if foo && let bar = || baz && quux {}",
     "wrappedOffset": 0,
-    "wrappedText": "if foo && let bar = || baz && quux {}\n"
+    "wrappedText": "if foo && let bar = | | baz && quux {}\n"
+  },
+  {
+    "expectedOutput": "if a && let b = | | c || d && e {}",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 287,
+        "_condition": {
+          "$type": 289,
+          "_left": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_right": [
+            {
+              "$type": 288,
+              "_pattern": {
+                "$text": "b",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 382,
+                "_async": false,
+                "_body": {
+                  "$type": 270,
+                  "_left": {
+                    "$text": "c",
+                    "$type": 1
+                  },
+                  "_operator": 80,
+                  "_right": {
+                    "$type": 270,
+                    "_left": {
+                      "$text": "d",
+                      "$type": 1
+                    },
+                    "_operator": 79,
+                    "_right": {
+                      "$text": "e",
+                      "$type": 1
+                    }
+                  }
+                },
+                "_move": false,
+                "_parameters": {
+                  "$type": 302
+                },
+                "_static": false
+              }
+            }
+          ]
+        },
+        "_consequence": {
+          "$type": 313,
+          "_statements": []
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))) consequence: (block)))",
-    "expectedSourceOut": "if a && let b = || c || d && e {}",
+    "expectedSourceOut": "if a && let b = | | c || d && e {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "if a && let b = || c || d && e {}",
     "wrappedOffset": 0,
-    "wrappedText": "if a && let b = || c || d && e {}\n"
+    "wrappedText": "if a && let b = | | c || d && e {}\n"
   },
   {
     "expectedOutput": "if let (\"Bacon\", b) = dish {}",
@@ -90950,26 +91502,136 @@
     "wrappedText": "fn _f() { let _ = if let Some(\"chained\") = a && b && let (C, D) = e {}; }"
   },
   {
+    "expectedOutput": "if foo && let bar = | | baz && quux {}",
+    "grammar": "rust",
+    "input": {
+      "$type": 287,
+      "_condition": {
+        "$type": 289,
+        "_left": {
+          "$text": "foo",
+          "$type": 1
+        },
+        "_right": [
+          {
+            "$type": 288,
+            "_pattern": {
+              "$text": "bar",
+              "$type": 1
+            },
+            "_value": {
+              "$type": 382,
+              "_async": false,
+              "_body": {
+                "$type": 270,
+                "_left": {
+                  "$text": "baz",
+                  "$type": 1
+                },
+                "_operator": 79,
+                "_right": {
+                  "$text": "quux",
+                  "$type": 1
+                }
+              },
+              "_move": false,
+              "_parameters": {
+                "$type": 302
+              },
+              "_static": false
+            }
+          }
+        ]
+      },
+      "_consequence": {
+        "$type": 313,
+        "_statements": []
+      }
+    },
+    "kind": "render",
+    "pattern": "if_expression",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))) consequence: (block))",
-    "expectedSourceOut": "if foo && let bar = || baz && quux {}",
+    "expectedSourceOut": "if foo && let bar = | | baz && quux {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "if_expression",
     "sourceIn": "if foo && let bar = || baz && quux {}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = if foo && let bar = || baz && quux {}; }"
+    "wrappedText": "fn _f() { let _ = if foo && let bar = | | baz && quux {}; }"
+  },
+  {
+    "expectedOutput": "if a && let b = | | c || d && e {}",
+    "grammar": "rust",
+    "input": {
+      "$type": 287,
+      "_condition": {
+        "$type": 289,
+        "_left": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_right": [
+          {
+            "$type": 288,
+            "_pattern": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_value": {
+              "$type": 382,
+              "_async": false,
+              "_body": {
+                "$type": 270,
+                "_left": {
+                  "$text": "c",
+                  "$type": 1
+                },
+                "_operator": 80,
+                "_right": {
+                  "$type": 270,
+                  "_left": {
+                    "$text": "d",
+                    "$type": 1
+                  },
+                  "_operator": 79,
+                  "_right": {
+                    "$text": "e",
+                    "$type": 1
+                  }
+                }
+              },
+              "_move": false,
+              "_parameters": {
+                "$type": 302
+              },
+              "_static": false
+            }
+          }
+        ]
+      },
+      "_consequence": {
+        "$type": 313,
+        "_statements": []
+      }
+    },
+    "kind": "render",
+    "pattern": "if_expression",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(if_expression condition: (let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))) consequence: (block))",
-    "expectedSourceOut": "if a && let b = || c || d && e {}",
+    "expectedSourceOut": "if a && let b = | | c || d && e {}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "if_expression",
     "sourceIn": "if a && let b = || c || d && e {}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = if a && let b = || c || d && e {}; }"
+    "wrappedText": "fn _f() { let _ = if a && let b = | | c || d && e {}; }"
   },
   {
     "expectedOutput": "let (\"Bacon\", b) = dish",
@@ -91116,26 +91778,104 @@
     "wrappedText": "fn _f() { let _ = if let (C, D) = e {}; }"
   },
   {
+    "expectedOutput": "let bar = | | baz && quux",
+    "grammar": "rust",
+    "input": {
+      "$type": 288,
+      "_pattern": {
+        "$text": "bar",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 382,
+        "_async": false,
+        "_body": {
+          "$type": 270,
+          "_left": {
+            "$text": "baz",
+            "$type": 1
+          },
+          "_operator": 79,
+          "_right": {
+            "$text": "quux",
+            "$type": 1
+          }
+        },
+        "_move": false,
+        "_parameters": {
+          "$type": 302
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "let_condition",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier))))",
-    "expectedSourceOut": "let bar = || baz && quux",
+    "expectedSourceOut": "let bar = | | baz && quux",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_condition",
     "sourceIn": "let bar = || baz && quux",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if let bar = || baz && quux {}; }"
+    "wrappedText": "fn _f() { let _ = if let bar = | | baz && quux {}; }"
+  },
+  {
+    "expectedOutput": "let b = | | c || d && e",
+    "grammar": "rust",
+    "input": {
+      "$type": 288,
+      "_pattern": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 382,
+        "_async": false,
+        "_body": {
+          "$type": 270,
+          "_left": {
+            "$text": "c",
+            "$type": 1
+          },
+          "_operator": 80,
+          "_right": {
+            "$type": 270,
+            "_left": {
+              "$text": "d",
+              "$type": 1
+            },
+            "_operator": 79,
+            "_right": {
+              "$text": "e",
+              "$type": 1
+            }
+          }
+        },
+        "_move": false,
+        "_parameters": {
+          "$type": 302
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "let_condition",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier)))))",
-    "expectedSourceOut": "let b = || c || d && e",
+    "expectedSourceOut": "let b = | | c || d && e",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_condition",
     "sourceIn": "let b = || c || d && e",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if let b = || c || d && e {}; }"
+    "wrappedText": "fn _f() { let _ = if let b = | | c || d && e {}; }"
   },
   {
     "expectedOutput": "(\"Bacon\", b)",
@@ -91524,26 +92264,122 @@
     "wrappedText": "fn _f() { let _ = if let Some(\"chained\") = a && b && let (C, D) = e {}; }"
   },
   {
+    "expectedOutput": "foo && let bar = | | baz && quux",
+    "grammar": "rust",
+    "input": {
+      "$type": 289,
+      "_left": {
+        "$text": "foo",
+        "$type": 1
+      },
+      "_right": [
+        {
+          "$type": 288,
+          "_pattern": {
+            "$text": "bar",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 382,
+            "_async": false,
+            "_body": {
+              "$type": 270,
+              "_left": {
+                "$text": "baz",
+                "$type": 1
+              },
+              "_operator": 79,
+              "_right": {
+                "$text": "quux",
+                "$type": 1
+              }
+            },
+            "_move": false,
+            "_parameters": {
+              "$type": 302
+            },
+            "_static": false
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "_let_chain",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier)))))",
-    "expectedSourceOut": "foo && let bar = || baz && quux",
+    "expectedSourceOut": "foo && let bar = | | baz && quux",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "_let_chain",
     "sourceIn": "foo && let bar = || baz && quux",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if foo && let bar = || baz && quux {}; }"
+    "wrappedText": "fn _f() { let _ = if foo && let bar = | | baz && quux {}; }"
+  },
+  {
+    "expectedOutput": "a && let b = | | c || d && e",
+    "grammar": "rust",
+    "input": {
+      "$type": 289,
+      "_left": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_right": [
+        {
+          "$type": 288,
+          "_pattern": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 382,
+            "_async": false,
+            "_body": {
+              "$type": 270,
+              "_left": {
+                "$text": "c",
+                "$type": 1
+              },
+              "_operator": 80,
+              "_right": {
+                "$type": 270,
+                "_left": {
+                  "$text": "d",
+                  "$type": 1
+                },
+                "_operator": 79,
+                "_right": {
+                  "$text": "e",
+                  "$type": 1
+                }
+              }
+            },
+            "_move": false,
+            "_parameters": {
+              "$type": 302
+            },
+            "_static": false
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "_let_chain",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(let_chain left: (identifier) right: (let_condition pattern: (identifier) value: (closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier))))))",
-    "expectedSourceOut": "a && let b = || c || d && e",
+    "expectedSourceOut": "a && let b = | | c || d && e",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "_let_chain",
     "sourceIn": "a && let b = || c || d && e",
     "wrappedOffset": 21,
-    "wrappedText": "fn _f() { let _ = if a && let b = || c || d && e {}; }"
+    "wrappedText": "fn _f() { let _ = if a && let b = | | c || d && e {}; }"
   },
   {
     "expectedOutput": "Some(\"chained\")",
@@ -91627,48 +92463,132 @@
     "wrappedText": "fn _f() { let [\"chained\"] = (); }"
   },
   {
+    "expectedOutput": "| | baz && quux",
+    "grammar": "rust",
+    "input": {
+      "$type": 382,
+      "_async": false,
+      "_body": {
+        "$type": 270,
+        "_left": {
+          "$text": "baz",
+          "$type": 1
+        },
+        "_operator": 79,
+        "_right": {
+          "$text": "quux",
+          "$type": 1
+        }
+      },
+      "_move": false,
+      "_parameters": {
+        "$type": 302
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_expr",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (identifier)))",
-    "expectedSourceOut": "|| baz && quux",
+    "expectedSourceOut": "| | baz && quux",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "|| baz && quux",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || baz && quux; }"
+    "wrappedText": "fn _f() { let _ = | | baz && quux; }"
+  },
+  {
+    "expectedOutput": "| | c || d && e",
+    "grammar": "rust",
+    "input": {
+      "$type": 382,
+      "_async": false,
+      "_body": {
+        "$type": 270,
+        "_left": {
+          "$text": "c",
+          "$type": 1
+        },
+        "_operator": 80,
+        "_right": {
+          "$type": 270,
+          "_left": {
+            "$text": "d",
+            "$type": 1
+          },
+          "_operator": 79,
+          "_right": {
+            "$text": "e",
+            "$type": 1
+          }
+        }
+      },
+      "_move": false,
+      "_parameters": {
+        "$type": 302
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_expr",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (binary_expression left: (identifier) right: (binary_expression left: (identifier) right: (identifier))))",
-    "expectedSourceOut": "|| c || d && e",
+    "expectedSourceOut": "| | c || d && e",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "|| c || d && e",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || c || d && e; }"
+    "wrappedText": "fn _f() { let _ = | | c || d && e; }"
+  },
+  {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
+  },
+  {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\nif let (\"Bacon\", b) = dish {\n}\n\nif let Some(\"chained\") = a && b && let (C, D) = e {\n}\n\nif foo && let bar = || baz && quux {}\n\nif a && let b = || c || d && e {}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
   },
   {
     "expectedOutput": "baz && quux",
@@ -105805,15 +106725,291 @@
     "wrappedText": "fn _f() { let _ = 8; }"
   },
   {
+    "expectedOutput": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(| | -> i {\n    j\n});\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 276,
+              "_arguments": {
+                "$type": 277,
+                "_elements": {
+                  "$type": 352,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 433,
+                      "_attribute_item": [],
+                      "_expression": {
+                        "$type": 382,
+                        "_async": false,
+                        "_body": {
+                          "$type": 276,
+                          "_arguments": {
+                            "$type": 277,
+                            "_elements": {
+                              "$type": 352,
+                              "_delimiter": 0,
+                              "_item": [
+                                {
+                                  "$type": 433,
+                                  "_attribute_item": [],
+                                  "_expression": {
+                                    "$text": "c",
+                                    "$type": 1
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          "_function": {
+                            "$type": 308,
+                            "_object": {
+                              "$text": "b",
+                              "$type": 1
+                            },
+                            "_property": {
+                              "$text": "push",
+                              "$type": 1
+                            }
+                          }
+                        },
+                        "_move": false,
+                        "_parameters": {
+                          "$type": 302,
+                          "_parameters": {
+                            "$type": 372,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$type": 496,
+                                "_content": {
+                                  "$type": 316,
+                                  "_elements": {
+                                    "$type": 446,
+                                    "_delimiter": 0,
+                                    "_item": [
+                                      {
+                                        "$text": "b",
+                                        "$type": 1
+                                      },
+                                      {
+                                        "$text": "c",
+                                        "$type": 1
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "_static": false
+                      }
+                    }
+                  ]
+                }
+              },
+              "_function": {
+                "$type": 308,
+                "_object": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_property": {
+                  "$text": "map",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 276,
+              "_arguments": {
+                "$type": 277,
+                "_elements": {
+                  "$type": 352,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 433,
+                      "_attribute_item": [],
+                      "_expression": {
+                        "$type": 382,
+                        "_async": false,
+                        "_body": {
+                          "$type": 313,
+                          "_statements": [
+                            {
+                              "$type": 182,
+                              "_content": {
+                                "$type": 405,
+                                "_expression": {
+                                  "$type": 276,
+                                  "_arguments": {
+                                    "$type": 277,
+                                    "_elements": {
+                                      "$type": 352,
+                                      "_delimiter": 0,
+                                      "_item": [
+                                        {
+                                          "$type": 433,
+                                          "_attribute_item": [],
+                                          "_expression": {
+                                            "$text": "e",
+                                            "$type": 1
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "_function": {
+                                    "$text": "f",
+                                    "$type": 1
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "_trailing_expression": {
+                            "$type": 276,
+                            "_arguments": {
+                              "$type": 277,
+                              "_elements": {
+                                "$type": 352,
+                                "_delimiter": 0,
+                                "_item": [
+                                  {
+                                    "$type": 433,
+                                    "_attribute_item": [],
+                                    "_expression": {
+                                      "$text": "e",
+                                      "$type": 1
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "_function": {
+                              "$text": "g",
+                              "$type": 1
+                            }
+                          }
+                        },
+                        "_move": true,
+                        "_parameters": {
+                          "$type": 302,
+                          "_parameters": {
+                            "$type": 372,
+                            "_delimiter": 0,
+                            "_item": [
+                              {
+                                "$type": 496,
+                                "_content": {
+                                  "$type": 322,
+                                  "_name": {
+                                    "$text": "e",
+                                    "$type": 1
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "_static": false
+                      }
+                    }
+                  ]
+                }
+              },
+              "_function": {
+                "$type": 308,
+                "_object": {
+                  "$text": "d",
+                  "$type": 1
+                },
+                "_property": {
+                  "$text": "map",
+                  "$type": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 276,
+              "_arguments": {
+                "$type": 277,
+                "_elements": {
+                  "$type": 352,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 433,
+                      "_attribute_item": [],
+                      "_expression": {
+                        "$type": 381,
+                        "_async": false,
+                        "_body": {
+                          "$type": 313,
+                          "_statements": [],
+                          "_trailing_expression": {
+                            "$text": "j",
+                            "$type": 1
+                          }
+                        },
+                        "_move": false,
+                        "_parameters": {
+                          "$type": 302
+                        },
+                        "_return_type": {
+                          "$text": "i",
+                          "$type": 1
+                        },
+                        "_static": false
+                      }
+                    }
+                  ]
+                }
+              },
+              "_function": {
+                "$text": "h",
+                "$type": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (expression_statement (expression_statement_terminated expression: (call_expression function: (field_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameters_elements item: (closure_parameter (tuple_pattern elements: (tuple_pattern_elements item: (identifier) item: (identifier)))))) body: (call_expression function: (field_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (arguments_elements item: (argument (identifier)))))))))))) statements: (expression_statement (expression_statement_terminated expression: (call_expression function: (field_expression object: (identifier) property: (identifier)) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameters_elements item: (closure_parameter (mut_pattern mutable: (mutable_specifier) name: (identifier))))) body: (block statements: (expression_statement (expression_statement_terminated expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))) trailing_expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (identifier))))))))))))) statements: (expression_statement (expression_statement_terminated expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier))))))))))",
-    "expectedSourceOut": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i {\n    j\n});\n",
+    "expectedSourceOut": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(| | -> i {\n    j\n});\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n",
     "wrappedOffset": 0,
-    "wrappedText": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i {\n    j\n});\n"
+    "wrappedText": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(| | -> i {\n    j\n});\n"
   },
   {
     "expectedOutput": "a.map(|(b, c)| b.push(c));",
@@ -106116,15 +107312,69 @@
     "wrappedText": "f(e);\n"
   },
   {
+    "expectedOutput": "h(| | -> i {\n    j\n});",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 276,
+          "_arguments": {
+            "$type": 277,
+            "_elements": {
+              "$type": 352,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 433,
+                  "_attribute_item": [],
+                  "_expression": {
+                    "$type": 381,
+                    "_async": false,
+                    "_body": {
+                      "$type": 313,
+                      "_statements": [],
+                      "_trailing_expression": {
+                        "$text": "j",
+                        "$type": 1
+                      }
+                    },
+                    "_move": false,
+                    "_parameters": {
+                      "$type": 302
+                    },
+                    "_return_type": {
+                      "$text": "i",
+                      "$type": 1
+                    },
+                    "_static": false
+                  }
+                }
+              ]
+            }
+          },
+          "_function": {
+            "$text": "h",
+            "$type": 1
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier)))))))))",
-    "expectedSourceOut": "h(|| -> i {\n    j\n});",
+    "expectedSourceOut": "h(| | -> i {\n    j\n});",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "h(|| -> i { j });",
     "wrappedOffset": 0,
-    "wrappedText": "h(|| -> i {\n    j\n});\n"
+    "wrappedText": "h(| | -> i {\n    j\n});\n"
   },
   {
     "expectedOutput": "a.map(|(b, c)| b.push(c));",
@@ -106418,15 +107668,66 @@
     "wrappedText": "f(e);\n"
   },
   {
+    "expectedOutput": "h(| | -> i {\n    j\n});",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 276,
+        "_arguments": {
+          "$type": 277,
+          "_elements": {
+            "$type": 352,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 433,
+                "_attribute_item": [],
+                "_expression": {
+                  "$type": 381,
+                  "_async": false,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": [],
+                    "_trailing_expression": {
+                      "$text": "j",
+                      "$type": 1
+                    }
+                  },
+                  "_move": false,
+                  "_parameters": {
+                    "$type": 302
+                  },
+                  "_return_type": {
+                    "$text": "i",
+                    "$type": 1
+                  },
+                  "_static": false
+                }
+              }
+            ]
+          }
+        },
+        "_function": {
+          "$text": "h",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(expression_statement_terminated expression: (call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier))))))))",
-    "expectedSourceOut": "h(|| -> i {\n    j\n});",
+    "expectedSourceOut": "h(| | -> i {\n    j\n});",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement_terminated",
     "sourceIn": "h(|| -> i { j });",
     "wrappedOffset": 0,
-    "wrappedText": "h(|| -> i {\n    j\n});\n"
+    "wrappedText": "h(| | -> i {\n    j\n});\n"
   },
   {
     "expectedOutput": "a.map(|(b, c)| b.push(c))",
@@ -106802,15 +108103,63 @@
     "wrappedText": "fn _f() { let _ = g(e); }"
   },
   {
+    "expectedOutput": "h(| | -> i {\n    j\n})",
+    "grammar": "rust",
+    "input": {
+      "$type": 276,
+      "_arguments": {
+        "$type": 277,
+        "_elements": {
+          "$type": 352,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 433,
+              "_attribute_item": [],
+              "_expression": {
+                "$type": 381,
+                "_async": false,
+                "_body": {
+                  "$type": 313,
+                  "_statements": [],
+                  "_trailing_expression": {
+                    "$text": "j",
+                    "$type": 1
+                  }
+                },
+                "_move": false,
+                "_parameters": {
+                  "$type": 302
+                },
+                "_return_type": {
+                  "$text": "i",
+                  "$type": 1
+                },
+                "_static": false
+              }
+            }
+          ]
+        }
+      },
+      "_function": {
+        "$text": "h",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "call_expression",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(call_expression function: (identifier) arguments: (arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier)))))))",
-    "expectedSourceOut": "h(|| -> i {\n    j\n})",
+    "expectedSourceOut": "h(| | -> i {\n    j\n})",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "call_expression",
     "sourceIn": "h(|| -> i { j })",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = h(|| -> i {\n    j\n}); }"
+    "wrappedText": "fn _f() { let _ = h(| | -> i {\n    j\n}); }"
   },
   {
     "expectedOutput": "a.map",
@@ -107217,15 +108566,56 @@
     "wrappedText": "f(e);"
   },
   {
+    "expectedOutput": "(| | -> i {\n    j\n})",
+    "grammar": "rust",
+    "input": {
+      "$type": 277,
+      "_elements": {
+        "$type": 352,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 433,
+            "_attribute_item": [],
+            "_expression": {
+              "$type": 381,
+              "_async": false,
+              "_body": {
+                "$type": 313,
+                "_statements": [],
+                "_trailing_expression": {
+                  "$text": "j",
+                  "$type": 1
+                }
+              },
+              "_move": false,
+              "_parameters": {
+                "$type": 302
+              },
+              "_return_type": {
+                "$text": "i",
+                "$type": 1
+              },
+              "_static": false
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "arguments",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(arguments elements: (arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier))))))",
-    "expectedSourceOut": "(|| -> i {\n    j\n})",
+    "expectedSourceOut": "(| | -> i {\n    j\n})",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "arguments",
     "sourceIn": "(|| -> i { j })",
     "wrappedOffset": 1,
-    "wrappedText": "f(|| -> i {\n    j\n});"
+    "wrappedText": "f(| | -> i {\n    j\n});"
   },
   {
     "expectedOutput": "|(b, c)| b.push(c)",
@@ -107530,15 +108920,53 @@
     "wrappedText": "f(e);"
   },
   {
+    "expectedOutput": "| | -> i {\n    j\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 352,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 433,
+          "_attribute_item": [],
+          "_expression": {
+            "$type": 381,
+            "_async": false,
+            "_body": {
+              "$type": 313,
+              "_statements": [],
+              "_trailing_expression": {
+                "$text": "j",
+                "$type": 1
+              }
+            },
+            "_move": false,
+            "_parameters": {
+              "$type": 302
+            },
+            "_return_type": {
+              "$text": "i",
+              "$type": 1
+            },
+            "_static": false
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "arguments_elements",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(arguments_elements item: (argument (closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier)))))",
-    "expectedSourceOut": "|| -> i {\n    j\n}",
+    "expectedSourceOut": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "arguments_elements",
     "sourceIn": "|| -> i { j }",
     "wrappedOffset": 2,
-    "wrappedText": "f(|| -> i {\n    j\n});"
+    "wrappedText": "f(| | -> i {\n    j\n});"
   },
   {
     "expectedOutput": "|(b, c)| b.push(c)",
@@ -107813,15 +109241,47 @@
     "wrappedText": "f(e);"
   },
   {
+    "expectedOutput": "| | -> i {\n    j\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 433,
+      "_attribute_item": [],
+      "_expression": {
+        "$type": 381,
+        "_async": false,
+        "_body": {
+          "$type": 313,
+          "_statements": [],
+          "_trailing_expression": {
+            "$text": "j",
+            "$type": 1
+          }
+        },
+        "_move": false,
+        "_parameters": {
+          "$type": 302
+        },
+        "_return_type": {
+          "$text": "i",
+          "$type": 1
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "argument",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(argument (closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier))))",
-    "expectedSourceOut": "|| -> i {\n    j\n}",
+    "expectedSourceOut": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "argument",
     "sourceIn": "|| -> i { j }",
     "wrappedOffset": 2,
-    "wrappedText": "f(|| -> i {\n    j\n});"
+    "wrappedText": "f(| | -> i {\n    j\n});"
   },
   {
     "expectedOutput": "|(b, c)| b.push(c)",
@@ -108094,15 +109554,25 @@
     "wrappedText": "fn _f() { let _ = |mut e| a; }"
   },
   {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
   },
   {
     "expectedOutput": "(b, c)",
@@ -108444,15 +109914,43 @@
     "wrappedText": "fn _f() { let _ = {\n    j\n}; }"
   },
   {
+    "expectedOutput": "| | -> i {\n    j\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 381,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [],
+        "_trailing_expression": {
+          "$text": "j",
+          "$type": 1
+        }
+      },
+      "_move": false,
+      "_parameters": {
+        "$type": 302
+      },
+      "_return_type": {
+        "$text": "i",
+        "$type": 1
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_block",
+    "source": "\na.map(|(b, c)| b.push(c));\nd.map(move |mut e| {\n    f(e);\n    g(e)\n});\nh(|| -> i { j });\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(closure_expression_block parameters: (closure_parameters) return_type: (identifier) body: (block trailing_expression: (identifier)))",
-    "expectedSourceOut": "|| -> i {\n    j\n}",
+    "expectedSourceOut": "| | -> i {\n    j\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_block",
     "sourceIn": "|| -> i { j }",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || -> i {\n    j\n}; }"
+    "wrappedText": "fn _f() { let _ = | | -> i {\n    j\n}; }"
   },
   {
     "expectedOutput": "\na.map(|b: usize| b.push(c));\n",
@@ -109491,26 +110989,212 @@
     "wrappedText": "fn _f(b: usize) {}"
   },
   {
+    "expectedOutput": "\nmove | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 182,
+          "_content": {
+            "$type": 405,
+            "_expression": {
+              "$type": 382,
+              "_async": false,
+              "_body": {
+                "$type": 313,
+                "_statements": [
+                  {
+                    "$type": 182,
+                    "_content": {
+                      "$type": 297,
+                      "_body": {
+                        "$type": 313,
+                        "_statements": [
+                          {
+                            "$type": 182,
+                            "_content": {
+                              "$type": 405,
+                              "_expression": {
+                                "$type": 275,
+                                "_expression": {
+                                  "$text": "i",
+                                  "$type": 1
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "$type": 182,
+                            "_content": {
+                              "$type": 405,
+                              "_expression": {
+                                "$type": 272,
+                                "_left": {
+                                  "$text": "i",
+                                  "$type": 1
+                                },
+                                "_operator": 91,
+                                "_right": {
+                                  "$type": 143,
+                                  "_content": "1"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "_condition": {
+                        "$type": 270,
+                        "_left": {
+                          "$text": "i",
+                          "$type": 1
+                        },
+                        "_operator": 85,
+                        "_right": {
+                          "$text": "n",
+                          "$type": 1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "$type": 182,
+                    "_content": {
+                      "$type": 405,
+                      "_expression": {
+                        "$type": 274
+                      }
+                    }
+                  }
+                ]
+              },
+              "_move": true,
+              "_parameters": {
+                "$type": 302
+              },
+              "_static": false
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_terminated expression: (return_expression))))))))",
-    "expectedSourceOut": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
+    "expectedSourceOut": "\nmove | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+    "wrappedText": "\nmove | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+  },
+  {
+    "expectedOutput": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "grammar": "rust",
+    "input": {
+      "$type": 182,
+      "_content": {
+        "$type": 405,
+        "_expression": {
+          "$type": 382,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 297,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": [
+                      {
+                        "$type": 182,
+                        "_content": {
+                          "$type": 405,
+                          "_expression": {
+                            "$type": 275,
+                            "_expression": {
+                              "$text": "i",
+                              "$type": 1
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "$type": 182,
+                        "_content": {
+                          "$type": 405,
+                          "_expression": {
+                            "$type": 272,
+                            "_left": {
+                              "$text": "i",
+                              "$type": 1
+                            },
+                            "_operator": 91,
+                            "_right": {
+                              "$type": 143,
+                              "_content": "1"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "_condition": {
+                    "$type": 270,
+                    "_left": {
+                      "$text": "i",
+                      "$type": 1
+                    },
+                    "_operator": 85,
+                    "_right": {
+                      "$text": "n",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 274
+                  }
+                }
+              }
+            ]
+          },
+          "_move": true,
+          "_parameters": {
+            "$type": 302
+          },
+          "_static": false
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(expression_statement (expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_terminated expression: (return_expression)))))))",
-    "expectedSourceOut": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "expectedSourceOut": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement",
     "sourceIn": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "wrappedOffset": 0,
-    "wrappedText": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+    "wrappedText": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
   },
   {
     "expectedOutput": "while i <= n {\n    yield i;\n    i += 1;\n}",
@@ -109679,15 +111363,102 @@
     "wrappedText": "return;\n"
   },
   {
+    "expectedOutput": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "grammar": "rust",
+    "input": {
+      "$type": 405,
+      "_expression": {
+        "$type": 382,
+        "_async": false,
+        "_body": {
+          "$type": 313,
+          "_statements": [
+            {
+              "$type": 182,
+              "_content": {
+                "$type": 297,
+                "_body": {
+                  "$type": 313,
+                  "_statements": [
+                    {
+                      "$type": 182,
+                      "_content": {
+                        "$type": 405,
+                        "_expression": {
+                          "$type": 275,
+                          "_expression": {
+                            "$text": "i",
+                            "$type": 1
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "$type": 182,
+                      "_content": {
+                        "$type": 405,
+                        "_expression": {
+                          "$type": 272,
+                          "_left": {
+                            "$text": "i",
+                            "$type": 1
+                          },
+                          "_operator": 91,
+                          "_right": {
+                            "$type": 143,
+                            "_content": "1"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "_condition": {
+                  "$type": 270,
+                  "_left": {
+                    "$text": "i",
+                    "$type": 1
+                  },
+                  "_operator": 85,
+                  "_right": {
+                    "$text": "n",
+                    "$type": 1
+                  }
+                }
+              }
+            },
+            {
+              "$type": 182,
+              "_content": {
+                "$type": 405,
+                "_expression": {
+                  "$type": 274
+                }
+              }
+            }
+          ]
+        },
+        "_move": true,
+        "_parameters": {
+          "$type": 302
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement_terminated",
+    "source": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(expression_statement_terminated expression: (closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_terminated expression: (return_expression))))))",
-    "expectedSourceOut": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
+    "expectedSourceOut": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "expression_statement_terminated",
     "sourceIn": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};",
     "wrappedOffset": 0,
-    "wrappedText": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+    "wrappedText": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
   },
   {
     "expectedOutput": "yield i;",
@@ -109775,26 +111546,120 @@
     "wrappedText": "return;\n"
   },
   {
+    "expectedOutput": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 382,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 297,
+              "_body": {
+                "$type": 313,
+                "_statements": [
+                  {
+                    "$type": 182,
+                    "_content": {
+                      "$type": 405,
+                      "_expression": {
+                        "$type": 275,
+                        "_expression": {
+                          "$text": "i",
+                          "$type": 1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "$type": 182,
+                    "_content": {
+                      "$type": 405,
+                      "_expression": {
+                        "$type": 272,
+                        "_left": {
+                          "$text": "i",
+                          "$type": 1
+                        },
+                        "_operator": 91,
+                        "_right": {
+                          "$type": 143,
+                          "_content": "1"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "_condition": {
+                "$type": 270,
+                "_left": {
+                  "$text": "i",
+                  "$type": 1
+                },
+                "_operator": 85,
+                "_right": {
+                  "$text": "n",
+                  "$type": 1
+                }
+              }
+            }
+          },
+          {
+            "$type": 182,
+            "_content": {
+              "$type": 405,
+              "_expression": {
+                "$type": 274
+              }
+            }
+          }
+        ]
+      },
+      "_move": true,
+      "_parameters": {
+        "$type": 302
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_expr",
+    "source": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (block statements: (expression_statement (while_expression condition: (binary_expression left: (identifier) right: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (yield_expression expression: (identifier)))) statements: (expression_statement (expression_statement_terminated expression: (compound_assignment_expr left: (identifier) right: (integer_literal_decimal))))))) statements: (expression_statement (expression_statement_terminated expression: (return_expression)))))",
-    "expectedSourceOut": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
+    "expectedSourceOut": "move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = move || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}; }"
+    "wrappedText": "fn _f() { let _ = move | | {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}; }"
+  },
+  {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\nmove || {\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n};\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
   },
   {
     "expectedOutput": "{\n    while i <= n {\n        yield i;\n        i += 1;\n    }\n    return;\n}",
@@ -164388,15 +166253,309 @@
     "wrappedText": "fn _f() { let _ = match x { E::safe => {} }; }"
   },
   {
+    "expectedOutput": "\nfn f() {\n    let _ = |a: u8, b: u8,| a;\n}\n\nfn f() {\n    let g = |a,| a;\n}\n\nfn f() {\n    let g = |a, b,| a;\n}\n\nfn f() {\n    let _ = | | 1;\n}\n\nfn f() {\n    let g = |(1 | 2 | _)| 0;\n}\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": 440,
+                "_value": {
+                  "$type": 382,
+                  "_async": false,
+                  "_body": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_move": false,
+                  "_parameters": {
+                    "$type": 302,
+                    "_parameters": {
+                      "$type": 372,
+                      "_delimiter": 2,
+                      "_item": [
+                        {
+                          "$type": 235,
+                          "_mutable": false,
+                          "_name": {
+                            "$text": "a",
+                            "$type": 1
+                          },
+                          "_type": 61
+                        },
+                        {
+                          "$type": 235,
+                          "_mutable": false,
+                          "_name": {
+                            "$text": "b",
+                            "$type": 1
+                          },
+                          "_type": 61
+                        }
+                      ]
+                    }
+                  },
+                  "_static": false
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": {
+                  "$text": "g",
+                  "$type": 1
+                },
+                "_value": {
+                  "$type": 382,
+                  "_async": false,
+                  "_body": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_move": false,
+                  "_parameters": {
+                    "$type": 302,
+                    "_parameters": {
+                      "$type": 372,
+                      "_delimiter": 2,
+                      "_item": [
+                        {
+                          "$type": 496,
+                          "_content": {
+                            "$text": "a",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "_static": false
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": {
+                  "$text": "g",
+                  "$type": 1
+                },
+                "_value": {
+                  "$type": 382,
+                  "_async": false,
+                  "_body": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_move": false,
+                  "_parameters": {
+                    "$type": 302,
+                    "_parameters": {
+                      "$type": 372,
+                      "_delimiter": 2,
+                      "_item": [
+                        {
+                          "$type": 496,
+                          "_content": {
+                            "$text": "a",
+                            "$type": 1
+                          }
+                        },
+                        {
+                          "$type": 496,
+                          "_content": {
+                            "$text": "b",
+                            "$type": 1
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "_static": false
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": 440,
+                "_value": {
+                  "$type": 382,
+                  "_async": false,
+                  "_body": {
+                    "$type": 143,
+                    "_content": "1"
+                  },
+                  "_move": false,
+                  "_parameters": {
+                    "$type": 302
+                  },
+                  "_static": false
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": {
+                  "$text": "g",
+                  "$type": 1
+                },
+                "_value": {
+                  "$type": 382,
+                  "_async": false,
+                  "_body": {
+                    "$type": 143,
+                    "_content": "0"
+                  },
+                  "_move": false,
+                  "_parameters": {
+                    "$type": 302,
+                    "_parameters": {
+                      "$type": 372,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$type": 496,
+                          "_content": {
+                            "$type": 441,
+                            "_pattern": {
+                              "$type": 444,
+                              "_elements": {
+                                "$type": 357,
+                                "_item": [
+                                  {
+                                    "$type": 143,
+                                    "_content": "1"
+                                  },
+                                  {
+                                    "$type": 143,
+                                    "_content": "2"
+                                  },
+                                  440
+                                ]
+                              },
+                              "_leading_vert": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "_static": false
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nfn f() { let _ = |a: u8, b: u8,| a; }\nfn f() { let g = |a,| a; }\nfn f() { let g = |a, b,| a; }\nfn f() { let _ = || 1; }\nfn f() { let g = |(1 | 2 | _)| 0; }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameters_elements item: (parameter name: (identifier) type: (primitive_type)) item: (parameter name: (identifier) type: (primitive_type)))) body: (identifier))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (identifier) value: (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameters_elements item: (closure_parameter (identifier)))) body: (identifier))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (identifier) value: (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameters_elements item: (closure_parameter (identifier)) item: (closure_parameter (identifier)))) body: (identifier))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (identifier) value: (closure_expression_expr parameters: (closure_parameters parameters: (closure_parameters_elements item: (closure_parameter (parenthesized_pattern pattern: (or_pattern_list elements: (or_pattern_elements item: (integer_literal_decimal) item: (integer_literal_decimal) item: (wildcard_pattern))))))) body: (integer_literal_decimal))))))",
-    "expectedSourceOut": "\nfn f() {\n    let _ = |a: u8, b: u8,| a;\n}\n\nfn f() {\n    let g = |a,| a;\n}\n\nfn f() {\n    let g = |a, b,| a;\n}\n\nfn f() {\n    let _ = || 1;\n}\n\nfn f() {\n    let g = |(1 | 2 | _)| 0;\n}\n",
+    "expectedSourceOut": "\nfn f() {\n    let _ = |a: u8, b: u8,| a;\n}\n\nfn f() {\n    let g = |a,| a;\n}\n\nfn f() {\n    let g = |a, b,| a;\n}\n\nfn f() {\n    let _ = | | 1;\n}\n\nfn f() {\n    let g = |(1 | 2 | _)| 0;\n}\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nfn f() { let _ = |a: u8, b: u8,| a; }\nfn f() { let g = |a,| a; }\nfn f() { let g = |a, b,| a; }\nfn f() { let _ = || 1; }\nfn f() { let g = |(1 | 2 | _)| 0; }\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nfn f() {\n    let _ = |a: u8, b: u8,| a;\n}\n\nfn f() {\n    let g = |a,| a;\n}\n\nfn f() {\n    let g = |a, b,| a;\n}\n\nfn f() {\n    let _ = || 1;\n}\n\nfn f() {\n    let g = |(1 | 2 | _)| 0;\n}\n"
+    "wrappedText": "\nfn f() {\n    let _ = |a: u8, b: u8,| a;\n}\n\nfn f() {\n    let g = |a,| a;\n}\n\nfn f() {\n    let g = |a, b,| a;\n}\n\nfn f() {\n    let _ = | | 1;\n}\n\nfn f() {\n    let g = |(1 | 2 | _)| 0;\n}\n"
   },
   {
     "expectedOutput": "fn f() {\n    let _ = |a: u8, b: u8,| a;\n}",
@@ -164627,15 +166786,59 @@
     "wrappedText": "fn f() {\n    let g = |a, b,| a;\n}"
   },
   {
+    "expectedOutput": "fn f() {\n    let _ = | | 1;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 225,
+            "_mutable": false,
+            "_name": 440,
+            "_value": {
+              "$type": 382,
+              "_async": false,
+              "_body": {
+                "$type": 143,
+                "_content": "1"
+              },
+              "_move": false,
+              "_parameters": {
+                "$type": 302
+              },
+              "_static": false
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { let _ = |a: u8, b: u8,| a; }\nfn f() { let g = |a,| a; }\nfn f() { let g = |a, b,| a; }\nfn f() { let _ = || 1; }\nfn f() { let g = |(1 | 2 | _)| 0; }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))))",
-    "expectedSourceOut": "fn f() {\n    let _ = || 1;\n}",
+    "expectedSourceOut": "fn f() {\n    let _ = | | 1;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_item",
     "sourceIn": "fn f() { let _ = || 1; }",
     "wrappedOffset": 0,
-    "wrappedText": "fn f() {\n    let _ = || 1;\n}"
+    "wrappedText": "fn f() {\n    let _ = | | 1;\n}"
   },
   {
     "expectedOutput": "fn f() {\n    let g = |(1 | 2 | _)| 0;\n}",
@@ -165017,15 +167220,45 @@
     "wrappedText": "fn _f() { let _ = {\n    let g = |a, b,| a;\n}; }"
   },
   {
+    "expectedOutput": "{\n    let _ = | | 1;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 225,
+          "_mutable": false,
+          "_name": 440,
+          "_value": {
+            "$type": 382,
+            "_async": false,
+            "_body": {
+              "$type": 143,
+              "_content": "1"
+            },
+            "_move": false,
+            "_parameters": {
+              "$type": 302
+            },
+            "_static": false
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { let _ = |a: u8, b: u8,| a; }\nfn f() { let g = |a,| a; }\nfn f() { let g = |a, b,| a; }\nfn f() { let _ = || 1; }\nfn f() { let g = |(1 | 2 | _)| 0; }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal))))",
-    "expectedSourceOut": "{\n    let _ = || 1;\n}",
+    "expectedSourceOut": "{\n    let _ = | | 1;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ let _ = || 1; }",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = {\n    let _ = || 1;\n}; }"
+    "wrappedText": "fn _f() { let _ = {\n    let _ = | | 1;\n}; }"
   },
   {
     "expectedOutput": "{\n    let g = |(1 | 2 | _)| 0;\n}",
@@ -165273,15 +167506,40 @@
     "wrappedText": "let g = |a, b,| a;"
   },
   {
+    "expectedOutput": "let _ = | | 1;",
+    "grammar": "rust",
+    "input": {
+      "$type": 225,
+      "_mutable": false,
+      "_name": 440,
+      "_value": {
+        "$type": 382,
+        "_async": false,
+        "_body": {
+          "$type": 143,
+          "_content": "1"
+        },
+        "_move": false,
+        "_parameters": {
+          "$type": 302
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "let_declaration",
+    "source": "\nfn f() { let _ = |a: u8, b: u8,| a; }\nfn f() { let g = |a,| a; }\nfn f() { let g = |a, b,| a; }\nfn f() { let _ = || 1; }\nfn f() { let g = |(1 | 2 | _)| 0; }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal)))",
-    "expectedSourceOut": "let _ = || 1;",
+    "expectedSourceOut": "let _ = | | 1;",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_declaration",
     "sourceIn": "let _ = || 1;",
     "wrappedOffset": 0,
-    "wrappedText": "let _ = || 1;"
+    "wrappedText": "let _ = | | 1;"
   },
   {
     "expectedOutput": "let g = |(1 | 2 | _)| 0;",
@@ -165503,15 +167761,35 @@
     "wrappedText": "fn _f() { let _ = |a, b,| a; }"
   },
   {
+    "expectedOutput": "| | 1",
+    "grammar": "rust",
+    "input": {
+      "$type": 382,
+      "_async": false,
+      "_body": {
+        "$type": 143,
+        "_content": "1"
+      },
+      "_move": false,
+      "_parameters": {
+        "$type": 302
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_expr",
+    "source": "\nfn f() { let _ = |a: u8, b: u8,| a; }\nfn f() { let g = |a,| a; }\nfn f() { let g = |a, b,| a; }\nfn f() { let _ = || 1; }\nfn f() { let g = |(1 | 2 | _)| 0; }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (integer_literal_decimal))",
-    "expectedSourceOut": "|| 1",
+    "expectedSourceOut": "| | 1",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "|| 1",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || 1; }"
+    "wrappedText": "fn _f() { let _ = | | 1; }"
   },
   {
     "expectedOutput": "|(1 | 2 | _)| 0",
@@ -165695,15 +167973,25 @@
     "wrappedText": "fn _f() { let _ = |a, b,| a; }"
   },
   {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\nfn f() { let _ = |a: u8, b: u8,| a; }\nfn f() { let g = |a,| a; }\nfn f() { let g = |a, b,| a; }\nfn f() { let _ = || 1; }\nfn f() { let g = |(1 | 2 | _)| 0; }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
   },
   {
     "expectedOutput": "|(1 | 2 | _)|",
@@ -173803,15 +176091,480 @@
     "wrappedText": "fn _f() { let _ = 1; }"
   },
   {
+    "expectedOutput": "\nfn f() {\n    'a: {\n        break 'a;\n    }\n}\n\nfn f() -> u8 {\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}\n\nfn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}\n\nfn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}\n\nfn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}\n\nstruct S<const N: usize = 'a: {\n    1\n}>;\nfn f() {\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}\n",
+    "grammar": "rust",
+    "input": {
+      "$errors": [],
+      "$type": 179,
+      "_statements": [
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 373,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": [
+                      {
+                        "$type": 182,
+                        "_content": {
+                          "$type": 405,
+                          "_expression": {
+                            "$type": 304,
+                            "_label": {
+                              "$type": 303,
+                              "_name": {
+                                "$text": "a",
+                                "$type": 1
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "_label": {
+                    "$type": 303,
+                    "_name": {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": {
+                  "$text": "x",
+                  "$type": 1
+                },
+                "_value": {
+                  "$type": 373,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": [],
+                    "_trailing_expression": {
+                      "$type": 304,
+                      "_expression": {
+                        "$type": 143,
+                        "_content": "1"
+                      },
+                      "_label": {
+                        "$type": 303,
+                        "_name": {
+                          "$text": "a",
+                          "$type": 1
+                        }
+                      }
+                    }
+                  },
+                  "_label": {
+                    "$type": 303,
+                    "_name": {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  }
+                }
+              }
+            ],
+            "_trailing_expression": {
+              "$text": "x",
+              "$type": 1
+            }
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_return_type": 61,
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 373,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": [],
+                    "_trailing_expression": {
+                      "$type": 304,
+                      "_expression": {
+                        "$type": 143,
+                        "_content": "1"
+                      },
+                      "_label": {
+                        "$type": 303,
+                        "_name": {
+                          "$text": "a",
+                          "$type": 1
+                        }
+                      }
+                    }
+                  },
+                  "_label": {
+                    "$type": 303,
+                    "_name": {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_return_type": 61,
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 225,
+                "_mutable": false,
+                "_name": 440,
+                "_value": {
+                  "$type": 382,
+                  "_async": false,
+                  "_body": {
+                    "$type": 373,
+                    "_body": {
+                      "$type": 313,
+                      "_statements": [
+                        {
+                          "$type": 182,
+                          "_content": {
+                            "$type": 405,
+                            "_expression": {
+                              "$type": 304,
+                              "_label": {
+                                "$type": 303,
+                                "_name": {
+                                  "$text": "a",
+                                  "$type": 1
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "_label": {
+                      "$type": 303,
+                      "_name": {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    }
+                  },
+                  "_move": false,
+                  "_parameters": {
+                    "$type": 302
+                  },
+                  "_static": false
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 292,
+                  "_body": {
+                    "$type": 293,
+                    "_match_block_arms": {
+                      "$type": 436,
+                      "_arms": [
+                        {
+                          "$type": 295,
+                          "_attributes": [],
+                          "_body": {
+                            "$type": 373,
+                            "_body": {
+                              "$type": 313,
+                              "_statements": [
+                                {
+                                  "$type": 182,
+                                  "_content": {
+                                    "$type": 405,
+                                    "_expression": {
+                                      "$type": 304,
+                                      "_label": {
+                                        "$type": 303,
+                                        "_name": {
+                                          "$text": "a",
+                                          "$type": 1
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            "_label": {
+                              "$type": 303,
+                              "_name": {
+                                "$text": "a",
+                                "$type": 1
+                              }
+                            }
+                          },
+                          "_match": {
+                            "$type": 296,
+                            "_pattern": 440
+                          },
+                          "_trailing_comma": 0
+                        }
+                      ]
+                    }
+                  },
+                  "_subject": {
+                    "$text": "x",
+                    "$type": 1
+                  }
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        },
+        {
+          "$type": 454,
+          "_name": {
+            "$text": "S",
+            "$type": 1
+          },
+          "_type_parameters": {
+            "$type": 221,
+            "_elements": {
+              "$type": 347,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 455,
+                  "_attribute_item": [],
+                  "_content": {
+                    "$type": 222,
+                    "_default": {
+                      "$type": 373,
+                      "_body": {
+                        "$type": 313,
+                        "_statements": [],
+                        "_trailing_expression": {
+                          "$type": 143,
+                          "_content": "1"
+                        }
+                      },
+                      "_label": {
+                        "$type": 303,
+                        "_name": {
+                          "$text": "a",
+                          "$type": 1
+                        }
+                      }
+                    },
+                    "_name": {
+                      "$text": "N",
+                      "$type": 1
+                    },
+                    "_type": 72
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$type": 211,
+          "_async": false,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 287,
+                  "_condition": {
+                    "$type": 373,
+                    "_body": {
+                      "$type": 313,
+                      "_statements": [],
+                      "_trailing_expression": 118
+                    },
+                    "_label": {
+                      "$type": 303,
+                      "_name": {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    }
+                  },
+                  "_consequence": {
+                    "$type": 313,
+                    "_statements": []
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 298,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": []
+                  },
+                  "_label": {
+                    "$type": 303,
+                    "_name": {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 297,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": []
+                  },
+                  "_condition": 118,
+                  "_label": {
+                    "$type": 303,
+                    "_name": {
+                      "$text": "b",
+                      "$type": 1
+                    }
+                  }
+                }
+              },
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 299,
+                  "_body": {
+                    "$type": 313,
+                    "_statements": []
+                  },
+                  "_iterable": {
+                    "$text": "x",
+                    "$type": 1
+                  },
+                  "_label": {
+                    "$type": 303,
+                    "_name": {
+                      "$text": "c",
+                      "$type": 1
+                    }
+                  },
+                  "_target": 440
+                }
+              }
+            ]
+          },
+          "_const": false,
+          "_defaultness": false,
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 232
+          },
+          "_unsafe": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (let_declaration name: (identifier) value: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))) trailing_expression: (identifier))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))))) statements: (struct_item_unit name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (if_expression condition: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))) statements: (expression_statement (loop_expression label: (label name: (identifier)) body: (block))) statements: (expression_statement (while_expression label: (label name: (identifier)) condition: (boolean_literal) body: (block))) statements: (expression_statement (for_expression label: (label name: (identifier)) target: (wildcard_pattern) iterable: (identifier) body: (block))))))",
-    "expectedSourceOut": "\nfn f() {\n    'a: {\n        break 'a;\n    }\n}\n\nfn f() -> u8 {\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}\n\nfn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}\n\nfn f() {\n    let _ = || 'a: {\n        break 'a;\n    };\n}\n\nfn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}\n\nstruct S<const N: usize = 'a: {\n    1\n}>;\nfn f() {\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}\n",
+    "expectedSourceOut": "\nfn f() {\n    'a: {\n        break 'a;\n    }\n}\n\nfn f() -> u8 {\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}\n\nfn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}\n\nfn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}\n\nfn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}\n\nstruct S<const N: usize = 'a: {\n    1\n}>;\nfn f() {\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}\n",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "source_file",
     "sourceIn": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nfn f() {\n    'a: {\n        break 'a;\n    }\n}\n\nfn f() -> u8 {\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}\n\nfn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}\n\nfn f() {\n    let _ = || 'a: {\n        break 'a;\n    };\n}\n\nfn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}\n\nstruct S<const N: usize = 'a: {\n    1\n}>;\nfn f() {\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}\n"
+    "wrappedText": "\nfn f() {\n    'a: {\n        break 'a;\n    }\n}\n\nfn f() -> u8 {\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}\n\nfn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}\n\nfn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}\n\nfn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}\n\nstruct S<const N: usize = 'a: {\n    1\n}>;\nfn f() {\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}\n"
   },
   {
     "expectedOutput": "fn f() {\n    'a: {\n        break 'a;\n    }\n}",
@@ -174032,15 +176785,86 @@
     "wrappedText": "fn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}"
   },
   {
+    "expectedOutput": "fn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 211,
+      "_async": false,
+      "_body": {
+        "$type": 313,
+        "_statements": [
+          {
+            "$type": 225,
+            "_mutable": false,
+            "_name": 440,
+            "_value": {
+              "$type": 382,
+              "_async": false,
+              "_body": {
+                "$type": 373,
+                "_body": {
+                  "$type": 313,
+                  "_statements": [
+                    {
+                      "$type": 182,
+                      "_content": {
+                        "$type": 405,
+                        "_expression": {
+                          "$type": 304,
+                          "_label": {
+                            "$type": 303,
+                            "_name": {
+                              "$text": "a",
+                              "$type": 1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "_label": {
+                  "$type": 303,
+                  "_name": {
+                    "$text": "a",
+                    "$type": 1
+                  }
+                }
+              },
+              "_move": false,
+              "_parameters": {
+                "$type": 302
+              },
+              "_static": false
+            }
+          }
+        ]
+      },
+      "_const": false,
+      "_defaultness": false,
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 232
+      },
+      "_unsafe": false
+    },
+    "kind": "render",
+    "pattern": "function_item",
+    "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))",
-    "expectedSourceOut": "fn f() {\n    let _ = || 'a: {\n        break 'a;\n    };\n}",
+    "expectedSourceOut": "fn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "function_item",
     "sourceIn": "fn f() { let _ = || 'a: { break 'a; }; }",
     "wrappedOffset": 0,
-    "wrappedText": "fn f() {\n    let _ = || 'a: {\n        break 'a;\n    };\n}"
+    "wrappedText": "fn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}"
   },
   {
     "expectedOutput": "fn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}",
@@ -174668,15 +177492,72 @@
     "wrappedText": "fn _f() { let _ = {\n    break 'a 1\n}; }"
   },
   {
+    "expectedOutput": "{\n    let _ = | | 'a: {\n        break 'a;\n    };\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 313,
+      "_statements": [
+        {
+          "$type": 225,
+          "_mutable": false,
+          "_name": 440,
+          "_value": {
+            "$type": 382,
+            "_async": false,
+            "_body": {
+              "$type": 373,
+              "_body": {
+                "$type": 313,
+                "_statements": [
+                  {
+                    "$type": 182,
+                    "_content": {
+                      "$type": 405,
+                      "_expression": {
+                        "$type": 304,
+                        "_label": {
+                          "$type": 303,
+                          "_name": {
+                            "$text": "a",
+                            "$type": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "_label": {
+                "$type": 303,
+                "_name": {
+                  "$text": "a",
+                  "$type": 1
+                }
+              }
+            },
+            "_move": false,
+            "_parameters": {
+              "$type": 302
+            },
+            "_static": false
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))",
-    "expectedSourceOut": "{\n    let _ = || 'a: {\n        break 'a;\n    };\n}",
+    "expectedSourceOut": "{\n    let _ = | | 'a: {\n        break 'a;\n    };\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{ let _ = || 'a: { break 'a; }; }",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = {\n    let _ = || 'a: {\n        break 'a;\n    };\n}; }"
+    "wrappedText": "fn _f() { let _ = {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}; }"
   },
   {
     "expectedOutput": "{\n    break 'a;\n}",
@@ -176491,15 +179372,67 @@
     "wrappedText": "let x = 'a: {\n    break 'a 1\n};"
   },
   {
+    "expectedOutput": "let _ = | | 'a: {\n    break 'a;\n};",
+    "grammar": "rust",
+    "input": {
+      "$type": 225,
+      "_mutable": false,
+      "_name": 440,
+      "_value": {
+        "$type": 382,
+        "_async": false,
+        "_body": {
+          "$type": 373,
+          "_body": {
+            "$type": 313,
+            "_statements": [
+              {
+                "$type": 182,
+                "_content": {
+                  "$type": 405,
+                  "_expression": {
+                    "$type": 304,
+                    "_label": {
+                      "$type": 303,
+                      "_name": {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "_label": {
+            "$type": 303,
+            "_name": {
+              "$text": "a",
+              "$type": 1
+            }
+          }
+        },
+        "_move": false,
+        "_parameters": {
+          "$type": 302
+        },
+        "_static": false
+      }
+    },
+    "kind": "render",
+    "pattern": "let_declaration",
+    "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))",
-    "expectedSourceOut": "let _ = || 'a: {\n    break 'a;\n};",
+    "expectedSourceOut": "let _ = | | 'a: {\n    break 'a;\n};",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "let_declaration",
     "sourceIn": "let _ = || 'a: { break 'a; };",
     "wrappedOffset": 0,
-    "wrappedText": "let _ = || 'a: {\n    break 'a;\n};"
+    "wrappedText": "let _ = | | 'a: {\n    break 'a;\n};"
   },
   {
     "expectedOutput": "1",
@@ -176566,28 +179499,85 @@
     "sourceIn": "1",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 1; }"
+  },
+  {
+    "expectedOutput": "| | 'a: {\n    break 'a;\n}",
+    "grammar": "rust",
+    "input": {
+      "$type": 382,
+      "_async": false,
+      "_body": {
+        "$type": 373,
+        "_body": {
+          "$type": 313,
+          "_statements": [
+            {
+              "$type": 182,
+              "_content": {
+                "$type": 405,
+                "_expression": {
+                  "$type": 304,
+                  "_label": {
+                    "$type": 303,
+                    "_name": {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "_label": {
+          "$type": 303,
+          "_name": {
+            "$text": "a",
+            "$type": 1
+          }
+        }
+      },
+      "_move": false,
+      "_parameters": {
+        "$type": 302
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "closure_expression_expr",
+    "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))",
-    "expectedSourceOut": "|| 'a: {\n    break 'a;\n}",
+    "expectedSourceOut": "| | 'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_expression_expr",
     "sourceIn": "|| 'a: { break 'a; }",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || 'a: {\n    break 'a;\n}; }"
+    "wrappedText": "fn _f() { let _ = | | 'a: {\n    break 'a;\n}; }"
+  },
+  {
+    "expectedOutput": "| |",
+    "grammar": "rust",
+    "input": {
+      "$type": 302
+    },
+    "kind": "render",
+    "pattern": "closure_parameters",
+    "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(closure_parameters)",
-    "expectedSourceOut": "||",
+    "expectedSourceOut": "| |",
     "grammar": "rust",
     "kind": "roundtrip",
     "pattern": "closure_parameters",
     "sourceIn": "||",
     "wrappedOffset": 18,
-    "wrappedText": "fn _f() { let _ = || a; }"
+    "wrappedText": "fn _f() { let _ = | | a; }"
   },
   {
     "expectedOutput": "match x {\n    _ => 'a: {\n        break 'a;\n    }\n}",

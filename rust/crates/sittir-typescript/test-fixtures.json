@@ -9040,81 +9040,270 @@
     "wrappedText": "enum T { Bleez, B, }"
   },
   {
+    "expectedOutput": "\ndeclare namespace Foo {\n  export interface Bar {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$errors": [],
+      "$type": 192,
+      "_statements": [
+        {
+          "$type": 312,
+          "_content": {
+            "$type": 315,
+            "_body": {
+              "$type": 213,
+              "_statements": [
+                {
+                  "$type": 506,
+                  "_attributes": [],
+                  "_declaration": {
+                    "$type": 319,
+                    "_body": {
+                      "$type": 549
+                    },
+                    "_name": {
+                      "$text": "Bar",
+                      "$type": 1
+                    }
+                  }
+                }
+              ],
+              "_terminator": 170
+            },
+            "_name": {
+              "$text": "Foo",
+              "$type": 1
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(program statements: (ambient_declaration (internal_module name: (identifier) body: (statement_block statements: (exported_declaration_plain declaration: (interface_declaration name: (identifier) body: (interface_body))) terminator: (automatic_semicolon)))))",
-    "expectedSourceOut": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n",
+    "expectedSourceOut": "\ndeclare namespace Foo {\n  export interface Bar {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
+    "wrappedText": "\ndeclare namespace Foo {\n  export interface Bar {}\n}\n"
+  },
+  {
+    "expectedOutput": "declare namespace Foo {\n  export interface Bar {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 312,
+      "_content": {
+        "$type": 315,
+        "_body": {
+          "$type": 213,
+          "_statements": [
+            {
+              "$type": 506,
+              "_attributes": [],
+              "_declaration": {
+                "$type": 319,
+                "_body": {
+                  "$type": 549
+                },
+                "_name": {
+                  "$text": "Bar",
+                  "$type": 1
+                }
+              }
+            }
+          ],
+          "_terminator": 170
+        },
+        "_name": {
+          "$text": "Foo",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "ambient_declaration",
+    "source": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(ambient_declaration (internal_module name: (identifier) body: (statement_block statements: (exported_declaration_plain declaration: (interface_declaration name: (identifier) body: (interface_body))) terminator: (automatic_semicolon))))",
-    "expectedSourceOut": "declare namespace Foo {\n  export interface Bar {\n  }\n}\n",
+    "expectedSourceOut": "declare namespace Foo {\n  export interface Bar {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "ambient_declaration",
     "sourceIn": "declare namespace Foo {\n  export interface Bar {\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "declare namespace Foo {\n  export interface Bar {\n  }\n}\n"
+    "wrappedText": "declare namespace Foo {\n  export interface Bar {}\n}\n"
+  },
+  {
+    "expectedOutput": "namespace Foo {\n  export interface Bar {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 315,
+      "_body": {
+        "$type": 213,
+        "_statements": [
+          {
+            "$type": 506,
+            "_attributes": [],
+            "_declaration": {
+              "$type": 319,
+              "_body": {
+                "$type": 549
+              },
+              "_name": {
+                "$text": "Bar",
+                "$type": 1
+              }
+            }
+          }
+        ],
+        "_terminator": 170
+      },
+      "_name": {
+        "$text": "Foo",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "internal_module",
+    "source": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(internal_module name: (identifier) body: (statement_block statements: (exported_declaration_plain declaration: (interface_declaration name: (identifier) body: (interface_body))) terminator: (automatic_semicolon)))",
-    "expectedSourceOut": "namespace Foo {\n  export interface Bar {\n  }\n}\n",
+    "expectedSourceOut": "namespace Foo {\n  export interface Bar {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "internal_module",
     "sourceIn": "namespace Foo {\n  export interface Bar {\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "namespace Foo {\n  export interface Bar {\n  }\n}\n"
+    "wrappedText": "namespace Foo {\n  export interface Bar {}\n}\n"
+  },
+  {
+    "expectedOutput": "{\n  export interface Bar {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 213,
+      "_statements": [
+        {
+          "$type": 506,
+          "_attributes": [],
+          "_declaration": {
+            "$type": 319,
+            "_body": {
+              "$type": 549
+            },
+            "_name": {
+              "$text": "Bar",
+              "$type": 1
+            }
+          }
+        }
+      ],
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "statement_block",
+    "source": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(statement_block statements: (exported_declaration_plain declaration: (interface_declaration name: (identifier) body: (interface_body))) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "{\n  export interface Bar {\n  }\n}\n",
+    "expectedSourceOut": "{\n  export interface Bar {}\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "statement_block",
     "sourceIn": "{\n  export interface Bar {\n  }\n}",
     "wrappedOffset": 0,
-    "wrappedText": "{\n  export interface Bar {\n  }\n}\n"
+    "wrappedText": "{\n  export interface Bar {}\n}\n"
+  },
+  {
+    "expectedOutput": "export interface Bar {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 506,
+      "_attributes": [],
+      "_declaration": {
+        "$type": 319,
+        "_body": {
+          "$type": 549
+        },
+        "_name": {
+          "$text": "Bar",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "exported_declaration_plain",
+    "source": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(exported_declaration_plain declaration: (interface_declaration name: (identifier) body: (interface_body)))",
-    "expectedSourceOut": "export interface Bar {\n}",
+    "expectedSourceOut": "export interface Bar {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "exported_declaration_plain",
     "sourceIn": "export interface Bar {\n  }",
     "wrappedOffset": 0,
-    "wrappedText": "export interface Bar {\n}"
+    "wrappedText": "export interface Bar {}"
+  },
+  {
+    "expectedOutput": "interface Bar {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 319,
+      "_body": {
+        "$type": 549
+      },
+      "_name": {
+        "$text": "Bar",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "interface_declaration",
+    "source": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration name: (identifier) body: (interface_body))",
-    "expectedSourceOut": "interface Bar {\n}",
+    "expectedSourceOut": "interface Bar {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "interface Bar {\n  }",
     "wrappedOffset": 0,
-    "wrappedText": "interface Bar {\n}"
+    "wrappedText": "interface Bar {}"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 549
+    },
+    "kind": "render",
+    "pattern": "interface_body",
+    "source": "\ndeclare namespace Foo {\n  export interface Bar {\n  }\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{\n}",
+    "expectedSourceOut": "{}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{\n  }",
     "wrappedOffset": 13,
-    "wrappedText": "interface _I {\n}"
+    "wrappedText": "interface _I {}"
   },
   {
     "expectedOutput": "\nnamespace Foo {}\n\nnamespace Bar {\n  var x;\n}\n",
@@ -24220,15 +24409,106 @@
     "wrappedText": "let a!: b;"
   },
   {
+    "expectedOutput": "\nexport default abstract class C {}\n\nexport default class C {}\n\nexport class C {}\n\nexport default interface I {}\n\nexport interface I {}\n",
+    "grammar": "typescript",
+    "input": {
+      "$errors": [],
+      "$type": 192,
+      "_statements": [
+        {
+          "$type": 507,
+          "_attributes": [],
+          "_declaration": {
+            "$type": 313,
+            "_attributes": [],
+            "_body": {
+              "$type": 289,
+              "_members": []
+            },
+            "_name": {
+              "$text": "C",
+              "$type": 1
+            }
+          }
+        },
+        {
+          "$type": 507,
+          "_attributes": [],
+          "_declaration": {
+            "$type": 248,
+            "_attributes": [],
+            "_body": {
+              "$type": 289,
+              "_members": []
+            },
+            "_name": {
+              "$text": "C",
+              "$type": 1
+            },
+            "_terminator": 170
+          }
+        },
+        {
+          "$type": 506,
+          "_attributes": [],
+          "_declaration": {
+            "$type": 248,
+            "_attributes": [],
+            "_body": {
+              "$type": 289,
+              "_members": []
+            },
+            "_name": {
+              "$text": "C",
+              "$type": 1
+            },
+            "_terminator": 170
+          }
+        },
+        {
+          "$type": 507,
+          "_attributes": [],
+          "_declaration": {
+            "$type": 319,
+            "_body": {
+              "$type": 549
+            },
+            "_name": {
+              "$text": "I",
+              "$type": 1
+            }
+          }
+        },
+        {
+          "$type": 506,
+          "_attributes": [],
+          "_declaration": {
+            "$type": 319,
+            "_body": {
+              "$type": 549
+            },
+            "_name": {
+              "$text": "I",
+              "$type": 1
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(program statements: (exported_declaration_default declaration: (abstract_class_declaration name: (identifier) body: (class_body))) statements: (exported_declaration_default declaration: (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))) statements: (exported_declaration_plain declaration: (class_declaration name: (identifier) body: (class_body) terminator: (automatic_semicolon))) statements: (exported_declaration_default declaration: (interface_declaration name: (identifier) body: (interface_body))) statements: (exported_declaration_plain declaration: (interface_declaration name: (identifier) body: (interface_body))))",
-    "expectedSourceOut": "\nexport default abstract class C {}\n\nexport default class C {}\n\nexport class C {}\n\nexport default interface I { }\n\nexport interface I { }\n",
+    "expectedSourceOut": "\nexport default abstract class C {}\n\nexport default class C {}\n\nexport class C {}\n\nexport default interface I {}\n\nexport interface I {}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nexport default abstract class C {}\n\nexport default class C {}\n\nexport class C {}\n\nexport default interface I { }\n\nexport interface I { }\n"
+    "wrappedText": "\nexport default abstract class C {}\n\nexport default class C {}\n\nexport class C {}\n\nexport default interface I {}\n\nexport interface I {}\n"
   },
   {
     "expectedOutput": "export default abstract class C {}",
@@ -24300,15 +24580,36 @@
     "wrappedText": "export default class C {}\n"
   },
   {
+    "expectedOutput": "export default interface I {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 507,
+      "_attributes": [],
+      "_declaration": {
+        "$type": 319,
+        "_body": {
+          "$type": 549
+        },
+        "_name": {
+          "$text": "I",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "exported_declaration_default",
+    "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(exported_declaration_default declaration: (interface_declaration name: (identifier) body: (interface_body)))",
-    "expectedSourceOut": "export default interface I { }",
+    "expectedSourceOut": "export default interface I {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "exported_declaration_default",
     "sourceIn": "export default interface I { }",
     "wrappedOffset": 0,
-    "wrappedText": "export default interface I { }"
+    "wrappedText": "export default interface I {}"
   },
   {
     "expectedOutput": "abstract class C {}",
@@ -24504,59 +24805,134 @@
     "wrappedText": "export class C {}\n"
   },
   {
+    "expectedOutput": "export interface I {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 506,
+      "_attributes": [],
+      "_declaration": {
+        "$type": 319,
+        "_body": {
+          "$type": 549
+        },
+        "_name": {
+          "$text": "I",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "exported_declaration_plain",
+    "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(exported_declaration_plain declaration: (interface_declaration name: (identifier) body: (interface_body)))",
-    "expectedSourceOut": "export interface I { }",
+    "expectedSourceOut": "export interface I {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "exported_declaration_plain",
     "sourceIn": "export interface I { }",
     "wrappedOffset": 0,
-    "wrappedText": "export interface I { }"
+    "wrappedText": "export interface I {}"
+  },
+  {
+    "expectedOutput": "interface I {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 319,
+      "_body": {
+        "$type": 549
+      },
+      "_name": {
+        "$text": "I",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "interface_declaration",
+    "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration name: (identifier) body: (interface_body))",
-    "expectedSourceOut": "interface I { }",
+    "expectedSourceOut": "interface I {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "interface I { }",
     "wrappedOffset": 0,
-    "wrappedText": "interface I { }"
+    "wrappedText": "interface I {}"
+  },
+  {
+    "expectedOutput": "interface I {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 319,
+      "_body": {
+        "$type": 549
+      },
+      "_name": {
+        "$text": "I",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "interface_declaration",
+    "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(interface_declaration name: (identifier) body: (interface_body))",
-    "expectedSourceOut": "interface I { }",
+    "expectedSourceOut": "interface I {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "interface_declaration",
     "sourceIn": "interface I { }",
     "wrappedOffset": 0,
-    "wrappedText": "interface I { }"
+    "wrappedText": "interface I {}"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 549
+    },
+    "kind": "render",
+    "pattern": "interface_body",
+    "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{ }",
     "wrappedOffset": 13,
-    "wrappedText": "interface _I { }"
+    "wrappedText": "interface _I {}"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 549
+    },
+    "kind": "render",
+    "pattern": "interface_body",
+    "source": "\nexport default abstract class C { }\nexport default class C { }\nexport class C { }\nexport default interface I { }\nexport interface I { }\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(interface_body)",
-    "expectedSourceOut": "{ }",
+    "expectedSourceOut": "{}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "interface_body",
     "sourceIn": "{ }",
     "wrappedOffset": 13,
-    "wrappedText": "interface _I { }"
+    "wrappedText": "interface _I {}"
   },
   {
     "expectedOutput": "\nclass A<B, C,> {}\n\nclass D extends A<X, Y,> {}\n",
@@ -60295,15 +60671,448 @@
     "wrappedText": "let _ = Bold | Underline;"
   },
   {
+    "expectedOutput": "\ninterface A {\n  a: string;\n}\n\ninterface B extends A {\n  b: string;\n}\n\ninterface Friend {\n  name: string;\n  favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n  x: T;\n  y: U;\n}\n\ninterface X {\n  hook: {}\n  get(key: Key): Promise<T>\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$errors": [],
+      "$type": 192,
+      "_statements": [
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
+          "$type": 319,
+          "_body": {
+            "$type": 549,
+            "_members": {
+              "$type": 419,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 61
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "A",
+            "$type": 1
+          }
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
+          "$type": 319,
+          "_body": {
+            "$type": 549,
+            "_members": {
+              "$type": 419,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 61
+                  }
+                }
+              ]
+            }
+          },
+          "_extends_type_clause": {
+            "$type": 320,
+            "_type": [
+              {
+                "$text": "A",
+                "$type": 1
+              }
+            ]
+          },
+          "_name": {
+            "$text": "B",
+            "$type": 1
+          }
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
+          "$type": 319,
+          "_body": {
+            "$type": 549,
+            "_members": {
+              "$type": 419,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$text": "name",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 61
+                  }
+                },
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$text": "favoriteColor",
+                    "$type": 1
+                  },
+                  "_optional": true,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 61
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "Friend",
+            "$type": 1
+          }
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
+          "$type": 319,
+          "_body": {
+            "$type": 549,
+            "_members": {
+              "$type": 419,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$text": "x",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": {
+                      "$text": "T",
+                      "$type": 1
+                    }
+                  }
+                },
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$text": "y",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": {
+                      "$text": "U",
+                      "$type": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "G",
+            "$type": 1
+          },
+          "_type_parameters": {
+            "$type": 362,
+            "_elements": {
+              "$type": 382,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 363,
+                  "_const": false,
+                  "_contravariant": false,
+                  "_covariant": false,
+                  "_name": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
+                {
+                  "$type": 363,
+                  "_const": false,
+                  "_constraint": {
+                    "$type": 365,
+                    "_operator": 19,
+                    "_type": {
+                      "$text": "B",
+                      "$type": 1
+                    }
+                  },
+                  "_contravariant": false,
+                  "_covariant": false,
+                  "_name": {
+                    "$text": "U",
+                    "$type": 1
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
+          "$type": 319,
+          "_body": {
+            "$type": 549,
+            "_members": {
+              "$_layout": {
+                "slots": [
+                  {
+                    "separator": 170,
+                    "slot": "_item"
+                  }
+                ]
+              },
+              "$type": 419,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$text": "hook",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": {
+                      "$type": 359
+                    }
+                  }
+                },
+                {
+                  "$type": 486,
+                  "_async": false,
+                  "_generator": false,
+                  "_name": {
+                    "$text": "get",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_parameters": {
+                    "$type": 290,
+                    "_elements": {
+                      "$type": 377,
+                      "_delimiter": 0,
+                      "_item": [
+                        {
+                          "$type": 327,
+                          "_attributes": [],
+                          "_name": {
+                            "$type": 263,
+                            "_content": {
+                              "$text": "key",
+                              "$type": 1
+                            }
+                          },
+                          "_override": false,
+                          "_readonly": false,
+                          "_type": {
+                            "$type": 330,
+                            "_type": {
+                              "$text": "Key",
+                              "$type": 1
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "_readonly": false,
+                  "_return_type": {
+                    "$type": 330,
+                    "_type": {
+                      "$type": 345,
+                      "_type": {
+                        "$text": "Promise",
+                        "$type": 1
+                      },
+                      "_type_arguments": {
+                        "$type": 358,
+                        "_types": {
+                          "$type": 381,
+                          "_delimiter": 0,
+                          "_item": [
+                            {
+                              "$text": "T",
+                              "$type": 1
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "_static": false
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "X",
+            "$type": 1
+          }
+        },
+        {
+          "$type": 319,
+          "_body": {
+            "$type": 549,
+            "_members": {
+              "$type": 419,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 486,
+                  "_accessibility_modifier": 52,
+                  "_async": false,
+                  "_generator": false,
+                  "_name": {
+                    "$text": "toEnum",
+                    "$type": 1
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_parameters": {
+                    "$type": 290
+                  },
+                  "_readonly": false,
+                  "_return_type": {
+                    "$type": 330,
+                    "_type": {
+                      "$text": "Int",
+                      "$type": 1
+                    }
+                  },
+                  "_static": false
+                }
+              ]
+            }
+          },
+          "_extends_type_clause": {
+            "$type": 320,
+            "_type": [
+              {
+                "$text": "Bar",
+                "$type": 1
+              },
+              {
+                "$text": "Baz",
+                "$type": 1
+              },
+              {
+                "$type": 345,
+                "_type": {
+                  "$text": "Foo",
+                  "$type": 1
+                },
+                "_type_arguments": {
+                  "$type": 358,
+                  "_types": {
+                    "$type": 381,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$text": "A",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "_name": {
+            "$text": "Enum",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(program statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type)))))) statements: (interface_declaration name: (identifier) extends_type_clause: (extends_type_clause type: (identifier)) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type)))))) statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type))) item: (property_signature name: (identifier) type: (type_annotation type: (predefined_type)))))) statements: (interface_declaration name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier)) item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (identifier))) item: (property_signature name: (identifier) type: (type_annotation type: (identifier)))))) statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (property_signature name: (identifier) type: (type_annotation type: (object_type))) (automatic_semicolon) item: (method_signature_plain name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) (automatic_semicolon)))) statements: (interface_declaration name: (identifier) extends_type_clause: (extends_type_clause type: (identifier) type: (identifier) type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier))))) body: (interface_body members: (object_type_content item: (method_signature_plain accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)))))))",
-    "expectedSourceOut": "\ninterface A {\n  a: string;\n}\n\ninterface B extends A {\n  b: string;\n}\n\ninterface Friend {\n  name: string;\n  favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n  x: T;\n  y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n",
+    "expectedSourceOut": "\ninterface A {\n  a: string;\n}\n\ninterface B extends A {\n  b: string;\n}\n\ninterface Friend {\n  name: string;\n  favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n  x: T;\n  y: U;\n}\n\ninterface X {\n  hook: {}\n  get(key: Key): Promise<T>\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
     "sourceIn": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\ninterface A {\n  a: string;\n}\n\ninterface B extends A {\n  b: string;\n}\n\ninterface Friend {\n  name: string;\n  favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n  x: T;\n  y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+    "wrappedText": "\ninterface A {\n  a: string;\n}\n\ninterface B extends A {\n  b: string;\n}\n\ninterface Friend {\n  name: string;\n  favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n  x: T;\n  y: U;\n}\n\ninterface X {\n  hook: {}\n  get(key: Key): Promise<T>\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
   },
   {
     "expectedOutput": "interface A {\n  a: string;\n}",
@@ -61374,15 +62183,39 @@
     "wrappedText": "interface _I { y: U }"
   },
   {
+    "expectedOutput": "hook: {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 361,
+      "_name": {
+        "$text": "hook",
+        "$type": 1
+      },
+      "_optional": false,
+      "_override": false,
+      "_readonly": false,
+      "_static": false,
+      "_type": {
+        "$type": 330,
+        "_type": {
+          "$type": 359
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "property_signature",
+    "source": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(property_signature name: (identifier) type: (type_annotation type: (object_type)))",
-    "expectedSourceOut": "hook: {\n}",
+    "expectedSourceOut": "hook: {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "property_signature",
     "sourceIn": "hook: {\n  }",
     "wrappedOffset": 15,
-    "wrappedText": "interface _I { hook: {\n} }"
+    "wrappedText": "interface _I { hook: {} }"
   },
   {
     "expectedOutput": ": string",
@@ -61523,15 +62356,28 @@
     "wrappedText": "let _: U;"
   },
   {
+    "expectedOutput": ": {}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": {
+        "$type": 359
+      }
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(type_annotation type: (object_type))",
-    "expectedSourceOut": ": {\n}",
+    "expectedSourceOut": ": {}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_annotation",
     "sourceIn": ": {\n  }",
     "wrappedOffset": 5,
-    "wrappedText": "let _: {\n};"
+    "wrappedText": "let _: {};"
   },
   {
     "expectedOutput": ": Key",
@@ -61900,15 +62746,25 @@
     "wrappedText": "function _f<U extends B>() {}"
   },
   {
+    "expectedOutput": "{}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 359
+    },
+    "kind": "render",
+    "pattern": "object_type",
+    "source": "\ninterface A { a: string; }\n\ninterface B extends A { b: string; }\n\ninterface Friend {\n    name: string;\n    favoriteColor?: string;\n}\n\ninterface G<T, U extends B> {\n    x: T;\n    y: U;\n}\n\ninterface X {\n  hook: {\n  }\n  get(key: Key): Promise<T>;\n}\n\ninterface Enum extends Bar, Baz, Foo<A> {\n  public toEnum(): Int;\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(object_type)",
-    "expectedSourceOut": "{\n}",
+    "expectedSourceOut": "{}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "object_type",
     "sourceIn": "{\n  }",
     "wrappedOffset": 10,
-    "wrappedText": "type _X = {\n};"
+    "wrappedText": "type _X = {};"
   },
   {
     "expectedOutput": "get(key: Key): Promise<T>",
