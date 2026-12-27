@@ -3,11 +3,8 @@ export type * from './expression.ts';
 export type * from './type.ts';
 
 import type { TypeAnnotations } from '../index.ts';
-import type { FunctionSignatures } from '../../function-signatures/index.ts';
-import type { MethodSignatures } from '../../methods/method-signatures/index.ts';
-import type { FieldsAndModifiers } from '../../fields-and-modifiers/index.ts';
 
-/** Static types: casts, array, function and tuple types, the never type, and declared types on fields and signatures. */
-export interface StaticTypes extends TypeAnnotations, FunctionSignatures, MethodSignatures, FieldsAndModifiers {
+/** Static types: casts, list types, primitive types, and the type a field states. */
+export interface StaticTypes extends TypeAnnotations {
 	readonly 'static-types': true;
 }

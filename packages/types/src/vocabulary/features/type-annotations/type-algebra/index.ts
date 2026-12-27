@@ -7,7 +7,7 @@ import type { TypeAnnotations } from '../index.ts';
 import type { StaticTypes } from '../static-types/index.ts';
 import type { TypeExpressions } from '../../type-expressions/index.ts';
 
-/** Type algebra: types computed from other types, type predicates and assertions. */
+/** Type algebra: types computed from other types, tuple members, type predicates, and the checks an expression makes against a type. */
 export interface TypeAlgebra extends TypeAnnotations, StaticTypes, TypeExpressions {
 	readonly 'type-algebra': true;
 }

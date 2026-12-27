@@ -288,7 +288,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "()",
@@ -6386,7 +6386,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "private",
@@ -6410,7 +6410,7 @@
     "pattern": "modifiers",
     "sourceIn": "private",
     "wrappedOffset": 0,
-    "wrappedText": "private class Point {\n}"
+    "wrappedText": "private void a();\n"
   },
   {
     "expectedOutput": "abstract",
@@ -6434,7 +6434,7 @@
     "pattern": "modifiers",
     "sourceIn": "abstract",
     "wrappedOffset": 0,
-    "wrappedText": "abstract class Point {\n}"
+    "wrappedText": "abstract void a();\n"
   },
   {
     "expectedOutput": "{}",
@@ -6649,7 +6649,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "implements ISpeak",
@@ -10212,7 +10212,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -10236,7 +10236,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -10260,7 +10260,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -10284,7 +10284,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "<T>",
@@ -11511,7 +11511,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -11535,7 +11535,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -11559,7 +11559,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "{\n  public B(A this) {}\n\n  public C(A this, D that) {}\n}",
@@ -13660,7 +13660,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "()",
@@ -14276,7 +14276,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "()",
@@ -14849,7 +14849,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "{\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}",
@@ -15264,7 +15264,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "(int bar)",
@@ -15541,7 +15541,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "<T>",
@@ -16020,7 +16020,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public static",
@@ -16045,7 +16045,7 @@
     "pattern": "modifiers",
     "sourceIn": "public static",
     "wrappedOffset": 0,
-    "wrappedText": "public static class Point {\n}"
+    "wrappedText": "public static void a();\n"
   },
   {
     "expectedOutput": "@NotNull",
@@ -16075,7 +16075,7 @@
     "pattern": "modifiers",
     "sourceIn": "@NotNull",
     "wrappedOffset": 0,
-    "wrappedText": "@NotNull class Point {\n}"
+    "wrappedText": "@NotNull void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -16099,7 +16099,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "{\n    public static record Commande(@NotNull String param) {\n        public Commande foo() {\n            return new Commande(\"\");\n        }\n    }\n}",
@@ -17706,7 +17706,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "{\n  if (age < 0) throw new IllegalArgumentException(\"invalid age\");\n}",
@@ -18405,7 +18405,7 @@
           "_modifiers": {
             "$type": 251,
             "_elements": [
-              129
+              130
             ]
           },
           "_name": {
@@ -18505,7 +18505,7 @@
       "_modifiers": {
         "$type": 251,
         "_elements": [
-          129
+          130
         ]
       },
       "_name": {
@@ -18550,7 +18550,7 @@
     "pattern": "modifiers",
     "sourceIn": "sealed",
     "wrappedOffset": 0,
-    "wrappedText": "sealed class Point {\n}"
+    "wrappedText": "sealed void a();\n"
   },
   {
     "expectedOutput": "final",
@@ -18574,7 +18574,7 @@
     "pattern": "modifiers",
     "sourceIn": "final",
     "wrappedOffset": 0,
-    "wrappedText": "final class Point {\n}"
+    "wrappedText": "final void a();\n"
   },
   {
     "expectedOutput": "non-sealed",
@@ -18582,7 +18582,7 @@
     "input": {
       "$type": 251,
       "_elements": [
-        129
+        130
       ]
     },
     "kind": "render",
@@ -18598,7 +18598,7 @@
     "pattern": "modifiers",
     "sourceIn": "non-sealed",
     "wrappedOffset": 0,
-    "wrappedText": "non-sealed class Point {\n}"
+    "wrappedText": "non-sealed void a();\n"
   },
   {
     "expectedOutput": "permits B, C",
@@ -19119,7 +19119,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -19143,7 +19143,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -19167,7 +19167,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "{\n  String module();\n}",
@@ -20173,7 +20173,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -20197,7 +20197,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "{\n  public void anno() {\n    this.ABCÃ¢ = new @Anno Point();\n  }\n}",
@@ -21110,7 +21110,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -21134,7 +21134,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "{\n  public B() {\n    return new<@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}",
@@ -26158,7 +26158,7 @@
     "pattern": "modifiers",
     "sourceIn": "public static",
     "wrappedOffset": 0,
-    "wrappedText": "public static class Point {\n}"
+    "wrappedText": "public static void a();\n"
   },
   {
     "expectedOutput": "(String[] args)",
@@ -28585,7 +28585,7 @@
     "pattern": "modifiers",
     "sourceIn": "@SuppressWarnings(value = \"unchecked\")\n@GwtCompatible(module = \"foo\", emulated = true)",
     "wrappedOffset": 0,
-    "wrappedText": "@SuppressWarnings(value = \"unchecked\")\n@GwtCompatible(module = \"foo\", emulated = true) class Point {\n}"
+    "wrappedText": "@SuppressWarnings(value = \"unchecked\")\n@GwtCompatible(module = \"foo\", emulated = true) void a();\n"
   },
   {
     "expectedOutput": "@SuppressWarnings(value = \"unchecked\")",
@@ -29119,7 +29119,7 @@
     "pattern": "modifiers",
     "sourceIn": "@Override",
     "wrappedOffset": 0,
-    "wrappedText": "@Override class Point {\n}"
+    "wrappedText": "@Override void a();\n"
   },
   {
     "expectedOutput": "@bar\npublic",
@@ -29150,7 +29150,7 @@
     "pattern": "modifiers",
     "sourceIn": "@bar\n  public",
     "wrappedOffset": 0,
-    "wrappedText": "@bar\npublic class Point {\n}"
+    "wrappedText": "@bar\npublic void a();\n"
   },
   {
     "expectedOutput": "@Override",
@@ -29571,7 +29571,7 @@
     "pattern": "modifiers",
     "sourceIn": "@Duck(waddle.swim)\n@SuppressWarnings(\"unchecked\")",
     "wrappedOffset": 0,
-    "wrappedText": "@Duck(waddle.swim)\n@SuppressWarnings(\"unchecked\") class Point {\n}"
+    "wrappedText": "@Duck(waddle.swim)\n@SuppressWarnings(\"unchecked\") void a();\n"
   },
   {
     "expectedOutput": "@Duck(waddle.swim)",
@@ -30761,7 +30761,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public static",
@@ -30786,7 +30786,7 @@
     "pattern": "modifiers",
     "sourceIn": "public static",
     "wrappedOffset": 0,
-    "wrappedText": "public static class Point {\n}"
+    "wrappedText": "public static void a();\n"
   },
   {
     "expectedOutput": "{\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1:\n                           destinysChildString = \"Beyonce\";\n                           break;\n                           case 2:\n                           destinysChildString = \"Kelly\";\n                           break;\n                           case 3:\n                           destinysChildString = \"Michelle\";\n                           break;\n                           default:\n                           destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}",
@@ -36739,7 +36739,7 @@
     "pattern": "modifiers",
     "sourceIn": "static final",
     "wrappedOffset": 0,
-    "wrappedText": "static final class Point {\n}"
+    "wrappedText": "static final void a();\n"
   },
   {
     "expectedOutput": "void main() {\n    int result = switch (d) {\n        case 5 + 6:\n        yield 1;\n        case NUM:\n        yield 2;\n        default:\n        System.out.println(\"hmmm...\");\n        yield 0;\n    };\n}",
@@ -38818,7 +38818,7 @@
     "pattern": "modifiers",
     "sourceIn": "static final",
     "wrappedOffset": 0,
-    "wrappedText": "static final class Point {\n}"
+    "wrappedText": "static final void a();\n"
   },
   {
     "expectedOutput": "0",
@@ -42197,7 +42197,7 @@
     "pattern": "modifiers",
     "sourceIn": "static",
     "wrappedOffset": 0,
-    "wrappedText": "static class Point {\n}"
+    "wrappedText": "static void a();\n"
   },
   {
     "expectedOutput": "(int i, int j)",
@@ -43500,7 +43500,7 @@
     "pattern": "modifiers",
     "sourceIn": "static",
     "wrappedOffset": 0,
-    "wrappedText": "static class Point {\n}"
+    "wrappedText": "static void a();\n"
   },
   {
     "expectedOutput": "(boolean bar)",
@@ -44867,7 +44867,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "static",
@@ -44891,7 +44891,7 @@
     "pattern": "modifiers",
     "sourceIn": "static",
     "wrappedOffset": 0,
-    "wrappedText": "static class Point {\n}"
+    "wrappedText": "static void a();\n"
   },
   {
     "expectedOutput": "{\n    static void patterns() {\n        Rectangle r = new Rectangle(new ColoredPoint(c1), new ColoredPoint(c2));\n        if (obj instanceof Point(int x)) {}\n        if (r instanceof Rectangle(ColoredPoint ul)) {}\n        if (r instanceof Rectangle(ColoredPoint(Point p, Color c), ColoredPoint lr)) {}\n        if (r instanceof Rectangle(ColoredPoint(Point(var x, var y), var c), var lr)) {}\n    }\n}",
@@ -49750,7 +49750,7 @@
     "pattern": "modifiers",
     "sourceIn": "private",
     "wrappedOffset": 0,
-    "wrappedText": "private class Point {\n}"
+    "wrappedText": "private void a();\n"
   },
   {
     "expectedOutput": "public",
@@ -49774,7 +49774,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "theObject",
@@ -51592,7 +51592,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "public static",
@@ -51617,7 +51617,7 @@
     "pattern": "modifiers",
     "sourceIn": "public static",
     "wrappedOffset": 0,
-    "wrappedText": "public static class Point {\n}"
+    "wrappedText": "public static void a();\n"
   },
   {
     "expectedOutput": "List<T>",
@@ -57672,7 +57672,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "()",
@@ -76522,7 +76522,7 @@
     "pattern": "modifiers",
     "sourceIn": "public",
     "wrappedOffset": 0,
-    "wrappedText": "public class Point {\n}"
+    "wrappedText": "public void a();\n"
   },
   {
     "expectedOutput": "static",
@@ -76546,7 +76546,7 @@
     "pattern": "modifiers",
     "sourceIn": "static",
     "wrappedOffset": 0,
-    "wrappedText": "static class Point {\n}"
+    "wrappedText": "static void a();\n"
   },
   {
     "expectedOutput": "{\n    static int switches() {\n        switch (s) {\n            case Rectangle r:\n            return 2;\n        }\n        switch (pair) {\n            case MyPair(var f, var s) -> g();\n        }\n        if (bbs instanceof Box<String>(Box(var s))) {}\n        return switch (s) {\n            case rectangle r -> 2;\n        };\n    }\n}",
@@ -85864,7 +85864,7 @@
     "pattern": "modifiers",
     "sourceIn": "@A final",
     "wrappedOffset": 0,
-    "wrappedText": "@A\nfinal class Point {\n}"
+    "wrappedText": "@A\nfinal void a();\n"
   },
   {
     "expectedOutput": "String @B[]",
@@ -90973,5 +90973,1346 @@
     "sourceIn": "a.b",
     "wrappedOffset": 7,
     "wrappedText": "import a.b;\n"
+  },
+  {
+    "expectedOutput": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n",
+    "grammar": "java",
+    "input": {
+      "$errors": [],
+      "$type": 156,
+      "_statements": [
+        {
+          "$type": 250,
+          "_body": {
+            "$type": 259,
+            "_class_body_declarations": [
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "a",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290
+                },
+                "_return_type": 110
+              },
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    122,
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "b",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290,
+                  "_elements": {
+                    "$type": 314,
+                    "_item": [
+                      {
+                        "$type": 291,
+                        "_name": {
+                          "$text": "x",
+                          "$type": 1
+                        },
+                        "_type": 104
+                      }
+                    ]
+                  }
+                },
+                "_return_type": 104
+              },
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    123,
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "c",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290
+                },
+                "_return_type": 110
+              },
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    124,
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "d",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290
+                },
+                "_return_type": 110
+              },
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    86,
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "e",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290
+                },
+                "_return_type": 110
+              },
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    122,
+                    86,
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "f",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290
+                },
+                "_return_type": 110
+              },
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    123,
+                    86,
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "g",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290
+                },
+                "_return_type": 110
+              },
+              {
+                "$type": 296,
+                "_attributes": [],
+                "_modifiers": {
+                  "$type": 251,
+                  "_elements": [
+                    124,
+                    86,
+                    127
+                  ]
+                },
+                "_name": {
+                  "$text": "h",
+                  "$type": 1
+                },
+                "_parameters": {
+                  "$type": 290
+                },
+                "_return_type": 110
+              }
+            ]
+          },
+          "_name": {
+            "$text": "A",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (integral_type) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (formal_parameter type: (integral_type) name: (identifier))))) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)))))",
+    "expectedSourceOut": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "expectedOutput": "class A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}",
+    "grammar": "java",
+    "input": {
+      "$type": 250,
+      "_body": {
+        "$type": 259,
+        "_class_body_declarations": [
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                127
+              ]
+            },
+            "_name": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": 110
+          },
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                122,
+                127
+              ]
+            },
+            "_name": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290,
+              "_elements": {
+                "$type": 314,
+                "_item": [
+                  {
+                    "$type": 291,
+                    "_name": {
+                      "$text": "x",
+                      "$type": 1
+                    },
+                    "_type": 104
+                  }
+                ]
+              }
+            },
+            "_return_type": 104
+          },
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                123,
+                127
+              ]
+            },
+            "_name": {
+              "$text": "c",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": 110
+          },
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                124,
+                127
+              ]
+            },
+            "_name": {
+              "$text": "d",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": 110
+          },
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                86,
+                127
+              ]
+            },
+            "_name": {
+              "$text": "e",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": 110
+          },
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                122,
+                86,
+                127
+              ]
+            },
+            "_name": {
+              "$text": "f",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": 110
+          },
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                123,
+                86,
+                127
+              ]
+            },
+            "_name": {
+              "$text": "g",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": 110
+          },
+          {
+            "$type": 296,
+            "_attributes": [],
+            "_modifiers": {
+              "$type": 251,
+              "_elements": [
+                124,
+                86,
+                127
+              ]
+            },
+            "_name": {
+              "$text": "h",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": 110
+          }
+        ]
+      },
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "class_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (integral_type) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (formal_parameter type: (integral_type) name: (identifier))))) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))))",
+    "expectedSourceOut": "class A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "class_declaration",
+    "sourceIn": "class A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "class A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}"
+  },
+  {
+    "expectedOutput": "{\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}",
+    "grammar": "java",
+    "input": {
+      "$type": 259,
+      "_class_body_declarations": [
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              127
+            ]
+          },
+          "_name": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290
+          },
+          "_return_type": 110
+        },
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              122,
+              127
+            ]
+          },
+          "_name": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290,
+            "_elements": {
+              "$type": 314,
+              "_item": [
+                {
+                  "$type": 291,
+                  "_name": {
+                    "$text": "x",
+                    "$type": 1
+                  },
+                  "_type": 104
+                }
+              ]
+            }
+          },
+          "_return_type": 104
+        },
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              123,
+              127
+            ]
+          },
+          "_name": {
+            "$text": "c",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290
+          },
+          "_return_type": 110
+        },
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              124,
+              127
+            ]
+          },
+          "_name": {
+            "$text": "d",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290
+          },
+          "_return_type": 110
+        },
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              86,
+              127
+            ]
+          },
+          "_name": {
+            "$text": "e",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290
+          },
+          "_return_type": 110
+        },
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              122,
+              86,
+              127
+            ]
+          },
+          "_name": {
+            "$text": "f",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290
+          },
+          "_return_type": 110
+        },
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              123,
+              86,
+              127
+            ]
+          },
+          "_name": {
+            "$text": "g",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290
+          },
+          "_return_type": 110
+        },
+        {
+          "$type": 296,
+          "_attributes": [],
+          "_modifiers": {
+            "$type": 251,
+            "_elements": [
+              124,
+              86,
+              127
+            ]
+          },
+          "_name": {
+            "$text": "h",
+            "$type": 1
+          },
+          "_parameters": {
+            "$type": 290
+          },
+          "_return_type": 110
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "class_body",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (integral_type) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (formal_parameter type: (integral_type) name: (identifier))))) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)) class_body_declarations: (method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters)))",
+    "expectedSourceOut": "{\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "class_body",
+    "sourceIn": "{\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}",
+    "wrappedOffset": 8,
+    "wrappedText": "class A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}"
+  },
+  {
+    "expectedOutput": "native void a();",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          127
+        ]
+      },
+      "_name": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": 110
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))",
+    "expectedSourceOut": "native void a();",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "native void a();",
+    "wrappedOffset": 0,
+    "wrappedText": "native void a();\n"
+  },
+  {
+    "expectedOutput": "public native int b(int x);",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          122,
+          127
+        ]
+      },
+      "_name": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290,
+        "_elements": {
+          "$type": 314,
+          "_item": [
+            {
+              "$type": 291,
+              "_name": {
+                "$text": "x",
+                "$type": 1
+              },
+              "_type": 104
+            }
+          ]
+        }
+      },
+      "_return_type": 104
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (integral_type) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (formal_parameter type: (integral_type) name: (identifier)))))",
+    "expectedSourceOut": "public native int b(int x);",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "public native int b(int x);",
+    "wrappedOffset": 0,
+    "wrappedText": "public native int b(int x);\n"
+  },
+  {
+    "expectedOutput": "protected native void c();",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          123,
+          127
+        ]
+      },
+      "_name": {
+        "$text": "c",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": 110
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))",
+    "expectedSourceOut": "protected native void c();",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "protected native void c();",
+    "wrappedOffset": 0,
+    "wrappedText": "protected native void c();\n"
+  },
+  {
+    "expectedOutput": "private native void d();",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          124,
+          127
+        ]
+      },
+      "_name": {
+        "$text": "d",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": 110
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))",
+    "expectedSourceOut": "private native void d();",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "private native void d();",
+    "wrappedOffset": 0,
+    "wrappedText": "private native void d();\n"
+  },
+  {
+    "expectedOutput": "static native void e();",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          86,
+          127
+        ]
+      },
+      "_name": {
+        "$text": "e",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": 110
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))",
+    "expectedSourceOut": "static native void e();",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "static native void e();",
+    "wrappedOffset": 0,
+    "wrappedText": "static native void e();\n"
+  },
+  {
+    "expectedOutput": "public static native void f();",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          122,
+          86,
+          127
+        ]
+      },
+      "_name": {
+        "$text": "f",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": 110
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))",
+    "expectedSourceOut": "public static native void f();",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "public static native void f();",
+    "wrappedOffset": 0,
+    "wrappedText": "public static native void f();\n"
+  },
+  {
+    "expectedOutput": "protected static native void g();",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          123,
+          86,
+          127
+        ]
+      },
+      "_name": {
+        "$text": "g",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": 110
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))",
+    "expectedSourceOut": "protected static native void g();",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "protected static native void g();",
+    "wrappedOffset": 0,
+    "wrappedText": "protected static native void g();\n"
+  },
+  {
+    "expectedOutput": "private static native void h();",
+    "grammar": "java",
+    "input": {
+      "$type": 296,
+      "_attributes": [],
+      "_modifiers": {
+        "$type": 251,
+        "_elements": [
+          124,
+          86,
+          127
+        ]
+      },
+      "_name": {
+        "$text": "h",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": 110
+    },
+    "kind": "render",
+    "pattern": "method_declaration",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_declaration modifiers: (modifiers) return_type: (void_type) name: (identifier) parameters: (formal_parameters))",
+    "expectedSourceOut": "private static native void h();",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "method_declaration",
+    "sourceIn": "private static native void h();",
+    "wrappedOffset": 0,
+    "wrappedText": "private static native void h();\n"
+  },
+  {
+    "expectedOutput": "native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "native",
+    "wrappedOffset": 0,
+    "wrappedText": "native void a();\n"
+  },
+  {
+    "expectedOutput": "public native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        122,
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "public native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "public native",
+    "wrappedOffset": 0,
+    "wrappedText": "public native void a();\n"
+  },
+  {
+    "expectedOutput": "protected native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        123,
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "protected native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "protected native",
+    "wrappedOffset": 0,
+    "wrappedText": "protected native void a();\n"
+  },
+  {
+    "expectedOutput": "private native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        124,
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "private native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "private native",
+    "wrappedOffset": 0,
+    "wrappedText": "private native void a();\n"
+  },
+  {
+    "expectedOutput": "static native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        86,
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "static native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "static native",
+    "wrappedOffset": 0,
+    "wrappedText": "static native void a();\n"
+  },
+  {
+    "expectedOutput": "public static native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        122,
+        86,
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "public static native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "public static native",
+    "wrappedOffset": 0,
+    "wrappedText": "public static native void a();\n"
+  },
+  {
+    "expectedOutput": "protected static native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        123,
+        86,
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "protected static native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "protected static native",
+    "wrappedOffset": 0,
+    "wrappedText": "protected static native void a();\n"
+  },
+  {
+    "expectedOutput": "private static native",
+    "grammar": "java",
+    "input": {
+      "$type": 251,
+      "_elements": [
+        124,
+        86,
+        127
+      ]
+    },
+    "kind": "render",
+    "pattern": "modifiers",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(modifiers)",
+    "expectedSourceOut": "private static native",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "modifiers",
+    "sourceIn": "private static native",
+    "wrappedOffset": 0,
+    "wrappedText": "private static native void a();\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "java",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo() {\n}\n"
+  },
+  {
+    "expectedOutput": "(int x)",
+    "grammar": "java",
+    "input": {
+      "$type": 290,
+      "_elements": {
+        "$type": 314,
+        "_item": [
+          {
+            "$type": 291,
+            "_name": {
+              "$text": "x",
+              "$type": 1
+            },
+            "_type": 104
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements item: (formal_parameter type: (integral_type) name: (identifier))))",
+    "expectedSourceOut": "(int x)",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "(int x)",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo(int x) {\n}\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "java",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo() {\n}\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "java",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo() {\n}\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "java",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo() {\n}\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "java",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo() {\n}\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "java",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo() {\n}\n"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "java",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 8,
+    "wrappedText": "void foo() {\n}\n"
+  },
+  {
+    "expectedOutput": "int x",
+    "grammar": "java",
+    "input": {
+      "$type": 314,
+      "_item": [
+        {
+          "$type": 291,
+          "_name": {
+            "$text": "x",
+            "$type": 1
+          },
+          "_type": 104
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "formal_parameters_elements",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters_elements item: (formal_parameter type: (integral_type) name: (identifier)))",
+    "expectedSourceOut": "int x",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters_elements",
+    "sourceIn": "int x",
+    "wrappedOffset": 24,
+    "wrappedText": "class _H { Object _r = (int x) -> x + x; }"
+  },
+  {
+    "expectedOutput": "int x",
+    "grammar": "java",
+    "input": {
+      "$type": 291,
+      "_name": {
+        "$text": "x",
+        "$type": 1
+      },
+      "_type": 104
+    },
+    "kind": "render",
+    "pattern": "formal_parameter",
+    "source": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameter type: (integral_type) name: (identifier))",
+    "expectedSourceOut": "int x",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "formal_parameter",
+    "sourceIn": "int x",
+    "wrappedOffset": 24,
+    "wrappedText": "class _H { Object _r = (int x) -> x + x; }"
   }
 ]

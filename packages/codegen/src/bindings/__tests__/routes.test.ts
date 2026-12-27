@@ -1533,6 +1533,30 @@ describe("keptKinds over a supertype the slot holds", () => {
 		expect(clause?.some((m) => m.readOnly === true)).toBe(false);
 	});
 
+	it('builds a kind that two forms of one grammar slot hold through the form whose capture names it, and only reads it through the form that captures any kind', async () => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('scope_x', node('scope_x', [slot('inner', ['if_x', 'else_x'])]));
+		const routes = resolveRoutes({ ...(await grammar('(scope_x) @expression.tuple\n(scope_x inner: (if_x) @clause)\n(scope_x inner: (else_x body: (_) @clause))')), model });
+		const inner = { owner: 'scope_x', slot: 'inner' };
+		const clause = routes.slots.get('scope_x')?.filter((m) => m.name === 'clause');
+		expect(clause).toEqual([
+			expect.objectContaining({ route: 'slot', slot: expect.objectContaining({ kinds: ['if_x'] }), path: [inner] }),
+			expect.objectContaining({ route: 'nested', except: ['if_x'], path: [inner, { owner: 'else_x', slot: 'body' }] }),
+			expect.objectContaining({ route: 'nested', kinds: ['if_x'], readOnly: true, path: [inner, { owner: 'else_x', slot: 'body' }] })
+		]);
+		expect(clause?.slice(0, 2).some((m) => m.readOnly === true)).toBe(false);
+	});
+
+	it('builds the kind through both forms where another slot goes through one of them, which tells the forms apart', async () => {
+		const model = new Map(MODEL.map((n) => [n.kind, n]));
+		model.set('mark_x', node('mark_x', [slot('body', ['_stmt_x']), slot('mark', ['expr'])]));
+		model.set('scope_x', node('scope_x', [slot('inner', ['if_x', 'mark_x'])]));
+		const routes = resolveRoutes({ ...(await grammar('(scope_x) @expression.tuple\n(scope_x inner: (if_x) @clause)\n(scope_x inner: (mark_x body: (_) @clause mark: (_) @fields))')), model });
+		const clause = routes.slots.get('scope_x')?.filter((m) => m.name === 'clause');
+		expect(clause).toHaveLength(2);
+		expect(clause?.some((m) => m.readOnly === true || (m.route === 'nested' && m.except !== undefined))).toBe(false);
+	});
+
 	it("takes a form out of a grammar slot only for routes of the same slot: a route of another slot through it leaves the grammar slot reading it", async () => {
 		const routes = resolveRoutes(await grammar('(suite_holder_x) @expression.tuple\n(suite_holder_x body: (suite_blk_x statements: (_) @statements))'));
 		expect(routes.slots.get('suite_holder_x')?.find((m) => m.name === 'body')).toEqual(expect.objectContaining({ route: 'slot', slot: expect.objectContaining({ kinds: ['_suite_x'] }) }));

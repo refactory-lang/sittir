@@ -142,7 +142,6 @@ export {
 	buildDefaultCaseLabel,
 	buildModuleImportDeclaration,
 	buildWildcardBound,
-	buildNativeModifier,
 	buildQualifiedSuperConstructor,
 	buildFormalParametersElements,
 	buildDimension,

@@ -37,7 +37,7 @@ import type {
 	Unmapped,
 	WhereClauses
 } from '../src/vocabulary/index.ts';
-import type { Flag } from '../src/vocabulary/utils.ts';
+import type { Modifier } from '../src/vocabulary/utils.ts';
 import type { Paths } from '../src/vocabulary/map.ts';
 
 // The core contract: no features and no overrides, so each slot takes its default.
@@ -112,9 +112,13 @@ export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.
 export function superFn(name: Identifier.Any<Composed>, path: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
 	return { $path: 'declaration.function.public.restricted', name, parameters: [], path };
 }
-export const bareRestricted: Paths<Bare>['modifier.visibility.public.restricted'] = {
+// @ts-expect-error a restricted level names where it reaches
+export const pathless: Declaration.Function.Public.Restricted<Composed> = { $path: 'declaration.function.public.restricted', name: { $path: 'identifier', $value: 'f' }, parameters: [] };
+export const bareRestricted: Paths<Bare>['declaration.function.public.restricted'] = {
 	// @ts-expect-error a context without scoped visibility has no restricted level
-	$path: 'modifier.visibility.public.restricted',
+	$path: 'declaration.function.public.restricted',
+	name: { $path: 'identifier', $value: 'f' },
+	parameters: [],
 	path: { $path: 'identifier', $value: 'crate' }
 };
 
@@ -123,7 +127,7 @@ export const bareRestricted: Paths<Bare>['modifier.visibility.public.restricted'
 export function asyncOf(f: Declaration.Function<Core>): Missing<AsyncAwait> | undefined {
 	return f.async;
 }
-declare const asyncFlag: Flag;
+declare const asyncFlag: Modifier;
 export const bareAsync: Declaration.Function<Bare> = {
 	$path: 'declaration.function',
 	name: { $path: 'identifier', $value: 'f' },

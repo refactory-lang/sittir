@@ -3848,6 +3848,78 @@ export function place80<T>(value: T): T {
 
 export function place81<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.Identifier:
+		case TSKindId.NumberHex:
+		case TSKindId.NumberFloatPoint:
+		case TSKindId.NumberFloatLeadingPoint:
+		case TSKindId.NumberFloatScientific:
+		case TSKindId.NumberLegacyOctal:
+		case TSKindId.NumberDecimal:
+		case TSKindId.NumberBinary:
+		case TSKindId.NumberOctal:
+		case TSKindId.NumberBigintHex:
+		case TSKindId.NumberBigintBinary:
+		case TSKindId.NumberBigintOctal:
+		case TSKindId.NumberBigintDecimal:
+		case TSKindId.ComputedPropertyName:
+		case TSKindId.StringDouble:
+		case TSKindId.StringSingle:
+			return value;
+		case TSKindId.Undefined:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.YieldExpression:
+		case TSKindId.Object:
+		case TSKindId.Array:
+		case TSKindId.Class:
+		case TSKindId.FunctionExpression:
+		case TSKindId.GeneratorFunction:
+		case TSKindId.ArrowFunction:
+		case TSKindId.NewExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.MemberExpression:
+		case TSKindId.SubscriptExpression:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.AugmentedAssignmentExpression:
+		case TSKindId.TernaryExpression:
+		case TSKindId.UnaryExpression:
+		case TSKindId.TemplateString:
+		case TSKindId.Regex:
+		case TSKindId.This:
+		case TSKindId.Super:
+		case TSKindId.True:
+		case TSKindId.False:
+		case TSKindId.Null:
+		case TSKindId.NonNullExpression:
+		case TSKindId.TypeAssertion:
+		case TSKindId.AsExpression:
+		case TSKindId.SatisfiesExpression:
+		case TSKindId.InstantiationExpression:
+		case TSKindId.BinaryExpressionIn:
+		case TSKindId.BinaryExpressionDefault:
+		case TSKindId.CallExpressionCall:
+		case TSKindId.CallExpressionTemplateCall:
+		case TSKindId.CallExpressionMember:
+		case TSKindId.UpdateExpressionPostfix:
+		case TSKindId.UpdateExpressionPrefix:
+		case TSKindId.MetaPropertyNewTarget:
+		case TSKindId.MetaPropertyImportMeta:
+			return (
+				recordBuilders<{ readonly buildComputedPropertyName: typeof buildComputedPropertyName }>()
+					?.buildComputedPropertyName ?? buildComputedPropertyName
+			)(value as never) as T;
+		case TSKindId.UnescapedDoubleStringFragment:
+		case TSKindId.EscapeSequence:
+			return (
+				recordBuilders<{ readonly buildStringDouble: typeof buildStringDouble }>()?.buildStringDouble ??
+				buildStringDouble
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place82<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ExportClause:
 			return value;
 		case TSKindId.Identifier:
@@ -3867,7 +3939,7 @@ export function place81<T>(value: T): T {
 	}
 }
 
-export function place82<T>(value: T): T {
+export function place83<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ReexportClause:
 			return value;
@@ -3888,7 +3960,7 @@ export function place82<T>(value: T): T {
 	}
 }
 
-export function place83<T>(value: T): T {
+export function place84<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.NamespaceExport:
 			return value;
@@ -3907,7 +3979,7 @@ export function place83<T>(value: T): T {
 	}
 }
 
-export function place84<T>(value: T): T {
+export function place85<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FormalParametersElementsReceiverGroup:
 			return value;
@@ -28352,8 +28424,8 @@ function buildAbstractMethodSignaturePlain$with(node: Held, setter: string, args
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignaturePlain({ ...config, name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignaturePlain({ ...config, name: place81(value) })
 					)
 				)
 			);
@@ -28613,8 +28685,8 @@ function buildAbstractMethodSignatureGetter$with(node: Held, setter: string, arg
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignatureGetter({ ...config, name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureGetter({ ...config, name: place81(value) })
 					)
 				)
 			);
@@ -28743,8 +28815,8 @@ function buildAbstractMethodSignatureSetter$with(node: Held, setter: string, arg
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignatureSetter({ ...config, name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureSetter({ ...config, name: place81(value) })
 					)
 				)
 			);
@@ -30329,7 +30401,7 @@ function buildExportDeclarationNamespace$with(node: Held, setter: string, args: 
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.NamespaceExport>) =>
-							buildExportDeclarationNamespace({ ...config, names: place83(value) }, options)
+							buildExportDeclarationNamespace({ ...config, names: place84(value) }, options)
 					)
 				)
 			);
@@ -31335,7 +31407,7 @@ function buildFormalParametersElementsReceiver$with(node: Held, setter: string, 
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver({
 								...config,
-								formalParametersElementsReceiverGroup: place84(value)
+								formalParametersElementsReceiverGroup: place85(value)
 							})
 					)
 				)

@@ -15,12 +15,12 @@ function vocabularyIn(dir: string): void {
 			'\texport interface Complex<G, K = "expression.complex"> extends SubKindOf<V.Expression<G>> {',
 			"\t\treadonly $path: K;",
 			'\t\treadonly sign?: boolean;',
-			'\t\treadonly writable?: Flag;',
+			'\t\treadonly writable?: Modifier;',
 			'\t}',
 			'\texport interface Reference<G, K = "expression.reference"> extends SubKindOf<V.Expression<G>> {',
 			"\t\treadonly $path: K;",
-			'\t\treadonly exclusive?: Flag;',
-			'\t\treadonly writable?: Flag;',
+			'\t\treadonly exclusive?: Modifier;',
+			'\t\treadonly writable?: Modifier;',
 			'\t}',
 			'}',
 			''
@@ -29,7 +29,7 @@ function vocabularyIn(dir: string): void {
 }
 
 describe('the vocabulary modifiers', () => {
-	it('are the slots declared with the marker type Flag, and a boolean slot is data', async () => {
+	it('are the slots declared with the marker type Modifier, and a boolean slot is data', async () => {
 		const dir = mkdtempSync(join(tmpdir(), 'vocabulary-'));
 		vocabularyIn(dir);
 		const vocabulary = await readVocabulary(dir);

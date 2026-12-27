@@ -333,7 +333,6 @@ export const buildModuleImportDeclaration = /* @__PURE__ */ dispatched(
 export const buildWildcardBound = /* @__PURE__ */ dispatched(
 	() => records()?.buildWildcardBound ?? O.buildWildcardBound
 );
-export const buildNativeModifier = O.buildNativeModifier;
 export const buildQualifiedSuperConstructor = /* @__PURE__ */ dispatched(
 	() => records()?.buildQualifiedSuperConstructor ?? O.buildQualifiedSuperConstructor
 );
@@ -603,7 +602,6 @@ export const _factoryMap = {
 	default_case_label: buildDefaultCaseLabel,
 	module_import_declaration: buildModuleImportDeclaration,
 	wildcard_bound: buildWildcardBound,
-	native_modifier: buildNativeModifier,
 	qualified_super_constructor: buildQualifiedSuperConstructor,
 	formal_parameters_elements: buildFormalParametersElements,
 	dimension: buildDimension,

@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, RefinedBy, SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
 	export namespace Parameter {
@@ -29,29 +29,18 @@ export namespace Declaration {
 				readonly parameters?: never;
 				readonly receiver?: never;
 			}
-			export namespace Compact {
-				export interface Private<G extends GrammarMap, K extends Under<'declaration.member.constructor.compact.private'> = 'declaration.member.constructor.compact.private'> extends RefinedBy<V.Declaration.Member.Constructor.Compact<G, K>, V.Modifier.Visibility.Private<G>> {
-					readonly $path: K;
-				}
-				export interface Protected<G extends GrammarMap, K extends Under<'declaration.member.constructor.compact.protected'> = 'declaration.member.constructor.compact.protected'> extends RefinedBy<V.Declaration.Member.Constructor.Compact<G, K>, V.Modifier.Visibility.Protected<G>> {
-					readonly $path: K;
-				}
-				export interface Public<G extends GrammarMap, K extends Under<'declaration.member.constructor.compact.public'> = 'declaration.member.constructor.compact.public'> extends RefinedBy<V.Declaration.Member.Constructor.Compact<G, K>, V.Modifier.Visibility.Public<G>> {
-					readonly $path: K;
-				}
-			}
 		}
 		export interface EnumMember<G extends GrammarMap, K extends Under<'declaration.member.enum_member'> = 'declaration.member.enum_member'> {
 			readonly arguments?: Slot<G, K, 'arguments', V.Expression.AnyWithArgument<G>>[];
 			readonly members?: Slot<G, K, 'members', V.Declaration.Member.AnyWithStatement<G>>[];
 		}
 		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> {
-			readonly transient?: Flag;
+			readonly transient?: Modifier;
 		}
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
 			readonly split?: number;
-			readonly strictfp?: Flag;
-			readonly synchronized?: Flag;
+			readonly strictfp?: Modifier;
+			readonly synchronized?: Modifier;
 		}
 		export namespace Method {
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
@@ -61,35 +50,24 @@ export namespace Declaration {
 	}
 	export namespace Type {
 		export interface Class<G extends GrammarMap, K extends Under<'declaration.type.class'> = 'declaration.type.class'> {
-			readonly nonSealed?: Flag;
+			readonly nonSealed?: Modifier;
 			readonly permitting?: Slot<G, K, 'permitting', V.Type.Any<G>>[];
-			readonly sealed?: Flag;
-			readonly static?: Flag;
-			readonly strictfp?: Flag;
+			readonly sealed?: Modifier;
+			readonly static?: Modifier;
+			readonly strictfp?: Modifier;
 		}
 		export interface Enum<G extends GrammarMap, K extends Under<'declaration.type.enum'> = 'declaration.type.enum'> {
-			readonly strictfp?: Flag;
+			readonly strictfp?: Modifier;
 		}
 		export interface Interface<G extends GrammarMap, K extends Under<'declaration.type.interface'> = 'declaration.type.interface'> {
-			readonly nonSealed?: Flag;
+			readonly nonSealed?: Modifier;
 			readonly permitting?: Slot<G, K, 'permitting', V.Type.Any<G>>[];
-			readonly sealed?: Flag;
-			readonly strictfp?: Flag;
+			readonly sealed?: Modifier;
+			readonly strictfp?: Modifier;
 		}
 		export namespace Interface {
 			export interface Annotation<G extends GrammarMap, K extends Under<'declaration.type.interface.annotation'> = 'declaration.type.interface.annotation'> extends SubKindOf<V.Declaration.Type.Interface<G, K>> {
 				readonly $path: K;
-			}
-			export namespace Annotation {
-				export interface Private<G extends GrammarMap, K extends Under<'declaration.type.interface.annotation.private'> = 'declaration.type.interface.annotation.private'> extends RefinedBy<V.Declaration.Type.Interface.Annotation<G, K>, V.Modifier.Visibility.Private<G>> {
-					readonly $path: K;
-				}
-				export interface Protected<G extends GrammarMap, K extends Under<'declaration.type.interface.annotation.protected'> = 'declaration.type.interface.annotation.protected'> extends RefinedBy<V.Declaration.Type.Interface.Annotation<G, K>, V.Modifier.Visibility.Protected<G>> {
-					readonly $path: K;
-				}
-				export interface Public<G extends GrammarMap, K extends Under<'declaration.type.interface.annotation.public'> = 'declaration.type.interface.annotation.public'> extends RefinedBy<V.Declaration.Type.Interface.Annotation<G, K>, V.Modifier.Visibility.Public<G>> {
-					readonly $path: K;
-				}
 			}
 		}
 	}

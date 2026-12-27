@@ -13216,9 +13216,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"byReference"
 			]
 		},
 		"declaration.variable.private": {
@@ -13644,9 +13641,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"byReference"
 			]
 		},
 		"declaration.variable.public": {
@@ -14058,9 +14052,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"byReference"
 			]
 		},
 		"element.pair": {
@@ -34895,9 +34886,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"exclusive"
 			]
 		},
 		"type.expression.unary.underlying": {
@@ -35436,7 +35424,6 @@
 		2
 	],
 	"features": [
-		"AlgebraicDataTypes",
 		"AnnotatedConstants",
 		"BlockComments",
 		"BoundedQuantification",
@@ -35446,16 +35433,17 @@
 		"CompositeLiterals",
 		"ConstantDeclaratorLists",
 		"Constants",
+		"ConversionExpressions",
 		"CountedLoops",
 		"DeclaratorLists",
 		"DeferredExecution",
-		"Destructuring",
-		"Enumerations",
 		"ExplicitFallthrough",
 		"ExplicitReceivers",
 		"FieldsAndModifiers",
-		"ForeignFunctionInterface",
+		"FunctionExpressions",
 		"FunctionSignatures",
+		"FunctionTypes",
+		"GenericFunctions",
 		"GenericSignatures",
 		"GoDeclarations",
 		"GoExpressions",
@@ -35465,12 +35453,12 @@
 		"HexadecimalFloats",
 		"IfAlternative",
 		"ImaginaryIntegerRadixes",
+		"ImportBindings",
 		"ImportLists",
-		"ImportTrees",
+		"IncrementDecrement",
+		"InstantiationExpressions",
 		"InterfaceVisibility",
 		"Interfaces",
-		"JavaScriptExpressions",
-		"JavaScriptOperators",
 		"KeyValuePairs",
 		"LabeledControlFlow",
 		"LabeledStatements",
@@ -35479,13 +35467,14 @@
 		"MapTypes",
 		"MethodSignatures",
 		"Methods",
-		"ModuleDeclarations",
 		"ModuleVisibility",
 		"Modules",
 		"MultiwayBranch",
 		"NamespaceImports",
+		"ObjectTypes",
 		"PackageClauses",
 		"ParametricPolymorphism",
+		"ParenthesizedTypes",
 		"PrimitiveCharacterTypes",
 		"PrimitiveIntegerTypes",
 		"PrimitivePointerSizedIntegerTypes",
@@ -35493,22 +35482,22 @@
 		"PrimitiveStringTypes",
 		"PrimitiveTypes",
 		"RawStrings",
+		"ReferenceTypes",
 		"References",
 		"SelectionInitializers",
+		"SizedArrayTypes",
 		"SliceExpressions",
 		"Spreads",
 		"StaticTypes",
 		"StructLiterals",
-		"StructPatterns",
 		"Structs",
-		"SystemsTypes",
-		"Traits",
-		"TypeAlgebra",
+		"TopLevelVisibility",
 		"TypeAliases",
 		"TypeAnnotations",
-		"TypeExpressions",
+		"TypeAssertions",
+		"TypeOperators",
 		"UnionTypes",
-		"UntaggedUnions",
+		"VariadicParameters",
 		"Visibility",
 		"WildcardImports",
 		"WildcardPatterns"

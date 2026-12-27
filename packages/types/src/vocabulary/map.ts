@@ -41,12 +41,6 @@ export interface TextPaths {
 		readonly 'clause.import.wildcard': string;
 		readonly 'expression.meta': string;
 		readonly identifier: string;
-		readonly 'modifier.extern': string;
-		readonly 'modifier.visibility': string;
-		readonly 'modifier.visibility.private': string;
-		readonly 'modifier.visibility.protected': string;
-		readonly 'modifier.visibility.public': string;
-		readonly 'modifier.visibility.public.internal': string;
 		readonly 'statement.break': string;
 		readonly 'statement.continue': string;
 	};
@@ -72,17 +66,19 @@ export type NodesOf<Ids, Bound, Parsed> = { readonly [P in keyof Ids]: NodeOf<Id
 
 export type NodesAt<G extends GrammarMap, P> = P extends keyof G['nodes'] ? G['nodes'][P] : never;
 
-type NodesIn<G extends GrammarMap, H, M, P> = {} extends G['narrowings']
-	? NodesAt<G, P>
-	: H extends keyof G['narrowings']
-	? M extends keyof G['narrowings'][H]
-		? P extends keyof G['narrowings'][H][M]
-			? G['narrowings'][H][M][P]
-			: NodesAt<G, P>
-		: NodesAt<G, P>
-	: NodesAt<G, P>;
+type NodesOfAny<G extends GrammarMap, D> = D extends { readonly $path: infer P } ? NodesAt<G, P> : never;
 
-type NodeArm<G extends GrammarMap, H, M, D> = {} extends G['nodes'] ? Unmapped : D extends { readonly $path: infer P } ? NodesIn<G, H, M, P> : never;
+type NodesNarrowed<G extends GrammarMap, N, D> = D extends { readonly $path: infer P } ? (P extends keyof N ? N[P] : NodesAt<G, P>) : never;
+
+type NodesIn<G extends GrammarMap, H, M, D> = {} extends G['narrowings']
+	? NodesOfAny<G, D>
+	: H extends keyof G['narrowings']
+		? M extends keyof G['narrowings'][H]
+			? NodesNarrowed<G, G['narrowings'][H][M], D>
+			: NodesOfAny<G, D>
+		: NodesOfAny<G, D>;
+
+type NodeArm<G extends GrammarMap, H, M, D> = {} extends G['nodes'] ? Unmapped : NodesIn<G, H, M, D>;
 
 export type TextInput<G extends GrammarMap, P> = P extends keyof G['inputs'] ? Extract<G['inputs'][P], string> : never;
 

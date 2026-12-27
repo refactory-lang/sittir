@@ -1,27 +1,61 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, Under } from '../../utils.ts';
+import type { Modifier, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
+	export namespace Import {
+		export interface Package<G extends GrammarMap> {
+			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
+		}
+	}
 	export namespace Member {
 		export type Attribute<G extends GrammarMap> = V.Attribute<G>;
+		export interface EnumMember<G extends GrammarMap> {
+			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
+		}
+	}
+	export interface Module<G extends GrammarMap> {
+		readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
+	}
+	export namespace Module {
+		export interface External<G extends GrammarMap> {
+			readonly accessLevel?: never;
+		}
+		export interface Foreign<G extends GrammarMap> {
+			readonly accessLevel?: never;
+		}
+		export interface Global<G extends GrammarMap> {
+			readonly accessLevel?: never;
+		}
 	}
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
-		readonly mutable?: Flag;
+		readonly mutable?: Modifier;
 		// r only
 	}
 	export namespace Parameter {
 		export interface Receiver<G extends GrammarMap, K extends Under<'declaration.parameter.receiver'> = 'declaration.parameter.receiver'> {
-			readonly mutable?: Flag;
+			readonly mutable?: Modifier;
 			// r only
+			readonly reference?: Modifier;
 		}
 		export interface Variadic<G extends GrammarMap, K extends Under<'declaration.parameter.variadic'> = 'declaration.parameter.variadic'> {
-			readonly mutable?: Flag;
+			readonly mutable?: Modifier;
+		}
+	}
+	export namespace Type {
+		export namespace Interface {
+			export interface Trait<G extends GrammarMap> {
+				readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
+			}
+		}
+		export interface Union<G extends GrammarMap> {
+			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 		}
 	}
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
 		readonly alternative?: Slot<G, K, 'alternative', V.Statement.Block<G>>;
 		// r only
-		readonly mutable?: Flag;
+		readonly mutable?: Modifier;
 		// r only
+		readonly byReference?: Modifier;
 	}
 }

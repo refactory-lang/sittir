@@ -45,28 +45,28 @@ describe('the portable read', () => {
 	});
 
 	const visibilities = [
-		['pub(super)', 'public.parent', undefined],
-		['pub(in super)', 'public.restricted', 'super'],
-		['pub(in super::a)', 'public.restricted', { $path: 'identifier.qualified', qualifier: 'super', name: 'a' }],
-		['pub(crate)', 'public.internal', undefined],
-		['pub(in crate)', 'public.restricted', 'crate'],
-		['pub(self)', 'private', undefined],
-		['pub(in self)', 'public.restricted', 'self'],
-		['pub', 'public', undefined]
+		['pub(super)', 'public.restricted', 'super', 'pub(super)'],
+		['pub(in super)', 'public.restricted', 'super', 'pub(super)'],
+		['pub(in super::a)', 'public.restricted', { $path: 'identifier.qualified', qualifier: 'super', name: 'a' }, 'pub(in super::a)'],
+		['pub(crate)', 'public.internal', undefined, 'pub(crate)'],
+		['pub(in crate)', 'public.internal', undefined, 'pub(crate)'],
+		['pub(self)', 'private', undefined, 'pub(self)'],
+		['pub(in self)', 'private', undefined, 'pub(self)'],
+		['pub', 'public', undefined, 'pub']
 	] as const;
 	const holders = [
 		['declaration.function', (v: string) => `${v} fn f() {}`],
 		['declaration.member.field', (v: string) => `struct S {\n    ${v} a: u8,\n}`],
 		['statement.import', (v: string) => `${v} use a::b;`]
 	] as const;
-	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, restriction]) => [source(v), `${path}.${refinement}`, restriction] as const)))(
-		'reads the visibility of %j as %s, and builds it back as written',
-		(source, path, restriction) => {
+	it.each(holders.flatMap(([path, source]) => visibilities.map(([v, refinement, restriction, spelled]) => [source(v), `${path}.${refinement}`, restriction, source(spelled)] as const)))(
+		'reads the visibility of %j as %s, and builds the standard spelling of it',
+		(source, path, restriction, built) => {
 			const read = (runtime.read(runtime.engine.parse(source)) as Read).statements as readonly Read[];
 			const holder = path.startsWith('declaration.member.field') ? ((read[0]!.fields as readonly Read[])[0] as Read) : read[0]!;
 			expect(holder.$path).toBe(path);
 			expect(holder.path).toEqual(restriction);
-			expect(roundTrip(source)).toBe(`${source}\n`);
+			expect(roundTrip(source)).toBe(`${built}\n`);
 		}
 	);
 
@@ -230,12 +230,13 @@ describe('the portable read', () => {
 			expect([...runtime.engine.parse(source).$errors].length).toBeGreaterThan(0);
 	});
 
-	it('reads one extern as one value and builds it back, refuses to build a list of them, and carries a function stating two, which rustc refuses, as a parse error', () => {
+	it('reads extern in the path with its ABI in a slot and builds it back, refuses to build a list of ABIs, and carries a function stating two, which rustc refuses, as a parse error', () => {
 		const fn = readFirst('extern "C" fn f() {}');
-		expect(fn.extern).toEqual({ $path: 'modifier.extern', abi: { $path: 'literal.string', elements: ['C'] } });
+		expect(fn).toMatchObject({ $path: 'declaration.function.extern', abi: { $path: 'literal.string', elements: ['C'] } });
+		expect(readFirst('pub(crate) extern fn f() {}')).toEqual({ $path: 'declaration.function.extern.public.internal', name: 'f', parameters: [], bounds: [], statements: [] });
 		expect(roundTrip('extern "C" fn f() {}')).toBe('extern "C" fn f() {}\n');
 		expect(roundTrip('type F = extern "C" fn();')).toBe('type F = extern "C" fn();\n');
-		for (const extern of [[fn.extern, fn.extern], [fn.extern]]) expect(() => runtime.build({ ...fn, extern } as Read)).toThrow('declaration.function.extern takes no list');
+		for (const abi of [[fn.abi, fn.abi], [fn.abi]]) expect(() => runtime.build({ ...fn, abi } as Read)).toThrow('declaration.function.extern.abi takes no list');
 		const carries: unknown[] = [];
 		runtime.read(runtime.engine.parse('extern "C" extern "C" fn f() {}'), (_, carry) => carries.push(carry));
 		expect(carries).toEqual([{ reason: 'error' }]);
