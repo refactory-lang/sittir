@@ -1120,7 +1120,7 @@ export function foldPlaceDiagnostics(nodeMap: NodeMap, grammar: string, kindEntr
 		if (member.foldedInto === undefined || isFoldedCopy(member) || narrowings.has(member) === (member.foldPlace !== undefined)) return [];
 		return member.foldPlace === undefined
 			? [failure(member, 'fold-place-missing', `'${member.kind}' shows as '${member.foldedInto.kind}' and reads narrower, so its type needs a name of its own; append a PascalCase narrowing name to its claim`)]
-			: [failure(member, 'fold-place-unused', `'${member.kind}' reads as '${member.foldedInto.kind}' does, so it has no type of its own; its place '${member.foldPlace}' names nothing`)];
+			: [failure(member, 'fold-place-unused', `'${member.kind}' reads as '${member.foldedInto.kind}' does, so it has no type of its own; the name '${member.foldPlace}' on its claim names nothing`)];
 	});
 }
 

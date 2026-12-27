@@ -411,7 +411,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 144,
+									"wordSite": 141,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -453,7 +453,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 145,
+									"wordSite": 142,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -71604,7 +71604,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 132,
+									"wordSite": 130,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -75565,7 +75565,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 131,
+									"wordSite": 129,
 									"tokens": {
 										"this": 277
 									},
@@ -75674,7 +75674,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 141,
+									"wordSite": 139,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -75778,7 +75778,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 141,
+									"wordSite": 139,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -75808,7 +75808,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 142,
+									"wordSite": 140,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -75954,7 +75954,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 143,
+									"wordSite": 139,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -85540,7 +85540,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 120,
+									"wordSite": 118,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -85606,7 +85606,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 121,
+									"wordSite": 119,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -85717,7 +85717,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 128,
+									"wordSite": 126,
 									"pattern": {
 										"source": "^(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}0-9:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\})(?:(?:[^\\x00-\\x1F\\x09-\\x0D\\x20\\p{Zs}:;`\"'@#.,|^&<=>+\\-*/\\\\%?!~()[\\]{}\\uFEFF\\u2060\\u200B\\u2028\\u2029]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}))*)$",
 										"flags": "u"
@@ -85784,7 +85784,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 129,
+									"wordSite": 127,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -85922,7 +85922,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 113,
+									"wordSite": 112,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -86448,7 +86448,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 115,
+									"wordSite": 113,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -86728,7 +86728,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 116,
+									"wordSite": 114,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -86867,7 +86867,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 124,
+									"wordSite": 122,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -86990,7 +86990,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 125,
+									"wordSite": 123,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -87113,7 +87113,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 126,
+									"wordSite": 124,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -87236,7 +87236,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 127,
+									"wordSite": 125,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -87427,7 +87427,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 117,
+									"wordSite": 115,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -87748,7 +87748,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 118,
+									"wordSite": 116,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -88251,7 +88251,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 138,
+									"wordSite": 136,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -88386,7 +88386,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 122,
+									"wordSite": 120,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -88509,7 +88509,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 123,
+									"wordSite": 121,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -88647,7 +88647,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 139,
+									"wordSite": 137,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -88784,7 +88784,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 135,
+									"wordSite": 133,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -88898,7 +88898,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 130,
+									"wordSite": 128,
 									"tokens": {
 										"this": 277
 									},
@@ -89024,7 +89024,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -89323,7 +89323,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -89637,7 +89637,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -89960,7 +89960,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -90288,7 +90288,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -90597,7 +90597,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -90906,7 +90906,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -91224,7 +91224,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -91547,7 +91547,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 119,
+									"wordSite": 117,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -91839,7 +91839,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 136,
+									"wordSite": 134,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -91950,7 +91950,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 140,
+									"wordSite": 138,
 									"tokens": {
 										"this": 277
 									},
@@ -92006,7 +92006,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 133,
+									"wordSite": 131,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -92097,7 +92097,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 134,
+									"wordSite": 132,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -92231,7 +92231,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 133,
+									"wordSite": 131,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -92310,7 +92310,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 134,
+									"wordSite": 132,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -92708,7 +92708,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 137,
+									"wordSite": 135,
 									"tokens": {
 										"any": 58,
 										"boolean": 60,
@@ -102435,19 +102435,11 @@
 			"words": 1
 		},
 		{
-			"site": "UnionTypeList.types",
+			"site": "OrTypeExpression.types",
 			"words": 1
 		},
 		{
-			"site": "UnionTypePrefix.types",
-			"words": 1
-		},
-		{
-			"site": "IntersectionTypeList.types",
-			"words": 1
-		},
-		{
-			"site": "IntersectionTypePrefix.types",
+			"site": "AndTypeExpression.types",
 			"words": 1
 		},
 		{
@@ -102555,15 +102547,11 @@
 			"words": 6
 		},
 		{
-			"site": "NestedIdentifier.qualifier",
+			"site": "QualifiedIdentifier.qualifier",
 			"words": 1
 		},
 		{
-			"site": "NestedIdentifier.name",
-			"words": 1
-		},
-		{
-			"site": "NestedTypeIdentifier.qualifier",
+			"site": "QualifiedIdentifier.name",
 			"words": 1
 		},
 		{

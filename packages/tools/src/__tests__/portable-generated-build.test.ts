@@ -1072,7 +1072,7 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 
 	it.each(forms)('is refused as the qualifier of a type, stated as %s', async (_form, stated) => {
 		using engine = await strictEngine();
-		expect(await reservedAt(engine, 'A', stated)).toThrow("NestedTypeIdentifier.qualifier: 'default' is a reserved word");
+		expect(await reservedAt(engine, 'A', stated)).toThrow("QualifiedIdentifier.qualifier: 'default' is a reserved word");
 	});
 
 	it.each(forms)('builds as the name after the dot of a type, stated as %s', async (_form, stated) => {
@@ -1164,7 +1164,7 @@ describe.each(STORAGES)('a word a build reads before it places it, in %s storage
 
 	it('names the slot a reserved lambda body is stated in', async () => {
 		using engine = await engineOf('python');
-		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("Lambda.body: 'class' is a reserved word");
+		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("LambdaExpression.body: 'class' is a reserved word");
 	});
 });
 

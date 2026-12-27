@@ -2246,7 +2246,7 @@ The path whose part the claimed kind's text reads as, from the pattern's `#set! 
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
 
-The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the narrowed read `QualifiedIdentifier.TypePath`. A kind outside a merge cannot name a narrowing (`place-without-merge`).
+The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the narrowed read `QualifiedIdentifier.TypePath`. A kind outside a merge cannot name a narrowing (`place-without-merge`), and the claims of one kind cannot name two (`place-ambiguous`).
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::claimName`
 

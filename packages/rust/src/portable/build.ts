@@ -134729,10 +134729,10 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 			default:
 				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords3, 'ScopedIdentifier.name'));
+					return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifier.name'));
 				}
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords3, 'ScopedIdentifier.name'));
+				return b.identifier(admittedWord(value, refusedWords3, 'QualifiedIdentifier.name'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134748,7 +134748,7 @@ const identifier_qualified$260_name = (value: identifier_qualified$260_name$Item
 			if (value.$value === 'super') return identifier$129(value);
 			return statesOnly(value, 'super')
 				? 129
-				: identifier$1(admittedStructure(value, refusedWords3, 'ScopedIdentifier.name'));
+				: identifier$1(admittedStructure(value, refusedWords3, 'QualifiedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134770,12 +134770,12 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'ScopedIdentifier.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'ScopedIdentifier.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134797,7 +134797,7 @@ const identifier_qualified$260_qualifier = (value: identifier_qualified$260_261$
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedIdentifier.qualifier'));
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -134813,8 +134813,8 @@ type identifier_qualified$261_name$Item = _I52;
 const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -134826,7 +134826,7 @@ const identifier_qualified$261_name = (value: identifier_qualified$261_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedTypeIdentifierInExpressionPosition.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134848,12 +134848,12 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifierInExpressionPosition.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134875,9 +134875,7 @@ const identifier_qualified$261_qualifier = (value: identifier_qualified$260_261$
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(
-								admittedStructure(value, refusedWords1, 'ScopedTypeIdentifierInExpressionPosition.qualifier')
-							);
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'turbofish':
@@ -134893,8 +134891,8 @@ type identifier_qualified$262_name$Item = _I52;
 const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'ScopedTypeIdentifier.name'));
+			return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'QualifiedIdentifier.name'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -134906,7 +134904,7 @@ const identifier_qualified$262_name = (value: identifier_qualified$262_name$Item
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.name', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'ScopedTypeIdentifier.name'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'QualifiedIdentifier.name'));
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -134928,12 +134926,12 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 					if (value === 'crate') return 130;
 					if (value === 'self') return 493;
 					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifier.qualifier'));
+					return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 				}
 				if (value === 'crate') return 130;
 				if (value === 'self') return 493;
 				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'ScopedTypeIdentifier.qualifier'));
+				return b.identifier(admittedWord(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -134955,7 +134953,7 @@ const identifier_qualified$262_qualifier = (value: identifier_qualified$262$Slot
 					? 493
 					: statesOnly(value, 'super')
 						? 129
-						: identifier$1(admittedStructure(value, refusedWords1, 'ScopedTypeIdentifier.qualifier'));
+						: identifier$1(admittedStructure(value, refusedWords1, 'QualifiedIdentifier.qualifier'));
 		case 'identifier.qualified':
 			return identifier_qualified$260(value);
 		case 'instantiation':

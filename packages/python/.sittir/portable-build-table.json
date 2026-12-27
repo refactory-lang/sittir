@@ -19657,7 +19657,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 85,
+									"wordSite": 84,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -25408,7 +25408,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 94,
+									"wordSite": 93,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -25582,7 +25582,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 94,
+									"wordSite": 93,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -25710,7 +25710,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 95,
+									"wordSite": 94,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -26005,7 +26005,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 96,
+									"wordSite": 95,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -26362,7 +26362,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 92,
+									"wordSite": 91,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -26511,7 +26511,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 90,
+									"wordSite": 89,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -26743,7 +26743,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 91,
+									"wordSite": 90,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -27179,7 +27179,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 88,
+									"wordSite": 87,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -27360,7 +27360,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 89,
+									"wordSite": 88,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -27680,7 +27680,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 84,
+									"wordSite": 54,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -28227,7 +28227,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 93,
+									"wordSite": 92,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -29288,7 +29288,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 87,
+									"wordSite": 86,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -29401,7 +29401,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 86,
+									"wordSite": 85,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -29840,7 +29840,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 111,
+									"wordSite": 110,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -29964,7 +29964,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 111,
+									"wordSite": 110,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -30050,7 +30050,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 109,
+									"wordSite": 108,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -32912,7 +32912,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 106,
+									"wordSite": 105,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -33146,7 +33146,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 101,
+									"wordSite": 100,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -33240,7 +33240,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 103,
+									"wordSite": 102,
 									"tokens": {
 										"_": 89
 									},
@@ -33311,7 +33311,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 102,
+									"wordSite": 101,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -33358,7 +33358,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 104,
+									"wordSite": 103,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -33416,7 +33416,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 105,
+									"wordSite": 104,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -34172,7 +34172,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 100,
+									"wordSite": 99,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -34560,7 +34560,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 97,
+									"wordSite": 96,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -34878,7 +34878,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 99,
+									"wordSite": 98,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -35126,7 +35126,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 98,
+									"wordSite": 97,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -45223,7 +45223,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 108,
+									"wordSite": 107,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -45283,7 +45283,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 107,
+									"wordSite": 106,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -45790,7 +45790,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 110,
+									"wordSite": 109,
 									"pattern": {
 										"source": "^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -52092,7 +52092,7 @@
 			"words": 0
 		},
 		{
-			"site": "LambdaWithinForInClause.body",
+			"site": "LambdaExpression.body",
 			"words": 0
 		},
 		{
@@ -52212,10 +52212,6 @@
 			"words": 0
 		},
 		{
-			"site": "Lambda.body",
-			"words": 0
-		},
-		{
 			"site": "Await.expression",
 			"words": 0
 		},
@@ -52272,7 +52268,7 @@
 			"words": 0
 		},
 		{
-			"site": "PatternList.elements",
+			"site": "BareTuplePattern.elements",
 			"words": 0
 		},
 		{
@@ -52280,19 +52276,19 @@
 			"words": 0
 		},
 		{
-			"site": "ListSplatPattern.pattern",
+			"site": "SpreadPattern.pattern",
 			"words": 0
 		},
 		{
-			"site": "DictionarySplatPattern.pattern",
+			"site": "MapSpreadPattern.pattern",
 			"words": 0
 		},
 		{
-			"site": "SplatPatternList.pattern",
+			"site": "SpreadPattern.pattern",
 			"words": 1
 		},
 		{
-			"site": "SplatPatternDictionary.pattern",
+			"site": "MapSpreadPattern.pattern",
 			"words": 2
 		},
 		{

@@ -64990,8 +64990,8 @@ type expression_lambda$218_body$Item = _I1 | PythonMap['narrowings']['expression
 const expression_lambda$218_body = (value: expression_lambda$218_219$Slots['body']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'Lambda.body'));
-		return b.identifier(admittedWord(value, refusedWords0, 'Lambda.body'));
+			return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.body'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -65166,7 +65166,7 @@ const expression_lambda$218_body = (value: expression_lambda$218_219$Slots['body
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'Lambda.body'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'LambdaExpression.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -65653,8 +65653,8 @@ type expression_lambda$219_body$Item = _I31 | PythonMap['narrowings']['expressio
 const expression_lambda$219_body = (value: expression_lambda$218_219$Slots['body']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'LambdaWithinForInClause.body'));
-		return b.identifier(admittedWord(value, refusedWords0, 'LambdaWithinForInClause.body'));
+			return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.body'));
+		return b.identifier(admittedWord(value, refusedWords0, 'LambdaExpression.body'));
 	}
 	if (typeof value === 'bigint') {
 		return literal_number_integer_big$98({ $path: 'literal.number.integer.big', $value: value });
@@ -65839,7 +65839,7 @@ const expression_lambda$219_body = (value: expression_lambda$218_219$Slots['body
 		case 'expression.unary.plus':
 			return expression_unary_plus$214(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'LambdaWithinForInClause.body'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'LambdaExpression.body'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$69(value);
@@ -72002,8 +72002,8 @@ type pattern_element_spread$205_pattern$Item = _I42;
 const pattern_element_spread$205_pattern = (value: pattern_element_spread$205_300$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'ListSplatPattern.pattern'));
-		return b.identifier(admittedWord(value, refusedWords0, 'ListSplatPattern.pattern'));
+			return b.identifier(admittedWord(value, refusedWords0, 'SpreadPattern.pattern'));
+		return b.identifier(admittedWord(value, refusedWords0, 'SpreadPattern.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -72021,7 +72021,7 @@ const pattern_element_spread$205_pattern = (value: pattern_element_spread$205_30
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'ListSplatPattern.pattern'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'SpreadPattern.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
@@ -72035,10 +72035,10 @@ const pattern_element_spread$300_pattern = (value: pattern_element_spread$205_30
 			default:
 				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
 					if (value === '_') return 89;
-					return b.identifier(admittedWord(value, refusedWords0, 'SplatPatternList.pattern'));
+					return b.identifier(admittedWord(value, refusedWords0, 'SpreadPattern.pattern'));
 				}
 				if (value === '_') return 89;
-				return b.identifier(admittedWord(value, refusedWords0, 'SplatPatternList.pattern'));
+				return b.identifier(admittedWord(value, refusedWords0, 'SpreadPattern.pattern'));
 		}
 	}
 	if (typeof value === 'number') {
@@ -72053,7 +72053,7 @@ const pattern_element_spread$300_pattern = (value: pattern_element_spread$205_30
 		case 'identifier':
 			return statesOnly(value, '_')
 				? 89
-				: identifier$1(admittedStructure(value, refusedWords0, 'SplatPatternList.pattern'));
+				: identifier$1(admittedStructure(value, refusedWords0, 'SpreadPattern.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
@@ -72062,8 +72062,8 @@ type pattern_element_spread_map$206_pattern$Item = _I44;
 const pattern_element_spread_map$206_pattern = (value: pattern_element_spread_map$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'DictionarySplatPattern.pattern'));
-		return b.identifier(admittedWord(value, refusedWords0, 'DictionarySplatPattern.pattern'));
+			return b.identifier(admittedWord(value, refusedWords0, 'MapSpreadPattern.pattern'));
+		return b.identifier(admittedWord(value, refusedWords0, 'MapSpreadPattern.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -72081,7 +72081,7 @@ const pattern_element_spread_map$206_pattern = (value: pattern_element_spread_ma
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'DictionarySplatPattern.pattern'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'MapSpreadPattern.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.map.pattern', value);
 	}
@@ -72090,8 +72090,8 @@ type pattern_element_spread_map$301_pattern$Item = _I0;
 const pattern_element_spread_map$301_pattern = (value: pattern_element_spread_map$301$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords1, 'SplatPatternDictionary.pattern'));
-		return b.identifier(admittedWord(value, refusedWords1, 'SplatPatternDictionary.pattern'));
+			return b.identifier(admittedWord(value, refusedWords1, 'MapSpreadPattern.pattern'));
+		return b.identifier(admittedWord(value, refusedWords1, 'MapSpreadPattern.pattern'));
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.element.spread.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -72103,7 +72103,7 @@ const pattern_element_spread_map$301_pattern = (value: pattern_element_spread_ma
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.spread.map.pattern', value);
 	switch (value.$path) {
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords1, 'SplatPatternDictionary.pattern'));
+			return identifier$1(admittedStructure(value, refusedWords1, 'MapSpreadPattern.pattern'));
 		default:
 			return unbuilt('pattern.element.spread.map.pattern', value);
 	}
@@ -73517,8 +73517,8 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 ) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'PatternList.elements'));
-		return b.identifier(admittedWord(value, refusedWords0, 'PatternList.elements'));
+			return b.identifier(admittedWord(value, refusedWords0, 'BareTuplePattern.elements'));
+		return b.identifier(admittedWord(value, refusedWords0, 'BareTuplePattern.elements'));
 	}
 	if (typeof value === 'bigint') {
 		return unnumbered('pattern.expression.collection.tuple.bare.elements', 'bigint');
@@ -73546,7 +73546,7 @@ const pattern_expression_collection_tuple_bare$222_elements = (
 		case 'expression.subscript':
 			return expression_subscript$226(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'PatternList.elements'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'BareTuplePattern.elements'));
 		case 'spread':
 		case 'pattern.element.spread':
 			return pattern_element_spread$205(value);

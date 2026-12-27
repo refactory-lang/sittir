@@ -456,7 +456,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 177,
+									"wordSite": 174,
 									"tokens": {
 										"crate": 130,
 										"self": 493,
@@ -571,7 +571,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 178,
+									"wordSite": 175,
 									"tokens": {
 										"()": 278,
 										"self": 128
@@ -87602,7 +87602,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 176,
+									"wordSite": 173,
 									"pattern": {
 										"source": "^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -87654,7 +87654,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 175,
+									"wordSite": 172,
 									"pattern": {
 										"source": "^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -88184,7 +88184,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 173,
+									"wordSite": 126,
 									"tokens": {
 										"crate": 130,
 										"self": 493,
@@ -88219,7 +88219,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 174,
+									"wordSite": 171,
 									"pattern": {
 										"source": "^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -88296,7 +88296,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 171,
+									"wordSite": 126,
 									"tokens": {
 										"crate": 130,
 										"self": 493,
@@ -88331,7 +88331,7 @@
 									"texts": [
 										1
 									],
-									"wordSite": 172,
+									"wordSite": 171,
 									"pattern": {
 										"source": "^(?:(?:(r#)?[_\\p{XID_Start}][_\\p{XID_Continue}]*))$",
 										"flags": "u"
@@ -119293,11 +119293,11 @@
 			"words": 0
 		},
 		{
-			"site": "ScopedIdentifier.qualifier",
+			"site": "QualifiedIdentifier.qualifier",
 			"words": 2
 		},
 		{
-			"site": "ScopedIdentifier.name",
+			"site": "QualifiedIdentifier.name",
 			"words": 5
 		},
 		{
@@ -119473,19 +119473,7 @@
 			"words": 0
 		},
 		{
-			"site": "ScopedTypeIdentifier.qualifier",
-			"words": 2
-		},
-		{
-			"site": "ScopedTypeIdentifier.name",
-			"words": 0
-		},
-		{
-			"site": "ScopedTypeIdentifierInExpressionPosition.qualifier",
-			"words": 2
-		},
-		{
-			"site": "ScopedTypeIdentifierInExpressionPosition.name",
+			"site": "QualifiedIdentifier.name",
 			"words": 0
 		},
 		{

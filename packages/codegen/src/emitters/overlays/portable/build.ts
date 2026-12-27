@@ -667,7 +667,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const list = interned(listIndex, slotWords, asciiJson(words), () => words);
 		let named = seat.holder;
 		while (named.splitFrom !== undefined && isParserHiddenName(named.kind)) named = nodeMap.nodes.get(named.splitFrom)!;
-		const site = `${named.typeName}.${seat.slot.propertyName}`;
+		const site = `${surfaceNodeOf(named).typeName}.${seat.slot.propertyName}`;
 		return interned(siteIndex, wordSites, `${site} ${list}`, () => ({ site, words: list }));
 	};
 	const outerKinded = (seat: Seat): readonly PortableContainer[] => {
