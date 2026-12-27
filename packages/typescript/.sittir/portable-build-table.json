@@ -18927,11 +18927,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.definite": {
@@ -19468,11 +19468,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.definite.private": {
@@ -20018,11 +20018,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.definite.private_name": {
@@ -20960,11 +20960,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.definite.public": {
@@ -21510,11 +21510,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.optional": {
@@ -22051,11 +22051,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.optional.private": {
@@ -22601,11 +22601,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.optional.private_name": {
@@ -23543,11 +23543,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.optional.public": {
@@ -24093,11 +24093,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.private": {
@@ -24634,11 +24634,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.private_name": {
@@ -25558,11 +25558,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.public": {
@@ -26099,11 +26099,11 @@
 			],
 			"modifiers": [
 				"computed",
-				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.signature": {
@@ -26490,8 +26490,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"abstract",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.signature.private": {
@@ -26889,8 +26889,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"abstract",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.signature.private_name": {
@@ -27557,8 +27557,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"abstract",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.field.signature.public": {
@@ -27956,8 +27956,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"abstract",
-				"ambient"
+				"ambient",
+				"abstract"
 			]
 		},
 		"declaration.member.method": {
@@ -53727,8 +53727,8 @@
 			],
 			"modifiers": [
 				"override",
-				"readonly",
-				"optional"
+				"optional",
+				"readonly"
 			]
 		},
 		"declaration.parameter.private": {
@@ -55541,8 +55541,8 @@
 			],
 			"modifiers": [
 				"override",
-				"readonly",
-				"optional"
+				"optional",
+				"readonly"
 			]
 		},
 		"declaration.parameter.protected": {
@@ -57355,8 +57355,8 @@
 			],
 			"modifiers": [
 				"override",
-				"readonly",
-				"optional"
+				"optional",
+				"readonly"
 			]
 		},
 		"declaration.parameter.public": {
@@ -59169,8 +59169,8 @@
 			],
 			"modifiers": [
 				"override",
-				"readonly",
-				"optional"
+				"optional",
+				"readonly"
 			]
 		},
 		"declaration.parameter.receiver": {
@@ -59491,8 +59491,8 @@
 			],
 			"modifiers": [
 				"override",
-				"readonly",
-				"optional"
+				"optional",
+				"readonly"
 			]
 		},
 		"declaration.type.class": {
@@ -100350,17 +100350,21 @@
 		"AttributeArguments",
 		"Attributes",
 		"AutoAccessors",
+		"BareNewExpressions",
 		"BigIntegerRadixes",
 		"BlockComments",
+		"BottomTypes",
 		"BoundedQuantification",
 		"CFamilyUnaryOperators",
 		"CLike",
 		"ClassAttributes",
 		"ClassVisibility",
 		"Classes",
+		"CoalescingAssignment",
 		"CoerciveEquality",
 		"ComputedKeys",
 		"ConditionalExpressions",
+		"ConstantBindings",
 		"ConstructorSignatures",
 		"Coroutines",
 		"CountedLoops",
@@ -100385,20 +100389,31 @@
 		"FieldSignatures",
 		"FieldsAndModifiers",
 		"ForEachTargets",
+		"FunctionExpressions",
+		"FunctionReceivers",
+		"FunctionReturnTypes",
 		"FunctionSignatures",
+		"FunctionTypes",
 		"GeneratorFunctions",
 		"Generators",
 		"Generic",
 		"GenericClasses",
 		"GenericExpressions",
+		"GenericFunctionTypes",
+		"GenericFunctions",
 		"GenericLambdas",
 		"GenericSignatures",
 		"HtmlComments",
 		"IfAlternative",
 		"ImportAliases",
+		"ImportBindings",
+		"IncrementDecrement",
+		"InstantiationExpressions",
 		"InterfaceConformance",
 		"InterfaceExtends",
 		"Interfaces",
+		"InterpolatedStrings",
+		"IntersectionTypes",
 		"JavaScriptBindings",
 		"JavaScriptClasses",
 		"JavaScriptExpressions",
@@ -100406,12 +100421,14 @@
 		"JavaScriptOperators",
 		"JavaScriptStatements",
 		"KeyValuePairs",
+		"KeyValuePatterns",
 		"LabeledControlFlow",
 		"LabeledStatements",
 		"LiteralFacets",
 		"LoopLabels",
 		"MappedTypes",
 		"MemberOverrides",
+		"MethodReturnTypes",
 		"MethodSignatures",
 		"Methods",
 		"ModuleDeclarations",
@@ -100419,35 +100436,59 @@
 		"MultiwayBranch",
 		"NamedImports",
 		"NamespaceImports",
+		"NewExpressions",
 		"NonNullAssertions",
+		"NullishCoalescing",
+		"ObjectLiterals",
 		"ObjectOriented",
 		"ObjectPatterns",
+		"ObjectTypes",
 		"OptionalChaining",
 		"OptionalMembers",
 		"Overloading",
 		"ParametricPolymorphism",
+		"ParenthesizedTypes",
+		"PatternDeclarations",
 		"PostTestLoops",
 		"PrimitiveStringTypes",
 		"PrimitiveTypes",
+		"PrimitiveVoidTypes",
 		"ReadonlyMembers",
+		"ReadonlyMethods",
+		"ReassignableBindings",
+		"ReceiverParameters",
+		"ReceiverReferences",
 		"RegularExpressions",
 		"ResourceManagement",
 		"RestPatterns",
+		"SequenceExpressions",
 		"SingleInheritance",
+		"SpreadTypes",
 		"Spreads",
+		"StaticInitializers",
+		"StaticMembers",
+		"StaticMethods",
+		"StaticProperties",
 		"StaticTypes",
 		"StringInterpolation",
 		"StructuralConformance",
+		"SuperclassReferences",
 		"TaggedTemplates",
+		"TupleTypes",
 		"TypeAlgebra",
 		"TypeAliases",
 		"TypeAnnotations",
+		"TypeAssertions",
 		"TypeExpressions",
 		"TypeOnlyImports",
+		"TypeOperators",
+		"TypeScriptDeclarations",
 		"TypeScriptTypes",
+		"TypeTests",
 		"TypedReceivers",
 		"UndefinedValue",
 		"UnionTypes",
+		"UnsignedShift",
 		"VarianceAnnotations",
 		"Visibility"
 	],

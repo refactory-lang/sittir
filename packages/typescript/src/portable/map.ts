@@ -917,7 +917,10 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| 'default';
 			readonly $forms: V.Form<'name', 'export'> | V.Form<'name', 'local'>;
-			readonly $arms: { readonly reexport_specifier: V.Form<'name', 'local'> };
+			readonly $arms: {
+				readonly export_specifier: V.Form<'name', 'export'>;
+				readonly reexport_specifier: V.Form<'name', 'local'>;
+			};
 		};
 		readonly 'declaration.function': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -22739,7 +22742,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						'declaration.variable',
 						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
 				  >
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly type:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -23006,7 +23009,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						'declaration.variable',
 						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
 				  >
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
@@ -23282,7 +23285,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						'declaration.variable',
 						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
 				  >
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
@@ -23368,7 +23371,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 						'declaration.variable',
 						'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
 				  >
-				| V.Read<TypeScriptMap, 'declaration.variable.pattern'>;
+				| V.Read<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>;
 			readonly name: never;
 			readonly type: never;
 			readonly value: never;
@@ -37038,7 +37041,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly names:
 				| V.Read<TypeScriptMap, 'declaration.export.namespace'>
-				| V.Read<TypeScriptMap, 'declaration.export.specifier'>;
+				| V.Read<TypeScriptMap, 'declaration.export.specifier', 'export_specifier' | 'reexport_specifier'>;
 			readonly $forms:
 				| V.Form<'module', 'attributes' | 'declaration' | 'name' | 'names'>
 				| V.Form<'names', 'attributes' | 'declaration' | 'module' | 'name'>

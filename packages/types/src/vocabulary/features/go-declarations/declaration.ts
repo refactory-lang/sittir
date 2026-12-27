@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
@@ -34,6 +34,7 @@ export namespace Declaration {
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 			readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
 			readonly value: Slot<G, K, 'value', V.Type.Any<G>>;
+			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 		}
 		export interface List<G extends GrammarMap, K extends Under<'declaration.type.list'> = 'declaration.type.list'> extends SubKindOf<V.Declaration<G, K>> {
 			readonly $path: K;

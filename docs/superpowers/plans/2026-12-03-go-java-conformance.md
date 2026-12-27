@@ -61,7 +61,7 @@ go/ast, javac and the JLS are from memory and were not checked. "After" and "Edi
 **Follow-up, a separate PR (tooling):**
 - Task 1: generation stops at a slot a language reads and the vocabulary lacks, and at one the vocabulary requires and the language never reads;
 - J39's label alias, `alias($.identifier, $.label_name)`, which needs a derive fix in codegen;
-- E10i: the vocabulary generator gates a refinement on its own feature and its parent kind's owner together, and the feature guard holds a refinement only where both are composed. Built: it took 9 of Go's 179 guard rows and 39 of Java's 233, so the ceilings were 170 and 194. `MappedTypes`, split from `TypeAlgebra` for typescript alone, takes them to 159 and 185, and the access levels, `extern` and private names as values of a path (O6 to O12) to 101 and 121. The rest need features split (E10), which issue 1762 holds; it lowers both ceilings to 0;
+- E10i: the vocabulary generator gates a refinement on its own feature and its parent kind's owner together, and the feature guard holds a refinement only where both are composed. Built: it took 9 of Go's 179 guard rows and 39 of Java's 233, so the ceilings were 170 and 194. `MappedTypes`, split from `TypeAlgebra` for typescript alone, takes them to 159 and 185, and the access levels, `extern` and private names as values of a path (O6 to O12) to 101 and 121. The feature splits take the rest (§ E10's features: what Go and Java read in part), so both ceilings are 0;
 - the feature guard's base side: today the guard checks only terms a feature owns, so a base term a language's reads don't hold goes unreported, though the spec moves such core content into a feature. The guard gains that side, with a census of today's base terms first (not checked: how many it finds);
 - E9's replaced member: a feature folder declares the member its feature replaces (`GoDeclarations` replaces `name` on E9's five paths, `ConstantDeclaratorLists` on `declaration.constant`, and `FieldDeclaratorLists` on `declaration.member.field`; on `declaration.variable` nothing replaces it, since a declarator is itself a `declaration.variable{name}`). Each language's map then marks the member absent in its `$forms` where the language composes that feature, and required where the language lacks such a feature and every claim reads it. The spec's §4.4 gains that third source first. It changes `tool vocabulary-features` and the map's emitter (`mapFormsOf`, which today takes absent and required members only from the tests that choose a path's forms);
 - rust's empty outer block doc comment (engine-api's probe, 2026-12-06): `{ $path: 'comment.block.doc', $value: '' }` builds `/***/`, which rustc and tree-sitter both lex as a plain block comment, so it reads back as `{ $path: 'comment.block', $value: '*' }`. The build writes text that reads as another path. It isn't a grammar variance, and it predates the rule-library branch. Its fix is this PR's to propose;
@@ -357,6 +357,72 @@ The user ruled that the members exactly the same languages hold form one contrac
 | `ExceptionSpecificationsAndEnumConformance` | `thrown`; an enum's `implements` | Java, Swift |
 
   No two rows share a holder set. A member feature from before 2026-12-04 isn't retested here.
+
+### E10's features: what Go and Java read in part
+
+**Built (2026-12-27).** Go's and Java's guard rows are 0. The user wrote the same day of names a language can't have: "those should be behind features that those languages don't have".
+
+- **An `extends` that only gated goes.** `ModuleVisibility` extended `Enumerations`, `Traits`, `UntaggedUnions`, `ImportTrees` and three more only because it gives their kinds a level, so Go composed enums with its visibility. A path is gated along its inheritance line now, so such an `extends` adds nothing. `ModuleVisibility`, `ClassVisibility`, `StaticTypes`, `GenericSignatures`, `GenericExpressions`, `StructLiterals`, `TupleStructs`, `Structs`, `WildcardPatterns` lost theirs.
+- **The rest is cut by the languages that read it.** Each feature below holds what exactly these languages read, the measured ones; a language without bindings on this branch joins when it gets them. A name without a mark is from the table the user approved on 2026-12-04 (above); the others are proposals for the merge box.
+
+| feature | holds | composed by |
+|---|---|---|
+| `ConstantBindings` | `declaration.variable.constant` | typescript, Java |
+| `ReassignableBindings` | `declaration.variable.reassignable` | typescript |
+| `PatternDeclarations` | `declaration.variable.pattern` | typescript |
+| `VariadicParameters` (new) | `declaration.parameter.variadic` | rust, Go, Java |
+| `ReceiverParameters` (new) | `declaration.parameter.receiver` | rust, typescript, Java |
+| `FunctionReceivers` (new) | `declaration.function.receiver`, `declaration.function.signature.receiver` | rust, typescript |
+| `ImportBindings` (new) | `declaration.import` | python, rust, typescript, Go |
+| `ImportPaths` (new) | `clause.import.wildcard.path`, `statement.import.argument` | rust, Java |
+| `StaticMembers` | `declaration.member.field.static` | typescript, Java |
+| `StaticProperties` | `declaration.member.field.signature.static`, `declaration.member.property.static`, `declaration.member.accessor.getter.static`, `declaration.member.accessor.setter.static` | typescript |
+| `StaticInitializers` | `declaration.member.static_block` | typescript, Java |
+| `StaticMethods` (new) | `declaration.member.method.static`, `declaration.member.method.signature.static` | python, rust, typescript, Java |
+| `NewExpressions` | `expression.call.construct` | typescript, Java |
+| `BareNewExpressions` | `expression.call.construct.bare` | typescript |
+| `SuperclassReferences` (new) | `identifier.super` | typescript, Java |
+| `ReceiverReferences` (new) | `identifier.receiver` | rust, typescript, Java |
+| `ReadonlyMethods` (new) | `declaration.member.method.readonly`, `declaration.member.method.signature.readonly` | typescript |
+| `InternalVisibility` (new) | `access_level.public.internal` | rust |
+| `TopLevelVisibility` (new) | `declaration.function.accessLevel`, `declaration.variable.accessLevel`, `declaration.variable.constant.accessLevel`, `declaration.variable.pattern.accessLevel`, `declaration.variable.reassignable.accessLevel`, `declaration.type.struct.accessLevel`, `declaration.type.type_alias.accessLevel`, `declaration.type.type_alias.associated.accessLevel` | rust, Go |
+| `ForeignFunctions` (new) | `declaration.function.extern`, `type.expression.function.extern`, `declaration.module.foreign` | rust |
+| `GenericFunctions` (new) | `declaration.function.typeParameters`, `declaration.function.signature.typeParameters` | python, rust, typescript, Go |
+| `GenericFunctionTypes` (new) | `type.expression.function.typeParameters`, `type.expression.function.constructor.typeParameters` | rust, typescript |
+| `InstantiationExpressions` (new) | `expression.instantiation` | rust, typescript, Go |
+| `FunctionExpressions` | `expression.function`, `declaration.function_expression` | typescript, Go |
+| `ObjectLiterals` | `expression.collection.object` | typescript |
+| `SequenceExpressions` | `expression.sequence` | typescript |
+| `TypeTests` | `expression.binary.membership.instanceof` | typescript, Java |
+| `UnsignedShift` | `expression.binary.shift.right_unsigned`, `expression.assignment.compound.shift_right_unsigned` | typescript, Java |
+| `IncrementDecrement` | `expression.update`, `expression.update.increment`, `expression.update.decrement` | typescript, Go, Java |
+| `NullishCoalescing` | `expression.binary.coalesce` | typescript |
+| `CoalescingAssignment` | `expression.assignment.compound.coalesce` | typescript |
+| `ConversionExpressions` (new) | `expression.cast.conversion` | rust, Go |
+| `InterpolatedStrings` (new) | `literal.string.interpolated` | python, typescript |
+| `StructFieldInitializers` (new) | `element.struct`, `element.struct.field` | rust |
+| `PatternVariables` (new) | `pattern.declaration.variable` | python, rust, Java |
+| `ConstructorPatterns` (new) | `pattern.expression.call.construct` | python, rust, Java |
+| `KeyValuePatterns` (new) | `pattern.element.pair` | python, typescript |
+| `TupleTypes` (new) | `type.expression.collection.tuple` | rust, typescript |
+| `FunctionTypes` (new) | `type.expression.function` | rust, typescript, Go |
+| `ParenthesizedTypes` (new) | `type.expression.parenthesized` | rust, typescript, Go |
+| `BottomTypes` (new) | `type.primitive.never` | rust, typescript |
+| `FunctionReturnTypes` (new) | `declaration.function.returnType`, `declaration.function.signature.returnType`, `expression.function.returnType` | python, rust, typescript |
+| `MethodReturnTypes` (new) | `declaration.member.method.returnType`, `declaration.member.method.signature.returnType`, `declaration.member.method.signature.abstract.returnType` | python, rust, typescript, Java |
+| `SizedArrayTypes` (new) | `type.expression.collection.list.sized` | rust, Go |
+| `ReferenceTypes` (new) | `type.expression.reference` | rust, Go |
+| `IntersectionTypes` (new) | `type.expression.binary.logical.and`, `type.intersection` | typescript, Java |
+| `ObjectTypes` (new) | `type.expression.collection.object` | typescript, Go |
+| `TypeOperators` (new) | `type.expression.unary` | typescript, Go |
+| `TypeAssertions` (new) | `expression.cast.assertion` | typescript, Go |
+| `PrimitiveVoidTypes` (new) | `type.primitive.void` | typescript, Java |
+| `SpreadTypes` (new) | `type.element.spread` | python, typescript |
+| `TypeScriptDeclarations` | `declaration.member.field.abstract`, `declaration.member.signature.construct.abstract`, `declaration.parameter.accessLevel`, `declaration.parameter.readonly`, `clause.implements` | typescript |
+
+- **Moved into a feature that exists:** `declaration.member.field.value`, `clause.extends` to `JavaScriptClasses`; `type.expression.function.constructor.abstract` to `TypeScriptTypes`; `pattern.expression.binary.arithmetic`, `pattern.expression.binary.arithmetic.add`, `pattern.expression.binary.arithmetic.subtract` to `PythonDestructuring`; `element.resource` to `PythonStatements`; `declaration.module.accessLevel`, `declaration.module.external.accessLevel`, `declaration.module.foreign.accessLevel`, `declaration.module.global.accessLevel`, `declaration.member.enum_member.accessLevel`, `declaration.import.package.accessLevel`, `declaration.type.interface.trait.accessLevel`, `declaration.type.union.accessLevel`, `statement.import.accessLevel`, `statement.import.from.accessLevel`, `statement.import.future.accessLevel`, `statement.import.module.accessLevel`, `declaration.variable.byReference`, `declaration.parameter.receiver.reference`, `pattern.expression.reference` to `RustDeclarations`; `expression.lambda.move` to `RustExpressions`; `type.expression.reference.exclusive`, `type.expression.reference.raw.exclusive`, `type.expression.reference.raw.writable` to `SystemsTypes`; `declaration.type.definition.accessLevel` to `GoDeclarations`; `declaration.member.method.signature.abstract.typeParameters` to `GenericSignatures`.
+- **Paper holdings superseded:** the matrix marks C#'s `readonly` on a parameter as held. C#'s `ref readonly` passes a reference, while typescript's `constructor(readonly x)` declares a field, so the flag is typescript's alone.
+- **Not built here:** the folds of features only typescript holds (`DebuggerStatements` into `JavaScriptStatements` and the like, above). They move no path of Go or Java.
 
 ### E10's features: one shared attribute shape (the user, 2026-12-07)
 

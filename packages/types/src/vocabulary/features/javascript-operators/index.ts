@@ -1,6 +1,6 @@
 export type * from './expression.ts';
 
-/** JavaScript operators: nullish coalescing, logical assignment, unsigned shift, `instanceof`, `typeof`, `void`, `delete`, `++` and `--`. */
+/** JavaScript operators: logical assignment, `typeof`, `void` and `delete`. */
 export interface JavaScriptOperators {
 	readonly 'javascript-operators': true;
 }

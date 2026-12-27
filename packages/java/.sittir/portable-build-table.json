@@ -7230,7 +7230,6 @@
 			],
 			"modifiers": [
 				"transient",
-				"abstract",
 				"static",
 				"readonly",
 				"volatile"
@@ -7490,7 +7489,6 @@
 			],
 			"modifiers": [
 				"transient",
-				"abstract",
 				"static",
 				"readonly",
 				"volatile"
@@ -7750,7 +7748,6 @@
 			],
 			"modifiers": [
 				"transient",
-				"abstract",
 				"static",
 				"readonly",
 				"volatile"
@@ -8010,7 +8007,6 @@
 			],
 			"modifiers": [
 				"transient",
-				"abstract",
 				"static",
 				"readonly",
 				"volatile"
@@ -8673,8 +8669,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.method.private": {
@@ -9357,8 +9352,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.method.protected": {
@@ -10041,8 +10035,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.method.public": {
@@ -10725,8 +10718,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.method.signature": {
@@ -11652,7 +11644,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -12616,7 +12607,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -13204,7 +13194,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -14199,7 +14188,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -14770,7 +14758,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -15358,7 +15345,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -15946,7 +15932,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -16534,7 +16519,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -17107,7 +17091,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -17679,7 +17662,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -18643,7 +18625,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -19214,7 +19195,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -19800,7 +19780,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -20403,7 +20382,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -21006,7 +20984,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -21609,7 +21586,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -22197,7 +22173,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -22785,7 +22760,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -23373,7 +23347,6 @@
 				}
 			],
 			"modifiers": [
-				"readonly",
 				"strictfp",
 				"synchronized",
 				"final",
@@ -24058,8 +24031,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.method.static.private": {
@@ -24757,8 +24729,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.method.static.protected": {
@@ -25456,8 +25427,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.method.static.public": {
@@ -26155,8 +26125,7 @@
 				"strictfp",
 				"synchronized",
 				"final",
-				"default",
-				"readonly"
+				"default"
 			]
 		},
 		"declaration.member.static_block": {
@@ -26614,9 +26583,6 @@
 						}
 					]
 				}
-			],
-			"modifiers": [
-				"readonly"
 			]
 		},
 		"declaration.parameter.constant": {
@@ -26836,9 +26802,6 @@
 						}
 					]
 				}
-			],
-			"modifiers": [
-				"readonly"
 			]
 		},
 		"declaration.parameter.receiver": {
@@ -26971,9 +26934,6 @@
 					],
 					"valueless": true
 				}
-			],
-			"modifiers": [
-				"readonly"
 			]
 		},
 		"declaration.parameter.variadic": {
@@ -27170,9 +27130,6 @@
 						}
 					]
 				}
-			],
-			"modifiers": [
-				"readonly"
 			]
 		},
 		"declaration.parameter.variadic.constant": {
@@ -27385,9 +27342,6 @@
 						}
 					]
 				}
-			],
-			"modifiers": [
-				"readonly"
 			]
 		},
 		"declaration.type.class": {
@@ -57803,8 +57757,6 @@
 	],
 	"features": [
 		"AbstractClasses",
-		"Accessors",
-		"AlgebraicDataTypes",
 		"AnnotatedConstants",
 		"ArrayCreationExpressions",
 		"ArrayDimensions",
@@ -57822,15 +57774,16 @@
 		"Classes",
 		"CompositeLiterals",
 		"ConditionalExpressions",
+		"ConstantBindings",
 		"ConstantDeclaratorLists",
 		"ConstantParameters",
 		"Constants",
 		"ConstructorNames",
+		"ConstructorPatterns",
 		"CountedLoopLists",
 		"CountedLoops",
 		"DeclarationPatterns",
 		"DeclaratorLists",
-		"Destructuring",
 		"DocComments",
 		"EnumConformance",
 		"EnumMemberAttributes",
@@ -57845,33 +57798,29 @@
 		"FinalClasses",
 		"ForEachTargets",
 		"ForeignFunctionInterface",
-		"FunctionSignatures",
 		"GenericClasses",
 		"GenericConstructors",
-		"GenericExpressions",
 		"GenericSignatures",
 		"HexadecimalFloats",
 		"IfAlternative",
-		"ImportTrees",
+		"ImportPaths",
+		"IncrementDecrement",
 		"InterfaceConformance",
 		"InterfaceVisibility",
 		"Interfaces",
+		"IntersectionTypes",
 		"JavaDeclarations",
 		"JavaExpressions",
 		"JavaModules",
 		"JavaPatterns",
-		"JavaScriptBindings",
-		"JavaScriptClasses",
-		"JavaScriptExpressions",
-		"JavaScriptOperators",
 		"JavaStatements",
 		"LabeledControlFlow",
 		"LabeledStatements",
 		"LiteralFacets",
 		"LiteralSuffixes",
 		"LockStatements",
-		"MatchExpressions",
 		"MemberReferences",
+		"MethodReturnTypes",
 		"MethodSignatures",
 		"Methods",
 		"ModuleDeclarations",
@@ -57880,38 +57829,43 @@
 		"MultilineStrings",
 		"MultiwayBranch",
 		"NamedArguments",
+		"NewExpressions",
 		"OpenModules",
 		"PackageClauses",
 		"ParametricPolymorphism",
+		"PatternVariables",
 		"PostTestLoops",
 		"PrimitiveCharacterTypes",
 		"PrimitiveIntegerTypes",
 		"PrimitiveSizedNumberTypes",
 		"PrimitiveTypes",
+		"PrimitiveVoidTypes",
 		"ReadonlyMembers",
+		"ReceiverParameters",
+		"ReceiverReferences",
 		"Records",
 		"ResourceManagement",
 		"ResourceStatements",
 		"SingleInheritance",
 		"Specialization",
 		"StaticImports",
+		"StaticInitializers",
+		"StaticMembers",
+		"StaticMethods",
 		"StaticTypes",
 		"StringInterpolation",
-		"StructPatterns",
-		"Structs",
+		"SuperclassReferences",
 		"SwitchExpressions",
 		"SwitchPatterns",
-		"SystemsTypes",
 		"TaggedTemplates",
-		"Traits",
-		"TypeAlgebra",
 		"TypeAnnotations",
 		"TypeAttributes",
-		"TypeExpressions",
+		"TypeTests",
 		"TypeVisibility",
 		"UnionTypes",
-		"UntaggedUnions",
+		"UnsignedShift",
 		"ValuedBreaks",
+		"VariadicParameters",
 		"Visibility",
 		"VolatileFields",
 		"WildcardImports",

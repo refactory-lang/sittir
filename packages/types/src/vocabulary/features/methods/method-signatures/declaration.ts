@@ -11,12 +11,6 @@ export namespace Declaration {
 				readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithType<G> | string>[];
 				// t only
 			}
-			export namespace Signature {
-				export interface Static<G extends GrammarMap, K extends Under<'declaration.member.method.signature.static'> = 'declaration.member.method.signature.static'> extends SubKindOf<V.Declaration.Member.Method.Signature<G, K>> {
-					// claimed by rt
-					readonly $path: K;
-				}
-			}
 		}
 	}
 }

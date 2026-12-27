@@ -8044,20 +8044,29 @@ type _I50 =
 	| PythonMap['nodes']['expression.subscript']
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$206$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$203$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$206$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$206$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$203$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$203$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
@@ -8260,8 +8269,14 @@ type _I51 =
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 	| PythonMap['nodes']['pattern.declaration.variable']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$300$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$300$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$300$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$300$Slots
+	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 	| PythonMap['nodes']['pattern.element.struct.field']
@@ -8283,9 +8298,12 @@ type _I51 =
 			pattern_expression_call_construct$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$321$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$321$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$321$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
@@ -8293,11 +8311,11 @@ type _I51 =
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
@@ -8336,35 +8354,53 @@ type _I53 =
 	| PythonMap['nodes']['expression.subscript']
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$206$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$300$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$300$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$203$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$321$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$206$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$300$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$206$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$300$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$203$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$321$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$203$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$321$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
@@ -8567,10 +8603,22 @@ type _I54 =
 	| ArmInput<BuildInput<PythonMap, 'pattern.declaration.variable'>, pattern_declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.declaration.variable', 'variable'>, pattern_declaration_variable$Slots>
 	| PythonMap['nodes']['pattern.declaration.variable']
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$206$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.element.spread'>, pattern_element_spread$300$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206$Slots>
-	| ArmInput<TailInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$300$Slots>
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$206$Slots
+	  >
+	| ArmInput<
+			BuildInput<PythonMap, 'pattern.element.spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$300$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$206$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.element.spread', 'spread', 'list_splat_pattern' | 'splat_pattern_list'>,
+			pattern_element_spread$300$Slots
+	  >
 	| ArmInput<BuildInput<PythonMap, 'pattern.element.struct.field'>, pattern_element_struct_field$Slots>
 	| ArmInput<TailInput<PythonMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
 	| PythonMap['nodes']['pattern.element.struct.field']
@@ -8592,14 +8640,20 @@ type _I54 =
 			pattern_expression_call_construct$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$203$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$321$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$203$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$321$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$203$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$321$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
@@ -8607,19 +8661,19 @@ type _I54 =
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
@@ -8803,14 +8857,20 @@ type _I55 =
 			pattern_expression_call_construct$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.call.construct']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$203$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$321$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$203$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$321$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$203$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$321$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
@@ -8818,19 +8878,19 @@ type _I55 =
 	| ArmInput<TailInput<PythonMap, 'pattern.expression.collection.map', 'map'>, pattern_expression_collection_map$Slots>
 	| PythonMap['nodes']['pattern.expression.collection.map']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']
@@ -8857,31 +8917,37 @@ type _I56 =
 	| PythonMap['nodes']['expression.subscript']
 	| BuildInput<PythonMap, 'identifier'>
 	| PythonMap['nodes']['identifier']
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$203$Slots>
-	| ArmInput<BuildInput<PythonMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$321$Slots>
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$203$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.list', 'list'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$321$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
+			pattern_expression_collection_list$203$Slots
+	  >
+	| ArmInput<
+			TailInput<PythonMap, 'pattern.expression.collection.list', 'list', 'case_list_pattern' | 'list_pattern'>,
 			pattern_expression_collection_list$321$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.list']
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			BuildInput<PythonMap, 'pattern.expression.collection.tuple'>,
+			BuildInput<PythonMap, 'pattern.expression.collection.tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$202$Slots
 	  >
 	| ArmInput<
-			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple'>,
+			TailInput<PythonMap, 'pattern.expression.collection.tuple', 'tuple', 'case_tuple_pattern' | 'tuple_pattern'>,
 			pattern_expression_collection_tuple$322$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple']

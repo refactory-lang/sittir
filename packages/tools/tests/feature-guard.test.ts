@@ -4,7 +4,7 @@ import { featureGuard, guardRows, heldBy, holdsSlot, UNHELD_SLOTS } from '../src
 import type { GrammarName } from '@sittir/model/grammars';
 import { plan, type Plan } from '../src/vocabulary/plan.ts';
 
-const CEILINGS: Readonly<Record<string, number>> = { go: 101, java: 121, python: 0, rust: 0, typescript: 0 };
+const CEILINGS: Readonly<Record<string, number>> = { go: 0, java: 0, python: 0, rust: 0, typescript: 0 };
 
 describe('feature guard', () => {
 	let p: Plan;
@@ -28,7 +28,7 @@ describe('feature guard', () => {
 
 	it('holds a feature with no paths or slots of its own trivially', () => {
 		const contentless = [...p.features.keys()].filter(
-			(name) => ![...p.kinds.values()].some((kind) => kind.feature?.name === name) && !p.aliases.some((alias) => alias.feature === name) && ![...p.owned.values()].some((slots) => [...slots.values()].some((o) => o.feature.name === name))
+			(name) => ![...p.kinds.values()].some((kind) => kind.feature?.name === name) && !p.aliases.some((alias) => alias.feature === name) && !p.facts.values.some((value) => value.feature === name) && !p.facts.lines.some((line) => line.feature === name) && ![...p.owned.values()].some((slots) => [...slots.values()].some((o) => o.feature.name === name))
 		);
 		const rows = guardRows(p, vocabulary, new Set(contentless), { paths: new Set(), slots: new Set() });
 		expect(contentless.length).toBeGreaterThan(0);
@@ -40,7 +40,6 @@ describe('feature guard', () => {
 		const pathsMissing = (slot: string) => rows.filter((row) => row.slot === slot && row.path.startsWith('type.expression.reference')).map(({ path }) => path);
 		expect(pathsMissing('exclusive')).toEqual(['type.expression.reference']);
 		expect(pathsMissing('lifetime')).toEqual(['type.expression.reference']);
-		expect(pathsMissing('writable')).toEqual(['type.expression.reference.raw']);
 	});
 
 	it("asks no claim for a slot on a path the grammar does not compose: python's accessor annotations type a getter, and it has no auto-accessor", () => {

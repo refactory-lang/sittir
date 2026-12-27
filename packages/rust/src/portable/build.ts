@@ -7770,8 +7770,14 @@ type _I70 =
 	| ArmInput<TailInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
 	| RustMap['nodes']['statement.if'];
 type _I71 =
-	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$Slots>
-	| ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$295$Slots>
+	| ArmInput<
+			PathInput<RustMap, 'clause.case.match', never, 'last_match_arm' | 'match_arm_block' | 'match_arm_expression'>,
+			clause_case_match$Slots
+	  >
+	| ArmInput<
+			PathInput<RustMap, 'clause.case.match', never, 'last_match_arm' | 'match_arm_block' | 'match_arm_expression'>,
+			clause_case_match$295$Slots
+	  >
 	| RustMap['nodes']['clause.case.match'];
 type _I72 =
 	| Text<RustMap, 'identifier'>

@@ -5839,8 +5839,14 @@ type _I31 =
 			declaration_variable$444$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.variable']
-	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.pattern'>, declaration_variable_pattern$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern'>, declaration_variable_pattern$Slots>
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>,
+			declaration_variable_pattern$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern', 'for_binding' | 'variable_declarator_plain'>,
+			declaration_variable_pattern$Slots
+	  >
 	| TypeScriptMap['nodes']['declaration.variable.pattern'];
 type _I32 =
 	| BuildInput<
@@ -5855,9 +5861,12 @@ type _I32 =
 			'for_binding' | 'variable_declarator_definite' | 'variable_declarator_plain'
 	  >
 	| TypeScriptMap['nodes']['declaration.variable']
-	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.pattern'>, declaration_variable_pattern$418$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern'>,
+			BuildInput<TypeScriptMap, 'declaration.variable.pattern', 'for_binding' | 'variable_declarator_plain'>,
+			declaration_variable_pattern$418$Slots
+	  >
+	| ArmInput<
+			TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern', 'for_binding' | 'variable_declarator_plain'>,
 			declaration_variable_pattern$418$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.variable.pattern'];
@@ -7715,8 +7724,8 @@ type _I61 =
 	| BuildInput<TypeScriptMap, 'declaration.export.namespace'>
 	| TailInput<TypeScriptMap, 'declaration.export.namespace', 'namespace'>
 	| TypeScriptMap['nodes']['declaration.export.namespace']
-	| BuildInput<TypeScriptMap, 'declaration.export.specifier'>
-	| TailInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
+	| BuildInput<TypeScriptMap, 'declaration.export.specifier', 'export_specifier' | 'reexport_specifier'>
+	| TailInput<TypeScriptMap, 'declaration.export.specifier', 'specifier', 'export_specifier' | 'reexport_specifier'>
 	| TypeScriptMap['nodes']['declaration.export.specifier'];
 type _I62 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>

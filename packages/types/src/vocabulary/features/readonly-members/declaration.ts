@@ -11,19 +11,5 @@ export namespace Declaration {
 				readonly readonly?: Modifier;
 			}
 		}
-		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
-			readonly readonly?: Modifier;
-			// t only
-		}
-		export namespace Method {
-			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
-				readonly readonly?: Modifier;
-				// t only
-			}
-		}
-	}
-	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
-		readonly readonly?: Modifier;
-		// t only
 	}
 }

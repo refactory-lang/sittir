@@ -79991,8 +79991,8 @@
 				}
 			],
 			"modifiers": [
-				"reference",
-				"mutable"
+				"mutable",
+				"reference"
 			],
 			"heldSlots": [
 				"attributes"
@@ -94597,8 +94597,8 @@
 				}
 			],
 			"modifiers": [
-				"byReference",
 				"mutable",
+				"byReference",
 				"static",
 				"safe",
 				"unsafe"
@@ -94957,8 +94957,8 @@
 				}
 			],
 			"modifiers": [
-				"byReference",
 				"mutable",
+				"byReference",
 				"static",
 				"safe",
 				"unsafe"
@@ -95297,8 +95297,8 @@
 				}
 			],
 			"modifiers": [
-				"byReference",
 				"mutable",
+				"byReference",
 				"static",
 				"safe",
 				"unsafe"
@@ -95657,8 +95657,8 @@
 				}
 			],
 			"modifiers": [
-				"byReference",
 				"mutable",
+				"byReference",
 				"static",
 				"safe",
 				"unsafe"
@@ -96208,8 +96208,8 @@
 				}
 			],
 			"modifiers": [
-				"byReference",
 				"mutable",
+				"byReference",
 				"static",
 				"safe",
 				"unsafe"
@@ -134878,6 +134878,7 @@
 		"Attributes",
 		"BareTraitObjects",
 		"BlockComments",
+		"BottomTypes",
 		"BoundClauses",
 		"BoundedQuantification",
 		"ByteStrings",
@@ -134886,6 +134887,8 @@
 		"CompileTimeEvaluation",
 		"ConstGenerics",
 		"Constants",
+		"ConstructorPatterns",
+		"ConversionExpressions",
 		"Coroutines",
 		"Destructuring",
 		"DocComments",
@@ -134897,17 +134900,27 @@
 		"FieldsAndModifiers",
 		"ForEachTargets",
 		"ForeignFunctionInterface",
+		"ForeignFunctions",
+		"FunctionReceivers",
+		"FunctionReturnTypes",
 		"FunctionSignatures",
+		"FunctionTypes",
 		"GeneratorBlocks",
 		"Generic",
+		"GenericFunctionTypes",
+		"GenericFunctions",
 		"GenericItems",
 		"GenericSignatures",
 		"HigherRankPolymorphism",
 		"IfAlternative",
 		"ImportAliases",
+		"ImportBindings",
+		"ImportPaths",
 		"ImportTrees",
 		"InnerDocComments",
+		"InstantiationExpressions",
 		"Interfaces",
+		"InternalVisibility",
 		"LabeledControlFlow",
 		"LetPatterns",
 		"Lifetimes",
@@ -134916,6 +134929,7 @@
 		"LoopLabels",
 		"ManifestTyping",
 		"MatchExpressions",
+		"MethodReturnTypes",
 		"MethodSignatures",
 		"Methods",
 		"ModuleDeclarations",
@@ -134924,7 +134938,9 @@
 		"OpenTypeExtension",
 		"OperatorOverloading",
 		"ParametricPolymorphism",
+		"ParenthesizedTypes",
 		"PatternMatching",
+		"PatternVariables",
 		"PrimitiveCharacterTypes",
 		"PrimitiveIntegerTypes",
 		"PrimitivePointerSizedIntegerTypes",
@@ -134934,21 +134950,29 @@
 		"PrimitiveWideIntegerTypes",
 		"RangeExpressions",
 		"RawStrings",
+		"ReceiverParameters",
+		"ReceiverReferences",
+		"ReferenceTypes",
 		"References",
 		"RustDeclarations",
 		"RustExpressions",
 		"ScopedVisibility",
+		"SizedArrayTypes",
 		"Specialization",
+		"StaticMethods",
 		"StaticStorage",
 		"StaticTypes",
+		"StructFieldInitializers",
 		"StructLiterals",
 		"StructPatterns",
 		"Structs",
 		"SyntacticMetaprogramming",
 		"SystemsTypes",
+		"TopLevelVisibility",
 		"Traits",
 		"TuplePatterns",
 		"TupleStructs",
+		"TupleTypes",
 		"Tuples",
 		"TypeAliases",
 		"TypeAnnotations",
@@ -134958,6 +134982,7 @@
 		"UntaggedUnions",
 		"ValuedBlocks",
 		"ValuedBreaks",
+		"VariadicParameters",
 		"Visibility",
 		"WhereClauses",
 		"WildcardImports",

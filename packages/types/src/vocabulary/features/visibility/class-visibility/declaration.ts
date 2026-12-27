@@ -18,9 +18,6 @@ export namespace Declaration {
 			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 		}
 	}
-	export interface Parameter<G extends GrammarMap> {
-		readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
-	}
 	export namespace Parameter {
 		export interface Constant<G extends GrammarMap> {
 			readonly accessLevel?: never;

@@ -1008,7 +1008,7 @@ Widens the slot input types of a factory signature, keyed by slot name. A slot n
 
 The match-arm clause of rust's declarations: an arm's `attributes`.
 
-### `packages/types/src/vocabulary/features/complex-numbers/pattern.ts::Pattern::Expression::Binary::Arithmetic`
+### `packages/types/src/vocabulary/features/destructuring/python-destructuring/pattern.ts::Pattern::Expression::Binary::Arithmetic`
 
 The `pattern.expression.binary.arithmetic` node: python's complex-number pattern, `case 1+2j:`, which `ast` reads as a `MatchValue` holding a `BinOp`. It holds the two numbers as `left` and `right`, as every binary operation does, and `negative` when the left one is negated; `.add` and `.subtract` name the operator.
 
@@ -1850,7 +1850,7 @@ The `if`'s member under if alternatives: an optional `alternative` list, the sta
 
 Python statements: an interface marked `'python-statements': true`. It covers Python's `elif` clause, its `del` statement, and `else` on loops.
 
-### `packages/types/src/vocabulary/features/interface-conformance/clause.ts::Clause::Implements`
+### `packages/types/src/vocabulary/features/typescript-declarations/clause.ts::Clause::Implements`
 
 The `clause.implements` node, claimed by the `t` claim tag. Its `types` slot lists the interfaces or types a class implements, each an identifier or a type.
 
@@ -2366,9 +2366,9 @@ The `AccessLevel` namespace of scoped visibility: the value `Public.Restricted`,
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/index.ts::ModuleVisibility`
 
-The module-visibility feature's marker: the `module-visibility` flag on a type that extends `Visibility` and the kinds that take module visibility (structs, enumerations, algebraic data types, traits, module declarations, untagged unions and import trees).
+The module-visibility feature's marker: the levels of a constant and an enum of a module. It extends `Visibility` alone: a level on an enum is there only in a language that composes `Enumerations` too.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/access-level.ts::AccessLevel`
+### `packages/types/src/vocabulary/features/visibility/internal-visibility/access-level.ts::AccessLevel`
 
 The `AccessLevel` namespace of module visibility: the value `Public.Internal`, a declaration visible in its own compilation unit. Rust writes it `pub(crate)`.
 
@@ -2392,11 +2392,7 @@ The one value of the fact `extern` (`utils.ts::PathFacts`): a function another l
 
 The function types that take `extern`: `type.expression.function.extern` is rust's `extern "C" fn(i32)`. A constructor type takes none.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement`
-
-The statements that take an access level under module visibility: `Import`, rust's `use`.
-
-### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement::Import`
+### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement::Import`
 
 The import statement under module visibility. It takes every access level the language has, so rust's `pub(crate) use a::b` reads as `statement.import.public.internal`. The forms that import `from` a module, a future feature or a module as a whole say `never`: no language marks those.
 
@@ -2412,35 +2408,35 @@ Constant declarations take every access level: rust's `pub const A`, and a Go co
 
 Enum declarations take every access level.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::EnumMember`
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Member::EnumMember`
 
 Enum members take every access level, the ones with fields (`struct`, `tuple`) included.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Function`
+### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Function`
 
 Functions take every access level, and so does a function without a body (`Signature`).
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Interface`
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Type::Interface`
 
 Of the interfaces, a trait takes every access level.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Module`
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Module`
 
 Modules take every access level. A module that only names a file or a package (`External`), a block of foreign functions (`Foreign`) and the global scope (`Global`) take none.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Struct`
+### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Type::Struct`
 
 Struct declarations take every access level, the tuple and unit ones included.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::TypeAlias`
+### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Type::TypeAlias`
 
 Type aliases take every access level. An associated type takes none, since the trait's level decides.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Union`
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Type::Union`
 
 Untagged unions take every access level.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Variable`
+### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Variable`
 
 Variables take every access level: rust's `pub static A`, and a Go variable whose name begins with a capital. A local constant, a pattern and a reassignable variable take none.
 
@@ -2768,7 +2764,7 @@ The `Declaration` namespace of declaration patterns, beneath `pattern.declaratio
 
 The alias `pattern.or`, of `pattern.expression.binary.logical.or`: an or-pattern, rust's `A | B` and python's `case A | B:`, is the pattern sub-grammar's logical or, as the host's `expression.binary.logical.or` is the expression's.
 
-### `packages/types/src/vocabulary/features/match-expressions/pattern.ts::Pattern::Declaration`
+### `packages/types/src/vocabulary/features/pattern-variables/pattern.ts::Pattern::Declaration`
 
 The `Declaration` namespace of match expressions' patterns. Its `Variable`, `pattern.declaration.variable`, is a pattern that binds a `name`: rust's `mut x`, `ref x`, `ref mut x` and `x @ p` and python's `case p as x`, which rustc reads as one `PatKind::Binding` and syn as one `PatIdent`. Pattern matching adds the subpattern `pattern?`, rust's declarations add the binding's `mutable`, `byReference` and the borrow's `exclusive`, and declaration patterns add the `type` a type pattern tests.
 
@@ -3092,7 +3088,7 @@ The `Expression` namespace of map types, beneath `type.expression`. Its `Collect
 
 `default` on a method: an implementation that another may replace. Rust writes it on an item of an impl (specialization), Java on a method of an interface. Neither language has it on a free function.
 
-### `packages/types/src/vocabulary/features/methods/declaration.ts::Declaration::Member::Method::Static`
+### `packages/types/src/vocabulary/features/methods/static-methods/declaration.ts::Declaration::Member::Method::Static`
 
 A method that receives neither an instance nor its class (`declaration.member.method.static`): python's `@staticmethod`, typescript's `static` method, and rust's function with no receiver in an impl or a trait. Its `parameters` are every parameter it declares.
 
@@ -3228,11 +3224,11 @@ The statements JavaScript alone holds among the vocabulary's languages: the `for
 
 The `default` label of a switch case. `default:` is a `clause.case.switch` like `case 1:`, its `labels` holding this label, so one case shape serves both; the other labels a case holds are the expressions, types or patterns themselves, unwrapped. It holds no slot and is a text path (listed in `TextPaths`), so a read states it as its text: `default:` reads `labels: ['default']`. Typescript reads it from the `default` token its layer aliases to `default_case_label` in `switch_default`'s `labels` field.
 
-### `packages/types/src/vocabulary/features/resource-management/resource-statements/element.ts::Element::Resource`
+### `packages/types/src/vocabulary/features/python-statements/element.ts::Element::Resource`
 
 One resource of a `statement.resource`, held in its `resources` list: python's `open(f) as fh` in `with open(f) as fh, g():`. `value` is the expression whose context the statement enters, and `target`, when present, what `as` binds it to.
 
-### `packages/types/src/vocabulary/features/struct-patterns/pattern.ts::Pattern::Expression::Call::Construct`
+### `packages/types/src/vocabulary/features/constructor-patterns/pattern.ts::Pattern::Expression::Call::Construct`
 
 A pattern that matches a value a constructor built and destructures it: rust's `S { a: p }` and `S(a, b)`, java's record pattern. `type` names the constructor, the positional subpatterns are `arguments` and the named ones `fields` (each a `pattern.element.struct.field`). Rust's braced and parenthesized forms are two kinds of this one path: the build takes the braced form for `fields` and the parenthesized one for `arguments`, so `m::S {}` (`fields: []`) and `m::S()` (`arguments: []`) each rebuild as themselves.
 
@@ -3260,11 +3256,11 @@ The declarations disposable declarations add flags to: `Declaration.Variable`, w
 
 The variable declaration's flags under disposable declarations. `disposable` marks a `using` binding and is set on every one; `async` marks `await using`, which is disposable too (tsc's `AwaitUsing = Const | Using`). Each flag sits on the token that says it, so `using x` reads `[disposable]` and `await using x` reads `[disposable, async]`, in a statement, a `for…of` head and a counted loop's initializer alike.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-function-types/type.ts::Type`
 
 The generic-signatures type namespace: the type kinds the generic-signatures feature adds slots to.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/type.ts::Type::Expression::Function`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-function-types/type.ts::Type::Expression::Function`
 
 A function type's `typeParameters`: the type parameters and lifetimes a generic function type declares. The slot sits in generic-signatures rather than parametric-polymorphism, so a grammar that composes parametric polymorphism without generic signatures, as python does, holds no such slot.
 
@@ -3372,7 +3368,7 @@ The `type.dynamic.bare` node: a trait object written without `dyn`. It holds the
 
 The `pattern.expression.parenthesized` node: a pattern in parentheses, which binds as the pattern inside it does. It holds one `pattern`. Rust's `(p)` reads it, as rustc's `PatKind::Paren` holds it, and so does python's, in a case clause and on a target, while `(p,)` is a one-element `pattern.expression.collection.tuple`; the two bind differently, since with `t: (u8,)` the pattern `(a)` binds `a` to the whole tuple and `(b,)` binds `b` to its `u8`.
 
-### `packages/types/src/vocabulary/features/key-value-pairs/pattern.ts::Pattern::Element::Pair`
+### `packages/types/src/vocabulary/features/key-value-patterns/pattern.ts::Pattern::Element::Pair`
 
 The `pattern.element.pair` node: one entry of a pattern that matches by key, binding what it finds under `key` to the pattern in `value`. Typescript's `{ a: x }` in a destructuring pattern reads it, and so does python's `"a": x` in a mapping pattern, `case {"a": x}:`, which holds its pairs as a dict expression holds its own. It belongs to the key-value-pairs feature, which python composes, rather than to destructuring. Its key takes `V.Pattern.AnyWithExpression | string`, as its value does, so python's number keys, negative or complex, fit without a slot whose type spells kinds of two sub-grammars.
 
@@ -3400,7 +3396,7 @@ Typescript's `import x = …`, tsc's `ImportEqualsDeclaration`: it declares `nam
 
 The `declaration.import.clause` node: what a typescript import statement declares, tsc's `ImportClause`. `name` is the default import's, as in `import x from 'm'`, and `specifiers` holds the named imports or the one namespace import beside it.
 
-### `packages/types/src/vocabulary/features/modules/declaration.ts::Declaration::Import`
+### `packages/types/src/vocabulary/features/modules/import-bindings/declaration.ts::Declaration::Import`
 
 The `declaration.import` kind: a name an import declares in its file. Every form refines it (a specifier, a namespace, typescript's clause and alias, rust's `extern crate`), so one guard tells an imported name from any other declaration. It holds nothing of its own. A wildcard declares no name, so it is `clause.import.wildcard`, outside this kind.
 
@@ -3440,7 +3436,7 @@ The import statement's member under import lists: `names`, the bindings it lists
 
 The namespace binding's `module` under import lists: the module this binding loads, beside the other bindings of the same statement.
 
-### `packages/types/src/vocabulary/features/modules/import-trees/statement.ts::Statement::Import`
+### `packages/types/src/vocabulary/features/modules/import-paths/statement.ts::Statement::Import`
 
 The import statement's `argument` under import trees: the one tree a rust `use` declares, a path, a renamed item, a list or a wildcard.
 
@@ -3540,7 +3536,7 @@ The non-null-assertions vocabulary feature: asserting that a value, or a variabl
 
 The `declaration.member.field.optional` node: a class field marked optional, `x?: number;`, whose value may be absent. It holds what a field holds. A signature in an interface or object type, and a method or parameter, carries optionality as the `optional` flag instead.
 
-### `packages/types/src/vocabulary/features/type-annotations/static-types/type.ts::Type::Expression::Parenthesized`
+### `packages/types/src/vocabulary/features/type-annotations/parenthesized-types/type.ts::Type::Expression::Parenthesized`
 
 The `type.expression.parenthesized` node: a type in parentheses, which means the type inside it. It holds one `type`. Typescript's `(A | B)[]` reads it, and so does rust's `(T)` in a type or a trait bound, while rust's `(T,)` is a one-element `type.expression.collection.tuple`.
 
@@ -3620,11 +3616,11 @@ The `type.expression.unary.unique` kind: `unique symbol`, the type of one partic
 
 The `type.primitive.symbol` kind: typescript's `symbol` type, the type of every symbol value. The kind is its text. A predefined type whose text is `symbol` reads it, and one whose text starts with `unique` reads `type.expression.unary.unique` instead.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Intersection`
+### `packages/types/src/vocabulary/features/type-annotations/intersection-types/type.ts::Type::Intersection`
 
 The alias `type.intersection`, of `type.expression.binary.logical.and`: an intersection type, typescript's `A & B`, is the type sub-grammar's logical and. Typescript's list form and its leading-`&` form fold into one kind, `and_type_expression`.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Binary::Logical::And`
+### `packages/types/src/vocabulary/features/type-annotations/intersection-types/type.ts::Type::Expression::Binary::Logical::And`
 
 The `type.expression.binary.logical.and` kind: an intersection type, typescript's `A & B`, the type sub-grammar's logical and, its members in one list, `types`. A lone `& B` reads a one-member intersection, as tsc's parser makes one. `type.intersection` is its alias.
 
@@ -3640,11 +3636,11 @@ The `Import` namespace of import trees. It declares no kind of its own.
 
 The `declaration.import.package` node: rust's `extern crate`, an item in rustc that binds a crate, the crate in `module` and the name it declares in `name` when renamed. `extern crate serde as s;` reads `{module: serde, name: s}`. Rust's bindings spell it `crate`, its synonym of `package`.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import`
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Import`
 
 The imports that are declarations: `Package` takes an access level.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package`
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Import::Package`
 
 A package import takes every access level, so rust's `pub extern crate serde;` reads as `declaration.import.package.public`.
 
@@ -3656,11 +3652,11 @@ The go-statements declaration of the vocabulary.
 
 The alias `declaration.type_switch` of `statement.switch.type`: a type switch declares the name it binds (Go's `switch v := x.(type)`), so it joins the declaration namespace, under go/ast's `TypeSwitchStmt`. The alias takes its own name, since `declaration.type` is a namespace.
 
-### `packages/types/src/vocabulary/features/javascript-expressions/declaration.ts::Declaration`
+### `packages/types/src/vocabulary/features/function-expressions/declaration.ts::Declaration`
 
 The javascript-expressions declaration of the vocabulary.
 
-### `packages/types/src/vocabulary/features/javascript-expressions/declaration.ts::Declaration::FunctionExpression`
+### `packages/types/src/vocabulary/features/function-expressions/declaration.ts::Declaration::FunctionExpression`
 
 The alias `declaration.function_expression` of `expression.function`: a named function expression declares its name, so it joins the declaration namespace, under tsc's `FunctionExpression`. The alias takes its own name, since `declaration.function` is a kind. It goes by kind, so go's function literal, which claims `expression.function`, reads as it too.
 
@@ -3861,3 +3857,211 @@ The type-visibility feature: an access level on an interface, an enum, a record 
 ### `packages/types/src/vocabulary/features/visibility/type-visibility/declaration.ts::Declaration`
 
 The refinements of type visibility: a class and a record with each access level, and the protected interface and enum. The other two levels of an interface belong to interface visibility, those of an enum to enumerations.
+
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/bare-new-expressions/index.ts::BareNewExpressions`
+
+Bare new expressions: an instance made without an argument list. It adds `expression.call.construct.bare`.
+
+### `packages/types/src/vocabulary/features/type-annotations/bottom-types/index.ts::BottomTypes`
+
+Bottom types: the type that has no value. It adds `type.primitive.never`.
+
+### `packages/types/src/vocabulary/features/nullish-coalescing/coalescing-assignment/index.ts::CoalescingAssignment`
+
+Coalescing assignment: a variable is assigned where it is null. It adds `expression.assignment.compound.coalesce`.
+
+### `packages/types/src/vocabulary/features/declarator-lists/constant-bindings/index.ts::ConstantBindings`
+
+Constant bindings: a variable that is assigned once, where it is declared. It adds `declaration.variable.constant`.
+
+### `packages/types/src/vocabulary/features/constructor-patterns/index.ts::ConstructorPatterns`
+
+Constructor patterns: a value is taken apart as its constructor puts it together, by the name of its type. It adds `pattern.expression.call.construct`.
+
+### `packages/types/src/vocabulary/features/conversion-expressions/index.ts::ConversionExpressions`
+
+Conversion expressions: a type is called with the value to convert. It adds `expression.cast.conversion`.
+
+### `packages/types/src/vocabulary/features/foreign-function-interface/foreign-functions/index.ts::ForeignFunctions`
+
+Foreign functions: a function, a function type or a group of declarations states the interface it is called by. It adds `declaration.function.extern`, `type.expression.function.extern` and `declaration.module.foreign`.
+
+### `packages/types/src/vocabulary/features/function-expressions/index.ts::FunctionExpressions`
+
+Function expressions: a function written as an expression. It adds `expression.function` and `declaration.function_expression`.
+
+### `packages/types/src/vocabulary/features/explicit-receivers/function-receivers/index.ts::FunctionReceivers`
+
+Function receivers: a function outside a type declares what it is called on. It adds `declaration.function.receiver` and `declaration.function.signature.receiver`.
+
+### `packages/types/src/vocabulary/features/type-annotations/function-return-types/index.ts::FunctionReturnTypes`
+
+Function return types: a function states the type of its one result. It adds `declaration.function.returnType`, `declaration.function.signature.returnType` and `expression.function.returnType`.
+
+### `packages/types/src/vocabulary/features/type-annotations/function-types/index.ts::FunctionTypes`
+
+Function types: the type of a function, by its parameters and its result. It adds `type.expression.function`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-function-types/index.ts::GenericFunctionTypes`
+
+Generic function types: the type of a function takes type parameters. It adds `type.expression.function.typeParameters` and `type.expression.function.constructor.typeParameters`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-functions/index.ts::GenericFunctions`
+
+Generic functions: a function outside a type takes type parameters. It adds `declaration.function.typeParameters` and `declaration.function.signature.typeParameters`.
+
+### `packages/types/src/vocabulary/features/modules/import-bindings/index.ts::ImportBindings`
+
+Import bindings: an import declares names, each a declaration of its own. It adds `declaration.import`.
+
+### `packages/types/src/vocabulary/features/modules/import-paths/index.ts::ImportPaths`
+
+Import paths: an import names what it brings by the path to it, `a.b.C` and `a.b.*`. It adds `clause.import.wildcard.path` and `statement.import.argument`.
+
+### `packages/types/src/vocabulary/features/increment-decrement/index.ts::IncrementDecrement`
+
+Increment and decrement: an operator adds one to a variable, or takes one away. It adds `expression.update`, `expression.update.increment` and `expression.update.decrement`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/instantiation-expressions/index.ts::InstantiationExpressions`
+
+Instantiation expressions: a generic value is given its type arguments without a call. It adds `expression.instantiation`.
+
+### `packages/types/src/vocabulary/features/visibility/internal-visibility/index.ts::InternalVisibility`
+
+Internal visibility: a level that shows a declaration to its whole package and to nobody outside it. It adds `access_level.public.internal`.
+
+### `packages/types/src/vocabulary/features/string-interpolation/interpolated-strings/index.ts::InterpolatedStrings`
+
+Interpolated strings: a string literal that holds expressions. It adds `literal.string.interpolated`.
+
+### `packages/types/src/vocabulary/features/type-annotations/intersection-types/index.ts::IntersectionTypes`
+
+Intersection types: a value has every one of several types. It adds `type.expression.binary.logical.and` and `type.intersection`.
+
+### `packages/types/src/vocabulary/features/key-value-patterns/index.ts::KeyValuePatterns`
+
+Key-value patterns: a pattern of an entry, its key and the pattern of its value. It adds `pattern.element.pair`.
+
+### `packages/types/src/vocabulary/features/type-annotations/method-return-types/index.ts::MethodReturnTypes`
+
+Method return types: a method states the type of its one result. It adds `declaration.member.method.returnType`, `declaration.member.method.signature.returnType` and `declaration.member.method.signature.abstract.returnType`.
+
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/index.ts::NewExpressions`
+
+New expressions: an operator that makes an instance of a class. It adds `expression.call.construct`.
+
+### `packages/types/src/vocabulary/features/nullish-coalescing/index.ts::NullishCoalescing`
+
+Nullish coalescing: an operator gives its right side where the left one is null. It adds `expression.binary.coalesce`.
+
+### `packages/types/src/vocabulary/features/object-literals/index.ts::ObjectLiterals`
+
+Object literals: a value built from named members, without naming a type. It adds `expression.collection.object`.
+
+### `packages/types/src/vocabulary/features/type-annotations/object-types/index.ts::ObjectTypes`
+
+Object types: a type written out by its members, without a name. It adds `type.expression.collection.object`.
+
+### `packages/types/src/vocabulary/features/type-annotations/parenthesized-types/index.ts::ParenthesizedTypes`
+
+Parenthesized types: a type in parentheses. It adds `type.expression.parenthesized`.
+
+### `packages/types/src/vocabulary/features/pattern-declarations/index.ts::PatternDeclarations`
+
+Pattern declarations: a declaration takes its value apart by a pattern and binds several variables. It adds `declaration.variable.pattern`.
+
+### `packages/types/src/vocabulary/features/pattern-variables/index.ts::PatternVariables`
+
+Pattern variables: a name in a pattern binds the value it stands at. It adds `pattern.declaration.variable`.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-void-types/index.ts::PrimitiveVoidTypes`
+
+Primitive void types: the type of a function that gives no value. It adds `type.primitive.void`.
+
+### `packages/types/src/vocabulary/features/readonly-members/readonly-methods/index.ts::ReadonlyMethods`
+
+Readonly methods: a method marked as one that changes nothing. It adds `declaration.member.method.readonly` and `declaration.member.method.signature.readonly`.
+
+### `packages/types/src/vocabulary/features/declarator-lists/reassignable-bindings/index.ts::ReassignableBindings`
+
+Reassignable bindings: a keyword of its own marks a variable that may be assigned again. It adds `declaration.variable.reassignable`.
+
+### `packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/index.ts::ReceiverParameters`
+
+Receiver parameters: a kind of parameter of its own declares the receiver, as Java's `Outer this` and Rust's `&self` do. It adds `declaration.parameter.receiver`.
+
+### `packages/types/src/vocabulary/features/methods/receiver-references/index.ts::ReceiverReferences`
+
+Receiver references: a fixed word names the value a method was called on. It adds `identifier.receiver`.
+
+### `packages/types/src/vocabulary/features/type-annotations/reference-types/index.ts::ReferenceTypes`
+
+Reference types: the type of a reference to a value, or of a pointer to one. It adds `type.expression.reference`.
+
+### `packages/types/src/vocabulary/features/sequence-expressions/index.ts::SequenceExpressions`
+
+Sequence expressions: several expressions evaluated in turn, the last one giving the value. It adds `expression.sequence`.
+
+### `packages/types/src/vocabulary/features/type-annotations/sized-array-types/index.ts::SizedArrayTypes`
+
+Sized array types: the length of an array is part of its type. It adds `type.expression.collection.list.sized`.
+
+### `packages/types/src/vocabulary/features/type-annotations/spread-types/index.ts::SpreadTypes`
+
+Spread types: the types of a tuple or a type parameter stand one by one among others. It adds `type.element.spread`.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-initializers/index.ts::StaticInitializers`
+
+Static initializers: a block a class runs once, when it is set up. It adds `declaration.member.static_block`.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-members/index.ts::StaticMembers`
+
+Static members: a field that belongs to the class, not to its instances. It adds `declaration.member.field.static`.
+
+### `packages/types/src/vocabulary/features/methods/static-methods/index.ts::StaticMethods`
+
+Static methods: a method called on the type, not on a value of it. It adds `declaration.member.method.static` and `declaration.member.method.signature.static`.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-members/static-properties/index.ts::StaticProperties`
+
+Static properties: a property, an accessor or a field's signature that belongs to the class. It adds `declaration.member.field.signature.static`, `declaration.member.property.static`, `declaration.member.accessor.getter.static` and `declaration.member.accessor.setter.static`.
+
+### `packages/types/src/vocabulary/features/structs/struct-literals/struct-field-initializers/index.ts::StructFieldInitializers`
+
+Struct field initializers: a struct literal gives each field its value by name. It adds `element.struct` and `element.struct.field`.
+
+### `packages/types/src/vocabulary/features/methods/classes/superclass-references/index.ts::SuperclassReferences`
+
+Superclass references: an expression that names the superclass's part of the current instance. It adds `identifier.super`.
+
+### `packages/types/src/vocabulary/features/visibility/top-level-visibility/index.ts::TopLevelVisibility`
+
+Top-level visibility: functions, variables, structs and type aliases of a module state who may use them. It adds `declaration.function.accessLevel`, `declaration.variable.accessLevel`, `declaration.variable.constant.accessLevel`, `declaration.variable.pattern.accessLevel`, `declaration.variable.reassignable.accessLevel`, `declaration.type.struct.accessLevel`, `declaration.type.type_alias.accessLevel` and `declaration.type.type_alias.associated.accessLevel`.
+
+### `packages/types/src/vocabulary/features/type-annotations/tuple-types/index.ts::TupleTypes`
+
+Tuple types: the type of a fixed number of values, each with its own type. It adds `type.expression.collection.tuple`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-assertions/index.ts::TypeAssertions`
+
+Type assertions: an expression is taken to have a narrower type than its own. It adds `expression.cast.assertion`.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-operators/index.ts::TypeOperators`
+
+Type operators: an operator before a type makes another type of it. It adds `type.expression.unary`.
+
+### `packages/types/src/vocabulary/features/typescript-declarations/index.ts::TypeScriptDeclarations`
+
+TypeScript's declarations: abstract fields and construct signatures, parameters that declare a field, and the `implements` clause. It adds `declaration.member.field.abstract`, `declaration.member.signature.construct.abstract`, `declaration.parameter.accessLevel`, `declaration.parameter.readonly` and `clause.implements`.
+
+### `packages/types/src/vocabulary/features/type-tests/index.ts::TypeTests`
+
+Type tests: an operator asks whether a value has a type. It adds `expression.binary.membership.instanceof`.
+
+### `packages/types/src/vocabulary/features/unsigned-shift/index.ts::UnsignedShift`
+
+Unsigned shift: a right shift that fills with zeros, and its assignment. It adds `expression.binary.shift.right_unsigned` and `expression.assignment.compound.shift_right_unsigned`.
+
+### `packages/types/src/vocabulary/features/variadic-parameters/index.ts::VariadicParameters`
+
+Variadic parameters: a function's last parameter takes any number of arguments. It adds `declaration.parameter.variadic`.

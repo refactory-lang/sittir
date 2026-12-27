@@ -665,6 +665,232 @@ export interface RustMap extends V.GrammarMap {
 								| T.StringLiteral.Parsed;
 						}
 				  >;
+			readonly $arms: {
+				readonly last_match_arm: V.Form<
+					'pattern',
+					never,
+					{
+						readonly body:
+							| V.Read<RustMap, 'expression.assignment'>
+							| V.Read<RustMap, 'expression.assignment.compound.add'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
+							| V.Read<RustMap, 'expression.assignment.compound.divide'>
+							| V.Read<RustMap, 'expression.assignment.compound.modulo'>
+							| V.Read<RustMap, 'expression.assignment.compound.multiply'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
+							| V.Read<RustMap, 'expression.assignment.compound.subtract'>
+							| V.Read<RustMap, 'expression.await'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.add'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<RustMap, 'expression.binary.bitwise.and'>
+							| V.Read<RustMap, 'expression.binary.bitwise.or'>
+							| V.Read<RustMap, 'expression.binary.bitwise.xor'>
+							| V.Read<RustMap, 'expression.binary.comparison.equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.less'>
+							| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<RustMap, 'expression.binary.logical.and'>
+							| V.Read<RustMap, 'expression.binary.logical.or'>
+							| V.Read<RustMap, 'expression.binary.shift.left'>
+							| V.Read<RustMap, 'expression.binary.shift.right'>
+							| V.Read<RustMap, 'expression.call'>
+							| V.Read<RustMap, 'expression.call.macro'>
+							| V.Read<RustMap, 'expression.call.member'>
+							| V.Read<RustMap, 'expression.call.qualified'>
+							| V.Read<RustMap, 'expression.cast.conversion'>
+							| V.Read<RustMap, 'expression.collection.list'>
+							| V.Read<RustMap, 'expression.collection.list.repeat'>
+							| V.Read<RustMap, 'expression.collection.struct'>
+							| V.Read<RustMap, 'expression.collection.tuple'>
+							| V.Read<RustMap, 'expression.instantiation'>
+							| V.Read<RustMap, 'expression.lambda'>
+							| V.Read<RustMap, 'expression.member'>
+							| V.Read<RustMap, 'expression.parenthesized'>
+							| V.Read<RustMap, 'expression.propagate'>
+							| V.Read<RustMap, 'expression.range.exclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive.legacy'>
+							| V.Read<RustMap, 'expression.reference'>
+							| V.Read<RustMap, 'expression.subscript'>
+							| V.Read<RustMap, 'expression.unary.deref'>
+							| V.Read<RustMap, 'expression.unary.negation'>
+							| V.Read<RustMap, 'expression.unary.not'>
+							| V.Text<RustMap, 'expression.unit'>
+							| V.Read<RustMap, 'expression.yield'>
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'statement.block'>
+							| V.Read<RustMap, 'statement.block.async'>
+							| V.Read<RustMap, 'statement.block.const'>
+							| V.Read<RustMap, 'statement.block.generator'>
+							| V.Read<RustMap, 'statement.block.try'>
+							| V.Read<RustMap, 'statement.block.unsafe'>
+							| V.Read<RustMap, 'statement.break'>
+							| V.Read<RustMap, 'statement.continue'>
+							| V.Read<RustMap, 'statement.if'>
+							| V.Read<RustMap, 'statement.loop'>
+							| V.Read<RustMap, 'statement.loop.for_each'>
+							| V.Read<RustMap, 'statement.loop.while'>
+							| V.Read<RustMap, 'statement.match'>
+							| V.Read<RustMap, 'statement.return'>
+							| '()'
+							| 'false'
+							| 'self'
+							| 'true'
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed;
+					}
+				>;
+				readonly match_arm_block: V.Form<
+					'pattern',
+					never,
+					{
+						readonly body:
+							| V.Read<RustMap, 'statement.block'>
+							| V.Read<RustMap, 'statement.block.async'>
+							| V.Read<RustMap, 'statement.block.const'>
+							| V.Read<RustMap, 'statement.block.generator'>
+							| V.Read<RustMap, 'statement.block.try'>
+							| V.Read<RustMap, 'statement.block.unsafe'>
+							| V.Read<RustMap, 'statement.if'>
+							| V.Read<RustMap, 'statement.loop'>
+							| V.Read<RustMap, 'statement.loop.for_each'>
+							| V.Read<RustMap, 'statement.loop.while'>
+							| V.Read<RustMap, 'statement.match'>;
+					}
+				>;
+				readonly match_arm_expression: V.Form<
+					'pattern',
+					never,
+					{
+						readonly body:
+							| V.Read<RustMap, 'expression.assignment'>
+							| V.Read<RustMap, 'expression.assignment.compound.add'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
+							| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
+							| V.Read<RustMap, 'expression.assignment.compound.divide'>
+							| V.Read<RustMap, 'expression.assignment.compound.modulo'>
+							| V.Read<RustMap, 'expression.assignment.compound.multiply'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
+							| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
+							| V.Read<RustMap, 'expression.assignment.compound.subtract'>
+							| V.Read<RustMap, 'expression.await'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.add'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
+							| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
+							| V.Read<RustMap, 'expression.binary.bitwise.and'>
+							| V.Read<RustMap, 'expression.binary.bitwise.or'>
+							| V.Read<RustMap, 'expression.binary.bitwise.xor'>
+							| V.Read<RustMap, 'expression.binary.comparison.equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater'>
+							| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.less'>
+							| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
+							| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
+							| V.Read<RustMap, 'expression.binary.logical.and'>
+							| V.Read<RustMap, 'expression.binary.logical.or'>
+							| V.Read<RustMap, 'expression.binary.shift.left'>
+							| V.Read<RustMap, 'expression.binary.shift.right'>
+							| V.Read<RustMap, 'expression.call'>
+							| V.Read<RustMap, 'expression.call.macro'>
+							| V.Read<RustMap, 'expression.call.member'>
+							| V.Read<RustMap, 'expression.call.qualified'>
+							| V.Read<RustMap, 'expression.cast.conversion'>
+							| V.Read<RustMap, 'expression.collection.list'>
+							| V.Read<RustMap, 'expression.collection.list.repeat'>
+							| V.Read<RustMap, 'expression.collection.struct'>
+							| V.Read<RustMap, 'expression.collection.tuple'>
+							| V.Read<RustMap, 'expression.instantiation'>
+							| V.Read<RustMap, 'expression.lambda'>
+							| V.Read<RustMap, 'expression.member'>
+							| V.Read<RustMap, 'expression.parenthesized'>
+							| V.Read<RustMap, 'expression.propagate'>
+							| V.Read<RustMap, 'expression.range.exclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive'>
+							| V.Read<RustMap, 'expression.range.inclusive.legacy'>
+							| V.Read<RustMap, 'expression.reference'>
+							| V.Read<RustMap, 'expression.subscript'>
+							| V.Read<RustMap, 'expression.unary.deref'>
+							| V.Read<RustMap, 'expression.unary.negation'>
+							| V.Read<RustMap, 'expression.unary.not'>
+							| V.Text<RustMap, 'expression.unit'>
+							| V.Read<RustMap, 'expression.yield'>
+							| V.Read<RustMap, 'identifier'>
+							| V.Text<RustMap, 'identifier'>
+							| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+							| V.Text<RustMap, 'identifier.receiver'>
+							| V.Read<RustMap, 'literal.boolean.false'>
+							| V.Read<RustMap, 'literal.boolean.true'>
+							| V.Read<RustMap, 'literal.character'>
+							| V.Read<RustMap, 'literal.number.float'>
+							| V.Read<RustMap, 'literal.number.integer'>
+							| V.Read<RustMap, 'literal.number.integer.binary'>
+							| V.Read<RustMap, 'literal.number.integer.hex'>
+							| V.Read<RustMap, 'literal.number.integer.octal'>
+							| V.Read<RustMap, 'literal.string'>
+							| V.Read<RustMap, 'literal.string.bytes'>
+							| V.Read<RustMap, 'literal.string.bytes.raw'>
+							| V.Read<RustMap, 'literal.string.c'>
+							| V.Read<RustMap, 'literal.string.c.raw'>
+							| V.Read<RustMap, 'literal.string.raw'>
+							| V.Read<RustMap, 'statement.block'>
+							| V.Read<RustMap, 'statement.block.async'>
+							| V.Read<RustMap, 'statement.block.const'>
+							| V.Read<RustMap, 'statement.block.generator'>
+							| V.Read<RustMap, 'statement.block.try'>
+							| V.Read<RustMap, 'statement.block.unsafe'>
+							| V.Read<RustMap, 'statement.break'>
+							| V.Read<RustMap, 'statement.continue'>
+							| V.Read<RustMap, 'statement.if'>
+							| V.Read<RustMap, 'statement.loop'>
+							| V.Read<RustMap, 'statement.loop.for_each'>
+							| V.Read<RustMap, 'statement.loop.while'>
+							| V.Read<RustMap, 'statement.match'>
+							| V.Read<RustMap, 'statement.return'>
+							| '()'
+							| 'false'
+							| 'self'
+							| 'true'
+							| T.FloatLiteral.Parsed
+							| T.IntegerLiteralBinary.Parsed
+							| T.IntegerLiteralHex.Parsed
+							| T.IntegerLiteralOctal.Parsed
+							| T.RawStringLiteral.Parsed
+							| T.StringLiteral.Parsed;
+					}
+				>;
+			};
 		};
 		readonly 'clause.import.list': {
 			readonly items:
@@ -40029,7 +40255,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'condition'>;
 		};
 		readonly 'statement.match': {
-			readonly arms: V.Read<RustMap, 'clause.case.match'>;
+			readonly arms: V.Read<
+				RustMap,
+				'clause.case.match',
+				'last_match_arm' | 'match_arm_block' | 'match_arm_expression'
+			>;
 			readonly subject:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>

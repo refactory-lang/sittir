@@ -1003,7 +1003,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
-				| V.Read<JavaMap, 'expression.call'>
+				| V.Read<JavaMap, 'expression.call', 'explicit_constructor_invocation_unqualified' | 'method_invocation'>
 				| V.Read<JavaMap, 'expression.call.construct'>
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
@@ -1407,7 +1407,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
-				| V.Read<JavaMap, 'expression.call'>
+				| V.Read<JavaMap, 'expression.call', 'explicit_constructor_invocation_unqualified' | 'method_invocation'>
 				| V.Read<JavaMap, 'expression.call.construct'>
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
@@ -1511,7 +1511,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
-				| V.Read<JavaMap, 'expression.call'>
+				| V.Read<JavaMap, 'expression.call', 'explicit_constructor_invocation_unqualified' | 'method_invocation'>
 				| V.Read<JavaMap, 'expression.call.construct'>
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
@@ -1615,7 +1615,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
 				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
 				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
-				| V.Read<JavaMap, 'expression.call'>
+				| V.Read<JavaMap, 'expression.call', 'explicit_constructor_invocation_unqualified' | 'method_invocation'>
 				| V.Read<JavaMap, 'expression.call.construct'>
 				| V.Read<JavaMap, 'expression.call.member'>
 				| V.Read<JavaMap, 'expression.update.decrement'>
@@ -13259,6 +13259,17 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 			readonly $arms: {
+				readonly explicit_constructor_invocation_unqualified: V.Form<
+					'arguments',
+					never,
+					{
+						readonly callee:
+							| V.Text<JavaMap, 'identifier.receiver'>
+							| V.Text<JavaMap, 'identifier.super'>
+							| 'super'
+							| 'this';
+					}
+				>;
 				readonly method_invocation: V.Form<
 					'arguments',
 					'typeArguments',
@@ -13799,7 +13810,14 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
 				| V.Read<JavaMap, 'expression.call.template'>
 				| V.Read<JavaMap, 'expression.cast'>
-				| V.Read<JavaMap, 'expression.collection.list'>
+				| V.Read<
+						JavaMap,
+						'expression.collection.list',
+						| 'array_creation_expression_initialized'
+						| 'array_creation_expression_sized'
+						| 'array_initializer'
+						| 'element_value_array_initializer'
+				  >
 				| V.Read<JavaMap, 'expression.conditional'>
 				| V.Read<JavaMap, 'expression.lambda'>
 				| V.Read<JavaMap, 'expression.member', 'field_access' | 'qualified_this'>
@@ -16127,6 +16145,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
 			readonly $arms: {
+				readonly escape_sequence_line_break: V.Form<'$value', 'elements'>;
 				readonly escape_sequence_octal: V.Form<'$value', 'elements'>;
 				readonly escape_sequence_simple: V.Form<'$value', 'elements'>;
 				readonly escape_sequence_unicode_fixed: V.Form<'$value', 'elements'>;
@@ -16135,7 +16154,14 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.multiline': {
 			readonly elements:
 				| V.Read<JavaMap, 'expression.interpolation'>
-				| V.Read<JavaMap, 'literal.string.escape'>
+				| V.Read<
+						JavaMap,
+						'literal.string.escape',
+						| 'escape_sequence_line_break'
+						| 'escape_sequence_octal'
+						| 'escape_sequence_simple'
+						| 'escape_sequence_unicode_fixed'
+				  >
 				| V.Read<JavaMap, 'literal.string.text', 'multiline_string_fragment'>;
 		};
 		readonly 'literal.string.text': {

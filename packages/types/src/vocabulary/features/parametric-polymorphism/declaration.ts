@@ -5,44 +5,32 @@ export namespace Declaration {
 	export namespace Type {
 		export interface Class<G extends GrammarMap, K extends Under<'declaration.type.class'> = 'declaration.type.class'> {
 		}
-	}
-	export namespace Member {
-		export interface Constructor<G extends GrammarMap, K extends Under<'declaration.member.constructor'> = 'declaration.member.constructor'> {
-		}
-	}
-	export namespace Type {
 		export interface Enum<G extends GrammarMap, K extends Under<'declaration.type.enum'> = 'declaration.type.enum'> {
 		}
-	}
-	export interface Extension<G extends GrammarMap, K extends Under<'declaration.extension'> = 'declaration.extension'> {
-	}
-	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
-		readonly typeParameters?:
-			Slot<
-			G,
-			K,
-			'typeParameters',
-			| V.Declaration.TypeParameter.Any<G>
-		> | Slot<
-			G,
-			K,
-			'typeParameters',
-			| V.Declaration.TypeParameter.Any<G>
-		>[];
-	}
-	export namespace Function {
-		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
-		}
-	}
-	export namespace Type {
 		export interface Interface<G extends GrammarMap, K extends Under<'declaration.type.interface'> = 'declaration.type.interface'> {
 		}
 		export namespace Interface {
 			export interface Trait<G extends GrammarMap, K extends Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'> {
 			}
 		}
+		export interface TypeAlias<G extends GrammarMap, K extends Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'> {
+			readonly typeParameters?: Slot<
+				G,
+				K,
+				'typeParameters',
+				| V.Declaration.TypeParameter.Any<G>
+			>[];
+		}
+		export namespace TypeAlias {
+			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.type_alias.associated'> = 'declaration.type.type_alias.associated'> {
+			}
+		}
+		export interface Union<G extends GrammarMap, K extends Under<'declaration.type.union'> = 'declaration.type.union'> {
+		}
 	}
 	export namespace Member {
+		export interface Constructor<G extends GrammarMap, K extends Under<'declaration.member.constructor'> = 'declaration.member.constructor'> {
+		}
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
 			readonly typeParameters?:
 				Slot<
@@ -72,18 +60,10 @@ export namespace Declaration {
 			}
 		}
 	}
-	export namespace Type {
-		export interface TypeAlias<G extends GrammarMap, K extends Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'> {
-			readonly typeParameters?: Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Declaration.TypeParameter.Any<G>
-			>[];
-		}
-		export namespace TypeAlias {
-			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.type_alias.associated'> = 'declaration.type.type_alias.associated'> {
-			}
+	export interface Extension<G extends GrammarMap, K extends Under<'declaration.extension'> = 'declaration.extension'> {
+	}
+	export namespace Function {
+		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
 		}
 	}
 	export interface TypeParameter<G extends GrammarMap, K extends Under<'declaration.type_parameter'> = 'declaration.type_parameter'> extends SubKindOf<V.Declaration<G, K>> {
@@ -94,9 +74,5 @@ export namespace Declaration {
 		readonly default?: Slot<G, K, 'default', V.Type.AnyWithExpression<G>>;
 		// rt only
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
-	}
-	export namespace Type {
-		export interface Union<G extends GrammarMap, K extends Under<'declaration.type.union'> = 'declaration.type.union'> {
-		}
 	}
 }

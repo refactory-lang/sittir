@@ -2172,10 +2172,32 @@ type _I14 =
 			expression_assignment_compound_subtract$Slots
 	  >
 	| JavaMap['nodes']['expression.assignment.compound.subtract']
-	| ArmInput<BuildInput<JavaMap, 'expression.call'>, expression_call$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.call'>, expression_call$329$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.call', 'call'>, expression_call$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.call', 'call'>, expression_call$329$Slots>
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.call', 'explicit_constructor_invocation_unqualified' | 'method_invocation'>,
+			expression_call$Slots
+	  >
+	| ArmInput<
+			BuildInput<JavaMap, 'expression.call', 'explicit_constructor_invocation_unqualified' | 'method_invocation'>,
+			expression_call$329$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.call',
+				'call',
+				'explicit_constructor_invocation_unqualified' | 'method_invocation'
+			>,
+			expression_call$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.call',
+				'call',
+				'explicit_constructor_invocation_unqualified' | 'method_invocation'
+			>,
+			expression_call$329$Slots
+	  >
 	| JavaMap['nodes']['expression.call']
 	| ArmInput<BuildInput<JavaMap, 'expression.call.construct'>, expression_call_construct$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
@@ -5102,12 +5124,75 @@ type _I37 =
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
 	| JavaMap['nodes']['expression.cast']
-	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$232$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$323$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$324$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$232$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$323$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$324$Slots>
+	| ArmInput<
+			BuildInput<
+				JavaMap,
+				'expression.collection.list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$232$Slots
+	  >
+	| ArmInput<
+			BuildInput<
+				JavaMap,
+				'expression.collection.list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$323$Slots
+	  >
+	| ArmInput<
+			BuildInput<
+				JavaMap,
+				'expression.collection.list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$324$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.collection.list',
+				'list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$232$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.collection.list',
+				'list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$323$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.collection.list',
+				'list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$324$Slots
+	  >
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
@@ -5424,12 +5509,75 @@ type _I38 =
 	| ArmInput<BuildInput<JavaMap, 'expression.cast'>, expression_cast$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.cast', 'cast'>, expression_cast$Slots>
 	| JavaMap['nodes']['expression.cast']
-	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$279$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$323$Slots>
-	| ArmInput<BuildInput<JavaMap, 'expression.collection.list'>, expression_collection_list$324$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$279$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$323$Slots>
-	| ArmInput<TailInput<JavaMap, 'expression.collection.list', 'list'>, expression_collection_list$324$Slots>
+	| ArmInput<
+			BuildInput<
+				JavaMap,
+				'expression.collection.list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$279$Slots
+	  >
+	| ArmInput<
+			BuildInput<
+				JavaMap,
+				'expression.collection.list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$323$Slots
+	  >
+	| ArmInput<
+			BuildInput<
+				JavaMap,
+				'expression.collection.list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$324$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.collection.list',
+				'list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$279$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.collection.list',
+				'list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$323$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				JavaMap,
+				'expression.collection.list',
+				'list',
+				| 'array_creation_expression_initialized'
+				| 'array_creation_expression_sized'
+				| 'array_initializer'
+				| 'element_value_array_initializer'
+			>,
+			expression_collection_list$324$Slots
+	  >
 	| JavaMap['nodes']['expression.collection.list']
 	| ArmInput<BuildInput<JavaMap, 'expression.conditional'>, expression_conditional$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.conditional', 'conditional'>, expression_conditional$Slots>
@@ -7051,8 +7199,23 @@ type _I56 =
 	| ArmInput<PathInput<JavaMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<JavaMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
 	| JavaMap['nodes']['expression.interpolation']
-	| BuildInput<JavaMap, 'literal.string.escape'>
-	| TailInput<JavaMap, 'literal.string.escape', 'escape'>
+	| BuildInput<
+			JavaMap,
+			'literal.string.escape',
+			| 'escape_sequence_line_break'
+			| 'escape_sequence_octal'
+			| 'escape_sequence_simple'
+			| 'escape_sequence_unicode_fixed'
+	  >
+	| TailInput<
+			JavaMap,
+			'literal.string.escape',
+			'escape',
+			| 'escape_sequence_line_break'
+			| 'escape_sequence_octal'
+			| 'escape_sequence_simple'
+			| 'escape_sequence_unicode_fixed'
+	  >
 	| JavaMap['nodes']['literal.string.escape']
 	| BuildInput<JavaMap, 'literal.string.text', 'multiline_string_fragment'>
 	| TailInput<JavaMap, 'literal.string.text', 'text', 'multiline_string_fragment'>
