@@ -20,6 +20,7 @@ function writeFileIfChanged(path: string, content: string | Uint8Array): void {
 
 export interface TranspileOptions {
 	package: GrammarPackage;
+	outputDir?: string;
 }
 
 export interface TranspileResult {
@@ -29,7 +30,7 @@ export interface TranspileResult {
 export function transpileOverrides(opts: TranspileOptions): TranspileResult {
 	const grammar = parserNameOf(opts.package);
 	const inputPath = layerPath(opts.package, 'sittir');
-	const outputDir = sittirDirOf(opts.package);
+	const outputDir = opts.outputDir ?? sittirDirOf(opts.package);
 	const outputPath = join(outputDir, 'grammar.js');
 
 	if (!existsSync(inputPath)) {
@@ -117,7 +118,7 @@ function checkTrackedScannerCopies(pkg: GrammarPackage, upstreamDir: string): vo
 	}
 }
 
-export function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, outputDir: string): void {
+function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, outputDir: string): void {
 	const grammar = pkg.name;
 	let basePkgPath: string;
 	try {
