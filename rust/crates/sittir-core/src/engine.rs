@@ -1082,7 +1082,7 @@ fn lookups<G: EngineGrammar, B: Backing<G>>(tree: &B) -> Lookups<'_, G, B> {
 }
 
 fn lookups_over<'t, G: EngineGrammar, B: Backing<G>>(tree: &'t B, nodes: Navigation<'t>) -> Lookups<'t, G, B> {
-    Lookups { tree, nodes, apart: HashMap::default(), unbroken: NodeIndex::ROOT..NodeIndex::ROOT, ids: HashMap::default(), answers_alone: false, grammar: std::marker::PhantomData }
+    Lookups { tree, nodes, holders: Vec::new(), passed: HashMap::default(), unbroken: NodeIndex::ROOT..NodeIndex::ROOT, ids: HashMap::default(), answers_alone: false, grammar: std::marker::PhantomData }
 }
 
 impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
@@ -1682,16 +1682,28 @@ pub enum NodeRead<T> {
 }
 
 /// A node's list slots as its tree measures them (`ParsedTree::node_slots`):
-/// each slot's stored separator.
+/// each slot's stored separator, and each child in document order with the
+/// blank-line kind the source sets the item after it apart from it with
+/// (`list_slots::list_items`), `NONE` for any other child. A node whose bytes
+/// hold no blank line keeps no children.
 #[derive(Debug, Default)]
 pub struct NodeSlots {
     layouts: Vec<crate::layout::SlotLayout>,
+    children: Box<[(NodeIndex, crate::layout_kinds::LayoutKinds)]>,
+}
+
+impl NodeSlots {
+    /// What the source sets the item after the child at `index` apart with;
+    /// none for a node that is no child.
+    fn apart(&self, index: NodeIndex) -> Option<crate::layout_kinds::LayoutKinds> {
+        self.children.binary_search_by_key(&index, |&(child, _)| child).ok().map(|at| self.children[at].1)
+    }
 }
 
 impl HeapBytes for NodeSlots {
     fn heap_bytes(&self) -> usize {
-        let Self { layouts } = self;
-        layouts.heap_bytes()
+        let Self { layouts, children } = self;
+        layouts.heap_bytes() + std::mem::size_of_val::<[_]>(children)
     }
 }
 
@@ -2119,11 +2131,12 @@ struct Lookups<'t, G: EngineGrammar, B: Backing<G>> {
     tree: &'t B,
     grammar: std::marker::PhantomData<fn() -> G>,
     nodes: Navigation<'t>,
-    /// Each child of a node one of whose children's leading side was asked,
-    /// by its index: for an item of a list slot, the blank-line kind the
-    /// source sets it apart with (`list_slots::list_items`); none for any
-    /// other child and for an item set apart with none.
-    apart: HashMap<NodeIndex, Option<crate::layout_kinds::LayoutKinds>, crate::heap::IndexState>,
+    /// The holders of the nodes asked about last, outermost first, each under
+    /// the one before it, by the nodes under it (`routed_apart`).
+    holders: Vec<(std::ops::Range<NodeIndex>, Arc<NodeSlots>)>,
+    /// The blank-line kind each list item asked about passes on, by the item
+    /// at its own trailing edge that takes it (`routed_apart`).
+    passed: HashMap<NodeIndex, crate::layout_kinds::LayoutKinds, crate::heap::IndexState>,
     /// The nodes under the last holder asked about whose bytes hold no blank
     /// line (`LineTable::holds_blank_line`), none of which the source sets
     /// apart from another.
@@ -2165,7 +2178,8 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     fn begin_answer(&mut self) {
         if self.answers_alone && self.tree.forget_met() {
             crate::heap::emptied(&mut self.ids);
-            crate::heap::emptied(&mut self.apart);
+            self.holders.clear();
+            crate::heap::emptied(&mut self.passed);
             self.unbroken = NodeIndex::ROOT..NodeIndex::ROOT;
         }
     }
@@ -2219,7 +2233,8 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// its gaps hold, a tie going to the one the options write there
     /// (`ResolvedOptions::separator_of`), stored only where the options hold
     /// a separator site and it differs from that site's arm: a list with no
-    /// site has the one separator its template writes.
+    /// site has the one separator its template writes. A node whose bytes
+    /// hold no blank line (`LineTable::holds_blank_line`) sets no item apart.
     fn node_slots(&mut self, index: crate::types::NodeIndex) -> Arc<NodeSlots> {
         use crate::list_slots::{stored_separator, SlotGaps};
         let tree = self.tree;
@@ -2231,9 +2246,12 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         if let Some(stamped) = tree.stamped_slots(index, at.grammar) {
             measured.layouts = stamped;
         } else {
-            let slots = tree.grammar().slot_routes(&mut self.nodes, &at).map_or_else(Vec::new, |routed| crate::list_slots::slot_gaps(&routed));
+            let routed = tree.grammar().slot_routes(&mut self.nodes, &at);
             let preferred = tree.options().separator_of(at.grammar);
-            for SlotGaps { key, gaps } in &slots {
+            if tree.lines().holds_blank_line(at.span()) != Some(false) {
+                measured.children = self.children_apart(index, routed.as_ref());
+            }
+            for SlotGaps { key, gaps } in &routed.as_ref().map_or_else(Vec::new, crate::list_slots::slot_gaps) {
                 let kinds: Vec<KindId> = gaps.iter().map(|gap| gap.separator.kind).collect();
                 let separator = stored_separator(&kinds, preferred);
                 measured.layouts.push(crate::layout::SlotLayout { slot: (*key).to_string(), separator, ..crate::layout::SlotLayout::default() });
@@ -2243,6 +2261,20 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
         let replaced = locked(&tree.caches().slots).insert(index, Arc::clone(&measured));
         tree.count_cached(&measured, replaced.as_ref());
         measured
+    }
+
+    /// `NodeSlots::children` of the node at `index`, whose read routes them
+    /// as `routed`.
+    fn children_apart(&mut self, index: NodeIndex, routed: Option<&crate::read::Routed>) -> Box<[(NodeIndex, crate::layout_kinds::LayoutKinds)]> {
+        use crate::layout_kinds::LayoutKinds;
+        let Some(routed) = routed else { return self.nodes.kids(index).iter().map(|kid| (kid.index, LayoutKinds::NONE)).collect() };
+        let mut children: Box<[_]> = routed.children.iter().map(|child| (child.index, LayoutKinds::NONE)).collect();
+        for (item, kind) in crate::list_slots::list_items(routed, self.tree.source().as_bytes()) {
+            if let (Some(kind), Ok(at)) = (kind, children.binary_search_by_key(&item, |&(child, _)| child)) {
+                children[at].1 = kind;
+            }
+        }
+        children
     }
 
     /// What `ParsedTree::slot_separator` answers.
@@ -2352,61 +2384,72 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// blank-line kind it sets it apart with last.
     fn list_item_trailing(&mut self, index: NodeIndex, entries: &mut Vec<SideEntry<G::Trivia>>) {
         let apart = match self.tree.set_apart(index) {
-            Some(apart) => Some(apart).filter(|&kind| kind != crate::layout_kinds::LayoutKinds::NONE),
+            Some(apart) => Some(apart),
             None => self.routed_apart(index),
         };
-        let Some(kind) = apart else { return };
+        let Some(kind) = apart.filter(|&kind| kind != crate::layout_kinds::LayoutKinds::NONE) else { return };
         let blank = self.tree.layout_member(kind);
         entries.extend(blank.map(|member| SideEntry::Layout(TriviaEntry::new(SlotValue::Node(member)))));
     }
 
     /// The blank-line kind the source sets the item after the node at
     /// `index` apart from it with, the node an item of a list slot
-    /// (`list_slots::list_items`) or the element at the trailing edge of the
-    /// wrapper that item is (`SurfaceKinds::exposes_in_place`), its holder routed
-    /// once for all its children. A holder whose bytes hold no blank line
-    /// (`LineTable::holds_blank_line`) is not routed, and answers for every
+    /// (`NodeSlots::apart`) or the element at the trailing edge of the
+    /// wrapper that item is (`SurfaceKinds::exposes_in_place`). An item with an
+    /// item at its own trailing edge passes the kind on to it (`edge_items`),
+    /// which has it from then on (`passed`). A holder answers for its next
+    /// children too (`holders`), so that nodes asked about in order find it
+    /// once. One whose bytes hold no blank line
+    /// (`LineTable::holds_blank_line`) is not measured, and answers for every
     /// node under it (`unbroken`), but for a wrapper, whose own edge may be
     /// its list's.
     fn routed_apart(&mut self, index: NodeIndex) -> Option<crate::layout_kinds::LayoutKinds> {
         if self.unbroken.contains(&index) {
             return None;
         }
-        if !self.apart.contains_key(&index) {
-            let wrappers = self.tree.grammar().surface_kinds().wrappers;
-            let mut item = index;
-            let parent = loop {
-                let parent = self.nodes.parent(item)?;
-                if !wrappers.contains(&self.nodes.kid(parent).grammar) || self.edge_item(parent, TriviaSide::Trailing) != Some(item) {
-                    break parent;
-                }
-                item = parent;
-            };
-            let tree = self.tree;
-            let at = self.nodes.kid(parent);
-            if tree.lines().holds_blank_line(at.span()) == Some(false) {
-                if !wrappers.contains(&at.grammar) {
-                    self.unbroken = at.index + 1..at.index + at.count;
-                }
-                return None;
-            }
-            if let Some(routed) = tree.grammar().slot_routes(&mut self.nodes, &at) {
-                self.apart.extend(routed.children.iter().map(|child| (child.index, None)));
-                for (item, kind) in crate::list_slots::list_items(&routed, tree.source().as_bytes()) {
-                    let mut at = item;
-                    for inner in self.edge_items(item, TriviaSide::Trailing) {
-                        self.apart.entry(at).or_insert(None);
-                        at = inner;
-                    }
-                    self.apart.insert(at, kind);
-                }
-            } else {
-                let kids = self.nodes.kids(parent);
-                self.apart.extend(kids.iter().map(|kid| (kid.index, None)));
-            }
-            self.apart.entry(index).or_insert(None);
+        if let Some(&kind) = self.passed.get(&index) {
+            return Some(kind);
         }
-        self.apart[&index]
+        while self.holders.last().is_some_and(|(under, _)| !under.contains(&index)) {
+            self.holders.pop();
+        }
+        let (item, kind) = match self.holders.last().and_then(|(_, slots)| slots.apart(index)) {
+            Some(kind) => (index, kind),
+            None => self.found_apart(index)?,
+        };
+        let takes = self.edge_items(item, TriviaSide::Trailing).last().copied().unwrap_or(item);
+        if takes != item {
+            self.passed.insert(takes, kind);
+        }
+        Some(if takes == index { kind } else { crate::layout_kinds::LayoutKinds::NONE })
+    }
+
+    /// The item of a list the node at `index` is, or is the trailing edge of
+    /// through wrappers, with what the source sets the item after it apart
+    /// with, found from its holder up (`routed_apart`); none where that is not
+    /// measured.
+    fn found_apart(&mut self, index: NodeIndex) -> Option<(NodeIndex, crate::layout_kinds::LayoutKinds)> {
+        let wrappers = self.tree.grammar().surface_kinds().wrappers;
+        let mut item = index;
+        let parent = loop {
+            let parent = self.nodes.parent(item)?;
+            if !wrappers.contains(&self.nodes.kid(parent).grammar) || self.edge_item(parent, TriviaSide::Trailing) != Some(item) {
+                break parent;
+            }
+            item = parent;
+        };
+        let at = self.nodes.kid(parent);
+        let under = at.index + 1..at.index + at.count;
+        if self.tree.lines().holds_blank_line(at.span()) == Some(false) {
+            if !wrappers.contains(&at.grammar) {
+                self.unbroken = under;
+            }
+            return None;
+        }
+        let slots = self.node_slots(parent);
+        let kind = slots.apart(item).unwrap_or_default();
+        self.holders.push((under, slots));
+        Some((item, kind))
     }
 
     /// The entries the placement gives `side` of the node at `index`
