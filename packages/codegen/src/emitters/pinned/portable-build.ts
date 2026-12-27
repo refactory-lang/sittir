@@ -2230,14 +2230,20 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const owned = placings.map(slotsWithin);
 		const literals = (names: readonly string[]): TypeNode => (names.length === 0 ? neverType : union([...new Set(names)].sort().map((name) => t.literalType(str(name)))));
 		const last = Math.max(placings.findIndex(({ within }) => within.length === 0), 0);
-		const type = placings.reduce<TypeNode>((inner, placing, i) => {
-			if (i === last) return inner;
+		const stating = placings.map((placing, i) => {
 			const own = names.filter((name) => owned[i]!.has(name) && !owned[last]!.has(name));
-			const slots = own.filter((name) => input.slots[path]?.[name] !== undefined);
-			const flags = [...placing.sets.filter((flag) => !placings[last]!.sets.includes(flag)), ...own.flatMap((name) => flagsOf(factsIn(arm, name)))];
-			return typeRef(uses('WrappedBuild'), 'I', literals(slots), literals(flags), inner, typeOf(placing));
-		}, typeOf(placings[last]!));
-		return { type, stated: placings.length > 1 };
+			return {
+				slots: own.filter((name) => input.slots[path]?.[name] !== undefined),
+				flags: [...placing.sets.filter((flag) => !placings[last]!.sets.includes(flag)), ...own.flatMap((name) => flagsOf(factsIn(arm, name)))].sort()
+			};
+		});
+		const wrappers = new Map<string, (typeof stating)[number] & { readonly wrapper: TypeNode }>();
+		for (const [i, placing] of placings.entries()) {
+			const key = JSON.stringify(stating[i]);
+			if (key !== JSON.stringify(stating[last]) && !wrappers.has(key)) wrappers.set(key, { ...stating[i]!, wrapper: typeOf(placing) });
+		}
+		const type = [...wrappers.values()].reduceRight<TypeNode>((inner, { slots, flags, wrapper }) => typeRef(uses('WrappedBuild'), 'I', literals(slots), literals(flags), inner, wrapper), typeOf(placings[last]!));
+		return { type, stated: wrappers.size > 0 };
 	};
 	const rooted = (path: string, type: TypeNode, statements: readonly Statement[], returns?: RootReturn): void => {
 		if (returns?.input === undefined) pathFunctions.push(constant(identifierOf(path), arrow('input', type, block(...statements), returns?.type)));

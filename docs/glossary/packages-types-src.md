@@ -2228,7 +2228,7 @@ The parameter type of a builder whose return depends on what the caller states: 
 
 ### `packages/types/src/vocabulary/input.ts::WrappedBuild`
 
-What a builder returns that puts its node in a wrapper where the caller states one of the wrapper's slots (`S`) or modifiers (`F`): `Wrapper` where the argument's type `I` surely states one, `Inner` where it surely states none, and both where its type leaves it open (an optional member, a list of unknown length, `any`, `never`). An empty list and `undefined` state nothing, as at run time. Several wrappers nest: `Inner` is then another `WrappedBuild`.
+What a builder returns that puts its node in a wrapper where the caller states one of the wrapper's slots (`S`) or modifiers (`F`): `Wrapper` where the argument's type `I` surely states one, `Inner` where it surely states none, and both where its type leaves it open (an optional member, a list of unknown length, `any`, `never`). An empty list and `undefined` state nothing, as at run time. A member the type of `I` doesn't have counts as not stated. TypeScript can't tell a literal without `decorators` from a variable whose declared type leaves them out, so a value that holds more than its type says gets `Inner`'s type. Several wrappers nest, the first the build tries outermost: `Inner` is then another `WrappedBuild`.
 
 ### `packages/types/src/vocabulary/map.ts::NodesAt`
 
