@@ -577,6 +577,8 @@ A setter changes one slot, and nothing else is cleared for it (October 2026: "No
 - The strict and the loose builders refuse the operand by type where the types know its operator, so a built node's type carries the operator it was given. Where they don't, the operand is written as it is, and `'runtime'` throws.
 - A type that can't stand bare in its place, such as a union in an array type, is refused and never wrapped.
 
+To be decided with it (the user, 2026-12-27): whether the loose builders [choose the only kind that fits a bare node](https://github.com/refactory-lang/sittir/issues/1777), so that `g()` in a rust struct body is `..g()`. Until then the caller names the kind, as [section 2](#what-a-kind-may-write-around-it) says.
+
 ## 12. The portable surface
 
 The portable builders call the grammar's builders, so the same rules hold. Their types show a context or an exclusion where a call names one language's concrete kind. A call that stays generic over the language shows neither, as with any argument that depends on it. Where every atom of a group is a modifier that a path names, the builder's chain leaves the pair out: after `.static`, a typescript accessor field has no `.abstract` ([bindings spec, section 6](2026-09-13-bindings-and-vocabulary-design.md)).
