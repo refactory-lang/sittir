@@ -7570,7 +7570,7 @@ The grammar's folds from its layer effects: each `merge` effect's name with the 
 
 ### `packages/codegen/src/compiler/link.ts::foldPlacesOf`
 
-The place each kind under a fold stands in, by kind, from the `places` of the grammar's `merge` effects; undefined when none states one. `alias-envelopes.ts::linkFold` stamps it on the kind and names the kind's type by it.
+The public name of each narrowing by grammar kind from the `places` of the grammar's `merge` effects. `alias-envelopes.ts::linkFold` stamps the name as `foldPlace` on the member.
 
 ### `packages/codegen/src/compiler/link.ts::mergeEffectsOf`
 

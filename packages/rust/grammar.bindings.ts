@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'ff44c0cdfce7da13f6c55320b0d48c76b14b98739a69feecd4680c7320dcbe99';
+export const hash = '809d3acfd77a4257ff4fa006fc1186cc7a811ff3b4216e8d821048651927bed1';
 
 export const renames = {
 	source_file: 'file',
@@ -154,9 +154,9 @@ export default grammar(
 						'qualified_identifier',
 						['scoped_identifier', 'scoped_type_identifier', 'scoped_type_identifier_in_expression_position'],
 						{
-							scoped_identifier: 'expression',
-							scoped_type_identifier: 'type',
-							scoped_type_identifier_in_expression_position: 'struct'
+							scoped_identifier: 'Path',
+							scoped_type_identifier: 'TypePath',
+							scoped_type_identifier_in_expression_position: 'StructPath'
 						}
 					)
 				}
@@ -182,20 +182,20 @@ export default grammar(
 			where_predicate_type_bound: { '1': field('bounded') },
 			token_tree_paren: {
 				'.': merge('paren_token_tree_macro', ['token_tree_paren', 'token_tree_pattern_paren'], {
-					token_tree_paren: 'transcriber',
-					token_tree_pattern_paren: 'matcher'
+					token_tree_paren: 'Transcriber',
+					token_tree_pattern_paren: 'Matcher'
 				})
 			},
 			token_tree_bracket: {
 				'.': merge('bracket_token_tree_macro', ['token_tree_bracket', 'token_tree_pattern_bracket'], {
-					token_tree_bracket: 'transcriber',
-					token_tree_pattern_bracket: 'matcher'
+					token_tree_bracket: 'Transcriber',
+					token_tree_pattern_bracket: 'Matcher'
 				})
 			},
 			token_tree_brace: {
 				'.': merge('brace_token_tree_macro', ['token_tree_brace', 'token_tree_pattern_brace'], {
-					token_tree_brace: 'transcriber',
-					token_tree_pattern_brace: 'matcher'
+					token_tree_brace: 'Transcriber',
+					token_tree_pattern_brace: 'Matcher'
 				})
 			},
 			parameters_elements: {

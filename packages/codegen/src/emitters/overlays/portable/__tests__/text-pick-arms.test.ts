@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
-import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
+import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
@@ -28,7 +28,7 @@ const picked = (name: string) => `((meth name: (identifier) @name first: (identi
 const armsOf = async (claims: readonly string[]) => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(RULES);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: RULES, supertypes: [] });
-	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: declaredVocabulary({ 'declaration.method': { name: false, args: false } }) };
 	const portable = emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map());
 	expect(portable.pickDiagnostics.filter(({ path }) => path === PATH)).toEqual([]);
 	return portable.emit.table.paths[PATH]?.arms ?? [];

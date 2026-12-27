@@ -2386,18 +2386,21 @@ type _I17 =
 			declaration_member_method_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.public']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.signature'>, declaration_member_method_signature$296$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature', 'signature'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
+			declaration_member_method_signature$296$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
@@ -2411,11 +2414,16 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'abstract.public'>,
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.public',
+				'abstract.public',
+				'method_declaration'
+			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
@@ -2474,11 +2482,11 @@ type _I17 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
@@ -2868,18 +2876,21 @@ type _I21 =
 			declaration_member_method_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.public']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.signature'>, declaration_member_method_signature$296$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature', 'signature'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
+			declaration_member_method_signature$296$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
@@ -2893,11 +2904,16 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'abstract.public'>,
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.public',
+				'abstract.public',
+				'method_declaration'
+			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
@@ -2956,11 +2972,11 @@ type _I21 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
@@ -3222,18 +3238,21 @@ type _I22 =
 			declaration_member_method_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.public']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.signature'>, declaration_member_method_signature$296$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature', 'signature'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
+			declaration_member_method_signature$296$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
@@ -3247,11 +3266,16 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'abstract.public'>,
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.public',
+				'abstract.public',
+				'method_declaration'
+			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
@@ -3310,11 +3334,11 @@ type _I22 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
@@ -3546,36 +3570,54 @@ type _I23 =
 	| ArmInput<BuildInput<JavaMap, 'declaration.constant.public'>, declaration_constant_public$Slots>
 	| ArmInput<TailInput<JavaMap, 'declaration.constant.public', 'constant.public'>, declaration_constant_public$Slots>
 	| JavaMap['nodes']['declaration.constant.public']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.signature'>, declaration_member_method_signature$270$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature', 'signature'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature', 'annotation_type_element_declaration'>,
+			declaration_member_method_signature$270$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature$270$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature_abstract$270$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract'>,
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract',
+				'abstract',
+				'annotation_type_element_declaration'
+			>,
 			declaration_member_method_signature_abstract$270$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature_abstract_public$270$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'abstract.public'>,
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.public',
+				'abstract.public',
+				'annotation_type_element_declaration'
+			>,
 			declaration_member_method_signature_abstract_public$270$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'annotation_type_element_declaration'>,
 			declaration_member_method_signature_public$270$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public'>,
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.public',
+				'signature.public',
+				'annotation_type_element_declaration'
+			>,
 			declaration_member_method_signature_public$270$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
@@ -6450,18 +6492,21 @@ type _I48 =
 			declaration_member_method_public$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.public']
-	| ArmInput<BuildInput<JavaMap, 'declaration.member.method.signature'>, declaration_member_method_signature$296$Slots>
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature', 'signature'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature', 'method_declaration'>,
+			declaration_member_method_signature$296$Slots
+	  >
+	| ArmInput<
+			TailInput<JavaMap, 'declaration.member.method.signature', 'signature', 'method_declaration'>,
 			declaration_member_method_signature$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.abstract', 'abstract', 'method_declaration'>,
 			declaration_member_method_signature_abstract$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract']
@@ -6475,11 +6520,16 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'method_declaration'>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.abstract.public', 'abstract.public'>,
+			TailInput<
+				JavaMap,
+				'declaration.member.method.signature.abstract.public',
+				'abstract.public',
+				'method_declaration'
+			>,
 			declaration_member_method_signature_abstract_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.abstract.public']
@@ -6538,11 +6588,11 @@ type _I48 =
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.protected']
 	| ArmInput<
-			BuildInput<JavaMap, 'declaration.member.method.signature.public'>,
+			BuildInput<JavaMap, 'declaration.member.method.signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| ArmInput<
-			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public'>,
+			TailInput<JavaMap, 'declaration.member.method.signature.public', 'signature.public', 'method_declaration'>,
 			declaration_member_method_signature_public$296$Slots
 	  >
 	| JavaMap['nodes']['declaration.member.method.signature.public']
@@ -7463,7 +7513,9 @@ type declaration_member_method_signature$270$Slots = {
 	readonly attributes: declaration_member_method_signature$270_attributes$Item;
 	readonly defaultValue: declaration_member_method_signature$270_defaultValue$Item;
 	readonly dimensions: declaration_member_method_signature$270_dimensions$Item;
-	readonly returnType: declaration_member_method_signature$270_returnType$Item;
+	readonly returnType:
+		| declaration_member_method_signature$270_returnType$Item
+		| declaration_member_method_signature$270_returnType$kind$Item;
 };
 type declaration_member_method_signature$296$Slots = {
 	readonly attributes:
@@ -7482,7 +7534,9 @@ type declaration_member_method_signature_abstract$270$Slots = {
 	readonly attributes: declaration_member_method_signature_abstract$270_attributes$Item;
 	readonly defaultValue: declaration_member_method_signature_abstract$270_defaultValue$Item;
 	readonly dimensions: declaration_member_method_signature_abstract$270_dimensions$Item;
-	readonly returnType: declaration_member_method_signature_abstract$270_returnType$Item;
+	readonly returnType:
+		| declaration_member_method_signature_abstract$270_returnType$Item
+		| declaration_member_method_signature_abstract$270_returnType$kind$Item;
 };
 type declaration_member_method_signature_abstract$296$Slots = {
 	readonly attributes:
@@ -7514,7 +7568,9 @@ type declaration_member_method_signature_abstract_public$270$Slots = {
 	readonly attributes: declaration_member_method_signature_abstract_public$270_attributes$Item;
 	readonly defaultValue: declaration_member_method_signature_abstract_public$270_defaultValue$Item;
 	readonly dimensions: declaration_member_method_signature_abstract_public$270_dimensions$Item;
-	readonly returnType: declaration_member_method_signature_abstract_public$270_returnType$Item;
+	readonly returnType:
+		| declaration_member_method_signature_abstract_public$270_returnType$Item
+		| declaration_member_method_signature_abstract_public$270_returnType$kind$Item;
 };
 type declaration_member_method_signature_abstract_public$296$Slots = {
 	readonly attributes:
@@ -7611,7 +7667,9 @@ type declaration_member_method_signature_public$270$Slots = {
 	readonly attributes: declaration_member_method_signature_public$270_attributes$Item;
 	readonly defaultValue: declaration_member_method_signature_public$270_defaultValue$Item;
 	readonly dimensions: declaration_member_method_signature_public$270_dimensions$Item;
-	readonly returnType: declaration_member_method_signature_public$270_returnType$Item;
+	readonly returnType:
+		| declaration_member_method_signature_public$270_returnType$Item
+		| declaration_member_method_signature_public$270_returnType$kind$Item;
 };
 type declaration_member_method_signature_public$296$Slots = {
 	readonly attributes:
@@ -20676,6 +20734,54 @@ const declaration_member_method_signature$270_returnType = (
 			return unbuilt('declaration.member.method.signature.returnType', value);
 	}
 };
+type declaration_member_method_signature$270_returnType$kind$Item = _I19;
+const declaration_member_method_signature$270_returnType$kind = (
+	value: declaration_member_method_signature$270$Slots['returnType']
+): number | undefined => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value).$type;
+				return b.identifier(value).$type;
+		}
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'identifier':
+			return 1;
+		case 'qualified':
+		case 'identifier.qualified':
+			return 283;
+		case 'list':
+		case 'type.expression.collection.list':
+			return 285;
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return 284;
+		default:
+			return undefined;
+	}
+};
 type declaration_member_method_signature$296_attributes$Item = _I7;
 const declaration_member_method_signature$296_attributes = (
 	value: declaration_member_method_signature$296$Slots['attributes']
@@ -21478,6 +21584,54 @@ const declaration_member_method_signature_abstract$270_returnType = (
 			return type_expression_instantiation$284(value);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.returnType', value);
+	}
+};
+type declaration_member_method_signature_abstract$270_returnType$kind$Item = _I19;
+const declaration_member_method_signature_abstract$270_returnType$kind = (
+	value: declaration_member_method_signature_abstract$270$Slots['returnType']
+): number | undefined => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value).$type;
+				return b.identifier(value).$type;
+		}
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'identifier':
+			return 1;
+		case 'qualified':
+		case 'identifier.qualified':
+			return 283;
+		case 'list':
+		case 'type.expression.collection.list':
+			return 285;
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return 284;
+		default:
+			return undefined;
 	}
 };
 type declaration_member_method_signature_abstract$296_attributes$Item = _I7;
@@ -22664,6 +22818,54 @@ const declaration_member_method_signature_abstract_public$270_returnType = (
 			return type_expression_instantiation$284(value);
 		default:
 			return unbuilt('declaration.member.method.signature.abstract.public.returnType', value);
+	}
+};
+type declaration_member_method_signature_abstract_public$270_returnType$kind$Item = _I19;
+const declaration_member_method_signature_abstract_public$270_returnType$kind = (
+	value: declaration_member_method_signature_abstract_public$270$Slots['returnType']
+): number | undefined => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value).$type;
+				return b.identifier(value).$type;
+		}
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'identifier':
+			return 1;
+		case 'qualified':
+		case 'identifier.qualified':
+			return 283;
+		case 'list':
+		case 'type.expression.collection.list':
+			return 285;
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return 284;
+		default:
+			return undefined;
 	}
 };
 type declaration_member_method_signature_abstract_public$296_attributes$Item = _I7;
@@ -25687,6 +25889,54 @@ const declaration_member_method_signature_public$270_returnType = (
 			return type_expression_instantiation$284(value);
 		default:
 			return unbuilt('declaration.member.method.signature.public.returnType', value);
+	}
+};
+type declaration_member_method_signature_public$270_returnType$kind$Item = _I19;
+const declaration_member_method_signature_public$270_returnType$kind = (
+	value: declaration_member_method_signature_public$270$Slots['returnType']
+): number | undefined => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'boolean':
+				return 109;
+			case 'byte':
+				return 102;
+			case 'char':
+				return 106;
+			case 'double':
+				return 108;
+			case 'float':
+				return 107;
+			case 'int':
+				return 104;
+			case 'long':
+				return 105;
+			case 'short':
+				return 103;
+			default:
+				if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value)) return b.identifier(value).$type;
+				return b.identifier(value).$type;
+		}
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'identifier':
+			return 1;
+		case 'qualified':
+		case 'identifier.qualified':
+			return 283;
+		case 'list':
+		case 'type.expression.collection.list':
+			return 285;
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return 284;
+		default:
+			return undefined;
 	}
 };
 type declaration_member_method_signature_public$296_attributes$Item = _I7;
@@ -38477,16 +38727,68 @@ const declaration_type_interface_annotation$268_members$item = (
 			return declaration_constant_public$275(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
-			return declaration_member_method_signature$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature$270(value);
+			return unbuilt('declaration.type.interface.annotation.members', value);
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
-			return declaration_member_method_signature_abstract$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract$270(value);
+			return unbuilt('declaration.type.interface.annotation.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return declaration_member_method_signature_abstract_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
-			return declaration_member_method_signature_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.members', value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$250(value);
@@ -38627,16 +38929,68 @@ const declaration_type_interface_annotation_private$268_members$item = (
 			return declaration_constant_public$275(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
-			return declaration_member_method_signature$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature$270(value);
+			return unbuilt('declaration.type.interface.annotation.private.members', value);
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
-			return declaration_member_method_signature_abstract$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract$270(value);
+			return unbuilt('declaration.type.interface.annotation.private.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return declaration_member_method_signature_abstract_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.private.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
-			return declaration_member_method_signature_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.private.members', value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$250(value);
@@ -38783,16 +39137,68 @@ const declaration_type_interface_annotation_protected$268_members$item = (
 			return declaration_constant_public$275(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
-			return declaration_member_method_signature$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature$270(value);
+			return unbuilt('declaration.type.interface.annotation.protected.members', value);
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
-			return declaration_member_method_signature_abstract$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract$270(value);
+			return unbuilt('declaration.type.interface.annotation.protected.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return declaration_member_method_signature_abstract_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.protected.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
-			return declaration_member_method_signature_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.protected.members', value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$250(value);
@@ -38939,16 +39345,68 @@ const declaration_type_interface_annotation_public$268_members$item = (
 			return declaration_constant_public$275(value);
 		case 'signature':
 		case 'declaration.member.method.signature':
-			return declaration_member_method_signature$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature$270(value);
+			return unbuilt('declaration.type.interface.annotation.public.members', value);
 		case 'abstract':
 		case 'declaration.member.method.signature.abstract':
-			return declaration_member_method_signature_abstract$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract$270(value);
+			return unbuilt('declaration.type.interface.annotation.public.members', value);
 		case 'abstract.public':
 		case 'declaration.member.method.signature.abstract.public':
-			return declaration_member_method_signature_abstract_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_abstract_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_abstract_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.public.members', value);
 		case 'signature.public':
 		case 'declaration.member.method.signature.public':
-			return declaration_member_method_signature_public$270(value);
+			if (
+				(value.returnType === undefined ||
+					[1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287].includes(
+						declaration_member_method_signature_public$270_returnType$kind(value.returnType) ?? -1
+					)) &&
+				(value.parameters ?? []).length === 0 &&
+				value.name !== undefined &&
+				value.returnType !== undefined &&
+				value.receiver === undefined &&
+				value.thrown === undefined &&
+				value.typeParameters === undefined
+			)
+				return declaration_member_method_signature_public$270(value);
+			return unbuilt('declaration.type.interface.annotation.public.members', value);
 		case 'class':
 		case 'declaration.type.class':
 			return declaration_type_class$250(value);
@@ -80551,6 +81009,7 @@ const declaration_member_method_signature$270 = (
 		'defaultValue',
 		'dimensions',
 		'name',
+		'parameters',
 		'returnType'
 	]);
 	const dimensions$first = (input.dimensions ?? [])[0];
@@ -80769,6 +81228,7 @@ const declaration_member_method_signature_abstract$270 = (
 		'defaultValue',
 		'dimensions',
 		'name',
+		'parameters',
 		'returnType'
 	]);
 	if (input.attributes === undefined) return missing('declaration.member.method.signature.abstract.attributes');
@@ -81140,6 +81600,7 @@ const declaration_member_method_signature_abstract_public$270 = (
 		'defaultValue',
 		'dimensions',
 		'name',
+		'parameters',
 		'returnType'
 	]);
 	if (input.attributes === undefined) return missing('declaration.member.method.signature.abstract.public.attributes');
@@ -82266,6 +82727,7 @@ const declaration_member_method_signature_public$270 = (
 		'defaultValue',
 		'dimensions',
 		'name',
+		'parameters',
 		'returnType'
 	]);
 	if (input.attributes === undefined) return missing('declaration.member.method.signature.public.attributes');

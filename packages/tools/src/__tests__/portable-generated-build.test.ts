@@ -1075,7 +1075,7 @@ describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', 
 
 	it.each(forms)('is refused as the qualifier of a type, stated as %s', async (_form, stated) => {
 		using engine = await strictEngine();
-		expect(await reservedAt(engine, 'A', stated)).toThrow("NestedTypeIdentifier.qualifier: 'default' is a reserved word");
+		expect(await reservedAt(engine, 'A', stated)).toThrow("QualifiedIdentifier.qualifier: 'default' is a reserved word");
 	});
 
 	it.each(forms)('builds as the name after the dot of a type, stated as %s', async (_form, stated) => {

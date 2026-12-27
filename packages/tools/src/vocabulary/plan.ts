@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { ANY_WITH, type DeclaredKind, type DerivedKind, type Feature, type DeclaredSlot, type PathFacts, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, HOST_NAMESPACES, isKind, lineageOf, namePaths, NEVER, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
+import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type PathFacts, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, HOST_NAMESPACES, isKind, lineageOf, namePaths, NEVER, pathChildren, SUB_GRAMMARS } from '@sittir/codegen/bindings';
 
 export interface Kind {
 	readonly qname: string;
@@ -53,25 +53,27 @@ export function closure(name: string, features: ReadonlyMap<string, Feature>): S
 	return out;
 }
 
-const narrowest = (all: readonly Feature[], features: ReadonlyMap<string, Feature>): Feature[] =>
-	all.filter((feature, i) => all.indexOf(feature) === i && !all.some((other) => other !== feature && closure(other.name, features).has(feature.name)));
-
 const extending = (descendant: Feature | undefined, ancestor: Feature | undefined, features: ReadonlyMap<string, Feature>): boolean =>
 	descendant !== undefined && ancestor !== undefined && closure(descendant.name, features).has(ancestor.name);
+
+function gatesOf(kind: Kind, line: readonly string[], addedAt: ReadonlyMap<string, readonly Feature[]>, features: ReadonlyMap<string, Feature>): readonly Feature[] {
+	const adding = new Set((kind.text ? [kind.path] : line).flatMap((at) => addedAt.get(at) ?? []));
+	return [...adding].filter((feature) => ![...adding].some((other) => other !== feature && extending(other, feature, features))).sort((a, b) => byCodepoint(a.name, b.name));
+}
+
+export const composes = (composed: ReadonlySet<string>, kind: Kind | undefined): boolean => kind === undefined || kind.gates.every(({ name }) => composed.has(name));
 
 export function plan(source: VocabularySource): Plan {
 	const issues: string[] = [];
 	const notes: string[] = [];
 	const features = checkedFeatures(source, issues);
 
-	const declaredKinds: { readonly d: DeclaredKind; readonly feature: Feature | undefined; readonly gates: readonly Feature[]; readonly value?: string }[] = [
-		...source.kinds.map((d) => ({ d, feature: undefined, gates: [] })),
-		...[...features.values()].flatMap((feature) => feature.stubs.filter(isKind).map((d) => ({ d, feature, gates: [feature] }))),
-		...source.facts.derived.map((d: DerivedKind) => {
-			const gates = narrowest(d.features.flatMap((name) => features.get(name) ?? []), features);
-			return { d, feature: features.get(d.features.at(-1) ?? ''), gates, value: d.value };
-		})
+	const declaredKinds: { readonly d: DeclaredKind; readonly feature: Feature | undefined; readonly line?: Feature; readonly value?: string }[] = [
+		...source.kinds.map((d) => ({ d, feature: undefined })),
+		...[...features.values()].flatMap((feature) => feature.stubs.filter(isKind).map((d) => ({ d, feature }))),
+		...source.facts.derived.map((d) => ({ d, feature: features.get(d.feature), line: features.get(d.line ?? ''), value: d.value }))
 	];
+	const addedAt = new Map(declaredKinds.map(({ d, feature, line }) => [d.path, [line, feature].filter((adding) => adding !== undefined)]));
 	const pathOf = new Map<string, { readonly path: string; readonly feature: Feature | undefined }>();
 	for (const { d, feature } of declaredKinds) {
 		const prior = pathOf.get(d.qname);
@@ -86,7 +88,7 @@ export function plan(source: VocabularySource): Plan {
 		byName.set(d.slot.name, [...(byName.get(d.slot.name) ?? []), d]);
 		declarations.set(path, byName);
 	};
-	for (const { d, feature, gates, value } of declaredKinds) {
+	for (const { d, feature, value } of declaredKinds) {
 		if (pathOf.get(d.qname)?.path !== d.path) continue;
 		const prior = kinds.get(d.path);
 		if (prior !== undefined) {
@@ -100,7 +102,7 @@ export function plan(source: VocabularySource): Plan {
 		const parent = d.parent === undefined ? undefined : pathOf.get(d.parent)?.path;
 		if (d.parent !== undefined && parent === undefined) issues.push(`${d.path} extends ${d.parent}, which is not a kind`);
 		if (parent !== undefined && (parent === d.path || !under(d.path, parent))) issues.push(`${d.path} extends ${parent}, which is not a level above it`);
-		const kind: Kind = { qname: d.qname, path: d.path, parent, feature, gates, ...(value === undefined ? {} : { value }), text: d.text === true, restated: [] };
+		const kind: Kind = { qname: d.qname, path: d.path, parent, feature, gates: [], ...(value === undefined ? {} : { value }), text: d.text === true, restated: [] };
 		kinds.set(d.path, kind);
 		byQname.set(d.qname, kind);
 		for (const slot of d.slots) declare(d.path, { gated: false, by: feature, slot });
@@ -131,6 +133,7 @@ export function plan(source: VocabularySource): Plan {
 	}
 
 	const lines = new Map([...kinds.keys()].map((path) => [path, lineageOf(path, (at) => kinds.get(at))]));
+	for (const kind of kinds.values()) kinds.set(kind.path, { ...kind, gates: gatesOf(kind, lines.get(kind.path) ?? [], addedAt, features) });
 	const owned = ownership(declarations, kinds, lines, features, issues);
 	const leavesOut = (path: string, list: readonly Declaration[]): boolean => kinds.get(path)?.value !== undefined && list.every(({ slot }) => slot.type === NEVER);
 	for (const kind of kinds.values()) kinds.set(kind.path, { ...kind, restated: restatedAt(kind.path, lines, declarations).filter((name) => !leavesOut(kind.path, declarations.get(kind.path)!.get(name)!)) });

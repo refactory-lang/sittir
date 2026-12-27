@@ -341,7 +341,7 @@ function _resolve_names(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place1(v);
-		return placed === v && v.$type !== TSKindId.Names && !(Symbol.iterator in v) ? coerceToNames(v as never) : placed;
+		return placed === v && v.$type !== TSKindId.Names ? coerceToNames(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -816,9 +816,7 @@ function _resolve_match_block(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place10(v);
-		return placed === v && v.$type !== TSKindId.MatchBlock && !(Symbol.iterator in v)
-			? coerceToMatchBlock(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.MatchBlock ? coerceToMatchBlock(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1192,9 +1190,7 @@ function _resolve_type_params(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place16(v);
-		return placed === v && v.$type !== TSKindId.TypeParams && !(Symbol.iterator in v)
-			? coerceToTypeParams(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.TypeParams ? coerceToTypeParams(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1219,9 +1215,7 @@ function _resolve_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place17(v);
-		return placed === v && v.$type !== TSKindId.Parameters && !(Symbol.iterator in v)
-			? coerceToParameters(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.Parameters ? coerceToParameters(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2243,9 +2237,7 @@ function _resolve_lambda_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place33(v);
-		return placed === v && v.$type !== TSKindId.LambdaParameters && !(Symbol.iterator in v)
-			? coerceToLambdaParameters(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.LambdaParameters ? coerceToLambdaParameters(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2425,9 +2417,7 @@ function _resolve_subscripts(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place35(v);
-		return placed === v && v.$type !== TSKindId.Subscripts && !(Symbol.iterator in v)
-			? coerceToSubscripts(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.Subscripts ? coerceToSubscripts(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2863,7 +2853,7 @@ function _resolve_comprehension_clauses(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place43(v);
-		return placed === v && v.$type !== TSKindId.ComprehensionClauses && !(Symbol.iterator in v)
+		return placed === v && v.$type !== TSKindId.ComprehensionClauses
 			? coerceToComprehensionClauses(v as never)
 			: placed;
 	}
@@ -3602,7 +3592,7 @@ function _resolve_print_chevron_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place51(v);
-		return placed === v && v.$type !== TSKindId.PrintChevronArguments && !(Symbol.iterator in v)
+		return placed === v && v.$type !== TSKindId.PrintChevronArguments
 			? coerceToPrintChevronArguments(v as never)
 			: placed;
 	}
@@ -4018,9 +4008,7 @@ function _resolve_argument_list1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place20(v);
-		return placed === v && v.$type !== TSKindId.ArgumentList && !(Symbol.iterator in v)
-			? coerceToArgumentList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ArgumentList ? coerceToArgumentList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -7144,17 +7132,19 @@ export function coerceToImportStatement<const I extends T.ImportStatement.Loose>
 ): ReturnType<typeof F.buildImportStatement>;
 
 export function coerceToImportStatement(input: T.ImportStatement.Loose): ReturnType<typeof F.buildImportStatement> {
-	if (!_isLooseConfig<T.ImportStatement.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ImportStatement, input);
-		return input as unknown as ReturnType<typeof F.buildImportStatement>;
+	let _cfg = input as T.ImportStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ImportStatement))
+			return input as unknown as ReturnType<typeof F.buildImportStatement>;
+		_cfg = { names: input } as T.ImportStatement.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.ImportStatement, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.ImportStatement, [_cfg], undefined, true);
 	return F.buildImportStatement({
-		lazy: typeof input.lazy === 'string' ? true : input.lazy,
+		lazy: typeof _cfg.lazy === 'string' ? true : _cfg.lazy,
 		names:
-			Array.isArray(input.names) && input.names.length > 0
-				? coerceToNames(...(input.names as unknown as Parameters<typeof coerceToNames>))
-				: _resolve_names(input.names, 'ImportStatement.names')
+			Array.isArray(_cfg.names) && _cfg.names.length > 0
+				? coerceToNames(...(_cfg.names as unknown as Parameters<typeof coerceToNames>))
+				: _resolve_names(_cfg.names, 'ImportStatement.names')
 	});
 }
 
@@ -7178,14 +7168,16 @@ export function coerceToRelativeImport<const I extends T.RelativeImport.Loose>(
 ): ReturnType<typeof F.buildRelativeImport>;
 
 export function coerceToRelativeImport(input: T.RelativeImport.Loose): ReturnType<typeof F.buildRelativeImport> {
-	if (!_isLooseConfig<T.RelativeImport.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.RelativeImport, input);
-		return input as unknown as ReturnType<typeof F.buildRelativeImport>;
+	let _cfg = input as T.RelativeImport.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.RelativeImport))
+			return input as unknown as ReturnType<typeof F.buildRelativeImport>;
+		_cfg = { level: input } as T.RelativeImport.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.RelativeImport, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.RelativeImport, [_cfg], undefined, true);
 	return F.buildRelativeImport({
-		level: _resolve_import_prefix(input.level, 'RelativeImport.level'),
-		module: _resolve_dotted_name(input.module, 'RelativeImport.module')
+		level: _resolve_import_prefix(_cfg.level, 'RelativeImport.level'),
+		module: _resolve_dotted_name(_cfg.module, 'RelativeImport.module')
 	});
 }
 
@@ -7319,14 +7311,16 @@ export function coerceToAssertStatement<const I extends T.AssertStatement.Loose>
 ): ReturnType<typeof F.buildAssertStatement>;
 
 export function coerceToAssertStatement(input: T.AssertStatement.Loose): ReturnType<typeof F.buildAssertStatement> {
-	if (!_isLooseConfig<T.AssertStatement.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.AssertStatement, input);
-		return input as unknown as ReturnType<typeof F.buildAssertStatement>;
+	let _cfg = input as T.AssertStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.AssertStatement))
+			return input as unknown as ReturnType<typeof F.buildAssertStatement>;
+		_cfg = { condition: input } as T.AssertStatement.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.AssertStatement, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.AssertStatement, [_cfg], undefined, true);
 	return F.buildAssertStatement({
-		condition: _resolve_expression(input.condition, 'AssertStatement.condition'),
-		message: _resolve_expression(input.message, 'AssertStatement.message')
+		condition: _resolve_expression(_cfg.condition, 'AssertStatement.condition'),
+		message: _resolve_expression(_cfg.message, 'AssertStatement.message')
 	});
 }
 
@@ -7576,16 +7570,17 @@ export function coerceToTryStatement<const I extends T.TryStatement.Loose>(
 ): ReturnType<typeof F.buildTryStatement>;
 
 export function coerceToTryStatement(input: T.TryStatement.Loose): ReturnType<typeof F.buildTryStatement> {
-	if (!_isLooseConfig<T.TryStatement.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.TryStatement, input);
-		return input as unknown as ReturnType<typeof F.buildTryStatement>;
+	let _cfg = input as T.TryStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TryStatement)) return input as unknown as ReturnType<typeof F.buildTryStatement>;
+		_cfg = { body: input } as T.TryStatement.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.TryStatement, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.TryStatement, [_cfg], undefined, true);
 	return F.buildTryStatement({
-		body: _resolve_suite(input.body, 'TryStatement.body'),
-		handlers: _each(input.handlers, _resolve_except_clause, 'TryStatement.handlers'),
-		elseClause: _resolve_else_clause(input.elseClause, 'TryStatement.elseClause'),
-		finallyClause: _resolve_finally_clause(input.finallyClause, 'TryStatement.finallyClause')
+		body: _resolve_suite(_cfg.body, 'TryStatement.body'),
+		handlers: _each(_cfg.handlers, _resolve_except_clause, 'TryStatement.handlers'),
+		elseClause: _resolve_else_clause(_cfg.elseClause, 'TryStatement.elseClause'),
+		finallyClause: _resolve_finally_clause(_cfg.finallyClause, 'TryStatement.finallyClause')
 	});
 }
 
@@ -7594,15 +7589,16 @@ export function coerceToExceptClause<const I extends T.ExceptClause.Loose>(
 ): ReturnType<typeof F.buildExceptClause>;
 
 export function coerceToExceptClause(input: T.ExceptClause.Loose): ReturnType<typeof F.buildExceptClause> {
-	if (!_isLooseConfig<T.ExceptClause.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ExceptClause, input);
-		return input as unknown as ReturnType<typeof F.buildExceptClause>;
+	let _cfg = input as T.ExceptClause.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ExceptClause)) return input as unknown as ReturnType<typeof F.buildExceptClause>;
+		_cfg = { body: input } as T.ExceptClause.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.ExceptClause, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.ExceptClause, [_cfg], undefined, true);
 	return F.buildExceptClause({
-		group: typeof input.group === 'string' ? true : input.group,
-		exception: _resolve_except_clause_exception(input.exception, 'ExceptClause.exception'),
-		body: _resolve_suite(input.body, 'ExceptClause.body')
+		group: typeof _cfg.group === 'string' ? true : _cfg.group,
+		exception: _resolve_except_clause_exception(_cfg.exception, 'ExceptClause.exception'),
+		body: _resolve_suite(_cfg.body, 'ExceptClause.body')
 	});
 }
 
@@ -7817,15 +7813,16 @@ export function coerceToExecStatement<const I extends T.ExecStatement.Loose>(
 ): ReturnType<typeof F.buildExecStatement>;
 
 export function coerceToExecStatement(input: T.ExecStatement.Loose): ReturnType<typeof F.buildExecStatement> {
-	if (!_isLooseConfig<T.ExecStatement.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ExecStatement, input);
-		return input as unknown as ReturnType<typeof F.buildExecStatement>;
+	let _cfg = input as T.ExecStatement.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ExecStatement)) return input as unknown as ReturnType<typeof F.buildExecStatement>;
+		_cfg = { code: input } as T.ExecStatement.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.ExecStatement, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.ExecStatement, [_cfg], undefined, true);
 	return F.buildExecStatement({
-		code: _resolve11(input.code, 'ExecStatement.code'),
-		globals: _resolve_expression(input.globals, 'ExecStatement.globals'),
-		locals: _resolve_expression(input.locals, 'ExecStatement.locals')
+		code: _resolve11(_cfg.code, 'ExecStatement.code'),
+		globals: _resolve_expression(_cfg.globals, 'ExecStatement.globals'),
+		locals: _resolve_expression(_cfg.locals, 'ExecStatement.locals')
 	});
 }
 
@@ -8016,17 +8013,18 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 
 export function coerceToDottedName<const I extends T.DottedName.Loose>(
 	input: I & RefuseUndeclared<I, T.DottedName.Loose>
-): FoldBuilt<I, TSKindId.DottedName, T.FoldFacts>;
+): FoldBuilt<FoldGiven<I, TSKindId.DottedName, 'name'>, TSKindId.DottedName, T.FoldFacts>;
 
 export function coerceToDottedName(input: T.DottedName.Loose): T.DottedName.Bound {
-	if (!_isLooseConfig<T.DottedName.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.DottedName, input);
-		return input as unknown as ReturnType<typeof F.buildDottedName>;
+	let _cfg = input as T.DottedName.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.DottedName)) return input as unknown as ReturnType<typeof F.buildDottedName>;
+		_cfg = { name: input } as T.DottedName.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.DottedName, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.DottedName, [_cfg], undefined, true);
 	return F.buildDottedName({
-		qualifier: _resolve_dotted_name(input.qualifier, 'DottedName.qualifier'),
-		name: _resolve_identifier(input.name, 'DottedName.name')
+		qualifier: _resolve_dotted_name(_cfg.qualifier, 'DottedName.qualifier'),
+		name: _resolve_identifier(_cfg.name, 'DottedName.name')
 	});
 }
 
@@ -8157,14 +8155,15 @@ export function coerceToClassPattern<const I extends T.ClassPattern.Loose>(
 ): ReturnType<typeof F.buildClassPattern>;
 
 export function coerceToClassPattern(input: T.ClassPattern.Loose): ReturnType<typeof F.buildClassPattern> {
-	if (!_isLooseConfig<T.ClassPattern.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ClassPattern, input);
-		return input as unknown as ReturnType<typeof F.buildClassPattern>;
+	let _cfg = input as T.ClassPattern.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ClassPattern)) return input as unknown as ReturnType<typeof F.buildClassPattern>;
+		_cfg = { type: input } as T.ClassPattern.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.ClassPattern, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.ClassPattern, [_cfg], undefined, true);
 	return F.buildClassPattern({
-		type: _resolve_dotted_name1(input.type, 'ClassPattern.type'),
-		arguments: _resolve_class_pattern_arguments(input.arguments, 'ClassPattern.arguments')
+		type: _resolve_dotted_name1(_cfg.type, 'ClassPattern.type'),
+		arguments: _resolve_class_pattern_arguments(_cfg.arguments, 'ClassPattern.arguments')
 	});
 }
 
@@ -8452,21 +8451,20 @@ export function coerceToLambda<const I extends T.Lambda.Loose>(
 ): ReturnType<typeof F.buildLambda>;
 
 export function coerceToLambda(input: T.Lambda.Loose): ReturnType<typeof F.buildLambda> {
-	if (!_isLooseConfig<T.Lambda.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.Lambda, input);
-		return input as unknown as ReturnType<typeof F.buildLambda>;
+	let _cfg = input as T.Lambda.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.Lambda)) return input as unknown as ReturnType<typeof F.buildLambda>;
+		_cfg = { body: input } as T.Lambda.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.Lambda, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.Lambda, [_cfg], undefined, true);
 	return F.buildLambda({
 		parameters:
-			Array.isArray(input.parameters) && input.parameters.length > 0
+			Array.isArray(_cfg.parameters) && _cfg.parameters.length > 0
 				? F.buildLambdaParameters(
-						coerceToParametersElements(
-							...(input.parameters as unknown as Parameters<typeof coerceToParametersElements>)
-						)
+						coerceToParametersElements(...(_cfg.parameters as unknown as Parameters<typeof coerceToParametersElements>))
 					)
-				: _resolve_lambda_parameters(input.parameters, 'Lambda.parameters'),
-		body: _resolve_expression(input.body, 'Lambda.body')
+				: _resolve_lambda_parameters(_cfg.parameters, 'Lambda.parameters'),
+		body: _resolve_expression(_cfg.body, 'Lambda.body')
 	});
 }
 
@@ -9084,16 +9082,17 @@ export function coerceToInterpolation<const I extends T.Interpolation.Loose>(
 ): ReturnType<typeof F.buildInterpolation>;
 
 export function coerceToInterpolation(input: T.Interpolation.Loose): ReturnType<typeof F.buildInterpolation> {
-	if (!_isLooseConfig<T.Interpolation.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.Interpolation, input);
-		return input as unknown as ReturnType<typeof F.buildInterpolation>;
+	let _cfg = input as T.Interpolation.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.Interpolation)) return input as unknown as ReturnType<typeof F.buildInterpolation>;
+		_cfg = { expression: input } as T.Interpolation.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.Interpolation, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.Interpolation, [_cfg], undefined, true);
 	return F.buildInterpolation({
-		expression: _resolve26(input.expression, 'Interpolation.expression'),
-		debug: typeof input.debug === 'string' ? true : input.debug,
-		conversion: _resolve_type_conversion(input.conversion, 'Interpolation.conversion'),
-		formatSpec: _resolve_format_specifier(input.formatSpec, 'Interpolation.formatSpec')
+		expression: _resolve26(_cfg.expression, 'Interpolation.expression'),
+		debug: typeof _cfg.debug === 'string' ? true : _cfg.debug,
+		conversion: _resolve_type_conversion(_cfg.conversion, 'Interpolation.conversion'),
+		formatSpec: _resolve_format_specifier(_cfg.formatSpec, 'Interpolation.formatSpec')
 	});
 }
 
@@ -9804,19 +9803,21 @@ export function coerceToPrintStatementChevron<const I extends T.PrintStatementCh
 export function coerceToPrintStatementChevron(
 	input: T.PrintStatementChevron.Loose
 ): ReturnType<typeof F.buildPrintStatementChevron> {
-	if (!_isLooseConfig<T.PrintStatementChevron.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.PrintStatementChevron, input);
-		return input as unknown as ReturnType<typeof F.buildPrintStatementChevron>;
+	let _cfg = input as T.PrintStatementChevron.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.PrintStatementChevron))
+			return input as unknown as ReturnType<typeof F.buildPrintStatementChevron>;
+		_cfg = { chevron: input } as T.PrintStatementChevron.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.PrintStatementChevron, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.PrintStatementChevron, [_cfg], undefined, true);
 	return F.buildPrintStatementChevron({
-		chevron: _resolve_chevron(input.chevron, 'PrintStatementChevron.chevron'),
+		chevron: _resolve_chevron(_cfg.chevron, 'PrintStatementChevron.chevron'),
 		arguments:
-			Array.isArray(input.arguments) && input.arguments.length > 0
+			Array.isArray(_cfg.arguments) && _cfg.arguments.length > 0
 				? coerceToPrintChevronArguments(
-						...(input.arguments as unknown as Parameters<typeof coerceToPrintChevronArguments>)
+						...(_cfg.arguments as unknown as Parameters<typeof coerceToPrintChevronArguments>)
 					)
-				: _resolve_print_chevron_arguments(input.arguments, 'PrintStatementChevron.arguments')
+				: _resolve_print_chevron_arguments(_cfg.arguments, 'PrintStatementChevron.arguments')
 	});
 }
 
@@ -11546,14 +11547,16 @@ export function coerceToExceptClauseExceptionNamed<const I extends T.ExceptClaus
 export function coerceToExceptClauseExceptionNamed(
 	input: T.ExceptClauseExceptionNamed.Loose
 ): ReturnType<typeof F.buildExceptClauseExceptionNamed> {
-	if (!_isLooseConfig<T.ExceptClauseExceptionNamed.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ExceptClauseExceptionNamed, input);
-		return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionNamed>;
+	let _cfg = input as T.ExceptClauseExceptionNamed.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.ExceptClauseExceptionNamed))
+			return input as unknown as ReturnType<typeof F.buildExceptClauseExceptionNamed>;
+		_cfg = { value: input } as T.ExceptClauseExceptionNamed.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.ExceptClauseExceptionNamed, [_cfg], undefined, true);
 	return F.buildExceptClauseExceptionNamed({
-		value: _resolve_expression(input.value, 'ExceptClauseExceptionNamed.value'),
-		alias: _resolve_expression(input.alias, 'ExceptClauseExceptionNamed.alias')
+		value: _resolve_expression(_cfg.value, 'ExceptClauseExceptionNamed.value'),
+		alias: _resolve_expression(_cfg.alias, 'ExceptClauseExceptionNamed.alias')
 	});
 }
 
@@ -12087,15 +12090,17 @@ export function coerceToTypeParamTypeVar<const I extends T.TypeParamTypeVar.Loos
 ): ReturnType<typeof F.buildTypeParamTypeVar>;
 
 export function coerceToTypeParamTypeVar(input: T.TypeParamTypeVar.Loose): ReturnType<typeof F.buildTypeParamTypeVar> {
-	if (!_isLooseConfig<T.TypeParamTypeVar.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.TypeParamTypeVar, input);
-		return input as unknown as ReturnType<typeof F.buildTypeParamTypeVar>;
+	let _cfg = input as T.TypeParamTypeVar.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TypeParamTypeVar))
+			return input as unknown as ReturnType<typeof F.buildTypeParamTypeVar>;
+		_cfg = { name: input } as T.TypeParamTypeVar.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.TypeParamTypeVar, [_cfg], undefined, true);
 	return F.buildTypeParamTypeVar({
-		name: _resolve_identifier(input.name, 'TypeParamTypeVar.name'),
-		bounds: _resolve_type(input.bounds, 'TypeParamTypeVar.bounds'),
-		default: _resolve_type(input.default, 'TypeParamTypeVar.default')
+		name: _resolve_identifier(_cfg.name, 'TypeParamTypeVar.name'),
+		bounds: _resolve_type(_cfg.bounds, 'TypeParamTypeVar.bounds'),
+		default: _resolve_type(_cfg.default, 'TypeParamTypeVar.default')
 	});
 }
 
@@ -12106,14 +12111,16 @@ export function coerceToTypeParamTypeVarTuple<const I extends T.TypeParamTypeVar
 export function coerceToTypeParamTypeVarTuple(
 	input: T.TypeParamTypeVarTuple.Loose
 ): ReturnType<typeof F.buildTypeParamTypeVarTuple> {
-	if (!_isLooseConfig<T.TypeParamTypeVarTuple.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.TypeParamTypeVarTuple, input);
-		return input as unknown as ReturnType<typeof F.buildTypeParamTypeVarTuple>;
+	let _cfg = input as T.TypeParamTypeVarTuple.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TypeParamTypeVarTuple))
+			return input as unknown as ReturnType<typeof F.buildTypeParamTypeVarTuple>;
+		_cfg = { name: input } as T.TypeParamTypeVarTuple.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.TypeParamTypeVarTuple, [_cfg], undefined, true);
 	return F.buildTypeParamTypeVarTuple({
-		name: _resolve_identifier(input.name, 'TypeParamTypeVarTuple.name'),
-		default: _resolve_type(input.default, 'TypeParamTypeVarTuple.default')
+		name: _resolve_identifier(_cfg.name, 'TypeParamTypeVarTuple.name'),
+		default: _resolve_type(_cfg.default, 'TypeParamTypeVarTuple.default')
 	});
 }
 
@@ -12124,14 +12131,16 @@ export function coerceToTypeParamParamSpec<const I extends T.TypeParamParamSpec.
 export function coerceToTypeParamParamSpec(
 	input: T.TypeParamParamSpec.Loose
 ): ReturnType<typeof F.buildTypeParamParamSpec> {
-	if (!_isLooseConfig<T.TypeParamParamSpec.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.TypeParamParamSpec, input);
-		return input as unknown as ReturnType<typeof F.buildTypeParamParamSpec>;
+	let _cfg = input as T.TypeParamParamSpec.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.TypeParamParamSpec))
+			return input as unknown as ReturnType<typeof F.buildTypeParamParamSpec>;
+		_cfg = { name: input } as T.TypeParamParamSpec.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.TypeParamParamSpec, [_cfg], undefined, true);
 	return F.buildTypeParamParamSpec({
-		name: _resolve_identifier(input.name, 'TypeParamParamSpec.name'),
-		default: _resolve_type(input.default, 'TypeParamParamSpec.default')
+		name: _resolve_identifier(_cfg.name, 'TypeParamParamSpec.name'),
+		default: _resolve_type(_cfg.default, 'TypeParamParamSpec.default')
 	});
 }
 
@@ -12409,16 +12418,18 @@ export function coerceToFormatExpression<const I extends T.FormatExpression.Loos
 ): ReturnType<typeof F.buildFormatExpression>;
 
 export function coerceToFormatExpression(input: T.FormatExpression.Loose): ReturnType<typeof F.buildFormatExpression> {
-	if (!_isLooseConfig<T.FormatExpression.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.FormatExpression, input);
-		return input as unknown as ReturnType<typeof F.buildFormatExpression>;
+	let _cfg = input as T.FormatExpression.LooseConfig;
+	if (!_isConfig(input)) {
+		if (isNodeOfKind(input, TSKindId.FormatExpression))
+			return input as unknown as ReturnType<typeof F.buildFormatExpression>;
+		_cfg = { expression: input } as T.FormatExpression.LooseConfig;
 	}
-	currentHandle()?.admit?.(TSKindId.FormatExpression, [input], undefined, true);
+	currentHandle()?.admit?.(TSKindId.FormatExpression, [_cfg], undefined, true);
 	return F.buildFormatExpression({
-		expression: _resolve26(input.expression, 'FormatExpression.expression'),
-		debug: typeof input.debug === 'string' ? true : input.debug,
-		conversion: _resolve_type_conversion(input.conversion, 'FormatExpression.conversion'),
-		formatSpec: _resolve_format_specifier(input.formatSpec, 'FormatExpression.formatSpec')
+		expression: _resolve26(_cfg.expression, 'FormatExpression.expression'),
+		debug: typeof _cfg.debug === 'string' ? true : _cfg.debug,
+		conversion: _resolve_type_conversion(_cfg.conversion, 'FormatExpression.conversion'),
+		formatSpec: _resolve_format_specifier(_cfg.formatSpec, 'FormatExpression.formatSpec')
 	});
 }
 

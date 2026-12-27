@@ -58,7 +58,7 @@ At each kind, collects each member's declarations: the kind's own (from the base
 These are issues:
 - two optional gated declarations, meaning two features own the member;
 - several required declarations and no optional one;
-- a required owner on a kind another feature adds, or on a kind above one, unless the feature that adds the kind extends the owner's. A language may compose the kind's feature alone, and the member would then be required with a type no value has (`Missing`), which leaves the kind impossible to write.
+- a required owner on a kind another feature adds, or on a kind above one, unless one of the kind's `gates` extends the owner's feature. A language with the kind composes all of its gates. Where none brings the owner's feature, the member would be required with a type no value has (`Missing`), which leaves the kind impossible to write.
 
 Every other declaration must restate the owner: required, gated, with the same printed type as the owner's optional declaration, and from a feature that extends the owner's feature. This is how a feature that needs a member requires it. Each restating feature is recorded against the kind in `restated`.
 
@@ -121,7 +121,8 @@ The augmentation.
 - **Feature kinds:** each kind a feature adds is declared again in its namespace's module, extending the feature's stub (`interface X<G> extends alias.Q<G> {}`), so the base namespace exports it.
 - **Owned members:** each member a feature owns at a kind is merged into that kind as `readonly m?: gate.In<G, features.F, alias.Q<G>['m']>`. Its type is the stub's, and it is present only in a context that composes the feature.
 - **Levels:** every level gets `type Any<G>`, the union of its arms.
-- **Facts a path keeps:** each value is declared in its namespace (`AccessLevel.Public<G, K>`), and each path a fact gives as an interface that extends `gate.RefinedBy` with the kind that takes the value and the value. A path needs every feature of its `Kind::gates`.
+- **Facts a path keeps:** each value is declared in its namespace (`AccessLevel.Public<G, K>`), and each path a fact gives as an interface that extends `gate.RefinedBy` with the kind that takes the value and the value.
+- **Paths:** `Paths<G>` holds each kind at its path, gated on all of its `gates` (`gate.In<G, features.A & features.B, V.Q<G>>`).
 
 Entries are grouped by the module of their top-level namespace and nested into namespace blocks by `nest`. The imports name only what the file uses.
 
@@ -194,13 +195,17 @@ Every vocabulary file that holds a `SubKindOf` heritage, with the restated keys 
 
 The restated-member test (`restatedTest`) of each binding grammar whose composition the vocabulary declares, written to `tests/vocabulary-restated.test-d.ts` in the grammar's package, which the package's own type-check covers. Its key is relative to the vocabulary folder, like every other file the tool writes. It reads the expected failures (`UnfitRestated`) and refuses an entry that names no restated member, or that no grammar's test checks.
 
+### `packages/tools/src/vocabulary/plan.ts::Kind::gates`
+
+The features a language must compose to have the kind: its own, those of the kinds on its inheritance line, and for a path a fact gives the one that adds the line taking the value, without a feature another of them extends. `declaration.member.property.private` needs `ClassVisibility` and `AutoAccessors`, since a language without auto-accessors has none that is private. A text kind inherits nothing, so its own feature is its only gate: python has `type.primitive.string` and no bare `type.primitive`. The generated `Paths` and the feature guard both read it.
+
+### `packages/tools/src/vocabulary/plan.ts::composes`
+
+Whether a composition has a kind: it holds every one of the kind's `gates`. A path that is no kind has none to hold.
+
 ### `packages/tools/src/vocabulary/plan.ts::Owned`
 
 A vocabulary entry owned by a kind.
-
-### `packages/tools/src/vocabulary/plan.ts::Kind::gates`
-
-The features a grammar needs for the kind's path to exist: the one that adds the kind, or for a derived path the narrowest of those of its kind, of the line that takes the value and of the value.
 
 ### `packages/tools/src/vocabulary/plan.ts::Kind::value`
 

@@ -421,7 +421,7 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const declared = [...source.kinds, ...stubs.filter(isKind), ...source.facts.derived];
 	const featureOf = new Map([
 		...source.features.flatMap((feature) => feature.stubs.filter(isKind).map((stub) => [stub.qname, feature.name] as const)),
-		...source.facts.derived.flatMap((kind) => kind.features.slice(-1).map((feature) => [kind.qname, feature] as const))
+		...source.facts.derived.map((kind) => [kind.qname, kind.feature] as const)
 	]);
 	const pathByName = new Map(declared.map((d) => [d.qname, d.path]));
 	const slotOf = (m: DeclaredSlot, held?: VocabularySlot): VocabularySlot => {

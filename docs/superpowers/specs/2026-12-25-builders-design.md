@@ -65,6 +65,18 @@ Comments and tests cite these rules by number, so the numbers stay.
 
 Rule 2 chose a keyword or an enum member from a text or a number. It is gone.
 
+### A direct value
+
+A builder that needs one slot takes that slot's value itself, beside its config. So does a kind or a form with one slot (the user, 2026-12-22), and one with optional slots beside the needed one (the user, 2026-12-26: "Single slot + optionals should permit a direct parameter"). `importStatement('json')` is `importStatement({ names: 'json' })`, and typescript's `newExpression('Foo')` is `new Foo`.
+
+- **It is one value,** and it becomes what the config's slot makes of it: a text, a number, a node, a kind id or an array.
+- **A plain object is always the builder's own config.** A config for what the slot holds stands under the slot's name, so nothing is guessed from an object's keys.
+- **The needed slot is the one the grammar requires,** also where a default fills it: rust's `loopExpression(body)`. A slot of fixed text doesn't count, and neither does one the default form fixes. Where the grammar requires more, the builder takes its config, also where defaults would fill the others, since the config's type asks for them.
+- **A slot that only opens or closes is never given directly,** as the quote that opens rust's `stringLiteral`. Such a builder takes its config.
+- **A literal that reads its own text goes on doing so:** rust's `floatLiteral('1.5f32')` is the whole literal, suffix included.
+- **A node of the builder's own kind comes back as it is,** also where the needed slot could hold it. So `newExpression(aNewExpression)` is that node, and `new (new Foo)` needs `{ callee }`.
+- **Beside optional slots, only the default builders take it** (the user, 2026-12-26). The strict and the portable ones take their config.
+
 ### Enum members, words and numbers
 
 - **An enum member is given by its kind id,** never by its text (the user, 2026-12-15: "take the enum values (kindIds) only - no runtime lookup"), also in a slot that holds nothing else. `typeAnnotation(TSKindId.StringKeyword)` builds the keyword type and `typeAnnotation('string')` doesn't compile. The check in the types is generated from the enum's members and costs nothing at run time (the user, 2026-12-15: "Add the type guard").
@@ -244,7 +256,7 @@ edits: {
 - **What a form fixes has no setter:** "the form 'defines'" (the user, 2026-11-15). Its builder returns the kind's node with each fixed slot narrowed to what the form sets (the user, 2026-12-23: "Yes, per form"). A read gives the kind.
 - **The default form.** `{ default: 'dot' }` names it. The bare builder then takes the config with the fixed slots or without them, all together; a loose call that gives only some of them is refused. A kind without a declared default needs them all. `T.X.Config` is the bare builder's config.
 - **A form is added beside the kind's other routes,** never instead of them. A form with the name of a route or of a place on the kind fails generation.
-- **A form that leaves one slot takes that slot's value,** as a kind with one slot does (the user, 2026-12-22): csharp's `prefixUnaryExpression.bang(x)`, typescript's `objectType.curly(a, b)`. The loose surface takes the config too, and a bare builder whose default leaves one slot takes the value, or the config with the fixed slot. This also holds for the forms named after a token.
+- **A form that leaves one slot takes that slot's value,** as a kind with one slot does ([a direct value](#a-direct-value)): csharp's `prefixUnaryExpression.bang(x)`, typescript's `objectType.curly(a, b)`. The loose surface takes the config too, and a bare builder whose default leaves one slot takes the value, or the config with the fixed slot. This also holds for the forms named after a token.
 - **One name per form.** A token that a declared form fixes gets no second form named after the token (the user, 2026-12-22).
 - **An edited kind keeps its place in the rule order.** Naming a kind that a step made in `edits` moves no kind id.
 
@@ -285,7 +297,7 @@ It holds wherever its three conditions do (the user, 2026-11-15: "The rule where
 
 The model decides the rule once per holder slot and stamps the slot with its chain, the wrapper kinds from the outside in. Getters, setters, builders, guards and the portable reader read the stamp. It is a view of the JavaScript side only (the user, 2026-11-15: "Here this has to be client side only"): the grammar, the tree, the kind ids and the crates don't change, and cursors and queries still meet the wrapper as a node.
 
-- **Get.** The slot's name stays. The read goes through each wrapper and returns the last one's content: a list when any step holds a list. A list whose wrapper is there with no items reads as `[]`; `undefined` means that the wrapper is absent (the user, 2026-11-18). A list that is never empty reads as a non-empty array.
+- **Get.** The slot's name stays. The read goes through each wrapper and returns the last one's content: a list when any step holds a list. A list without items reads as `[]`. An optional wrapper around a list that is never empty means zero or more items, as `OPTIONAL(REPEAT1(…))` does within one rule, so the slot reads `[]` without the wrapper too: python's `[]` has `elements()` = `[]`, and java's `class A {}` has `implements()` = `[]` (the user, 2026-12-26: "optional over repeat is flattened to repeat", "Multiplicity = zero or more"). Where the wrapper may itself be empty its presence says something, as in `new Foo` and `new Foo()`, and the slot is `undefined` without it. *Not built: these slots read `undefined` today ([issue 1770](https://github.com/refactory-lang/sittir/issues/1770)).* A list that always has an item reads as a non-empty array.
 - **Set.** The setter takes what is inside, `$with.parameters(a, b)` or `$with.parameters([a, b])` (the user, 2026-12-17: "Both: items or one array"). One array is the list of items, never one item. When the wrapper is there, the setter replaces what it holds and leaves the wrapper with its own facts: `$with.parameters(a, b, c)` on `def f(a, b,):` gives `def f(a, b, c,):` (the user, 2026-11-15: "Set through the existing wrapper"). When it isn't, the setter builds it with its own builder.
 - **The wrapper itself is input too** (the user, 2026-11-18: "Input also admits the wrapper"). A builder and a setter take a wrapper of the chain whole, with what it holds.
 - **Build.** A builder takes what is inside, on both surfaces.

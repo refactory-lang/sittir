@@ -53497,7 +53497,7 @@
 			"words": 0
 		},
 		{
-			"site": "BareTuplePatternInTarget.elements",
+			"site": "BareTuplePattern.elements",
 			"words": 0
 		},
 		{
@@ -53505,19 +53505,19 @@
 			"words": 0
 		},
 		{
-			"site": "SpreadPatternInTarget.pattern",
+			"site": "SpreadPattern.pattern",
 			"words": 0
 		},
 		{
-			"site": "DictionarySplatPattern.pattern",
+			"site": "MapSpreadPattern.pattern",
 			"words": 0
 		},
 		{
-			"site": "SpreadPatternInCase.pattern",
+			"site": "SpreadPattern.pattern",
 			"words": 1
 		},
 		{
-			"site": "MapSpreadPatternInCase.pattern",
+			"site": "MapSpreadPattern.pattern",
 			"words": 2
 		},
 		{

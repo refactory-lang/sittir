@@ -22,7 +22,8 @@ export interface FactLine {
 export interface DerivedKind extends DeclaredKind {
 	readonly owner: string;
 	readonly value: string;
-	readonly features: readonly string[];
+	readonly line: string | undefined;
+	readonly feature: string;
 }
 
 export interface PathFacts {
@@ -49,7 +50,7 @@ export const withoutFacts = <D extends Declared>(declared: readonly D[], order: 
 
 export function pathFacts(order: readonly string[], base: readonly Declared[], features: readonly Feature[]): PathFacts {
 	const all: readonly Declarations[] = [{ feature: undefined, declared: base }, ...features.map((feature) => ({ feature: feature.name, declared: feature.stubs }))];
-	const kinds = new Map(all.flatMap(({ feature, declared }) => declared.filter(isKind).map((kind) => [kind.qname, { kind, feature }] as const)));
+	const kinds = new Map(all.flatMap(({ declared }) => declared.filter(isKind).map((kind) => [kind.qname, kind] as const)));
 	const values = all.flatMap(({ feature, declared }) =>
 		declared.flatMap((d): FactValue[] => {
 			const fact = factOf(d, order);
@@ -64,7 +65,7 @@ export function pathFacts(order: readonly string[], base: readonly Declared[], f
 			d.slots
 				.filter((slot) => isLine(slot, order))
 				.map((slot): FactLine => {
-					const owner = kinds.get(d.qname)?.kind.path;
+					const owner = kinds.get(d.qname)?.path;
 					if (owner === undefined) throw new Error(`vocabulary: ${d.qname} takes ${slot.name} and is no kind`);
 					return { path: owner, fact: slot.name, takes: slot.fact === true, values: slot.references.filter((name) => !name.endsWith(`.${ANY}`)), feature };
 				})
@@ -73,12 +74,7 @@ export function pathFacts(order: readonly string[], base: readonly Declared[], f
 	return { order, values, lines, derived: derivedKinds(order, values, lines, [...kinds.values()]) };
 }
 
-function derivedKinds(
-	order: readonly string[],
-	values: readonly FactValue[],
-	lines: readonly FactLine[],
-	kinds: readonly { readonly kind: DeclaredKind; readonly feature: string | undefined }[]
-): DerivedKind[] {
+function derivedKinds(order: readonly string[], values: readonly FactValue[], lines: readonly FactLine[], kinds: readonly DeclaredKind[]): DerivedKind[] {
 	const linesAt = Map.groupBy(lines, ({ path, fact }) => `${path} ${fact}`);
 	for (const said of linesAt.values()) {
 		const named = said.flatMap(({ values: names }) => names);
@@ -100,12 +96,12 @@ function derivedKinds(
 		const beneath = (at: string): boolean => path === at || path.startsWith(`${at}.`);
 		return (within.length === 0 || within.some(beneath)) && !without.some(beneath);
 	};
-	const parentPath = new Map(kinds.map(({ kind }) => [kind.qname, kind.path]));
-	const lineage = new Map(kinds.map(({ kind }) => [kind.path, { parent: kind.parent === undefined ? undefined : parentPath.get(kind.parent) }]));
+	const parentPath = new Map(kinds.map((kind) => [kind.qname, kind.path]));
+	const lineage = new Map(kinds.map((kind) => [kind.path, { parent: kind.parent === undefined ? undefined : parentPath.get(kind.parent) }]));
 	const beneath = (fact: string): readonly FactValue[] => values.filter((value) => value.fact === fact).sort((a, b) => a.segments.length - b.segments.length);
-	return kinds.flatMap(({ kind, feature }) => {
+	return kinds.flatMap((kind) => {
 		const line = lineageOf(kind.path, (at) => lineage.get(at));
-		let bases: readonly { readonly qname: string; readonly path: string; readonly features: readonly string[] }[] = [{ qname: kind.qname, path: kind.path, features: feature === undefined ? [] : [feature] }];
+		let bases: readonly { readonly qname: string; readonly path: string }[] = [kind];
 		const derived: DerivedKind[] = [];
 		for (const fact of order) {
 			const added = bases.flatMap((base) =>
@@ -123,7 +119,8 @@ function derivedKinds(
 							slots: value.slots,
 							owner: kind.path,
 							value: value.qname,
-							features: [...new Set([...base.features, ...(taken.feature === undefined ? [] : [taken.feature]), value.feature])]
+							line: taken.feature,
+							feature: value.feature
 						}
 					];
 				})

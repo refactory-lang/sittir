@@ -440,14 +440,14 @@
 (type_binding) @element.type_binding
 (type_binding name: (_) @associatedType)
 (token_tree) @macro.token_tree
-((token_tree_paren) @macro.token_tree.paren (#set! place transcriber))
-((token_tree_bracket) @macro.token_tree.bracket (#set! place transcriber))
-((token_tree_brace) @macro.token_tree.brace (#set! place transcriber))
+(token_tree_paren) @macro.token_tree.paren.Transcriber
+(token_tree_bracket) @macro.token_tree.bracket.Transcriber
+(token_tree_brace) @macro.token_tree.brace.Transcriber
 (token_tree_pattern) @macro.token_tree
 (token_tree_pattern token_patterns: (_) @tokens)
-((token_tree_pattern_paren) @macro.token_tree.paren (#set! place matcher))
-((token_tree_pattern_bracket) @macro.token_tree.bracket (#set! place matcher))
-((token_tree_pattern_brace) @macro.token_tree.brace (#set! place matcher))
+(token_tree_pattern_paren) @macro.token_tree.paren.Matcher
+(token_tree_pattern_bracket) @macro.token_tree.bracket.Matcher
+(token_tree_pattern_brace) @macro.token_tree.brace.Matcher
 (delim_token_tree) @macro.group
 (delim_token_tree delim_tokens: (_) @tokens)
 (delim_token_tree_paren) @macro.group.paren
@@ -574,7 +574,7 @@
 (gen_block body: (block statements: (_) @statements))
 (gen_block body: (block trailing_expression: (_) @trailingExpression))
 (generic_function) @expression.instantiation
-((scoped_identifier) @identifier.scoped (#set! place expression))
+(scoped_identifier) @identifier.scoped.Path
 (scoped_identifier path: (_) @qualifier)
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
@@ -664,9 +664,9 @@
 (bounded_type (bounded_type_elements item: (_) @bounds))
 (macro_type) @type.expression.call.macro
 (bracketed_type) @type.expression.member
-((scoped_type_identifier) @identifier.scoped (#set! place type))
+(scoped_type_identifier) @identifier.scoped.TypePath
 (scoped_type_identifier path: (_) @qualifier)
-((scoped_type_identifier_in_expression_position) @identifier.scoped (#set! place struct))
+(scoped_type_identifier_in_expression_position) @identifier.scoped.StructPath
 (scoped_type_identifier_in_expression_position path: (_) @qualifier)
 
 ; ── literal ────────────────────────────────────────────────────────────────────

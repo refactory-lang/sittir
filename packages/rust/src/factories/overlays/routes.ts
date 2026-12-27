@@ -10,7 +10,7 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { formConfig, isFormConfig, isGroupConfig, isNodeValue } from '@sittir/common/utils';
+import { formConfig, isFormConfig, isGroupConfig, isNodeOfKind, isNodeValue } from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -1278,7 +1278,8 @@ export const arguments_$items = <PF extends (...args: never[]) => unknown, CF ex
 export const lastMatchArm$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;
@@ -1396,7 +1397,9 @@ export const rangeExpressionUpperBounded$$default =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'end', kind, pins, (key) => key === 'operator') ? value : { end: value },
+			isFormConfig(value, 'end', kind, pins, (key) => key === 'operator') || isNodeOfKind(value, kind)
+				? value
+				: { end: value },
 			options
 		);
 
@@ -1433,7 +1436,8 @@ export const rangeExpressionUpperBounded$inclusive =
 export const matchArmExpression$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;
@@ -1449,7 +1453,8 @@ export const matchArmExpression$flatten$match =
 export const matchArmBlock$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;
@@ -1511,7 +1516,9 @@ export const rangePatternUpperBounded$$default =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(
-			isFormConfig(value, 'end', kind, pins, (key) => key === 'operator') ? value : { end: value },
+			isFormConfig(value, 'end', kind, pins, (key) => key === 'operator') || isNodeOfKind(value, kind)
+				? value
+				: { end: value },
 			options
 		);
 
@@ -1587,7 +1594,8 @@ export const parametersElementsReceiverGroup$items = <
 export const parametersElementsReceiver$flatten$receiver =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined || isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		let seated = false;

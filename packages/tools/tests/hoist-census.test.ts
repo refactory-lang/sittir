@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hoistCensus } from '../src/census/hoist.ts';
 
-const PINNED = { python: 69, rust: 109, typescript: 119, regex: 8, scm: 3 } as const;
+const PINNED = { python: 69, rust: 109, typescript: 121, regex: 8, scm: 3 } as const;
 
 describe('the hoist census', () => {
 	it.each(Object.entries(PINNED))('stamps %s at its pinned holder slot count', async (grammar, slots) => {
