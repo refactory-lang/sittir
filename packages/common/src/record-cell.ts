@@ -54,6 +54,7 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_TRAILING_CHOICE_VALUE: number;
 	readonly SIDE_FIELD_OPAQUE_TOKEN: number;
 	readonly SIDE_FIELD_KEEPS_TEXT: number;
+	readonly SIDE_FIELD_HOLDS_MISSING: number;
 	readonly SIDE_FIELD_TABLE: number;
 	readonly TABLE_WORDS: number;
 	readonly TABLE_ROW_WORDS: number;
@@ -158,6 +159,7 @@ export interface CellFormat {
 	readonly sideAt: number;
 	readonly sideOpaqueToken: number;
 	readonly sideKeepsText: number;
+	readonly sideHoldsMissing: number;
 	readonly sideTable: number;
 	/** A replacement table: the words of its entry, of one of its rows, and the bits a row's key gives its part (`tableRowWords`). */
 	readonly table: { readonly words: number; readonly rowWords: number; readonly partBits: number };
@@ -222,7 +224,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 15;
+const RECORD_CODEC_VERSION = 16;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',
@@ -270,6 +272,7 @@ const CODEC_KEYS = [
 	'SIDE_FIELD_TRAILING_CHOICE_VALUE',
 	'SIDE_FIELD_OPAQUE_TOKEN',
 	'SIDE_FIELD_KEEPS_TEXT',
+	'SIDE_FIELD_HOLDS_MISSING',
 	'SIDE_FIELD_TABLE',
 	'TABLE_WORDS',
 	'TABLE_ROW_WORDS',
@@ -345,6 +348,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sideAt: codec.SIDE_FIELD_AT,
 		sideOpaqueToken: codec.SIDE_FIELD_OPAQUE_TOKEN,
 		sideKeepsText: codec.SIDE_FIELD_KEEPS_TEXT,
+		sideHoldsMissing: codec.SIDE_FIELD_HOLDS_MISSING,
 		sideTable: codec.SIDE_FIELD_TABLE,
 		table: { words: codec.TABLE_WORDS, rowWords: codec.TABLE_ROW_WORDS, partBits: codec.TABLE_ROW_PART_BITS },
 		sideBeforeDelimiter,

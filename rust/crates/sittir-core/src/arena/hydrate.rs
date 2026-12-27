@@ -175,6 +175,8 @@ pub struct Hydration<'a> {
     /// The source's tokens as the walk meets them, which its end reads the
     /// facts of the source's bytes from.
     tokens: Option<crate::byte_facts::Tokens<'a>>,
+    /// The nodes the parser added a word to (`ReadCtx::with_missing`).
+    missing: &'a [crate::read::MissingIn],
 }
 
 /// An extra or an `ERROR` placed on a side of a node: where the node is
@@ -722,7 +724,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, walks: Vec::new(), open: 0, opened: 0, met: None, entering: None, kinds: None, stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, positions: Vec::new(), options: None, tokens: None }
+        Self { tree, extras: None, walks: Vec::new(), open: 0, opened: 0, met: None, entering: None, kinds: None, stamp: None, placed: Vec::new(), text: b"", apart: Vec::new(), places: false, positions: Vec::new(), options: None, tokens: None, missing: &[] }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -1131,7 +1133,8 @@ impl<'a> Hydration<'a> {
             Some(own) => self.tree.span(Some(own.text.entry()), own.within(span)?)?,
             None => self.tree.span(None, span)?,
         });
-        let side = SideRecord { keeps_text, ..side };
+        let holds_missing = !self.missing.is_empty() && self.missing.binary_search(&(span.start, span.end, kind)).is_ok();
+        let side = SideRecord { keeps_text, holds_missing, ..side };
         let found = opened(&self.walks[..self.open], draft.at);
         let side = match found {
             Some(found) => {
@@ -1392,7 +1395,7 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, kinds: crate::trivia_table::SurfaceKinds, whitespace: &'static crate::render::WhitespaceTable, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(NodeSite, crate::layout_kinds::LayoutKinds)>, room: &mut HydrationRoom) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, options: ctx.read_options, tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), walks: std::mem::take(&mut room.walks), ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source.as_bytes(), places, options: ctx.read_options, missing: ctx.missing, tokens: Some(crate::byte_facts::Tokens::new(ctx.source.as_bytes(), whitespace, ctx.read_options)), walks: std::mem::take(&mut room.walks), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;

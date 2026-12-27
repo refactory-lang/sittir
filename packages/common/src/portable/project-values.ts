@@ -1,6 +1,7 @@
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
-import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-data.ts';
+import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
+import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
@@ -112,9 +113,11 @@ const holdersOf = (errors: readonly ErrorRegion[]): ReadonlySet<string> => {
 	return found;
 };
 
-const holdsMissing = (node: { readonly $type: number }, errors: readonly ErrorRegion[]): boolean => {
-	const span = spanOf(node);
-	return span !== undefined && holdersOf(errors).has(holderKey(node.$type, span));
+const holdsMissing = (node: { readonly $type: number }, errors: readonly ErrorRegion[] | undefined): boolean => {
+	const ref = arenaRefOf(node);
+	if (ref?.at !== undefined) return ref.arena.holdsMissing(ref.at);
+	const span = coordinateOf(node)?.$span;
+	return errors !== undefined && span !== undefined && holdersOf(errors).has(holderKey(node.$type, span));
 };
 
 export const erred = (node: { readonly $type: number }): boolean => {
@@ -122,7 +125,7 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	const errors = parseErrorsOf(node);
 	if (errors?.length === 0) return false;
 	const holdsError = (sides: NodeTrivia | UnitSidesWire): boolean => TRIVIA_SIDES.some((side) => sides[side]?.some(isErrorNode) === true);
-	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
+	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || holdsMissing(node, errors);
 };
 
 let handedOn = new Set<object>();

@@ -676,6 +676,12 @@ export declare const SIDE_FIELD_EDGES: number
  */
 export declare const SIDE_FIELD_FLANKS: number
 
+/**
+ * r" Whether the parser added a word to a record, a bit of the
+ * r" mask that takes no words (`arena::side::field::HOLDS_MISSING`).
+ */
+export declare const SIDE_FIELD_HOLDS_MISSING: number
+
 export declare const SIDE_FIELD_INNER: number
 
 /**

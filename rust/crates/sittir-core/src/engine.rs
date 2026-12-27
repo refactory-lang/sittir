@@ -208,6 +208,21 @@ pub fn error_regions(nodes: &mut TreeNodes<'_>) -> Vec<ErrorRegion> {
     regions
 }
 
+/// The nodes `errors` says the parser added a word to, in order
+/// (`ReadCtx::with_missing`).
+#[cfg(feature = "arena")]
+fn missing_in(errors: &[ErrorRegion]) -> Vec<crate::read::MissingIn> {
+    let mut holders: Vec<_> = errors
+        .iter()
+        .filter_map(|region| match region.kind {
+            ErrorRegionKind::Missing { holder } => Some((holder.span.start, holder.span.end, holder.kind)),
+            ErrorRegionKind::Error => None,
+        })
+        .collect();
+    holders.sort_unstable();
+    holders
+}
+
 // ─── ParsedTree ────────────────────────────────────────────────────────────────────────────
 
 /// The own text of `kind`: a unit of it rendered on its own
@@ -2713,6 +2728,7 @@ impl<G: EngineGrammar> Engine<G> {
         let root = tree.root_node();
         let work = crate::layout::LayoutWorkCounter::default();
         let errors = error_regions(&mut TreeNodes::new(&tree, source.as_bytes(), &work));
+        let missing = missing_in(&errors);
         let grammar = self.grammar;
         let mut built = self.written.built_mut();
         let entry = built.intern(source).map_err(|refusal| refusal.to_string())?;
@@ -2725,7 +2741,7 @@ impl<G: EngineGrammar> Engine<G> {
             return Err(Self::given_back("the read's own side record lies in no live chunk".to_owned(), writer.abandon(entry)));
         };
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
-        let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
+        let mut ctx = crate::read::ReadCtx::new(source.as_bytes(), crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options).with_missing(&missing);
         let root = if root.is_error() {
             let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, grammar.surface_kinds(), G::WHITESPACE, &mut writer) {
                 Ok(root) => Some(root),

@@ -883,6 +883,10 @@ macro_rules! napi_engine {
             /// (`arena::side::field::KEEPS_TEXT`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_KEEPS_TEXT: u32 = $crate::arena::side::field::KEEPS_TEXT;
+            /// Whether the parser added a word to a record, a bit of the
+            /// mask that takes no words (`arena::side::field::HOLDS_MISSING`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_HOLDS_MISSING: u32 = $crate::arena::side::field::HOLDS_MISSING;
             /// The replacement table a changed record's side record names
             /// (`arena::side::field::TABLE`), in one word.
             #[::napi_derive::napi]

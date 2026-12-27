@@ -1835,6 +1835,10 @@ Whether a place row (`BuiltPlaceRow`) is a flag's: its word, its bit and its slo
 
 The text of the `ERROR` that `error` is the view of: its record's span of the source it was read in, or the slice of that source it keeps once an edit carried it on. A view that is no longer live is refused first.
 
+### `packages/common/src/built-arena.ts::Arena::holdsMissing`
+
+Whether the parser added a word to a record to repair broken code. The record's side record says so by a bit its parse set (`SideRecord::holds_missing`), so it is known without the tree's errors, in a changed tree and in a copy too. A record an edit wrote has none.
+
 ### `packages/common/src/built-arena.ts::Arena::opaqueText`
 
 The spelling of an opaque token, a token its kind's slots don't make up, by its record's address; `undefined` for any other record. It reads the record's side record: the mark in its mask and the text it keeps (`HeldSpan`).

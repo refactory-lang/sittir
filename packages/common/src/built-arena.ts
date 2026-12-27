@@ -3542,6 +3542,12 @@ export class Arena {
 		return held?.opaqueToken === true ? this.#heldText(held, at) : undefined;
 	}
 
+	/** Whether the parser added a word to the record at `at` to repair broken code. */
+	holdsMissing(at: number): boolean {
+		const side = this.#sideUnder(at);
+		return side !== 0 && (this.words(side, 1)[wordOf(side, this.format)]! & this.format.sideHoldsMissing) !== 0;
+	}
+
 	#heldText({ entry, span }: SideSpan, at: number): string {
 		return this.spanText(this.sourceText(entry, at), at, span);
 	}

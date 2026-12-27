@@ -351,7 +351,6 @@ Run these in both storages. Cover builders, direct setters, both editors and typ
 - [x] Compose in the coordinates of the base slice. An edit stages its rows over those the last one left and folds them in at its commit. A second edit of one place keeps its range, and an edit inside a value that was put in adds none. Test `[x,y]` → `[f(a),y]` → `[f(b),z]` before any render. **Recorded:** `base-slice.ts` and `replacement-table.ts` in common, `replacement.rs` in the arena, the same rows in both storages (`replacement-table.test.ts`, `edit-keeps-source.test.ts`).
 - [x] One row for one edit, whatever its depth. A changed record that stands where it stood has a base slice of its own, and the writer goes on in it. A row may be empty, since it names the place that fills it. What no range can say lays that one node out anew, and the nodes around it still copy their bytes. **Recorded:** 6,400 `$update`s of one tree write 6,400 rows, 102,400 bytes. One at depth 20 writes one.
 - [x] The table carries a count of the side records that name it, in place of a register of side addresses. A copy of a changed record gets rows of its own under the address of the copy, in both storages. Retire a table with its last record. Initial reads build no table, and a render of a parsed node writes none.
-- [ ] Refuse an exact portable transformation if its promise cannot be met.
 
 ## 10. Stage and publish rendered output
 

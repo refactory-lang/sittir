@@ -176,7 +176,14 @@ pub struct ReadCtx<'s> {
     /// The options the tree is read with, which a list's separator is
     /// resolved against (`ReadCtx::with_read_options`): set on a hydration.
     pub read_options: Option<&'s crate::options::ResolvedOptions>,
+    /// The nodes the parser added a word to, each by its bytes and its kind,
+    /// in order (`ReadCtx::with_missing`): set on a hydration.
+    pub missing: &'s [MissingIn],
 }
+
+/// A node the parser added a word to (`engine::ErrorHolder`): where its bytes
+/// start and end, and its kind.
+pub type MissingIn = (u32, u32, KindId);
 
 /// The names the nodes of a read keep past a call, where its records
 /// outlive its tree.
@@ -326,13 +333,21 @@ pub enum Origin {
 
 impl<'s> ReadCtx<'s> {
     pub fn new(source: impl Into<crate::utf8::Text<'s>>, tree_id: impl Into<Option<crate::types::TreeId>>, decided_kind: fn(KindId, KindId) -> KindId) -> Self {
-        Self { source: source.into(), tree_id: tree_id.into(), decided_kind, snapshot: None, sides: None, changed: None, inline_units: false, inline_items: false, units_only: false, start: true, at: None, names: None, root_is_source: true, read_options: None }
+        Self { source: source.into(), tree_id: tree_id.into(), decided_kind, snapshot: None, sides: None, changed: None, inline_units: false, inline_items: false, units_only: false, start: true, at: None, names: None, root_is_source: true, read_options: None, missing: &[] }
     }
 
     /// This read's context, reading with `options`.
     #[must_use]
     pub fn with_read_options(mut self, options: &'s crate::options::ResolvedOptions) -> Self {
         self.read_options = Some(options);
+        self
+    }
+
+    /// This read's context, whose hydration marks the records of `missing`,
+    /// which are in order, as those the parser added a word to.
+    #[must_use]
+    pub fn with_missing(mut self, missing: &'s [MissingIn]) -> Self {
+        self.missing = missing;
         self
     }
 

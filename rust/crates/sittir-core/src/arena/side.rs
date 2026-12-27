@@ -46,6 +46,9 @@ pub mod field {
     /// Whether `AT` is the text the record keeps (`SideRecord::keeps_text`),
     /// a bit that takes no words.
     pub const KEEPS_TEXT: u32 = super::mask::KEEPS_TEXT;
+    /// Whether the parser added a word to the record (`SideRecord::holds_missing`),
+    /// a bit that takes no words.
+    pub const HOLDS_MISSING: u32 = super::mask::HOLDS_MISSING;
     pub const TRAILING_CHOICE_VALUE: u32 = super::mask::TRAILING_CHOICE_VALUE;
     pub const LEADING: u32 = super::mask::LEADING;
     pub const TRAILING: u32 = super::mask::TRAILING;
@@ -97,6 +100,8 @@ pub(crate) mod mask {
     pub const DELIMITER: u32 = 1 << 7;
     pub const SEPARATOR_KIND: u32 = 1 << 8;
     pub const FLANKS: u32 = 1 << 9;
+    /// Set only beside `AT`, and never beside `TABLE` (`super::read_mask`).
+    pub const HOLDS_MISSING: u32 = 1 << 10;
     pub const SOURCE: u32 = 1 << 12;
     pub const DEPTH: u32 = 1 << 13;
     pub const SPANS: u32 = 1 << 15;
@@ -119,9 +124,9 @@ pub(crate) mod mask {
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    /// Every field a side record holds: bits 10, 11, 14, 17, 18, 24 and 31
-    /// name none.
-    pub const ALL: u32 = (1 << 31) - 1 - (1 << 10 | 1 << 11 | 1 << 14 | 1 << 17 | 1 << 18 | 1 << 24);
+    /// Every field a side record holds: bits 11, 14, 17, 18, 24 and 31 name
+    /// none.
+    pub const ALL: u32 = (1 << 31) - 1 - (1 << 11 | 1 << 14 | 1 << 17 | 1 << 18 | 1 << 24);
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -585,6 +590,10 @@ pub struct SideRecord {
     /// does not read, whose text `at` keeps and whose model words are all 0
     /// (`admit::admit_opaque`), so that none of its slots is available.
     pub opaque_token: bool,
+    /// Whether the parser added a word to the record to repair broken code
+    /// (`MISSING`), which its print leaves out as its source did. A copy of the
+    /// record has it too, and a record an edit changed doesn't.
+    pub holds_missing: bool,
     /// For a changed record, `at` is its base slice, the bytes the record it
     /// was changed from had, and this the table that holds the ranges of them
     /// its edits replaced (`replacement`). None for a record no edit made, and
@@ -819,6 +828,9 @@ impl SideRecord {
         if self.keeps_text {
             flags |= mask::KEEPS_TEXT;
         }
+        if self.holds_missing {
+            flags |= mask::HOLDS_MISSING;
+        }
         if let Some(delimiter) = self.delimiter {
             flags |= mask::DELIMITER;
             words(&[u32::from(delimiter.0)]);
@@ -1002,6 +1014,7 @@ impl SideRecord {
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
         record.opaque_token = has(mask::OPAQUE_TOKEN);
         record.keeps_text = has(mask::KEEPS_TEXT);
+        record.holds_missing = has(mask::HOLDS_MISSING);
         record.trailing_choice = has(mask::TRAILING_CHOICE).then_some(has(mask::TRAILING_CHOICE_VALUE));
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
             match field {
@@ -1227,8 +1240,9 @@ fn checked_mask(flags: u32) -> Result<u32, ArenaError> {
     let value_alone = flags & mask::TRAILING_CHOICE_VALUE != 0 && flags & mask::TRAILING_CHOICE == 0;
     let kept_alone = flags & mask::KEEPS_TEXT != 0 && flags & mask::AT == 0;
     let table_alone = flags & mask::TABLE != 0 && flags & (mask::AT | mask::KEEPS_TEXT) != mask::AT;
+    let missing_alone = flags & mask::HOLDS_MISSING != 0 && flags & (mask::AT | mask::TABLE) != mask::AT;
     let opaque_alone = flags & mask::OPAQUE_TOKEN != 0 && flags & (mask::KEEPS_TEXT | mask::AT_SITE) != mask::KEEPS_TEXT;
-    if flags & !mask::ALL != 0 || flags == 0 || value_alone || kept_alone || opaque_alone || table_alone {
+    if flags & !mask::ALL != 0 || flags == 0 || value_alone || kept_alone || opaque_alone || missing_alone || table_alone {
         return Err(malformed("side record mask", flags));
     }
     Ok(flags)
@@ -1681,6 +1695,7 @@ mod tests {
             ],
             keeps_text: true,
             opaque_token: false,
+            holds_missing: true,
             table: None,
             source: Some(3),
             depth: -2,
@@ -1838,7 +1853,7 @@ mod tests {
     #[test]
     fn each_field_before_the_slots_lies_where_a_whole_read_finds_it() {
         let mut arena = Arena::new();
-        let record = SideRecord { keeps_text: false, table: Some(Address(501)), ..full() };
+        let record = SideRecord { keeps_text: false, holds_missing: false, table: Some(Address(501)), ..full() };
         let at = record.write(&mut |words| arena.push(words)).expect("room");
         let edges = record.edges.expect("edges");
         let firsts = [
@@ -2097,6 +2112,9 @@ mod tests {
             vec![mask::KEEPS_TEXT],
             vec![mask::KEEPS_TEXT | mask::DELIMITER, 1],
             vec![mask::OPAQUE_TOKEN | mask::AT, 9, 12],
+            vec![mask::HOLDS_MISSING],
+            vec![mask::HOLDS_MISSING | mask::DELIMITER, 1],
+            vec![mask::HOLDS_MISSING | mask::AT | mask::TABLE, 9, 12, 501],
             vec![mask::TABLE, 501],
             vec![mask::TABLE | mask::AT | mask::KEEPS_TEXT, 9, 12, 501],
             vec![mask::TABLE | mask::AT, 9, 12, 0],
