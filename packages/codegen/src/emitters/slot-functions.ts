@@ -95,9 +95,9 @@ export class SlotFunctions {
 	}
 
 	get functions(): readonly CoerceItem[] {
-		const literals = this.#numberFunction();
 		const slots = [...this.#slots.values()];
-		const numbers = literals !== undefined && slots.some(({ number, bigint }) => number === 'literal' || bigint === 'literal') ? [literals] : [];
+		const literals = slots.some(({ number, bigint }) => number === 'literal' || bigint === 'literal') ? this.#numberFunction() : undefined;
+		const numbers = literals === undefined ? [] : [literals];
 		return [...numbers, ...this.#lexed.values(), ...this.#spellings, ...this.#leads, ...slots, ...this.#taggedFunctions(), ...this.#items.values()];
 	}
 
@@ -144,6 +144,7 @@ export class SlotFunctions {
 		return this.#shared(slot, {
 			absent: enumerated === undefined || (isMultiple(slot) && hasOptionalElements(slot)) ? 'given' : 'undefined',
 			emptyIsAbsent: emptyArrayIsAbsent(slot, this.#ctx, this.#kindEntries),
+			nodes: !enumOnly,
 			...(place === undefined ? {} : { place }),
 			...(wrapsLone && branch !== undefined && this.#hasCoercer(branch) ? { lone: { member: kindRefOf(findKindEntry(this.#kindEntries, branch)!), coercer: this.#coercerOf(branch)! } } : {}),
 			ids: enumOnly ? [] : ids.map((id) => this.#ref(id)),
@@ -158,7 +159,7 @@ export class SlotFunctions {
 			...this.#taggedOf(taken, words),
 			...(onlyBranch === undefined || this.#coercerOf(onlyBranch) === undefined ? {} : { config: this.#taggedResult(onlyBranch, undefined) }),
 			...this.#listOf(target),
-			takes: kinds.length > 0 && !enumOnly ? [...new Set(slotKindNames(slot).map((kind) => this.#sourceOf(kind)))].join(', ') : members.length > 0 ? `one of ${members.map((member) => (spelled.length > 0 ? asciiJson(member.text) : member.discriminant.replace(/^TSKindId\b/, 'kinds'))).join(', ')}` : 'text'
+			takes: kinds.length > 0 && !enumOnly ? [...new Set(slotKindNames(slot).map((kind) => this.#sourceOf(kind)))].join(', ') : members.length > 0 ? `one of ${[...new Set(members.map((member) => (spelled.length > 0 ? asciiJson(member.text) : member.discriminant.replace(/^TSKindId\b/, 'kinds'))))].join(', ')}` : 'text'
 		});
 	}
 

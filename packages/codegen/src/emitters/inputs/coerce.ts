@@ -42,8 +42,10 @@ export type TaggedResult =
 export interface SlotFunctionInput {
 	readonly kind: 'slotFunction';
 	readonly name: string;
+	readonly exported?: true;
 	readonly absent: 'given' | 'undefined';
 	readonly emptyIsAbsent: boolean;
+	readonly nodes: boolean;
 	readonly place?: string;
 	readonly lone?: { readonly member: KindRefInput; readonly coercer: string };
 	readonly ids: readonly KindRefInput[];

@@ -157,7 +157,6 @@ function _resolve1(v: unknown, where: string): any {
 
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -269,7 +268,6 @@ function _resolve4(v: unknown, where: string): any {
 
 function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;

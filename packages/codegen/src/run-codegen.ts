@@ -24,6 +24,7 @@ import { assertGrammarRuntime } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
 import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
+import { OPTION_SLOTS_FILE } from './emitters/option-slots.ts';
 import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_IS_FILE, PORTABLE_MAP_FILE, PORTABLE_PATHS_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
@@ -389,6 +390,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	else await writeFile(join(outDir, PORTABLE_BUILD_FILE), result.portableBuild);
 	if (result.refusedWords === undefined) rmSync(join(outDir, REFUSED_WORDS_FILE), { force: true });
 	else await writeFile(join(outDir, REFUSED_WORDS_FILE), result.refusedWords);
+	if (result.optionSlots === undefined) rmSync(join(outDir, OPTION_SLOTS_FILE), { force: true });
+	else await writeFile(join(outDir, OPTION_SLOTS_FILE), result.optionSlots);
 	if (result.portableTables !== undefined) {
 		const inputs = await portableModuleInputsOf(grammar, outDir, sittirDir, result.portableTables, {
 			natives: moduleSpecifier(PORTABLE_PROJECT_FILE, 'wrap.ts'),

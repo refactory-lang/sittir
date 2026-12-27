@@ -22152,6 +22152,98 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly wrappers: {
+		readonly 'clause.case.match': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'clause.catch': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.getter': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.setter': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.constructor': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.class': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.special': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.class': V.NodesOf<
+			{ readonly members: TSKindId.DecoratedDefinitionClassDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly file: V.NodesOf<{ readonly statements: TSKindId.DecoratedDefinition }, T.BoundByKindId, T.ParsedByKindId>;
+		readonly 'statement.block': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition | TSKindId.DecoratedDefinitionClassDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.if': V.NodesOf<
+			{ readonly alternative: TSKindId.DecoratedDefinition; readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.for_each': V.NodesOf<
+			{ readonly alternative: TSKindId.DecoratedDefinition; readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.while': V.NodesOf<
+			{ readonly alternative: TSKindId.DecoratedDefinition; readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.resource': V.NodesOf<
+			{ readonly statements: TSKindId.DecoratedDefinition },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.try': V.NodesOf<
+			{
+				readonly alternative: TSKindId.DecoratedDefinition;
+				readonly finalizer: TSKindId.DecoratedDefinition;
+				readonly statements: TSKindId.DecoratedDefinition;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+	};
 	readonly tails: {
 		readonly 'argument.named': {
 			readonly value: {

@@ -209,7 +209,7 @@ function wrapTerm$with(node: Held, setter: string, args: readonly unknown[]): un
 					elementsWith(
 						node,
 						args,
-						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: RAW.buildTermGroup },
+						{ slot: 'termGroups', keys: (key) => key === 'content' || key === 'quantifier', make: RAW.buildTermGroup },
 						(...v: NonEmptyArray<NonNullable<T.Term['_term_group']>[number]>) =>
 							wrapTerm(
 								{
@@ -339,8 +339,7 @@ function wrapLookaheadAssertion$with(node: Held, setter: string, args: readonly 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`lookahead_assertion has no $with.${setter}`);
@@ -420,8 +419,7 @@ function wrapLookbehindAssertion$with(node: Held, setter: string, args: readonly
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`lookbehind_assertion has no $with.${setter}`);
@@ -679,8 +677,7 @@ function wrapAnonymousCapturingGroup$with(node: Held, setter: string, args: read
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`anonymous_capturing_group has no $with.${setter}`);
@@ -771,8 +768,7 @@ function wrapNamedCapturingGroup$with(node: Held, setter: string, args: readonly
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`named_capturing_group has no $with.${setter}`);
@@ -838,8 +834,7 @@ function wrapNonCapturingGroup$with(node: Held, setter: string, args: readonly u
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`non_capturing_group has no $with.${setter}`);
@@ -1679,8 +1674,7 @@ function wrapInlineFlagsGroupEnable$with(node: Held, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_enable has no $with.${setter}`);
@@ -1774,8 +1768,7 @@ function wrapInlineFlagsGroupToggle$with(node: Held, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_toggle has no $with.${setter}`);
@@ -1858,8 +1851,7 @@ function wrapInlineFlagsGroupDisable$with(node: Held, setter: string, args: read
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_disable has no $with.${setter}`);
@@ -1990,11 +1982,9 @@ function viewLookaheadAssertion$operator(this: RecordHandle) {
 function viewLookaheadAssertion$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -2033,11 +2023,9 @@ function viewLookbehindAssertion$operator(this: RecordHandle) {
 function viewLookbehindAssertion$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -2187,11 +2175,9 @@ function viewClassRange(data: RecordPosition, tree: TreeHandle): T.ClassRange.Pa
 function viewAnonymousCapturingGroup$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -2232,11 +2218,9 @@ function viewNamedCapturingGroup$groupName(this: RecordHandle) {
 function viewNamedCapturingGroup$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -2273,11 +2257,9 @@ function viewNamedCapturingGroup(data: RecordPosition, tree: TreeHandle): T.Name
 function viewNonCapturingGroup$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -2768,11 +2750,9 @@ function viewInlineFlagsGroupEnable$enabled(this: RecordHandle) {
 function viewInlineFlagsGroupEnable$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -2814,11 +2794,9 @@ function viewInlineFlagsGroupToggle$disabled(this: RecordHandle) {
 function viewInlineFlagsGroupToggle$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern | undefined>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -2858,11 +2836,9 @@ function viewInlineFlagsGroupDisable$disabled(this: RecordHandle) {
 function viewInlineFlagsGroupDisable$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }

@@ -458,9 +458,9 @@ The whole-text guard of every text-leaf factory. For each pattern-model kind tha
 
 The guards themselves are `buildLeafGuards`'s, and they always run: the guard is the factory's contract, never conditional on a debug flag. Whether a leaf gets the non-empty guard is its pattern's call alone (an empty doc comment is valid text for a `.*` leaf).
 
-The grammar's word kind also gets the `reserved.global` words (`reservedWordset`), when the grammar declares any, as one `as const` list `_reservedWordList_<factory>`. Both its readers derive from that list: the runtime set `_reservedWords_<factory>` (map key `reservedGuardKey(kind)`) and the type `_ReservedWord_<factory>`, the list's element union (map key `reservedTypeKey(kind)`). Neither key can equal a slot guard key, because a slot name never contains `\0`.
+The grammar's word kind also gets the `reserved.global` words (`reservedWordset`), when the grammar declares any, written out twice from the one list: the test `_isReserved_<factory>`, a `switch` over the words (map key `reservedGuardKey(kind)`), and the type `_ReservedWord_<factory>`, their union (map key `reservedTypeKey(kind)`). Neither key can equal a slot guard key, because a slot name never contains `\0`.
 
-With the type present, the word builder is generic, `<const W extends string>(text: W extends _ReservedWord_<factory> ? never : W)`, so a reserved literal fails to compile where it is written and a wide `string` reaches the runtime set. Only python declares a wordset today. `W` rather than `T`, because `T` names the types namespace in the factories module.
+With the type present, the word builder is generic, `<const W extends string>(text: W extends _ReservedWord_<factory> ? never : W)`, so a reserved literal fails to compile where it is written and a wide `string` reaches the test at run time. Only python declares a wordset today. `W` rather than `T`, because `T` names the types namespace in the factories module.
 
 #### token interior
 
@@ -789,7 +789,7 @@ The runtime guard statements of a text-leaf factory, each a complete `if (…) t
 1. **Type**, on every leaf: `typeof text !== 'string'` throws `textTypeMismatchThrow`'s message before any other guard reads the argument. A leaf builder takes a string only, and a node writes its text, so a later `length` read or `test` call would otherwise act on a node or on `undefined`; a missing argument gets the builder's own message, not a property-read `TypeError`.
 2. **Non-empty**, on every leaf whose pattern does not accept the empty string.
 3. **Pattern**, where `buildLeafReConsts` hoisted a `_leafRe_<factory>` constant: a string the constant does not match throws `patternMismatchThrow`'s message.
-4. **Reserved word**, on the grammar's word kind only, where `buildLeafReConsts` hoisted a `_reservedWords_<factory>` set: text in the grammar's declared `reserved.global` wordset throws `<kind>: '<text>' is a reserved word`. The set is the grammar's own declaration read through `reservedWordset`, never a collected keyword list: a contextual keyword the grammar admits as an identifier (python `print`, `match`, `exec`) is not in it, and a grammar that declares no wordset (typescript and rust today) gets no guard. The builder has no slot context, so its message cannot name a keyword arm; a slot's own words are checked where the loose resolver makes the word (`wordSiteOf`).
+4. **Reserved word**, on the grammar's word kind only, where `buildLeafReConsts` wrote a `_isReserved_<factory>` test: text in the grammar's declared `reserved.global` wordset throws `<kind>: '<text>' is a reserved word`. The words are the grammar's own declaration read through `reservedWordset`, never a collected keyword list: a contextual keyword the grammar admits as an identifier (python `print`, `match`, `exec`) is not in it, and a grammar that declares no wordset (typescript and rust today) gets no guard. The builder has no slot context, so its message cannot name a keyword arm; a slot's own words are checked where the loose resolver makes the word (`wordSiteOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::childElementType`
 
@@ -1951,7 +1951,7 @@ as variants.
  * kind NAMES re-resolved through `buildKindIdByKind`. That map is last-wins
  * across catalog entries whose `kind` text collides (anon-token text ==
  * named-rule name), while the TS side emits the stamped
- * anon ids on the wire (`kindEnumTextMapExpr`) — dispatch arms must accept
+ * anon ids on the wire (`kindEnumTextEntries`) — dispatch arms must accept
  * the same ids the sender bakes.
  */
 ```
@@ -3949,7 +3949,7 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
  * ({@link resolveFieldStorageInfo}) before falling back to node-ref
  * resolution:
  *  - `boolean` / `bitflag` / `kindEnum` fields are terminal *text* fields at
- *    the factory Config surface (coerced via `coerceKindEnumStorage` et al.)
+ *    the factory Config surface (coerced by the slot's function et al.)
  *    — the dummy is the bare literal text, never a `{ $type, $text }` stub.
  *  - Node-ref fields resolve to a concrete kind within the field's own
  *    candidate set ({@link resolveConcreteKind}) and, when that kind is
@@ -3964,7 +3964,7 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
 // `boolean` / `bitflag` / `kindEnum` bare-literal shortcuts are only valid
 // at depth 0 (the top-level Config object passed to `ir.<kind>(...)`) —
 // the FACTORY's `coerceBooleanKeywordStorage` / `coerceBitflagStorage` /
-// `coerceKindEnumStorage` calls are what turn those literals into the
+// slot-function calls are what turn those literals into the
 // numeric/node shape the native wire expects. At depth > 0 we are
 // splicing a RAW object literal directly (see {@link buildDummyStub}) —
 // there is no factory call to do that coercion, so a bare string/`0`
@@ -7720,57 +7720,21 @@ package itself. Consumes the NodeMap directly.
  */
 ```
 
-### `packages/codegen/src/emitters/factories.ts::kindEnumTextMapExpr`
+### `packages/codegen/src/emitters/shared.ts::isOneOf`
 
-```text
-// Exported: from.ts's resolver emission shares this map builder. Runtime
-// `kindIdFromName(text)` lookups would resolve literal texts through the
-// name-polymorphic runtime switch, where an anonymous token is shadowed by
-// a same-spelled named rule.
-```
+The source of a comparison of `name` with each of the given expressions, `false` for none. Generated code states such a test in place of a list it would search.
 
-#### body
+### `packages/codegen/src/emitters/shared.ts::keyTest`
 
-```text
-// Every text below is a LITERAL TOKEN TEXT (enum member values and
-// terminal STRING values), so resolution goes through the literal-aware
-// lookup — the anonymous token must win over a same-spelled named rule
-// (python's `'type'` keyword would stamp the `type` RULE's id, which the
-// node dispatches to TypeNode → "Missing field `_content`").
-```
+The source of a function that tells whether a property name is one of a config's keys (`oneOfTest`), as the shared helpers take it in `keys`.
 
-#### body
+### `packages/codegen/src/emitters/shared.ts::oneOfTest`
 
-```text
-// Same wire-identity derivation as kindEnumTextIdPairs/
-// classifyFieldStorageInfo — see keywordRefWireIdentity
-// (shared.ts) for the alias vs hidden-inlined split.
-```
-
-#### body
-
-```text
-// the enum node's construction-time literal-chain record is
-// authoritative and already carries the stamped id (`rec.id`)
-// — resolve straight from it via kindDiscriminantExprForId
-// rather than re-deriving one from `rec.kind` through a fresh
-// name-keyed catalog scan. The old chain remains only for
-// catalog-less construction (fixtures).
-```
-
-#### body
-
-```text
-// the mint ID stamp (resolvedKindId, minted through the literal
-// chain) is authoritative when present — the resolvedKind NAME is
-// not a resolution key (a link-minted name can collide with a rule
-// name; the id cannot). Chain fallback for stamp-less values
-// (fixtures); genuinely kindless literals skip.
-```
+An arrow function that says whether its argument is one of `texts`, as comparisons. It stands wherever a generated call used to pass a list to search.
 
 ### `packages/codegen/src/emitters/shared.ts::kindEnumTextEntries`
 
-The text → discriminant rows behind `kindEnumTextMapExpr`, each flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default. A row whose kind is a layout kind (`layoutTokenKindsOf`) is flagged `layout`: the member list keeps it, because the slot still stores that kind's id.
+The text → discriminant rows of a slot that stores kind ids. A row's id is the one stamped on the enum's own record, or the anonymous token's, never the one a rule of the same name has: python's keyword `type` is not the rule `type`. Each row is flagged `keyword` when its text is a keyword: a fixed-text leaf whose model type is `keyword`, an enum member whose kind (or literal's catalog kind) is a keyword kind, or a terminal whose literal's catalog kind is one. Fixed-text values resolve through `fixedTextEntryOf`, the same derivation `emptyDefaultOf` uses for a default. A row whose kind is a layout kind (`layoutTokenKindsOf`) is flagged `layout`: the member list keeps it, because the slot still stores that kind's id.
 
 ### `packages/codegen/src/emitters/shared.ts::storedLeafTextEntries`
 
@@ -8484,7 +8448,7 @@ True when a kind's render writes non-whitespace text for the arguments the dummy
 // UntypedNode passthrough and return the child unchanged.
 //
 // Excludes a sole field backed by a KindEnum (e.g. debugger_statement's
-// `semicolon`, coerced via coerceKindEnumStorage in the emitted
+// `semicolon`, coerced by its function in the emitted
 // coerceToXxx — kindEnumTextIdPairs is non-empty for it): `ir.<key>`
 // resolves to that coerce function, whose declared parameter type is
 // `Xxx | {config}` (no bare-value variant), even though `Xxx`'s own
@@ -8841,6 +8805,26 @@ The code for a slot's value where the slot holds the wrapper in a copy that take
 
 The code that turns an input expression into what one config slot stores: the slot's function, the hoisted list an array stands for, the text of a number, and the slot's empty form where nothing is given. A builder calls it with a config's property. Any other code in the module that takes a slot's value gets the builder's meaning by calling it with an expression of its own. The expression is written more than once, so it has to be a name or a plain property access.
 
+### `packages/codegen/src/emitters/from.ts::importsOf`
+
+The import item of a module that names what it takes from `source`; the loose builders and the option functions both write their imports with it.
+
+### `packages/codegen/src/emitters/option-slots.ts::OPTION_SLOTS_FILE`
+
+Where a language's option functions stand. A module of its own, because the object and the arena builders both call them.
+
+### `packages/codegen/src/emitters/option-slots.ts::optionSlotFunction`
+
+The function an option's value goes through: a kind id stays itself, a text becomes its kind id, and anything else is refused by name. `SlotFunctions` works it out, as for a loose slot, and options that take the same share one. They are all worked out on the first call, in the order of the kinds, so a name doesn't depend on which builder is written first. An option that stores no kind id by text has none, and asking for it is an error.
+
+### `packages/codegen/src/emitters/option-slots.ts::optionSlotsImport`
+
+The import of the option functions a builder module calls, or `undefined` where the language has none.
+
+### `packages/codegen/src/emitters/option-slots.ts::optionSlotsEmitInput`
+
+The emit input of the module, or `undefined` where the language has no such option. The module builds nothing, so a function that would call a builder is an error here.
+
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions`
 
 The functions a loose-builder module puts each slot's value through. One call of `slot` decides everything about a slot once, from the model: which kinds it holds, which ids it stores, what a text, a number, a boolean or a tagged config becomes. The answer is a `SlotFunctionInput`, which the pinned emitter writes as code. Nothing is looked up at run time, so a module holds no table of kinds.
@@ -8916,6 +8900,7 @@ One declaration the pinned emitter writes for the slots: a function, a pattern, 
 What one slot does with each type of value.
 
 - `absent`: what a missing value gives. `emptyIsAbsent`: an empty array counts as missing.
+- `nodes`: it takes nodes. A slot that stores only kind ids takes none, so it has no test for one and refuses it last.
 - `place`: the placement function a node goes through.
 - `lone`: where the slot holds a wrapper around a list, the wrapper's kind and its loose builder. A node that `place` leaves as it was, and that is neither the wrapper nor a list, goes to that builder as one item. A node that is no item either then stands inside the wrapper, and the render names its kind.
 - `ids`: the kind ids it takes. `idsPlaced`: some of them go inside a kind the slot holds, so ids go through `place` too.
@@ -11039,11 +11024,11 @@ The storage of one slot value, before the keyword-text rejection. A list slot (`
 
 ### `packages/codegen/src/emitters/factories.ts::slotStorageCoercion`
 
-The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `countStorage` with the slot's minimum and name, `coerceBitflagStorage` with the slot's texts, `kindIdStorage` for a strict kind-enum or mixed slot and `coerceKindEnumStorage` / `coerceMixedEnumStorage` with the slot's text table for text input; `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` emits it and `collectStorageCoercionImports` imports it, so they cannot disagree.
+The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `countStorage` with the slot's minimum and name, `coerceBitflagStorage` with the slot's texts, `kindIdStorage` for a strict kind-enum or mixed slot, and the option's own function (`optionSlotFunction`, marked `generated`) with the slot's name for an option that takes a text (`optionOf` names its owner); `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` emits it and `collectStorageCoercionImports` imports it, so they cannot disagree.
 
 ### `packages/codegen/src/emitters/factories.ts::storageCallExpr`
 
-The call that stores one value: for a list, `listStorage` over it with the coercion as the item function (the helper itself when it takes no table, otherwise a closure passing the table), with `holes` passed on for a slot whose element admits a hole (`hasOptionalElements`), so that list keeps its absent positions; otherwise the coercion applied to the value, or the value as given. `storedSlotValueExpr` emits through it. The loose builders store nothing themselves; they hand the values to the strict ones.
+The call that stores one value: for a list, `listStorage` over it with the coercion as the item function (the helper itself when it takes nothing more, otherwise a closure passing the rest), with `holes` passed on for a slot whose element admits a hole (`hasOptionalElements`), so that list keeps its absent positions; otherwise the coercion applied to the value, or the value as given. `storedSlotValueExpr` emits through it. The loose builders store nothing themselves; they hand the values to the strict ones.
 
 ### `packages/codegen/src/emitters/factories.ts::leafReDeclaration`
 
@@ -11310,7 +11295,7 @@ The facts each flattened group of a node needs for its node surface, one per sea
 
 ### `packages/codegen/src/emitters/factories.ts::groupSeatRuntimeSpecs`
 
-The object literal a node's builder and wrap pass to `seatWith`, one per seat: the seat's accessor (`slot`) and storage property (`stored`), the group's kind id (`kind`), the group's raw factory (`make`) and its keys (`keys`), each with its rest mark and, for a prefixed key, the group field it names. It shares `groupSeatHints` with the type-level `$flat` stamp, so the flattened members exist at runtime exactly when the interface declares them.
+The object literals a node's builder and wrap pass to `seatWith`, one per key of each seat: the seat's accessor (`slot`), the name of the key (`key`), the group field it names (`field`), its rest mark, the other keys the group requires (`missing`) and the group's raw factory (`make`). Each setter states its own key, so nothing is searched when it runs. It shares `groupSeatHints` with the type-level `$flat` stamp, so the flattened members exist at runtime exactly when the interface declares them.
 
 ### `packages/codegen/src/emitters/factories.ts::elementConfigsOf`
 
@@ -13287,7 +13272,7 @@ The hop of a chain where its first list kind sits, when that hop is the last, or
 
 ### `packages/codegen/src/emitters/factories.ts::chainItemsHop`
 
-The expression of the hop that reads a list kind's stored elements: `listElementsHop` over the list view's owner accessor and the list's canonical field.
+The expression that reads a list kind's stored elements from `this`: `hoistElements` over the list view's owner and the list's canonical field.
 
 ### `packages/codegen/src/emitters/factories.ts::storedHoistOf`
 
@@ -13307,11 +13292,11 @@ The slots a setter clears when it sets `slot` on a kind that is a required choic
 
 ### `packages/codegen/src/emitters/factories.ts::setAcrossArms`
 
-The body of a setter on a kind that is a required choice of arms, written from `set`, which gives the rebuild for the slots it is told to clear. A value that fills the slot (`arm-check.ts::fillsSlot`) clears the slots of the other arms (`armCrossingClears`); `undefined` or an empty list clears the slot alone. Where one of the two can leave the node in no arm (`armsLostBy`), that path first runs `refuseLostArm`. On the filling path it first reads the one slot that tells, through `held`, and runs the check only where the node does not fill that slot, so an edit within the arm costs one property read. `held` reads the value the setter already has (the node's config, or a parsed node's data); a record's setter that copies the record has neither and reads the stored slot (`storedSlotRead`). A slot the builder filled by default may be missing there, and the check then finds it on the node. A setter that cannot lose the arm gets no check, and one that also clears nothing is `set`'s rebuild unchanged. The built setters (objects and records) and the parsed setters all take their body from it.
+The body of a setter on a kind that is a required choice of arms, written from `set`, which gives the rebuild for the slots it is told to clear. A value that fills the slot (`arm-check.ts::fillsSlot`) clears the slots of the other arms (`armCrossingClears`); `undefined` or an empty list clears the slot alone. A slot that clears nothing is `set`'s rebuild unchanged. Whether the result has an arm is checked only under run-time verification, on the rebuilt node (`checkArms`). The built setters (objects and records) and the parsed setters all take their body from it.
 
 ### `packages/codegen/src/emitters/factories.ts::armRequiredSlot`
 
-Whether a slot's setter takes no `undefined`: clearing the slot from any node an arm admits leaves a node no arm admits (`armsRequireSlot`, over `exclusiveArmsOf`'s arms), so it is a type error. When some node's clearing is admitted, by an arm that needs nothing or one that needs only what remains, the setter keeps the clearing form, and the setter itself refuses a clearing that leaves no arm (`refuseLostArm`). The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
+Whether a slot's setter takes no `undefined`: clearing the slot from any node an arm admits leaves a node no arm admits (`armsRequireSlot`, over `exclusiveArmsOf`'s arms), so it is a type error. When some node's clearing is admitted, by an arm that needs nothing or one that needs only what remains, the setter keeps the clearing form, and a clearing that leaves no arm is refused only under run-time verification (`checkArms`). The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
 
 ### `packages/codegen/src/emitters/factories.ts::armClearsOfNode`
 
@@ -13517,7 +13502,11 @@ The setter of a slot with `multiple` turns a lone array into its items before an
 
 ### `packages/codegen/src/emitters/node-members.ts::StoredHoist`
 
-A hoisted read over a built holder: the hop expressions and whether the read is a list.
+A hoisted read over a built holder: the expression that reads each wrapper on the way, from `this`, and whether the read is a list.
+
+### `packages/codegen/src/emitters/node-members.ts::hoistReader`
+
+The function a hoisted read hands to `hoistRead`: it returns the first wrapper's read, and reads that through a second function where the slot goes through two. The objects module and `wrap.ts` both write it, so no reader walks a list of steps.
 
 ### `packages/codegen/src/emitters/node-members.ts::withHoists`
 
@@ -13541,7 +13530,7 @@ A separated list's `separator` member, written once per kind. A built list answe
 
 ### `packages/codegen/src/emitters/node-members.ts::accessorMemberLines`
 
-A kind's accessor functions, written once in the objects module by the builder that owns the kind's members and named by every object node of the kind, parsed or built. Each reads `this`. A slot whose storage holds nodes reads through `objectSlot` or `objectSlots`, which test the node's `[READ_TREE]` on each call: a parsed node hydrates the slot through its tree, a built node its stored value. A spelled slot reads its spelled form over that read. A hoisted slot reads through `hoistRead`, its hops held in a module constant (`<name>$hops`) so no call builds them. A slot that stores no nodes reads the node's own field.
+A kind's accessor functions, written once in the objects module by the builder that owns the kind's members and named by every object node of the kind, parsed or built. Each reads `this`. A slot whose storage holds nodes reads through `objectSlot` or `objectSlots`, which test the node's `[READ_TREE]` on each call: a parsed node hydrates the slot through its tree, a built node its stored value. A spelled slot reads its spelled form over that read. A hoisted slot reads through `hoistRead`, with the rest of the read written as one function (`hoistReader`). A slot that stores no nodes reads the node's own field.
 
 ### `packages/codegen/src/emitters/node-members.ts::groupSeatMemberLines`
 

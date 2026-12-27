@@ -8,7 +8,7 @@ const PINS = { operator: 1 };
 const node = (type: number): object => ({ $type: type, [SOURCE]: 1 });
 
 describe('isFormConfig tells the config of a form from its value', () => {
-	const config = (input: unknown): boolean => isFormConfig(input, 'operand', OWN, PINS, ['trailing']);
+	const config = (input: unknown): boolean => isFormConfig(input, 'operand', OWN, PINS, (key) => key === 'trailing');
 
 	it('takes a plain object that names the slot, or only options, or nothing', () => {
 		expect(config({ operand: 'x' })).toBe(true);

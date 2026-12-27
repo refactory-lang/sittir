@@ -39,6 +39,7 @@ export interface PortableContainer {
 	readonly mounted?: PortableMount;
 	readonly flatten?: true;
 	readonly through?: readonly string[];
+	readonly holder?: number;
 	readonly slots?: readonly PortableSlotRoute[];
 	readonly sets?: { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] };
 }

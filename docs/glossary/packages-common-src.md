@@ -76,7 +76,7 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 ### `packages/common/src/engine-scope.ts::EngineHandle`
 
-The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `structure` is the language's structure table, present in every verify mode; `refuseLostArm` reads it when a setter may have left a node in no arm. `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`). `admitOwn(kindId, input)`, present only when the engine verifies structure at run time, is what a loose builder hands a node it is given in place of its input: such a node is the builder's result, so one of another kind would be a wrong result. By default the builder gives the node back and asks nothing. Only the branch that returns a node calls it, so a build from a config or a text pays nothing in either mode.
+The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`). `admitOwn(kindId, input)`, present only when the engine verifies structure at run time, is what a loose builder hands a node it is given in place of its input: such a node is the builder's result, so one of another kind would be a wrong result. By default the builder gives the node back and asks nothing. Only the branch that returns a node calls it, so a build from a config or a text pays nothing in either mode.
 
 `records` and `builtArena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`).
 
@@ -433,15 +433,7 @@ A strict builder's storage for a boolean-keyword slot: bare text (a string or a 
 
 ### `packages/common/src/runtime.ts::admitAliasContent`
 
-The runtime half of `aliasContentAdmission`: it maps arrays element-wise, reads a value's id from its `$type` (or the value itself when it is a stored kind id), and builds the alias for the first row whose ids contain it.
-
-### `packages/common/src/runtime.ts::coerceMixedEnumStorage`
-
-Storage for a slot that holds either a fixed text's kind id or a node: text in the slot's table becomes its id, any other text is kept, and a node whose `$type` is one of the table's ids becomes that id. A list slot maps its items through it with `listStorage`.
-
-### `packages/common/src/runtime.ts::coerceKindEnumStorage`
-
-Storage for a slot that holds only kind ids: text, or a node's text, in the slot's table becomes its id, and a node becomes its `$type`. The slot's own table is the only string surface: an unknown string throws `kind-enum slot: <text> is not a valid value (expected one of: …)` rather than resolving through the grammar's kind catalog into a valid-looking id outside the slot's members.
+The runtime half of `aliasContentAdmission`: it maps arrays element-wise, reads a value's id from its `$type` (or the value itself when it is a stored kind id), and hands both to `build`, a `switch` over the ids whose cases build the aliases; its default gives the value back.
 
 ### `packages/common/src/utils.ts::isNodeOfKind`
 
@@ -487,9 +479,13 @@ The value, or the default's when it is absent. The default's type is not an infe
 
 The names a list node takes from `ReadonlyArray`: its non-mutating methods and `length`. `toString` and `toLocaleString` are not among them; every object already has them. A compile-time check keeps the method list equal to `ReadonlyArray`'s own, so the runtime cannot miss a method the type promises. The emitter refuses a list whose accessors or options take one of these names.
 
+### `packages/common/src/utils.ts::holdsDecoration`
+
+Whether a wrapper holds something in a slot beside its content: any value but `undefined`, `false` or an empty list. The generated `decorated` test of a list view's wrapper asks it once for each such slot, and a wrapper that holds one is shown as itself, not as its content.
+
 ### `packages/common/src/utils.ts::isGroupConfig`
 
-Whether a value is a group's config object rather than a node: a non-empty plain object without a `$type` whose keys are all among the group's config keys. The overlay factories, the elements setters (`elementsWith`) and the list-slot setters share it, so a config object means the same thing on every surface.
+Whether a value is a group's config object rather than a node: a non-empty plain object without a `$type` whose keys all pass `keys`, the test for the group's config keys. The overlay factories, the elements setters (`elementsWith`) and the list-slot setters share it, so a config object means the same thing on every surface.
 
 ### `packages/common/src/node-data.ts::treeHandleOf`
 
@@ -676,7 +672,7 @@ An elements slot's `$with` setter. Its elements are its arguments, or the one ar
 
 ### `packages/common/src/utils.ts::seatWith`
 
-A seated key's `$with` setter. Through a present group it writes the group's own field; with no value it leaves the group absent; with a value it builds an absent group from that field alone when no other field is required, and otherwise throws naming the required fields. The group's builder takes the value as `given` makes it from the arguments, where it doesn't take the argument itself. A key that spells the seat's slot also takes the whole group.
+A seated key's `$with` setter. Through a present group it writes the group's own field; with no value it leaves the group absent; with a value it builds an absent group from that field alone when no other field is required, and otherwise throws naming the required fields (`missing`, which the generated setter states, since it is the same at every call). The group's builder takes the value as `given` makes it from the arguments, where it doesn't take the argument itself. A key that spells the seat's slot also takes the whole group.
 
 ### `packages/common/src/node-data.ts::isSlotKey`
 
@@ -692,7 +688,7 @@ A builder's storage for a list slot: a new array of the input's items, each stor
 
 ### `packages/common/src/runtime.ts::kindIdStorage`
 
-A strict builder's storage for one kind-enum or mixed value: absent stays absent and a kind id stays itself (a list slot maps its items through it with `listStorage`). It reads no text: a string passes through unchanged and the slot's refusal (`rejectBareText`, naming a kind id or the built node the slot holds) rejects it. The loose coercers keep `coerceKindEnumStorage` and `coerceMixedEnumStorage`, whose tables map text.
+A strict builder's storage for one kind-enum or mixed value: absent stays absent and a kind id stays itself (a list slot maps its items through it with `listStorage`). It reads no text: a string passes through unchanged and the slot's refusal (`rejectBareText`, naming a kind id or the built node the slot holds) rejects it. An option that takes a text goes through its function in `option-slots.ts` instead.
 
 ### `packages/common/src/runtime.ts::memberStorage`
 
@@ -1867,17 +1863,21 @@ Whether a decimal text and the number read from it are one value. Both are compa
 
 The slot `accessor` of a node whose own slot is stored under `storage`, as the tree stores it and not as a hoisted accessor returns it: the native read when the node's tree registered one, the record view's accessor for a record position (only hoisted slots have a native read), else what an object node stores under `storage`, hydrated as its accessor hydrates it (`objectSlot`, `objectSlots`), and `undefined` when it stores none. A slot keeps what its first read hydrates, so this read and the accessor must hydrate alike: a parsed node's stored children are native data until one of them wraps them. A parsed object node (one that holds its read tree) has no native read, so it is not looked up. `many` picks the list read; it defaults to whether the stored value is an array. The portable reader and the classifier read claimed wrappers through it.
 
-### `packages/common/src/hoist-read.ts::HoistHop`
+### `packages/common/src/hoist-read.ts::HoistedReader`
 
-One step of a hoisted read: a function called on the value reached so far, returning the next.
+The rest of a hoisted read as one function: called on a wrapper, it gives what the slot shows of it.
 
-### `packages/common/src/hoist-read.ts::EMPTY`
+### `packages/common/src/hoist-read.ts::hoistThrough`
 
-The one frozen empty list a hoisted read returns for a present but empty list, so empty reads compare identical.
+Reads one wrapper through `read`. A list gives each of its items read that way, an empty list the one shared empty list, and an absent value stays absent. A read through two wrappers calls it again inside the first one's reader.
+
+### `packages/common/src/hoist-read.ts::hoistElements`
+
+The end of a hoisted read at a list view: a frozen copy of the list's stored elements, raw, so items keep the wrappers they were built with.
 
 ### `packages/common/src/hoist-read.ts::hoistRead`
 
-The value of a hoisted slot: `first`, the stored wrapper, walked through `hops`. A list maps each item through the remaining hops, an absent link ends the read as absent, and a present holder whose list chain reads nothing reads as empty. The result is cached by the stored wrapper, so repeated reads return one value.
+The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`hoistThrough`). The generated reader calls the nodes it goes through directly. A present holder whose list chain reads nothing reads as empty. The result is cached by the stored wrapper, so repeated reads return one value.
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 
@@ -1909,15 +1909,11 @@ The kind a refusal message names: a name as given, or an id resolved through the
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
-The `$with` setter of a hoisted slot. A whole wrapper (a node of one of the kinds in `whole`) replaces what the slot holds through `place`. The content the existing wrapper has (`isSameItem`) puts that wrapper back as it is, with its comments and its text. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. A slot that holds a list of wrappers is given their contents, and each one it gave goes back in its own wrapper (`inOwnWrappers`). `args` are the slot's items, or for a slot that holds many (`multiple`) one array of them. An array whose only item is a node of a kind in `alone` stands for that node: it is the list the array would build. An empty array for a list that needs an item, in a wrapper that can do without one, empties the wrapper; where the holder has no wrapper yet, `list.empty` builds one with nothing in it. An optional slot whose list has no `empty` is cleared. So a setter takes what its getter returns, a list without items too. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
+The `$with` setter of a hoisted slot. A whole wrapper (a node of a kind `whole` holds for) replaces what the slot holds through `place`. The content the existing wrapper has (`isSameItem`) puts that wrapper back as it is, with its comments and its text. Any other value sets through the existing wrapper's own slot, so the wrapper's facts stay, and builds the chain only when the holder has none. A slot that holds a list of wrappers is given their contents, and each one it gave goes back in its own wrapper (`inOwnWrappers`). `args` are the slot's items, or for a slot that holds many (`multiple`) one array of them. An array whose only item is a node of a kind `alone` holds for stands for that node: it is the list the array would build. An empty array for a list that needs an item, in a wrapper that can do without one, empties the wrapper; where the holder has no wrapper yet, `list.empty` builds one with nothing in it. An optional slot whose list has no `empty` is cleared. So a setter takes what its getter returns, a list without items too. The structure table admits each value first, and a refusal rethrows naming the three things the setter takes: the slot's items, its list node, or a wrapper on its chain.
 
 A wrapper can hold one of its own kind: java's `if ((x))` has parentheses in parentheses, and a block's only statement may be a block. For the few slots where that can be (`nests`, which the generator works out), a node of the wrapper's kind is an item when the existing wrapper gives it, and a whole wrapper otherwise. A node outside the span of the slot's holder is not one of its items, so a body taken from another function is placed without a look at the old one (`couldHold`).
 
 A list the wrapper holds in a slot that takes other kinds as well (`list.forms`) is set through that list, because the wrapper's own setter takes only a whole value there.
-
-### `packages/common/src/utils.ts::listElementsHop`
-
-The hop that ends a hoisted read at a list view: the list's stored elements, raw, so items keep the wrappers they were built with. `owner` is the accessor of the node that holds the list when the list is not the node itself; `reader` names the list's field.
 
 ### `packages/common/src/utils.ts::wrapHoisted`
 
@@ -1925,7 +1921,7 @@ The hop that ends a hoisted read at a list view: the list's stored elements, raw
 
 ### `packages/common/src/utils.ts::wholeOr`
 
-A list setter's arguments, or the one argument itself where it is a node of one of `kinds`: the list the items go in, or a wrapper between it and the slot. The chain's wrap (`chainWrapExpr`) then takes that node as it is instead of making it an item.
+A list setter's arguments, or the one argument itself where it is a node of a kind `whole` holds for: the list the items go in, or a wrapper between it and the slot. The chain's wrap (`chainWrapExpr`) then takes that node as it is instead of making it an item.
 
 ### `packages/common/src/utils.ts::wrapHoistedEach`
 
@@ -1974,10 +1970,6 @@ Slot `key` of an object node as its kind's shared accessor reads it, tested on e
 ### `packages/common/src/stored-slot.ts::objectSlots`
 
 `objectSlot` for a slot that holds a list: each stored item hydrated the same way, parsed or built.
-
-### `packages/common/src/utils.ts::objectHop`
-
-One hop of an object node's hoisted read: the wrapper's slot, read the way the wrapper's own origin reads it, parsed, built or an arena view placed in a built node (`storedSlotRead`).
 
 ### `packages/common/src/utils.ts::holdBuiltItems`
 
@@ -2033,17 +2025,11 @@ Why one read of a placed fold node does not fit a narrowing, or `undefined` when
 
 ### `packages/common/src/arm-check.ts::checkArms`
 
-A structure row's `arms` checked against one node's stored values: every slot the node fills (`fillsSlot`) is held by one arm, and that arm's needed slots are among them. Otherwise it throws, naming the kind, the slots filled (or, when none is, every slot the arms hold) and each arm's held and needed slots. It is the runtime side of the `ArmRows` build types: a build that fills two arms of a choice, or no arm of a choice whose every arm needs a slot, is refused as a missing required slot is. `checkRow` runs it last.
+A structure row's `arms` checked against one node's stored values: every slot the node fills (`fillsSlot`) is held by one arm, and that arm's needed slots are among them. Otherwise it throws, naming the kind, the slots filled (or, when none is, every slot the arms hold) and each arm's held and needed slots. It is the runtime side of the `ArmRows` build types: a build that fills two arms of a choice, or no arm of a choice whose every arm needs a slot, is refused as a missing required slot is. A `$with` setter's rebuilt node is checked the same way, so an edit that leaves a node in no arm is refused under run-time verification, and is written as given otherwise. `checkRow` runs it last.
 
 ### `packages/common/src/arm-check.ts::fillsSlot`
 
-Whether a value fills its slot: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm. `checkArms` and `refuseLostArm` read it on stored values. A generated setter reads it on the value it is given: only a value that fills the slot clears the slots of the other arms.
-
-### `packages/common/src/arm-check.ts::refuseLostArm`
-
-Refuses to set a slot where that takes a node from an arm of its choice to no arm, with `checkArms`' message. `fills` says whether the given value fills the slot (`fillsSlot`). It decides before the rebuild, from the slots the node fills and what setting the slot makes of them (`armsAfter`), so a refused edit builds nothing. A node that had no arm before the edit, as one read from broken source may have none, can still be edited. It reads each slot as it is stored (`storedSlotRead`), so an object node, a record and a parsed node answer alike. A node no engine built has no structure table to read and is not checked.
-
-A generated setter calls it in every `verifyStructure` mode, because the types let some of these edits through (`armRequiredSlot`) and the result renders as nothing. `setAcrossArms` writes the call only in the setters that can lose the arm, on the path that can lose it.
+Whether a value fills its slot: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm. `checkArms` reads it on stored values. A generated setter reads it on the value it is given: only a value that fills the slot clears the slots of the other arms.
 
 ### `packages/common/src/verify-structure.ts::NarrowingRead`
 
