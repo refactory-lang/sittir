@@ -258,7 +258,7 @@ export const records = {
 	WithClauseParenthesizedNode: { words: 3, with_items: { word: 2 } },
 	SuiteInlineNode: { words: 3, statements: { word: 2 } },
 	SuiteBlockNode: { words: 3, block: { word: 2 } },
-	SuiteEmptyNode: { words: 3, newline: { word: 2 } },
+	SuiteEmptyNode: { words: 2 },
 	NamespaceImportDeclarationNode: { words: 4, module: { word: 2 }, name: { word: 3 } },
 	ComparisonOperatorComparatorNode: { words: 4, operators: { word: 2 }, primary_expression: { word: 3 } },
 	YieldFromClauseNode: { words: 3, expression: { word: 2 } },

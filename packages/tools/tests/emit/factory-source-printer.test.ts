@@ -147,7 +147,7 @@ describe('rebuildOf', () => {
 			{ $type: 3, $text: 'main' },
 			'identifier',
 			artifacts,
-			{ kindNameFromId: ctx.kindNameFromId, accessorOf: (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false }) },
+			{ kindNameFromId: ctx.kindNameFromId, accessorOf: (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false }) },
 			ctx
 		);
 		expect(value).toEqual(callValue(memberValue(dottedValue('rs', 'build'), 'identifier'), stringValue('main')));

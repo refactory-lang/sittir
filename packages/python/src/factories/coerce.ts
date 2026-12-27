@@ -724,7 +724,6 @@ function _resolve_suite(v: unknown, where: string): any {
 				case TSKindId.True:
 				case TSKindId.False:
 				case TSKindId.None:
-				case TSKindId.Newline:
 				case TSKindId.PassStatement:
 				case TSKindId.BreakStatement:
 				case TSKindId.ContinueStatement:
@@ -787,7 +786,6 @@ function _resolve7(v: unknown, where: string): any {
 				case TSKindId.True:
 				case TSKindId.False:
 				case TSKindId.None:
-				case TSKindId.Newline:
 				case TSKindId.PassStatement:
 				case TSKindId.BreakStatement:
 				case TSKindId.ContinueStatement:
@@ -966,7 +964,6 @@ function _resolve_else_clause(v: unknown, where: string): any {
 				case TSKindId.True:
 				case TSKindId.False:
 				case TSKindId.None:
-				case TSKindId.Newline:
 				case TSKindId.PassStatement:
 				case TSKindId.BreakStatement:
 				case TSKindId.ContinueStatement:
@@ -1021,7 +1018,6 @@ function _resolve_finally_clause(v: unknown, where: string): any {
 				case TSKindId.True:
 				case TSKindId.False:
 				case TSKindId.None:
-				case TSKindId.Newline:
 				case TSKindId.PassStatement:
 				case TSKindId.BreakStatement:
 				case TSKindId.ContinueStatement:
@@ -1411,7 +1407,6 @@ function _resolve12(v: unknown, where: string): any {
 				case TSKindId.True:
 				case TSKindId.False:
 				case TSKindId.None:
-				case TSKindId.Newline:
 				case TSKindId.PassStatement:
 				case TSKindId.BreakStatement:
 				case TSKindId.ContinueStatement:
@@ -3821,22 +3816,6 @@ function _resolve_block(v: unknown, where: string): any {
 	return _refuse(v, where, 'block');
 }
 
-function _resolve_newline(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	switch (typeof v) {
-		case 'number':
-			return v;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged96(v);
-				if (tagged !== undefined) return tagged;
-			}
-			break;
-	}
-	return _refuse(v, where, 'one of kinds.Newline');
-}
-
 function _resolve48(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -3893,7 +3872,7 @@ function _resolve_list_pattern_case_patterns(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToListPatternCasePatterns(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged97(v, where);
+				const tagged = _tagged96(v, where);
 				if (tagged !== undefined) return F.place59(tagged);
 				break;
 			}
@@ -3923,7 +3902,7 @@ function _resolve_case_tuple_pattern_elements(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToCaseTuplePatternElements(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged98(v, where);
+				const tagged = _tagged97(v, where);
 				if (tagged !== undefined) return F.place60(tagged);
 				break;
 			}
@@ -3943,7 +3922,7 @@ function _resolve49(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged99(v, where);
+				const tagged = _tagged98(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -3961,7 +3940,7 @@ function _resolve50(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged100(v, where);
+				const tagged = _tagged99(v, where);
 				if (tagged !== undefined) return F.place61(tagged);
 			}
 			break;
@@ -4023,7 +4002,7 @@ function _resolve51(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged101(v, where);
+				const tagged = _tagged100(v, where);
 				if (tagged !== undefined) return F.place62(tagged);
 			}
 			break;
@@ -4054,7 +4033,7 @@ function _resolve_block_class_declaration(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToBlockClassDeclaration(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged102(v, where);
+				const tagged = _tagged101(v, where);
 				if (tagged !== undefined) return F.place63(tagged);
 				break;
 			}
@@ -4070,7 +4049,7 @@ function _resolve52(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged103(v);
+				const tagged = _tagged102(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4102,7 +4081,7 @@ function _resolve53(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged104(v, where);
+				const tagged = _tagged103(v, where);
 				if (tagged !== undefined) return F.place64(tagged);
 			}
 			break;
@@ -4131,7 +4110,7 @@ function _resolve54(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged105(v, where);
+				const tagged = _tagged104(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4150,7 +4129,7 @@ function _resolve55(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged105(v, where);
+				const tagged = _tagged104(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4180,7 +4159,7 @@ function _resolve_lambda_parameters(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToLambdaParameters(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged106(v, where);
+				const tagged = _tagged105(v, where);
 				if (tagged !== undefined) return F.place34(tagged);
 				break;
 			}
@@ -4250,7 +4229,7 @@ function _tagged2(
 		case TSKindId.Names:
 			return coerceToNames(v as never);
 		default:
-			return _tagged100(v, where);
+			return _tagged99(v, where);
 	}
 }
 
@@ -4441,8 +4420,6 @@ function _tagged14(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Newline:
-			return coerceToNewline(v as never);
 		case TSKindId.SuiteInline:
 			return coerceToSuiteInline(v as never);
 		case TSKindId.SuiteBlock:
@@ -4866,8 +4843,6 @@ function _tagged33(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Newline:
-			return coerceToNewline(v as never);
 		case TSKindId.SuiteInline:
 			return coerceToSuiteInline(v as never);
 		case TSKindId.SuiteEmpty:
@@ -4875,7 +4850,7 @@ function _tagged33(
 		case TSKindId.SuiteBlockClassDeclaration:
 			return coerceToSuiteBlockClassDeclaration(v as never);
 		default:
-			return _tagged102(v, where);
+			return _tagged101(v, where);
 	}
 }
 
@@ -5308,7 +5283,7 @@ function _tagged48(
 		case TSKindId.SpreadPattern:
 			return coerceToSpreadPattern(v as never);
 		default:
-			return _tagged99(v, where);
+			return _tagged98(v, where);
 	}
 }
 
@@ -6793,14 +6768,7 @@ function _tagged95(
 	}
 }
 
-function _tagged96(v: { readonly $type?: unknown; readonly text?: unknown }): any {
-	switch (v.$type) {
-		case TSKindId.Newline:
-			return coerceToNewline(v as never);
-	}
-}
-
-function _tagged97(
+function _tagged96(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6815,7 +6783,7 @@ function _tagged97(
 	}
 }
 
-function _tagged98(
+function _tagged97(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6830,7 +6798,7 @@ function _tagged98(
 	}
 }
 
-function _tagged99(
+function _tagged98(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6845,11 +6813,11 @@ function _tagged99(
 		case TSKindId.ParenthesizedPattern:
 			return coerceToParenthesizedPattern(v as never);
 		default:
-			return _tagged105(v, where);
+			return _tagged104(v, where);
 	}
 }
 
-function _tagged100(
+function _tagged99(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6864,7 +6832,7 @@ function _tagged100(
 	}
 }
 
-function _tagged101(
+function _tagged100(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6901,7 +6869,7 @@ function _tagged101(
 	}
 }
 
-function _tagged102(
+function _tagged101(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6912,11 +6880,11 @@ function _tagged102(
 		case TSKindId.BlockClassDeclaration:
 			return coerceToBlockClassDeclaration(v as never);
 		default:
-			return _tagged101(v, where);
+			return _tagged100(v, where);
 	}
 }
 
-function _tagged103(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged102(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ClassDefinition:
 			return coerceToClassDefinition(v as never);
@@ -6927,7 +6895,7 @@ function _tagged103(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged104(
+function _tagged103(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6978,7 +6946,7 @@ function _tagged104(
 	}
 }
 
-function _tagged105(
+function _tagged104(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6995,7 +6963,7 @@ function _tagged105(
 	}
 }
 
-function _tagged106(
+function _tagged105(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -11799,18 +11767,12 @@ export function coerceToSuiteEmpty<const I extends T.SuiteEmpty.Loose | undefine
 export function coerceToSuiteEmpty(input?: undefined): ReturnType<typeof F.buildSuiteEmpty>;
 
 export function coerceToSuiteEmpty(input?: T.SuiteEmpty.Loose): ReturnType<typeof F.buildSuiteEmpty> {
-	if (input !== undefined && isNodeValue(input)) {
+	if (!_isLooseConfig<T.SuiteEmpty.LooseConfig | undefined>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.SuiteEmpty, input);
 		return input as unknown as ReturnType<typeof F.buildSuiteEmpty>;
 	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'newline', TSKindId.SuiteEmpty))
-		currentHandle()?.admit?.(TSKindId.SuiteEmpty, [input], undefined, true);
-	return F.buildSuiteEmpty(
-		_resolve_newline(
-			configFieldOr(input, 'newline', () => input, TSKindId.SuiteEmpty),
-			'SuiteEmpty.newline'
-		) ?? (TSKindId.Newline as const)
-	);
+	if (input !== undefined) currentHandle()?.admit?.(TSKindId.SuiteEmpty, [input], undefined, true);
+	return F.buildSuiteEmpty();
 }
 
 export function coerceToNamespaceImportDeclaration<const I extends T.NamespaceImportDeclaration.Loose>(

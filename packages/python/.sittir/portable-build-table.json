@@ -156,7 +156,7 @@
 		"subscripts": "elements",
 		"suiteBlock": "forwarded",
 		"suiteBlockClassDeclaration": "forwarded",
-		"suiteEmpty": "forwarded",
+		"suiteEmpty": "nullary",
 		"suiteInline": "forwarded",
 		"tryStatement": "config",
 		"tuple": "forwarded",
@@ -51381,14 +51381,7 @@
 				]
 			}
 		},
-		"310": {
-			"newline": {
-				"number": 0,
-				"kinds": [
-					121
-				]
-			}
-		},
+		"310": {},
 		"311": {
 			"module": {
 				"number": 0,

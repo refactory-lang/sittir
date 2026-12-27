@@ -651,9 +651,15 @@ One child of a node as the config takes it. A scalar passes through. Given no tr
 
 A wrapped tree as plain data with no coordinates: `materialize` resolves every accessor, then `detachCoordinates` drops what would tie the data to the tree it was read from. It is the input for a render that must not slice that tree: the probe's trace, read-render-parse's deep mode and the detached-render tests.
 
+`detaches` says which nodes lose their place in the source: by default those that hold slots, as `detachCoordinates` does it.
+
 Detaching removes the hold on the tree with the coordinates, and a leaf whose slots are projected from its text keeps a text-only coordinate that a render still slices. The result is therefore given the tree of the root it was made from (`holdingTreeOf`), so it renders for as long as it is held.
 
 Each copied node keeps the source identity of the node it copies (`carryPlace`), as a live rebuild does. A copy is not sliced, but its sides and its list slots' stored layouts are still read from the source, so the validator's render follows the source layout the way an edit would, rather than falling back to canonical.
+
+### `packages/tools/src/validate/common.ts::writtenByTemplate`
+
+Which nodes of a detached copy the render writes from their template: those that hold slots, and those of a kind without any (`KindSlots.nullary`: python's empty suite, rust's `..`). `materializeDetached` detaches the first alone unless told so, and a node without slots that keeps its place is written as its source text, which for an empty suite is nothing. Read-render-parse passes this, so its render and the replay of the fixture made from it write the same.
 
 ### `packages/tools/src/validate/common.ts::holdingTreeOf`
 

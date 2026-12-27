@@ -8,9 +8,6 @@ const PAIRS = [
 	['an array', ['zqz'], ['qzq']]
 ] as const;
 
-/** Builders whose one slot is stored as a kind id: a number given there is a kind id, and not a value to write. */
-const KIND_ID_SLOTS = ['suiteEmpty given a number'];
-
 /** Builders that throw for an undeclared key without naming it: C#'s nested designations read the config as an item of themselves without end, and rust's raw string misses its opening text first. */
 const KEY_NOT_NAMED: Readonly<Record<string, readonly string[]>> = {
 	csharp: ['parenthesizedVariableDesignation', 'tuplePattern', 'varPattern', 'variableDesignation'],
@@ -31,7 +28,7 @@ describe.each([...GRAMMARS, 'regex'] as const)('a builder given a value that is 
 				const [made, again] = [one, other].map((input) => outcomeOf(() => engine.render(build(input) as never)));
 				if (made!.startsWith('throws')) continue;
 				if (made !== again) kept++;
-				else if (!KIND_ID_SLOTS.includes(`${name} given ${what}`)) ignored.push(`${name} given ${what}: ${made!.slice(0, 40)}`);
+				else ignored.push(`${name} given ${what}: ${made!.slice(0, 40)}`);
 			}
 		}
 		expect(kept).toBeGreaterThan(0);

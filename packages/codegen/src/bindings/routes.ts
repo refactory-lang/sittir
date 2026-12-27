@@ -385,7 +385,7 @@ export function layoutDefaultsOf(input: GrammarInput, readEntries: ReadonlyMap<s
 	};
 	return new Map(
 		[...input.model.values()].flatMap((node): (readonly [string, string])[] => {
-			if (!node.seated || node.variantOf === null || readEntries.has(node.kind) || node.slots.length === 0 || !node.slots.every((slot) => isLayout(input, node.kind, slot))) return [];
+			if (!node.seated || node.variantOf === null || readEntries.has(node.kind) || !holdsLayoutAlone(input, node.kind)) return [];
 			const fallback = modelNode(input.model, node.variantOf)?.defaultSubtype;
 			const target = fallback == null || fallback === node.kind ? undefined : readsAs(fallback);
 			return target === undefined ? [] : [[node.kind, target]];
@@ -2468,10 +2468,15 @@ function takenKinds(model: SlotModel, route: SlotRoute): readonly string[] {
 	return landed.filter((kind) => captured.some((at) => shownAsKind(model, kind, at)));
 }
 
-const holdsLayoutAlone = (input: GrammarInput, kind: string): boolean => {
+function holdsLayoutAlone(input: GrammarInput, kind: string): boolean {
+	const node = modelNode(input.model, kind);
 	const slots = shownSlots(input.model, kind);
-	return modelNode(input.model, kind)?.layout === true || (slots.length > 0 && slots.every((slot) => isLayout(input, kind, slot)));
-};
+	if (node?.layout === true) return true;
+	return slots.length > 0 ? slots.every((slot) => isLayout(input, kind, slot)) : writesOneLayout(input, node?.templateLayout);
+}
+
+const writesOneLayout = (input: GrammarInput, template: unknown): boolean =>
+	typeof template === 'object' && template !== null && 'SYMBOL' in template && typeof template.SYMBOL === 'string' && modelNode(input.model, template.SYMBOL)?.layout === true;
 
 const SHOWN_KINDS = 8;
 

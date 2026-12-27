@@ -526,7 +526,6 @@ export const querySlots: QuerySlots = Object.freeze({
 	307: [['withItems', 0, undefined, '_with_items']],
 	308: [['statements', 0, undefined, '_statements']],
 	309: [['block', 0, undefined, '_block']],
-	310: [['newline', 0, undefined, '_newline']],
 	311: [
 		['module', 0, undefined, '_module'],
 		['name', 1, undefined, '_name']
@@ -2772,13 +2771,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['block']
 	},
-	310: {
-		kind: 'suite_empty',
-		required: [['_newline', 'newline']],
-		single: [['_newline', 'SuiteEmpty.newline']],
-		kindIds: [['_newline', 'SuiteEmpty.newline', [121]]],
-		config: ['newline']
-	},
+	310: { kind: 'suite_empty', config: [] },
 	311: {
 		kind: 'namespace_import_declaration',
 		required: [

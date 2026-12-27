@@ -881,10 +881,15 @@ export function builtStorageOf(node: unknown, accessorOf: SlotAccessorOf): unkno
 export function materializeDetached(
 	root: unknown,
 	accessorOf: SlotAccessorOf,
-	onAccessorThrow?: (rec: AccessorThrowRecord) => void
+	onAccessorThrow?: (rec: AccessorThrowRecord) => void,
+	detaches: (node: TypedNode) => boolean = holdsSlots
 ): AnyUntypedNode {
 	const token = root !== null && typeof root === 'object' ? treeTokenOf(root) : undefined;
-	return readStored(() => materializeValue(root, accessorOf, onAccessorThrow, undefined, token, true)) as AnyUntypedNode;
+	return readStored(() => materializeValue(root, accessorOf, onAccessorThrow, undefined, token, detaches)) as AnyUntypedNode;
+}
+
+export function writtenByTemplate(accessorOf: SlotAccessorOf): (node: TypedNode) => boolean {
+	return (node) => holdsSlots(node) || accessorOf(node.$type).nullary;
 }
 
 export function materializeShallow(
@@ -944,12 +949,12 @@ function materializeValue(
 	value: unknown,
 	accessorOf: SlotAccessorOf,
 	onAccessorThrow?: (rec: AccessorThrowRecord) => void,
-	slotValue: (value: unknown) => unknown = (inner) => materializeValue(inner, accessorOf, onAccessorThrow, undefined, token, detached),
+	slotValue: (value: unknown) => unknown = (inner) => materializeValue(inner, accessorOf, onAccessorThrow, undefined, token, detaches),
 	token?: TreeToken,
-	detached = false
+	detaches?: (node: TypedNode) => boolean
 ): unknown {
 	if (Array.isArray(value)) {
-		return value.map((entry) => materializeValue(entry, accessorOf, onAccessorThrow, slotValue, token, detached));
+		return value.map((entry) => materializeValue(entry, accessorOf, onAccessorThrow, slotValue, token, detaches));
 	}
 	if (!hasNumericType(value)) return value;
 	const { accessors } = accessorOf(value.$type);
@@ -976,7 +981,7 @@ function materializeValue(
 			continue;
 		}
 		if (key.startsWith('_') && accessors[key] !== undefined) continue;
-		materialized[key] = materializeValue(raw, accessorOf, onAccessorThrow, undefined, token, detached && isStorageKey(key));
+		materialized[key] = materializeValue(raw, accessorOf, onAccessorThrow, undefined, token, isStorageKey(key) ? detaches : undefined);
 	}
 	for (const [storageKey, resolved] of slotValuesOf(value, accessorOf, onAccessorThrow)) {
 		if (resolved !== undefined) materialized[storageKey] = slotValue(resolved);
@@ -984,7 +989,7 @@ function materializeValue(
 	carryPlace(value, materialized);
 	const source = sourceOf(value);
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
-	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
+	if (detaches?.(materialized as TypedNode) === true) detachCoordinate(materialized);
 	if (token !== undefined) holdTreeOn(materialized, token);
 	return carryParsed(value, materialized);
 }
@@ -1013,6 +1018,8 @@ export interface KindSlots {
 	readonly slots: readonly QuerySlotEntry[];
 	readonly accessors: Readonly<Record<string, string>>;
 	readonly separator: boolean;
+	/** Whether the kind is written by its template alone: it has no slot, and is no leaf that holds a text. */
+	readonly nullary: boolean;
 }
 
 /** A kind's slots, by the node's stamped kind id. */
@@ -1020,7 +1027,7 @@ export type SlotAccessorOf = (typeId: number) => KindSlots;
 
 export function slotAccessorOf(
 	table: QuerySlots,
-	model: Pick<LoadedNodeModel, 'listSeparators'>,
+	model: Pick<LoadedNodeModel, 'factoryShapes' | 'listSeparators'>,
 	kindNameFromId: (id: number) => string | undefined
 ): SlotAccessorOf {
 	const known = new Map<number, KindSlots>();
@@ -1031,7 +1038,7 @@ export function slotAccessorOf(
 		if (kind === undefined) throw new Error(`slotAccessorOf: kind id ${typeId} is not in the node model`);
 		const slots = table[typeId] ?? [];
 		const accessors = Object.fromEntries(slots.map(([accessor, , , storageKey]) => [storageKey, accessor]));
-		const read: KindSlots = { kind, slots, accessors, separator: model.listSeparators[kind] !== undefined };
+		const read: KindSlots = { kind, slots, accessors, separator: model.listSeparators[kind] !== undefined, nullary: model.factoryShapes[kind] === 'nullary' };
 		known.set(typeId, read);
 		return read;
 	};

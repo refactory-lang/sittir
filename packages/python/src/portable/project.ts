@@ -8694,9 +8694,6 @@ const statement_block$310 = (
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'statement.block', carried);
 	const structure0 = { $path: 'statement.block', statements: [] };
-	const node_newline = node.newline();
-	const unread = lostIn(node_newline, false, meaning0) ? 'newline' : undefined;
-	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return structure0;
 };
 const statement_block$185 = (

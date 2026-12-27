@@ -191,7 +191,7 @@ describe('flattenRules terminality stamps', () => {
 		expect(members[1]).toMatchObject({ fieldName: 'operator', nonterminal: false });
 	});
 
-	it('a body that is one layout token keeps it as a slot; beside other parts it is fixed text', () => {
+	it('one layout token is fixed text, as a whole body and beside other parts; it stays a reference', () => {
 		const out = flattenRules({
 			_layout: { type: 'CHOICE', members: [sym('_space'), sym('_newline')] } as Rule,
 			_space: str(' '),
@@ -199,8 +199,15 @@ describe('flattenRules terminality stamps', () => {
 			empty: sym('_newline'),
 			terminated: { type: SEQ, members: [sym('statement'), sym('_newline')] }
 		});
-		expect(out['empty']).toMatchObject({ type: SYMBOL, name: '_newline', nonterminal: true });
+		expect(out['empty']).toMatchObject({ type: SYMBOL, name: '_newline', nonterminal: false });
 		expect((out['terminated'] as { members: Rule[] }).members.map((m) => m.nonterminal)).toEqual([true, false]);
+	});
+
+	it.each([['_indent', { type: 'INDENT' }], ['_dedent', { type: 'DEDENT' }], ['_newline', str('\n')]] as const)('%s is no slot as a whole body either, and is never replaced by its marker text', (name, body) => {
+		const out = flattenRules({ [name]: body as Rule, whole: sym(name), beside: { type: SEQ, members: [sym('statement'), sym(name)] } });
+		const [, inside] = (out['beside'] as { members: Rule[] }).members;
+		expect(out['whole']).toMatchObject({ type: SYMBOL, name, nonterminal: false });
+		expect(inside).toMatchObject({ type: SYMBOL, name, nonterminal: false });
 	});
 
 	it('re-flattening keeps a stamped reference to a literal rule terminal', () => {
