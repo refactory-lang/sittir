@@ -20,7 +20,7 @@ import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
-import { uncapturedKindsText, unreadClaimText, unwrittenModifierText } from './bindings/routes.ts';
+import { uncapturedKindsText, undeclaredSlotText, unreadClaimText, unreadSlotText, unwrittenModifierText } from './bindings/routes.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
 import type { PortableTables } from './emitters/projection-input.ts';
 import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
@@ -250,6 +250,10 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}: ${uncapturedKindsText({ names: slots!, holder: holder!, slot: slot!, kinds, line: line! })}`
 								: code === 'portable-modifier-unwritten'
 									? `${path}: ${unwrittenModifierText({ kind: kinds[0]!, modifier: slot!, line: line! })}`
+								: code === 'portable-slot-undeclared'
+									? `${path}: ${undeclaredSlotText({ kind: kinds[0]!, slot: slot!, line: line! })}`
+								: code === 'portable-slot-unread'
+									? `${path}: ${unreadSlotText({ kind: kinds[0]!, slot: slot!, line: line! })}`
 								: code === 'portable-kind-unclaimed'
 									? `${path}.${slot}: ${kinds[0]} is seated here${(slots ?? []).length > 1 ? ` and at ${(slots ?? []).length - 1} other routes` : ''}, and no claim or container reads it, so a read of it carries the node`
 								: code === 'portable-kind-armless'

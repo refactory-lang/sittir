@@ -667,7 +667,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const list = interned(listIndex, slotWords, asciiJson(words), () => words);
 		let named = seat.holder;
 		while (named.splitFrom !== undefined && isParserHiddenName(named.kind)) named = nodeMap.nodes.get(named.splitFrom)!;
-		const site = `${named.typeName}.${seat.slot.propertyName}`;
+		const site = `${surfaceNodeOf(named).typeName}.${seat.slot.propertyName}`;
 		return interned(siteIndex, wordSites, `${site} ${list}`, () => ({ site, words: list }));
 	};
 	const outerKinded = (seat: Seat): readonly PortableContainer[] => {
@@ -2005,7 +2005,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const listed = new Set(arms.flatMap(listSlotsOf));
 		const missingOf = (arm: Arm): string[] => [...stated].filter((name) => !slotNames(arm).includes(name)).sort();
 		const shows = (copy: Arm, arm: Arm): boolean => copy !== arm && modelNode(model, copy.kind)?.shownAs.includes(arm.kind) === true;
-		const emptyOf = (arm: Arm): string[] => (arm.text === undefined && (arm.entry.empty === true || arms.some((other) => shows(arm, other))) ? missingOf(arm).filter((name) => listed.has(name)) : []);
+		const emptyLayout = (arm: Arm): string[] => (arm.text === undefined && (arm.entry.empty === true || arms.some((other) => shows(arm, other))) ? missingOf(arm).filter((name) => listed.has(name)) : []);
+		const emptyOf = (arm: Arm): string[] => [...new Set([...emptyLayout(arm), ...(arm.entry.emptySlots ?? [])])].sort();
 		const decidedOrder = decide(arms);
 		for (const arm of decidedOrder) {
 			const chosen = tests.get(arm)!.find((test) => 'variant' in test && test.default === true);

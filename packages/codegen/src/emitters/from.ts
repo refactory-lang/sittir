@@ -40,7 +40,7 @@ import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { keywordPresenceKind } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
-import { slotResolverKinds } from '../compiler/model/from.ts';
+import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
 import { SlotFunctions, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import type { CoerceEmitInput } from './inputs/coerce.ts';
@@ -341,6 +341,7 @@ function emitBranchFrom(
 	const returnType = factoryReturnTypeExpr(factory);
 	const soleField = soleInputSlot(node, nodeMap);
 	const canDirectFactoryCall = soleField !== undefined;
+	const directSlot = directSlotOf(node, nodeMap);
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
 	const spelled = fullForm === undefined ? [] : spelledOptionSlots(node, fullForm);
@@ -376,7 +377,7 @@ function emitBranchFrom(
 			: refusal !== undefined
 				? { typeParams: [inputGeneric], params: [inputParam(refused(refusal, numericRefusal)), ...optionsParams], returnType: widest }
 				: { typeParams: [], params: [inputParam(looseType(node.typeName)), ...optionsParams], returnType: widest };
-	const foldBuilt = spelledType === undefined ? foldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', param: 'I' }, nodeMap, kindEntries) : undefined;
+	const foldBuilt = spelledType === undefined ? foldBuiltType(node, canDirectFactoryCall ? { shape: 'value', param: 'I' } : { shape: 'config', param: 'I', direct: directSlot }, nodeMap, kindEntries) : undefined;
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const bound = printTypeExpression(qualifiedIdentifier(`T.${typeName}`, 'Bound'));
 	const asBound = foldBuilt === undefined || spreadTarget === null ? '' : ` as unknown as ${bound}`;
@@ -459,7 +460,7 @@ function emitBranchFrom(
 	else if (spellingType !== undefined) body.push(...ownOptionReads(node.kind, ownKeys));
 	const bareContent = canDirectFactoryCall ? undefined : lexedContentSlot(node);
 	const bareInterior = canDirectFactoryCall || slots.length === 0 ? undefined : bareInteriorText(node.kind, node);
-	const cfg = bareContent === undefined && bareInterior === undefined ? 'input' : '_cfg';
+	const cfg = bareContent === undefined && bareInterior === undefined && directSlot === undefined ? 'input' : '_cfg';
 	if (slots.length > 0) {
 		if (canDirectFactoryCall) {
 			const interiorSole = interiorSlotGuards(node.kind, node).some((guard) => guard.slot === soleField.name);
@@ -477,6 +478,16 @@ function emitBranchFrom(
 				const given = typeText(spelledType ?? widest);
 				body.push(`  if (${builtTest}) ${holdsNoNode ? returnOwnNode(node, given, kindEntries, nodeMap) : `return input${asBound === '' ? ` as unknown as ${given}` : asBound};`}`);
 			}
+		} else if (directSlot !== undefined) {
+			const configType = `T.${typeName}.LooseConfig${inputOptional ? ' | undefined' : ''}`;
+			body.push(
+				`  let _cfg = input as ${configType};`,
+				`  if (${inputOptional ? 'input !== undefined && ' : ''}!_isConfig(input)) {`,
+				`    if (isNodeOfKind(input, ${own})) return input as unknown as ${returnType};`,
+				`    _cfg = { ${quoteKey(directSlot.propertyName)}: input } as ${configType};`,
+				'  }',
+				...admitStatement(node.kind, nodeMap, kindEntries, '[_cfg]', 'config')
+			);
 		} else {
 			const bareKind =
 				bareInterior !== undefined

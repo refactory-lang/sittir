@@ -280,7 +280,8 @@ function projectLead(facts: BindingFacts, effect: LeadEffect, model: SlotModel, 
 		claims,
 		slots: projectedSlots(facts, variants, effect, indices, model),
 		containers: [...facts.containers, ...variants.containers.filter((copy, index) => facts.containers[index]!.kind in effect.variants && holdsContainer(model, copy))],
-		unclaimed: [...facts.unclaimed, ...variants.unclaimed.filter((_, index) => facts.unclaimed[index]!.kind in effect.variants)]
+		unclaimed: [...facts.unclaimed, ...variants.unclaimed.filter((_, index) => facts.unclaimed[index]!.kind in effect.variants)],
+		...(facts.emptySlots === undefined ? {} : { emptySlots: [...facts.emptySlots, ...(variants.emptySlots ?? []).filter((_, index) => facts.emptySlots![index]!.owner in effect.variants)] })
 	};
 }
 

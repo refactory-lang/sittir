@@ -1146,7 +1146,7 @@ One grammar as the bindings derivation sees it: its binding facts (bound to the 
 
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry`
 
-A grammar kind read as one vocabulary kind: the kind the claim captured (`claimed`; the kind itself unless the reader stores the captured node as a member's kind id, `readKinds`), the claim, its position in `bindings.scm` (`index`), the pins that tell its nodes apart (`Pin`), the tests on the nodes below it (`ChildTest`), the template it builds from when its predicate has named holes, and its own member routes (`slotsOf` under the entry's `guaranteedBy`). `spelled` marks an enum member the claim's tests of its own text were decided on (`readKinds`): those tests always hold on it, so its read test leaves them out and a flag the claim carries holds on every node of the member.
+A grammar kind read as one vocabulary kind: the kind the claim captured (`claimed`; the kind itself unless the reader stores the captured node as a member's kind id, `readKinds`), the claim, its position in `bindings.scm` (`index`), the pins that tell its nodes apart (`Pin`), the tests on the nodes below it (`ChildTest`), the template it builds from when its predicate has named holes, and its own member routes (`slotsOf` under the entry's `guaranteedBy`). `spelled` marks an enum member the claim's tests of its own text were decided on (`readKinds`): those tests always hold on it, so its read test leaves them out and a flag the claim carries holds on every node of the member. `emptySlots` names the list slots of its path that the kind never holds, as `bindings.scm` states them (`EmptySlotFact`).
 
 ### `packages/codegen/src/bindings/routes.ts::SlotRoute`
 
@@ -1301,6 +1301,22 @@ Why a claim of `uncapturedKinds` is refused, with its line, the kinds left out (
 ### `packages/codegen/src/bindings/routes.ts::unwrittenModifierText`
 
 Why a claim is refused whose modifier the read tests and no builder writes (`portable-modifier-unwritten`), with its line and the two ways out.
+
+### `packages/codegen/src/bindings/routes.ts::undeclaredSlotText`
+
+Why a claim or a wrapper is refused that reads a slot the vocabulary doesn't declare on its path in the features the language composes (`portable-slot-undeclared`), with its line and the three ways out. The map leaves such a slot out of the language's types, so without the refusal a read would carry a member no type shows.
+
+### `packages/codegen/src/bindings/routes.ts::unreadSlotText`
+
+Why generation stops where the vocabulary requires a slot on a path and one of its claims reads none (`portable-slot-unread`): the type of a read would promise a member the read lacks. It names the kind, its claim's line and the three ways out. A single value counts as read only where every node of the kind gives it, by a route with no optional step, by a capture the claim tests (`read-tests.ts::slotsTestedPresent`), as a list that reads empty (`readsEmptyWhenAbsent`), or by a text the form spells. A slot declared a list counts as read once a route names it, though a read leaves it out where its `emptyContainer` stamp keeps a missing container apart from an empty one. Each claim is asked by itself, and a slot a wrapper adds doesn't count: the kind also stands without the wrapper.
+
+### `packages/codegen/src/bindings/routes.ts::WrappedSlot`
+
+A slot a wrapper's claim gives to what it wraps: the wrapper's claim (`container`), the read entry it adds the slot to, and the slot's name.
+
+### `packages/codegen/src/bindings/routes.ts::wrappedSlots`
+
+Every `WrappedSlot` of a language: for each wrapper its bindings declare, each path its element can read as (`envelopeTargets`) with each slot the wrapper captures. Python's `decorated_definition` gives `decorators` to its functions and classes. The generator checks these names against the vocabulary, and the feature guard counts them as held.
 
 ### `packages/codegen/src/bindings/facts.ts::readsAbove`
 
@@ -1517,6 +1533,10 @@ The kind a wildcard pattern node (`(_)`, `_`) stands for in the facts: any kind 
 ### `packages/codegen/src/bindings/facts.ts::PredicateArgument`
 
 One argument of a predicate: a capture by name, or text.
+
+### `packages/codegen/src/bindings/facts.ts::EmptySlotFact`
+
+A list slot of a kind's path that the kind never holds, stated in `bindings.scm` with `#set! empty` (`((annotation_type_element_declaration) (#set! empty parameters))`), with its line. The read gives the slot as an empty list, and the build takes the list empty or left out for that kind.
 
 ### `packages/codegen/src/bindings/facts.ts::UnclaimedFact`
 
@@ -2246,11 +2266,11 @@ The path whose part the claimed kind's text reads as, from the pattern's `#set! 
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
 
-The place the claimed kind stands in, in one word, from the pattern's `#set! place <word>` directive on a claim at its top. Several kinds of a grammar can be claimed by one path and so show as one kind; where one of them reads narrower than that kind, the place names its type apart: rust's `((scoped_type_identifier) @identifier.scoped (#set! place type))` gives `QualifiedIdentifierInType`. A place on a kind no other kind is merged with is refused (`place-without-merge`).
+The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the narrowed read `QualifiedIdentifier.TypePath`. A kind outside a merge cannot name a narrowing (`place-without-merge`), and the claims of one kind cannot name two (`place-ambiguous`).
 
-### `packages/codegen/src/bindings/pinned-reader.ts::placeOf`
+### `packages/codegen/src/bindings/pinned-reader.ts::claimName`
 
-The word of a pattern's `#set! place` directive, or undefined without one. It refuses a directive with no word or with more than one, since the word becomes part of a type's name.
+Separates a claim's optional final PascalCase name from its vocabulary path. A lowercase segment, including a lower camel case name, stays in the path.
 
 ### `packages/codegen/src/bindings/facts.ts::ModelList::singleElementNoTrailingKinds`
 

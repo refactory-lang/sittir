@@ -586,7 +586,7 @@ describe('bindingPatterns', () => {
 
 describe('a directive the bindings do not read', () => {
 	it('refuses it by name', async () => {
-		await expect(readBindings('((token_tree_paren) @macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, part, place, reason and value/);
+		await expect(readBindings('((token_tree_paren) @macro.token_tree (#set! default))')).rejects.toThrow(/#set! default is not a bindings directive; the bindings read claim, empty, part, reason and value/);
 	});
 });
 
@@ -612,12 +612,23 @@ describe('the value directive', () => {
 		const facts = await readBindings('((true) @literal.number.integer (#set! value 0))');
 		expect(facts.claims.map((c) => [c.vocab, c.value])).toEqual([['literal.number.integer', 0]]);
 	});
-	it('states the place a claimed kind stands in with #set! place, and refuses it without one word or on a pattern that claims no kind at its top', async () => {
-		const facts = await readBindings('((scoped_type_identifier) @identifier.scoped (#set! place type))');
-		expect(facts.claims.map((c) => [c.kind, c.place])).toEqual([['scoped_type_identifier', 'type']]);
-		await expect(readBindings('((scoped_type_identifier) @identifier.scoped (#set! place))')).rejects.toThrow(/#set! place names the place the claimed kind stands in, in one word/);
-		await expect(readBindings('((scoped_type_identifier) @identifier.scoped (#set! place "a type"))')).rejects.toThrow(/#set! place names the place the claimed kind stands in, in one word/);
-		await expect(readBindings('((scoped_type_identifier path: (_) @qualifier) (#set! place type))')).rejects.toThrow(/#set! place stands on a claim of a kind/);
+	it('reads a final PascalCase segment as the narrowing of the top-level claim only', async () => {
+		const facts = await readBindings('(scoped_type_identifier) @identifier.scoped.TypePath\n(other) @identifier.scoped.typePath');
+		expect(facts.claims.map((c) => [c.vocab, c.place])).toEqual([['identifier.scoped', 'TypePath'], ['identifier.scoped.typePath', undefined]]);
+		await expect(readBindings('(owner (child) @identifier.scoped.TypePath)')).rejects.toThrow(/top-level/);
+		await expect(readBindings('((scoped_type_identifier) @identifier.scoped (#set! place type))')).rejects.toThrow(/#set! place is not a bindings directive/);
+	});
+	it('states the list a kind never holds with #set! empty, and refuses it without one slot name, on more than one kind or a capture, or twice for a slot', async () => {
+		const facts = await readBindings('(element) @declaration.member.method.signature\n((element) (#set! empty parameters))\n((element) (#set! empty thrown))');
+		expect(facts.emptySlots).toEqual([
+			{ owner: 'element', name: 'parameters', line: 2 },
+			{ owner: 'element', name: 'thrown', line: 3 }
+		]);
+		expect(facts.claims).toHaveLength(1);
+		for (const directive of ['#set! empty', '#set! empty a b', '#set! empty "a"']) await expect(readBindings(`((element) (${directive}))`)).rejects.toThrow(/#set! empty names the one slot of the kind that is always an empty list/);
+		for (const pattern of ['(element) @declaration.member.method.signature', '(element name: (_))', '(_)', '(element !name)', '(element)?', '(element)+', '[(element) (other)]', '(element) (other)', '(element (MISSING identifier))', '(element) (MISSING identifier)', '(element) (#set! reason "x")']) await expect(readBindings(`(${pattern} (#set! empty parameters))`)).rejects.toThrow(/#set! empty stands on a pattern of one kind and nothing else/);
+		await expect(readBindings('[((element) (#set! empty parameters)) ((other) (#set! empty parameters))]')).rejects.toThrow(/#set! empty stands on a pattern of one kind and nothing else/);
+		await expect(readBindings('((element) (#set! empty parameters))\n((element) (#set! empty parameters))')).rejects.toThrow(/#set! empty names parameters of element, which line 1 states already/);
 	});
 	it('says that a number is read by its exact value, and states no value then', async () => {
 		const facts = await readBindings('((float_literal) @literal.number.float (#set! value exact))');

@@ -1933,7 +1933,7 @@ export function buildUseClauses(...args: unknown[]) {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -1949,7 +1949,7 @@ function _buildUseClauses(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -2143,9 +2143,7 @@ function _buildStructPatternElements(
 }
 
 export function buildUseWildcardGroup(
-	value?: Admit<
-		TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
-	>
+	value?: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 ): T.UseWildcardGroup.Bound {
 	const { _path } = D.buildUseWildcardGroup$data(value);
 	return stageNode(TSKindId.UseWildcardGroup as const, { _path }) as unknown as T.UseWildcardGroup.Bound;
@@ -2167,7 +2165,7 @@ export function buildDynamicTypeElements(...args: unknown[]): T.DynamicTypeEleme
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2185,7 +2183,7 @@ export function buildAbstractTypeElements(...args: unknown[]): T.AbstractTypeEle
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2203,7 +2201,7 @@ export function buildBoundedTypeElements(...args: unknown[]): T.BoundedTypeEleme
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2489,21 +2487,21 @@ export function buildReferenceExpressionBare(value: Admit<T.Expression>): T.Refe
 }
 
 export function buildImplItemPositiveClause(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
 	const { _trait } = D.buildImplItemPositiveClause$data(value);
 	return stageNode(TSKindId.ImplItemPositiveClause as const, { _trait }) as unknown as T.ImplItemPositiveClause.Bound;
 }
 
 export function buildImplItemNegativeClause(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
 	const { _trait } = D.buildImplItemNegativeClause$data(value);
 	return stageNode(TSKindId.ImplItemNegativeClause as const, { _trait }) as unknown as T.ImplItemNegativeClause.Bound;
 }
 
 export function buildVisibilityModifierPublicScopePath(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression>
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 ): T.VisibilityModifierPublicScopePath.Bound {
 	const { _path } = D.buildVisibilityModifierPublicScopePath$data(value);
 	return stageNode(TSKindId.VisibilityModifierPublicScopePath as const, {
@@ -2828,12 +2826,7 @@ export function buildRangePatternBounded(
 
 export function buildRangePatternLowerBounded(
 	value: Admit<
-		| T.LiteralPattern
-		| TSKindId.SelfModule
-		| TSKindId.Super
-		| TSKindId.Crate
-		| T.Identifier
-		| T.QualifiedIdentifierInExpression
+		T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path
 	>
 ): T.RangePatternLowerBounded.Bound {
 	const { _start } = D.buildRangePatternLowerBounded$data(value);
@@ -2951,7 +2944,7 @@ export function buildMatchBlockArms(...args: unknown[]): T.MatchBlockArms.Bound 
 }
 
 export function buildParenthesizedTraitBound(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): T.ParenthesizedTraitBound.Bound {
 	const { _type } = D.buildParenthesizedTraitBound$data(value);
 	return stageNode(TSKindId.ParenthesizedTraitBound as const, { _type }) as unknown as T.ParenthesizedTraitBound.Bound;

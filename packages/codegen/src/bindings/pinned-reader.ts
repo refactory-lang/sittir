@@ -10,6 +10,7 @@ import type {
 	NamedNode,
 	NamedNodeExpressionArm,
 	NamedNodeGroup,
+	NamedNodePlain,
 	NegatedField,
 	Predicate,
 	ScmAPI,
@@ -17,7 +18,7 @@ import type {
 } from '@sittir/scm';
 import type { LeadMatch } from '@sittir/model/effects';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
-import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
+import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type EmptySlotFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
 import { type SlotSelector } from '@sittir/model/node-model-portable';
 
 type Kinds = LanguageEngine<ScmAPI>['kinds'];
@@ -89,6 +90,7 @@ interface Facts {
 	readonly containers: ContainerFact[];
 	readonly templates: TemplateFact[];
 	readonly unclaimed: UnclaimedFact[];
+	readonly emptySlots: EmptySlotFact[];
 }
 
 function stringValue(node: QueryString.Parsed | ImmediateString.Parsed): string {
@@ -678,7 +680,7 @@ function containerFact(
 	};
 }
 
-const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'part', 'place', 'reason', 'value']);
+const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'empty', 'part', 'reason', 'value']);
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -708,11 +710,27 @@ function partOf(declared: string | true | undefined, origin: PatternOrigin): str
 	return declared === true ? refuse(origin, '#set! part names the path whose part the capture reads as') : declared;
 }
 
-const PLACE = /^[a-z][a-z0-9_]*$/;
+function claimName(capture: string): Pick<ClaimFact, 'vocab' | 'place'> {
+	const dot = capture.lastIndexOf('.');
+	const suffix = capture.slice(dot + 1);
+	return dot > 0 && /^[A-Z][A-Za-z0-9]*$/.test(suffix) ? { vocab: capture.slice(0, dot), place: suffix } : { vocab: capture };
+}
 
-function placeOf(declared: string | true | undefined, origin: PatternOrigin): string | undefined {
-	if (declared === undefined || (declared !== true && PLACE.test(declared))) return declared;
-	return refuse(origin, '#set! place names the place the claimed kind stands in, in one word');
+function bareKindOf(top: PatternNode, origin: PatternOrigin): NamedNodePlain.Parsed | undefined {
+	if (top.$type !== K.Grouping || top.elements().length > 0) return undefined;
+	const [node, ...others] = expressionsOf(top, origin).flatMap(({ expression }) => (expression.$type === K.Predicate ? [] : [expression]));
+	return node?.$type === K.NamedNodePlain && others.length === 0 && node.elements().length === 0 && expressionsOf(node, origin).length === 0 ? node : undefined;
+}
+
+function emptySlotOf({ nodes, predicates }: Pattern, whole: PatternNode | undefined, origin: PatternOrigin): EmptySlotFact {
+	const stated = predicates.map((predicate) => predicate.parameters() ?? []).filter(([key]) => key?.$type === K.Identifier && leafText(key) === 'empty');
+	const [, name, ...more] = stated[0] ?? [];
+	if (stated.length !== 1 || more.length > 0 || name?.$type !== K.Identifier) refuse(origin, '#set! empty names the one slot of the kind that is always an empty list');
+	const bare = whole === undefined || predicates.length > 1 ? undefined : bareKindOf(whole, origin);
+	const held = nodes.find((v) => v.node === bare);
+	const owner = held === undefined ? null : kindOf(held);
+	if (owner === null || owner === WILDCARD) refuse(origin, '#set! empty stands on a pattern of one kind and nothing else, beside the claim of that kind');
+	return { owner, name: leafText(name), line: origin.line };
 }
 
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
@@ -720,8 +738,16 @@ function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
 	return typeof reason === 'string' ? reason : null;
 }
 
-function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin: PatternOrigin): void {
+function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: Facts, origin: PatternOrigin): void {
+	const { top, nodes, predicates } = pattern;
 	for (const key of directivesOf(predicates).keys()) if (!DIRECTIVES.has(key)) refuse(origin, `#set! ${key} is not a bindings directive; the bindings read ${[...DIRECTIVES].slice(0, -1).join(', ')} and ${[...DIRECTIVES].at(-1)}`);
+	if (directivesOf(predicates).has('empty')) {
+		const empty = emptySlotOf(pattern, whole, origin);
+		const other = facts.emptySlots.find(({ owner, name }) => owner === empty.owner && name === empty.name);
+		if (other !== undefined) refuse(origin, `#set! empty names ${empty.name} of ${empty.owner}, which line ${other.line} states already`);
+		facts.emptySlots.push(empty);
+		return;
+	}
 	const unclaimed = nodes.filter((v) => captures(v).includes(UNCLAIMED));
 	if (unclaimed.length > 0) {
 		const reason = reasonOf(predicates);
@@ -747,7 +773,7 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 		facts.containers.push(containerFact(ownerKind, element, nodes, tested, reasonOf(predicates), origin));
 		return;
 	}
-	const vocabs = nodes.flatMap((v) => captures(v).filter((name) => vocabCapture(v, name) && !isTokenClass(name)));
+	const vocabs = nodes.flatMap((v) => captures(v).filter((name) => vocabCapture(v, name) && !isTokenClass(name)).map((name) => claimName(name).vocab));
 	const templates = predicates.flatMap((predicate): TemplateFact[] => {
 		const template = templateOf(predicate);
 		return template === null ? [] : [{ vocabs, ...template }];
@@ -757,28 +783,25 @@ function patternFacts({ top, nodes, predicates }: Pattern, facts: Facts, origin:
 	for (const v of nodes)
 		if (captures(v).some((name) => tested.has(name))) for (let cursor: Visit | null = v; cursor !== null; cursor = cursor.parent) carried.add(cursor);
 	const claimed = new Map<Visit, number[]>();
-	const place = placeOf(directivesOf(predicates).get('place'), origin);
-	let placed = false;
 	for (const v of nodes) {
 		for (const name of captures(v)) {
 			if (!inClaimPosition(v, name, v === top) || !isClaim(v, name, v === top)) continue;
 			refuseConstrainedPlacement(v, name, top, carried, origin);
 			(claimed.get(v) ?? claimed.set(v, []).get(v))?.push(facts.claims.length);
-			const claim = claimFact(v, name, top, nodes, carried, claimPredicates, origin);
+			const { vocab, place } = claimName(name);
+			const claim = claimFact(v, vocab, top, nodes, carried, claimPredicates, origin);
+			if (place !== undefined && (claim.kind === null || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
 			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
-			const names = claim.kind !== null && atTop(v, top);
-			placed ||= names;
 			facts.claims.push({
 				...claim,
 				...(value === undefined ? {} : value === EXACT_VALUE ? { exact: true as const } : { value }),
 				...(part === undefined ? {} : { part }),
-				...(place === undefined || !names ? {} : { place }),
+				...(place === undefined ? {} : { place }),
 				...(templates[0] === undefined ? {} : { template: templates[0] })
 			});
 		}
 	}
-	if (place !== undefined && !placed) refuse(origin, '#set! place stands on a claim of a kind, at the top of its pattern');
 	for (const v of nodes) {
 		const slots: SlotFact[] = [];
 		for (const name of captures(v)) {
@@ -838,10 +861,10 @@ function patternsOf(
 }
 
 export async function readBindingsInProcess(text: string): Promise<BindingFacts> {
-	const facts: Facts = { claims: [], slots: [], containers: [], templates: [], unclaimed: [] };
+	const facts: Facts = { claims: [], slots: [], containers: [], templates: [], unclaimed: [], emptySlots: [] };
 	for (const { definition, ...origin } of await parsedPatterns(text)) {
 		for (const [top, inherited] of patternsOf(definition, []))
-			patternFacts(readPattern(top, inherited, origin), facts, origin);
+			patternFacts(readPattern(top, inherited, origin), top === definition ? top : undefined, facts, origin);
 	}
 	return facts;
 }

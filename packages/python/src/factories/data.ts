@@ -1343,7 +1343,7 @@ export function buildArgumentListElements$data(
 }
 
 export function buildListPatternCasePatterns$data(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ListPatternCasePatterns, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern');
@@ -1354,7 +1354,7 @@ export function buildListPatternCasePatterns$data(
 export function buildDictPatternElements$data(
 	elements:
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>],
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.DictPatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern');
@@ -1424,7 +1424,7 @@ export function buildTupleElements$data(
 }
 
 export function buildCaseTuplePatternElements$data(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.CaseTuplePatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
@@ -2139,7 +2139,7 @@ export function buildTypeParamParamSpec$data(value: Admit<T.Identifier>): Pick<T
 }
 
 export function buildParenthesizedPattern$data(
-	value: Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>
+	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
 ): Pick<T.ParenthesizedPattern, '_pattern'> {
 	const _pattern = value;
 	return { _pattern } as unknown as Pick<T.ParenthesizedPattern, '_pattern'>;
@@ -2287,7 +2287,7 @@ export function buildDecoratedDefinitionClassDeclaration$data(
 }
 
 export function buildBareTuplePattern$data(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.BareTuplePattern, '_elements' | '_delimiter'> {
 	const _elements = rejectBareText(

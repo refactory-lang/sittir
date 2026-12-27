@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except [a direct value](#a-direct-value) beside optional slots ([issue 1769](https://github.com/refactory-lang/sittir/issues/1769)), most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -71,7 +71,10 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 
 - **It is one value,** and it becomes what the config's slot makes of it: a text, a number, a node, a kind id or an array.
 - **A plain object is always the builder's own config.** A config for what the slot holds stands under the slot's name, so nothing is guessed from an object's keys.
-- **A slot the config may leave out isn't needed,** also where the grammar requires it and a default fills it.
+- **The needed slot is the one the grammar requires,** also where a default fills it: rust's `loopExpression(body)`. A slot of fixed text doesn't count, and neither does one the default form fixes. Where the grammar requires more, the builder takes its config, also where defaults would fill the others, since the config's type asks for them.
+- **A slot that only opens or closes is never given directly,** as the quote that opens rust's `stringLiteral`. Such a builder takes its config.
+- **A literal that reads its own text goes on doing so:** rust's `floatLiteral('1.5f32')` is the whole literal, suffix included.
+- **A node of the builder's own kind comes back as it is,** also where the needed slot could hold it. So `newExpression(aNewExpression)` is that node, and `new (new Foo)` needs `{ callee }`.
 - **Beside optional slots, only the default builders take it** (the user, 2026-12-26). The strict and the portable ones take their config.
 
 ### Enum members, words and numbers
@@ -573,6 +576,8 @@ A setter changes one slot, and nothing else is cleared for it (October 2026: "No
 - The portable builders add the parentheses, in a build and in a set inside a transform.
 - The strict and the loose builders refuse the operand by type where the types know its operator, so a built node's type carries the operator it was given. Where they don't, the operand is written as it is, and `'runtime'` throws.
 - A type that can't stand bare in its place, such as a union in an array type, is refused and never wrapped.
+
+To be decided with it (the user, 2026-12-27): whether the loose builders [choose the only kind that fits a bare node](https://github.com/refactory-lang/sittir/issues/1777), so that `g()` in a rust struct body is `..g()`. Until then the caller names the kind, as [section 2](#what-a-kind-may-write-around-it) says.
 
 ## 12. The portable surface
 

@@ -1867,7 +1867,7 @@ export function buildUseClauses$data(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.QualifiedIdentifierInExpression
+			| T.QualifiedIdentifier.Path
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -1973,7 +1973,7 @@ export function buildStructPatternElements$data(
 
 export function buildUseWildcardGroup$data(
 	value:
-		| Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression>
+		| Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 		| undefined
 ): Pick<T.UseWildcardGroup, '_path'> {
 	const _path = kindIdStorage<NonNullable<T.UseWildcardGroup['_path']>>(value);
@@ -1995,7 +1995,7 @@ export function buildDynamicTypeElements$data(
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2014,7 +2014,7 @@ export function buildAbstractTypeElements$data(
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2033,7 +2033,7 @@ export function buildBoundedTypeElements$data(
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.QualifiedIdentifierInType
+			| T.QualifiedIdentifier.TypePath
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2389,21 +2389,21 @@ export function buildReferenceExpressionBare$data(
 }
 
 export function buildImplItemPositiveClause$data(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 ): Pick<T.ImplItemPositiveClause, '_trait'> {
 	const _trait = value;
 	return { _trait } as unknown as Pick<T.ImplItemPositiveClause, '_trait'>;
 }
 
 export function buildImplItemNegativeClause$data(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType>
 ): Pick<T.ImplItemNegativeClause, '_trait'> {
 	const _trait = value;
 	return { _trait } as unknown as Pick<T.ImplItemNegativeClause, '_trait'>;
 }
 
 export function buildVisibilityModifierPublicScopePath$data(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression>
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path>
 ): Pick<T.VisibilityModifierPublicScopePath, '_path'> {
 	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPublicScopePath['_path']>>(value);
 	return { _path } as unknown as Pick<T.VisibilityModifierPublicScopePath, '_path'>;
@@ -2787,12 +2787,7 @@ export function buildRangePatternBounded$data(
 
 export function buildRangePatternLowerBounded$data(
 	value: Admit<
-		| T.LiteralPattern
-		| TSKindId.SelfModule
-		| TSKindId.Super
-		| TSKindId.Crate
-		| T.Identifier
-		| T.QualifiedIdentifierInExpression
+		T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier.Path
 	>
 ): Pick<T.RangePatternLowerBounded, '_start'> {
 	const _start = kindIdStorage<NonNullable<T.RangePatternLowerBounded['_start']>>(value);
@@ -3021,7 +3016,7 @@ export function buildMatchBlockArms$data(
 }
 
 export function buildParenthesizedTraitBound$data(
-	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier.TypePath | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): Pick<T.ParenthesizedTraitBound, '_type'> {
 	const _type = value;
 	return { _type } as unknown as Pick<T.ParenthesizedTraitBound, '_type'>;

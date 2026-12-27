@@ -63,7 +63,7 @@ bounds(many);
 `;
 
 it.skipIf(!isBootstrapped(bootstrapDir()))('a list slot holding folded kinds takes the narrowed value, its items or one array of them, and refuses the other forms of the fold', async () => {
-	const raw = await evaluateTempGrammar(UPSTREAM, '', { bindings: "edits: { scoped: [{ '.': merge('path', ['scoped', 'scoped_type']) }] }" });
+	const raw = await evaluateTempGrammar(UPSTREAM, '', { bindings: "edits: { scoped: [{ '.': merge('path', ['scoped', 'scoped_type'], { scoped: 'ExpressionPath', scoped_type: 'TypePath' }) }] }" });
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const root = fileURLToPath(new URL('../../../../..', import.meta.url));
 	const dir = mkdtempSync(join(root, '.list-slot-fold-'));

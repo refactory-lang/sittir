@@ -1365,12 +1365,12 @@ export function buildListPatternCasePatterns(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.CasePattern | T.SpreadPatternInCase>
+		Admit<T.CasePattern | T.SpreadPattern.Case>
 	>;
 	return _buildListPatternCasePatterns(elements, options);
 }
 function _buildListPatternCasePatterns(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	const { _item, _delimiter } = D.buildListPatternCasePatterns$data(elements, options);
@@ -1393,13 +1393,13 @@ export function buildDictPatternElements(...args: unknown[]) {
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>];
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>];
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
 	elements:
 		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
-		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>],
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	const { _item, _delimiter } = D.buildDictPatternElements$data(elements, options);
@@ -1579,12 +1579,12 @@ export function buildCaseTuplePatternElements(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.CasePattern | T.SpreadPatternInCase>
+		Admit<T.CasePattern | T.SpreadPattern.Case>
 	>;
 	return _buildCaseTuplePatternElements(elements, options);
 }
 function _buildCaseTuplePatternElements(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CaseTuplePatternElements.Bound {
 	const { _item, _delimiter } = D.buildCaseTuplePatternElements$data(elements, options);
@@ -2376,7 +2376,7 @@ export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParam
 }
 
 export function buildParenthesizedPattern(
-	value: Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>
+	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
 ): T.ParenthesizedPattern.Bound {
 	const { _pattern } = D.buildParenthesizedPattern$data(value);
 	return stageNode(TSKindId.ParenthesizedPattern as const, { _pattern }) as unknown as T.ParenthesizedPattern.Bound;
@@ -2550,12 +2550,12 @@ export function buildBareTuplePattern(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>
+		Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>
 	>;
 	return _buildBareTuplePattern(elements, options);
 }
 function _buildBareTuplePattern(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPattern.Case>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.BareTuplePattern.Bound {
 	const { _elements, _delimiter } = D.buildBareTuplePattern$data(elements, options);

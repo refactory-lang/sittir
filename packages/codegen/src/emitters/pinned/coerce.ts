@@ -127,7 +127,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 				? [ret(placedBy(place, v))]
 				: [
 						constant('placed', placedBy(place, v)),
-						ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never), t.unaryExpression({ operator: '!', argument: paren(t.binaryExpression.in({ left: dot(id('Symbol'), 'iterator') as never, right: v })) })])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
+						ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never)])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
 					];
 		const asItems = item.list === undefined ? [] : [when(item.list.takes === undefined ? isArray : binary(isArray, '&&', t.unaryExpression({ operator: '!', argument: call(id(item.list.takes), dot(v, '$type')) })), ret(call(id(item.name), t.array(t.spreadElement(v)), where)))];
 		const takesObject = item.emptyIsAbsent || item.list !== undefined || item.tagged !== undefined || item.config !== undefined;

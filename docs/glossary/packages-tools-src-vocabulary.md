@@ -121,6 +121,7 @@ The augmentation.
 - **Feature kinds:** each kind a feature adds is declared again in its namespace's module, extending the feature's stub (`interface X<G> extends alias.Q<G> {}`), so the base namespace exports it.
 - **Owned members:** each member a feature owns at a kind is merged into that kind as `readonly m?: gate.In<G, features.F, alias.Q<G>['m']>`. Its type is the stub's, and it is present only in a context that composes the feature.
 - **Levels:** every level gets `type Any<G>`, the union of its arms.
+- **Paths:** `Paths<G>` holds each kind at its path, gated on all of its `gates` (`gate.In<G, features.A & features.B, V.Q<G>>`).
 
 Entries are grouped by the module of their top-level namespace and nested into namespace blocks by `nest`. The imports name only what the file uses.
 
@@ -192,6 +193,14 @@ Every vocabulary file that holds a `SubKindOf` heritage, with the restated keys 
 ### `packages/tools/src/vocabulary/index.ts::restatedTests`
 
 The restated-member test (`restatedTest`) of each binding grammar whose composition the vocabulary declares, written to `tests/vocabulary-restated.test-d.ts` in the grammar's package, which the package's own type-check covers. Its key is relative to the vocabulary folder, like every other file the tool writes. It reads the expected failures (`UnfitRestated`) and refuses an entry that names no restated member, or that no grammar's test checks.
+
+### `packages/tools/src/vocabulary/plan.ts::Kind::gates`
+
+The features a language must compose to have the kind: its own, and those of the kinds on its inheritance line, without a feature another of them extends. `declaration.member.property.private` needs `ClassVisibility` and `AutoAccessors`, since a language without auto-accessors has none that is private. A text kind inherits nothing, so its own feature is its only gate: python has `type.primitive.string` and no bare `type.primitive`. The generated `Paths` and the feature guard both read it.
+
+### `packages/tools/src/vocabulary/plan.ts::composes`
+
+Whether a composition has a kind: it holds every one of the kind's `gates`. A path that is no kind has none to hold.
 
 ### `packages/tools/src/vocabulary/plan.ts::Kind::refines`
 

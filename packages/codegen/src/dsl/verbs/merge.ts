@@ -19,8 +19,8 @@ export function applyMerge({ name, kinds, places }: MergeEntry, ctx: VerbCtx, co
 	const held = new Set(kinds);
 	const kindAt = new Map<string, string>();
 	for (const [kind, place] of Object.entries(places ?? {})) {
-		if (!held.has(kind)) throw new VerbRefusal('merge-invalid', `'${kind}' has a place but is none of its kinds`);
-		if (kindAt.has(place)) throw new VerbRefusal('merge-invalid', `'${kindAt.get(place)}' and '${kind}' have the same place '${place}'`);
+		if (!held.has(kind)) throw new VerbRefusal('merge-invalid', `'${kind}' has a name for its narrowing but is none of its kinds`);
+		if (kindAt.has(place)) throw new VerbRefusal('merge-invalid', `'${kindAt.get(place)}' and '${kind}' both name their narrowing '${place}'`);
 		kindAt.set(place, kind);
 	}
 	const symbol = nativeRuleFn<(name: string) => unknown>('sym', 'symbol');
