@@ -3501,7 +3501,7 @@ Whether the node the edit was opened on holds its items by index, which decides 
 
 ### `packages/common/src/with-draft.ts::DraftEdit::owns`
 
-Whether a value a callback returned is part of a draft, so that no property of it is read to look for a promise.
+Whether a value a callback returned is part of a draft: a view, a node a draft builder made or a list shown as an array (`isDraftArray`). A slot of such a part may be named `then`, so no property of it is read to look for a promise. An array of the caller's own is no part of a draft, nor is the one `splice` returns.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::itemOf`
 
@@ -3728,6 +3728,10 @@ The place at a final position: the number an original had, or the value put ther
 ### `packages/common/src/draft-list.ts::DraftList::parts`
 
 The final list in order as runs of original positions and places: a place for each item put in, each original replaced and each original read that `stays` does not keep, `undefined` for a hole, and a `KeptRun` for every stretch of originals in between, read or not. Its work grows with the pieces of the order and with what was read, not with the list's length.
+
+### `packages/common/src/draft-list.ts::isDraftArray`
+
+Whether `value` is an array a draft shows one of its lists as, before the draft ends.
 
 ### `packages/common/src/draft-list.ts::draftArray`
 

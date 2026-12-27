@@ -440,6 +440,10 @@ const LIST_METHODS: ReadonlyMap<string, Method> = new Map(
 	])
 );
 
+export function isDraftArray(value: object): boolean {
+	return shown.has(value);
+}
+
 export function draftArray(list: DraftList, face: DraftArrayFace): { readonly proxy: unknown[]; readonly revoke: () => void } {
 	const named = (key: string | symbol): object | undefined => (face.members !== undefined && key in face.members ? face.members : undefined);
 	const { proxy, revoke } = Proxy.revocable<unknown[]>([], {

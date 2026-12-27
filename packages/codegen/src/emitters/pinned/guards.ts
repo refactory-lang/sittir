@@ -140,7 +140,6 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 				body: call(id(over), t.arrowFunction.callSignature({ parameters: parameters(parameter('kind', 'number')), returnType: t.typeAnnotation(boolean), body: binary(id('kind'), '===', id('id')) }))
 			})
 		);
-	const undefinedId = id('undefined');
 	const numbers = t.readonlyType(t.arrayType(kinds.NumberKeyword));
 	const inRun = ([first, last]: IdRun): Expression => {
 		if (first === last) return binary(id('kind'), '===', num(first));

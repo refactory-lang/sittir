@@ -316,6 +316,25 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(text(node)).toBe(source);
 		});
 
+		it('refuses a list that is a promise, and calls nothing on it', () => {
+			const node = fn();
+			const then = vi.fn();
+			for (const result of [promiseLike([] as unknown[], then), promiseLike([node], then)]) expect(() => edit(node, (draft) => ((draft.name = 'changed'), result))).toThrow('a draft callback is synchronous; it returned a promise');
+			expect(then).not.toHaveBeenCalled();
+			expect(text(node)).toBe(source);
+		});
+
+		it('takes the draft itself, a list of it and what the methods of that list return', () => {
+			const outcomes: readonly (readonly [callback: Callback, output: string])[] = [
+				[(draft) => draft, source],
+				[(draft) => draft.parameters, source],
+				[(draft) => draft.parameters.reverse(), 'fn foo(c: C, b: B, a: A) {}'],
+				[(draft) => draft.parameters.splice(1, 1), 'fn foo(a: A, c: C) {}'],
+				[(draft, build) => draft.parameters.push(build.parameter({ name: 'd', type: build.identifier('D') })), 'fn foo(a: A, b: B, c: C, d: D) {}']
+			];
+			for (const [callback, output] of outcomes) expect(text(edit(fn(), callback)), String(callback)).toBe(output);
+		});
+
 		it('takes no notice of any other result, a function and a list among them', () => {
 			for (const result of [() => 42, class {}, [1], promiseLike({}, 'later'), 'then', 42, null]) expect(text(edit(fn(), (draft) => ((draft.name = 'bar'), result))), String(result)).toBe(source.replace('foo', 'bar'));
 		});

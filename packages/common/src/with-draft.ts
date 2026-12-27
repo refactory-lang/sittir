@@ -5,7 +5,7 @@ import { arenaRefOf } from './built-ref.ts';
 import { Delimiter } from './delimiter.ts';
 import { DraftNode, GIVEN_ELSEWHERE, type DraftData, type DraftOptionsData, type DraftSession } from './draft.ts';
 import type { DraftFunctions, DraftStep } from './draft-kinds.ts';
-import { draftArray, DraftList, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
+import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, type DraftPlace, type ListPiece } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
@@ -256,7 +256,7 @@ export class DraftEdit implements PartEdit {
 	}
 
 	owns(value: object): boolean {
-		return value instanceof DraftView || value instanceof DraftNode || Array.isArray(value);
+		return value instanceof DraftView || value instanceof DraftNode || isDraftArray(value);
 	}
 
 	itemOf(view: object): DraftItem {

@@ -147,7 +147,8 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		],
 		['leaves a list with a hole', (draft) => void delete draft.parameters[0], 'has no item at 0'],
 		['returns a promise', (draft) => ((draft.name = 'z'), Promise.resolve()), 'a draft callback is synchronous; it returned a promise'],
-		['returns a function that is a promise', (draft) => ((draft.name = 'z'), promiseLike(() => 42)), 'a draft callback is synchronous; it returned a promise']
+		['returns a function that is a promise', (draft) => ((draft.name = 'z'), promiseLike(() => 42)), 'a draft callback is synchronous; it returned a promise'],
+		['returns a list that is a promise', (draft) => ((draft.name = 'z'), promiseLike([])), 'a draft callback is synchronous; it returned a promise']
 	];
 
 	it.each(attempts)('keeps the tree, its views and its read when the callback %s', (_, callback, refusal) => {
