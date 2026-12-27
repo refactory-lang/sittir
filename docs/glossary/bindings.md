@@ -1302,6 +1302,22 @@ Why a claim of `uncapturedKinds` is refused, with its line, the kinds left out (
 
 Why a claim is refused whose modifier the read tests and no builder writes (`portable-modifier-unwritten`), with its line and the two ways out.
 
+### `packages/codegen/src/bindings/routes.ts::undeclaredSlotText`
+
+Why a claim or a wrapper is refused that reads a slot the vocabulary doesn't declare on its path in the features the language composes (`portable-slot-undeclared`), with its line and the three ways out. The map leaves such a slot out of the language's types, so without the refusal a read would carry a member no type shows.
+
+### `packages/codegen/src/bindings/routes.ts::unreadSlotText`
+
+Why generation stops where the vocabulary requires a slot on a path and no claim on it reads one (`portable-slot-unread`): the type of a read would promise a member the read lacks. It names every kind that reads as the path, the first claim's line and the two ways out.
+
+### `packages/codegen/src/bindings/routes.ts::WrappedSlot`
+
+A slot a wrapper's claim gives to what it wraps: the wrapper's claim (`container`), the read entry it adds the slot to, and the slot's name.
+
+### `packages/codegen/src/bindings/routes.ts::wrappedSlots`
+
+Every `WrappedSlot` of a language: for each wrapper its bindings declare, each path its element can read as (`envelopeTargets`) with each slot the wrapper captures. Python's `decorated_definition` gives `decorators` to its functions and classes. The generator checks these names against the vocabulary, and the feature guard counts them as held.
+
 ### `packages/codegen/src/bindings/facts.ts::readsAbove`
 
 Whether a claim tests a node above or beside the claimed one: a predicate or a child fact whose site climbs at least one step.

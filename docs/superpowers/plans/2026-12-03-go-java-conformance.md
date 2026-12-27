@@ -59,15 +59,15 @@ go/ast, javac and the JLS are from memory and were not checked. "After" and "Edi
 - Tasks 2–6, as amended below.
 
 **Follow-up, a separate PR (tooling):**
-- Task 1: `Fits` checks every member a path reads and every member it requires, with the `reads` that § Expected generated diff names;
+- Task 1: generation stops at a slot a language reads and the vocabulary lacks, and at one the vocabulary requires and the language never reads;
 - J39's label alias, `alias($.identifier, $.label_name)`, which needs a derive fix in codegen;
-- E10i: the vocabulary generator gates a refinement on its own feature and its parent kind's owner together, and the feature guard holds a refinement only where both are composed. It lowers Go's and Java's guard ceilings to 0;
+- E10i: the vocabulary generator gates a refinement on its own feature and its parent kind's owner together, and the feature guard holds a refinement only where both are composed. Measured on 2026-12-26, it takes 9 of Go's 179 guard rows and 39 of Java's 233. The rest need features split (E10). Both are issue 1762, which lowers the two ceilings to 0;
 - the feature guard's base side: today the guard checks only terms a feature owns, so a base term a language's reads don't hold goes unreported, though the spec moves such core content into a feature. The guard gains that side, with a census of today's base terms first (not checked: how many it finds);
 - E9's replaced member: a feature folder declares the member its feature replaces (`GoDeclarations` replaces `name` on E9's five paths, `ConstantDeclaratorLists` on `declaration.constant`, and `FieldDeclaratorLists` on `declaration.member.field`; on `declaration.variable` nothing replaces it, since a declarator is itself a `declaration.variable{name}`). Each language's map then marks the member absent in its `$forms` where the language composes that feature, and required where the language lacks such a feature and every claim reads it. The spec's §4.4 gains that third source first. It changes `tool vocabulary-features` and the map's emitter (`mapFormsOf`, which today takes absent and required members only from the tests that choose a path's forms);
 - rust's empty outer block doc comment (engine-api's probe, 2026-12-06): `{ $path: 'comment.block.doc', $value: '' }` builds `/***/`, which rustc and tree-sitter both lex as a plain block comment, so it reads back as `{ $path: 'comment.block', $value: '*' }`. The build writes text that reads as another path. It isn't a grammar variance, and it predates the rule-library branch. Its fix is this PR's to propose;
 - any row that hits stop 7 or 8 because it needs a codegen or bindings-machinery change. It moves here, as J39 did. Not checked: whether E1's alias needs J39's fix (it also aliases a visible rule).
 
-The follow-up's base is master after the renames PR, whose N9 and N26 clear python's last misfits (Task 1 Step 5).
+The follow-up's base is master after the renames PR, whose N9 and N26 clear python's last misfits.
 
 ## Names on the rule-library branch
 
@@ -110,7 +110,7 @@ These are shapes and names that items 1–9 don't cover. Writing the rows turned
 | O22 | `for (i = 0, j = 0; …; i++, j--)` | `content`, `updates` | `initializers: [...]` and `increments: [...]`, always lists, gated on Java (javac `JCForLoop{init, step}` are lists; Java has no comma operator). A declaring init, `for (int i = 0, j = 0; …)`, is one `declaration.variable` in `initializers` | `{…, initializers: [...], increments: [...]}` | — |
 | O23 | `synchronized (l) { … }`; `yield v;`; `A::b`; `@A String`; `@interface A {}`; `requires transitive m;` | unclaimed | `statement.lock{value, statements}`, with `synchronized` its synonym (C#'s `lock`; the C# pass); `statement.break{expression: v}`, a break leaving its switch expression with a value, as rust's `break v` (`valued-blocks`; the C# pass); `expression.member_reference{object, name}` (lands on the rule-library branch, engine-api, at the user's direction, with Java's member reads; this plan only checks it); `type.annotated{attributes, type}`; `declaration.type.interface.annotation`; `clause.module.requires{name, transitive?, static?}`; `.exports{name, modules?}` and `.opens{name, modules?}`, `modules` the `to` list of a qualified export (the JLS's module names, javac's `moduleNames`); `.uses{name}`; and `.provides{name, providers}`, `providers` the `with` list (the JLS's service providers, javac's `implNames`) (javac `JCSynchronized`, `JCYield`, `JCMemberReference`, `JCAnnotatedType`, `Flags.ANNOTATION`, `JCRequires`…) | `{$path: 'statement.break', expression: 'v'}` | not taken: `statement.synchronized`, `statement.yield` |
 | J16q | `Inner(Outer Outer.this)`; `void f(@A Foo this)`; the upstream entry `Inner3(G.Inner1<T>.Inner2 G.Inner1.Inner2.this)` (a JDK test that javac compiles) | the qualifier is unfielded `identifier*` children, read as `identifiers`; the contract's receiver has `name?: never` | `declaration.parameter.receiver{type, attributes?, qualifier?}`: `qualifier` is the enclosing class's name, one `identifier` or `identifier.qualified`, as javac holds it in one name expression (`JCVariableDecl.nameexpr`, `Outer.this`). An inner class's constructor needs it (JLS §8.4), so a rebuild that drops it prints `Outer this`, which javac rejects (not checked). Grammar: `receiver_parameter`'s `repeat(seq($.identifier, '.'))` is reauthored as `optional(seq(field('qualifier', choice($.identifier, $.scoped_identifier)), '.'))` (`misreads-valid-syntax`: tree-sitter reads flat what javac nests), witnessed by the upstream entry. Bindings: `(receiver_parameter qualifier: (_) @qualifier)`. `qualifier?` is an API row in a feature only Java composes (E10). Not checked: that the reauthor generates without a conflict (stop 8) | `{$path: 'declaration.parameter.receiver', type: 'Outer', qualifier: 'Outer'}` → `Outer Outer.this` | ruled (a) by the user, 2026-12-04. Rejected: (b) narrow the grammar to one identifier, as the JLS's `[Identifier .] this`, which changes the upstream entry's parse, though javac accepts it; (c) leave it unread, which loses a required qualifier on rebuild |
-| E10i | Go: `declaration.type.enum.private`; Java: `declaration.member.field.signature.private` (rows like Go's `declaration.constant.public.internal`, whose parent Go holds, are partial holdings and split in place) | the guard counts a refinement a feature owns wherever the language composes that feature, even where the kind it refines belongs to a feature the language doesn't compose. In Go's map, `declaration.type.enum.public` is gated on `ModuleVisibility` alone, so it's a path while `declaration.type.enum` is `Missing<Enumerations>` | **(a)** the follow-up (tooling): the vocabulary generator gates such a refinement on its own feature and its parent's owner together (`In<G, ModuleVisibility & Enumerations, …>`; the spec's §4.4 already gates a member along its inheritance line), and the guard holds a refinement only where both are composed. Until then Go's and Java's guard ceilings sit at their count after the in-place splits, and the follow-up lowers them to 0 | Go's map has no `declaration.type.enum.public`; rust's, which composes both, keeps it | ruled (a) by the user, 2026-12-04. Rejected: (b) in place, one sub-feature per pair of features, extending both (`ModuleVisibility` with `Enumerations`, with `Traits`, …), each listed in the compositions that hold it |
+| E10i | Go: `declaration.type.enum.private`; Java: `declaration.member.field.signature.private` (rows like Go's `declaration.constant.public.internal`, whose parent Go holds, are partial holdings and split in place) | the guard counts a refinement a feature owns wherever the language composes that feature, even where the kind it refines belongs to a feature the language doesn't compose. In Go's map, `declaration.type.enum.public` is gated on `ModuleVisibility` alone, so it's a path while `declaration.type.enum` is `Missing<Enumerations>` | **(a)** the follow-up (tooling): the vocabulary generator gates such a refinement on its own feature and its parent's owner together (`In<G, ModuleVisibility & Enumerations, …>`; the spec's §4.4 already gates a member along its inheritance line), and the guard holds a refinement only where both are composed. Until then Go's and Java's guard ceilings sit at their count after the in-place splits, and the follow-up lowers them by its own rows (9 and 39, measured on 2026-12-26); the feature splits take the rest | Go's map has no `declaration.type.enum.public`; rust's, which composes both, keeps it | ruled (a) by the user, 2026-12-04. Rejected: (b) in place, one sub-feature per pair of features, extending both (`ModuleVisibility` with `Enumerations`, with `Traits`, …), each listed in the compositions that hold it |
 
 Not checked: whether a kind no path claims, once a flattened slot holds it, is a misfit `Fits` reports (`V.Unmapped` against the slot's default). If it isn't, O8–O10, O13 and O23 still stand, since today those kinds read raw.
 
@@ -540,43 +540,24 @@ A flattened slot (R1, J15, J38) holds kinds that read raw today: Go's `go_statem
 - typescript's `src/portable/*`: E2's switch read;
 - the renames-plan rows on the branch: `packages/{typescript,python,rust}/**` and their native crates, at those rows' kinds and at the parse-tree fields of their grammar edits.
 
-The follow-up's Task 1 adds `reads` to every grammar's `src/portable/map.ts`.
+The follow-up's Task 1 changes no generated file.
 
 Anything else is stop 5.
 
 ## Tasks
 
-### Task 1: `Fits` checks every member, tests first
+### Task 1: Generation checks every slot a path reads or requires, tests first
 
 **The follow-up PR** (tooling; § Where each row lands), on master after the renames PR.
 
-**Files:** `packages/types/src/vocabulary/map.ts` (`GrammarMap`, `Fits`); `packages/codegen/src/emitters/overlays/portable/grammar-map.ts` (`emitGrammarMap`); `packages/types/tests/vocabulary-consumers.test-d.ts`; `packages/codegen/src/emitters/overlays/portable/__tests__/grammar-map.test.ts`.
+**Where the check goes (2026-12-26):** in the generator, not in `V.Fits`. A member `reads` in every map would have become public API with the maps themselves, for a check only we use. The generator knows both facts, and its message names the path, the slot and the line in `bindings.scm`. `Fits` keeps its check of the overrides.
 
-**Today:** `Fits` walks `G['overrides']` only. `mapSlots` drops a read slot the path's contract lacks (its `slotted` filter), so the map never shows it. A path with no override is never checked, and nothing compares a required contract member with what is read.
+**Files:** `packages/codegen/src/emitters/overlays/portable/index.ts` (`slotsRead`, `undeclaredSlots`, `unreadSlots`); `packages/codegen/src/bindings/routes.ts` (`wrappedSlots`, which the feature guard shares, and the two texts); `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts` (`REFUSED_PORTABLE_CODES`); `packages/codegen/src/emitters/overlays/portable/__tests__/slots-checked.test.ts`; `packages/tools/tests/feature-guard.test.ts`.
 
-- [ ] **Step 1: Write the failing tests.** In `vocabulary-consumers.test-d.ts`, three fixture maps over one contract path:
-  - one whose `reads` names a member the contract lacks: `// @ts-expect-error` on `Assert<Fits<…>>`;
-  - one whose `reads` leaves out a member every form of the contract requires: `// @ts-expect-error`;
-  - one that matches: `Assert<Fits<…>>` holds.
-
-  In `grammar-map.test.ts`, a case asserting that `emitGrammarMap` writes `reads` for a path with no override, holding a slot its contract lacks.
-- [ ] **Step 2: Run** `pnpm run type-check:tests` and `pnpm exec vitest run packages/codegen/src/emitters/overlays/portable/__tests__/grammar-map.test.ts`. Expected: the two `@ts-expect-error` lines are unused (TS2578), and the emitter case fails.
-- [ ] **Step 3: Implement.**
-  - `GrammarMap` gains `readonly reads: { readonly [path: string]: string }`, and `Contract` sets it `{}`.
-  - `emitGrammarMap` writes `readonly reads: { readonly '<path>': '<m>' | … }` for every path the build table holds arms for. The members are every arm's `slots`, `readOnly`, `content` and `sole` route names, without `$` members: the census's own measure. They are taken before `mapSlots`' `slotted` filter.
-  - `Fits` gains two checks over `G['reads']`:
-    - a member not in `keyof Defaults<G>[P]` is `Misfit<P, M>`;
-    - a member every union member of `Defaults<G>[P]` requires (no `$` member, and not one `G['decided']` decides for `P`) that `G['reads'][P]` lacks is `Misfit<P, M>`.
-
-    A path not in `Defaults<G>` is `Misfit<P, '$path'>`.
-- [ ] **Step 4: Run** Step 2's commands. Expected: both pass.
-- [ ] **Step 5: Regenerate** (the Global Constraints command), then type-check each grammar package with `tsrs --noEmit --noErrorTruncation`. Expected:
-  - typescript and rust: no misfit;
-  - python: none (the renames plan's N9, N26 and C3 resolved its three);
-  - go and java: only the follow-up's rows (J39's label, and any row moved here).
-
-  A typescript, rust or python misfit is stop 2.
-- [ ] **Step 6: Commit** (`feat(types): Fits checks every member a path reads and every member it requires`).
+- [x] **Step 1: Write the failing tests**, on a fixture grammar: a claim or a wrapper that reads a slot the vocabulary lacks, or one of a feature the language doesn't compose, is `portable-slot-undeclared`; a required slot nothing reads is `portable-slot-unread`, unless its feature is left out or it is optional.
+- [x] **Step 2: Implement** both as diagnostics that stop generation.
+- [x] **Step 3: Regenerate.** No generated file changes. In python, rust, typescript, go and java, no slot is undeclared and no required slot is unread (a census of about 940 required slots before the check found none either).
+- [x] **Step 4: The feature guard covers Go and Java**, at 179 and 233 rows as ceilings that only fall. C# has no bindings, so it can't be measured yet.
 
 ### Task 2: Census at the base
 
