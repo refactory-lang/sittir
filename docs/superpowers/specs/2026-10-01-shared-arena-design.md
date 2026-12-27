@@ -204,7 +204,7 @@ pub enum FunctionModifiersModifierNodeSlot {
   and `list` flags would repeat those facts and are not emitted. Neither mode is guessed from a
   field's spelling or from a struct happening to contain one field or a vector.
 - **Record stamps describe the shared wire layout.** `words`, `word`, `width`, `run` and `bit`
-  come from one codegen layout pass, also consumed by JavaScript's `records.ts`. Rust field
+  come from one codegen layout pass, which also writes the words into JavaScript's arena builders (`factories/records.ts`). Rust field
   types independently supply minimum cell requirements, which the derive checks against these
   stamps. These checks do not derive another layout or repeat slot arity/admission metadata.
 - **Only a blank option has a blank arm.** An optional slot registered as a preference (the model's

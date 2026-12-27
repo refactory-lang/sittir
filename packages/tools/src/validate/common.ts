@@ -418,7 +418,7 @@ const reparseHostsCache = new Map<string, ReparseHosts>();
 export async function loadReparseHosts(grammar: string): Promise<ReparseHosts> {
 	const cached = reparseHostsCache.get(grammar);
 	if (cached !== undefined) return cached;
-	const { reparseHosts: loaded } = await loadNodeModel(grammar);
+	const { reparseHosts: loaded } = await requireNodeModel(grammar);
 	reparseHostsCache.set(grammar, loaded);
 	return loaded;
 }
@@ -618,7 +618,7 @@ export async function loadPathReader(grammar: string): Promise<((node: { readonl
 }
 
 export async function loadDelimiterSpellings(grammar: string): Promise<Readonly<Record<string, DelimiterSpelling>>> {
-	const { delimiterFacets, tokenInteriors: interiors } = await loadNodeModel(grammar);
+	const { delimiterFacets, tokenInteriors: interiors } = await requireNodeModel(grammar);
 	const table = readPortableTable(grammar);
 	const kindIdFromName = await loadKindIdFromName(grammar);
 	const spelled = (kind: string, facets: Readonly<Record<string, DelimiterFacet>>): Readonly<Record<string, DelimiterFacet>> => {
@@ -654,9 +654,14 @@ export async function loadNodeModel(grammar: string): Promise<LoadedNodeModel> {
 	return raw === undefined ? EMPTY_NODE_MODEL : parseNodeModel(raw);
 }
 
+async function requireNodeModel(grammar: string): Promise<LoadedNodeModel> {
+	if (readNodeModelFile(grammar) === undefined) throw new Error(`grammar '${grammar}' has no node model at ${nodeModelPath(grammar, NODE_MODEL_FILE)}`);
+	return loadNodeModel(grammar);
+}
+
 export async function loadBuilders(grammar: string): Promise<Readonly<Record<string, FactoryEntry>>> {
 	const module = await requireGrammarModule(grammar, 'factories/raw.ts');
-	const { rawFactoryNames } = await loadNodeModel(grammar);
+	const { rawFactoryNames } = await requireNodeModel(grammar);
 	return Object.fromEntries(
 		Object.entries(rawFactoryNames).map(([kind, name]) => {
 			const builder = module[name];

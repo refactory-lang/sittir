@@ -1814,7 +1814,7 @@ arrives as a coordinate the slot carrier slices.
 
 Emits the render module for a grammar: `node.rs` (the node
 types, their `Display` impls and the per-kind render functions), the
-inputs of the options module and of `records.ts`,
+inputs of the options module, and
 the record layouts the node structs stamp. Takes the emitted bodies —
 the per-kind bodies are what the render functions and the validators'
 sidecar are both read from — the assembled node map, and the parser's
@@ -11700,7 +11700,8 @@ The one derivation of a struct's record layout. The presence bits fill words
 from `RECORD_HEADER_WORDS`, 32 to a word, each count slot takes the next
 word, and each cell takes the next word, in slot order. Codegen is the single source of every word and bit: Rust reads
 them from each slot's `#[slot(…)]` and the struct's `#[node(words = …)]`,
-JavaScript from `records.ts`, and neither computes one. A slot's one
+JavaScript's arena builders (`factories/records.ts`) have each word written into
+their code, and neither computes one. A slot's one
 attribute holds its read facts and its layout together.
 
 A record holds structure, and its side record holds layout. Every record
@@ -13982,7 +13983,7 @@ needs no semicolon.
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleParts`
 
-What one `emitRenderModule` pass gives: the inputs `node.rs`, `options.rs` and `records.ts` are written from, which the pinned builders write afterwards, and the helper slot reads.
+What one `emitRenderModule` pass gives: the inputs `node.rs` and `options.rs` are written from, which the pinned builders write afterwards, and the helper slot reads.
 
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleDraft`
 
@@ -13990,7 +13991,7 @@ The render module before `options.rs` and the hash files are written, with the g
 
 ### `packages/codegen/src/emitters/render-module.ts::completeRenderModule`
 
-Writes `node.rs`, `options.rs`, the two hash files and `records.ts` for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
+Writes `node.rs`, `options.rs` and the two hash files for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RenderHashEmitInput`
 

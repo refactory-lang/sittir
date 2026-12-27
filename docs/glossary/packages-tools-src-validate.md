@@ -1140,7 +1140,7 @@ A read leaf that carries `$text`, whose shown kind has a token interior and whos
 
 ### `packages/tools/src/validate/common.ts::loadBuilders`
 
-A grammar's strict builders by kind, read from its `factories/raw.ts` by the names the node model gives (`rawFactoryName`). A name the module doesn't export is an error that says which kind it belongs to, so a builder the generator lost fails the run instead of leaving its kind unchecked.
+A grammar's strict builders by kind, read from its `factories/raw.ts` by the names the node model gives (`rawFactoryName`). A name the module doesn't export is an error that says which kind it belongs to, so a builder the generator lost fails the run instead of leaving its kind unchecked. A grammar without a node model is an error too (`requireNodeModel`), here and in `loadReparseHosts` and `loadDelimiterSpellings`: taken for empty, it would leave everything unchecked.
 
 ### `packages/tools/src/validate/common.ts::loadScopedBuilders`
 
