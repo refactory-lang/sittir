@@ -1308,7 +1308,7 @@ Why a claim or a wrapper is refused that reads a slot the vocabulary doesn't dec
 
 ### `packages/codegen/src/bindings/routes.ts::unreadSlotText`
 
-Why generation stops where the vocabulary requires a slot on a path and one of its claims reads none (`portable-slot-unread`): the type of a read would promise a member the read lacks. It names the kind, its claim's line and the three ways out. A single value counts as read only where every node of the kind gives it, by a route with no optional step, as a list that reads empty (`readsEmptyWhenAbsent`), or by a text the form spells. A slot declared a list counts as read once a route names it, though a read leaves it out where its `emptyContainer` stamp keeps a missing container apart from an empty one. Each claim is asked by itself, and a slot a wrapper adds doesn't count: the kind also stands without the wrapper.
+Why generation stops where the vocabulary requires a slot on a path and one of its claims reads none (`portable-slot-unread`): the type of a read would promise a member the read lacks. It names the kind, its claim's line and the three ways out. A single value counts as read only where every node of the kind gives it, by a route with no optional step, by a capture the claim tests (`read-tests.ts::capturesTestedPresent`), as a list that reads empty (`readsEmptyWhenAbsent`), or by a text the form spells. A slot declared a list counts as read once a route names it, though a read leaves it out where its `emptyContainer` stamp keeps a missing container apart from an empty one. Each claim is asked by itself, and a slot a wrapper adds doesn't count: the kind also stands without the wrapper.
 
 ### `packages/codegen/src/bindings/routes.ts::WrappedSlot`
 

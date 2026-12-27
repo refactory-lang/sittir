@@ -78,6 +78,14 @@ describe("a path's slots against the vocabulary's", () => {
 		expect(checked(await marked({ optional: true }))).toEqual([]);
 	});
 
+	it('agree where the claim tests the text of what it reads the slot from, so a node without it reads as another path', async () => {
+		const slots = { of: { optional: false } };
+		const vocabulary = declaredVocabulary({ 'declaration.variable': { name: false, value: false }, 'declaration.function': { ...slots, mark: false }, 'declaration.function.marked': { ...slots, label: { optional: false } }, identifier: {} });
+		const marked = (test: string) => emit(vocabulary, claims, '(marked) @declaration.function', '(marked of: (_) @of)', `((marked mark: (_)? @label) @declaration.function.marked ${test})`);
+		expect(checked(await marked('(#eq? @label "yes")'))).toEqual([]);
+		expect(checked(await marked('(#eq? @declaration.function.marked "x=y;")'))).toMatchObject([{ code: 'portable-slot-unread', slot: 'label' }]);
+	});
+
 	it('agree where a claim states empty the required list its kind lacks', async () => {
 		const required = variable({ name: false, value: false, labels: { optional: false, arity: 'list' } });
 		expect(checked(await emit(required, claims))).toEqual([{ code: 'portable-slot-unread', path: 'declaration.variable', kinds: ['item'], slot: 'labels', line: 1 }]);

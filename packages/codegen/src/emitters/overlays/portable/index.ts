@@ -15,7 +15,7 @@ import { emitPortableNodeModel } from './node-model.ts';
 import { familyCoverageOf } from './covered.ts';
 import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@sittir/model/render-body';
-import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
+import { capturesTestedPresent, ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface, fixedTextsOf } from './surface.ts';
 import { claimedTextsOf } from './guarded-paths.ts';
 import { descendants, namespaceTree } from './namespaces.ts';
@@ -224,11 +224,13 @@ const alwaysReads = (arm: PortableBuildArm, slot: string): boolean =>
 
 function unreadSlots({ vocabulary }: GrammarInput, { readEntries }: GrammarRoutes, table: PortableBuildTable, typeOf: (kind: string) => number | undefined): readonly PickDiagnostic[] {
 	return [...readEntries].flatMap(([kind, entries]) =>
-		entries.flatMap(({ vocab, claim, slots, emptySlots = [] }) => {
+		entries.flatMap((entry) => {
+			const { vocab, claim, slots, emptySlots = [] } = entry;
 			if (textKind(vocabulary, vocab)) return [];
+			const present = capturesTestedPresent(entry);
 			const read = slotNames(slots).union(new Set(emptySlots));
 			const arms = (table.paths[vocab]?.arms ?? []).filter((arm) => arm.kind === typeOf(kind));
-			const unread = [...vocabulary.slots(vocab)].filter(([slot, facts]) => !facts.optional && !slot.startsWith('$') && (!read.has(slot) || (!facts.modifier && facts.arity !== 'list' && arms.some((arm) => !alwaysReads(arm, slot)))));
+			const unread = [...vocabulary.slots(vocab)].filter(([slot, facts]) => !facts.optional && !slot.startsWith('$') && (!read.has(slot) || (!facts.modifier && facts.arity !== 'list' && !present.has(slot) && arms.some((arm) => !alwaysReads(arm, slot)))));
 			return unread.map(([slot]): PickDiagnostic => ({ code: 'portable-slot-unread', path: vocab, kinds: [kind], slot, line: claim.line }));
 		})
 	);

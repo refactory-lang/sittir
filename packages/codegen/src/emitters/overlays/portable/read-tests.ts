@@ -5,7 +5,7 @@ import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject }
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
 import { Delimiter } from '@sittir/model/delimiter';
-import { aliasContentSlot, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
+import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { storageNodeOf } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
@@ -87,6 +87,9 @@ function aliasContent(model: SlotModel, kind: string | undefined, subjectOf: Slo
 type PlanOn = (subject: QuerySubject) => QueryPlan<QuerySubject>;
 
 const comparesText = (predicate: PredicateFact): boolean => predicate.operator === 'eq' || predicate.operator === 'match';
+
+export const capturesTestedPresent = (entry: ReadEntry): ReadonlySet<string> =>
+	new Set(guardedOf(entry).claim.predicates.flatMap((predicate) => (predicate.capture !== null && (comparesText(predicate) || predicate.operator === 'kind-eq') ? [predicate.capture] : [])));
 
 const readAs = (model: SlotModel, kind: string): readonly string[] => [kind, ...(model.get(kind)?.enumMembers ?? []).map((member) => member.kind)];
 
