@@ -5,7 +5,7 @@ import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSyn
 import { createRequire } from 'node:module';
 import { buildParserWasm, buildUpstreamWasm, builtParserWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
 import { runTreeSitterCli, treeSitterToolchain } from '../tree-sitter-cli.ts';
-import { sittirDirOf } from '../../grammars.ts';
+import { type GrammarPackage, sittirDirOf } from '../../grammars.ts';
 import { sha256 } from '../../util/content-hash.ts';
 import { languageAt, treeParser } from '../../engine-loader.ts';
 
@@ -33,20 +33,38 @@ function copyOfPython(name: string): { readonly dir: string; readonly sittir: st
 }
 
 describe('generatedFromCurrentGrammar', () => {
-	it('is so until the grammar names a field anew, and once the parser is generated again', () => {
-		const dir = join(tmpRoot, 'renamed-field');
-		const sittir = sittirDirOf({ dir });
-		mkdirSync(sittir, { recursive: true });
+	const miniOf = (folder: string) => {
+		const pkg = { name: 'mini', dir: join(tmpRoot, folder) } as unknown as GrammarPackage;
+		const sittir = sittirDirOf(pkg);
+		mkdirSync(join(sittir, 'src'), { recursive: true });
 		writeFileSync(join(sittir, 'package.json'), '{ "type": "module" }\n');
-		const write = (field: string): void => writeFileSync(join(sittir, 'grammar.js'), `export default grammar({ name: 'mini', rules: { source: ($) => field('${field}', $.word), word: () => /[a-z]+/ } });\n`);
-		write('extern_modifier');
-		expect(generatedFromCurrentGrammar(dir)).toBe(false);
-		runTreeSitterCli(['generate', '--no-parser'], sittir, 'pipe');
-		expect(generatedFromCurrentGrammar(dir)).toBe(true);
-		write('extern');
-		expect(generatedFromCurrentGrammar(dir)).toBe(false);
-		runTreeSitterCli(['generate', '--no-parser'], sittir, 'pipe');
-		expect(generatedFromCurrentGrammar(dir)).toBe(true);
+		const name = (field: string): void => writeFileSync(join(sittir, 'grammar.js'), `export default grammar({ name: 'mini', rules: { source: ($) => field('${field}', $.word), word: () => /[a-z]+/ } });\n`);
+		return { pkg, sittir, name, build: () => runTreeSitterCli(['generate', '--no-parser'], sittir, 'pipe') };
+	};
+
+	it('is so until the grammar names a field anew, and once the parser is generated again', () => {
+		const { pkg, name, build } = miniOf('renamed-field');
+		name('extern_modifier');
+		expect(generatedFromCurrentGrammar(pkg)).toBe(false);
+		build();
+		expect(generatedFromCurrentGrammar(pkg)).toBe(true);
+		name('extern');
+		expect(generatedFromCurrentGrammar(pkg)).toBe(false);
+		build();
+		expect(generatedFromCurrentGrammar(pkg)).toBe(true);
+	}, 60_000);
+
+	it('is not so once the scanner the parser is built with changes, the grammar left as it is', () => {
+		const { pkg, sittir, name, build } = miniOf('changed-scanner');
+		const upstream = join(pkg.dir, 'node_modules', 'tree-sitter-mini');
+		mkdirSync(join(upstream, 'src'), { recursive: true });
+		writeFileSync(join(upstream, 'package.json'), '{ "name": "tree-sitter-mini", "version": "1.0.0" }\n');
+		for (const at of [join(upstream, 'src'), join(sittir, 'src')]) writeFileSync(join(at, 'scanner.c'), '// as built\n');
+		name('word');
+		build();
+		expect(generatedFromCurrentGrammar(pkg)).toBe(true);
+		appendFileSync(join(upstream, 'src', 'scanner.c'), '// changed\n');
+		expect(generatedFromCurrentGrammar(pkg)).toBe(false);
 	}, 60_000);
 });
 

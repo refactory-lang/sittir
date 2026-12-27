@@ -544,9 +544,9 @@ export async function runFullRegen(opts: CodegenOptions): Promise<NodeMap> {
 
 async function refuseParserOfAnotherGrammar(grammar: string): Promise<void> {
 	const { generatedFromCurrentGrammar } = await import('./transpile/compile-parser.ts');
-	const { dir } = grammarPackage(grammar);
-	if (generatedFromCurrentGrammar(dir)) return;
-	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf({ dir }), 'parser.wasm')), 'the grammar and its bindings have changed since it was generated');
+	const pkg = grammarPackage(grammar);
+	if (generatedFromCurrentGrammar(pkg)) return;
+	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings or its scanner have changed since it was generated');
 	throw new GrammarDiagnosticError([stale], [stale]);
 }
 
@@ -561,7 +561,7 @@ async function runFullRegenInternal(opts: CodegenOptions): Promise<NodeMap> {
 		console.log(`  → ${transpileOverrides({ package: pkg }).outputPath}`);
 		await runTreeSitterGenerate(pkg);
 		await compileParsers(grammar, pkg);
-	} else if (skipTsChain && !transpile && !tsGenerate) await refuseParserOfAnotherGrammar(grammar);
+	} else if (!tsGenerate) await refuseParserOfAnotherGrammar(grammar);
 
 	return runCodegenInternal(opts, read);
 }

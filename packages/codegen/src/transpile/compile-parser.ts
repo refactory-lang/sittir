@@ -1,10 +1,11 @@
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, copyFileSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureWasmToolchain, runTreeSitterCli, treeSitterToolchain } from './tree-sitter-cli.ts';
-import { UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamWasmOf } from '../grammars.ts';
+import { type GrammarPackage, parserNameOf, UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamWasmOf } from '../grammars.ts';
+import { copyExternalScannerSources } from './transpile-overrides.ts';
 import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
 import { namedFrom, type PathFlavor } from '../util/files.ts';
@@ -80,17 +81,21 @@ export function builtUpstreamWasm(grammarDir: string): BuiltWasm<UpstreamRecord>
 	return recordedWasm<UpstreamRecord>(upstreamWasmOf({ dir: grammarDir }), UPSTREAM_RECORD, ({ key = '', toolchain = [], wasm = '' }) => ({ key, toolchain, wasm }));
 }
 
-export function generatedFromCurrentGrammar(grammarDir: string): boolean {
-	const sittirDir = sittirDirOf({ dir: grammarDir });
-	const committed = join(sittirDir, 'src', 'grammar.json');
-	if (!existsSync(committed)) return false;
+export function generatedFromCurrentGrammar(pkg: GrammarPackage): boolean {
+	const sittirDir = sittirDirOf(pkg);
+	const isCommitted = (file: string, src: string): boolean => {
+		const committed = join(sittirDir, 'src', file);
+		return existsSync(committed) && readFileSync(join(src, file)).equals(readFileSync(committed));
+	};
 	const work = mkdtempSync(join(tmpdir(), 'sittir-grammar-'));
 	try {
 		const src = join(work, 'src');
 		mkdirSync(src);
+		copyExternalScannerSources(pkg, parserNameOf(pkg), work);
+		const scanner = readdirSync(src);
 		runTreeSitterCli(['generate', '--no-parser', '-o', src], sittirDir, 'pipe');
 		pruneOrphanedPlaceholderRules(work);
-		return readFileSync(join(src, 'grammar.json')).equals(readFileSync(committed));
+		return ['grammar.json', ...scanner].every((file) => isCommitted(file, src));
 	} finally {
 		rmSync(work, { recursive: true, force: true });
 	}

@@ -599,7 +599,7 @@ The grammar's own `.sittir/parser.wasm`, fresh when `parser.json` records the pa
 
 ### `packages/codegen/src/transpile/compile-parser.ts::generatedFromCurrentGrammar`
 
-Whether the committed parser comes from the grammar as it is now: `tree-sitter generate --no-parser` writes the grammar's `grammar.json` into a scratch folder, and after the same pruning it has to equal the committed one byte for byte. A capture that renames a field changes it, as any edit of `grammar.sittir.ts` or of a rule function does. `gen --all --skip-ts-chain` asks this before it skips and stops with `stale-parser`: a native reader generated for one field beside a parser that writes another reads the slot as missing, and no type check sees it.
+Whether the committed parser comes from the grammar as it is now: `tree-sitter generate --no-parser` writes the grammar's `grammar.json` into a scratch folder, and after the same pruning it has to equal the committed one byte for byte. So does the scanner that a transpile would copy beside it (`copyExternalScannerSources`). A capture that renames a field changes it, as any edit of `grammar.sittir.ts` or of a rule function does. `gen --all` asks this wherever it leaves the parser as it is, with `--skip-ts-chain` or after `--transpile` alone, and stops with `stale-parser`: a native reader generated for one field beside a parser that writes another reads the slot as missing, and no type check sees it.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::builtUpstreamWasm`
 

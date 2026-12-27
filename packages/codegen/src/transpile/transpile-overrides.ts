@@ -117,7 +117,7 @@ function checkTrackedScannerCopies(pkg: GrammarPackage, upstreamDir: string): vo
 	}
 }
 
-function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, outputDir: string): void {
+export function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, outputDir: string): void {
 	const grammar = pkg.name;
 	let basePkgPath: string;
 	try {
