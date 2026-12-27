@@ -28,8 +28,12 @@ type WithDrafts<V> = V extends NodeMarker
 		: V extends readonly unknown[]
 			? { [I in keyof V]: WithDrafts<V[I]> }
 			: V extends object
-				? { [K in keyof V]: WithDrafts<V[K]> }
+				? NoDraft & { [K in keyof V]: WithDrafts<V[K]> }
 				: V;
+
+interface NoDraft {
+	readonly [DraftMember]?: never;
+}
 
 type TextSeat<F extends (...args: never[]) => unknown> = <const A extends readonly [text: string]>(
 	...args: A & (F extends (...args: A) => unknown ? unknown : never)

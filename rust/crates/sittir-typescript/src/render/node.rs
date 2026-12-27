@@ -20058,6 +20058,8 @@ fn prepare_for_statement<N: ForStatementPrepare + ?Sized>(node: &mut N, overlay:
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.condition, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.increment, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_initializer");
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_condition");
     Ok(())
 }
 
@@ -49893,7 +49895,7 @@ fn render_asserts<N: AssertsFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core
     let content = node.content();
     w.edge(::sittir_core::types::KindId(327), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("asserts")?;
-    w.edge(::sittir_core::types::KindId(327), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    w.site_at(options::SITE_ASSERTS_ASSERTS_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
     w.edge(::sittir_core::types::KindId(327), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())

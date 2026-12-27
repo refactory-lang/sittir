@@ -9,7 +9,7 @@ use crate::expand::{inner_of, Field, Role};
 use crate::fields::camel;
 use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
-use syn::Ident;
+use syn::{Ident, LitStr};
 
 /// The bound a slot's handle meets: every slot is prepared and has its gaps
 /// filled; a single slot also names the arm an edge beside it reads and, when
@@ -58,14 +58,14 @@ fn setting_bound(field: &Field<'_>) -> syn::Result<TokenStream> {
 
 /// The type of a place's handle on a record, and the expression that hands
 /// it out from the record (`RecordAt`).
-fn record_handle(field: &Field<'_>, trivia: &TokenStream) -> syn::Result<(TokenStream, TokenStream)> {
+fn record_handle(field: &Field<'_>, trivia: &TokenStream, order: &TokenStream) -> syn::Result<(TokenStream, TokenStream)> {
     let arena = quote!(::sittir_core::arena);
     let setting = |of: TokenStream| -> syn::Result<(TokenStream, TokenStream)> {
         let value = inner_of(field.ty, "Option").ok_or_else(|| syn::Error::new_spanned(field.ty, "a print setting is an `Option<…>`"))?;
         Ok((quote!(#arena::SettingAt<'r, #trivia, #value>), quote!(self.setting(#arena::SettingOf::#of))))
     };
     match &field.role {
-        Role::Layout => Ok((quote!(#arena::LayoutAt<'r, #trivia>), quote!(self.layout()))),
+        Role::Layout => Ok((quote!(#arena::LayoutAt<'r, #trivia>), quote!(self.layout(#order)))),
         Role::Slot(slot) => {
             let (node, adjacent) = crate::views::held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "a prepared slot holds a `SlotValue<…>`"))?;
             let shape = crate::views::cell_shape(field, slot)?;
@@ -83,8 +83,10 @@ fn record_handle(field: &Field<'_>, trivia: &TokenStream) -> syn::Result<(TokenS
 
 /// A struct's prepare trait and its impl for the struct, and, for a struct
 /// with a record (`record`, of that trivia type), its impl for the record's
-/// handles.
-pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], record: Option<&TokenStream>) -> syn::Result<TokenStream> {
+/// handles. Each layout's handle has the struct's slots, by their wire keys,
+/// in the order its template writes them, `order`.
+pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], order: &[&LitStr], record: Option<&TokenStream>) -> syn::Result<TokenStream> {
+    let order = quote!(&[#(#order),*]);
     let parts = format_ident!("{}Parts", name);
     let list_words: Vec<u32> = fields
         .iter()
@@ -120,11 +122,16 @@ pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], record: 
         let (ident, ty) = (field.ident, field.ty);
         let assoc = camel(ident);
         declared.push(quote! { type #assoc<'a>: #bound where Self: 'a; });
-        implemented.push(quote! { type #assoc<'a> = &'a mut #ty where Self: 'a; });
         members.push(quote! { pub #ident: N::#assoc<'a>, });
-        handles.push(quote! { #ident: &mut self.#ident, });
+        if matches!(field.role, Role::Layout) {
+            implemented.push(quote! { type #assoc<'a> = ::sittir_core::prepare::OwnLayout<'a, #ty> where Self: 'a; });
+            handles.push(quote! { #ident: ::sittir_core::prepare::OwnLayout { layout: &mut self.#ident, order: #order }, });
+        } else {
+            implemented.push(quote! { type #assoc<'a> = &'a mut #ty where Self: 'a; });
+            handles.push(quote! { #ident: &mut self.#ident, });
+        }
         if let Some(trivia) = record {
-            let (handle, built) = record_handle(field, trivia)?;
+            let (handle, built) = record_handle(field, trivia, &order)?;
             record_types.push(quote! { type #assoc<'a> = #handle where Self: 'a; });
             record_handles.push(quote! { #ident: #built, });
         }
@@ -224,10 +231,10 @@ mod tests {
         assert!(has(&out, "type ItemsSeparatorSpace<'a>: ::sittir_core::prepare::Setting<KindId, Self::Overlay> where Self: 'a;"));
         assert!(!has(&out, "type Open<'a>"), "a presence is no place");
         assert!(has(&out, "const _: ::sittir_core::types::SiteId = options::SITE_LIST_ITEMS_SEPARATOR_SPACE;"));
-        assert!(has(&out, "type Overlay = (); type Layout<'a> = &'a mut Option<Box<NodeLayout>> where Self: 'a;"));
+        assert!(has(&out, "type Overlay = (); type Layout<'a> = ::sittir_core::prepare::OwnLayout<'a, Option<Box<NodeLayout>>> where Self: 'a;"));
         assert!(has(&out, "type Items<'a> = &'a mut Vec<SlotValue<ItemNode>> where Self: 'a;"));
         assert!(has(&out, "pub struct ListPrepareParts<'a, N: ListPrepare + ?Sized + 'a> { pub layout: N::Layout<'a>, pub items: N::Items<'a>,"));
-        assert!(has(&out, "ListPrepareParts { layout: &mut self.layout, items: &mut self.items, terminator: &mut self.terminator, delimiter: &mut self.delimiter, items_separator_space: &mut self.items_separator_space, }"));
+        assert!(has(&out, "ListPrepareParts { layout: ::sittir_core::prepare::OwnLayout { layout: &mut self.layout, order: &[\"_items\", \"_terminator\"] }, items: &mut self.items, terminator: &mut self.terminator, delimiter: &mut self.delimiter, items_separator_space: &mut self.items_separator_space, }"));
     }
 
     #[test]
@@ -244,7 +251,7 @@ mod tests {
             }
         })
         .expect("expands");
-        assert!(has(&out, "IdentifierPrepareParts { layout: &mut self.layout, }"));
+        assert!(has(&out, "IdentifierPrepareParts { layout: ::sittir_core::prepare::OwnLayout { layout: &mut self.layout, order: &[] }, }"));
     }
 
     #[test]

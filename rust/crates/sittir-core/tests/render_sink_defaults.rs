@@ -1,9 +1,10 @@
 //! What a sink that keeps `RenderSink`'s default methods gets from them.
 
+use sittir_core::layout::BaseSlice;
 use sittir_core::layout_kinds::LayoutKinds;
 use sittir_core::options::{EdgeArm, Side};
 use sittir_core::render::{JoinArm, RenderResult, RenderSink};
-use sittir_core::types::{KindId, SiteId};
+use sittir_core::types::{ItemIndex, KindId, SiteId};
 
 #[derive(Default)]
 struct Recorder {
@@ -37,6 +38,12 @@ impl RenderSink for Recorder {
     }
     fn seat_trailing(&mut self) -> RenderResult {
         Ok(())
+    }
+    fn splice(&mut self, _: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        body(self)
+    }
+    fn splice_slot(&mut self, _: BaseSlice<'_>, _: &str, _: ItemIndex, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        body(self)
     }
 }
 

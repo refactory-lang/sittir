@@ -3740,6 +3740,8 @@ A builder's result as a callback's builder returns it: a draft node of the kind 
 
 A builder's argument with a draft node admitted wherever a node is: beside each node type, beside each kind id, which a slot that can hold nodes shows as an object, and inside a config, a list and a nested group. Every other type stays as it is, so a key or a kind the builder refuses is still refused.
 
+A config says that it is no draft node (`NoDraft`). Without that, TypeScript compares a draft of a node with the config of every kind its slot takes, member by member, before it comes to the draft node of the right kind. For a slot of C# statements that took 4,200,000 type instantiations of the 5,000,000 after which the compiler gives up. Now it takes 490,000.
+
 ### `packages/types/src/draft-surface.ts::TextSeat`
 
 A leaf's builder as a callback's `build` offers it. Reading a generic builder's parameters loses its type parameter, and with it the reserved words it refuses, so the arguments are checked against the builder itself: assigning it to a function of those arguments fills the parameter in with the literal text, and a refused one leaves `never`.

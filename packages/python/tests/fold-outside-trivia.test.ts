@@ -15,7 +15,7 @@ function blockOf(root: ReturnType<typeof engine.parse>) {
 }
 
 describe("an outside write keeps the span's layout", () => {
-	it.fails('leading', () => {
+	it('leading', () => {
 		const root = engine.parse(SOURCE);
 		blockOf(root).$update((draft) => {
 			draft.$trivia.with({ leading: ['# lead'] });
@@ -23,7 +23,7 @@ describe("an outside write keeps the span's layout", () => {
 		expect(root.$render()).toBe('if a:\n  # lead\n  b\n    # four\n  c\n');
 	});
 
-	it.fails('trailing', () => {
+	it('trailing', () => {
 		const root = engine.parse(SOURCE);
 		blockOf(root).$update((draft) => {
 			draft.$trivia.with({ trailing: ['# tail'] });
@@ -31,7 +31,7 @@ describe("an outside write keeps the span's layout", () => {
 		expect(root.$render()).toBe('if a:\n  b\n    # four\n  c # tail\n');
 	});
 
-	it.fails("the whole tree renders the written entry and the reader's comment in the adopted style, and reparses clean", () => {
+	it("the whole tree renders the written entry and the reader's comment in the adopted style, and reparses clean", () => {
 		const root = adopting.parse(SOURCE, { adoptStyle: true });
 		blockOf(root).$update((draft) => {
 			draft.$trivia.with({ leading: ['# lead'] });

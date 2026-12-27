@@ -22290,6 +22290,7 @@ fn prepare_string<N: StringPrepare + ?Sized>(node: &mut N, overlay: &mut N::Over
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.string_end, overlay, ctx)?;
     ::sittir_core::delimiters::fill(
+        &mut parts.layout,
         &mut parts.string_start,
         &mut parts.string_end,
         overlay,

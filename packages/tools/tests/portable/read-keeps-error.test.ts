@@ -96,7 +96,7 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		expect(commentedAfter(source, name)).toBe(edited);
 	});
 
-	it.fails.each(COMMENTED_AFTER_MOVED)('%j keeps the ERROR between its tokens when a comment is written after %s', (source, name, edited) => {
+	it.each(COMMENTED_AFTER_MOVED)('%j keeps the ERROR between its tokens when a comment is written after %s', (source, name, edited) => {
 		expect(commentedAfter(source, name)).toBe(edited);
 	});
 

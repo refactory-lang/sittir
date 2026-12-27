@@ -17,17 +17,23 @@ interface Ts {
 }
 
 const listOf = (engine: Ts, source: string): List => (engine.parse(source) as any).$query().$descendants.ofType(engine.kinds.ObjectTypeContent).at(0);
-const edited = (list: List): List => {
+const edited = (list: List, ...more: Member[]): List => {
 	const [a, b, ...rest] = [...list];
-	return list.$with.items(a, b!.$with.name('z'), ...rest);
+	return list.$with.items(a, b!.$with.name('z'), ...rest, ...more);
 };
 
 describe.each(['object', 'arena'] as const)('an edited object type (%s storage)', (nodeStorage) => {
 	it('a_mixed_object_type_writes_the_lists_separator', async () => {
 		using ts = await createEngine(typescript, { nodeStorage });
-		expect(edited(listOf(ts, 'type T = { a: string, b: number; c: boolean; d: string }\n')).$render()).toBe('a: string;\nz: number;\nc: boolean;\nd: string');
-		expect(edited(listOf(ts, 'type T = { a: string; b: number, c: boolean }\n')).$render()).toBe('a: string;\nz: number;\nc: boolean');
-		expect(edited(listOf(ts, 'type T = { a: string, b: number, c: boolean; d: string }\n')).$render()).toBe('a: string,\nz: number,\nc: boolean,\nd: string');
+		const more = ts.build.propertySignature({ name: 'e' }) as unknown as Member;
+		expect(edited(listOf(ts, 'type T = { a: string, b: number; c: boolean; d: string }\n'), more).$render()).toBe('a: string;\nz: number;\nc: boolean;\nd: string;\ne');
+		expect(edited(listOf(ts, 'type T = { a: string; b: number, c: boolean }\n'), more).$render()).toBe('a: string;\nz: number;\nc: boolean;\ne');
+		expect(edited(listOf(ts, 'type T = { a: string, b: number, c: boolean; d: string }\n'), more).$render()).toBe('a: string,\nz: number,\nc: boolean,\nd: string,\ne');
+	});
+
+	it('keeps the separators the source has while its items stand where they stood', async () => {
+		using ts = await createEngine(typescript, { nodeStorage });
+		expect(edited(listOf(ts, 'type T = { a: string, b: number; c: boolean; d: string }\n')).$render()).toBe('a: string, z: number; c: boolean; d: string');
 	});
 });
 

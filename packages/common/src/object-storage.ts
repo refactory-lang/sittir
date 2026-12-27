@@ -1,6 +1,6 @@
-import type { AnyUntypedNode, CommitScope, UnitSidesWire } from '@sittir/types';
+import type { AnyUntypedNode, ByteSpan, CommitScope, NodeCoordinate, UnitSidesWire } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
-import { ListChange, type DraftPlace } from './draft-list.ts';
+import { isKeptRun, ListChange, type DraftPlace } from './draft-list.ts';
 import { admitChild, type EngineHandle, type TreeEngineHandle } from './engine-scope.ts';
 import {
 	CALLBACK_IN_BUILD,
@@ -50,11 +50,14 @@ import {
 	type NodeDataLayout
 } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { flanksLeft } from './flanks.ts';
+import { flanksLeft, lostFlanks } from './flanks.ts';
+import { isWithin, OUTER_SIDES, spanOver, withoutEnds, type BaseRows, type NotedRange, type OuterSide } from './base-slice.ts';
+import { baseCoordinate, isOneTree, rowsOf, standingRows, type NodeBase } from './node-base.ts';
+import { ReplacementTable } from './replacement-table.ts';
 import { isCoordinate, type TriviaSideName } from './read.ts';
 import { memberIn } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
-import { linked } from './stored-slot.ts';
+import { linked, readChild } from './stored-slot.ts';
 import { isCopyToken, TREE, treeTokenOf } from './tree-token.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
@@ -104,6 +107,8 @@ type HeldEntries = Map<unknown, object>;
 type Stays = (readonly [link: ObjectLink, item: number])[];
 
 const GIVEN_BY_READ = [TREE, '$errors'] as const;
+
+const LIST_CHOICES = ['_delimiter', '_separator'] as const;
 const NOT_HELD = -1;
 const MOVED_HERE = -2;
 const SIDES_AFTER_SLOTS = 2 ** 20;
@@ -175,6 +180,19 @@ function isSameData(held: unknown, data: object): boolean {
 	return at !== undefined && own !== undefined && at.$treeHandle === own.$treeHandle && treeTokenOf(held) === treeTokenOf(data);
 }
 
+const itemsOf = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]);
+
+function coordinateIn(value: object, base: NodeCoordinate): NodeCoordinate | undefined {
+	const at = coordinateOf(value) ?? (value as NodeData).$_layout?.base?.at;
+	return at !== undefined && isOneTree(at, base) ? at : undefined;
+}
+
+interface StagedRows {
+	readonly table: ReplacementTable<object>;
+	readonly holder: object;
+	readonly from: object;
+}
+
 export class ObjectStorage {
 	readonly #handle: TreeEngineHandle | undefined;
 	readonly #commits: CommitMark[] = [];
@@ -183,6 +201,9 @@ export class ObjectStorage {
 	readonly #held: (ObjectRoot | undefined)[] = [];
 	readonly #claims: Claim[] = [];
 	readonly #notedLeaves: (LeafLiteral | undefined)[] = [];
+	readonly #staged: StagedRows[] = [];
+	readonly #slotKeys: (readonly string[] | undefined)[] = [];
+	#table: ReplacementTable<object> | undefined;
 	#notedLeafCount = 0;
 	#commitCount = 0;
 	#movedCount = 0;
@@ -213,6 +234,7 @@ export class ObjectStorage {
 		const moved = this.#movedCount;
 		const claims = this.#claims.length;
 		const notedLeaves = this.#notedLeafCount;
+		const staged = this.#staged.length;
 		if (this.#scopes === 0) this.time++;
 		this.#scopes++;
 		try {
@@ -223,14 +245,16 @@ export class ObjectStorage {
 				if (this.#notedLeafCount > notedLeaves) this.#settleNotedLeaves(notedLeaves, true);
 				this.#publish(built, claims, moved);
 			}
+			if (this.#scopes === 1) for (const { table, holder, from } of this.#staged.splice(0)) table.settle(holder, from, holder);
 			return built;
 		} catch (error) {
+			for (const { table, holder } of this.#staged.splice(staged)) table.drop(holder);
 			this.#claims.length = claims;
 			this.#settleNotedLeaves(notedLeaves, false);
 			this.#abandon(moved, standing);
 			throw error;
 		} finally {
-			this.#scopes--;
+			if (--this.#scopes === 0) this.#table = undefined;
 		}
 	}
 
@@ -488,7 +512,10 @@ export class ObjectStorage {
 
 	#ownContent(node: NodeData, open: NodeData[], tokens: CopyTokens): void {
 		for (const key in node) if (isStorageKey(key)) node[key] = this.#ownValue(node[key], open, tokens);
-		if (node.$_layout !== undefined) node.$_layout = mapLayout(node.$_layout, (entry) => this.#ownValue(entry, open, tokens));
+		if (node.$_layout === undefined) return;
+		const layout = mapLayout(node.$_layout, (entry) => this.#ownValue(entry, open, tokens));
+		if (layout.base !== undefined) layout.base = this.#copiedBase(layout.base);
+		node.$_layout = layout;
 	}
 
 	#ownValue(value: unknown, open: NodeData[], tokens: CopyTokens): unknown {
@@ -564,18 +591,28 @@ export class ObjectStorage {
 		for (const { key, value } of changes) {
 			const held = from[key];
 			if (value instanceof ListChange) {
-				made[key] = value.assembled(Array.isArray(held) ? held : held === undefined || held === null ? [] : [held], (given, item) => placeItem(handle, kind, key, start, key, item, given));
+				const items = itemsOf(held);
+				made[key] = value.assembled(items, (given, item) => this.#standingUnit(items[item], placeItem(handle, kind, key, start, key, item, given), tokens));
 				continue;
 			}
 			if (typeof value === 'string' && typeof held === 'string' && memberIn(handle.querySlots[kind], key, held) === value) continue;
 			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isRouted(value) ? held : this.#ownCopy(held, tokens);
-			else made[key] = placeSlot(handle, kind, key, start, key, value);
+			else {
+				const placed = placeSlot(handle, kind, key, start, key, value);
+				const items = itemsOf(held);
+				made[key] = Array.isArray(placed) ? placed.map((item, at) => this.#standingUnit(items[at], item, tokens)) : this.#standingUnit(items[0], placed, tokens);
+			}
 		}
-		if (options !== undefined) for (const [at, key] of (['_delimiter', '_separator'] as const).entries()) if (options[at] !== undefined || key in made) made[key] = options[at];
-		made.$_layout = this.#carriedLayout(layout, from, changes, tokens);
+		if (options !== undefined) for (const [at, key] of LIST_CHOICES.entries()) if (options[at] !== undefined || key in made) made[key] = options[at];
+		made.$_layout = this.#carriedLayout({ ...layout, base: this.#baseLeft(from, made, changes, stored, layout.flanks, survives) }, from, changes, tokens);
 		const view = handle.view(made, handle, start, given) as Held;
 		if (moves || (rewrites && isBuilt(from) && this.#placedHere(link))) this.#claims.push({ node: source, place: start, data: made, made: view, from: moves ? from : undefined });
 		return view;
+	}
+
+	#standingUnit(held: unknown, placed: unknown, tokens: CopyTokens | undefined): unknown {
+		if (typeof placed !== 'number' || !isObject(held) || !isCoordinate(held) || held.$type !== placed) return placed;
+		return tokens === undefined ? held : this.#ownCopy(held, tokens);
 	}
 
 	#ownCopy(value: unknown, tokens = new CopyTokens()): unknown {
@@ -583,7 +620,92 @@ export class ObjectStorage {
 		return isObject(value) ? this.copyOf(value, tokens) : value;
 	}
 
-	#carriedLayout({ trivia, units, slots, flanks, trailing, text }: CarriedLayout, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
+	#slotKeysOf(kind: number): readonly string[] {
+		return (this.#slotKeys[kind] ??= this.#handle?.querySlots[kind]?.map((row) => row[3]) ?? []);
+	}
+
+	#openTable(): ReplacementTable<object> {
+		return (this.#table ??= (this.#updated === undefined ? undefined : heldDataOf(this.#updated)?.$_layout?.base?.table) ?? new ReplacementTable(new WeakMap()));
+	}
+
+	#baseWith(base: Pick<NodeBase, 'at' | 'slots'>, table: ReplacementTable<object>, rows: BaseRows): NodeBase {
+		const holder = {};
+		table.give(holder, rows);
+		return { at: base.at, table, holder, slots: base.slots };
+	}
+
+	#copiedBase(base: NodeBase): NodeBase {
+		return this.#baseWith(base, this.#openTable(), rowsOf(base).copy());
+	}
+
+	#stagedBase(base: NodeBase): NodeBase {
+		const staged = this.#baseWith(base, base.table, rowsOf(base).staged());
+		this.#staged.push({ table: base.table, holder: staged.holder, from: base.holder });
+		return staged;
+	}
+
+	#baseOf(from: NodeData, stored: CarriedLayout, survives: boolean): NodeBase | undefined {
+		const at = coordinateOf(from);
+		if (at === undefined) {
+			const base = from.$_layout?.base;
+			return base === undefined ? undefined : survives ? this.#stagedBase(base) : this.#copiedBase(base);
+		}
+		if (stored.text !== undefined || from.$type === ERROR_KIND_ID) return undefined;
+		return this.#baseWith({ at: baseCoordinate(at, from, stored.written), slots: this.#slotKeysOf(from.$type) }, this.#openTable(), standingRows(stored));
+	}
+
+	#baseLeft(from: NodeData, made: NodeData, changes: readonly SlotChange[], stored: CarriedLayout, flanks: number | undefined, survives: boolean): NodeBase | undefined {
+		const base = this.#baseOf(from, stored, survives);
+		if (base === undefined) return undefined;
+		const { $span: slice } = base.at;
+		const rows = rowsOf(base);
+		const keeps = made.$type === from.$type && LIST_CHOICES.every((key) => made[key] === from[key] || base.slots.includes(key));
+		const lost = lostFlanks(stored.flanks, flanks);
+		const noted = lost.includes(true) ? { span: undefined } : undefined;
+		if (!rows.whole && !(keeps && changes.every(({ key, value }) => this.#noteSlot(rows, base, base.slots.indexOf(key) + 1, from[key], made[key], value, noted)))) rows.layAnew(slice);
+		return noted === undefined || rows.whole ? base : { ...base, at: { ...base.at, $span: withoutEnds(slice, lost, noted) } };
+	}
+
+	#noteSlot(rows: BaseRows, base: NodeBase, word: number, was: unknown, is: unknown, given: unknown, noted: NotedRange | undefined): boolean {
+		if (was === is) return true;
+		const [stood, stands] = [itemsOf(was), itemsOf(is)];
+		if (stood.length !== stands.length) return false;
+		if (!(given instanceof ListChange)) return stood.every((item, at) => this.#noteItem(rows, base, word, at, item, stands[at], noted));
+		let at = 0;
+		for (const piece of given.pieces) {
+			if (isKeptRun(piece)) {
+				if (piece.start !== at) return false;
+				at += piece.length;
+				continue;
+			}
+			for (let n = 0; n < piece.length; n++, at++) if (!this.#noteItem(rows, base, word, at, stood[at], stands[at], noted)) return false;
+		}
+		return true;
+	}
+
+	#noteItem(rows: BaseRows, { at: slice }: NodeBase, word: number, item: number, was: unknown, is: unknown, noted: NotedRange | undefined): boolean {
+		if (was === is) return true;
+		if (!isObject(was) || is === undefined || is === null) return false;
+		const stood = coordinateIn(was, slice);
+		const stands = isObject(is) ? coordinateIn(is, slice) : undefined;
+		const own = stood !== undefined && stands?.$treeHandle === stood.$treeHandle && (isWithin(stood.$span, stands.$span) || isWithin(stands.$span, stood.$span)) ? spanOver(stood.$span, stands.$span) : undefined;
+		const layout = own === undefined ? storedLayoutOf(was) : undefined;
+		const former = {
+			leaf: false,
+			kind: (was as NodeData).$type,
+			over: own ?? (stood === undefined ? undefined : spanOver(layout?.written, stood.$span)),
+			own: () => stood?.$span,
+			stood: () => undefined,
+			sides: () => {
+				if (stood === undefined) return undefined;
+				const stored = layout ?? storedLayoutOf(was) ?? {};
+				return stored.base === undefined ? standingRows(stored) : rowsOf(stored.base);
+			}
+		};
+		return rows.noteValue(word, item, former, { leaf: false, kind: isObject(is) ? (is as NodeData).$type : undefined, over: own ?? stands?.$span }, slice.$span, noted);
+	}
+
+	#carriedLayout({ trivia, units, slots, flanks, trailing, text, base }: CarriedLayout & Pick<NodeDataLayout, 'base'>, from: NodeData, changes: readonly SlotChange[], tokens: CopyTokens | undefined): NodeData['$_layout'] {
 		const own = tokens === undefined ? (entry: unknown): unknown => entry : (entry: unknown): unknown => this.#ownCopy(entry, tokens);
 		const carried: NodeDataLayout = {};
 		if (trivia != null) carried.trivia = mapSideEntries(trivia as TriviaSides<unknown>, own);
@@ -595,7 +717,13 @@ export class ObjectStorage {
 		if (flanks !== undefined) carried.flanks = flanks;
 		if (trailing !== undefined) carried.trailing = trailing;
 		if (text !== undefined && changes.length === 0) carried.text = text;
+		if (base !== undefined) carried.base = { ...base, at: own(base.at) as NodeCoordinate };
 		return Object.keys(carried).length === 0 ? undefined : carried;
+	}
+
+	keepSides(holder: object, key: string, item: number, sides: readonly OuterSide[]): void {
+		const base = (holder as Held)[INPUT].$_layout?.base;
+		if (base !== undefined) rowsOf(base).keepSides(base.slots.indexOf(key) + 1, item, sides);
 	}
 
 	writeSides(node: Held, trivia: TriviaSides<unknown>): void {
@@ -605,6 +733,10 @@ export class ObjectStorage {
 			const written = mapTriviaEntries(trivia, (entries, side) => this.#entriesAt(holder, side, entries, heldEntries([{ [side]: own?.[side] }]), stays));
 			const layout: NodeDataLayout = { ...data.$_layout, trivia: { ...own, ...written } };
 			if (written.inner !== undefined) delete layout.flanks;
+			replaceIn(layout, (rows, slice) => {
+				if (written.inner !== undefined) rows.layAnew(slice);
+				for (const side of OUTER_SIDES) if (written[side] !== undefined) rows.replaceSide(0, 0, side, slice);
+			});
 			data.$_layout = layout;
 		});
 	}
@@ -614,7 +746,9 @@ export class ObjectStorage {
 			const data = node[INPUT];
 			const held = heldEntries((data.$_layout?.units ?? []) as readonly TriviaSides<unknown>[]);
 			const written = units.map((unit) => ({ ...unit, ...mapTriviaEntries(unit as TriviaSides<unknown>, (entries, side) => this.#entriesAt(holder === null ? null : linked(holder, unit.slot, unit.item), side, entries, held, stays)) }));
-			data.$_layout = { ...data.$_layout, units: written };
+			const layout: NodeDataLayout = { ...data.$_layout, units: written };
+			if (!isSameUnits((data.$_layout?.units ?? []) as readonly UnitEntries[], written)) replaceIn(layout, (rows, slice) => rows.layAnew(slice));
+			data.$_layout = layout;
 		});
 	}
 
@@ -830,9 +964,30 @@ export class ObjectStorage {
 	}
 }
 
+function replaceIn({ base }: NodeDataLayout, replace: (rows: BaseRows, slice: ByteSpan) => void): void {
+	if (base !== undefined) replace(rowsOf(base), base.at.$span);
+}
+
+type UnitEntries = TriviaSides<unknown> & Pick<UnitSidesWire, 'slot' | 'item'>;
+
+function isSameUnits(stood: readonly UnitEntries[], stands: readonly UnitEntries[]): boolean {
+	const entriesOf = (units: readonly UnitEntries[]): readonly unknown[] => units.flatMap((unit) => TRIVIA_SIDES.flatMap((side) => (unit[side] ?? []).flatMap((entry) => [unit.slot, unit.item, side, entry])));
+	return isSameEntry(entriesOf(stood), entriesOf(stands));
+}
+
+function isSameEntry(one: unknown, other: unknown): boolean {
+	if (one === other) return true;
+	if (Array.isArray(one)) return Array.isArray(other) && one.length === other.length && one.every((item, n) => isSameEntry(item, other[n]));
+	if (!isObject(one) || !isObject(other)) return false;
+	const [at, own] = [coordinateOf(one), coordinateOf(other)];
+	if (at !== undefined && own !== undefined) return at.$treeHandle === own.$treeHandle;
+	const [held, holds] = [one, other].map((entry) => (isCoordinate(entry) ? readChild(entry) : entry)) as [NodeData, NodeData];
+	return held.$type === holds.$type && held.$text === holds.$text && [...new Set([...Object.keys(held), ...Object.keys(holds)])].filter(isStorageKey).every((key) => isSameEntry(held[key], holds[key]));
+}
+
 function mapLayout(layout: NodeDataLayout, each: (entry: unknown) => unknown): NodeDataLayout {
-	const { trivia, units } = layout;
-	return { ...layout, ...(trivia != null && { trivia: mapSideEntries(trivia as TriviaSides<unknown>, each) }), ...(units !== undefined && { units: mapUnitSides(units, each) }) };
+	const { trivia, units, base } = layout;
+	return { ...layout, ...(base !== undefined && { base: { ...base, at: each(base.at) as NodeCoordinate } }), ...(trivia != null && { trivia: mapSideEntries(trivia as TriviaSides<unknown>, each) }), ...(units !== undefined && { units: mapUnitSides(units, each) }) };
 }
 
 function startAt(place: ObjectLink, born: number): ObjectRoot {

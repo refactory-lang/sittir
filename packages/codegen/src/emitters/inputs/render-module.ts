@@ -242,6 +242,7 @@ export interface PrepareFunctionInput {
 	readonly separator?: { readonly type: string; readonly key: string; readonly site: string };
 	readonly units: readonly { readonly field: string; readonly site: string }[];
 	readonly slots: readonly string[];
+	readonly pickingTokens?: readonly string[];
 	readonly delimiters?: { readonly open: string; readonly close: string; readonly contents: readonly string[]; readonly spec: DelimiterSpecInput };
 }
 

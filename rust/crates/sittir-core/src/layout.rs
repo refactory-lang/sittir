@@ -76,11 +76,25 @@ pub struct NodeLayout<T> {
     /// key by its row as any parsed node's do. A read writes it; a built node
     /// has none. It never crosses.
     pub unit_rows: Vec<UnitRow>,
+    /// The base slice of a changed node (`$_layout.base`), which its render
+    /// writes it over (`RenderSink::splice`).
+    pub base: Option<Box<NodeBase>>,
+    /// The bytes a read node's template writes, where the comments and
+    /// `ERROR`s its edge items hold stand past its own ends: from the first
+    /// to the last of them (`$_layout.written`). JavaScript takes them for the
+    /// base slice of a node changed from it. A read writes it; it never
+    /// crosses back.
+    pub written: Option<crate::types::Span>,
+    /// The bytes of a read node and of its sides, where an `ERROR` is the
+    /// outermost entry of one: it takes its text only, so it doesn't say
+    /// where it stands (`$_layout.withSides`). A read writes it; it never
+    /// crosses back.
+    pub with_sides: Option<crate::types::Span>,
 }
 
 impl<T: HeapBytes> HeapBytes for NodeLayout<T> {
     fn heap_bytes(&self) -> usize {
-        let Self { trivia, edges, at, span, flanks, trailing: _, text, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows } = self;
+        let Self { trivia, edges, at, span, flanks, trailing: _, text, changed: crate::slot::ChangedEdges { leading: _, trailing: _ }, units, slots, captures, unit_rows, base, written, with_sides } = self;
         trivia.heap_bytes()
             + edges.heap_bytes()
             + at.heap_bytes()
@@ -91,6 +105,9 @@ impl<T: HeapBytes> HeapBytes for NodeLayout<T> {
             + slots.heap_bytes()
             + captures.heap_bytes()
             + unit_rows.heap_bytes()
+            + base.heap_bytes()
+            + written.heap_bytes()
+            + with_sides.heap_bytes()
     }
 }
 
@@ -231,6 +248,138 @@ pub fn slot_entry<'a, T>(layout: &'a mut Option<Box<NodeLayout<T>>>, slot: &str)
     &mut slots[at]
 }
 
+/// What a changed node keeps, beside its values, of the text it had: the
+/// ranges of its base slice, the source bytes of the node it was changed
+/// from, that its edits replaced, each by what fills it now. Every byte
+/// outside them is written as it was (`RenderSink::splice`).
+///
+/// `slots` holds the ranges of its slots' values, by where they start, which
+/// is the order the node's template writes them in too. `leading` and
+/// `trailing` are ranges of its own two sides, outside its base slice: they
+/// tell a holder that copies the bytes around the node what to leave out.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ReplacedRows {
+    /// Whether the node's template lays all of it out anew: an edit changed
+    /// what the ranges of single values don't show, as the length of a list.
+    pub whole: bool,
+    pub leading: Option<crate::types::Span>,
+    pub trailing: Option<crate::types::Span>,
+    pub slots: Vec<ReplacedRow>,
+}
+
+impl ReplacedRows {
+    /// Adds the row of `part` over `span`: of the value at an item of a slot
+    /// that `of` names, else of the node itself, whose body in whole says that
+    /// its template lays all of it out anew.
+    pub fn push(&mut self, of: Option<(std::borrow::Cow<'static, str>, crate::types::ItemIndex)>, part: ReplacedPart, span: crate::types::Span) {
+        match (of, part) {
+            (Some((slot, item)), part) => self.slots.push(ReplacedRow { slot, item, part, span }),
+            (None, ReplacedPart::Leading) => self.leading = Some(span),
+            (None, ReplacedPart::Trailing) => self.trailing = Some(span),
+            (None, ReplacedPart::Node | ReplacedPart::All | ReplacedPart::OtherKind) => self.whole = true,
+        }
+    }
+
+    /// Puts the rows of its slots in the order `order` lists the slots of the
+    /// node, the one its template writes them in. Where that isn't the order
+    /// of the ranges the template lays all of the node out anew.
+    pub fn in_order(&mut self, order: &[&str]) {
+        let rank = |row: &ReplacedRow| order.iter().position(|&slot| slot == row.slot);
+        self.slots.sort_by_key(|row| (rank(row), row.item, row.part));
+        self.whole |= self.slots.first().is_some_and(|row| rank(row).is_none()) || self.slots.windows(2).any(|pair| pair[1].span.start < pair[0].span.end);
+    }
+}
+
+/// A range that an edit of the value at item `item` of the slot `slot` (its
+/// wire key) replaced, and the part of the value that fills it. Of one
+/// value's parts the leading side comes first and the trailing one last.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReplacedRow {
+    pub slot: std::borrow::Cow<'static, str>,
+    pub item: crate::types::ItemIndex,
+    pub part: ReplacedPart,
+    pub span: crate::types::Span,
+}
+
+/// The part of a slot's value that fills a replaced range: all of it with
+/// its sides, the value without them, one of them, or all of a value of
+/// another kind than the one that stood there.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum ReplacedPart {
+    All,
+    Leading,
+    Node,
+    Trailing,
+    OtherKind,
+}
+
+impl ReplacedPart {
+    /// The parts, each at the code JavaScript names it by.
+    pub const CODES: [Self; 5] = [Self::All, Self::Leading, Self::Node, Self::Trailing, Self::OtherKind];
+}
+
+impl HeapBytes for ReplacedRows {
+    fn heap_bytes(&self) -> usize {
+        let Self { whole: _, leading: _, trailing: _, slots } = self;
+        slots.heap_bytes()
+    }
+}
+
+impl HeapBytes for ReplacedRow {
+    fn heap_bytes(&self) -> usize {
+        let Self { slot, item: _, part: _, span: _ } = self;
+        match slot {
+            std::borrow::Cow::Borrowed(_) => 0,
+            std::borrow::Cow::Owned(slot) => slot.heap_bytes(),
+        }
+    }
+}
+
+/// A changed node's base slice, as its layout keeps it: `at` names the bytes,
+/// the node's own name in arena storage, where its record holds them, and the
+/// coordinate of the node it was changed from in object storage, and `span`
+/// is where they lie in their source.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NodeBase {
+    pub at: crate::slot::NodeIdOrOwnedCoordinate,
+    pub span: crate::types::Span,
+    pub rows: ReplacedRows,
+    /// A root's flanks (`NodeLayout::flanks`).
+    pub flanks: crate::layout_kinds::Flanks,
+}
+
+impl HeapBytes for NodeBase {
+    fn heap_bytes(&self) -> usize {
+        let Self { at, span: _, rows, flanks } = self;
+        let at = match at {
+            crate::slot::NodeIdOrOwnedCoordinate::NodeId(_) => 0,
+            crate::slot::NodeIdOrOwnedCoordinate::Coordinate(at) => at.heap_bytes(),
+        };
+        at + rows.heap_bytes() + flanks.heap_bytes()
+    }
+}
+
+impl NodeBase {
+    /// The slice as a render reads it.
+    #[must_use]
+    pub fn slice(&self) -> BaseSlice<'_> {
+        BaseSlice { at: self.at.at(), span: self.span, rows: &self.rows, flanks: self.flanks }
+    }
+}
+
+/// The base slice of a changed node as a render reads it: `at` names the
+/// bytes, `span` is where they lie in their source, and `rows` holds the
+/// ranges of them that its edits replaced. At an end
+/// where `flanks` has a kind, the slice of a root ends in the blank space of
+/// its file's end, which its edge writes.
+#[derive(Debug, Clone, Copy)]
+pub struct BaseSlice<'a> {
+    pub at: crate::slot::NodeIdOrCoordinate<'a>,
+    pub span: crate::types::Span,
+    pub rows: &'a ReplacedRows,
+    pub flanks: crate::layout_kinds::Flanks,
+}
+
 /// The sides of one unit child, by the slot that holds it (its wire key) and
 /// its item in that slot, 0 for a slot holding one value.
 #[derive(Debug, Clone, PartialEq)]
@@ -269,17 +418,33 @@ pub fn render_unit<T: Render + TriviaSeam>(
     }
 }
 
-impl<T: Render + TriviaSeam + std::fmt::Debug> crate::view::UnitFrames for Vec<UnitSides<T>> {
-    fn frame_unit(&self, slot: &str, item: crate::types::ItemIndex, w: &mut dyn RenderSink, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        render_unit(self, slot, item, w, body)
-    }
+/// Writes the value at item `item` of the slot `slot` (`body`) of a node
+/// whose units have the sides `units` (`render_unit`), and which, changed, is
+/// written over `base` (`RenderSink::splice_slot`).
+pub fn render_value<T: Render + TriviaSeam>(
+    units: &[UnitSides<T>],
+    base: Option<BaseSlice<'_>>,
+    slot: &str,
+    item: crate::types::ItemIndex,
+    w: &mut dyn RenderSink,
+    body: impl FnOnce(&mut dyn RenderSink) -> RenderResult,
+) -> RenderResult {
+    let Some(base) = base else { return render_unit(units, slot, item, w, body) };
+    let mut body = Some(body);
+    w.splice_slot(base, slot, item, &mut |w| body.take().map_or(Ok(()), |body| render_unit(units, slot, item, w, body)))
 }
 
-/// A list slot's unit frames, for its `ListView`: the slot `slot` of a
-/// node's `units`, when the node has a layout.
-#[must_use]
-pub fn list_units<'a, T: Render + TriviaSeam + std::fmt::Debug + 'a>(units: Option<&'a Vec<UnitSides<T>>>, slot: &'a str) -> Option<(&'a str, &'a dyn crate::view::UnitFrames)> {
-    units.map(|units| (slot, units as &dyn crate::view::UnitFrames))
+/// Writes a node's template `body` over its base slice when it has one
+/// (`RenderSink::splice`), which may ask first how it comes out.
+pub(crate) fn render_over(base: Option<BaseSlice<'_>>, w: &mut dyn RenderSink, body: impl Fn(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+    let Some(base) = base else { return body(w) };
+    w.splice(base, &mut |w| body(w))
+}
+
+impl<T: Render + TriviaSeam + std::fmt::Debug> crate::view::UnitFrames for NodeLayout<T> {
+    fn frame_unit(&self, slot: &str, item: crate::types::ItemIndex, w: &mut dyn RenderSink, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        render_value(&self.units, self.base.as_deref().map(NodeBase::slice), slot, item, w, body)
+    }
 }
 
 /// What a generated render body reads from its node's layout: its edges, a
@@ -288,7 +453,7 @@ pub fn list_units<'a, T: Render + TriviaSeam + std::fmt::Debug + 'a>(units: Opti
 pub trait BodyLayout<'a>: Copy {
     fn edges(self) -> Edges;
 
-    /// `render_unit`.
+    /// `render_value`.
     fn render_unit(
         self,
         slot: &str,
@@ -297,7 +462,8 @@ pub trait BodyLayout<'a>: Copy {
         body: impl FnOnce(&mut dyn RenderSink) -> RenderResult,
     ) -> RenderResult;
 
-    /// `list_units`.
+    /// A list slot's unit frames, for its `ListView`, when the node has a
+    /// layout.
     fn list_units(self, slot: &'a str) -> Option<(&'a str, &'a dyn crate::view::UnitFrames)>;
 
     /// `trivia::render_inner`: the node's inner trivia, at its inner gap.
@@ -322,11 +488,11 @@ impl<'a, T: Render + TriviaSeam + std::fmt::Debug + 'a> BodyLayout<'a> for Optio
         w: &mut dyn RenderSink,
         body: impl FnOnce(&mut dyn RenderSink) -> RenderResult,
     ) -> RenderResult {
-        render_unit(self.map_or(&[], |layout| &layout.units), slot, item, w, body)
+        render_value(self.map_or(&[], |layout| &layout.units), self.and_then(|layout| layout.base.as_deref()).map(NodeBase::slice), slot, item, w, body)
     }
 
     fn list_units(self, slot: &'a str) -> Option<(&'a str, &'a dyn crate::view::UnitFrames)> {
-        list_units(self.map(|layout| &layout.units), slot)
+        self.map(|layout| (slot, layout as &dyn crate::view::UnitFrames))
     }
 
     fn render_inner(self, w: &mut dyn RenderSink) -> RenderResult {
@@ -361,6 +527,9 @@ impl<T> Default for NodeLayout<T> {
             slots: Vec::new(),
             captures: Vec::new(),
             unit_rows: Vec::new(),
+            base: None,
+            written: None,
+            with_sides: None,
         }
     }
 }
@@ -470,14 +639,18 @@ impl<T: Render + TriviaSeam> NodeLayout<T> {
         kind: Option<KindId>,
         role: TriviaRole,
         w: &mut dyn RenderSink,
-        body: impl FnOnce(&mut dyn RenderSink) -> RenderResult,
+        body: impl Fn(&mut dyn RenderSink) -> RenderResult,
     ) -> RenderResult {
         let trivia = layout.and_then(|layout| layout.trivia.as_ref());
+        let base = layout.and_then(|layout| layout.base.as_deref()).map(NodeBase::slice);
+        if let Some(base) = base {
+            w.splice_sides(base);
+        }
         let edges = layout.and_then(|layout| layout.edges).unwrap_or_default();
         let origin = layout.and_then(|layout| layout.at.as_ref()).map(crate::slot::NodeIdOrCoordinate::from);
         crate::stack::grown(|| match (kind, layout.and_then(|layout| layout.text.as_deref())) {
             (Some(kind), Some(text)) => render_framed(trivia, edges, Some(kind), origin, role, w, |w| write_kept_text(kind, edges, text.as_bytes(), w)),
-            _ => render_framed(trivia, edges, kind, origin, role, w, body),
+            _ => render_framed(trivia, edges, kind, origin, role, w, |w| render_over(base, w, body)),
         })
     }
 }
@@ -531,7 +704,9 @@ pub fn render_framed<F: Framing + ?Sized>(
         w.stay_on_line(kind);
     }
     if let Some(trivia) = trivia {
+        w.within_side(true);
         trivia.frame_leading(w)?;
+        w.within_side(false);
     }
     w.open_frame(origin);
     let ends_in_layout = kind.is_some_and(|kind| w.kind_has(kind, crate::options::KindFlags::LAYOUT_BREAKS));
@@ -554,7 +729,9 @@ pub fn render_framed<F: Framing + ?Sized>(
         w.seat_trailing()?;
     }
     if let Some(trivia) = trivia {
+        w.within_side(true);
         trivia.frame_trailing(w)?;
+        w.within_side(false);
     }
     Ok(())
 }
@@ -599,6 +776,18 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
     ) -> ::napi::Result<Self> {
         use crate::boundary::property;
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
+        let flanks = match unsafe { property::<u32>(env, napi_val, c"flanks")? } {
+            Some(word) => crate::layout_kinds::Flanks::of_word(word).ok_or_else(|| ::napi::Error::from_reason(format!("$_layout.flanks {word} names no two gap kinds")))?,
+            None => crate::layout_kinds::Flanks::default(),
+        };
+        // SAFETY: as above, and `base` was just read from `napi_val`, so it is live in `env`.
+        let base = unsafe {
+            match property::<::napi::bindgen_prelude::Object>(env, napi_val, c"base")? {
+                Some(base) => Some(Box::new(NodeBase::from_napi(env, ::napi::JsValue::raw(&base), flanks)?)),
+                None => None,
+            }
+        };
+        // SAFETY: as above.
         unsafe {
             Ok(Self {
                 trivia: property(env, napi_val, c"trivia")?,
@@ -611,10 +800,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
                     None => None,
                 },
                 span: property(env, napi_val, c"span")?,
-                flanks: match property::<u32>(env, napi_val, c"flanks")? {
-                    Some(word) => crate::layout_kinds::Flanks::of_word(word).ok_or_else(|| ::napi::Error::from_reason(format!("$_layout.flanks {word} names no two gap kinds")))?,
-                    None => crate::layout_kinds::Flanks::default(),
-                },
+                flanks,
                 changed: property(env, napi_val, c"changed")?.unwrap_or_default(),
                 trailing: property(env, napi_val, c"trailing")?,
                 text: property::<String>(env, napi_val, c"text")?.map(String::into_boxed_str),
@@ -622,6 +808,64 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
                 slots: property(env, napi_val, c"slots")?.unwrap_or_default(),
                 captures: Vec::new(),
                 unit_rows: Vec::new(),
+                base,
+                written: None,
+                with_sides: None,
+            })
+        }
+    }
+}
+
+#[cfg(feature = "napi-bindings")]
+impl NodeBase {
+    /// `{ at, rows: { slot, item, part, span }[] }`, the slot of a row of the
+    /// node itself empty, with `flanks` the node's.
+    ///
+    /// # Safety
+    ///
+    /// `napi_val` is an object live in `env`.
+    unsafe fn from_napi(env: ::napi::sys::napi_env, napi_val: ::napi::sys::napi_value, flanks: crate::layout_kinds::Flanks) -> ::napi::Result<Self> {
+        use crate::boundary::property;
+        let refused = |what: &str| ::napi::Error::from_reason(format!("$_layout.base carries no {what}"));
+        // SAFETY: this fn requires `napi_val` to be live in `env`, and `at` was just read from it.
+        let at = unsafe {
+            match property::<::napi::bindgen_prelude::Object>(env, napi_val, c"at")? {
+                Some(at) => crate::slot::coordinate_from_napi(env, ::napi::JsValue::raw(&at))?,
+                None => None,
+            }
+        };
+        let mut rows = ReplacedRows::default();
+        // SAFETY: as above.
+        for WireRow { slot, item, part, span } in unsafe { property::<Vec<WireRow>>(env, napi_val, c"rows")? }.unwrap_or_default() {
+            let part = ReplacedPart::CODES.get(part as usize).copied().ok_or_else(|| refused(&format!("part of the code {part}")))?;
+            rows.push((!slot.is_empty()).then(|| (slot.into(), item)), part, span);
+        }
+        let at = at.ok_or_else(|| refused("coordinate"))?;
+        Ok(Self { span: at.span, at: crate::slot::NodeIdOrOwnedCoordinate::Coordinate(at), rows, flanks })
+    }
+}
+
+/// A row of `$_layout.base` as it crosses: a `ReplacedRow`, its part by its
+/// code.
+#[cfg(feature = "napi-bindings")]
+struct WireRow {
+    slot: String,
+    item: crate::types::ItemIndex,
+    part: u32,
+    span: crate::types::Span,
+}
+
+#[cfg(feature = "napi-bindings")]
+impl ::napi::bindgen_prelude::FromNapiValue for WireRow {
+    unsafe fn from_napi_value(env: ::napi::sys::napi_env, napi_val: ::napi::sys::napi_value) -> ::napi::Result<Self> {
+        // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
+        unsafe {
+            let row = crate::boundary::object(env, napi_val)?;
+            Ok(Self {
+                slot: crate::boundary::required(env, row, c"slot", "ReplacedRow")?,
+                item: crate::boundary::required(env, row, c"item", "ReplacedRow")?,
+                part: crate::boundary::required(env, row, c"part", "ReplacedRow")?,
+                span: crate::boundary::required(env, row, c"span", "ReplacedRow")?,
             })
         }
     }
@@ -711,8 +955,8 @@ impl ::napi::bindgen_prelude::ToNapiValue for StoredLayout {
 
 #[cfg(feature = "napi-bindings")]
 impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLayout<T> {
-    /// `{ trivia?, at?, span?, flanks?, trailing?, text?, units?, slots? }`, each only when present: what a read writes.
-    /// The edges never cross back.
+    /// `{ trivia?, at?, span?, flanks?, trailing?, text?, units?, slots?, written?, withSides? }`, each only when present: what a read writes.
+    /// The edges and the base slice never cross back.
     unsafe fn to_napi_value(env: ::napi::sys::napi_env, val: Self) -> ::napi::Result<::napi::sys::napi_value> {
         use crate::boundary::{object_with_present, present, present_with};
         // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
@@ -726,6 +970,8 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for NodeLay
                 present(env, c"text", val.text.map(String::from))?,
                 present(env, c"units", (!val.units.is_empty()).then_some(val.units))?,
                 present(env, c"slots", (!val.slots.is_empty()).then_some(val.slots))?,
+                present(env, c"written", val.written)?,
+                present(env, c"withSides", val.with_sides)?,
             ])
         }
     }

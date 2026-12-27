@@ -1,4 +1,5 @@
 import type { ByteSpan } from '@sittir/types';
+import type { ReplacedRow } from './base-slice.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import type { RecordWords } from './read.ts';
@@ -34,6 +35,7 @@ export interface RecordCodecConstants {
 	readonly HELD_SIDE: number;
 	readonly HELD_TEXT: number;
 	readonly HELD_REPLACED: number;
+	readonly HELD_TABLE: number;
 	readonly HELD_DROPPED: number;
 	readonly ARENA_CHUNK_SHIFT: number;
 	readonly ARENA_FIRST_CHUNK_WORDS: number;
@@ -55,6 +57,10 @@ export interface RecordCodecConstants {
 	readonly SIDE_FIELD_TRAILING_CHOICE_VALUE: number;
 	readonly SIDE_FIELD_OPAQUE_TOKEN: number;
 	readonly SIDE_FIELD_KEEPS_TEXT: number;
+	readonly SIDE_FIELD_TABLE: number;
+	readonly TABLE_WORDS: number;
+	readonly TABLE_ROW_WORDS: number;
+	readonly TABLE_ROW_PART_BITS: number;
 	readonly SIDE_FIELD_NEXT: number;
 	readonly SIDE_FIELD_LEADING: number;
 	readonly SIDE_FIELD_TRAILING: number;
@@ -171,7 +177,7 @@ export interface CellFormat {
 	readonly headerWords: number;
 	readonly countOwned: number;
 	readonly countSaturated: number;
-	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number; readonly replaced: number; readonly dropped: number };
+	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number; readonly replaced: number; readonly table: number; readonly dropped: number };
 	readonly chunkShift: number;
 	readonly firstChunkWords: number;
 	readonly longRunWords: number;
@@ -179,6 +185,9 @@ export interface CellFormat {
 	readonly sideAt: number;
 	readonly sideOpaqueToken: number;
 	readonly sideKeepsText: number;
+	readonly sideTable: number;
+	/** A replacement table: the words of its entry, of one of its rows, and the bits a row's key gives its part (`tableRowWords`). */
+	readonly table: { readonly words: number; readonly rowWords: number; readonly partBits: number };
 	/** The fields a side record holds before a list's delimiters setting, in its order. */
 	readonly sideBeforeDelimiter: readonly (SideField | SideSpanField)[];
 	readonly sideDelimiter: number;
@@ -236,7 +245,7 @@ export interface RecordListCell {
 	readonly len: number;
 }
 
-const RECORD_CODEC_VERSION = 9;
+const RECORD_CODEC_VERSION = 10;
 
 const CODEC_KEYS = [
 	'RECORD_CODEC_VERSION',
@@ -265,6 +274,7 @@ const CODEC_KEYS = [
 	'HELD_SIDE',
 	'HELD_TEXT',
 	'HELD_REPLACED',
+	'HELD_TABLE',
 	'HELD_DROPPED',
 	'ARENA_CHUNK_SHIFT',
 	'ARENA_FIRST_CHUNK_WORDS',
@@ -286,6 +296,10 @@ const CODEC_KEYS = [
 	'SIDE_FIELD_TRAILING_CHOICE_VALUE',
 	'SIDE_FIELD_OPAQUE_TOKEN',
 	'SIDE_FIELD_KEEPS_TEXT',
+	'SIDE_FIELD_TABLE',
+	'TABLE_WORDS',
+	'TABLE_ROW_WORDS',
+	'TABLE_ROW_PART_BITS',
 	'SIDE_FIELD_NEXT',
 	'SIDE_FIELD_LEADING',
 	'SIDE_FIELD_TRAILING',
@@ -342,6 +356,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		{ bit: codec.SIDE_FIELD_AT, span: true },
 		{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
 		{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
+		{ bit: codec.SIDE_FIELD_TABLE, words: 1 },
 		{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
 		{ bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ }
 	];
@@ -361,13 +376,15 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		headerWords: codec.RECORD_HEADER_WORDS,
 		countOwned: codec.COUNT_OWNED,
 		countSaturated: codec.COUNT_SATURATED,
-		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, replaced: codec.HELD_REPLACED, dropped: codec.HELD_DROPPED },
+		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, replaced: codec.HELD_REPLACED, table: codec.HELD_TABLE, dropped: codec.HELD_DROPPED },
 		chunkShift: codec.ARENA_CHUNK_SHIFT,
 		firstChunkWords: codec.ARENA_FIRST_CHUNK_WORDS,
 		longRunWords: codec.ARENA_LONG_RUN_WORDS,
 		sideAt: codec.SIDE_FIELD_AT,
 		sideOpaqueToken: codec.SIDE_FIELD_OPAQUE_TOKEN,
 		sideKeepsText: codec.SIDE_FIELD_KEEPS_TEXT,
+		sideTable: codec.SIDE_FIELD_TABLE,
+		table: { words: codec.TABLE_WORDS, rowWords: codec.TABLE_ROW_WORDS, partBits: codec.TABLE_ROW_PART_BITS },
 		sideBeforeDelimiter,
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
 		sideSource: { bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
@@ -670,6 +687,17 @@ export interface BuiltSide {
 	readonly slots: readonly number[] | undefined;
 	readonly text?: SideSpan | undefined;
 	readonly opaqueToken?: boolean;
+	readonly base?: BaseSlice | undefined;
+}
+
+/** A changed record's base slice, the bytes the record it was changed from had, and the address of the table that holds the ranges of them its edits replaced. */
+export interface BaseSlice extends SideSpan {
+	readonly table: number;
+}
+
+/** The words of the row of the record at `holder` over a range its edits replaced: of the value at the row's word and item, or, at word 0, of the record itself. */
+export function tableRowWords(holder: number, { word, item, part, span }: ReplacedRow, format: CellFormat): readonly [holder: number, start: number, end: number, key: number] {
+	return [holder, span.start, span.end, ((((word << format.nodeId.itemBits) | item) << format.table.partBits) | part) >>> 0];
 }
 
 export function wordsFrom(words: ArrayLike<number>, at: number, length: number): number[] {
@@ -683,6 +711,7 @@ export function decodeBuiltSide(words: ArrayLike<number>, at: number, format: Ce
 	let delimiter: number | undefined;
 	let separator: number | undefined;
 	let flanks: number | undefined;
+	let table: number | undefined;
 	let next = at + 1;
 	for (const field of fixed) {
 		if ((mask & field.bit) === 0) continue;
@@ -690,13 +719,15 @@ export function decodeBuiltSide(words: ArrayLike<number>, at: number, format: Ce
 		if (field.bit === format.sideDelimiter) delimiter = words[next];
 		else if (field.bit === format.sideSeparatorKind) separator = words[next];
 		else if (field.bit === format.sideFlanks.bit) flanks = words[next];
+		else if (field.bit === format.sideTable) table = words[next];
 		next += length;
 	}
 	const { bit, value } = format.sideTrailingChoice;
 	const choice = mask & (bit | value);
 	if (choice === value) throw new Error(`the side record at word ${at} holds a trailing choice's value without the choice, which no writer writes`);
 	const trailingChoice = choice === 0 ? undefined : choice !== bit;
-	return { delimiter, separator, trailingChoice, flanks, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
+	const side: BuiltSide = { delimiter, separator, trailingChoice, flanks, slots: (mask & slots.bit) === 0 ? undefined : wordsFrom(words, next, 1 + words[next]! * slots.words) };
+	return table === undefined ? side : { ...side, base: { ...decodeSideSpan(words, at, format)!, table } };
 }
 
 export function storedSeparatorIn({ slots }: BuiltSide, { sideRun }: CellFormat): number | undefined {
@@ -705,17 +736,19 @@ export function storedSeparatorIn({ slots }: BuiltSide, { sideRun }: CellFormat)
 	return undefined;
 }
 
-export function builtSideWords({ delimiter, separator, trailingChoice, flanks, slots, text, opaqueToken }: BuiltSide, format: CellFormat): number[] {
+export function builtSideWords({ delimiter, separator, trailingChoice, flanks, slots, text, opaqueToken, base }: BuiltSide, format: CellFormat): number[] {
 	const words = [0];
 	const put = (bit: number, field: readonly number[]): void => {
 		words[0] = (words[0]! | bit) >>> 0;
 		words.push(...field);
 	};
-	if (text !== undefined) {
-		const at: number[] = [];
-		writeTextRef(at, 0, { kind: BLANK_KIND_ID, entry: text.entry, offset: text.span.start, length: text.span.end - text.span.start }, format);
-		put(format.sideAt | format.sideKeepsText | (opaqueToken === true ? format.sideOpaqueToken : 0), at);
+	const at = text ?? base;
+	if (at !== undefined) {
+		const span: number[] = [];
+		writeTextRef(span, 0, { kind: BLANK_KIND_ID, entry: at.entry, offset: at.span.start, length: at.span.end - at.span.start }, format);
+		put(format.sideAt | (text === undefined ? 0 : format.sideKeepsText) | (opaqueToken === true ? format.sideOpaqueToken : 0), span);
 	}
+	if (base !== undefined) put(format.sideTable, [base.table]);
 	if (delimiter !== undefined) put(format.sideDelimiter, [delimiter]);
 	if (separator !== undefined) put(format.sideSeparatorKind, [separator]);
 	if (trailingChoice !== undefined) put(trailingChoice ? format.sideTrailingChoice.bit | format.sideTrailingChoice.value : format.sideTrailingChoice.bit, []);
@@ -748,7 +781,7 @@ export function sideListSettingOffset(words: ArrayLike<number>, at: number, mask
 	return bit === format.sideDelimiter || (mask & format.sideDelimiter) === 0 ? before : before + 1;
 }
 
-function sideFieldOffset(words: ArrayLike<number>, at: number, mask: number, format: CellFormat, bit: number): number {
+export function sideFieldOffset(words: ArrayLike<number>, at: number, mask: number, format: CellFormat, bit: number): number {
 	let offset = 1;
 	for (const field of format.sideBeforeDelimiter) {
 		if (field.bit === bit) break;

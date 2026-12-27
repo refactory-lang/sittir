@@ -220,11 +220,7 @@ describe.each(['object', 'arena'] as const)('a comment with its line break set b
 		['package p\n\nfunc f() { a(); b() }\n', 'package p\n\nfunc f() { a(); // c\n\tb() }\n']
 	] as const;
 
-	it.each(sources)('indents as the file around it asks (%j)', async (source) => {
-		expect(await commented(source)).toContain('a(); // c\n\tb()');
-	});
-
-	it.fails.each(sources)('keeps the text of the file around it (%j)', async (source, expected) => {
+	it.each(sources)('keeps the text of the file around it (%j)', async (source, expected) => {
 		expect(await commented(source)).toBe(expected);
 	});
 

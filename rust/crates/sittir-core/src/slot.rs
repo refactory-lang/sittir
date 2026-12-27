@@ -384,6 +384,12 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
         render(self)
     }
+    fn splice(&mut self, _: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        body(self)
+    }
+    fn splice_slot(&mut self, _: crate::layout::BaseSlice<'_>, _: &str, _: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        body(self)
+    }
 }
 
 /// Write a parsed unit of `kind` that no row names, as a coordinate's bytes

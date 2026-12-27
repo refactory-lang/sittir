@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { doubledFlanks, ADJACENT, DEDENT, DYNAMIC_EDGE, INDENT, MARKER_EDGE, SPACE, bodyEdgeParts, bodySlotOrder, branches, duplicateSlots, edgeChar, equalBodies, gateKeywordSlotSeams, gateOptionalSlotSeams, WORD_SEAM, isExpression, liftGates, mentions, refersTo, references, renderStatements, repeat, seam, templateOf, tokenSeam, weight, withJoinArm, writesDepth } from '../render-body.ts';
+import { doubledFlanks, ADJACENT, DEDENT, DYNAMIC_EDGE, INDENT, MARKER_EDGE, SPACE, bodyEdgeParts, bodySlotOrder, branches, duplicateSlots, edgeChar, equalBodies, gateKeywordSlotSeams, gateOptionalSlotSeams, WORD_SEAM, isExpression, liftGates, mentions, refersTo, references, renderStatements, repeat, seam, slotsPickingTokens, templateOf, tokenSeam, weight, withJoinArm, writesDepth } from '../render-body.ts';
 import { EMPTY, concat, gate, slot, text } from '@sittir/model/render-body';
 import type { Body, IfNode } from '@sittir/model/render-body';
 import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
@@ -25,6 +25,20 @@ describe('bodySlotOrder', () => {
 	it('refuses two arms that order two slots both ways', () => {
 		const body = branches([{ test: 'x', body: concat(slot('x'), slot('y')) }], concat(slot('y'), slot('x')));
 		expect(() => bodySlotOrder(body)).toThrow(/writes slots .* in both orders/);
+	});
+});
+
+describe('slotsPickingTokens', () => {
+	it('lists a slot whose kind decides whether a token beside it is written, before it or after', () => {
+		expect(slotsPickingTokens(bodyOf('go', 'var_spec'))).toEqual(['content']);
+		expect(slotsPickingTokens(bodyOf('csharp', 'method_declaration'))).toEqual(['body']);
+		expect(slotsPickingTokens(bodyOf('typescript', 'for_statement'))).toEqual(['initializer', 'condition']);
+	});
+
+	it('leaves out a slot whose presence alone decides, and one whose kind picks no more than a gap', () => {
+		expect(slotsPickingTokens(gate('s', concat(text('='), slot('s'))))).toEqual([]);
+		expect(slotsPickingTokens([{ kind: 'if', arms: [{ test: 's', kinds: ['a'], body: concat(seam('a_before'), text(' '), slot('s')) }], fallback: slot('s') }])).toEqual([]);
+		expect(slotsPickingTokens(bodyOf('rust', 'function_item'))).toEqual([]);
 	});
 });
 
@@ -308,6 +322,18 @@ describe('renderStatements', () => {
 			{ tag: 'slot', field: 'name', unit: '_name' },
 			{ tag: 'repeat', count: 'commas', body: [{ tag: 'text', text: ',' }] },
 			{ tag: 'edge', kindId: 7, side: 'after', flank: true }
+		]);
+	});
+
+	it('writes the seam beside a slot at its own site where the kind has the slot\'s name', () => {
+		const body = concat(seam('own_before'), text('own'), seam('own_after'), slot('name'), seam('own_after'));
+		const edge = (name: string) => ({ kindId: 7, side: name === 'own_before' ? ('before' as const) : ('after' as const) });
+		expect(renderStatements(body, { ...NAMED, edge })).toEqual([
+			{ tag: 'edge', kindId: 7, side: 'before' },
+			{ tag: 'text', text: 'own' },
+			{ tag: 'site', site: 'SITE_OWN_AFTER' },
+			{ tag: 'slot', field: 'name' },
+			{ tag: 'edge', kindId: 7, side: 'after' }
 		]);
 	});
 

@@ -15,7 +15,7 @@
 
 use super::cell::{header_of, CellWord, ListCell, RELEASED};
 use super::count::held;
-use super::side::{RowFields, SideRecord};
+use super::side::{RowFields, SideFacts, SideRecord};
 use super::{Address, ArenaChunks, ArenaError, ArenaRead, ChunkMem, RunNodes, ARENA_RELEASED, LONG_RUN_WORDS};
 use crate::record::HEADER_WORDS;
 use crate::slot::ChangedEdges;
@@ -69,6 +69,10 @@ pub(super) struct Copying {
     parsed: Vec<(CellWord, Word)>,
     /// What something an entry it placed holds was refused for.
     refused: Option<ArenaError>,
+    /// The changed records it copied, each with its copy, whose side record
+    /// names the replacement table of its source's: the table holds no rows of
+    /// the copy, which JavaScript gives a table of its own.
+    changed: Vec<(Address, Address)>,
     /// The room for an entry's words.
     words: Vec<u32>,
 }
@@ -118,12 +122,19 @@ impl ArenaChunks {
         copied
     }
 
+    /// The changed records the last batch of copies copied (`copy_built`),
+    /// each with its copy.
+    pub(crate) fn copied_changed(&self) -> &[(Address, Address)] {
+        &self.copying.changed
+    }
+
     /// Owes a copy of what each pair of `batch` names, the first pair's
     /// next.
     fn ask(&mut self, batch: &mut [u32]) {
         let (pairs, rest) = batch.as_chunks_mut::<2>();
         self.copying.owed.clear();
         self.copying.parsed.clear();
+        self.copying.changed.clear();
         self.copying.refused = rest.first().map(|&odd| malformed("copied pair", odd));
         for (n, [cell, form]) in pairs.iter_mut().enumerate().rev() {
             if ![held::RECORD, held::RUN].contains(form) {
@@ -281,7 +292,11 @@ impl ArenaChunks {
         for held in shape.cells.iter().rev() {
             self.begin_cell(&mut words[held.word as usize], held.run, Word::Held(at.address(), held.word));
         }
-        self.owe_side(Address(std::mem::take(&mut words[SIDE_WORD as usize])), Word::Held(at.address(), SIDE_WORD));
+        let side = Address(std::mem::take(&mut words[SIDE_WORD as usize]));
+        if SideFacts::names_table(self, side)? {
+            self.copying.changed.push((from, at.address()));
+        }
+        self.owe_side(side, Word::Held(at.address(), SIDE_WORD));
         self.place_words(at, words, tail)?;
         Ok(Step::Placed(at.0 | cell.edges()))
     }
@@ -332,6 +347,9 @@ impl ArenaChunks {
         let Some(at) = self.room(tail, len)? else { return Ok(Step::Wants(len)) };
         if let Some(span) = side.at {
             self.hold_text(span.entry())?;
+        }
+        if let Some(table) = side.table {
+            self.hold(table)?;
         }
         self.place_words(at, words, tail)?;
         Ok(Step::Placed(at.address().0))

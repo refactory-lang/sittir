@@ -429,6 +429,7 @@ pub mod held {
     pub const SIDE: u32 = 2;
     pub const TEXT: u32 = 3;
     pub const REPLACED: u32 = 4;
+    pub const TABLE: u32 = 5;
     /// Set beside a tag in a batch release: its caller already dropped the
     /// entry's count to zero (`ArenaChunks::release_batch`).
     pub const DROPPED: u32 = 1 << 8;
@@ -477,6 +478,10 @@ pub enum Held {
     /// A read's list of replaced ranges, which its side record names: its
     /// entries are no cells, and each holds its row.
     Replaced(Address),
+    /// A result's replacement table (`replacement`), which the side record of
+    /// each changed record of the result names: it holds its rows. Or the
+    /// rows a table gave up, their count set to 0, which name nothing.
+    Table(Address),
 }
 
 impl Held {
@@ -492,13 +497,14 @@ impl Held {
             held::SIDE => Ok(Held::Side(at)),
             held::TEXT => Ok(Held::Text(at)),
             held::REPLACED => Ok(Held::Replaced(at)),
+            held::TABLE => Ok(Held::Table(at)),
             _ => Err(malformed("held entry tag", tag)),
         }
     }
 
     fn at(self) -> Address {
         match self {
-            Held::Record(at) | Held::Run(at) | Held::Side(at) | Held::Text(at) | Held::Replaced(at) => at,
+            Held::Record(at) | Held::Run(at) | Held::Side(at) | Held::Text(at) | Held::Replaced(at) | Held::Table(at) => at,
         }
     }
 }
@@ -1097,6 +1103,9 @@ impl ArenaChunks {
                     if let Some(span) = side.at {
                         walk.give_back(span.entry());
                     }
+                    if let Some(table) = side.table {
+                        self.drop_count(Held::Table(table), walk)?;
+                    }
                     if let Some(list) = side.replaced.filter(|list| list.0 != 0) {
                         self.drop_count(Held::Replaced(list.address()), walk)?;
                     }
@@ -1107,6 +1116,11 @@ impl ArenaChunks {
                     if entry.row.0 != 0 {
                         self.drop_count(Held::Run(entry.row.address()), walk)?;
                     }
+                }
+            }
+            Held::Table(at) => {
+                if let Some(rows) = super::replacement::rows_at(self, at)? {
+                    self.retire(rows)?;
                 }
             }
             Held::Text(at) => return Err(malformed("text entry on the release stack", at.0)),

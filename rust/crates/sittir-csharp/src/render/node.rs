@@ -20633,6 +20633,7 @@ fn prepare_operator_declaration<N: OperatorDeclarationPrepare + ?Sized>(node: &m
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_body");
     Ok(())
 }
 
@@ -20757,6 +20758,7 @@ fn prepare_conversion_operator_declaration<N: ConversionOperatorDeclarationPrepa
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_body");
     Ok(())
 }
 
@@ -21054,6 +21056,7 @@ fn prepare_constructor_declaration<N: ConstructorDeclarationPrepare + ?Sized>(no
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.constructor_initializer, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_body");
     Ok(())
 }
 
@@ -21154,6 +21157,7 @@ fn prepare_destructor_declaration<N: DestructorDeclarationPrepare + ?Sized>(node
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_body");
     Ok(())
 }
 
@@ -21286,6 +21290,7 @@ fn prepare_method_declaration<N: MethodDeclarationPrepare + ?Sized>(node: &mut N
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_parameter_constraints_clause, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_body");
     Ok(())
 }
 
@@ -21687,6 +21692,7 @@ fn prepare_accessor_declaration<N: AccessorDeclarationPrepare + ?Sized>(node: &m
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.modifier, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_body");
     Ok(())
 }
 
@@ -22003,6 +22009,7 @@ fn prepare_property_declaration<N: PropertyDeclarationPrepare + ?Sized>(node: &m
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.explicit_interface_specifier, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.name, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.content, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_content");
     Ok(())
 }
 
@@ -26858,6 +26865,7 @@ fn prepare_local_function_statement<N: LocalFunctionStatementPrepare + ?Sized>(n
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_parameter_constraints_clause, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
+    ::sittir_core::prepare::LayoutTarget::lay_anew_over(&mut parts.layout, overlay, "_body");
     Ok(())
 }
 

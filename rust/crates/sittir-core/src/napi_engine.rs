@@ -492,11 +492,14 @@ macro_rules! napi_engine {
         /// What `triviaSide`, `unitSides` and `slotLayouts` answer for the
         /// node at `index` of the live tree `treeId`, a root's flanks
         /// (`Flanks::word`), a list's trailing choice
-        /// (`NodeLayout::trailing`) and the text a directive keeps
-        /// (`NodeLayout::text`), in one call: `{ trivia?, units?, slots?,
-        /// flanks?, trailing?, text? }`, each field and each side only when
-        /// it holds something. Refuses as `triviaSide` does.
-        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string }")]
+        /// (`NodeLayout::trailing`), the text a directive keeps
+        /// (`NodeLayout::text`), the bytes its template writes
+        /// (`NodeLayout::written`) and those of it with its sides
+        /// (`NodeLayout::with_sides`), in one call: `{ trivia?, units?,
+        /// slots?, flanks?, trailing?, text?, written?, withSides? }`, each
+        /// field and each side only when it holds something. Refuses as
+        /// `triviaSide` does.
+        #[::napi_derive::napi(ts_return_type = "{ trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan }")]
         pub fn node_layout(env: ::napi::Env, tree_id: $crate::types::TreeId, index: $crate::types::NodeIndex) -> ::napi::Result<$crate::layout::NodeLayout<<$grammar as $crate::engine::EngineGrammar>::Trivia>> {
             with_live_node(&env, tree_id, index, |parsed, index| Ok(parsed.node_layout(index)))
         }
@@ -878,6 +881,8 @@ macro_rules! napi_engine {
             pub const HELD_TEXT: u32 = $crate::arena::count::held::TEXT;
             #[::napi_derive::napi]
             pub const HELD_REPLACED: u32 = $crate::arena::count::held::REPLACED;
+            #[::napi_derive::napi]
+            pub const HELD_TABLE: u32 = $crate::arena::count::held::TABLE;
             /// Set beside a tag in a release batch: the caller already
             /// dropped the entry's count to zero (`arenaRelease`).
             #[::napi_derive::napi]
@@ -946,6 +951,18 @@ macro_rules! napi_engine {
             /// (`arena::side::field::KEEPS_TEXT`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_KEEPS_TEXT: u32 = $crate::arena::side::field::KEEPS_TEXT;
+            /// The replacement table a changed record's side record names
+            /// (`arena::side::field::TABLE`), in one word.
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_TABLE: u32 = $crate::arena::side::field::TABLE;
+            /// The words of a replacement table, of one of its rows, and the
+            /// bits a row's key gives its part (`arena::replacement`).
+            #[::napi_derive::napi]
+            pub const TABLE_WORDS: u32 = $crate::arena::replacement::TABLE_WORDS;
+            #[::napi_derive::napi]
+            pub const TABLE_ROW_WORDS: u32 = $crate::arena::replacement::ROW_WORDS;
+            #[::napi_derive::napi]
+            pub const TABLE_ROW_PART_BITS: u32 = $crate::arena::replacement::PART_BITS;
             /// A side record of rows' fields, each one's mask bit, and the
             /// words a site takes in its table (`arena::side::RowFields`).
             #[::napi_derive::napi]
@@ -1488,6 +1505,15 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub fn arena_copy(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Uint32ArraySlice) -> ::napi::Result<u32> {
                 $crate::napi_engine::arena_copy(&env, engine_of(engine)?.written(), batch)
+            }
+
+            /// The changed records the last batch of copies copied, each one's
+            /// address and then its copy's, whose side record names the
+            /// replacement table of its source's: the table has no rows of the
+            /// copy.
+            #[::napi_derive::napi]
+            pub fn arena_copied_changed(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>) -> ::napi::Result<Vec<u32>> {
+                Ok($crate::napi_engine::arena_copied_changed(engine_of(engine)?.written()))
             }
 
             /// The bytes the built arena's chunks take, and of them the
@@ -2254,10 +2280,19 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
         .collect()
 }
 
+/// The changed records the last batch of copies copied, each one's address
+/// and then its copy's (`ArenaChunks::copied_changed`).
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn arena_copied_changed<T>(store: &crate::trivia_store::TriviaStore<T>) -> Vec<u32> {
+    store.built().copied_changed().iter().flat_map(|&(from, to)| [from.0, to.0]).collect()
+}
+
 /// Copies what the pairs of `batch` name (`ArenaChunks::copy_built`), its
 /// first four words `[chunk, word, ranked, resumes]`, of which it moves on
-/// the word and the ranked blocks. A call that opened or freed a chunk of a
-/// read's records settles the store (`settle`).
+/// the word and the ranked blocks, and of which the last answers how many
+/// changed records it copied (`arena_copied_changed`). A call that opened or
+/// freed a chunk of a read's records settles the store (`settle`).
 ///
 /// # Errors
 ///
@@ -2276,7 +2311,9 @@ pub fn arena_copy<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     let (copied, changed) = {
         let mut built = store.built_mut();
         let before = built.allocated_bytes();
-        (built.copy_built(pairs, &mut tail, *resumes != 0), built.allocated_bytes() != before)
+        let copied = built.copy_built(pairs, &mut tail, *resumes != 0);
+        *resumes = crate::types::narrow(built.copied_changed().len());
+        (copied, built.allocated_bytes() != before)
     };
     (*word, *ranked) = (tail.word, tail.ranked);
     if changed {

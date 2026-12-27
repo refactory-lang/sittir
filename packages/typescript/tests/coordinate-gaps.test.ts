@@ -1,6 +1,7 @@
-// A rebuilt list keeps the source bytes of every gap whose two items were
-// adjacent in the source, and gives every other gap its canonical spelling:
-// the seat of the kind before it, or the render option.
+// A list whose items each stand where one of its own did keeps the source's
+// bytes between them. One with more items, fewer or in another order gives
+// each gap its canonical spelling: the seat of the kind before it, or the
+// render option.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
@@ -25,7 +26,7 @@ describe('gaps between coordinates', () => {
 		expect(ts.render(rebuilt).toString()).toBe(rebuilt.$render());
 	});
 
-	it('spells the gaps around a replaced argument in the options\' class', () => {
+	it('keeps the source\'s gaps around a replaced argument, and spells those of a list with an item less in the options\' class', () => {
 		const statement = ts.parse('f(a,b,c);\n').statements()[0]!;
 		if (!ts.is.expressionStatement(statement)) throw new Error('expected an expression statement');
 		const call = statement.expression();
@@ -34,12 +35,13 @@ describe('gaps between coordinates', () => {
 		if (args === undefined || !ts.is.arguments(args)) throw new Error('expected arguments');
 		const [a, b, c] = args.elements();
 		const rebuilt = args.$with.elements(a!, ts.build.identifier('x'), c!);
-		expect(rebuilt.$render()).toBe('(a, x, c)');
-		expect(ts.render(rebuilt).toString()).toBe('(a, x, c)');
-		expect(args.$with.elements(a!, b!, c!).$render()).toBe('(a, b, c)');
+		expect(rebuilt.$render()).toBe('(a,x,c)');
+		expect(ts.render(rebuilt).toString()).toBe('(a,x,c)');
+		expect(args.$with.elements(a!, b!, c!).$render()).toBe('(a,b,c)');
+		expect(args.$with.elements(a!, c!).$render()).toBe('(a, c)');
 	});
 
-	it('gives the gaps around an edited argument the options\' class', () => {
+	it('keeps the source\'s gaps around an edited argument', () => {
 		const statement = ts.parse('f(a.x,b.x,c.x);\n').statements()[0]!;
 		if (!ts.is.expressionStatement(statement)) throw new Error('expected an expression statement');
 		const call = statement.expression();
@@ -49,6 +51,6 @@ describe('gaps between coordinates', () => {
 		const [a, b, c] = args.elements();
 		if (b == null || typeof b === 'number' || !ts.is.memberExpression(b)) throw new Error('expected a member expression');
 		const edited = b.$with.object(ts.build.identifier('y'));
-		expect(args.$with.elements(a!, edited, c!).$render()).toBe('(a.x, y.x, c.x)');
+		expect(args.$with.elements(a!, edited, c!).$render()).toBe('(a.x,y.x,c.x)');
 	});
 });

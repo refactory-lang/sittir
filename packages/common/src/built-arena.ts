@@ -18,10 +18,13 @@ import type { ChunkWords, ReadIdentity, TreeHandle, TriviaSideName } from './rea
 import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodePosition, decodeSideRead, decodeSideRows, decodeSideSource, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, type BuiltSide, type HeldSpan, type SideRowsHead, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodePosition, decodeSideRead, decodeSideRows, decodeSideSource, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, sideFieldOffset, tableRowWords, type BaseSlice, type BuiltSide, type HeldSpan, type SideRowsHead, siteOfKey, type SideSpan, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
+import { BaseRows, isSameSpan, isWithin, spanOver, withoutEnds, type NotedRange, type OuterSide } from './base-slice.ts';
+import { ReplacementTable } from './replacement-table.ts';
+import { lostFlanks } from './flanks.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, siteOf, type ArenaRecordRef } from './built-ref.ts';
 import { isPlaced, leafLiteral, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
@@ -62,6 +65,12 @@ export interface BuiltDraft extends BuiltPlace {
 	claim: Claim | undefined;
 }
 
+/** A replacement table: the ranges its changed records' edits replaced, by record. */
+interface HeldTable {
+	readonly rows: Map<number, BaseRows>;
+	readonly table: ReplacementTable<number>;
+}
+
 type Wrap = (data: object, tree: TreeHandle) => unknown;
 
 export interface ArenaChunks {
@@ -93,6 +102,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	textRefs(least: number): ArenaChunk<WritableWords>;
 	bump(at: number): void;
 	copy(batch: WritableWords): number;
+	copiedChanged(): readonly number[];
 	release(at: number, held: number): void;
 	reserve(releases: number): void;
 	cross(): void;
@@ -130,6 +140,7 @@ export interface ParsedRecords {
 	readonly errors: readonly ErrorRegion[];
 }
 
+const FEWEST_ROWS_SWEPT = 1024;
 const LIVE_WORD = 0;
 const STRINGS_WRITTEN_WORD = 1;
 const ENTRY_SLOTS_WORD = 2;
@@ -410,10 +421,6 @@ function noLongerHolds(holder: number, node: string): string {
 	return `the record at ${holder} no longer holds ${node} where its route says`;
 }
 
-function isSameSpan(one: ByteSpan, other: ByteSpan): boolean {
-	return one.start === other.start && one.end === other.end;
-}
-
 function noRoot(at: number): string {
 	return `the record at ${at} is not the root its route starts at`;
 }
@@ -548,6 +555,7 @@ export class Arena {
 	readonly #holds: (Uint16Array | undefined)[] = [];
 	readonly #bump: ArenaRecords['bump'];
 	readonly #copy: ArenaRecords['copy'];
+	readonly #copiedChanged: ArenaRecords['copiedChanged'];
 	readonly #batch = new Uint32Array(COPIED_AT + 16);
 	readonly #release: (at: number, held: number, movesCount: boolean) => void;
 	readonly #reserve: ArenaRecords['reserve'];
@@ -567,6 +575,11 @@ export class Arena {
 	readonly #allocations: number[] = [];
 	readonly #pool = new Map<string, number>();
 	readonly #poolTexts: (string[] | undefined)[] = [];
+	readonly #replacements: (Map<number, HeldTable> | undefined)[] = [];
+	#rowsGiven = 0;
+	#rowsSweepAt = FEWEST_ROWS_SWEPT;
+	readonly #unwritten = new Set<number>();
+	#table: number | undefined;
 	readonly #textRefAt: (Map<number, BuiltText> | undefined)[] = [];
 	readonly #sourceTexts: (Map<number, SourceText> | undefined)[] = [];
 	readonly #textRefChunks: (TextRefChunk | undefined)[] = [];
@@ -605,7 +618,7 @@ export class Arena {
 	readonly #follows = (view: object): void => this.#follow(view as RecordHandle);
 
 	constructor(records: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
-		const { format, owner, kinds, words, textRefs, bump, copy, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
+		const { format, owner, kinds, words, textRefs, bump, copy, copiedChanged, release, reserve, cross, crossKeepingFailure, onFreed, read, entryText, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator } = records;
 		const bytes = builderBytes.get(records);
 		if (bytes === undefined) throw new Error("an arena's records carry no grant of its builder chunks");
 		this.format = format;
@@ -616,6 +629,7 @@ export class Arena {
 		this.kinds = kinds;
 		this.#bump = bump;
 		this.#copy = copy;
+		this.#copiedChanged = copiedChanged;
 		this.#release = (at, held, movesCount) => {
 			if (movesCount) this.#releaseCount++;
 			this.#leafHolder = undefined;
@@ -706,6 +720,7 @@ export class Arena {
 			this.#bytes.forget(chunk);
 			this.#refs.forget(chunk);
 			this.#tables[chunk] = undefined;
+			this.#replacements[chunk] = undefined;
 			this.#allocations[chunk] = 0;
 			const read = this.#parsedChunks[chunk];
 			if (read !== undefined) this.#parsedChunks[chunk] = read instanceof Uint8Array ? RELEASED_BYTES : RELEASED_WORDS;
@@ -790,6 +805,7 @@ export class Arena {
 			throw error;
 		} finally {
 			if (--this.#scopes === 0) {
+				this.#closeTable();
 				if (this.#commits.length === 0) this.#forgetMinted(0);
 				if (this.#published.length > 0) this.#published.length = 0;
 			}
@@ -946,16 +962,26 @@ export class Arena {
 	}
 
 	#countIn(table: CountTable, at: number): CountAt {
+		const index = this.#ordinalIn(table, at);
+		if (index === undefined) throw new Error(`no built entry starts at ${at}`);
+		if (index >= table.counts.length) throw new Error(`the built entry at ${at} has no count`);
+		return { counts: table.counts, index };
+	}
+
+	#ordinalIn(table: CountTable, at: number): number | undefined {
 		const word = wordOf(at, this.format);
 		const block = word >>> 6;
 		const bit = word & 63;
 		const lo = table.bits[block << 1]!;
 		const hi = table.bits[(block << 1) | 1]!;
 		const starts = bit < 32 ? (lo >>> bit) & 1 : (hi >>> (bit - 32)) & 1;
-		if (starts === 0) throw new Error(`no built entry starts at ${at}`);
-		const ordinal = table.ranks[block]! + (bit < 32 ? popcount(lo & ((1 << bit) - 1)) : popcount(lo) + popcount(hi & ((1 << (bit - 32)) - 1)));
-		if (ordinal >= table.counts.length) throw new Error(`the built entry at ${at} has no count`);
-		return { counts: table.counts, index: ordinal };
+		return starts === 0 ? undefined : table.ranks[block]! + (bit < 32 ? popcount(lo & ((1 << bit) - 1)) : popcount(lo) + popcount(hi & ((1 << (bit - 32)) - 1)));
+	}
+
+	#isHeld(at: number): boolean {
+		const table = this.#liveTable(chunkOf(at, this.format));
+		const index = table === undefined ? undefined : this.#ordinalIn(table, at);
+		return index !== undefined && (table!.counts[index]! & this.format.countSaturated) !== 0;
 	}
 
 	place(node: RecordHandle, record: BuiltDraft, word: number, item: number): number {
@@ -1075,8 +1101,10 @@ export class Arena {
 	#ownCells(cells: readonly number[]): WritableWords {
 		const batch = COPIED_AT + cells.length > this.#batch.length ? new Uint32Array(COPIED_AT + cells.length) : this.#batch.fill(0);
 		batch.set(cells, COPIED_AT);
+		let changed = 0;
 		try {
 			for (let words = 1; words !== 0; batch[3] = 1) {
+				const resumes = batch[3] === 1;
 				const chunk = this.#words.room(words, words >= this.format.longRunWords);
 				const table = this.#tables[chunk]!;
 				const from = this.#words.written(chunk);
@@ -1089,7 +1117,8 @@ export class Arena {
 					this.#words.wrote(chunk, batch[1]!);
 					table.ranked = batch[2]!;
 				}
-				if (words !== 0 && batch[3] === 1 && batch[1] === from) throw new Error(`a copy found no room for ${words} words in the chunk opened for them`);
+				changed = batch[3]!;
+				if (words !== 0 && resumes && batch[1] === from) throw new Error(`a copy found no room for ${words} words in the chunk opened for them`);
 			}
 		} catch (error) {
 			for (let n = 0; n < cells.length; n += 2) {
@@ -1098,7 +1127,131 @@ export class Arena {
 			}
 			throw error;
 		}
+		if (changed > 0) this.#ownRows(this.#copiedChanged());
 		return batch;
+	}
+
+	/** Gives the copy of each changed record of `copied`, pairs of a record and its copy, rows of its own in the open edit's table, which it then names in place of its source's. */
+	#ownRows(copied: readonly number[]): void {
+		const table = this.#openTable();
+		for (let n = 0; n < copied.length; n += 2) {
+			const [from, to] = [copied[n]!, copied[n + 1]!];
+			const base = this.#baseIn(to)!;
+			this.#give(table, to, this.#rowsOf(from, base).copy());
+			if (base.table === table) continue;
+			const side = this.#sideUnder(to);
+			const words = this.#chunk(side, 1);
+			const at = wordOf(side, this.format);
+			this.#holdMore(table);
+			words[at + sideFieldOffset(words, at, words[at]!, this.format, this.format.sideTable)] = table;
+			this.drop(base.table, this.format.held.table, false);
+		}
+		if (this.#scopes === 0) this.#closeTable();
+	}
+
+	/** The address of the replacement table the changed records an edit makes name: its updated root's, or else one of its own. The edit holds it until it ends (`#closeTable`). */
+	#openTable(): number {
+		if (this.#table !== undefined) return this.#table;
+		const own = this.#updated === undefined ? undefined : this.#baseIn(this.#updated.at)?.table;
+		if (own === undefined) return (this.#table = this.#newTable());
+		this.#holdMore(own);
+		return (this.#table = own);
+	}
+
+	#closeTable(): void {
+		const table = this.#table;
+		this.#table = undefined;
+		if (table !== undefined && this.#isHeld(table)) this.drop(table, this.format.held.table, false);
+	}
+
+	#newTable(): number {
+		const at = this.push(Array.from({ length: this.format.table.words }, () => 0), 1);
+		const rows = new Map<number, BaseRows>();
+		(this.#replacements[chunkOf(at, this.format)] ??= new Map()).set(at, { rows, table: new ReplacementTable(rows) });
+		this.#unwritten.add(at);
+		return at;
+	}
+
+	#give(table: number, holder: number, rows: BaseRows): void {
+		this.#rowsGiven += 1 + rows.size;
+		if (this.#rowsGiven >= this.#rowsSweepAt) this.#sweepReplacements();
+		this.#changing(table).give(holder, rows);
+	}
+
+	/** Forgets the ranges of every released record and table, once as many are held anew as the last sweep kept. */
+	#sweepReplacements(): void {
+		this.#crossReleases();
+		this.#rowsGiven = 0;
+		for (const tables of this.#replacements) {
+			for (const [at, { rows }] of tables ?? []) {
+				if (!this.#isHeld(at)) tables!.delete(at);
+				else
+					for (const [holder, own] of rows) {
+						if (this.#isHeld(holder)) this.#rowsGiven += 1 + own.size;
+						else rows.delete(holder);
+					}
+			}
+		}
+		this.#rowsSweepAt = Math.max(FEWEST_ROWS_SWEPT, 2 * this.#rowsGiven);
+	}
+
+	#tableAt(at: number): HeldTable | undefined {
+		return this.#replacements[chunkOf(at, this.format)]?.get(at);
+	}
+
+	/** The ranges of its base slice `base` that edits of the changed record at `at` replaced. */
+	#rowsOf(at: number, { table }: BaseSlice): BaseRows {
+		return this.#tableAt(table)!.table.rowsOf(at);
+	}
+
+	/** The table at `at`, about to be changed: its rows are written again before the next render (`writeReplacements`). */
+	#changing(at: number): ReplacementTable<number> {
+		this.#unwritten.add(at);
+		return this.#tableAt(at)!.table;
+	}
+
+	/** Writes the rows of each replacement table an edit changed since they were last written, sorted by record and key, as native code finds them. Every render of what a builder placed comes after it. */
+	writeReplacements(): void {
+		if (this.#unwritten.size === 0) return;
+		this.#crossReleases();
+		for (const at of this.#unwritten) {
+			const held = this.#tableAt(at);
+			if (held !== undefined && this.#isHeld(at)) this.#writeRows(at, held.rows);
+			this.#unwritten.delete(at);
+		}
+	}
+
+	#writeRows(table: number, rows: Map<number, BaseRows>): void {
+		const written: (readonly [holder: number, start: number, end: number, key: number])[] = [];
+		for (const [holder, own] of rows) {
+			if (this.#isHeld(holder)) for (const row of own.replaced()) written.push(tableRowWords(holder, row, this.format));
+			else rows.delete(holder);
+		}
+		written.sort(([one, , , key], [other, , , otherKey]) => one - other || key - otherKey);
+		const at = this.#rowsEntry(table, written.length);
+		const data = this.#chunk(at, 1);
+		const first = wordOf(at, this.format) + 1;
+		for (const [n, row] of written.entries()) data.set(row, first + n * this.format.table.rowWords);
+	}
+
+	/** The entry for the `count` rows of the table at `table`: the one it has where that holds as many, else a new one, the old one given up as one of none. */
+	#rowsEntry(table: number, count: number): number {
+		const words = this.#chunk(table, 1);
+		const word = wordOf(table, this.format);
+		const held = words[word]!;
+		const old = held === 0 ? undefined : this.#chunk(held, 1);
+		const start = wordOf(held, this.format);
+		if (old?.[start] === count) return held;
+		const { rowWords, words: fewest } = this.format.table;
+		const size = Math.max(fewest, 1 + count * rowWords);
+		const { data, base, at } = this.#place(size, 1, size >= this.format.longRunWords);
+		data[base] = count;
+		words[word] = at;
+		if (old !== undefined) {
+			old[start] = 0;
+			this.drop(held, this.format.held.table, false);
+		}
+		return at;
 	}
 
 	#movable(node: RecordHandle): CountAt | undefined {
@@ -1304,6 +1457,10 @@ export class Arena {
 	/** Takes one more count of the entry at `at`, a builder's or a read's, for a holder that only names it: a count the handle naming it holds stays with that handle. */
 	hold(at: number): void {
 		this.#crossReleases();
+		this.#holdMore(at);
+	}
+
+	#holdMore(at: number): void {
 		const { counts, index } = this.#countAt(at);
 		this.#countOneMore(at, counts, index);
 	}
@@ -1533,8 +1690,9 @@ export class Arena {
 		const over = survives && !this.parsed(at) ? node : undefined;
 		const record = this.#copyOf(at, kind, cacheOf(node), over);
 		const under = over === undefined ? 0 : this.#sideUnder(at);
+		const base = this.#baseFor(record, at);
 		const renewed = over === undefined || (changed && this.#spanIn(under)?.kept === true);
-		record.data[record.base + 1] = renewed ? this.#sideOf({ ...this.#builtSideOf(at), ...(changed ? undefined : this.#keptText(at)) }) : under;
+		record.data[record.base + 1] = renewed ? this.#sideOf({ ...this.#builtSideOf(at), base, ...(changed ? undefined : this.#keptText(at)) }) : under;
 		const moves = rewrites && !survives && this.#movable(node) !== undefined;
 		if (moves || (rewrites && !survives && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
 		if (moves) this.#sharedAt.push(record.at);
@@ -1586,15 +1744,14 @@ export class Arena {
 
 	setFlanks(at: number, flanks: number | undefined): void {
 		const side = this.#builtSideOf(at);
-		if (side.flanks === flanks) return;
-		const before = this.#sideWordOf(at);
-		const under = this.#sideOf({ ...side, flanks });
-		this.#setSideWord(at, under);
-		this.#writeOver(at, under, undefined, editableRows(decodeSideRows(this, before)));
-		this.#dropSide(before, this.#sideWordOf(at), this.#borrowedBy(at));
+		if (side.flanks !== flanks) this.#setUnder(at, { ...side, flanks });
 	}
 
 	#sideOf(side: BuiltSide): number {
+		if (side.base !== undefined) {
+			this.holdText(side.base.entry);
+			this.#holdMore(side.base.table);
+		}
 		const words = builtSideWords(side, this.format);
 		return words[0] === 0 ? 0 : this.push(words, 1);
 	}
@@ -2025,6 +2182,7 @@ export class Arena {
 
 	/** The built record at `at` holds `written`, each the row of the site its key names, in place of each site row `replaces` names: each row written over the old one at the same site where that is the record's own (`#placeRowOver`), and the side record of rows written over (`#writeOver`). */
 	#writeSites(at: number, written: readonly { readonly key: number; readonly cells: readonly number[] }[], replaces: (key: number) => boolean): void {
+		this.#noteUnits(at, written, replaces);
 		const side = this.#sideWordOf(at);
 		const old = decodeSideRows(this, side);
 		const rows = editableRows(old);
@@ -2132,11 +2290,13 @@ export class Arena {
 		for (let copy = copies.pop(); copy !== undefined; copy = copies.pop()) {
 			const { record, from, kind } = copy;
 			this.#copyCells(record, from, kind, (cell, run) => (run ? this.#rowCopy(this.#rowCells(cell), copies) : this.#cellCopy(cell, copies)));
-			record.data[record.base + 1] = this.#sideOf({ ...this.#builtSideOf(from), flanks: undefined, ...this.#keptText(from) });
+			const side = this.#builtSideOf(from);
+			record.data[record.base + 1] = this.#sideOf({ ...side, base: side.base && this.#baseWith(record.at, side.base, this.#rowsOf(from, side.base).copy()), flanks: undefined, ...this.#keptText(from) });
 			const { layout, rows } = this.#sidesAt(from);
 			this.#copyRows(rows, copies);
 			this.#placeSides(record, layout, rows);
 		}
+		if (this.#scopes === 0) this.#closeTable();
 	}
 
 	#placeSides({ data, base, at }: BuiltPlace, layout: number, rows: EditableRows): void {
@@ -2176,6 +2336,7 @@ export class Arena {
 
 	/** The record at `holder` holds `cells` as the row of `slot`, its own side's or the site's whose key it is, or none, its old row written over where that is its own (`#placeRowOver`) and its side record of rows written over (`#writeOver`). */
 	#setRow(holder: number, slot: TriviaSideName | number, cells: readonly number[] | undefined): void {
+		this.#noteSide(holder, slot, cells === undefined || cells.length === 0);
 		const side = this.#sideWordOf(holder);
 		const old = decodeSideRows(this, side);
 		const rows = editableRows(old);
@@ -2558,12 +2719,269 @@ export class Arena {
 	/** The handle of the drafted `record`. Each built leaf it holds is placed at its site there, and each side of a read's leaf it names by its TextRef is held at that leaf's site there, each record it names held once more. With `word`, the handle reads `child`, what its builder stored at that word, as the slot there. */
 	view(record: BuiltDraft, word?: number, child?: unknown): object {
 		const kind = headerKind(record.data[record.base]!, this.format);
+		if (record.copyOf !== undefined) this.#settleRows(record, record.copyOf, kind);
 		if (record.copyOf !== undefined || record.placedSides !== undefined) this.#writeCarried(record, kind);
 		if (record.copyOf !== undefined && !record.keeps) this.#ownChildren(record, kind);
 		const cache = word === undefined || !this.#standsAt(child, record, word) ? undefined : { $link: null, [RELEASE_COUNT]: this.#releaseCount, [word]: child };
 		const view = this.#view(record.at, kind, record.data, cache, record.start ?? this.#unread, OWN_LINK, -1);
 		if (record.claim !== undefined) record.claim.made = view;
 		return view;
+	}
+
+	/** The base slice of the drafted `record`, a copy of the record at `at`, whose table gets the ranges already replaced in it: a read's own bytes, with none, or those a changed record keeps, with its ranges. A draft of a live record has them over that record's (`BaseRows.staged`), any other copy its own. `undefined` for a record that has none, one that keeps its own text, and one of a read whose sides were replaced where they stood. */
+	#baseFor(record: BuiltDraft, at: number): BaseSlice | undefined {
+		const under = this.#sideUnder(at);
+		if (under === 0) return undefined;
+		if (this.parsed(at)) {
+			const held = this.#spanIn(under);
+			if (held === undefined || held.kept || (this.#sidesReplaced && this.#replacedOf(this.readOf(at)).length > 0)) return undefined;
+			return this.#baseWith(record.at, { entry: held.entry, span: this.#writtenSpan(at, held.span) }, this.#standingSides(at));
+		}
+		const { base } = this.#builtSideIn(under);
+		if (base === undefined) return undefined;
+		const rows = this.#rowsOf(at, base);
+		if (record.live === undefined) return this.#baseWith(record.at, base, rows.copy());
+		this.#give(base.table, record.at, rows.staged());
+		return base;
+	}
+
+	/** The base slice of the changed record at `holder`, over `span` of the pool entry at `entry`, with `rows` in the open edit's table. */
+	#baseWith(holder: number, { entry, span }: SideSpan, rows: BaseRows): BaseSlice {
+		const table = this.#openTable();
+		this.#give(table, holder, rows);
+		return { entry, span, table };
+	}
+
+	/** Notes that the leaf an edit gave another text at `item` of `holder`'s slot `key` holds on `sides` what stood there, which the base slice keeps. */
+	keepSides(holder: object, key: string, item: number, sides: readonly OuterSide[]): void {
+		const { $at: at } = holder as RecordHandle;
+		const base = this.#baseIn(at);
+		if (base === undefined) return;
+		const site = this.#slotSite(this.kindAt(at), key, item);
+		this.#changing(base.table).rowsOf(at).keepSides(site.word, site.item, sides);
+	}
+
+	/** The base slice the changed record at `at` keeps; `undefined` for any other. */
+	#baseIn(at: number): BaseSlice | undefined {
+		const word = this.parsed(at) ? 0 : this.#sideUnder(at);
+		return word === 0 ? undefined : this.#builtSideIn(word).base;
+	}
+
+	/** Where each side of the read's record at `at`, its own and its leaves' and units', stands, for one that has comments. */
+	#standingSides(at: number): BaseRows {
+		const rows = new BaseRows();
+		const sides = decodeSideRows(this, this.#sideWordOf(at));
+		if (sides === undefined) return rows;
+		const stands = (row: number | undefined, word: number, item: number, side: 'leading' | 'trailing'): void => {
+			const span = row === undefined ? undefined : this.#entriesSpan(at, row);
+			if (span !== undefined) rows.stand(word, item, side, span);
+		};
+		stands(sides.leading, 0, 0, 'leading');
+		stands(sides.trailing, 0, 0, 'trailing');
+		for (const [key, row] of sides.sites) {
+			const { word, item, side } = siteOfKey(key, this.format);
+			stands(row, word, item, side);
+		}
+		return rows;
+	}
+
+	/** The bytes the template of the read's record at `at`, over `span`, writes: `span`, with the comments past its ends that the items at its edges hold. */
+	#writtenSpan(at: number, span: ByteSpan): ByteSpan {
+		const { start, end } = span;
+		return { start: Math.min(start, this.#writtenEdge(at, span, 'leading') ?? start), end: Math.max(end, this.#writtenEdge(at, span, 'trailing') ?? end) };
+	}
+
+	/** Where the comments an item at the edge on `side` of the read's record at `at`, over `span`, holds there start or end; `undefined` with none. */
+	#writtenEdge(at: number, span: ByteSpan, side: 'leading' | 'trailing'): number | undefined {
+		const edge = side === 'leading' ? 'start' : 'end';
+		const kind = this.kindAt(at);
+		const words = this.words(at, this.#widthOf(kind));
+		const start = wordOf(at, this.format);
+		for (const place of this.writtenPlaces(kind) ?? []) {
+			if (!isCellPlace(place)) continue;
+			const [word, run] = place;
+			const items = run ? this.#rowCells(words[start + word]!) : undefined;
+			const item = items === undefined || side === 'leading' ? 0 : items.length - 1;
+			const held = decodeCell(this, items === undefined ? words[start + word]! : (items[item] ?? 0));
+			if (held.form === 'absent') continue;
+			const child = held.form === 'child' ? held.at : undefined;
+			const over = child !== undefined ? this.#spanIn(this.#sideUnder(child))?.span : held.form === 'leaf' ? this.#textSpan(held.text) : span;
+			if (over === undefined || over[edge] !== span[edge] || over.start === over.end) continue;
+			const own = this.#entriesSpan(at, this.#placedRow(this.#sideWordOf(child ?? at), child === undefined ? packedSite([word, item], this.format.nodeId) : 0, side) ?? 0);
+			if (own !== undefined && (held.form !== 'unit' || !isWithin(own, span))) return own[edge];
+			if (held.form !== 'unit') return child === undefined ? undefined : this.#writtenEdge(child, over, side);
+		}
+		return undefined;
+	}
+
+	#textSpan(text: number): ByteSpan | undefined {
+		const { offset, length } = this.textRefFields(text);
+		return length === undefined ? undefined : { start: offset, end: offset + length };
+	}
+
+	/** Notes the ranges of its base slice that the edit replaced for the drafted `record`, a copy of the one at `from`: its slice ends at them where it lost a flank. */
+	#settleRows(record: BuiltDraft, from: number, kind: number): void {
+		const word = record.data[record.base + 1]!;
+		if (word === 0) return;
+		const side = this.#builtSideIn(word);
+		const { base } = side;
+		if (base === undefined) return;
+		const rows = this.#rowsOf(record.at, base);
+		const lost = lostFlanks(this.flanksAt(from), side.flanks);
+		const noted = lost.includes(true) ? { span: undefined } : undefined;
+		if (!rows.whole && !this.#noteCells(record, from, kind, base, rows, noted)) rows.layAnew(base.span);
+		if (noted === undefined || rows.whole) return;
+		const span = withoutEnds(base.span, lost, noted);
+		if (isSameSpan(span, base.span)) return;
+		record.data[record.base + 1] = this.#sideOf({ ...side, base: { ...base, span } });
+		if (record.live === undefined || word !== sideUnderRows(this, this.#sideWordOf(record.live))) this.drop(word, this.format.held.side);
+	}
+
+	#builtSideIn(word: number): BuiltSide {
+		return decodeBuiltSide(this.words(word, 1), wordOf(word, this.format), this.format);
+	}
+
+	/** Notes in `rows` each value of `record`, a copy of the record at `from`, that the edit set; false where a value's range can't be told, or where more than the values changed. */
+	#noteCells({ data, base: start, patched }: BuiltDraft, from: number, kind: number, base: BaseSlice, rows: BaseRows, noted: NotedRange | undefined): boolean {
+		const words = this.words(from, this.#widthOf(kind));
+		const old = wordOf(from, this.format);
+		for (const place of this.placesOf(kind)) {
+			const [word] = place;
+			if (word === 'side') continue;
+			const [was, is] = [words[old + word]!, data[start + word]!];
+			if (was === is) continue;
+			if (!isCellPlace(place)) return false;
+			const [given] = patched?.findLast(([at]) => at === word)?.slice(1) ?? [];
+			if (!place[1]) {
+				if (!this.#noteCell(from, word, 0, was, is, base, rows, noted)) return false;
+				continue;
+			}
+			const [before, after] = [this.#rowCells(was), this.#rowCells(is)];
+			if (before.length !== after.length) return false;
+			if (given instanceof ListChange) {
+				let at = 0;
+				for (const piece of given.pieces) {
+					if (isKeptRun(piece)) {
+						if (piece.start !== at) return false;
+						at += piece.length;
+						continue;
+					}
+					for (let n = 0; n < piece.length; n++, at++) if (!this.#noteCell(from, word, at, before[at]!, after[at]!, base, rows, noted)) return false;
+				}
+				continue;
+			}
+			for (let at = 0; at < before.length; at++) if (!this.#noteCell(from, word, at, before[at]!, after[at]!, base, rows, noted)) return false;
+		}
+		return true;
+	}
+
+	/** Notes in `rows` that the value at `word` and `item` of the record at `from` went from the cell `was` to `is` (`BaseRows.noteValue`). */
+	#noteCell(from: number, word: number, item: number, was: number, is: number, base: BaseSlice, rows: BaseRows, noted: NotedRange | undefined): boolean {
+		if (was === is) return true;
+		const [old, now] = [decodeCell(this, was), decodeCell(this, is)];
+		if (old.form === 'text' && this.#isSameEntry(was, is)) return true;
+		if ((old.form !== 'child' && old.form !== 'leaf') || now.form === 'absent') return false;
+		const former = { leaf: old.form === 'leaf', kind: old.kind, over: this.#sliceAt(old, base), own: () => (old.form === 'child' && this.parsed(old.at) ? this.#spanIn(this.#sideUnder(old.at))?.span : undefined), stood: () => this.#positionIn(from, old), sides: () => (old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
+		return rows.noteValue(word, item, former, { leaf: now.form !== 'child', kind: now.form === 'text' ? undefined : now.kind, over: this.#sliceAt(now, base) }, base.span, noted);
+	}
+
+	/** Where the sides of the record at `at` stand, or the ranges that replaced them; `undefined` for a changed record that keeps no base slice. */
+	#sidesOf(at: number): BaseRows | undefined {
+		if (this.parsed(at)) return this.#standingSides(at);
+		const base = this.#baseIn(at);
+		return base === undefined ? undefined : this.#rowsOf(at, base);
+	}
+
+	/** The bytes of `base` the value `cell` holds is over; `undefined` for a value with a text of its own. */
+	#sliceAt(cell: RecordCell, { entry }: BaseSlice): ByteSpan | undefined {
+		if (cell.form === 'child') {
+			const held = this.#spanIn(this.#sideUnder(cell.at));
+			if (held === undefined || held.kept || held.entry !== entry) return undefined;
+			return this.parsed(cell.at) ? this.#writtenSpan(cell.at, held.span) : held.span;
+		}
+		return cell.form === 'leaf' && this.textRefFields(cell.text).entry === entry ? this.#textSpan(cell.text) : undefined;
+	}
+
+	/** Where the value `cell` of the read's record at `holder` stood, for one with a text of its own; `undefined` past its read. */
+	#positionIn(holder: number, cell: RecordCell): ByteSpan | undefined {
+		if (!this.parsed(holder) || (cell.form !== 'child' && cell.form !== 'leaf')) return undefined;
+		return decodePosition(this, this.readOf(holder), cell.form === 'child' ? cell.at : cell.text);
+	}
+
+	/** The bytes from the first to the last of the entries the row `row` holds, as the read of the record at `holder` positions them; `undefined` for a row of none. */
+	#entriesSpan(holder: number, row: number): ByteSpan | undefined {
+		const cells = this.#rowCells(row);
+		let span: ByteSpan | undefined;
+		for (let n = 0; n < cells.length; n++) {
+			const entry = decodeCell(this, cells[n]!);
+			if (entry.form === 'unit') continue;
+			const stood = entry.form === 'child' ? this.recordSpan(entry.at) : this.#positionIn(holder, entry)!;
+			span = spanOver(span, stood);
+		}
+		return span;
+	}
+
+	/** Notes that `slot`, a side of the changed record at `holder` or of one of its sites, was written: the range the side stood over in the record it was copied from is replaced. A side whose range can't be told has the holder laid out anew. */
+	#noteSide(holder: number, slot: TriviaSideName | number, cleared: boolean): void {
+		const base = this.#baseIn(holder);
+		if (base === undefined) return;
+		const rows = this.#changing(base.table).rowsOf(holder);
+		if (slot === 'leading' || slot === 'trailing') rows.replaceSide(0, 0, slot, base.span);
+		else if (slot === 'inner' || !this.#noteSite(holder, slot, cleared, base, rows)) rows.layAnew(base.span);
+	}
+
+	/** Notes that the record at `at`, when it is a changed one, is given the rows `written` in place of those `replaces` names, sides of its units, whose cells keep no range: with other entries than it has it is laid out anew. */
+	#noteUnits(at: number, written: readonly { readonly key: number; readonly cells: readonly number[] }[], replaces: (key: number) => boolean): void {
+		const base = this.#baseIn(at);
+		if (base === undefined) return;
+		const held = new Map(this.#sitesOf(at).filter(([, row]) => row !== 0));
+		const keeps = ([key, row]: readonly [number, number]): boolean => {
+			const [cells, now] = [this.#rowCells(row), written.find((one) => one.key === key)?.cells];
+			return now === undefined ? !replaces(key) : now.length === cells.length && now.every((cell, n) => this.#isSameEntry(cell, cells[n]!));
+		};
+		if (![...held].every(keeps) || written.some(({ key, cells }) => cells.length > 0 && !held.has(key))) this.#changing(base.table).rowsOf(at).layAnew(base.span);
+	}
+
+	/** Whether the cells `one` and `other` hold the same value: one entry, or two that spell the same, as a text and a comment do their copies. */
+	#isSameEntry(one: number, other: number): boolean {
+		if (one === other) return true;
+		const [was, is] = [decodeCell(this, one), decodeCell(this, other)];
+		if (was.form === 'text' || was.form === 'leaf') return (is.form === 'text' || is.form === 'leaf') && this.textRefFields(was.text).kind === this.textRefFields(is.text).kind && this.textOf(was.text) === this.textOf(is.text);
+		if (was.form !== 'child' || is.form !== 'child' || was.kind !== is.kind) return false;
+		const words = this.#widthOf(was.kind);
+		const [old, now] = [this.words(was.at, words), this.words(is.at, words)];
+		const [from, to] = [wordOf(was.at, this.format), wordOf(is.at, this.format)];
+		return this.placesOf(was.kind).every((place) => {
+			if (place[0] === 'side') return true;
+			const [held, holds] = [old[from + place[0]]!, now[to + place[0]]!];
+			if (!isCellPlace(place)) return held === holds;
+			if (!place[1]) return this.#isSameEntry(held, holds);
+			const [cells, others] = [this.#rowCells(held), this.#rowCells(holds)];
+			if (cells.length !== others.length) return false;
+			for (let n = 0; n < cells.length; n++) if (!this.#isSameEntry(cells[n]!, others[n]!)) return false;
+			return true;
+		});
+	}
+
+	#noteSite(holder: number, slot: number, cleared: boolean, base: BaseSlice, rows: BaseRows): boolean {
+		const { word, item, side } = siteOfKey(slot, this.format);
+		if (rows.whole || rows.holdsAll(word, item)) return true;
+		const cell = this.#cellAt(holder, this.#cellPlace(this.kindAt(holder), word), item);
+		const own = (cell === undefined ? undefined : this.#sliceAt(cell, base)) ?? rows.replacedNode(word, item);
+		if (own === undefined) return false;
+		rows.replaceSide(word, item, side, own);
+		const { siteSideBits } = this.format.sideRows;
+		if (cleared && !this.#sitesOf(holder).some(([at, row]) => row !== 0 && at !== slot && at >>> siteSideBits === slot >>> siteSideBits)) rows.replaceAll(word, item, own);
+		return true;
+	}
+
+	/** Gives the changed record at `at` the fields `side` in place of those under its rows. */
+	#setUnder(at: number, side: BuiltSide): void {
+		const before = this.#sideWordOf(at);
+		const under = this.#sideOf(side);
+		this.#setSideWord(at, under);
+		this.#writeOver(at, under, undefined, editableRows(decodeSideRows(this, before)));
+		this.#dropSide(before, this.#sideWordOf(at), this.#borrowedBy(at));
 	}
 
 	#ownChildren(record: BuiltDraft, kind: number): void {
@@ -2742,6 +3160,8 @@ export class Arena {
 		const before = record.data[at]!;
 		const side = before === 0 ? NO_BUILT_SIDE : decodeBuiltSide(this.words(before, 1), wordOf(before, this.format), this.format);
 		if (side.delimiter === delimiter && side.separator === separator) return;
+		const { base } = side;
+		if (base !== undefined) this.#changing(base.table).rowsOf(record.at).layAnew(base.span);
 		record.data[at] = this.#sideOf({ ...side, delimiter, separator });
 		if (before !== 0 && (record.live === undefined || before !== sideUnderRows(this, this.#sideWordOf(record.live)))) this.drop(before, this.format.held.side);
 	}
@@ -2912,6 +3332,10 @@ export class Arena {
 			this.#leftWords.push(words);
 			this.#leftAt.push(at, at + left[n + 3]!);
 		}
+		for (const { at } of this.#pairs) {
+			const base = this.#baseIn(at);
+			if (base !== undefined) this.#changing(base.table);
+		}
 		for (const { data, base, words: width, live } of this.#pairs) this.#unshare(this.#chunk(live!, width), wordOf(live!, this.format) + 1, data[base + 1]!, this.#noteWrite);
 		this.#reserve(this.#pairs.length);
 		this.#prepared = { start, next };
@@ -2947,7 +3371,9 @@ export class Arena {
 		this.#leafHolder = undefined;
 	}
 
-	#commitPair({ data, base, words: width, live, start }: BuiltDraft): void {
+	#commitPair({ data, base, at, words: width, live, start }: BuiltDraft): void {
+		const slice = this.#baseIn(at);
+		if (slice !== undefined) this.#tableAt(slice.table)!.table.settle(at, live!, live!);
 		const into = this.#chunk(live!, width);
 		const to = wordOf(live!, this.format);
 		const places = this.placesOf(headerKind(data[base]!, this.format));

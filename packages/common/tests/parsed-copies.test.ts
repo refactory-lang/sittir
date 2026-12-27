@@ -257,7 +257,7 @@ describe.each(['object', 'arena'] as const)('a copy of a parsed node, in %s stor
 		});
 		expect(() => lead(held, comment(' c '))).toThrow('read it again');
 		if (nodeStorage === 'object') expect(held.$equals(inside())).toBe(true);
-		expect(print(root)).toBe('fn g() {}\n\nfn l() { x(); }\n\nfn m() {}');
+		expect(print(root)).toBe('fn g() {}\nfn l() { x(); }\nfn m() {}');
 	});
 });
 

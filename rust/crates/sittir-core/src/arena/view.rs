@@ -6,7 +6,7 @@
 
 use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode};
 use super::site::CellSite;
-use crate::layout::{list_units, render_framed, render_unit, BodyLayout, TriviaRole};
+use crate::layout::{render_framed, BodyLayout, TriviaRole};
 use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink, SourceTable};
 use crate::slot::{ChangedEdges, CoordinateEdges, NodeIdOrCoordinate, NodeIdOrOwnedCoordinate};
@@ -402,6 +402,11 @@ impl<'a, T> RecordLayout<'a, T> {
         self.node?.trivia.as_ref()
     }
 
+    /// The base slice of a changed record (`PreparedNode::base`).
+    fn base(self) -> Option<crate::layout::BaseSlice<'a>> {
+        self.node?.base.as_deref().map(crate::layout::NodeBase::slice)
+    }
+
     /// The text the record keeps beside its cells (`side::kept_text`); none
     /// for a node with no record of its own.
     fn kept_text(self) -> Result<Option<&'a [u8]>, ArenaError> {
@@ -419,7 +424,7 @@ impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
     /// # Errors
     ///
     /// What `body`, or a trivia entry, refuses.
-    pub fn render(self, kind: Option<KindId>, role: TriviaRole, w: &mut dyn RenderSink, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+    pub fn render(self, kind: Option<KindId>, role: TriviaRole, w: &mut dyn RenderSink, body: impl Fn(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let origin = self.origin();
         let origin = origin.as_ref().map(NodeIdOrOwnedCoordinate::at);
         if let Some(kind) = kind.filter(|&kind| w.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT)) {
@@ -427,6 +432,11 @@ impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
                 return render_framed(self.trivia(), self.edges, Some(kind), origin, role, w, |w| crate::layout::write_kept_text(kind, self.edges, text, w));
             }
         }
+        let base = self.base();
+        if let Some(base) = base {
+            w.splice_sides(base);
+        }
+        let body = |w: &mut dyn RenderSink| crate::layout::render_over(base, w, body);
         crate::stack::grown(|| match self.trivia() {
             Some(trivia) if self.changed.leading || self.changed.trailing => {
                 let mut trimmed = trivia.clone();
@@ -444,11 +454,11 @@ impl<'a, T: Render + TriviaSeam + std::fmt::Debug + 'a> BodyLayout<'a> for Recor
     }
 
     fn render_unit(self, slot: &str, item: ItemIndex, w: &mut dyn RenderSink, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        render_unit(self.node.map_or(&[], |node| &node.units), slot, item, w, body)
+        crate::layout::render_value(self.node.map_or(&[], |node| &node.units), self.base(), slot, item, w, body)
     }
 
     fn list_units(self, slot: &'a str) -> Option<(&'a str, &'a dyn crate::view::UnitFrames)> {
-        list_units(self.node.map(|node| &node.units), slot)
+        self.node.map(|node| (slot, node as &dyn crate::view::UnitFrames))
     }
 
     fn render_inner(self, w: &mut dyn RenderSink) -> RenderResult {

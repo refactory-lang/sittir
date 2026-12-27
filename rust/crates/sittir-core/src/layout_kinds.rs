@@ -182,6 +182,33 @@ impl Flanks {
         Self::beside(text, crate::types::narrow(text.len() - crate::utf8::trim_start(text).len()).min(end), end)
     }
 
+    /// `span`, the bytes of a root in `text`, less the gaps it starts and ends
+    /// with. A gap is all of the whitespace there that is of the flank's kind.
+    /// Where that isn't, a token beside the gap has some of it as its text,
+    /// such as the line break a statement ends with: the gap starts at a line's
+    /// start after it, and before the first token it counts as none.
+    #[must_use]
+    pub(crate) fn within(self, text: &[u8], span: crate::types::Span) -> crate::types::Span {
+        use crate::classify::whitespace_kind;
+        let Some(bytes) = text.get(span.range()) else { return span };
+        let leading = &bytes[..bytes.len() - crate::utf8::trim_start(bytes).len()];
+        let start = if whitespace_kind(leading) == Some(self.before) { leading.len() } else { 0 };
+        let rest = &bytes[start..];
+        let trailing = &rest[crate::utf8::trim_end(rest).len()..];
+        let lines = trailing.iter().enumerate().rev().filter(|&(_, &byte)| byte == b'\n').map(|(at, _)| at + 1);
+        let gap = std::iter::once(0).chain(lines).map(|at| &trailing[at..]).find(|gap| whitespace_kind(gap) == Some(self.after)).unwrap_or(&[]);
+        crate::types::Span { start: span.start + crate::types::narrow(start), end: span.end - crate::types::narrow(gap.len()) }
+    }
+
+    /// What is written of `gap`, a file's end (`within`), after a token that
+    /// ends its line: without its first line break where its kind can't tell
+    /// that from the token's, since a kind counts no more than three.
+    #[must_use]
+    pub(crate) fn after_break(gap: &str) -> &str {
+        use crate::classify::whitespace_kind;
+        gap.strip_prefix('\n').filter(|rest| whitespace_kind(rest.as_bytes()) == whitespace_kind(gap.as_bytes())).unwrap_or(gap)
+    }
+
     /// The flanks as one word, as a side record and the wire hold them: the
     /// before kind in the low `BITS` bits, the after kind in the next.
     #[must_use]

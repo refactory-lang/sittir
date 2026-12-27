@@ -45,7 +45,7 @@ describe.each([
 	['the accessors', statementAt],
 	['a query', viaQuery]
 ])('a write on a node reached through %s', (_, reach) => {
-	it.fails('is accepted and renders in the whole tree', () => {
+	it('is accepted and renders in the whole tree', () => {
 		const root = engine.parse('fn a() {}\nfn b() { let x = 1; }\n');
 		reach(root, 1, 0).$update((draft) => {
 			draft.$trivia.with({ leading: [build.lineComment(' before')] });
@@ -53,7 +53,7 @@ describe.each([
 		rendersAs(root, 'fn a() {}\nfn b() { // before\n    let x = 1; }\n');
 	});
 
-	it.fails('keeps a deeper-indented comment between its siblings at its source column', () => {
+	it('keeps a deeper-indented comment between its siblings at its source column', () => {
 		const root = engine.parse('fn f() {\n    a();\n        // deep\n    b();\n}\n');
 		reach(root, 0, 0).$update((draft) => {
 			draft.$trivia.with({ leading: [build.lineComment(' lead')] });
@@ -131,8 +131,8 @@ describe('the sides of a parsed node come from its tree', () => {
 	it('renders an ERROR entry as its text, the gap between items before it from the options, when its owner renders from its template', () => {
 		const root = engine.parse('fn f() {}\n@\nfn g() {}\n');
 		const g = functionAt(root, 1);
-		const edited = root.$with.statements(functionAt(root, 0), g.$with.name(build.identifier('h')));
-		expect(edited.$render()).toBe('fn f() {}\n\n@\nfn h() {}\n');
+		const edited = root.$with.statements(functionAt(root, 0), g.$with.name(build.identifier('h')), call('s'));
+		expect(edited.$render()).toBe('fn f() {}\n\n@\nfn h() {}\n\ns();\n');
 	});
 
 	it('carries a doc comment with its item to a new holder, with the comments in its body', () => {

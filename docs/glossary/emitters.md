@@ -10969,6 +10969,10 @@ Whether a body holds an `indent` or `dedent` part at any level. A kind that does
 
 Each slot a body writes, once, at its first appearance. This is a unit's place among its holder's children, since a record's cells are not in document order: a boolean slot is a presence bit ahead of every cell. Slots in different arms of one `if` are alternatives and order nothing between them; two slots written in both orders on paths through the body throw, because no single order would then describe the kind.
 
+### `packages/codegen/src/emitters/render-body.ts::slotsPickingTokens`
+
+The slots whose value's kind decides what else the body writes: a token beside the value, or another slot. In Go `var x = a, b` has its `=` only while the content is a list of expressions. When an edit puts a value of another kind into such a slot, the bytes around it are no longer right, so the kind's prepare function has that node laid out anew (`LayoutTarget::lay_anew_over`). A slot whose presence alone decides is not one of them, since a value that comes or goes lays its holder out anew anyway, and neither is one whose kind picks only a gap.
+
 ### `packages/codegen/src/emitters/render-body.ts::EdgePartSpec`
 
 One thing a body can write at an edge, before its ids are resolved: a `token` by its text, a `cell` by its slot name, or a token `guarded` by the slot whose presence writes it. A cell or guarded token under an arm picked by its slot's kind carries that arm's `kinds`, and counts only when the cell holds one of them. A depth part's token is its marker text (`INDENT_TEXT`, `DEDENT_TEXT`).
@@ -14260,7 +14264,7 @@ A kind a delimiter's content may hold, by name and id.
 A kind's prepare function: its name, the prepare trait it takes its `parts` through, and the facts of each
 step it has. The order of the steps is the emitter's
 (`pinned/render-prepare.ts::prepareFunctionOf`). Fields are Rust field names, sites and tables the names
-of their constants in `options.rs`.
+of their constants in `options.rs`, and `pickingTokens` the wire keys of the slots `slotsPickingTokens` lists.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::WordMatcherInput`
 

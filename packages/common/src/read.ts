@@ -22,6 +22,10 @@ export interface NodeLayoutWire<Node extends object = object> {
 	readonly trailing?: boolean;
 	/** A directive's text, for a kind whose slots don't spell all of it: a node that takes this layout over prints it until a slot changes. */
 	readonly text?: string;
+	/** The bytes the node's template writes, where the comments its edge items hold stand past its own ends. */
+	readonly written?: ByteSpan;
+	/** The bytes of the node and its sides, where an `ERROR`, whose entry has no position, is the outermost entry of one. */
+	readonly withSides?: ByteSpan;
 }
 
 /** A parsed tree: the read of any node in it, and the text of any span of the source it was read from, which stays native. */

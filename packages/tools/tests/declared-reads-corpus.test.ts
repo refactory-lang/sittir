@@ -29,11 +29,13 @@ const ABSENT = 'no accessor';
 const DRAFTS = `import type { Draft } from '@sittir/types';
 import type { ParsedByKindId } from './types.ts';
 export type DraftByKindId = { [Kind in keyof ParsedByKindId]: Draft<ParsedByKindId[Kind]> };
+export const expression = [0];
 `;
 const members = (type: ts.Type): readonly ts.Type[] => (type.isUnion() ? type.types : [type]);
 
 class Declarations {
 	readonly #checker: ts.TypeChecker;
+	readonly #expression: ts.Expression;
 	readonly nodes: Declared;
 	readonly drafts: Declared;
 
@@ -54,6 +56,7 @@ class Declarations {
 			}
 		);
 		this.#checker = program.getTypeChecker();
+		this.#expression = program.getSourceFile(drafts)!.statements.flatMap((statement) => (ts.isVariableStatement(statement) ? [statement.declarationList.declarations[0]!.initializer!] : []))[0]!;
 		this.nodes = this.#byKind(program.getSourceFile(types)!, 'ParsedByKindId', (read) => (read.flags & ts.TypeFlags.Undefined ? [ABSENT] : read.getCallSignatures().flatMap((call) => [...this.#shapesOf(call.getReturnType())])));
 		this.drafts = this.#byKind(program.getSourceFile(drafts)!, 'DraftByKindId', (read) => this.#shapeOf(read));
 	}
@@ -76,7 +79,9 @@ class Declarations {
 		return new Set(members(type).flatMap((member) => this.#shapeOf(member)));
 	}
 
+	/** The checker answers `any` once it has made 5,000,000 types since it last checked an expression, which the drafts of all kinds of a C# expression do together, so it checks one before each. */
 	#shapeOf(type: ts.Type): readonly string[] {
+		this.#checker.getTypeAtLocation(this.#expression);
 		const { flags } = type;
 		if (flags & ts.TypeFlags.Undefined) return ['undefined'];
 		if (flags & ts.TypeFlags.Null) return ['null'];

@@ -51,6 +51,7 @@ const arenaOf = (): Arena =>
 				textRefs: never,
 				bump: () => undefined,
 				copy: never,
+				copiedChanged: never,
 				release: () => [],
 				reserve: () => undefined,
 				cross: () => undefined,

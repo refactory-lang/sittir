@@ -1268,10 +1268,10 @@ pub struct Records<'a, G: EngineGrammar> {
     /// Where the call's lookups of a node by its name last stood in the runs
     /// of the holders they asked about (`node_site`).
     sites: PerCall<crate::arena::site::SiteRows>,
-    /// The read's own side record, which names the read's source, its entry
-    /// starts and its list of replaced ranges, and which each of its records
-    /// names.
-    read: crate::arena::Address,
+    /// What names the source: the read's own side record, which names its
+    /// list of replaced ranges too and which each of its records names, or,
+    /// for the records edits made, the entry of their base slices.
+    bytes: crate::arena::NamedBytes,
     text: &'a [u8],
     /// The facts of the source's bytes, kept with its entry.
     facts: &'a crate::byte_facts::ByteFacts,
@@ -1327,7 +1327,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn same_source_as(&self, other: &Self) -> bool {
-        std::ptr::addr_eq(self.built, other.built) && self.read == other.read
+        std::ptr::addr_eq(self.built, other.built) && self.bytes == other.bytes
     }
 
     fn options(&self) -> &ResolvedOptions {
@@ -1339,7 +1339,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn replaced_list(&self) -> crate::arena::CellWord {
-        *self.replaced.get_or_init(|| self.store.list_of_read(self.read, self.built).unwrap_or(crate::arena::CellWord(0)))
+        *self.replaced.get_or_init(|| self.bytes.read().and_then(|read| self.store.list_of_read(read, self.built).ok()).unwrap_or(crate::arena::CellWord(0)))
     }
 
     fn work(&self) -> &crate::layout::LayoutWorkCounter {
@@ -1425,7 +1425,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn holds(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        matches!(at, crate::slot::NodeIdOrCoordinate::NodeId { id, .. } if crate::arena::RunNodes::read_of(self.built, crate::arena::Address(id.address())).is_ok_and(|read| read == self.read))
+        matches!(at, crate::slot::NodeIdOrCoordinate::NodeId { id, .. } if crate::arena::RunNodes::bytes_of(self.built, crate::arena::Address(id.address())).is_ok_and(|bytes| bytes == self.bytes))
     }
 
     fn is_source_root(&self, nodes: &mut Navigation<'_>, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -1450,7 +1450,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn read_side(&self) -> Option<crate::arena::Address> {
-        Some(self.read)
+        self.bytes.read()
     }
 
     fn place(&self, index: NodeIndex) -> Option<crate::trivia_store::Place> {
@@ -1573,7 +1573,17 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     ///
     /// What reading the read's side record and its source's entry refuses.
     pub fn of_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
-        let source = crate::arena::read_source(built, read)?;
+        Self::of_bytes(engine, built, crate::arena::NamedBytes::Read(read))
+    }
+
+    /// The records of `built` whose nodes lie in `bytes`, as one call reads
+    /// them through `engine`, no node named yet.
+    ///
+    /// # Errors
+    ///
+    /// What reading what names the bytes, and their entry, refuses.
+    fn of_bytes(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, bytes: crate::arena::NamedBytes) -> Result<Self, crate::arena::ArenaError> {
+        let source = bytes.entry(built)?;
         let text = crate::arena::source::text(built, source)?;
         Ok(Self {
             grammar: engine.grammar,
@@ -1582,7 +1592,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             shape: G::read_shape(),
             asked: PerCall::default(),
             sites: PerCall::default(),
-            read,
+            bytes,
             text,
             facts: built.byte_facts(source),
             caches: ReadCaches::default(),
@@ -1604,7 +1614,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     pub fn address_index(&self, nodes: &mut Navigation<'_>, address: crate::query::NamedAddress) -> Result<NodeIndex, String> {
         use crate::query::NamedAddress;
         let index = |name: crate::types::NodeId| {
-            if crate::arena::RunNodes::read_of(self.built, crate::arena::Address(name.address())).map_err(|e| e.to_string())? != self.read {
+            if crate::arena::RunNodes::bytes_of(self.built, crate::arena::Address(name.address())).map_err(|e| e.to_string())? != self.bytes {
                 return Err(format!("{name:?} names a node of another read than the one this call reads"));
             }
             self.index_named(name).ok_or_else(|| format!("{name:?} names no node its source's records hold"))
@@ -1994,7 +2004,9 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// over: each side with entries (`trivia_side`), its units' sides
     /// (`unit_sides`), its list slots' stored layouts (`slot_layouts`), a
     /// list's trailing choice (`NodeLayout::trailing`), the text a directive
-    /// keeps (`NodeLayout::text`) and, for the source's root, its flanks
+    /// keeps (`NodeLayout::text`), what its template writes past its own ends
+    /// (`NodeLayout::written`), where its sides end
+    /// (`NodeLayout::with_sides`) and, for the source's root, its flanks
     /// (`Backing::flanks`), found through one set of lookups.
     #[must_use]
     pub fn node_layout(&self, index: crate::types::NodeIndex) -> crate::layout::NodeLayout<G::Trivia> {
@@ -2003,11 +2015,21 @@ impl<G: EngineGrammar> ParsedTree<G> {
         let inner = side(TriviaSide::Inner);
         let trailing = seating.lookups.borrow_mut().trailing_choice(index);
         let text = seating.lookups.borrow_mut().kept_text(index);
+        let written = seating.lookups.borrow_mut().written_span(index);
+        let [leading, after] = [TriviaSide::Leading, TriviaSide::Trailing].map(side);
+        let source = |entry: &SideEntry<G::Trivia>| if let SideEntry::Source { kind, span, .. } = entry { Some((*kind, *span)) } else { None };
+        let ends = [leading.iter().find_map(source), after.iter().rev().find_map(source)];
+        let with_sides = ends.iter().flatten().any(|&(kind, _)| kind == KindId::ERROR).then(|| {
+            let own = seating.lookups.borrow_mut().kid(index)?.span();
+            Some(Span { start: ends[0].map_or(own.start, |(_, span)| span.start), end: ends[1].map_or(own.end, |(_, span)| span.end) })
+        });
         crate::layout::NodeLayout {
+            written,
+            with_sides: with_sides.flatten(),
             flanks: if index == NodeIndex::ROOT { crate::read::SideLookup::flanks(&seating) } else { crate::layout_kinds::Flanks::default() },
             trailing,
             text,
-            trivia: trivia_of([side(TriviaSide::Leading), side(TriviaSide::Trailing), inner]),
+            trivia: trivia_of([leading, after, inner]),
             units: seating.unit_sides(index),
             slots: crate::read::SideLookup::slots(&seating, index),
             ..crate::layout::NodeLayout::default()
@@ -2465,6 +2487,20 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             }
         }
         levels
+    }
+
+    /// What `NodeLayout::written` is for the node at `index`: from the first
+    /// to the last byte of the node and of the extras and `ERROR`s its edges
+    /// pass to its items (`edge_items`); none where they pass none.
+    fn written_span(&mut self, index: NodeIndex) -> Option<Span> {
+        let mut passed = [TriviaSide::Leading, TriviaSide::Trailing].into_iter().flat_map(|side| {
+            let items = self.edge_items(index, side);
+            items.into_iter().flat_map(|item| self.seated(item, side, false)).filter_map(|entry| if let SideEntry::Source { span, .. } = entry { Some(span) } else { None }).collect::<Vec<_>>()
+        });
+        let first = passed.next()?;
+        let over = |one: Span, other: Span| Span { start: one.start.min(other.start), end: one.end.max(other.end) };
+        let entries = passed.fold(first, over);
+        self.kid(index).map(|kid| over(kid.span(), entries))
     }
 
     /// Each item the extras and `ERROR`s at the node at `index`'s edge on
@@ -3519,13 +3555,13 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
                 return self.made.get(place);
             }
         }
-        let read = crate::arena::RunNodes::read_of(self.built, crate::arena::Address(record)).ok()?;
-        let found = self.at.borrow().get(&read).copied();
+        let bytes = crate::arena::RunNodes::bytes_of(self.built, crate::arena::Address(record)).ok()?;
+        let found = self.at.borrow().get(&bytes.at()).copied();
         let place = if let Some(place) = found {
             place
         } else {
-            let place = self.made.push(Records::of_read(self.engine, self.built, read).ok()?);
-            self.at.borrow_mut().insert(read, place);
+            let place = self.made.push(Records::of_bytes(self.engine, self.built, bytes).ok()?);
+            self.at.borrow_mut().insert(bytes.at(), place);
             place
         };
         self.last.set(Some((record, place)));

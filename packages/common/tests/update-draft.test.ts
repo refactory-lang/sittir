@@ -52,7 +52,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		['the root', (root) => root, (draft) => draft.statements.reverse(), '// two\nfn h() {}\n\n// top\nfn f(a: A, b: B) { g(x); g(x); }\n'],
 		['a statement', (root) => root.statements()[1], renamed('z'), FILE.replace('fn h', 'fn z')],
 		['an item of a list', (root) => root.statements()[0].parameters()[1], renamed('z'), FILE.replace('b: B', 'z: B')],
-		['the second of two equal statements', (root) => secondCall(root), (draft, builders) => void (draft.function = builders.identifier('k')), FILE.replace('{ g(x); g(x); }', '{\n    g(x);\n    k(x);\n}')],
+		['the second of two equal statements', (root) => secondCall(root), (draft, builders) => void (draft.function = builders.identifier('k')), FILE.replace('g(x); }', 'k(x); }')],
 		['a block', (root) => root.statements()[0].body(), (draft) => draft.statements.pop(), FILE.replace('{ g(x); g(x); }', '{\n    g(x);\n}')],
 		['a comment', (root) => commentOver(root.statements()[1]), (draft) => void (draft.content = engine.build.lineComment(' new' as never).content()), FILE.replace('// two', '// new')]
 	];
@@ -95,7 +95,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		const calls = [...root.$query().$descendants.ofType(rust.kinds.CallExpression)] as any[];
 		expect(calls.map(text)).toEqual(['g(x)', 'g(x)']);
 		update(calls[1], (draft, builders) => void (draft.function = builders.identifier('k')));
-		expect(text(root)).toBe(FILE.replace('{ g(x); g(x); }', '{\n    g(x);\n    k(x);\n}'));
+		expect(text(root)).toBe(FILE.replace('g(x); }', 'k(x); }'));
 	});
 
 	it('gives a query begun before a change no way into the tree the change made', () => {
@@ -207,7 +207,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		const root = parse('async /* a */ fn f() {}\nfn h() {}\n');
 		const made = root.statements()[0].$with.name(build.identifier('made'));
 		update(root.statements()[0], renamed('z'));
-		expect([text(made), text(root)]).toEqual(['async /* a */ fn made() {}', 'async /* a */ fn z() {}\n\nfn h() {}\n']);
+		expect([text(made), text(root)]).toEqual(['async /* a */ fn made() {}', 'async /* a */ fn z() {}\nfn h() {}\n']);
 	});
 
 	it.each([
@@ -343,7 +343,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		expect(text(list)).toBe('(c, b, a)');
 		const root = parse('fn f() { g(a, b); }');
 		update(root.statements()[0].body().statements()[0].content().expression().arguments()[1], comment);
-		expect(text(root)).toBe('fn f() {\n    g(a, /* n */ b);\n}');
+		expect(text(root)).toBe('fn f() { g(a, /* n */ b); }');
 	});
 
 	it('reads a built comment back from a word of what was placed, in a tree and in a list that stands alone', () => {
@@ -535,7 +535,7 @@ describe('$update in arena storage, with the addresses of the tree it replaced u
 		for (let n = 0; n < 2000; n++) engine.parse(`fn q${n}() { w${n}; }\n`)[Symbol.dispose]();
 		await nextTurn();
 		expect(arena.readOf(recordOf(kept)!)).toBe(read);
-		expect([String(root), String(kept.$render()), kept.name().$text()]).toEqual([SOURCE.replace('fn a', 'fn n').replaceAll('}\nfn', '}\n\nfn'), 'fn b() { y; }', 'b']);
+		expect([String(root), String(kept.$render()), kept.name().$text()]).toEqual([SOURCE.replace('fn a', 'fn n'), 'fn b() { y; }', 'b']);
 	});
 });
 /* eslint-enable @typescript-eslint/no-explicit-any */

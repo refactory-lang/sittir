@@ -1121,7 +1121,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), the source side record's `source` field (`sideSource`), a parsed record's `read` field (`sideRead`), the mask bit of the word a document's two flanks share (`sideFlanks`, `flanksBeside`), the two mask bits of a list's own trailing choice, which take no words (`sideTrailingChoice`: `bit`, whether the record holds a choice, and `value`, set only beside it, whether that is for a separator), the way to a read's positions (`sidePositions`: the field of a read's own side record that names the side record holding them, their mask bit there and the words of one, `decodePosition`), the layout of a source side record's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). A slot's word remains a literal argument from generated accessors rather than a runtime format lookup.
+The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), the source side record's `source` field (`sideSource`), a parsed record's `read` field (`sideRead`), the mask bit of the word a document's two flanks share (`sideFlanks`, `flanksBeside`), the two mask bits of a list's own trailing choice, which take no words (`sideTrailingChoice`: `bit`, whether the record holds a choice, and `value`, set only beside it, whether that is for a separator), the way to a read's positions (`sidePositions`: the field of a read's own side record that names the side record holding them, their mask bit there and the words of one, `decodePosition`), the layout of a source side record's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the mask bit of the replacement table a changed record names (`sideTable`) with the words of a table's entry, of one of its rows and the bits a row's key gives its part (`table`, `tableRowWords`), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). A slot's word remains a literal argument from generated accessors rather than a runtime format lookup.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1232,13 +1232,27 @@ The separator a record's own list slots store, as a grammar id: the first slot e
 
 Reads a side record's `BuiltSide` fields, a read's or a builder's, stepping over each other field in the order native writes them. A mask that holds a trailing choice's value without the choice is refused: no writer writes one, and reading it as either value would answer what the record does not say.
 
+`base` is a changed record's base slice (`BaseSlice`). It takes the span's place too, so a record has it or a text, never both.
+
+### `packages/common/src/record-cell.ts::BaseSlice`
+
+The base slice of a changed record as its side record holds it: the bytes the record it was made from had, in the span's place, and the address of the table with the ranges of them that edits replaced (`ReplacementTable`). Native code tells it from a parsed record's span by the table beside it.
+
+### `packages/common/src/record-cell.ts::tableRowWords`
+
+The four words of one replaced range in the arena: the record it belongs to, its start, its end, and a key of the value's word and item and the part that fills it. Rows lie sorted by record and then by key, so native code finds a record's with one search.
+
+### `packages/common/src/record-cell.ts::sideFieldOffset`
+
+Where the field a mask bit names stands in a side record, counted from its first word. The fields before it differ in width, so their widths are added up.
+
 ### `packages/common/src/record-cell.ts::builtSideWords`
 
 The words of a side record that holds these fields and no others, in the order native reads them; one zero word when there are none.
 
 ### `packages/common/src/record-cell.ts::SideSpan`
 
-A parsed record's span as its side record holds it (`decodeSideSpan`): the pool entry of its read's source (`entry`), which holds the record's text, and the bytes it covers there (`span`).
+A parsed record's span, or a changed record's base slice (`BaseSlice`), as its side record holds it (`decodeSideSpan`): the pool entry of its read's source (`entry`), which holds the text, and the bytes it covers there (`span`).
 
 ### `packages/common/src/record-view.ts::opaqueTextOf`
 
@@ -1266,7 +1280,7 @@ What a reader needs to step a parsed record's side record past its fields to its
 
 ### `packages/common/src/record-cell.ts::SideSpanField`
 
-The side record field that holds a parsed record's span, as `cellFormatOf` lists it among `sideBeforeDelimiter` and `SideRunFormat.fixed`: its mask bit, with `span` where a fixed field has its width. The span is a `TextRef`, so its head gives its words (`textRefWords`), and every reader that steps past it reads that head. A builder writes no span, and `Arena.#baseNaming` refuses a built record's side record that holds one.
+The side record field that holds a parsed record's span, as `cellFormatOf` lists it among `sideBeforeDelimiter` and `SideRunFormat.fixed`: its mask bit, with `span` where a fixed field has its width. The span is a `TextRef`, so its head gives its words (`textRefWords`), and every reader that steps past it reads that head. A builder writes none, and a changed record's is its base slice, with a replacement table beside it (`BaseSlice`).
 
 ### `packages/common/src/record-cell.ts::builtUnitCell`
 
@@ -1366,6 +1380,18 @@ A new record of the same kind holding what a record of this arena holds, whether
 
 The third is the copy of a built node an `$update` rewrites at the one place it stands at, in the tree the update changes. It stands for that node's live record (`BuiltDraft.live`): its cells are the live record's, taken as they are, with no count and no new `TextRef`, and its side word starts as the live record's list settings and stored layout, borrowed. A placement puts the live address in the holder's cell (`Arena::place`). When the update commits, the copy's words and the live record's are exchanged (`Arena::updating`), so the live address holds the new content and the copy, released, holds what the update gave up. A parsed node is copied as before.
 
+A copy keeps the base slice of its source, a parsed node's own bytes or those a changed one has, with ranges of its own in the table of the open edit; `view` notes those the changes replaced (`BaseRows.noteValue`). The copy an `$update` makes of a live record has a layer over that record's ranges instead (`BaseRows.staged`), which goes into them when the update commits.
+
+### `packages/common/src/built-arena.ts::Arena::keepSides`
+
+Notes that a leaf given another text at its own place still has the comments that stood on the sides named, so printing leaves those bytes as they are (`BaseRows.keepSides`).
+
+### `packages/common/src/built-arena.ts::Arena::writeReplacements`
+
+Writes the rows of every replacement table that an edit changed since they were last written. The ranges live in JavaScript, where edits change them many times before anything is printed, and the arena gets them once, right before a render of a node a builder placed. So 6,400 edits of one tree write 6,400 rows, and a render of a parsed node writes nothing.
+
+A table's rows go into the entry they had when their number is the same, else into a new one, and the old one, its count set to 0, is given up. An edit that fails has marked its table as unwritten and nothing more, so the words of the arena stay as they were.
+
 ### `packages/common/src/built-arena.ts::Arena::memberAt`
 
 What the slot whose cell is at `word` of a record of `kind` reads a text as: the member the text is a spelling of, else the text itself (`memberIn`). A setter given the member its slot already reads leaves the slot as it is spelled (`patchCell`): `B"a"` given the prefix `b` stays `B"a"`.
@@ -1416,7 +1442,7 @@ A read's identity as JavaScript carries it: `[at, allocation]`, the address of t
 
 ### `packages/common/src/read.ts::NodeLayoutWire`
 
-What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts, a list's own trailing choice (`trailing`, whether the delimiters its read stamps on it hold a separator after its last item; absent for a node that is no list with an optional flank), the text of a directive whose slots don't spell all of it (`text`) and, for a file's root, its flanks (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for them costs less than one each. An arena tree has no such call: its sides and its lists' choices are words JavaScript reads itself.
+What `TreeHandle.nodeLayout` answers for a parsed node: its sides, its units' sides, its list slots' stored layouts, a list's own trailing choice (`trailing`, whether the delimiters its read stamps on it hold a separator after its last item; absent for a node that is no list with an optional flank), the text of a directive whose slots don't spell all of it (`text`), the bytes its template writes where they are more than its own (`written`), the bytes of the node with its sides where an `ERROR` ends one of them (`withSides`) and, for a file's root, its flanks (`flanksBeside`), each part and each side present only when it holds something. The first three are what `triviaSide`, `unitSides` and `slotLayouts` give one by one. An edit in object storage copies all of them onto the edited node, and one crossing for them costs less than one each. An arena tree has no such call: its sides and its lists' choices are words JavaScript reads itself.
 
 ### `packages/common/src/read.ts::TreeHandle::copied`
 
@@ -1536,7 +1562,7 @@ Sets presence bits in a fresh record's flag word, so a builder's literal offset 
 
 ### `packages/common/src/built-arena.ts::ArenaRecords`
 
-What an arena is made with, from the engine that owns it: the cell format its records are written in, the chunks it writes in, the counts, copies and releases that native makes and the room a commit reserves for its releases, the reads of a parse's chunks and texts, and a parsed record's layout as its tree handle answers it (`snapshotLayouts`, `slotLayouts`, `slotSeparator`). A record's sides are not among them: the arena keeps them in its chunks. The writable view of a builder's string chunk is no member of it: the engine grants it beside them (`grantBuilderBytes`), and only the arena made with them reads the grant.
+What an arena is made with, from the engine that owns it: the cell format its records are written in, the chunks it writes in, the counts, copies and releases that native makes, the changed records the last copy met, each with its copy (`copiedChanged`), since a copy needs ranges of its own, and the room a commit reserves for its releases, the reads of a parse's chunks and texts, and a parsed record's layout as its tree handle answers it (`snapshotLayouts`, `slotLayouts`, `slotSeparator`). A record's sides are not among them: the arena keeps them in its chunks. The writable view of a builder's string chunk is no member of it: the engine grants it beside them (`grantBuilderBytes`), and only the arena made with them reads the grant.
 
 ### `packages/common/src/built-arena.ts::Arena::attempt`
 
@@ -2121,6 +2147,10 @@ A root holds items or inner comments, never both, so a caller gives it one of th
 
 `flanksBeside` for a write to a root's slots, whose ends it finds itself. The slots come in the order the root prints them (`querySlots`), so the first item of the first slot that holds any stands first in the file, and what stands last is found from the other end. It reads the two items that stood there and the two that take their places, so its cost does not grow with the file. A draft says which original stands at each end of a slot (`SlotChange.ends`), and an original that stays where it was is not read at all, whether or not the draft changed it.
 
+### `packages/common/src/flanks.ts::lostFlanks`
+
+Which ends of a file lost their flank, before the first item and after the last, when a root's flanks went from `stood` to `stands`. An end without a flank prints as the grammar's own, so the blank space the source has there goes out of the root's base slice (`withoutEnds`).
+
 ### `packages/common/src/flanks.ts::flanksOf`
 
 The flanks a built root carries, in either storage; `undefined` for a node that has none.
@@ -2131,7 +2161,11 @@ Gives a built root these flanks, or none, in either storage. The root is one its
 
 ### `packages/common/src/node-data.ts::NodeDataLayout`
 
-A node's layout as it crosses to native code as `$_layout`: the trivia that crosses with it, its list slots' stored layout, a snapshot node's span, a root's flanks, a list's own trailing choice (`trailing`), the text of a directive whose slots don't spell all of it (`text`) and the edges whose neighbour changed (`changed`). Native code reads it into `NodeLayout`. `trailing` is what a list in object storage carries in place of a record's two mask bits: an edit takes it from the list it changes, with the rest of that list's layout (`CarriedLayout`), so a parsed list's own last separator stays through any number of rebuilds and after its file is released, without native code looking the list up in its tree at render. Absent when the node has none of these.
+A node's layout as it crosses to native code as `$_layout`: the trivia that crosses with it, its list slots' stored layout, a snapshot node's span, a root's flanks, a list's own trailing choice (`trailing`), the text of a directive whose slots don't spell all of it (`text`) the edges whose neighbour changed (`changed`) and a changed node's base slice (`base`). Native code reads it into `NodeLayout`. The base slice crosses only to the engine that holds the node's tree: a snapshot, or a copy of a node as plain data, leaves it out. `trailing` is what a list in object storage carries in place of a record's two mask bits: an edit takes it from the list it changes, with the rest of that list's layout (`CarriedLayout`), so a parsed list's own last separator stays through any number of rebuilds and after its file is released, without native code looking the list up in its tree at render. Absent when the node has none of these.
+
+### `packages/common/src/node-data.ts::CrossingLayout`
+
+`NodeDataLayout` as native code takes it: a changed node's base slice crosses as its coordinate and its rows as one flat list (`NodeBaseWire`), where the node holds the table they stand in (`NodeBase`).
 
 ### `packages/common/src/record-cell.ts::unpackedSite`
 
@@ -3859,6 +3893,10 @@ Writes the list cell at `word` of a drafted record: from a `ListChange` by its r
 
 Copies records and runs with everything under them (`NativeEngineLike.arenaCopy`). What a builder placed goes in the chunk the arena's builders append to. A copy that needs more room than the chunk has stops there and says how much; the arena then opens the next chunk and calls again. So only the arena opens chunks of built words, and each copied run of `longRunWords` or more gets a chunk of its own as a built one does. What a parse placed goes in the chunk native appends parsed records to: those of one tree are copied together, with a source side record of their own over the same source. When a call refuses, the arena drops the copies it had placed. The arena passes one array it keeps for all but the largest batches, because a new small typed array costs more than the crossing. A comment's record that is copied into another node's side is not copied here: its texts end in the string pool, which the arena writes.
 
+### `packages/common/src/built-arena.ts::ArenaRecords::copiedChanged`
+
+The changed records the last `copy` copied, each one's address and then its copy's. A changed record's replaced ranges stand in a table under its address, so the arena gives each copy rows of its own from these pairs. `copy` says how many there are, and this is only asked when there are any.
+
 ### `packages/common/src/object-storage.ts::SlotChange`
 
 A new value for one slot, named both by its number among its kind's places (`Arena::placesOf`) and by its storage key, so a setter names the slot without knowing how its node is stored. A draft gives `ends` with it: the places at the two ends of what the slot will hold, an original by its number and anything else as the node it was before the draft changed it, which the value no longer tells (`flanksLeft`). Only a write to a file's root calls it.
@@ -3973,6 +4011,10 @@ Runs `publish`, which makes what an `$update` puts in the place of the tree of `
 
 A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberIn`): a prefix spelled `UR` given `ur` stays `UR`. What is put into a slot brings its own comments and layout, and none of those of the node that stood there. A list whose items alone change stays the same list, so it keeps what stands beside it and between its brackets, its last separator too. The sides beside a list's units move with the items they stand next to.
 
+### `packages/common/src/object-storage.ts::ObjectStorage::keepSides`
+
+See `Arena::keepSides`.
+
 ### `packages/common/src/object-storage.ts::ObjectStorage::writeSides`
 
 Writes the sides `trivia` holds on a built node and leaves the others. A comment the side holds already stays the one it is. Any other becomes the side's own: a built one that stood alone moves there, and one from elsewhere is copied. A copy of a parsed comment names nothing of the source it was read from, so no comment keeps a tree in memory and none brings the blank lines around it along. A directive's copy has its text with its layout (`NodeDataLayout.text`). Text that did not parse, which no builder makes, stays a position in its tree.
@@ -4053,65 +4095,147 @@ The part of `checkRow` that asks only whether slots are filled: required ones pr
 
 The text a slot's value states, however it is given: a string as it is, a structure by its `$value`, a built node by its `$text()`. Every check that reads a slot's text goes through it, so a name given as a node is picked, spelled and refused as the same name given as text.
 
-### `packages/common/src/replacement-table.ts::ReplacementRow`
+### `packages/common/src/base-slice.ts::module`
 
-One row of a replacement table: `length` bytes from `start`, and the target written in their place. Offsets and lengths count UTF-8 bytes of the backing entry that the holders' base slices name, never of a slice, of a child on its own or of an output, so one row holds for a list and for the call inside it. `T` is whatever a target is in the storage at hand: the address of a target entry in arena storage, a value in object storage. Nothing in this module looks into it.
+What a changed node keeps of the source, for both storages. A changed node has a base slice: the bytes the node it was made from has in its source, from the first thing the kind's template writes to the last, so with the comments that the items at its edges hold. Beside it stand the ranges of these bytes that edits replaced, each with the slot, the item and the part of the value that takes its place (`BaseRows`). Printing copies every byte outside the ranges and writes into them what the template gives for those values (`rust/crates/sittir-core/src/spacing/splice.rs`).
 
-`depth` says which node of those with these bounds the row stands for: how many nodes enclose it, counted from one holder for all rows of a table. A parent and its only child can have the same bounds, as the statement `f(x)` and its call do, and then the depth alone tells them apart. The words of a table in the arena don't have it. JavaScript, which makes the edits and says which holders are still written through a table, keeps it beside them.
+A range belongs to the node whose value was replaced. A changed node that stands where it stood has none in its holder: its own base slice is a part of its holder's, and printing goes on inside it. So an edit writes one range however deep it lies, and a node that is moved takes its ranges along without a word being changed.
 
-### `packages/common/src/replacement-table.ts::ReplacementRows`
+Some changes no range can show: another number of items or another order, a flag, an entry inside a node, a comment beside a unit, a value that came from another place of the same slice. They have that one node laid out anew by its template (`BaseRows.layAnew`), while its holder still copies the bytes around it.
 
-The rows of one table, in the order of their starts, disjoint, each of at least one byte. The merge and the search rely on that and don't check it again: `composeReplacements` and `projectRows` answer no others, and in the arena `replacement::Table::read` refuses the words of any other. An array of rows is never written to once it is made. A further edit makes another.
+### `packages/common/src/base-slice.ts::REPLACED_PARTS`
 
-### `packages/common/src/replacement-table.ts::HolderSlice`
+What fills a replaced range, by the code native code reads it by (`layout::ReplacedPart`): all of a value with its comments, its leading comments, the value alone, its trailing comments, or all of a value of another kind than the one that stood there. The last is told apart since in some kinds the kind of a value decides whether a token beside it is written (`slotsPickingTokens`).
 
-The base slice of a holder and how many nodes enclose the holder, counted from where the depths of the rows are (`ReplacementRow`). What asks a table for a holder needs both, since a parent and its only child can have one slice.
+### `packages/common/src/base-slice.ts::STANDING_PARTS`
 
-### `packages/common/src/replacement-table.ts::NoTable`
+Where the comments beside a value stand, and where the value itself stood once one with comments is replaced. These are kept beside the replaced ranges, under codes of their own, and native code never sees them. A later edit of a side needs them to know how far the range reaches it replaces.
 
-Why no table holds an edit, and `span`, which an edit made instead has to cover. The caller widens the edit to a holder that covers it, or writes that region from its structure.
+### `packages/common/src/base-slice.ts::OUTER_SIDES`
 
-- `empty`: the edit replaces no byte. It is an insertion, and its offset lies between two neighbours without naming either, so the caller makes it a part of the edit of the neighbour that owns it. `span` is empty, at that offset.
-- `splits`: a bound of the edit lies inside a character, between the two bytes of a CRLF, or outside the text. `span` is the edit's own interval. A holder with the same bounds would be refused again, so the caller goes on to one that reaches further.
-- `crosses-row`: the edit covers only a part of a row. `span` takes in the edit and the rows it cuts, at both of its ends. An edit of a node inside the one a row stands for is refused with this too, also where both have the same bounds. `depth` is then the row's: the caller widens to the node at that depth or to one above it. A node further in covers `span` as well, but putting it there would lose the edit that the row holds.
-- `crosses-edit`: two edits overlap and neither lies inside the other. `span` takes in both.
-- `same-place`: two edits replace one node, whose interval is `span`.
+The two sides that lie outside a node, in the order they are written.
 
-### `packages/common/src/replacement-table.ts::composeReplacements`
+### `packages/common/src/base-slice.ts::OuterSide`
 
-The rows of a table after `edits`, which replace intervals of the same backing entry, together with the targets that no row names any more; or, where a table can't hold one of the edits, the reason (`NoTable`). The answer counts in the offsets of the entry, however many tables came before it, so an edit after an edit needs no translation.
+One of `OUTER_SIDES`.
 
-The edits of one callback come together, in any order. They are sorted once and merged once with the rows, so 6,400 edits cost one table and not 6,400 of them. An edit inside another is dropped, since the outer one's target holds what became of it, and the rows that an edit covers whole are dropped for the same reason. Only the bounds of a dropped edit are checked: an insertion, or a bound that `cuts` refuses, refuses the batch inside a larger edit too, while a dropped edit may cut a row that the outer edit covers or overlap another dropped one.
+### `packages/common/src/base-slice.ts::isSameSpan`
 
-Every other row keeps its target, which the table before and the table after then both name. When they change places, what is released is the table before, without its targets, and the targets in `displaced`: those of the covered rows and those of the dropped edits. Each target that came in, by a row or by an edit, comes back exactly once, in a row or in `displaced`. An edit therefore brings a target of its own. A target that a row names already would come back in both places and be released while it is in use.
+Whether two spans have the same bounds.
 
-An edit takes the place of a row that stands for the same node or for one inside it. It never takes the place of one that stands for a node around it: a comment before the statement `f(x)` would be lost to an edit of its call, which has the same bounds. The depths tell (`ReplacementRow`). Of two edits with the same bounds in one batch the outer one stays, as it does with other bounds.
+### `packages/common/src/base-slice.ts::isWithin`
 
-`cuts(offset)` tells whether a bound may stand at an offset: within the text, inside no character and not between the two bytes of a CRLF. It is asked for the two bounds of each edit and for nothing else, so a caller that holds a window of the text needs only the bytes around them.
+Whether the first span lies in the second. A span lies in itself.
 
-The merge ends at the first edit that no table holds, in the order of the edits' starts, and the answer tells of that edit alone. A caller that widens one edit after another composes once for each.
+### `packages/common/src/base-slice.ts::spanOver`
 
-Nothing is written to and nothing is released here. After a refusal the rows stand as they were, and the targets that were made for the edits are the caller's to give back.
+The smallest span that holds both, or the second where there is no first.
 
-### `packages/common/src/replacement-table.ts::rowsWithin`
+### `packages/common/src/base-slice.ts::FormerValue`
 
-The rows within the holder's `slice`, as the index of the first and the index past the last, equal where there is none. `undefined` where the slice holds only a part of a row, because such a slice can't be written through the table. The search is for the first row that ends after the slice's start, which also finds a row that starts before the slice and reaches into it. With one row that is one comparison.
+The value that stood in a slot before an edit, as each storage tells it to `BaseRows.noteValue`. `over` is the range of the base slice it stands for, with the comments inside it at its edges, and `undefined` where it has a text of its own. `own` is its node's range alone, where that is known to be narrower. `stood` finds the place of a value whose text is its own, for a comment and what lies in one. `sides` gives where its comments stand, or the ranges that replaced them, and `undefined` where nothing tells. The last three are functions, since most edits never ask them.
 
-An empty slice at the bound of a row holds none of it. An empty slice inside a row holds a part of it.
+### `packages/common/src/base-slice.ts::PresentValue`
 
-After a composition this tells which base slices can still be used: with rows inside, through the table; with none, as they are. A holder below a replaced interval gets `undefined` and is written from its structure. So does one with the interval's own bounds when the row stands for a node around it, which its depth tells: the call of the statement `f(x)` would print the statement's comment otherwise. A holder that the row itself stands for gets that row, and its caller doesn't write it through the table, because a target is never written through the table it stands in.
+The value an edit put into a slot: its kind, whether it is a leaf, and the range of the holder's base slice it is over, `undefined` for a value from anywhere else.
 
-### `packages/common/src/replacement-table.ts::projectRows`
+### `packages/common/src/base-slice.ts::NotedRange`
 
-The rows that a copy of the holder at `slice` keeps, each with the target that `copy` makes from the one it has. Rows outside the slice are left out. The starts stay as they are, since the copy has the same base slice through a TextRef of its own. The depths count from the copied node, as those of the next edit in the copy do. An empty answer means that the copy needs no table.
+The range from the first value an edit touched to the last, with their comments. Only a root that lost the blank space at an end of its file needs it (`withoutEnds`), so nothing collects it otherwise.
 
-`undefined` where `rowsWithin` answers none for the slice, which is known before any target is copied, or where `copy` answers `undefined` for a target that has no counterpart in the copy. The targets that `copy` made until then are its caller's to give back. The copy names neither the source's table nor any target of it, so the two can be released in either order.
+### `packages/common/src/base-slice.ts::ReplacedRow`
 
-### `packages/common/src/replacement-table.ts::translateSpan`
+One range as it is handed to a render. `word` is the slot's place in its record or in the kind's list of slots, counted from 1, and 0 stands for the node itself: a row of its two sides, or one of its whole body that says it is laid out anew.
 
-Where `span` of the backing entry lies in what the table makes of the whole entry, `width` telling the bytes a target wrote. A row before the span moves both of its ends, a row inside it moves its end alone, so no single distance moves a span. In an output that holds one slice only, the rows are those within that slice (`rowsWithin`), and the answer less the slice's start is the place in that output.
+### `packages/common/src/base-slice.ts::BaseRows`
 
-`span` is a node's or a token's, with its depth. `undefined` where it holds only a part of a row, or where a row with its bounds stands for a node around it: what stood there was replaced, and the table doesn't know where its parts went. The widths of all rows up to the span's end are asked for on each call, so a caller that moves many spans of one output keeps the sums, or the bounds of the runs it copied, instead of asking once for each span.
+The ranges of one changed node's base slice. They are held by the site and part they belong to, so replacing a value a second time replaces its range and adds none.
+
+An open edit doesn't write to the ranges of the node it changes. It gets a layer over them (`staged`), and the layer goes into them once the edit is in (`settled`), so an edit that fails leaves them as they were. A copy of a node gets ranges of its own (`copy`).
+
+### `packages/common/src/base-slice.ts::BaseRows::replaced`
+
+The ranges a render writes, in no order. A value that had comments and was replaced with them gives three, one for each side and one for itself. That tells the writer which of the two gaps beside a comment that is gone is the one to keep.
+
+### `packages/common/src/base-slice.ts::BaseRows::staged`
+
+A layer over these ranges for an edit that is open. It reads through to them and writes only to itself.
+
+### `packages/common/src/base-slice.ts::BaseRows::settled`
+
+Puts the layer's changes into the ranges under it and returns those. Layers over layers go in from the innermost out.
+
+### `packages/common/src/base-slice.ts::BaseRows::whole`
+
+Whether the node is laid out anew by its template, so no byte of its base slice is copied.
+
+### `packages/common/src/base-slice.ts::BaseRows::noteValue`
+
+Notes that the value at a word and item went from one to another. The answer is false where a range can't tell what happened, and the caller then lays the node out anew: the new value comes from another place of the same slice, or the old one's place isn't known.
+
+A value of the same kind over the same range needs no range, changed or not: it is a changed node at its own place, or the one that stood there put back. In a place replaced before, the range stays, and only its part changes when the kind does.
+
+### `packages/common/src/base-slice.ts::BaseRows::keepSides`
+
+Takes the sides named out of the range of a replaced value, so the source keeps them. A leaf that got another text is a new leaf, but the comments its edit didn't write are still those that stood there.
+
+### `packages/common/src/base-slice.ts::BaseRows::replaceSide`
+
+Notes that the comments on one side of a value, or of the node itself, are others: the range reaches from the node to the end of what stood there, and is empty where nothing did.
+
+### `packages/common/src/base-slice.ts::BaseRows::layAnew`
+
+Drops the ranges of all values and notes one over the whole node. The ranges of the node's own sides stay: these lie outside its slice, and the holder needs them.
+
+### `packages/common/src/base-slice.ts::withoutEnds`
+
+The base slice of a root less the end of its file whose blank space an edit gave up (`lostFlanks`): it then starts at the first comment or byte of what stands first, or ends at the last of what stands last.
+
+### `packages/common/src/node-base.ts::NodeBase`
+
+A changed node's base slice in object storage: the coordinate that names the bytes (`at`), the table of the edit's result, and the names of the kind's slots, by which a render tells the values. The ranges are found by `holder`, an object made for this node alone. No table keeps a node: once the node is collected, its holder is, and with that its ranges.
+
+### `packages/common/src/node-base.ts::ReplacedRowWire`
+
+A range as it crosses to native code: the slot by its key, empty for the node itself.
+
+### `packages/common/src/node-base.ts::NodeBaseWire`
+
+A base slice as it crosses: its coordinate and its ranges, looked up at that moment (`rowsWire`).
+
+### `packages/common/src/node-base.ts::baseCoordinate`
+
+A coordinate of `at` over the bytes the node's template writes, which are more than the node's own where the items at its edges hold comments. It holds the tree `holder` came from.
+
+### `packages/common/src/node-base.ts::standingRows`
+
+The ranges of a node nobody changed yet: none replaced, and where its two outer sides stand, from the places of their entries. An `ERROR` has its text only, so where one is the outermost entry of a side, native code says where the sides end (`NodeLayoutWire.withSides`).
+
+### `packages/common/src/node-base.ts::rowsOf`
+
+The ranges of a base slice, from its table.
+
+### `packages/common/src/node-base.ts::rowsWire`
+
+The ranges of a base slice as they cross.
+
+### `packages/common/src/node-base.ts::isOneTree`
+
+Whether two coordinates name nodes of one parsed tree. Offsets into two sources can be equal and mean nothing to each other.
+
+### `packages/common/src/replacement-table.ts::RowsByHolder`
+
+What a table keeps ranges in: a map by the record's address in arena storage, a weak map by the holder object in object storage.
+
+### `packages/common/src/replacement-table.ts::ReplacementTable`
+
+The replaced ranges of all changed nodes one edit's result has, by node (`BaseRows`). The result's root and every changed node in it name the one table, and an update of that result goes on with it. A side record holds no range, only the table.
+
+Looking up a node the table doesn't have throws. Printing its base slice as if nothing in it were replaced would lose an edit without a word.
+
+### `packages/common/src/replacement-table.ts::ReplacementTable::settle`
+
+Puts the ranges an edit staged for its draft of a node under the node itself, once the edit is in.
 
 ### `packages/common/src/side-next.ts::module`
 

@@ -65,6 +65,7 @@ export const prepareFunctionOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 		tried(
 			call(
 				inCore('delimiters', 'fill'),
+				mutRef(layout()),
 				mutRef(part(open)),
 				mutRef(part(close)),
 				'overlay',
@@ -118,6 +119,7 @@ export const prepareFunctionOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 					...(input.separator === undefined ? [] : separator(input.separator)),
 					...input.units.map(({ field: name, site }) => done(target('UnitSlot', 'fill_unit', mutRef(part(name)), 'overlay', armAt(site)))),
 					...input.slots.map((name) => tried(target('SlotTarget', 'prepare', mutRef(part(name)), 'overlay', 'ctx'))),
+					...(input.pickingTokens ?? []).map((key) => done(target('LayoutTarget', 'lay_anew_over', mutRef(layout()), 'overlay', str(key)))),
 					...(input.delimiters === undefined ? [] : [delimiters(input.delimiters)])
 				],
 				ok()

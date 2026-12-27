@@ -585,7 +585,10 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
     };
     let trivia = attrs.view.as_ref().map(|_| crate::views::record_trivia(ident, &fields)).transpose()?;
     let prepare_trait = match &attrs.prepare {
-        Some(name) => crate::prepare::prepare_trait(ident, name, &fields, trivia.as_ref())?,
+        Some(name) => {
+            let order: Vec<_> = crate::views::body_order(ident, attrs, &fields)?.iter().filter_map(|field| field.key.as_ref()).collect();
+            crate::prepare::prepare_trait(ident, name, &fields, &order, trivia.as_ref())?
+        }
         None => TokenStream::new(),
     };
     let kind_field = fields.iter().find(|field| matches!(field.role, Role::Kind));

@@ -33,8 +33,7 @@ pub mod memory;
 mod parsed;
 mod prep;
 mod prepared;
-#[cfg(test)]
-mod replacement;
+pub mod replacement;
 pub mod run_nodes;
 mod view;
 pub mod side;
@@ -70,7 +69,7 @@ pub use prep::{own_seat, prepare_root, seat_through, view_kind_in, CellAt, Layou
 pub use prepared::{PrepPlace, Prepared, PreparedNode, PreparedSlot};
 pub use view::{built_leaf_place, checked_record, held_changed, leaf_place, opaque_text, place_of, record_of, row_of, source_root, ParsedRow, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
 pub use write::{LayoutField, Link, Linked, RecordSink, WriteCell, captured_cell, coordinate_cell, leaf_cell, opaque_token, write_list, write_record, write_slot};
-pub use run_nodes::{slot_into, slots_into, NodeSite, RunNodes, RunTable, SlotHit, SlotNode, SIDES_KEPT};
+pub use run_nodes::{slot_into, slots_into, NamedBytes, NodeSite, RunNodes, RunTable, SlotHit, SlotNode, SIDES_KEPT};
 #[cfg(any(test, feature = "read-counts"))]
 pub use run_nodes::slot_values_into;
 pub use text_ref::TextRef;
@@ -116,7 +115,7 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 /// and what a chunk's metadata counts. It rises with each change of what one
 /// of them means, here and in `record-cell.ts`, whose engine starts on no
 /// other version.
-pub const CODEC_VERSION: u32 = 9;
+pub const CODEC_VERSION: u32 = 10;
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;

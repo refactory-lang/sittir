@@ -193,7 +193,7 @@ function letAt(fn: RootStatement | undefined, at: number) {
 }
 
 describe('the fold by range', () => {
-	it.fails('a deep write replaces its own range, and leaves its ancestors, siblings and cousins as bytes', () => {
+	it('a deep write replaces its own range, and leaves its ancestors, siblings and cousins as bytes', () => {
 		const root = engine.parse(NESTED, { depth: 1 });
 		const [, b] = root.statements();
 		letAt(b, 0).$update((draft) => {
@@ -216,7 +216,7 @@ describe('the fold by range', () => {
 		expect(out.endsWith('fn c() { let s = 4; }\n')).toBe(true);
 	});
 
-	it.fails('a built holder of an edited parsed child', () => {
+	it('a built holder of an edited parsed child', () => {
 		const root = engine.parse(NESTED, { depth: 1 });
 		letAt(root.statements()[1], 0).$update((draft) => {
 			draft.$trivia.with({ leading: [engine.build.lineComment(' q')] });

@@ -1112,10 +1112,14 @@ export class DraftEdit implements PartEdit {
 	#placeLeafSides(item: DraftItem, made: unknown): void {
 		for (const [slot, held] of item.cells) {
 			const read = (many: boolean): unknown => storedSlotRead(made as object, slot, this.#keyOf(item.kind, slot), many);
-			if (this.#hasLeafSides(held)) this.#setLeafSides(held, read(false));
+			const place = (leaf: DraftItem, placed: unknown, at: number, stands: boolean): void => {
+				this.#setLeafSides(leaf, placed);
+				if (stands) storageOf(this.#handle).keepSides(made as object, this.#keyOf(item.kind, slot), at, LEAF_SIDES.filter((side) => leaf.sides?.[side] === undefined));
+			};
+			if (this.#hasLeafSides(held)) place(held, read(false), 0, !item.written.has(slot));
 			else if (held instanceof DraftList && [...held.touched()].some((entry) => this.#hasLeafSides(entry))) {
 				const placed = read(true) as readonly unknown[];
-				for (const [at, place] of [...held.places()].entries()) if (this.#hasLeafSides(place?.value)) this.#setLeafSides(place!.value as DraftItem, placed[at]);
+				for (const [at, leaf] of [...held.places()].entries()) if (this.#hasLeafSides(leaf?.value)) place(leaf!.value as DraftItem, placed[at], at, leaf!.original === at);
 			}
 		}
 	}
@@ -1338,6 +1342,7 @@ interface TreeStorage {
 	replaceRoot(route: TreeRoute, made: object): void;
 	editing<T>(node: object, publish: () => T): T;
 	rewriting<T>(node: object, make: () => T, copied: boolean): T;
+	keepSides(holder: object, key: string, item: number, sides: readonly ('leading' | 'trailing')[]): void;
 }
 
 const storageOf = (handle: EngineHandle): TreeStorage => handle.arena ?? objectsOf(handle);

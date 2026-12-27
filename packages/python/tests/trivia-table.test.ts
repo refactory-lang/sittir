@@ -61,7 +61,7 @@ describe.each([
 	['the accessors', viaAccessors],
 	['a query', viaQuery]
 ])('a write on a block reached through %s', (_, reach) => {
-	it.fails('keeps a deeper-indented comment in the block, in the adopted style', () => {
+	it('keeps a deeper-indented comment in the block, in the adopted style', () => {
 		const root = adopting.parse('if a:\n  b\n    # four\n  c\n', { adoptStyle: true });
 		reach(root).$update((draft) => {
 			draft.$trivia.with({ leading: ['# lead'] });
@@ -108,7 +108,7 @@ describe('the sides of a parsed node come from its tree', () => {
 		});
 		const g = root.statements()[0];
 		if (g === undefined || !engine.is.functionDefinition(g)) throw new Error('expected a function');
-		expect(g.$with.name(build.identifier('h')).$render()).toBe('def h():\n    # w\n    a()\n');
+		expect(g.$with.name(build.identifier('h')).$render()).toBe('def h():\n    # w\n    a()');
 	});
 
 	it('reads a side as equal entries that are not the same object', () => {

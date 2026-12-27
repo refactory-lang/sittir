@@ -23,6 +23,11 @@ function flanksKept(flanks: number, before: boolean, after: boolean): number | u
 	return (before ? first : 0) + (after ? flanks - first : 0) || undefined;
 }
 
+export function lostFlanks(stood = 0, stands = 0): readonly [before: boolean, after: boolean] {
+	const [had, has] = [stood % FLANK_RANGE, stands % FLANK_RANGE];
+	return [had !== 0 && has === 0, stood > had && stands === has];
+}
+
 export function flanksBeside(flanks: number, stood: readonly unknown[], stands: readonly unknown[], arena: Arena | undefined): number | undefined {
 	return flanksKept(flanks, stays(stood[0], stands[0], arena), stays(stood.at(-1), stands.at(-1), arena));
 }

@@ -147,7 +147,7 @@ import {
 	whitespaceTextOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import { escapeBraces, doubledFlanks, joinArmMember, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
+import { escapeBraces, doubledFlanks, joinArmMember, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, slotsPickingTokens, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { findEntryForLiteralText } from '@sittir/model/symbol-table';
@@ -2750,6 +2750,8 @@ function prepareFunctionOf(
 	const edges = preparedEdgesOf(plan, node, templateBody);
 	const delimiter = list === undefined ? undefined : preparedDelimiterOf(plan, list);
 	const delimiters = delimitersOf(node, kindEntries);
+	const { storageByName } = collectSlotEmissionMetadata(nodeStorage, renderSlotModelOf(node));
+	const pickingTokens = slotsPickingTokens(templateBody ?? []).map((name) => slotWireKey(storageByName.get(name) ?? name));
 	return {
 		...own,
 		...(rootFlanks === undefined ? {} : { rootFlanks }),
@@ -2760,6 +2762,7 @@ function prepareFunctionOf(
 		...(separator === undefined ? {} : { separator: { type, key: listItemWireKey(list!), site: separator } }),
 		units,
 		slots: fillFields,
+		...(pickingTokens.length === 0 ? {} : { pickingTokens }),
 		...(delimiters === undefined ? {} : { delimiters })
 	};
 }

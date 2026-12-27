@@ -145,6 +145,14 @@ export declare function arenaBump(engine: object, address: number, more: number)
 export declare function arenaBytes(engine: object, least: number): { chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
 
 /**
+ * r" The changed records the last batch of copies copied, each one's
+ * r" address and then its copy's, whose side record names the
+ * r" replacement table of its source's: the table has no rows of the
+ * r" copy.
+ */
+export declare function arenaCopiedChanged(engine: object): Array<number>
+
+/**
  * r" Copies what each pair of `batch` names, a cell and its form, a
  * r" record's (`held` 0) or a run's (1), with every record, run and
  * r" side record under it, and puts the copy's cell in its source's
@@ -409,6 +417,8 @@ export declare const HELD_RUN: number
 
 export declare const HELD_SIDE: number
 
+export declare const HELD_TABLE: number
+
 export declare const HELD_TEXT: number
 
 /**
@@ -511,12 +521,15 @@ export type NodeIndex = number
  * What `triviaSide`, `unitSides` and `slotLayouts` answer for the
  * node at `index` of the live tree `treeId`, a root's flanks
  * (`Flanks::word`), a list's trailing choice
- * (`NodeLayout::trailing`) and the text a directive keeps
- * (`NodeLayout::text`), in one call: `{ trivia?, units?, slots?,
- * flanks?, trailing?, text? }`, each field and each side only when
- * it holds something. Refuses as `triviaSide` does.
+ * (`NodeLayout::trailing`), the text a directive keeps
+ * (`NodeLayout::text`), the bytes its template writes
+ * (`NodeLayout::written`) and those of it with its sides
+ * (`NodeLayout::with_sides`), in one call: `{ trivia?, units?,
+ * slots?, flanks?, trailing?, text?, written?, withSides? }`, each
+ * field and each side only when it holds something. Refuses as
+ * `triviaSide` does.
  */
-export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string }
+export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan }
 
 /**
  * r" Parse `source` with `engine` and keep no tree: the read
@@ -753,6 +766,12 @@ export declare const SIDE_FIELD_SPAN: number
  */
 export declare const SIDE_FIELD_SPANS_AND_POSITIONS: number
 
+/**
+ * r" The replacement table a changed record's side record names
+ * r" (`arena::side::field::TABLE`), in one word.
+ */
+export declare const SIDE_FIELD_TABLE: number
+
 export declare const SIDE_FIELD_TRAILING: number
 
 /**
@@ -840,6 +859,16 @@ export declare const SOURCE_HEAD_BYTES: number
  * A diagnostic. Refuses a tree that is not live.
  */
 export declare function storedLayout(treeId: TreeId): { slots: number }
+
+export declare const TABLE_ROW_PART_BITS: number
+
+export declare const TABLE_ROW_WORDS: number
+
+/**
+ * r" The words of a replacement table, of one of its rows, and the
+ * r" bits a row's key gives its part (`arena::replacement`).
+ */
+export declare const TABLE_WORDS: number
 
 /**
  * The text `span` covers in the source of the live tree `treeId`:

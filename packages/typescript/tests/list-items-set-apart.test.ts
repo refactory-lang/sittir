@@ -22,11 +22,12 @@ describe.each(Object.keys(engines) as (keyof typeof engines)[])('a blank line be
 		['x = [0,\n\n1,\n2]', 'Array', '[0,\n\n1, 2]'],
 		['e(0,\n\nf(1),\n2,\n\ng(3))', 'Arguments', '(0,\n\nf(1), 2,\n\ng(3))'],
 		['e(f(0),\n\n1,\n\ng(2))', 'Arguments', '(f(0),\n\n1,\n\ng(2))']
-	] as const)('%j stays on its item when the list is rebuilt', (source, kind, rebuilt) => {
+	] as const)('%j stays on its item when the list gets an item more', (source, kind, rebuilt) => {
 		const root = ts.parse(source) as unknown as Root;
 		expect(String(root.$render())).toBe(source);
 		const [list] = root.$query().$descendants.ofType(ts.kinds[kind]);
-		expect(String(list!.$with.elements(...list!.elements()).$render())).toBe(rebuilt);
+		expect(String(list!.$with.elements(...list!.elements()).$render())).toBe(String(list!.$render()));
+		expect(String(list!.$with.elements(...list!.elements(), ts.build.identifier('z')).$render())).toBe(`${rebuilt.slice(0, -1)}, z${rebuilt.at(-1)}`);
 	});
 
 	it('reads a list whose blank line comes before an ERROR', () => {

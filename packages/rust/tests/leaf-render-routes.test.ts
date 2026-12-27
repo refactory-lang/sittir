@@ -56,7 +56,7 @@ describe.each(['arena', 'object'] as const)(
 			}
 		);
 
-		it.fails.each([
+		it.each([
 			['leading', 'let /*w*/ x\n /*b*/ = 1;'],
 			['trailing', 'let /*a*/   x /*w*/ = 1;']
 		] as const)('keeps the source bytes on the other side of a parsed leaf: %s', async (side, expected) => {

@@ -10,7 +10,7 @@ const listOf = (engine: any, source: string, kind: number): any => {
 describe.each(['arena', 'object'] as const)('a list rebuilt from its own items under verifyStructure runtime, %s storage', (nodeStorage) => {
 	it.each([
 		['parameters_elements', 'fn f(x: i32, y: i32) {}\n', 'ParametersElements', 'x: i32, y: i32'],
-		['field_declaration_list_elements', 'struct S { pub name: String, pub age: u32 }\n', 'FieldDeclarationListElements', 'pub name: String,\npub age: u32']
+		['field_declaration_list_elements', 'struct S { pub name: String, pub age: u32 }\n', 'FieldDeclarationListElements', 'pub name: String, pub age: u32']
 	])('rebuilds %s as it does without the check', async (_name, source, kindName, text) => {
 		const rebuilt = async (verifyStructure: 'runtime' | undefined): Promise<string> => {
 			using engine = await createEngine(rust, verifyStructure === undefined ? { nodeStorage } : { nodeStorage, verifyStructure });

@@ -21,6 +21,7 @@ const full: PrepareFunctionInput = {
 	separator: { type: 'FullNode', key: '_items', site: 'SITE_SEPARATOR' },
 	units: [{ field: 'mark', site: 'SITE_MARK' }],
 	slots: ['items'],
+	pickingTokens: ['_mark'],
 	delimiters: {
 		open: 'start',
 		close: 'end',
@@ -180,7 +181,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the trait impls and prepare fu
 			`${setting}(&mut parts.separator_kind, overlay, ctx.options.site_arm(options::SITE_SEPARATOR).arm);`,
 			'::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.mark, overlay, ctx.options.site_arm(options::SITE_MARK).arm);',
 			'::sittir_core::prepare::SlotTarget::prepare(&mut parts.items, overlay, ctx)?;',
-			'::sittir_core::delimiters::fill(&mut parts.start, &mut parts.end, overlay, &::sittir_core::delimiters::DelimiterSpec {',
+			`${layout}::lay_anew_over(&mut parts.layout, overlay, "_mark");`,
+			'::sittir_core::delimiters::fill(&mut parts.layout, &mut parts.start, &mut parts.end, overlay, &::sittir_core::delimiters::DelimiterSpec {',
 			'kind: "raw", arms: &[::sittir_core::delimiters::DelimiterArm { text: "\\"", single_line: true }], run: Some(\'#\'), max_run: Some(255), close_lead: "\\"", escape: Some(\'\\\\\'),',
 			`id: ${id(9)}, free_text: &[::sittir_core::delimiters::ContentKind { kind: ${id(4)}, name: "text" }], excluded: &[(10, 13)], opened: &[], gate: Some(&["f"]), whitespace: &options::WHITESPACE },`,
 			'ctx, |overlay: &N::Overlay, w: &mut dyn ::sittir_core::render::RenderSink| { ::sittir_core::prepare::RenderSlot::render_slot(&parts.content, overlay, ctx, w)?; Ok(()) })?;',

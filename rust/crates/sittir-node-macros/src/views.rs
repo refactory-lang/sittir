@@ -296,6 +296,39 @@ pub(crate) fn record_trivia(ident: &Ident, fields: &[Field<'_>]) -> syn::Result<
     Ok(quote!(<#layout_ty as ::sittir_core::arena::LayoutField>::Trivia))
 }
 
+/// A struct's slots its render body writes: those with a cell of its record,
+/// and its presence slots, which have none.
+type BodySlots<'f, 'a> = (Vec<(&'f Field<'a>, &'f crate::attrs::SlotAttrs)>, Vec<(&'f Field<'a>, &'f crate::attrs::SlotAttrs)>);
+
+fn body_slots<'f, 'a>(fields: &'f [Field<'a>]) -> BodySlots<'f, 'a> {
+    let slots = |takes: fn(&crate::attrs::SlotAttrs, &Shape<'_>) -> bool| {
+        fields
+            .iter()
+            .filter_map(|field| match (&field.role, shape(field)) {
+                (Role::Slot(slot), Ok(shape)) if takes(slot, &shape) => Some((field, slot)),
+                _ => None,
+            })
+            .collect()
+    };
+    (
+        slots(|slot, shape| matches!(shape, Shape::Child | Shape::OptionalChild | Shape::Items | Shape::Text | Shape::OptionalText) && slot.cell.word.is_some()),
+        slots(|slot, shape| matches!(shape, Shape::Value) && slot.cell.is_presence() && slot.presence.is_some()),
+    )
+}
+
+/// The struct's slots in the order its render body writes them: the one its
+/// `order` lists, else the order of their cells, then its presence slots.
+pub fn body_order<'f, 'a>(ident: &Ident, attrs: &KindAttrs, fields: &'f [Field<'a>]) -> syn::Result<Vec<&'f Field<'a>>> {
+    let (celled, presences) = body_slots(fields);
+    let slots: Vec<&Field<'_>> = celled.iter().chain(&presences).map(|&(field, _)| field).collect();
+    let Some(names) = &attrs.order else { return Ok(slots) };
+    let listed: Vec<&Field<'_>> = names.iter().filter_map(|name| slots.iter().copied().find(|field| field.ident == name)).collect();
+    if names.len() != slots.len() || !slots.iter().all(|slot| names.contains(slot.ident)) {
+        return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s `order` names each of its cells and presence slots once")));
+    }
+    Ok(listed)
+}
+
 /// A struct's view, its `HasRecord` and `RecordView`, and its fields trait
 /// over it; none for a struct with no stamped record or no fields trait.
 pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
@@ -395,20 +428,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
             },
         )
     };
-    let celled: Vec<(&Field<'_>, &crate::attrs::SlotAttrs)> = fields
-        .iter()
-        .filter_map(|field| match (&field.role, shape(field)) {
-            (Role::Slot(slot), Ok(Shape::Child | Shape::OptionalChild | Shape::Items | Shape::Text | Shape::OptionalText)) if slot.cell.word.is_some() => Some((field, slot)),
-            _ => None,
-        })
-        .collect();
-    let presences: Vec<(&Field<'_>, &crate::attrs::SlotAttrs)> = fields
-        .iter()
-        .filter_map(|field| match (&field.role, shape(field)) {
-            (Role::Slot(slot), Ok(Shape::Value)) if slot.cell.is_presence() && slot.presence.is_some() => Some((field, slot)),
-            _ => None,
-        })
-        .collect();
+    let (celled, presences) = body_slots(fields);
     let cells = celled.iter().map(|(field, slot)| cell_shape(field, slot)).collect::<syn::Result<Vec<_>>>()?;
     let body_slot = |name: &Ident| -> syn::Result<TokenStream> {
         if let Some(at) = celled.iter().position(|(field, _)| field.ident == name) {
@@ -418,14 +438,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         let (field, slot) = presences.iter().find(|(field, _)| field.ident == name).ok_or_else(|| syn::Error::new_spanned(name, format!("`{ident}` has no cell or presence slot `{name}`")))?;
         presence_slot(field, slot)
     };
-    let listed: Vec<&Ident> = match &attrs.order {
-        Some(names) => names.iter().collect(),
-        None => celled.iter().chain(&presences).map(|(field, _)| field.ident).collect(),
-    };
-    if listed.len() != celled.len() + presences.len() || !celled.iter().chain(&presences).all(|(field, _)| listed.contains(&field.ident)) {
-        return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s `order` names each of its cells and presence slots once")));
-    }
-    let order = listed.iter().map(|name| body_slot(name)).collect::<syn::Result<Vec<_>>>()?;
+    let order = body_order(ident, attrs, fields)?.iter().map(|field| body_slot(field.ident)).collect::<syn::Result<Vec<_>>>()?;
     let mut numbered = crate::expand::numbered_slots(fields)?;
     numbered.sort_by_key(|&(number, ..)| number);
     let slots = numbered

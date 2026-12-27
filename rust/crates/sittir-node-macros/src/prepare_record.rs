@@ -295,7 +295,7 @@ mod tests {
         assert!(has(&out, "::sittir_core::arena::view_kind_in::<<Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia, StatementNodeRecord<'_>>(prep, at, kinds)"));
         assert!(has(&out, "impl<'r> StatementPrepare for ::sittir_core::arena::RecordAt<'r, <Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia>"));
         assert!(has(&out, "type Content<'a> = ::sittir_core::arena::SlotAt<'r, <Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia, ExpressionNode, false> where Self: 'a;"));
-        assert!(has(&out, "StatementPrepareParts { layout: self.layout(), content: self.slot::<ExpressionNode, false>(::sittir_core::arena::CellShape { word: 2u32, run: false, key: \"_content\", listed: <ExpressionNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::CONTENT) }), }"));
+        assert!(has(&out, "StatementPrepareParts { layout: self.layout(&[\"_content\"]), content: self.slot::<ExpressionNode, false>(::sittir_core::arena::CellShape { word: 2u32, run: false, key: \"_content\", listed: <ExpressionNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::CONTENT) }), }"));
     }
 
     #[test]

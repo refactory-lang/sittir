@@ -24,11 +24,13 @@ describe.each(['object', 'arena'] as const)('a list with separators writes each 
 		['[a // c\n\n  , b];\n', '[a // c\n,\n\nb]'],
 		['[a // c\r\n\r\n  , b];\r\n', '[a // c\n,\n\nb]'],
 		['[true // c\n\n\n  , null];\n', '[true // c\n,\n\n\nnull]']
-	])('rebuilds %j with its own items', async (source, expected) => {
+	])('rebuilds %j with an item more', async (source, expected) => {
 		using engine = await createEngine(typescript, { nodeStorage });
 		const [array] = engine.parse(source).$query().$descendants.ofType(typescript.kinds.Array);
-		const rebuilt = array!.$with.elements([...array!.elements()]).$render();
-		expect(rebuilt).toBe(expected);
+		const kept = array!.$with.elements([...array!.elements()]).$render();
+		expect(kept).toBe(String(array!.$render()));
+		const rebuilt = array!.$with.elements([...array!.elements(), engine.build.identifier('z')]).$render();
+		expect(rebuilt).toBe(expected.replace(/]$/, ', z]'));
 		expect(engine.parse(rebuilt).$errors).toEqual([]);
 	});
 
@@ -45,6 +47,7 @@ describe.each(['object', 'arena'] as const)('a rebuilt list writes the blank lin
 	it.each(rebuilt)('%s', async (_, source, expected) => {
 		using engine = await createEngine(typescript, { nodeStorage });
 		const root = engine.parse(source);
-		expect(root.$with.statements(...root.statements()).$render()).toBe(expected);
+		expect(root.$with.statements(...root.statements()).$render()).toBe(source);
+		expect(root.$with.statements(...root.statements(), engine.build.expressionStatement(engine.build.identifier('z')) as never).$render()).toBe(`${expected}z;\n`);
 	});
 });

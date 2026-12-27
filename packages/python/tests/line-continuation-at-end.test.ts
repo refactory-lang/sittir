@@ -21,13 +21,9 @@ describe.each(storages)('a line continuation that ends the source (%s storage)',
 		if (storage === 'arena') expect(engine.diagnostics.arenaMemory?.()).toEqual(idle);
 	});
 
-	it.each([
-		['\\', '\\'],
-		['x\\', 'x \\'],
-		['x = 1\ny\\', 'x = 1\ny \\']
-	])('%j rebuilt keeps the continuation as its source bytes', async (source, rebuilt) => {
+	it.each(['\\', 'x\\', 'x = 1\ny\\'])('%j rebuilt keeps the continuation where it stood', async (source) => {
 		using engine = await opened(storage);
 		const root = engine.parse(source) as unknown as StatementsRoot;
-		expect(String(root.$with.statements(...root.statements()).$render())).toBe(rebuilt);
+		expect(String(root.$with.statements(...root.statements()).$render())).toBe(source);
 	});
 });

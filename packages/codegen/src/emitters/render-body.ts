@@ -480,6 +480,21 @@ export function bodySlotOrder(body: Body): string[] {
 	return order;
 }
 
+export function slotsPickingTokens(body: Body): string[] {
+	const slots = new Set<string>();
+	const walk = (nodes: Body, by: string | undefined): void => {
+		for (const node of nodes) {
+			if (node.kind === 'if') {
+				for (const arm of node.arms) walk(arm.body, arm.kinds === undefined ? by : arm.test);
+				if (node.fallback !== undefined) walk(node.fallback, node.arms.find((arm) => arm.kinds !== undefined)?.test ?? by);
+			} else if (node.kind === 'repeat') walk(node.body, by);
+			else if (by !== undefined && ((node.kind === 'text' && !isWhitespaceOnly(node.text)) || (node.kind === 'slot' && node.name !== by))) slots.add(by);
+		}
+	};
+	walk(body, undefined);
+	return [...slots];
+}
+
 export type EdgePartSpec =
 	| { readonly token: string }
 	| { readonly cell: string; readonly kinds?: readonly string[] }
@@ -800,7 +815,9 @@ export function renderStatements(body: Body, facts: RenderBodyFacts, seatedGaps:
 			case 'seam': {
 				flush();
 				const edge = facts.edge?.(node.field);
-				statements.push(edge === undefined ? { tag: 'site', site: facts.site(node.field) } : { tag: 'edge', ...edge });
+				const beyond = edge?.side === 'before' ? body.slice(0, i) : body.slice(i + 1);
+				const atSlot = beyond.some((part) => part.kind === 'seam' && part.field === node.field);
+				statements.push(edge === undefined || atSlot ? { tag: 'site', site: facts.site(node.field) } : { tag: 'edge', ...edge });
 				break;
 			}
 			case 'indent':

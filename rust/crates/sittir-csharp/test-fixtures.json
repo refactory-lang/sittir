@@ -144150,6 +144150,7 @@
         "trivia": {
           "inner": [
             {
+              "$_layout": {},
               "$type": 512,
               "_preproc_arg": {
                 "$text": "SOMETHING",
@@ -144162,6 +144163,7 @@
             },
             248,
             {
+              "$_layout": {},
               "$type": 513,
               "_preproc_arg": {
                 "$text": "BAD",

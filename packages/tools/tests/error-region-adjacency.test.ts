@@ -68,10 +68,12 @@ describe('an ERROR region takes the gaps beside it from the options, as a built 
 		expect(errors).toEqual([{ $text: 'a ?', $before: undefined, $after: undefined }]);
 	});
 
-	it('renders an edited typescript declaration with the gaps beside its ERROR region from the options', () => {
+	it('renders an edited typescript declaration with the source\'s gaps beside its ERROR region, and one laid out anew with the options\'', () => {
 		const [declaration] = ts.parse('let x = 1 + ;\n').statements();
 		if (declaration === undefined || typeof declaration === 'number' || !ts.is.lexicalDeclaration(declaration)) throw new Error('expected a lexical declaration');
-		expect(declaration.$with.declarators(...declaration.declarators()).$render()).toBe('let x = 1 +;');
+		const declarators = declaration.declarators();
+		expect(declaration.$with.declarators(...declarators).$render()).toBe('let x = 1 + ;');
+		expect(declaration.$with.declarators(...declarators, declarators[0]).$render()).toBe('let x = 1 +, x = 1 +;');
 	});
 });
 
@@ -104,7 +106,7 @@ describe.each(['arena', 'object'] as const)('a whitespace entry written beside a
 		expect(engine.render(root).toString()).toBe(expected);
 	});
 
-	it.fails.each([
+	it.each([
 		['a line break where the source keeps the line', 'fn f() {\n    let x = [\n        1,\n        2, $ 3,\n        4,\n    ];\n}\n', 'fn f() {\n    let x = [\n        1,\n        2, $\n        3,\n        4,\n    ];\n}\n', newline],
 		['a space where the source breaks the line', 'fn f() {\n    let x = [\n        1,\n        2, $\n        3,\n        4,\n    ];\n}\n', 'fn f() {\n    let x = [\n        1,\n        2, $ 3,\n        4,\n    ];\n}\n', space]
 	] as const)('renders %s after it in a list separator gap, written beside the ERROR on the next item', (_, source, expected, entry) => {

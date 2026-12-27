@@ -25,6 +25,9 @@ pub enum RenderError {
     /// The render that counts holes' levels has each count it asked for,
     /// and goes no further.
     Measured,
+    /// A range an edit replaced of a changed node's base slice names a slot
+    /// its template does not come to in the order of the ranges.
+    Unfilled,
 }
 
 impl fmt::Display for RenderError {
@@ -37,6 +40,7 @@ impl fmt::Display for RenderError {
             Self::Record(e) => fmt::Display::fmt(e, f),
             Self::Delimiter(refusal) => fmt::Display::fmt(refusal, f),
             Self::Measured => f.write_str("the render that counts holes' levels has each count"),
+            Self::Unfilled => f.write_str("a replaced range names a slot its node's template does not write there"),
         }
     }
 }
@@ -1022,6 +1026,38 @@ pub trait RenderSink {
     /// that keeps no depth notes nothing.
     fn count_levels(&mut self, nodes: &[usize]) {
         let _ = nodes;
+    }
+    /// Writes a changed node over its base slice `base`: the bytes it had,
+    /// each range its edits replaced filled by `body`, the node's template,
+    /// which hands each slot's value to `splice_slot`. A sink with no source
+    /// table, a render that reads templates, and a node laid out anew
+    /// (`ReplacedRows::whole`) write `body` alone.
+    ///
+    /// # Errors
+    ///
+    /// What `body` or the node's source refuses.
+    fn splice(&mut self, base: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult;
+    /// Writes with `body` the value at item `item` of the slot `slot` of the
+    /// node whose base slice is `base`. While that slice is copied
+    /// (`splice`), only a value one of its rows names is written, in the
+    /// place of the row's range, and of a changed node that stands where it
+    /// stood what its own rows name.
+    ///
+    /// # Errors
+    ///
+    /// What `body` refuses.
+    fn splice_slot(&mut self, base: crate::layout::BaseSlice<'_>, slot: &str, item: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult;
+    /// A changed node with the base slice `base` is about to be written with
+    /// its sides: while the slice of its holder is copied, of which it is a
+    /// part, each side its rows name is written in the place of its range,
+    /// and the other stays as it was.
+    fn splice_sides(&mut self, base: crate::layout::BaseSlice<'_>) {
+        let _ = base;
+    }
+    /// The entries of an outer side of the node that is written next, or
+    /// was, begin (`true`) or end: the frames opened between are theirs.
+    fn within_side(&mut self, begins: bool) {
+        let _ = begins;
     }
     /// Render trailing trivia that shares its owner's row, held until the
     /// anonymous tokens after the owner are written: the sink seats it before

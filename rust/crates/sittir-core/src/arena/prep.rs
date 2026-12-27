@@ -266,10 +266,11 @@ impl<'r, T> RecordAt<'r, T> {
         Ok(Self { key: RecordKey::of(prep, at, claims)?, keys, overlay: PhantomData })
     }
 
-    /// The handle of the record's layout.
+    /// The handle of the record's layout, its kind's template writing its
+    /// slots, by their wire keys, in the order `order`.
     #[must_use]
-    pub fn layout(&self) -> LayoutAt<'r, T> {
-        LayoutAt { key: self.key, keys: self.keys, overlay: PhantomData }
+    pub fn layout(&self, order: &'static [&'static str]) -> LayoutAt<'r, T> {
+        LayoutAt { key: self.key, keys: self.keys, order, overlay: PhantomData }
     }
 
     /// The handle of the slot of node type `N` whose cell is stamped
@@ -286,8 +287,9 @@ impl<'r, T> RecordAt<'r, T> {
     }
 }
 
-/// A node's own sides, and its unit children's by slot and item.
-type OwnSides<T> = (Option<NodeTrivia<T>>, Vec<UnitSides<T>>);
+/// A node's own sides, its unit children's by slot and item, and the base
+/// slice of a changed one.
+type OwnSides<T> = (Option<NodeTrivia<T>>, Vec<UnitSides<T>>, Option<Box<crate::layout::NodeBase>>);
 
 /// The sides of the parsed node `at` names, as the render's sources seat
 /// them over the arenas prepare holds.
@@ -327,6 +329,7 @@ fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> R
 pub struct LayoutAt<'r, T> {
     key: RecordKey,
     keys: fn(u32, u32) -> Option<(&'static str, u32)>,
+    order: &'static [&'static str],
     overlay: Marker<'r, T>,
 }
 
@@ -374,7 +377,7 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
     /// a parsed node's from its tree, a built node's from the store.
     fn own_sides(&self, prep: &RecordPrep<'_, T>) -> Result<OwnSides<T>, ArenaError> {
         if self.enveloped() {
-            return Ok((None, Vec::new()));
+            return Ok((None, Vec::new(), None));
         }
         let side = self.key.side(prep)?;
         let units = |id: crate::types::NodeId| -> Result<Vec<UnitSides<T>>, ArenaError> {
@@ -389,26 +392,48 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
                 .collect()
         };
         Ok(match (self.at(prep)?, self.key.place) {
-            (Some(at), PrepPlace::Stored(Place::Node(id))) if id.site().is_none() => (source_sides(prep, at), units(id)?),
-            (Some(at), _) => (source_sides(prep, at), Vec::new()),
-            (None, PrepPlace::Stored(place @ Place::Node(id))) if id.site().is_none() => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, units(id)?),
-            (None, PrepPlace::Stored(place @ (Place::Node(_) | Place::RootLeaf))) => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, Vec::new()),
+            (Some(at), PrepPlace::Stored(Place::Node(id))) if id.site().is_none() => (source_sides(prep, at), units(id)?, None),
+            (Some(at), _) => (source_sides(prep, at), Vec::new(), None),
+            (None, PrepPlace::Stored(place @ Place::Node(id))) if id.site().is_none() => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, units(id)?, self.base(prep, id, &side)?),
+            (None, PrepPlace::Stored(place @ (Place::Node(_) | Place::RootLeaf))) => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, Vec::new(), None),
             _ => return Err(malformed("record place", 0)),
         })
+    }
+
+    /// The base slice of the changed record `id` names, whose side record is
+    /// `side`: its rows in the table `side` names, by the slots `keys` names,
+    /// in the order the kind's template writes them
+    /// (`ReplacedRows::in_order`); none for a record no edit made.
+    fn base(&self, prep: &RecordPrep<'_, T>, id: crate::types::NodeId, side: &super::SideRecord) -> Result<Option<Box<crate::layout::NodeBase>>, ArenaError> {
+        use crate::layout::{NodeBase, ReplacedRows};
+        let Some(table) = side.table else { return Ok(None) };
+        let span = side.at.and_then(super::text_span).ok_or(malformed("base slice", id.address()))?;
+        let mut rows = ReplacedRows::default();
+        for row in super::replacement::rows_of(prep.view(self.key.node)?.arena(), table, Address(id.address()))? {
+            let row = row?;
+            let of = match row.site {
+                Some(site) => Some((self.keys)(site.word, site.item).map(|(slot, item)| (slot.into(), crate::types::ItemIndex(item))).ok_or(malformed("slot word", site.word))?),
+                None => None,
+            };
+            rows.push(of, row.part, row.span);
+        }
+        rows.in_order(self.order);
+        Ok(Some(Box::new(NodeBase { at: crate::slot::NodeIdOrOwnedCoordinate::NodeId(id), span, rows, flanks: side.flanks })))
     }
 }
 
 impl<'r, T: Prepare + TriviaSeam + Clone + crate::trivia::FromTriviaText + 'static> LayoutTarget<RecordPrep<'r, T>> for LayoutAt<'r, T> {
     /// Prepares its sides and its units' sides into the overlay.
     fn prepare(&mut self, prep: &mut RecordPrep<'r, T>, ctx: &RenderContext<'_>) -> Result<(), RenderError> {
-        let (mut trivia, mut units) = self.own_sides(prep)?;
+        let (mut trivia, mut units, base) = self.own_sides(prep)?;
         for unit in &mut units {
             unit.trivia.prepare(ctx)?;
         }
         trivia.prepare(ctx)?;
         let node = prep.prepared.node_mut(self.key.place);
         node.trivia = trivia;
-        node.units = units;
+        node.units = units.into_boxed_slice();
+        node.base = base;
         Ok(())
     }
 
@@ -435,6 +460,10 @@ impl<'r, T: Prepare + TriviaSeam + Clone + crate::trivia::FromTriviaText + 'stat
             Ok(if written { crate::layout_kinds::Flanks::default() } else { side.flanks })
         };
         held().unwrap_or_default()
+    }
+
+    fn base_mut<'s>(&'s mut self, prep: &'s mut RecordPrep<'r, T>) -> Option<&'s mut crate::layout::NodeBase> {
+        prep.prepared.node_mut(self.key.place).base.as_deref_mut()
     }
 }
 

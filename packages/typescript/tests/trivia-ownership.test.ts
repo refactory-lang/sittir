@@ -25,7 +25,7 @@ describe('a comment between two of its owner tokens, with no named child beside 
 		expect(engine.render(root.$snapshot()).toString()).toBe('for ( /* keep */ ;;) {\n  x();\n}\n');
 	});
 
-	it.fails.each(['object', 'arena'] as const)('keeps it where it stood through an edit inside its owner (%s storage)', async (nodeStorage) => {
+	it.each(['object', 'arena'] as const)('keeps it where it stood through an edit inside its owner (%s storage)', async (nodeStorage) => {
 		using engine = await createEngine(typescript, { nodeStorage });
 		const root = engine.parse('for /* keep */ (;;) { x(); }\n');
 		leadLastStatementOfFirstBody(root);
@@ -105,7 +105,8 @@ describe('unit items keep their own comments in an array', () => {
 			['[/* A */ null, , /* B */ true];\n', '[/* A */ null,, /* B */ true]']
 		] as const) {
 			const { root, array } = arrayOf(source);
-			expect(array.$with.elements(...array.elements()).$render()).toBe(rebuilt);
+			expect(`${array.$with.elements(...array.elements()).$render()};\n`).toBe(source);
+			expect(array.$with.elements(...array.elements(), ts.build.identifier('z')).$render()).toBe(`${rebuilt.slice(0, -1)}, z]`);
 			expect(ts.render(root.$snapshot()).toString()).toBe(`${rebuilt};\n`);
 		}
 	});

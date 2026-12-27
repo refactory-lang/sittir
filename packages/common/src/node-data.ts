@@ -1,8 +1,9 @@
 import type { AnyUntypedNode, ByteSpan, ErrorRegion, NodeLayout, NodeTrivia, NodeCoordinate, TriviaEntry, UnitSidesWire } from '@sittir/types';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { packedSite, type CellSite, type NodeIdFormat } from './record-cell.ts';
-import { decodeIndex, isCoordinate, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
-import { assertHoldsTree, copyTreeToken, holdsTree, holdTreeOn, nativeHandleOf, nodeNameOf, releaseTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
+import { rowsWire, type NodeBase, type NodeBaseWire } from './node-base.ts';
+import { decodeIndex, isCoordinate, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
+import { assertHoldsTree, copyTreeToken, holdsTree, holdsWrittenSides, holdTreeOn, nativeHandleOf, nodeNameOf, releaseTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
@@ -63,11 +64,17 @@ export function mapUnitSides(units: readonly unknown[], each: (entry: unknown) =
 	return units.map((unit) => ({ ...(unit as object), ...mapSideEntries(unit as TriviaSides<unknown>, each) }));
 }
 
+function withoutBase(layout: NodeDataLayout | undefined): NodeDataLayout | undefined {
+	if (layout?.base === undefined) return layout;
+	const { base: _, ...rest } = layout;
+	return rest;
+}
+
 function entryData(value: unknown): unknown {
 	if (Array.isArray(value)) return value.map(entryData);
 	if (!isRecord(value) || isCoordinate(value)) return value;
 	const out: Record<string, unknown> = {};
-	for (const key of Object.keys(value)) out[key] = key === '$text' ? nodeText(value) : isStorageKey(key) ? entryData(value[key]) : value[key];
+	for (const key of Object.keys(value)) out[key] = key === '$text' ? nodeText(value) : key === '$_layout' ? withoutBase(value[key] as NodeDataLayout | undefined) : isStorageKey(key) ? entryData(value[key]) : value[key];
 	return out;
 }
 
@@ -861,9 +868,10 @@ export interface PointSpanData {
  * it), a snapshot node's span, the flanks of a snapshot's root as its read
  * stamped them or those an edited root carries (`flanks`), a list's own
  * trailing choice (`trailing`), the text a directive prints in place of its
- * slots until one of them changes (`text`), and the edges whose neighbour
- * changed (`changed`), where its sides drop their layout runs. Absent when
- * the node has none of these.
+ * slots until one of them changes (`text`), the edges whose neighbour
+ * changed (`changed`), where its sides drop their layout runs, and a changed
+ * node's base slice (`base`), which only a render of the engine that holds
+ * its tree takes. Absent when the node has none of these.
  */
 export interface NodeDataLayout {
 	trivia?: unknown;
@@ -874,14 +882,17 @@ export interface NodeDataLayout {
 	trailing?: boolean;
 	text?: string;
 	changed?: ChangedEdges;
+	base?: NodeBase;
 }
 
-export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks' | 'trailing' | 'text'>;
+export type CarriedLayout = Pick<NodeDataLayout, 'trivia' | 'units' | 'slots' | 'flanks' | 'trailing' | 'text' | 'base'> & Pick<NodeLayoutWire, 'written' | 'withSides'>;
 
-const DECIDED_LAYOUT_KEYS: ReadonlySet<string> = new Set(['at', 'trivia', 'units', 'slots', 'sides', 'changed']);
+const DECIDED_LAYOUT_KEYS: ReadonlySet<string> = new Set(['at', 'trivia', 'units', 'slots', 'sides', 'changed', 'base']);
 
-function setLayout<K extends keyof NodeDataLayout>(out: Record<string, unknown>, key: K, value: NodeDataLayout[K]): void {
-	const layout = (out.$_layout ??= {}) as NodeDataLayout;
+type CrossingLayout = Omit<NodeDataLayout, 'base'> & { base?: NodeBaseWire };
+
+function setLayout<K extends keyof CrossingLayout>(out: Record<string, unknown>, key: K, value: CrossingLayout[K]): void {
+	const layout = (out.$_layout ??= {}) as CrossingLayout;
 	layout[key] = value;
 }
 
@@ -1047,6 +1058,9 @@ function finishNodeValue(value: Record<string, unknown>, out: Record<string, unk
 		setLayout(out, 'trivia', mapSideEntries(trivia as TriviaSides<unknown>, entryOf));
 	}
 	if (units !== undefined && units.length > 0) setLayout(out, 'units', mapUnitSides(units, entryOf));
+	const base = fold ? given?.base : undefined;
+	const token = base === undefined ? undefined : treeTokenOf(base.at);
+	if (token !== undefined && !holdsWrittenSides(token)) setLayout(out, 'base', { at: coordinateCrossing(base!.at, token, walk) as unknown as NodeCoordinate, rows: rowsWire(base!) });
 	if ((edges.leading || edges.trailing) && (out.$_layout as NodeDataLayout | undefined)?.trivia !== undefined) setLayout(out, 'changed', edges);
 	if (holdsSlots(out)) delete out.$text;
 }

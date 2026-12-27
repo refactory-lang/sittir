@@ -24,6 +24,7 @@ use crate::output::{GapFacts, Output};
 use crate::layout_kinds::LayoutKinds;
 
 mod depth;
+mod splice;
 
 
 /// Per-grammar word-character class. An ASCII table plus a fallback for
@@ -250,6 +251,11 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     seam_token: Option<SeamToken>,
     seam_is_flank: bool,
     seam_is_root: bool,
+    /// The blank space at the two ends of the file whose root is written over
+    /// its base slice, which the root's edges write as it is (`root_edge`).
+    flanks: [Option<&'a [u8]>; 2],
+    /// The one the root's held edge is written as.
+    root_flank: Option<&'a [u8]>,
     seam_template: bool,
     /// Whether the held seam is a join between trivia entries, or between
     /// an entry and its owner (`RenderSink::trivia_join`): it holds its gap
@@ -386,11 +392,15 @@ impl<'a> LeafProbe<'a> {
 /// holds and whether it is a line-terminated entry's break.
 /// How the source spells a side of verbatim text (`RenderSink::verbatim`):
 /// in-line, its run touching what is beside it or holding no line break,
-/// or with a line break or the file's edge between.
+/// or with a line break or the file's edge between. `Replaced` is a side of
+/// a range of a node's bytes that is filled anew (`Run`): in-line too, but
+/// what fills it is other text than the source has there, so a space two
+/// tokens need between them is still written.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Glued {
     InLine,
     Breaking,
+    Replaced,
 }
 
 impl Glued {
@@ -406,7 +416,7 @@ impl Glued {
     /// side: any but a whitespace entry's (`entry`), on a side spelled
     /// in-line, and one that keeps the line on a side that breaks.
     fn refuses(self, entry: bool, breaks: bool) -> bool {
-        !entry && (self == Self::InLine || !breaks)
+        !entry && (self != Self::Breaking || !breaks)
     }
 }
 
@@ -775,6 +785,67 @@ fn split_into(source: &[u8], span: crate::types::Span, range: std::ops::Range<us
     }
 }
 
+/// The bytes of a node, over `span` of `source`, as a writer copies them
+/// around the ranges it fills in place of theirs: `at` is where the copy
+/// stands, and `end` where it ends. Its lines move as a whole slice's do
+/// (`shift`), and `split`, `inside` and `breaks` spell its line breaks as one
+/// does (`SpacingWriter::copied`).
+struct Run<'t> {
+    source: &'t [u8],
+    span: crate::types::Span,
+    at: usize,
+    end: usize,
+    shift: Option<Shift>,
+    split: bool,
+    inside: Vec<u32>,
+    breaks: Vec<u32>,
+    kind: Option<crate::types::KindId>,
+    /// Whether the seams before its first bytes are placed.
+    opened: bool,
+    /// What the range filled last was filled with, until bytes follow it.
+    filled: Option<crate::layout::ReplacedPart>,
+    /// The gap the copy stopped at, before the range that is filled next, and
+    /// whether no token stands between it and the range filled before it.
+    gap: Option<(Vec<u8>, bool)>,
+}
+
+impl Run<'_> {
+    /// Where a range that starts or ends at `at` meets the run: before the
+    /// line break `at` lies inside of.
+    fn edge(&self, at: u32) -> usize {
+        crate::line_endings::break_start(self.source, at as usize)
+    }
+
+    /// The bytes from where the copy stands up to `until`, where it stands
+    /// from then on, as they are written, with the ranges of them that hold a
+    /// token's line breaks when they split.
+    fn text(&mut self, until: usize) -> (Vec<u8>, Vec<std::ops::Range<usize>>) {
+        let range = std::mem::replace(&mut self.at, until)..until;
+        let mut out = Vec::with_capacity(range.len());
+        let mut exact = Vec::new();
+        if self.split {
+            split_into(self.source, self.span, range, self.shift.as_ref(), (&self.inside, &self.breaks), &mut out, &mut exact);
+        } else {
+            match &self.shift {
+                Some(shift) => shift.move_into(self.source, self.span, range, &self.inside, &mut out, |out, part| out.extend_from_slice(&self.source[part])),
+                None => out.extend_from_slice(&self.source[range]),
+            }
+        }
+        (out, exact)
+    }
+
+    /// The range filled last ends at `end`, filled with `part`.
+    fn fill(&mut self, part: crate::layout::ReplacedPart, end: u32) {
+        self.filled = Some(part);
+        self.at = self.at.max(self.edge(end));
+    }
+}
+
+/// Whether `byte` is a space, a tab or part of a line break.
+fn is_blank(byte: u8) -> bool {
+    matches!(byte, b' ' | b'\t' | b'\n' | b'\r')
+}
+
 /// How a run of a slice reaches the output: split along its tokens, the
 /// ranges `exact` of its bytes, which start at `from` of them, taking theirs
 /// as they are (`Write::Spans`), or whole (`Write::Exact`).
@@ -815,6 +886,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             seam_token: None,
             seam_is_flank: false,
             seam_is_root: false,
+            flanks: [None; 2],
+            root_flank: None,
             seam_template: false,
             seam_is_join: false,
             leaf_leading: None,
@@ -1100,99 +1173,138 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
 
     /// How `reindented` moves the lines of a node over `span` of `source`:
     /// from the source indentation of its first line to the indentation the
-    /// writer gives the line it starts on; none where the two are the same.
+    /// writer gives the line it starts on, or the one its file's blank start
+    /// does where that is written before it; none where the two are the same.
     fn shift_of(&mut self, source: &[u8], span: crate::types::Span) -> Option<Shift> {
         let start = span.range().start;
         let line_start = source[..start].iter().rposition(|&byte| byte == b'\n').map_or(0, |at| at + 1);
         let base = indent_run(&source[line_start..start]);
-        let levels = if self.indent_pending || (self.held_breaks() && !self.held_seam_dropped()) { self.levels() } else { self.line_depth };
-        let target = self.indent_of(levels);
+        let target = if let Some(flank) = self.root_flank.filter(|_| self.seam_is_root) {
+            indent_run(&flank[flank.iter().rposition(|&byte| byte == b'\n').map_or(0, |at| at + 1)..]).to_vec()
+        } else {
+            let levels = if self.indent_pending || (self.held_breaks() && !self.held_seam_dropped()) { self.levels() } else { self.line_depth };
+            self.indent_of(levels)
+        };
         (base != target.as_slice()).then(|| Shift { base: base.to_vec(), target })
     }
 
     /// A node's bytes with the holes `holes` lists filled: its source runs
-    /// between them, moved as `reindented` moves a whole slice, and each
-    /// hole's side written through this writer between them. The source's
-    /// whitespace at the end of a run is the gap before its hole: it is
-    /// written before the side's first text, no seam is written there
-    /// unless a whitespace entry writes it (`Glued`), and a whitespace entry
-    /// takes its place (`tail`). Which layout the run's last token takes
-    /// after it is not known, so any may stand there. Before a trailing side,
-    /// the line a line-terminated end of its node's bytes holds is kept. A line the writer breaks
-    /// inside a hole takes the indentation of the line the hole's node
-    /// starts on, moved as that line is. A side stands between tokens, so a
-    /// line break a hole starts or ends inside of is layout, and a run ends or
-    /// starts before it (`at_whole_breaks`).
+    /// between them (`Run`), and each hole's side written through this
+    /// writer between them.
     fn spliced(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>, holes: &[crate::trivia::Hole], sources: &dyn crate::render::SourceTable) -> crate::render::RenderResult {
-        let (source, span) = coord.located(sources)?;
+        let mut run = self.run_of(coord, coord.located(sources)?, sources);
+        let toward = self.levels_toward_holes(holes)?;
+        for (hole, toward) in holes.iter().zip(toward) {
+            self.copy_run(&mut run, hole.range.start, false);
+            if hole.after_node {
+                crate::render::RenderSink::end_lines_after(self, hole.node.at());
+            }
+            self.meet_run_gap(&mut run);
+            self.indent_fill(&run, hole.line, toward);
+            hole.fill(self)?;
+            run.fill(if hole.side == crate::trivia_table::TriviaSide::Leading { crate::layout::ReplacedPart::Leading } else { crate::layout::ReplacedPart::Trailing }, hole.range.end);
+        }
+        self.close_run(run);
+        Ok(())
+    }
+
+    /// What names the base slice `base`, and its bytes in their source: a
+    /// root's without its file's blank ends, which the root's edges write
+    /// where the root is the render's (`flanks`).
+    fn base_slice(&mut self, base: crate::layout::BaseSlice<'_>, sources: &'a dyn crate::render::SourceTable) -> Result<(crate::slot::NodeIdOrOwnedCoordinate, &'a [u8], crate::types::Span), crate::render::RenderError> {
+        let source = base.at.located(sources)?.0;
+        let span = base.flanks.within(source, base.span);
+        let mut at = crate::slot::NodeIdOrOwnedCoordinate::from(base.at);
+        if let crate::slot::NodeIdOrOwnedCoordinate::Coordinate(at) = &mut at {
+            at.span = span;
+        }
+        if !base.flanks.is_none() && self.frames.len() <= 1 {
+            let std::ops::Range { start, end } = span.range();
+            self.flanks = [(base.flanks.before, &source[..start]), (base.flanks.after, &source[end..])].map(|(kind, blank)| (!kind.is_empty()).then_some(blank));
+        }
+        Ok((at, source, span))
+    }
+
+    /// The bytes of the node `coord` names, over `span` of `source`, as they
+    /// are written around the ranges filled in place of theirs (`Run`). A
+    /// side stands between tokens, so a line break a range starts or ends
+    /// inside of is layout, and a run ends or starts before it
+    /// (`at_whole_breaks`).
+    fn run_of<'t>(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>, (source, span): (&'t [u8], crate::types::Span), sources: &dyn crate::render::SourceTable) -> Run<'t> {
         let std::ops::Range { start, end } = self.at_whole_breaks(coord, (source, span), sources);
         let shift = self.shift_of(source, span);
         let split = self.splits(sources.breaks_spelled(coord), &source[start..end]);
         let inside = Self::kept_lines(coord, span, shift.as_ref(), sources);
         let breaks = if split { Self::token_breaks(coord, span, sources) } else { Vec::new() };
-        let edge = |at: u32| crate::line_endings::break_start(source, at as usize);
-        let run = |range: std::ops::Range<usize>| -> (Vec<u8>, Vec<std::ops::Range<usize>>) {
-            let mut out = Vec::with_capacity(range.len());
-            let mut exact = Vec::new();
-            if split {
-                split_into(source, span, range, shift.as_ref(), (&inside, &breaks), &mut out, &mut exact);
-            } else {
-                match &shift {
-                    Some(shift) => shift.move_into(source, span, range, &inside, &mut out, |out, part| out.extend_from_slice(&source[part])),
-                    None => out.extend_from_slice(&source[range]),
-                }
-            }
-            (out, exact)
-        };
-        let kind = crate::render::RenderSink::kind_of(self, coord);
-        let toward = self.levels_toward_holes(holes)?;
-        let mut at = start;
-        let mut filled = None;
-        for (index, hole) in holes.iter().enumerate() {
-            let (text, exact) = run(at..edge(hole.range.start).max(at));
-            let (from, text) = match filled {
-                None => {
-                    self.open_leaf(kind);
-                    (0, text.as_slice())
-                }
-                Some(side) => {
-                    let after = self.after_hole(&text, side);
-                    (text.len() - after.len(), after)
-                }
-            };
-            let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| matches!(byte, b' ' | b'\t' | b'\n' | b'\r')).count()];
-            self.write_chunk(body, run_write(split, &exact, from));
-            if !body.is_empty() {
-                self.trailing_accepts = LayoutKinds::ALL;
-            }
-            if hole.after_node {
-                crate::render::RenderSink::end_lines_after(self, hole.node.at());
-            }
-            if body.len() < text.len() {
-                let gap = crate::line_endings::to_internal(&text[body.len()..]);
-                if body.is_empty() {
-                    self.meet_text_break(&gap);
-                }
-                self.tail = Some(gap.into_owned());
-                self.glued = Some(Glued::InLine);
-            }
-            let levels = self.levels();
-            self.hole_indent = Some(([Shift::line_indent(shift.as_ref(), source, hole.line as usize), self.indent.repeat(toward[index]).into_bytes()].concat(), levels));
-            hole.fill(self)?;
-            filled = Some(hole.side);
-            at = at.max(edge(hole.range.end));
+        Run { source, span, at: start, end, shift, split, inside, breaks, kind: crate::render::RenderSink::kind_of(self, coord), opened: false, filled: None, gap: None }
+    }
+
+    /// Writes `run` up to `until`, less the whitespace it ends in there: that
+    /// is the gap before what fills the range that starts there, which
+    /// `meet_run_gap` hands on. Which layout the run's last token takes after
+    /// it is not known, so any may stand there. `glue` holds an empty gap as
+    /// one too, for a range that starts where the token before it ends: what
+    /// fills it touches that token as well.
+    fn copy_run(&mut self, run: &mut Run<'_>, until: u32, glue: bool) {
+        let (text, exact) = run.text(run.edge(until).max(run.at));
+        let from = self.enter_run(run, &text);
+        let text = &text[from..];
+        let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| is_blank(byte)).count()];
+        self.write_chunk(body, run_write(run.split, &exact, from));
+        if !body.is_empty() {
+            self.trailing_accepts = LayoutKinds::ALL;
         }
-        let (text, exact) = run(at..end.max(at));
-        let (from, last) = match filled {
-            Some(side) => {
-                let after = self.after_hole(&text, side);
-                (text.len() - after.len(), after)
-            }
-            None => (0, text.as_slice()),
-        };
-        self.close_leaf(kind, last, run_write(split, &exact, from));
+        if body.len() < text.len() || (glue && !text.is_empty()) {
+            let gap = crate::line_endings::to_internal(&text[body.len()..]).into_owned();
+            run.gap = Some((gap, body.is_empty()));
+        }
+    }
+
+    /// Where what is left to write of `text`, the bytes `run` goes on with,
+    /// starts: past the gap that what filled the range before it leaves out
+    /// (`after_hole`), and at its start for the run's first bytes, before
+    /// which the seams a source token has are placed (`open_leaf`).
+    fn enter_run(&mut self, run: &mut Run<'_>, text: &[u8]) -> usize {
+        if !std::mem::replace(&mut run.opened, true) {
+            self.open_leaf(run.kind);
+        }
+        run.filled.take().map_or(0, |part| text.len() - self.after_hole(text, part).len())
+    }
+
+    /// Hands the gap `run` stopped at (`copy_run`) to what is written next:
+    /// it is written before the first text, no seam is written there unless
+    /// a whitespace entry writes it (`Glued`), and a whitespace entry takes
+    /// its place (`tail`).
+    fn meet_run_gap(&mut self, run: &mut Run<'_>) {
+        let Some((gap, alone)) = run.gap.take() else { return };
+        if alone {
+            self.meet_text_break(&gap);
+        }
+        self.tail = (!gap.is_empty()).then_some(gap);
+        self.glued = Some(Glued::Replaced);
+    }
+
+    /// Sets the indentation of a line the writer breaks inside the range it
+    /// fills next: that of the line of `run`'s source that holds `line`,
+    /// moved as that line is, one unit further for each of `toward` levels.
+    fn indent_fill(&mut self, run: &Run<'_>, line: u32, toward: usize) {
+        let levels = self.levels();
+        self.hole_indent = Some(([Shift::line_indent(run.shift.as_ref(), run.source, line as usize), self.indent.repeat(toward).into_bytes()].concat(), levels));
+    }
+
+    /// Holds a line break before what is written next, as a declared seam
+    /// does.
+    fn break_line(&mut self) {
+        self.merge_payload(Payload { set: LayoutKinds::NEWLINE, pick: LayoutKinds::NEWLINE }, SeamStrength::Declared, false);
+    }
+
+    /// Writes what is left of `run`, as a source token's bytes end
+    /// (`close_leaf`).
+    fn close_run(&mut self, mut run: Run<'_>) {
+        let (text, exact) = run.text(run.end.max(run.at));
+        let from = self.enter_run(&mut run, &text);
+        self.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from));
         self.hole_indent = None;
-        Ok(())
     }
 
     /// Each of `holes`' levels toward its node (`levels_toward`): one render
@@ -1266,19 +1378,20 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     }
 
     /// The run after a hole as it is written: the source's whitespace at
-    /// its start spells the gap after the hole, so the seam its side left
-    /// writes nothing, save that a whitespace entry's seam takes the place
-    /// of the gap, and a line break its side left, or one its text ended
-    /// in, the place of an in-line gap. A hole past its node, a trailing or
-    /// inner side's, leaves such a gap where the source wrote no whitespace
-    /// too; a leading side's hole ends where its node starts, so the seam to
-    /// its node is the side's own.
-    fn after_hole<'t>(&mut self, text: &'t [u8], side: crate::trivia_table::TriviaSide) -> &'t [u8] {
-        let gap = text.iter().take_while(|&&byte| matches!(byte, b' ' | b'\t' | b'\n' | b'\r')).count();
-        if gap == 0 && side == crate::trivia_table::TriviaSide::Leading {
+    /// its start spells the gap after the hole, so the seam that what filled
+    /// it left writes nothing, save that a side's whitespace entry takes the
+    /// place of the gap, and a line break what filled it left, or one its
+    /// text ended in, the place of an in-line gap. A hole past its node, a
+    /// trailing or inner side's, leaves such a gap where the source wrote no
+    /// whitespace too; a leading side's hole ends where its node starts, so
+    /// the seam to its node is the side's own.
+    fn after_hole<'t>(&mut self, text: &'t [u8], part: crate::layout::ReplacedPart) -> &'t [u8] {
+        use crate::layout::ReplacedPart;
+        let gap = text.iter().take_while(|&&byte| is_blank(byte)).count();
+        if gap == 0 && part == ReplacedPart::Leading {
             return text;
         }
-        if (self.seam_token == Some(SeamToken::Whitespace) && !self.seam_is_join) || ((self.held_breaks() || self.at_line_start()) && !text[..gap].contains(&b'\n')) {
+        if self.holds_whitespace() || ((self.held_breaks() || self.at_line_start()) && !text[..gap].contains(&b'\n')) {
             return &text[gap..];
         }
         self.clear_payload();
@@ -1584,6 +1697,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
         let token = self.seam_token.take().is_some();
         let root = std::mem::replace(&mut self.seam_is_root, false);
+        let flank = if root { self.root_flank.take() } else { None };
         let template = std::mem::replace(&mut self.seam_template, false);
         self.seam_is_flank = false;
         self.seam_is_join = false;
@@ -1602,7 +1716,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             payload.set = kept;
         }
         let breaks = payload.pick.breaks();
-        if self.last == Some('\n') && breaks {
+        if self.last == Some('\n') && breaks && flank.is_none() {
             payload.pick = payload.pick.without_first_break();
             payload.set = payload.pick;
             if payload.pick.is_empty() {
@@ -1612,7 +1726,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if template {
             self.flushed_template = Some(payload.set);
         }
-        let text = self.payload_text(payload);
+        let flank = flank.map(crate::line_endings::to_internal);
+        let text = match flank.as_deref().map(std::str::from_utf8) {
+            Some(Ok(text)) if self.last == Some('\n') => crate::layout_kinds::Flanks::after_break(text),
+            Some(Ok(text)) => text,
+            _ => self.payload_text(payload),
+        };
         let between_items = !self.open_lists.is_empty() && self.note_list_gap(text, own_gap, trivia || line_end.is_some());
         let facts = O::LAYS_OUT.then_some(GapFacts { explicit: self.seam_explicit, between_items });
         self.write_as(text.as_bytes(), facts.map_or(Write::Layout, Write::Gap));
@@ -1696,6 +1815,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// no join (`seam_is_join`).
     fn holds_entry(&self) -> bool {
         self.seam.is_some() && self.seam_strength == SeamStrength::Trivia && !self.seam_is_join
+    }
+
+    /// Whether the held seam is what a whitespace entry of a side spells, not
+    /// the line end a comment's own text or template owes.
+    fn holds_whitespace(&self) -> bool {
+        self.holds_entry() && self.seam_token == Some(SeamToken::Whitespace)
     }
 
     fn payload_rank(payload: Payload) -> SeamRank {
@@ -1815,6 +1940,31 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
     }
 
+    /// The levels at the edge on `side` of the node `coord` names, in the
+    /// writer's own list, which the caller gives back.
+    fn levels_along(&mut self, sources: &dyn crate::render::SourceTable, coord: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side) -> Vec<crate::render::EdgeLevel> {
+        let mut levels = std::mem::take(&mut self.edge_levels);
+        levels.clear();
+        sources.for_each_edge_level(coord, side, &mut |level| levels.push(level));
+        levels
+    }
+
+    /// Places what the templates of the nodes along the start of `outer`
+    /// write there ahead of `inner`, one of these nodes
+    /// (`RenderSink::boundary`, which goes on to the last of them).
+    fn boundary_above(&mut self, outer: crate::slot::NodeIdOrCoordinate<'_>, inner: crate::slot::NodeIdOrCoordinate<'_>) {
+        let (Some(sources), Some(options)) = (self.sources, self.options) else {
+            return;
+        };
+        let mut below = 0;
+        sources.for_each_edge_level(inner, crate::options::Side::Before, &mut |_| below += 1);
+        let levels = self.levels_along(sources, outer, crate::options::Side::Before);
+        for pair in levels.windows(2).take(levels.len().saturating_sub(below)) {
+            self.boundary_marks(options, pair[0], pair[1], crate::options::Side::Before);
+        }
+        self.edge_levels = levels;
+    }
+
     /// Whether `arm` is a depth move. A boundary places none: the depth move
     /// it pairs with lies inside the coordinate's bytes, which keep their own
     /// indentation.
@@ -1872,7 +2022,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// all the same (`write_deferred`); a break the line already ended
     /// satisfies one line break of the edge. A line continuation held at that
     /// gap already ends the line, so it stands.
-    fn render_flank(&mut self, side: crate::options::Side, arm: crate::types::KindId, strength: SeamStrength) {
+    ///
+    /// `flank` is the blank space of the file's end the edge stands for, which
+    /// is written in place of the gap's own text.
+    fn render_flank(&mut self, side: crate::options::Side, arm: crate::types::KindId, strength: SeamStrength, flank: Option<&'a [u8]>) {
         let Some(table) = self.table else {
             return;
         };
@@ -1880,7 +2033,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             return;
         };
         let end = self.document && side == crate::options::Side::After;
-        let floor = self.seam_token == Some(SeamToken::Lexeme) || (!end && self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks());        if !(floor && self.seam.is_some_and(|held| held >= gap.rank())) {
+        let floor = self.seam_token == Some(SeamToken::Lexeme) || (!end && self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks());
+        self.root_flank = None;
+        if !(floor && self.seam.is_some_and(|held| held >= gap.rank())) {
             self.set_payload(Payload { set: gap, pick: gap });
             if O::LAYS_OUT {
                 self.seam_explicit = strength.is_explicit();
@@ -1890,6 +2045,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             self.seam_token = None;
             self.seam_template = false;
             self.seam_is_join = false;
+            self.root_flank = flank;
         }
         self.seam_is_root = true;
     }
@@ -1938,7 +2094,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             return;
         }
         let join = std::mem::take(&mut self.join_pending);
-        self.tight |= self.glued.take().is_some();
+        self.tight |= self.glued.take().is_some_and(|glued| glued != Glued::Replaced);
         if self.deferring.is_some() {
             self.glued_open.get_or_insert(false);
         }
@@ -2157,7 +2313,8 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             return;
         };
         if self.frames.len() <= 1 {
-            self.render_flank(side, seam.arm, seam.strength);
+            let flank = self.flanks[usize::from(side == crate::options::Side::After)].filter(|_| stamped.is_some());
+            self.render_flank(side, seam.arm, seam.strength, flank);
         } else if !flank {
             self.seam_arm(seam);
         }
@@ -2373,9 +2530,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         let (Some(sources), Some(options)) = (self.sources, self.options) else {
             return;
         };
-        let mut levels = std::mem::take(&mut self.edge_levels);
-        levels.clear();
-        sources.for_each_edge_level(coord, side, &mut |level| levels.push(level));
+        let levels = self.levels_along(sources, coord, side);
         match side {
             crate::options::Side::Before => {
                 for pair in levels.windows(2) {
@@ -2587,6 +2742,16 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     fn seat_trailing(&mut self) -> crate::render::RenderResult {
         self.write_deferred(true);
         Ok(())
+    }
+
+    fn splice(&mut self, base: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        let Some(sources) = self.sources.filter(|sources| !sources.reads_templates()) else { return body(self) };
+        let slice = self.base_slice(base, sources)?;
+        if base.rows.whole { body(self) } else { splice::Splice::write(self, sources, slice, base.rows, body) }
+    }
+
+    fn splice_slot(&mut self, _: crate::layout::BaseSlice<'_>, _: &str, _: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        body(self)
     }
 }
 
@@ -4055,7 +4220,7 @@ mod strength_tests {
             }),
             render(|w| {
                 w.text("/// c\n").unwrap();
-                w.render_flank(crate::options::Side::After, kind, SeamStrength::Declared);
+                w.render_flank(crate::options::Side::After, kind, SeamStrength::Declared, None);
             }) + "b",
         ]
     }
@@ -4210,7 +4375,7 @@ mod strength_tests {
             let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_document(true);
             w.text("// c").unwrap();
             w.hold_line_end(crate::render::LineHold::Terminated);
-            w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared);
+            w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared, None);
             if more {
                 w.defer_trailing(&mut |w| w.text("/* d */")).unwrap();
             }
@@ -4232,7 +4397,7 @@ mod strength_tests {
             } else {
                 w.seam(LayoutKinds::NEWLINE);
             }
-            w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared);
+            w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared, None);
             w.finish().unwrap();
             String::from_utf8(out).unwrap()
         };
@@ -4249,7 +4414,7 @@ mod strength_tests {
         let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_document(true);
         w.text("// c").unwrap();
         w.hold_line_end(crate::render::LineHold::Terminated);
-        w.render_flank(crate::options::Side::Before, KindId(1), SeamStrength::Declared);
+        w.render_flank(crate::options::Side::Before, KindId(1), SeamStrength::Declared, None);
         w.text("fn").unwrap();
         w.finish().unwrap();
         assert_eq!(String::from_utf8_lossy(&out), "// c\nfn");

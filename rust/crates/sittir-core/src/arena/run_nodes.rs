@@ -622,6 +622,63 @@ impl<'t> RunNodes<'t> {
         SideFacts::read_at(arena, super::side_of(arena, at)?)?.ok_or(malformed("parsed record read", at))
     }
 
+    /// What names the bytes the nodes of the record at `at` lie in.
+    ///
+    /// # Errors
+    ///
+    /// What reading the record refuses, and `ArenaError::Malformed` for a
+    /// record that names no read and has no base slice.
+    pub fn bytes_of(arena: &dyn ArenaRead, at: Address) -> Result<NamedBytes, ArenaError> {
+        let side = super::side_of(arena, at)?;
+        if let Some(read) = SideFacts::read_at(arena, side)? {
+            return Ok(NamedBytes::Read(read));
+        }
+        match SideFacts::text_at(arena, side)? {
+            Some((base, false)) => Ok(NamedBytes::Base(base.entry())),
+            _ => Err(malformed("parsed record read", at)),
+        }
+    }
+}
+
+/// What names the bytes a record's nodes lie in: the read that left it, by
+/// that read's own side record, or, for a changed record, the entry that
+/// holds its base slice (`SideRecord::table`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NamedBytes {
+    Read(Address),
+    Base(Address),
+}
+
+impl NamedBytes {
+    /// The address that names the bytes. A side record and an entry lie in
+    /// chunks of their own, so no two sources share one.
+    #[must_use]
+    pub fn at(self) -> Address {
+        match self {
+            Self::Read(at) | Self::Base(at) => at,
+        }
+    }
+
+    /// The read; none for a base slice's entry, which no read names.
+    #[must_use]
+    pub fn read(self) -> Option<Address> {
+        match self {
+            Self::Read(read) => Some(read),
+            Self::Base(_) => None,
+        }
+    }
+
+    /// The entry that holds the bytes.
+    ///
+    /// # Errors
+    ///
+    /// What reading the read's own side record refuses.
+    pub fn entry(self, arena: &dyn ArenaRead) -> Result<Address, ArenaError> {
+        match self {
+            Self::Read(read) => super::read_source(arena, read),
+            Self::Base(entry) => Ok(entry),
+        }
+    }
 }
 
 /// The record a node kept at `site` lies in: its own, or its holder.
@@ -947,7 +1004,7 @@ impl<'a> Walk<'a> {
     /// from its holder (`Met::step`).
     fn record(&mut self, at: Address, parent: Parent, mut cell: Option<(CellShape, u32)>) -> Result<NodeIndex, ArenaError> {
         let side = self.side(at)?;
-        let (stored, held) = (side.node, side.at.filter(|_| !side.keeps_text).and_then(super::text_span));
+        let (stored, held) = (side.node, side.at.filter(|_| !side.keeps_text && side.table.is_none()).and_then(super::text_span));
         let span = held.map_or_else(|| record_span(self.arena, at), Ok)?;
         let (facts, listed) = if let Some(facts) = stored {
             (facts, false)

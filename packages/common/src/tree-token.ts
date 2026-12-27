@@ -11,6 +11,7 @@ type Holder = { [TREE]?: TreeToken | null };
 export interface NativeTree {
 	readonly id: number;
 	tokens: number;
+	writtenSides?: true;
 }
 
 interface HeldToken extends TreeToken {
@@ -43,8 +44,11 @@ export function writableTreeOf(token: TreeToken, copied: (shared: NativeTree) =>
 		held.native = copied(native);
 		native.tokens--;
 	}
+	held.native.writtenSides = true;
 	return held.native.id;
 }
+
+export const holdsWrittenSides = (token: TreeToken): boolean => (token as HeldToken).native.writtenSides === true;
 
 export function nativeHandleOf(token: TreeToken | undefined, handle: number): number {
 	const id = (token as HeldToken | undefined)?.native?.id;

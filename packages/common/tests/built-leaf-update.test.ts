@@ -317,7 +317,7 @@ describe.each(['object', 'arena'] as const)('the text of a leaf in a draft, in %
 		expect(text(root)).toContain('2u8;');
 	});
 
-	it.fails('keeps the blank after a comment on one side when the other side or the text changes', () => {
+	it('keeps the blank after a comment on one side when the other side or the text changes', () => {
 		const root = parsed('fn /* a */ f /* b */ (x: T) {}\n');
 		root.statements()[0].name().$update((draft: any) => {
 			draft.text = 'g';

@@ -587,8 +587,8 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	it('refuses a reserved word as a name, and takes the word a builder made', () => {
 		const node = (): any => readIn(ts, 'function foo() {}');
 		expect(() => edit(node(), (draft) => void (draft.name = 'class'))).toThrow(/class/);
-		expect(String(ts.render(edit(node(), (draft, build) => void (draft.name = build.identifier('class')))))).toBe('function class() {}\n');
-		expect(String(ts.render(edit(node(), (draft) => void (draft.name = ts.build.identifier('class')))))).toBe('function class() {}\n');
+		expect(String(ts.render(edit(node(), (draft, build) => void (draft.name = build.identifier('class')))))).toBe('function class() {}');
+		expect(String(ts.render(edit(node(), (draft) => void (draft.name = ts.build.identifier('class')))))).toBe('function class() {}');
 	});
 
 	describe('of an engine with the strict builders', () => {
@@ -701,7 +701,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 	it('keeps the separator and the trailing choice of a list whose items change', () => {
 		const members = readIn(ts, 'type A = { a: string; b: number; }', (alias) => alias.value());
-		expect(String(ts.render(edit(members, (draft) => draft.members.reverse())))).toBe(String(ts.render((ts.parse('type A = { b: number; a: string; }') as any).statements()[0].value().$with.members(...(ts.parse('type A = { b: number; a: string; }') as any).statements()[0].value().members()))));
+		expect(String(ts.render(edit(members, (draft) => draft.members.reverse())))).toBe('{\n  b: number;\n  a: string;\n}');
 		const variants = read('enum E { A, B, }');
 		const reversed = text(edit(variants, (draft) => draft.body.reverse()));
 		expect(reversed.replace(/\s+/g, ' ')).toBe('enum E { B, A, }');

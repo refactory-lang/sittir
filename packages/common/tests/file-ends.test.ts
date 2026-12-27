@@ -69,10 +69,12 @@ describe.each(['object', 'arena'] as const)("the blank space at a file's ends, i
 		['\n// a\nfn a() {} // b\n\n', ['\n', '\n\n']],
 		['\n//! a\nfn a() {}\n', ['\n', '\n']],
 		['\n\n\n\n\nfn a() {}\n\n\n\n\n', ['\n\n\n', '\n\n\n']]
-	] as const)('is its kind, not its text: %j', async (written, ends) => {
+	] as const)('is its text in an edited file and its kind in a snapshot: %j', async (written, ends) => {
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const root = engine.parse(written);
-		expect([set((own) => own)(root, engine), engine.render(root.$snapshot())].map((made) => endsOf(String(made)))).toEqual([ends, ends]);
+		const texts = endsOf(written).map((end) => end.replaceAll('\r\n', '\n'));
+		expect([set((own) => own), set((own) => [own[0], ...own])].map((edit) => endsOf(String(edit(root, engine))))).toEqual([texts, texts]);
+		expect(endsOf(String(engine.render(root.$snapshot())))).toEqual(ends);
 	});
 
 	it('goes with a slot that is given nothing, and stays with the slot beside it', async () => {

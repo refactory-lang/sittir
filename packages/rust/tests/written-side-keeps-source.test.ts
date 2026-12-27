@@ -26,7 +26,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		expect(engine.parse(out).$errors).toEqual([]);
 	};
 
-	it.fails('inserts a leading side where its node starts', () => {
+	it('inserts a leading side where its node starts', () => {
 		const root = engine.parse(IRREGULAR);
 		statementAt(root, 0, 1).$update((draft) => {
 			draft.$trivia.with({ leading: [build.lineComment(' c')] });
@@ -34,7 +34,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'fn f() {\n    a();  // keep\n\n    // c\n    b();\n}\n\n\nfn g() {}\n');
 	});
 
-	it.fails('replaces a trailing side from where its node ends to where its last comment ends', () => {
+	it('replaces a trailing side from where its node ends to where its last comment ends', () => {
 		const root = engine.parse(IRREGULAR);
 		statementAt(root, 0, 0).$update((draft) => {
 			draft.$trivia.with({ trailing: [build.lineComment(' t')] });
@@ -45,7 +45,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 	describe.each([
 		['a line break', '\n', it],
 		['two line breaks', '\n\n', it],
-		['spaces', '  ', it.fails]
+		['spaces', '  ', it]
 	] as const)('in a file that starts with %s', (_, blank, prints) => {
 		const source = `${blank}fn f() {\n    a();\n}\n`;
 		const block = () => build.blockComment(build.blockCommentRegular(' c '));
@@ -111,7 +111,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		});
 	});
 
-	it.fails('replaces a leading side from where its first comment starts to where its node starts', () => {
+	it('replaces a leading side from where its first comment starts to where its node starts', () => {
 		const root = engine.parse('fn f() {\n    a();\n      // old\n    b();\n}\n');
 		statementAt(root, 0, 1).$update((draft) => {
 			draft.$trivia.with({ leading: [build.lineComment(' new')] });
@@ -119,7 +119,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'fn f() {\n    a();\n      // new\n    b();\n}\n');
 	});
 
-	it.fails('breaks the line after a written line comment at the indentation of the line its node is on', () => {
+	it('breaks the line after a written line comment at the indentation of the line its node is on', () => {
 		const root = engine.parse('fn f() {\n  a();\n   b();\n}\n');
 		statementAt(root, 0, 1).$update((draft) => {
 			draft.$trivia.with({ leading: [build.lineComment(' c')] });
@@ -127,7 +127,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'fn f() {\n  a();\n   // c\n   b();\n}\n');
 	});
 
-	it.fails('breaks a line written into a one-line node one unit past its line for each level the templates open down to it', () => {
+	it('breaks a line written into a one-line node one unit past its line for each level the templates open down to it', () => {
 		const root = engine.parse('fn b() { let x = 1; }\n');
 		statementAt(root, 0, 0).$update((draft) => {
 			draft.$trivia.with({ leading: [build.lineComment(' before')] });
@@ -135,7 +135,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'fn b() { // before\n    let x = 1; }\n');
 	});
 
-	it.fails('counts the levels from the first node of the line, past the line\'s own indentation', () => {
+	it('counts the levels from the first node of the line, past the line\'s own indentation', () => {
 		const root = engine.parse('impl X {\n    fn b() { let x = 1; }\n}\n');
 		const [item] = root.statements();
 		if (item === undefined || !engine.is.implItem(item)) throw new Error('expected an impl with a body');
@@ -149,7 +149,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'impl X {\n    fn b() { // before\n        let x = 1; }\n}\n');
 	});
 
-	it.fails('counts each range of a line at its own depth', () => {
+	it('counts each range of a line at its own depth', () => {
 		const root = engine.parse('fn a() { let x = 1; } fn b() { if c { d(); } }\n');
 		root.$update((draft: any) => {
 			draft.statements[0].body.statements[0].$trivia.with({ leading: [build.lineComment(' p')] });
@@ -158,7 +158,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'fn a() { // p\n    let x = 1; } fn b() { if c { // q\n        d(); } }\n');
 	});
 
-	it.fails('counts a range whose node holds another range\'s node at its own depth', () => {
+	it('counts a range whose node holds another range\'s node at its own depth', () => {
 		const root = engine.parse('fn a() { if c { d(); } }\n');
 		root.$update((draft: any) => {
 			const [branch] = draft.statements[0].body.statements;
@@ -168,7 +168,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 		rendersAs(root, 'fn a() { // p\n    if c { // q\n        d(); } }\n');
 	});
 
-	it.fails('counts a level a site opens only where the template writes the site', () => {
+	it('counts a level a site opens only where the template writes the site', () => {
 		const written = (source: string) => {
 			const root = indented.parse(source);
 			const fn = root.statements()[0];
@@ -234,7 +234,7 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 
 	});
 
-	it.fails('moves a written parsed node with its source when a built holder reindents it', () => {
+	it('moves a written parsed node with its source when a built holder reindents it', () => {
 		const root = engine.parse('fn g() {\n  a();\n   b();\n}\n');
 		statementAt(root, 0, 1).$update((draft) => {
 			draft.$trivia.with({ leading: [build.lineComment(' w')] });

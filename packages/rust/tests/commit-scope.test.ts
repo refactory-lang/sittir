@@ -290,7 +290,7 @@ describe.each(constructions)('a commit scope of an engine building %s', (constru
 
 describe('a node that can only be read, in object storage', () => {
 	type File = { statements(): readonly any[]; readonly $with: { statements(...items: unknown[]): unknown } };
-	const text = 'fn a(x: T) {\n    y();\n}\nfn b() {}\n';
+	const text = 'fn a(x: T) {\n    y();\n}\n\nfn b() {}\n';
 
 	const pasts: Readonly<Record<string, (engine: Engine) => File>> = {
 		'was released': (engine) => {

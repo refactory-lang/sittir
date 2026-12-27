@@ -492,7 +492,7 @@ describe('record construction', () => {
 		expect(String(array.$with.elements(listOf(own))).match(/own/g)).toHaveLength(1);
 	});
 
-	it("copies what a read's record says of its list by value, and names no other record", async () => {
+	it("copies what a read's record says of its list by value, with the bytes it had, and names no other record", async () => {
 		using rs = await rust.createEngine();
 		const { arena } = arenaRefOf(rs.build.block())!;
 		const array = (rs.parse('const A: [u8; 2] = [1, 2,];\n').statements()[0] as unknown as { value(): AnyUntypedNode & { readonly $with: { elements(item: object): AnyUntypedNode } } }).value();
@@ -509,7 +509,9 @@ describe('record construction', () => {
 		};
 		const read = settingsOf(listIn(array));
 		expect(read.delimiter).toBeDefined();
-		expect(settingsOf(listIn(array.$with.elements(rs.build.integerLiteral(9))))).toEqual(read);
+		const { base, ...made } = settingsOf(listIn(array.$with.elements(rs.build.integerLiteral(9))));
+		expect(made).toEqual(read);
+		expect(base?.span).toEqual({ start: 20, end: 25 });
 	});
 
 	it('makes no view of the child a node setter replaces, not even where the new one takes the comments of the old', async () => {

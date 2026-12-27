@@ -73,12 +73,21 @@ pub struct PreparedNode<T> {
     /// layout runs at the edges its site marks changed.
     pub trivia: Option<NodeTrivia<T>>,
     /// Its unit children's sides, each entry prepared.
-    pub units: Vec<UnitSides<T>>,
+    pub units: Box<[UnitSides<T>]>,
+    /// The base slice of a changed record (`SideRecord::table`),
+    /// which its render writes it over (`RenderSink::splice`).
+    pub base: Option<Box<crate::layout::NodeBase>>,
+}
+
+impl<T: crate::render::Render + crate::trivia::TriviaSeam + std::fmt::Debug> crate::view::UnitFrames for PreparedNode<T> {
+    fn frame_unit(&self, slot: &str, item: crate::types::ItemIndex, w: &mut dyn crate::render::RenderSink, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        crate::layout::render_value(&self.units, self.base.as_deref().map(crate::layout::NodeBase::slice), slot, item, w, body)
+    }
 }
 
 impl<T> Default for PreparedNode<T> {
     fn default() -> Self {
-        Self { edges: Edges::default(), delimiter: None, separator_kind: None, slots: Vec::new(), trivia: None, units: Vec::new() }
+        Self { edges: Edges::default(), delimiter: None, separator_kind: None, slots: Vec::new(), trivia: None, units: Box::default(), base: None }
     }
 }
 

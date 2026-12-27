@@ -218,10 +218,12 @@ export interface NativeEngineLike<TNode = unknown> {
 	 * share nothing with it but the source. Four words before the pairs say where to write what builders placed: the words chunk they
 	 * append to, its first free word, how many of its blocks are ranked, and 1 for a batch that goes on; the word and the blocks are
 	 * moved on past what the call placed. Answers 0 once every copy is whole, else the words the next entry needs: the same batch then goes on in a chunk with
-	 * that room, for `longRunWords` or more in one of just that length. A cell whose copy is not begun is 0, and each other holds a
+	 * that room, for `longRunWords` or more in one of just that length. The fourth word then answers how many changed records it copied ({@link arenaCopiedChanged}). A cell whose copy is not begun is 0, and each other holds a
 	 * count, also when the call refuses. Present when the addon carries the record codec.
 	 */
 	arenaCopy?(batch: WritableWords): number;
+	/** The changed records the last {@link arenaCopy} copied, each one's address and then its copy's. Present when the addon carries the record codec. */
+	arenaCopiedChanged?(): number[];
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
 	holdSaturated?(address: number): void;
 	/** Releases a count of the entry at `address` of form `held`, a builder's or a read's, whose count the caller already dropped to zero when `held` carries the format's `dropped` tag. The releases cross to native in one call before the next engine function runs, at the end of the microtask, or when the engine is disposed, whichever comes first, and a refusal surfaces on that engine function or on dispose. Present when the addon carries the record codec. */
@@ -379,6 +381,7 @@ const ENGINE_FUNCTIONS = [
 	'arenaTextRefs',
 	'arenaBump',
 	'arenaCopy',
+	'arenaCopiedChanged',
 	'parseRecords',
 	'readWords',
 	'readEntryText',
@@ -740,12 +743,9 @@ export function createNativeEngine<
 				writeUnitSides: (index, _read, units) => engine.writeUnitSides(written(), index, units),
 				slotLayouts: (index) => engine.slotLayouts(parsed.id, index),
 				nodeLayout: (index) => {
-					const { trivia, units, slots, flanks, trailing, text } = engine.nodeLayout(sides(), index);
+					const { trivia, units, ...layout } = engine.nodeLayout(sides(), index);
 					return {
-						...(slots !== undefined && { slots }),
-						...(flanks !== undefined && { flanks }),
-						...(trailing !== undefined && { trailing }),
-						...(text !== undefined && { text }),
+						...layout,
 						...(trivia !== undefined && { trivia: mapTriviaEntries(trivia, (entries) => readOwnEntries(tree, entries, token)) }),
 						...(units !== undefined && { units: readOwnUnits(tree, units, token) })
 					};
@@ -803,7 +803,11 @@ export function createNativeEngine<
 					throw new Error(ARENA_FEATURE_REFUSED);
 				const at = built.at;
 				if (at !== undefined) {
-					const live = (): number => built.arena.liveAt(node as object);
+					const live = (): number => {
+						const record = built.arena.liveAt(node as object);
+						if (!built.arena.parsed(record)) built.arena.writeReplacements();
+						return record;
+					};
 					const text = (): string => arenaRender.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, perCall, built.arena.readOfView(node as object));
 					return createRenderHandle(
 						text,
@@ -814,6 +818,7 @@ export function createNativeEngine<
 				const kind = (node as AnyUntypedNode).$type as number;
 				const withText = <T>(use: (textRef: number) => T): T => {
 					refuseReleasedLeaf(node as unknown as LeafHandle, built.arena);
+					built.arena.writeReplacements();
 					return built.arena.withLeafTextRef(kind, built.text, use);
 				};
 				return createRenderHandle(
@@ -913,7 +918,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, arenaCopy, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator } = engine;
+	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
 	if (
@@ -927,6 +932,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		arenaBytes === undefined ||
 		arenaTextRefs === undefined ||
 		arenaCopy === undefined ||
+		arenaCopiedChanged === undefined ||
 		parseRecords === undefined ||
 		readWords === undefined ||
 		readEntryText === undefined ||
@@ -951,6 +957,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			words: (length, own) => arenaWords.call(engine, length, own),
 			textRefs: (least) => arenaTextRefs.call(engine, least),
 			copy: (batch) => arenaCopy.call(engine, batch),
+			copiedChanged: () => arenaCopiedChanged.call(engine),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),
 			reserve,

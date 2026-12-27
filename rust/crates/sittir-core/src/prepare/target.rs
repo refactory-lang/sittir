@@ -10,7 +10,7 @@
 use std::borrow::Cow;
 
 use super::{fill_runs, fill_seated_gaps, fill_slot_gaps, Prepare, RenderContext, SeatTarget};
-use crate::layout::{Layout, NodeLayout, SlotLayout};
+use crate::layout::{Layout, NodeBase, NodeLayout, ReplacedPart, SlotLayout};
 use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink};
 use crate::slot::SlotValue;
@@ -44,6 +44,22 @@ pub trait LayoutTarget<O> {
     fn chosen_delimiter(&self, overlay: &O, default: Delimiter) -> Result<Delimiter, RenderError>;
     /// `Layout::flanks`.
     fn flanks(&self, overlay: &O) -> crate::layout_kinds::Flanks;
+    /// The base slice of a changed node (`layout::NodeLayout::base`).
+    fn base_mut<'s>(&'s mut self, overlay: &'s mut O) -> Option<&'s mut NodeBase>;
+    /// Has the node's template write all of it, none of its base slice
+    /// copied (`layout::ReplacedRows::whole`).
+    fn lay_anew(&mut self, overlay: &mut O) {
+        if let Some(base) = self.base_mut(overlay) {
+            base.rows.whole = true;
+        }
+    }
+    /// `lay_anew` when the value of `slot`, whose kind picks one of the
+    /// node's fixed tokens, was replaced by one of another kind.
+    fn lay_anew_over(&mut self, overlay: &mut O, slot: &str) {
+        if let Some(base) = self.base_mut(overlay) {
+            base.rows.whole |= base.rows.slots.iter().any(|row| row.slot == slot && row.part == ReplacedPart::OtherKind);
+        }
+    }
 }
 
 impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for Option<Box<NodeLayout<T>>> {
@@ -66,6 +82,47 @@ impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for Option<Box<NodeLayo
     fn flanks(&self, (): &()) -> crate::layout_kinds::Flanks {
         Layout::flanks(self)
     }
+
+    fn base_mut<'s>(&'s mut self, (): &'s mut ()) -> Option<&'s mut NodeBase> {
+        self.as_mut()?.base.as_deref_mut()
+    }
+}
+
+/// The handle of the layout a native node of a struct holds: with the slots
+/// of the struct, by their wire keys, in the order its template writes them.
+pub struct OwnLayout<'a, L> {
+    pub layout: &'a mut L,
+    pub order: &'static [&'static str],
+}
+
+impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for OwnLayout<'_, Option<Box<NodeLayout<T>>>> {
+    fn prepare(&mut self, overlay: &mut (), ctx: &RenderContext<'_>) -> Result<(), RenderError> {
+        let order = self.order;
+        if let Some(base) = self.base_mut(overlay) {
+            base.rows.in_order(order);
+        }
+        LayoutTarget::prepare(self.layout, overlay, ctx)
+    }
+
+    fn edges_mut<'s>(&'s mut self, overlay: &'s mut ()) -> &'s mut Edges {
+        LayoutTarget::edges_mut(self.layout, overlay)
+    }
+
+    fn slot(&self, overlay: &(), slot: &str) -> Option<Cow<'_, SlotLayout>> {
+        LayoutTarget::slot(self.layout, overlay, slot)
+    }
+
+    fn chosen_delimiter(&self, overlay: &(), default: Delimiter) -> Result<Delimiter, RenderError> {
+        self.layout.chosen_delimiter(overlay, default)
+    }
+
+    fn flanks(&self, overlay: &()) -> crate::layout_kinds::Flanks {
+        LayoutTarget::flanks(self.layout, overlay)
+    }
+
+    fn base_mut<'s>(&'s mut self, overlay: &'s mut ()) -> Option<&'s mut NodeBase> {
+        self.layout.base_mut(overlay)
+    }
 }
 
 impl<O, L: LayoutTarget<O> + ?Sized> LayoutTarget<O> for &mut L {
@@ -87,6 +144,10 @@ impl<O, L: LayoutTarget<O> + ?Sized> LayoutTarget<O> for &mut L {
 
     fn flanks(&self, overlay: &O) -> crate::layout_kinds::Flanks {
         (**self).flanks(overlay)
+    }
+
+    fn base_mut<'s>(&'s mut self, overlay: &'s mut O) -> Option<&'s mut NodeBase> {
+        (**self).base_mut(overlay)
     }
 }
 

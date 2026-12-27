@@ -93,7 +93,7 @@ describe('a trailing comment keeps the blank lines its owner is followed by', ()
 				for (const comment of ['', ...comments]) {
 					const root = engine.parse(source(comment === '' ? '' : ` ${comment}`));
 					const list = root.$type === engine.kinds[kind] ? root : [...root.$query().$descendants.ofType(engine.kinds[kind])][0];
-					const text = String(list.$with[slot](...list[slot]()).$render());
+					const text = String(list.$with[slot](...list[slot](), list[slot]()[0]).$render());
 					expect([text.includes(comment), blankLinesBefore(text, next)], comment).toEqual([true, 2]);
 				}
 			});

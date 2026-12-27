@@ -133,11 +133,11 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	});
 
 	it.each([
-		['whose last item a separator follows', '() => {};', '() => {}; /* c */'],
-		['whose last item ends it', '() => {}', '() => {} /* c */']
-	])('past the bracket of a list %s stay with the list', (_, rules, kept) => {
+		['whose last item a separator follows', '() => {};'],
+		['whose last item ends it', '() => {}']
+	])('past the bracket of a list %s stay there', (_, rules) => {
 		const made = statement(`macro_rules! m [\n    ${rules}\n]/* c */;\n`);
-		expect([made.$with.name(g()), made.$with.macroRules(...made.macroRules())].map(String)).toEqual([`macro_rules! g[${kept}];`, `macro_rules! m[\n    ${kept}\n];`]);
+		expect([made.$with.name(g()), made.$with.macroRules(...made.macroRules())].map(String)).toEqual(['g', 'm'].map((name) => `macro_rules! ${name} [\n    ${rules}\n]/* c */;`));
 	});
 });
 
@@ -158,7 +158,7 @@ describe.each(['object', 'arena'] as const)('what a parse could not read between
 	it('goes inside the brackets of a list set with items', async () => {
 		using engine: any = await go.createEngine({ nodeStorage });
 		const node = nodeOf(engine, 'package p\n\nfunc f() {\n\tselect $$$ {\n\tcase <-c:\n\t}\n}\n', go.kinds.SelectStatement);
-		expect(String(node.$with.elements(...node.elements()))).toBe('select { $$$ case <-c:\n}');
+		expect(String(node.$with.elements(...node.elements()))).toBe('select $$$ {\ncase <-c:\n}');
 	});
 
 	it('is not left beside the first child of a node that had none', async () => {
@@ -309,8 +309,8 @@ describe.each(['object', 'arena'] as const)('a directive of a C# file, whose spa
 		bodyOf(into).$update((draft: any) => void draft.$trivia.with({ inner: body.$trivia.inner() }));
 		const made = [edited, edited.$with.statements(), bodyOf(into)];
 		engine.release(root);
-		const printed = `{\n${directives.replace(/^/gm, '    ')}\n}`;
-		expect([made.map(String), made.map(read)]).toEqual([[printed, printed, printed], [was, was, was]]);
+		const [standing, printed] = [`{\n${directives}\n}`, `{\n${directives.replace(/^/gm, '    ')}\n}`];
+		expect([made.map(String), made.map(read)]).toEqual([[standing, standing, printed], [was, was, was]]);
 	});
 });
 
@@ -393,6 +393,6 @@ describe('the records an edit writes in arena storage', () => {
 		const source = 'unsafe class A { delegate* unmanaged[Cdecl, Stdcall] /* 1 */ <int> f; }';
 		const node = engine.parse(source).$query().$descendants.ofType(csharp.kinds.CallingConvention).at(0);
 		const edit = (): any => node.$with.callingConventionArm(...node.callingConventionArm().elements());
-		expect([String(edit()), leftBy(engine, edit)]).toEqual(['unmanaged [Cdecl, Stdcall] /* 1 */', 0]);
+		expect([String(edit()), leftBy(engine, edit)]).toEqual(['unmanaged[Cdecl, Stdcall] /* 1 */', 0]);
 	});
 });

@@ -13,11 +13,17 @@ const rebuilt = [
 	['no blank line, none written', 'x = 1\ny = 2\n', 'x = 1\ny = 2\n']
 ] as const;
 
-describe.each(['object', 'arena'] as const)('a rebuilt list writes the blank lines the source set an item apart with, up to two (%s storage)', (nodeStorage) => {
+describe.each(['object', 'arena'] as const)('a list with an item more writes the blank lines the source set an item apart with, up to two (%s storage)', (nodeStorage) => {
 	it.each(rebuilt)('%s', async (_, source, expected) => {
 		using engine = await createEngine(python, { nodeStorage });
 		const root = engine.parse(source);
-		expect(root.$with.statements(...root.statements()).$render()).toBe(expected);
+		expect(root.$with.statements(...root.statements(), engine.build.identifier('z') as never).$render()).toBe(`${expected}z\n`);
+	});
+
+	it.each(rebuilt)('as many as there are, given its own items back: %s', async (_, source) => {
+		using engine = await createEngine(python, { nodeStorage });
+		const root = engine.parse(source);
+		expect(root.$with.statements(...root.statements()).$render()).toBe(source);
 	});
 
 	it.each([

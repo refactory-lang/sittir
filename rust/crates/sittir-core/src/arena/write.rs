@@ -580,6 +580,9 @@ mod tests {
             slots: vec![SlotLayout { slot: "_items".to_owned(), before: Some(KindId(7)), after: None, separator: Some(KindId(8)) }],
             captures: Vec::new(),
             unit_rows: Vec::new(),
+            base: None,
+            written: None,
+            with_sides: None,
         }
     }
 

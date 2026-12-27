@@ -36,7 +36,7 @@ impl<'a> RenderContext<'a> {
 }
 
 mod target;
-pub use target::{FromKindId, LayoutTarget, RenderSlot, SeatSlot, Setting, SlotTarget, UnitSlot};
+pub use target::{FromKindId, LayoutTarget, OwnLayout, RenderSlot, SeatSlot, Setting, SlotTarget, UnitSlot};
 
 /// Fill a node's unset base `edges` from its kind's edge row, each side by
 /// the arm token its edge holds (`arms`, read with `ArmOf` from the slot

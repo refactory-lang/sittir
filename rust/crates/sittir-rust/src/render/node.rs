@@ -25864,6 +25864,7 @@ fn prepare_raw_string_literal<N: RawStringLiteralPrepare + ?Sized>(node: &mut N,
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.string_content, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.raw_string_literal_end, overlay, ctx)?;
     ::sittir_core::delimiters::fill(
+        &mut parts.layout,
         &mut parts.raw_string_literal_start,
         &mut parts.raw_string_literal_end,
         overlay,
