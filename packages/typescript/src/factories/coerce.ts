@@ -9695,7 +9695,6 @@ export function coerceToDebuggerStatement(
 		currentHandle()?.admitOwn?.(TSKindId.DebuggerStatement, input);
 		return input as unknown as ReturnType<typeof F.buildDebuggerStatement>;
 	}
-	currentHandle()?.admit?.(TSKindId.DebuggerStatement, [input], undefined, true);
 	return F.buildDebuggerStatement(input as Parameters<typeof F.buildDebuggerStatement>[0], options);
 }
 

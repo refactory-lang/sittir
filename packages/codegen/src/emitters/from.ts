@@ -577,10 +577,9 @@ function emitBranchFrom(
 	} else {
 		emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap));
 		body.push(
-			...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'config'),
-			classifyFactoryShape(node, nodeMap) === 'nullary'
-				? `  return ${factory}();`
-				: `  return ${factory}(input as Parameters<typeof ${factory}>[0]${optionsArg});`
+			...(classifyFactoryShape(node, nodeMap) === 'nullary'
+				? [...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'config').map((line) => `  if (input !== undefined) ${line.trimStart()}`), `  return ${factory}();`]
+				: [`  return ${factory}(input as Parameters<typeof ${factory}>[0]${optionsArg});`])
 		);
 	}
 	const coercer = declare(body);

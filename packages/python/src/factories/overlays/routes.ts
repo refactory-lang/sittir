@@ -3548,9 +3548,8 @@ export const string$flatten$stringStart =
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (
 			isNodeValue(config) ||
-			(config !== undefined &&
-				config !== null &&
-				(typeof config !== 'object' || Array.isArray(config)) &&
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
 				currentHandle()?.admit !== undefined)
 		)
 			return _fwd<ReturnType<PF>>(parent, config, options);
@@ -3575,9 +3574,8 @@ export const string$flatten$stringEnd =
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (
 			isNodeValue(config) ||
-			(config !== undefined &&
-				config !== null &&
-				(typeof config !== 'object' || Array.isArray(config)) &&
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
 				currentHandle()?.admit !== undefined)
 		)
 			return _fwd<ReturnType<PF>>(parent, config, options);

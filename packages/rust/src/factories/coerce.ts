@@ -14218,7 +14218,7 @@ export function coerceToRangeExpressionUnbounded(
 		currentHandle()?.admitOwn?.(TSKindId.RangeExpressionUnbounded, input);
 		return input as unknown as ReturnType<typeof F.buildRangeExpressionUnbounded>;
 	}
-	currentHandle()?.admit?.(TSKindId.RangeExpressionUnbounded, [input], undefined, true);
+	if (input !== undefined) currentHandle()?.admit?.(TSKindId.RangeExpressionUnbounded, [input], undefined, true);
 	return F.buildRangeExpressionUnbounded();
 }
 
