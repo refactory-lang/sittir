@@ -2211,7 +2211,7 @@ function _resolve_module_body(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToModuleBody(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged51(v, where);
+				const tagged = _tagged51(v);
 				if (tagged !== undefined) return F.place26(tagged);
 				break;
 			}
@@ -2222,13 +2222,13 @@ function _resolve_module_body(v: unknown, where: string): any {
 
 function _resolve_module_directive(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.placeModuleDirective(v);
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged52(v, where);
-				if (tagged !== undefined) return F.placeModuleDirective(tagged);
+				const tagged = _tagged52(v);
+				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
@@ -4485,8 +4485,6 @@ function _tagged26(
 			return coerceToEnumDeclaration(v as never);
 		case TSKindId.ClassDeclaration:
 			return coerceToClassDeclaration(v as never);
-		case TSKindId.ScopedIdentifier:
-			return coerceToScopedIdentifier(v as never);
 		case TSKindId.RecordDeclaration:
 			return coerceToRecordDeclaration(v as never);
 		case TSKindId.AnnotationTypeDeclaration:
@@ -4854,31 +4852,17 @@ function _tagged50(
 	}
 }
 
-function _tagged51(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
+function _tagged51(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ModuleBody:
 			return coerceToModuleBody(v as never);
 		default:
-			return _tagged52(v, where);
+			return _tagged52(v);
 	}
 }
 
-function _tagged52(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
+function _tagged52(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
 		case TSKindId.RequiresModuleDirective:
 			return coerceToRequiresModuleDirective(v as never);
 		case TSKindId.ExportsModuleDirective:
@@ -4889,8 +4873,6 @@ function _tagged52(
 			return coerceToUsesModuleDirective(v as never);
 		case TSKindId.ProvidesModuleDirective:
 			return coerceToProvidesModuleDirective(v as never);
-		case TSKindId.ScopedIdentifier:
-			return coerceToScopedIdentifier(v as never);
 	}
 }
 

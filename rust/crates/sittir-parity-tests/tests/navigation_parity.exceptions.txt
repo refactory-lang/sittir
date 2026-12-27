@@ -2255,6 +2255,8 @@ typescript 602f6621ff298067 #0: typescript: _lhs_expression in a assignment_expr
 typescript 602f6621ff298067 #1: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 5937680a02fdd9ac #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 5937680a02fdd9ac #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript e227be42831cb6c8 #0: typescript: _lhs_expression in a optional_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript e227be42831cb6c8 #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 04866a491b6d78c3 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 04866a491b6d78c3 #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 04866a491b6d78c3 #2: typescript: _lhs_expression in a optional_parameter: the node says field=name named=true, its slot _name says field=name named=false
@@ -2333,7 +2335,7 @@ typescript 1a85711c33f3282a #0: typescript: _lhs_expression in a required_parame
 typescript 1a85711c33f3282a #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 1a85711c33f3282a #2: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 1a85711c33f3282a #3: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
-typescript c715bfce71e0c37d #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
+typescript 4111a4c0c3ac4b15 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 20c4be192bb4cdfb #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 20c4be192bb4cdfb #1: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 085ecdf4240de312 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
@@ -2409,6 +2411,8 @@ typescript 86a13756fd77e513 #0: typescript: _lhs_expression in a assignment_expr
 typescript 3e465248ed160105 #0: typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
 typescript 98617fbf108281d6 #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 98617fbf108281d6 #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript 09c5c6f48b7c07ac #0: typescript: _lhs_expression in a optional_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript 09c5c6f48b7c07ac #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript 52218db5eebc7557 #0: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript d61e4e8123823668 #0: typescript: _lhs_expression in a optional_parameter: the node says field=name named=true, its slot _name says field=name named=false
 typescript d61e4e8123823668 #1: typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false

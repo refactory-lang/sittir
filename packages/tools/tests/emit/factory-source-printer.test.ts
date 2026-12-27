@@ -21,6 +21,7 @@ const ctx: PrintContext = {
 		slotRequired: {},
 		slotMultiple: {},
 		slotDefaults: {},
+		slotsRefusingBare: {},
 		bareAccepts: {},
 		textLeavesThrough: {},
 		forwardsTo: {},

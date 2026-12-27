@@ -4860,10 +4860,7 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 									kind: TSKindId.ModuleBody as const,
 									items: 'moduleDirectives',
 									optional: false,
-									make: (...items: never[]) =>
-										(RAW.buildModuleBody as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.placeModuleDirective)
-										)
+									make: RAW.buildModuleBody
 								},
 								(v: NonNullable<T.ModuleDeclaration['_body']>) =>
 									wrapModuleDeclaration(
@@ -4878,9 +4875,7 @@ function wrapModuleDeclaration$with(node: Held, setter: string, args: readonly u
 					((v: readonly never[]) =>
 						v.length === 0
 							? RAW.buildModuleBody()
-							: (RAW.buildModuleBody as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.placeModuleDirective) as never[])
-								))(args)
+							: (RAW.buildModuleBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				(kind) => kind === TSKindId.ModuleBody,
 				(kind) => kind === TSKindId.ModuleBody
@@ -4932,12 +4927,7 @@ function wrapModuleBody$with(node: Held, setter: string, args: readonly unknown[
 					wrapModuleBody(
 						{
 							...$edited(data),
-							_module_directives: admitSlot(
-								handle,
-								TSKindId.ModuleBody,
-								'moduleDirectives',
-								RAW.placeEach(restItems(v), RAW.placeModuleDirective)
-							)
+							_module_directives: admitSlot(handle, TSKindId.ModuleBody, 'moduleDirectives', restItems(v))
 						},
 						tree
 					)
