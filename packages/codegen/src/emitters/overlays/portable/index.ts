@@ -1,4 +1,4 @@
-import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
+import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
 import { byCodepoint, compositionOf, declaredModifiers, takesLists, textKind, type VocabularySlot } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
@@ -124,6 +124,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	if (uncovered.length > 0)
 		throw new Error(`portable: a preset whose route crosses a list is never one value to a read, so a claim or fact has to test what it writes; none does for ${uncovered.join('; ')}`);
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
+	const reads = slotsRead(input, routes);
 	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	return {
 		emit: {
@@ -169,6 +170,8 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			...unreadClaims(routes).map(({ kind, vocab, claim }): PickDiagnostic => ({ code: 'portable-claim-unread', path: vocab, kinds: [kind], holder: claim.within[0]!, line: claim.line })),
 			...uncapturedKinds(input, routes).map(({ entry, names, holder, slot, kinds }): PickDiagnostic => ({ code: 'portable-kind-uncaptured', path: entry.vocab, kinds, holder, slot, slots: names, line: entry.claim.line })),
 			...unwrittenModifiers(routes, build.table, typeOf),
+			...undeclaredSlots(input, reads),
+			...unreadSlots(input, routes, reads),
 			...[...map.slots].flatMap(([path, sets]) =>
 				[...sets].flatMap(([slot, set]) =>
 					Object.entries(set.narrowings)
@@ -202,6 +205,35 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
 		})
 	};
+}
+
+interface SlotRead {
+	readonly path: string;
+	readonly slot: string;
+	readonly kind: string;
+	readonly line: number;
+}
+
+const slotsRead = (input: GrammarInput, routes: GrammarRoutes): readonly SlotRead[] => [
+	...[...routes.readEntries].flatMap(([kind, entries]) =>
+		entries.flatMap(({ vocab, claim, slots }) => slots.flatMap((route): readonly SlotRead[] => (route.modifier === true || route.name.startsWith('$') ? [] : [{ path: vocab, slot: route.name, kind, line: claim.line }])))
+	),
+	...wrappedSlots(input, routes).map(({ container, entry, name }): SlotRead => ({ path: entry.vocab, slot: name, kind: container.kind, line: container.pattern.line }))
+];
+
+function undeclaredSlots({ vocabulary }: GrammarInput, reads: readonly SlotRead[]): readonly PickDiagnostic[] {
+	const undeclared = reads.filter(({ path, slot }) => !vocabulary.slots(path).has(slot));
+	return [...new Map(undeclared.map((read) => [JSON.stringify(read), read] as const)).values()].map(({ path, slot, kind, line }) => ({ code: 'portable-slot-undeclared', path, kinds: [kind], slot, line }));
+}
+
+function unreadSlots({ vocabulary }: GrammarInput, { readEntries }: GrammarRoutes, reads: readonly SlotRead[]): readonly PickDiagnostic[] {
+	const claims = Map.groupBy([...readEntries].flatMap(([kind, entries]) => entries.map(({ vocab, claim }) => ({ path: vocab, kind, line: claim.line }))), ({ path }) => path);
+	return [...claims].flatMap(([path, claimed]) => {
+		if (textKind(vocabulary, path)) return [];
+		const read = new Set(reads.flatMap((at) => (at.path === path ? [at.slot] : [])));
+		const unread = [...vocabulary.slots(path)].filter(([slot, { optional }]) => !optional && !slot.startsWith('$') && !read.has(slot));
+		return unread.map(([slot]): PickDiagnostic => ({ code: 'portable-slot-unread', path, kinds: [...new Set(claimed.map(({ kind }) => kind))], slot, line: Math.min(...claimed.map(({ line }) => line)) }));
+	});
 }
 
 function unwrittenModifiers({ readEntries }: GrammarRoutes, table: PortableBuildTable, typeOf: (kind: string) => number | undefined): readonly PickDiagnostic[] {

@@ -1953,6 +1953,19 @@ export function envelopeTargets(model: SlotModel, container: ContainerFact, voca
 	];
 }
 
+export const wrappedSlots = ({ model, bindings }: Pick<GrammarInput, 'model' | 'bindings'>, { readEntries }: Pick<GrammarRoutes, 'readEntries'>): readonly WrappedSlot[] => {
+	const forms = new Map([...readEntries.keys()].map((kind) => [kind, kind]));
+	return bindings.containers.flatMap((container) =>
+		envelopeTargets(model, container, forms).flatMap((kind) => (readEntries.get(kind) ?? []).flatMap((entry) => container.captures.map((capture) => ({ container, entry, name: camel(capture.name) }))))
+	);
+};
+
+export interface WrappedSlot {
+	readonly container: ContainerFact;
+	readonly entry: ReadEntry;
+	readonly name: string;
+}
+
 export interface ContainerSlot {
 	readonly capture: ContainerCapture;
 	readonly name: string;
@@ -2467,6 +2480,12 @@ export const uncapturedKindsText = ({ names, holder, slot, kinds, line }: Omit<U
 
 export const unwrittenModifierText = ({ kind, modifier, line }: { readonly kind: string; readonly modifier: string; readonly line: number }): string =>
 	`the claim on ${kind} at bindings.scm line ${line} reads the modifier ${modifier}, but no builder has a place to write it. Capture the one token or kind that stands for it, or capture what it holds as a slot`;
+
+export const undeclaredSlotText = ({ kind, slot, line }: { readonly kind: string; readonly slot: string; readonly line: number }): string =>
+	`the claim on ${kind} at bindings.scm line ${line} reads the slot ${slot}, which the vocabulary does not declare on this path in the features the language composes, so no type shows it. Declare it, compose its feature, or capture it under a name the path has`;
+
+export const unreadSlotText = ({ kinds, slot, line }: { readonly kinds: readonly string[]; readonly slot: string; readonly line: number }): string =>
+	`the vocabulary requires the slot ${slot} on this path, and no claim on ${kinds.join(' or ')} reads it (the first at bindings.scm line ${line}), so a read lacks what its type promises. Capture it, or declare it optional`;
 
 export function unenteredForms(input: GrammarInput, routes: GrammarRoutes): string[] {
 	return input.bindings.claims.flatMap((claim, index) => {
