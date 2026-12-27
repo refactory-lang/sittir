@@ -184,7 +184,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly super: typeof F.buildSuper;
 	readonly emptyStatement: typeof F.buildEmptyStatement;
 	readonly defaultCaseLabel: typeof F.buildDefaultCaseLabel;
-	readonly nativeModifier: typeof F.buildNativeModifier;
 	readonly lineComment: typeof F.buildLineComment;
 	readonly blockComment: typeof F.buildBlockComment;
 	readonly characterLiteralPlain: typeof F.buildCharacterLiteralPlain;
@@ -845,7 +844,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		super: F.buildSuper,
 		emptyStatement: F.buildEmptyStatement,
 		defaultCaseLabel: F.buildDefaultCaseLabel,
-		nativeModifier: F.buildNativeModifier,
 		lineComment: F.buildLineComment,
 		blockComment: F.buildBlockComment,
 		characterLiteralPlain: F.buildCharacterLiteralPlain,

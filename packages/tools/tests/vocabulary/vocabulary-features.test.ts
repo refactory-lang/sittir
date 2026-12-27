@@ -48,7 +48,7 @@ export namespace Declaration {
 const ASYNC_AWAIT = feature('async-await', 'export interface AsyncAwait {\n\treadonly asyncAwait: true;\n}', {
 	'declaration.ts': `export namespace Declaration {
 	export interface Function<G extends GrammarMap> {
-		readonly async?: Flag;
+		readonly async?: Modifier;
 	}
 }
 `
@@ -58,7 +58,7 @@ const METHODS = feature('methods', 'export interface Methods {\n\treadonly metho
 	'declaration.ts': `export namespace Declaration {
 	export interface Method<G extends GrammarMap, K extends Under<'declaration.method'> = 'declaration.method'> extends SubKindOf<V.Declaration<G>> {
 		readonly $path: K;
-		readonly static?: Flag;
+		readonly static?: Modifier;
 	}
 	export namespace Method {
 		export interface Getter<G extends GrammarMap, K extends Under<'declaration.method.getter'> = 'declaration.method.getter'> extends SubKindOf<V.Declaration.Method<G>, 'accessor'> {
@@ -184,7 +184,7 @@ describe('plan', () => {
 		const lambda = feature('async-await', 'export interface AsyncAwait {\n\treadonly asyncAwait: true;\n}', {
 			'declaration.ts': `export namespace Declaration {
 	export interface Lambda<G extends GrammarMap> {
-		readonly async?: Flag;
+		readonly async?: Modifier;
 	}
 }
 `
@@ -197,7 +197,7 @@ describe('plan', () => {
 			feature('generators', marker, {
 				'declaration.ts': `export namespace Declaration {
 	export interface Function<G extends GrammarMap> {
-		readonly async: Flag;
+		readonly async: Modifier;
 	}
 }
 `
@@ -208,7 +208,7 @@ describe('plan', () => {
 		expect(await issues({ ...CLEAN, ...generators('export interface Generators extends AsyncAwait {\n\treadonly generators: true;\n}') })).toEqual([]);
 	});
 
-	it('lets a feature require a slot of a kind another adds only when that one extends it', async () => {
+	it('lets a feature require a slot of a kind another adds only when that one extends it, which holds for each kind beneath', async () => {
 		const strict = (marker: string): Record<string, string> =>
 			feature('strict', marker, {
 				'declaration.ts': `export namespace Declaration {
@@ -240,10 +240,9 @@ describe('plan', () => {
 }
 `
 			});
-		expect(await issues({ ...extended, ...beneath('export interface Beneath {\n\treadonly beneath: true;\n}') })).toEqual([
-			'declaration.method.setter.body: required by Strict at declaration.method, and Beneath adds the kind without extending it'
-		]);
-		expect(await issues({ ...extended, ...beneath('export interface Beneath extends Strict {\n\treadonly beneath: true;\n}') })).toEqual([]);
+		const added = plan(await readVocabularySource(vocabulary({ ...extended, ...beneath('export interface Beneath {\n\treadonly beneath: true;\n}') })));
+		expect(added.kinds.get('declaration.method.setter')?.gates.map(({ name }) => name)).toEqual(['Beneath', 'Methods']);
+		expect(added.issues).toEqual([]);
 	});
 
 	it('refuses a feature that requires a slot of a base kind', async () => {
@@ -317,7 +316,7 @@ export namespace Expression {
 				'declaration.ts': `export namespace Declaration {
 	export namespace Function {
 		export interface Arrow<G extends GrammarMap> {
-			readonly async?: Flag;
+			readonly async?: Modifier;
 		}
 	}
 }
@@ -335,7 +334,7 @@ export namespace Expression {
 	export namespace Function {
 		export interface Arrow<G extends GrammarMap, K extends Under<'declaration.function.arrow'> = 'declaration.function.arrow'> extends SubKindOf<V.Declaration.Function<G>> {
 			readonly $path: K;
-			readonly async?: Flag;
+			readonly async?: Modifier;
 		}
 	}
 }
@@ -365,7 +364,7 @@ export namespace Expression {
 				'declaration.ts': `export namespace Declaration {
 	export namespace Function {
 		export interface Arrow<G extends GrammarMap> {
-			readonly async?: Flag;
+			readonly async?: Modifier;
 		}
 	}
 }
@@ -400,43 +399,39 @@ export namespace Expression {
 		]);
 	});
 
-	it('reports a kind refined by a value that is not a kind', async () => {
-		const refined = DECLARATION.replace(
-			'\t}\n}\n',
-			`\t}
-	export interface Public<G extends GrammarMap, K extends Under<'declaration.public'> = 'declaration.public'> extends RefinedBy<V.Declaration<G>, V.Declaration.Function.Any<G>> {
-		readonly $path: K;
-	}
-}
-`
-		);
-		expect(await issues({ ...CLEAN, 'declaration.ts': refined })).toEqual(['declaration.public is refined by Declaration.Function.Any, which is not a kind']);
-	});
-
-	it('refuses a kind refined by a value another feature adds, unless its own feature extends that one', async () => {
+	describe('a fact a path keeps', () => {
+		const FACTS = { 'utils.ts': "export type PathFacts = readonly ['accessLevel'];\n" };
 		const levels = feature('levels', 'export interface Levels {\n\treadonly levels: true;\n}', {
-			'declaration.ts': `export namespace Declaration {
-	export interface Level<G extends GrammarMap, K extends Under<'declaration.level'> = 'declaration.level'> extends SubKindOf<V.Declaration<G>> {
-		readonly $path: K;
+			'access-level.ts': `export namespace AccessLevel {
+	export interface Public<G extends GrammarMap, K extends string = string> {}
+	export interface Hidden<G extends GrammarMap, K extends string = string> {
+		readonly async?: never;
 	}
 }
 `
 		});
-		const exported = (marker: string): Record<string, string> =>
-			feature('exported', marker, {
-				'declaration.ts': `export namespace Declaration {
-	export namespace Function {
-		export interface Exported<G extends GrammarMap, K extends Under<'declaration.function.exported'> = 'declaration.function.exported'> extends RefinedBy<V.Declaration.Function<G>, V.Declaration.Level<G>> {
-			readonly $path: K;
-		}
-	}
-}
-`
-			});
-		expect(await issues({ ...CLEAN, ...levels, ...exported('export interface Exported {\n\treadonly exported: true;\n}') })).toEqual([
-			'declaration.function.exported is refined by declaration.level, which Levels adds, and Exported does not extend it'
-		]);
-		expect(await issues({ ...CLEAN, ...levels, ...exported('export interface Exported extends Levels {\n\treadonly exported: true;\n}') })).toEqual([]);
+		const line = (type: string, marker = 'export interface Visible {\n\treadonly visible: true;\n}'): Record<string, string> =>
+			feature('visible', marker, { 'declaration.ts': `export namespace Declaration {\n\texport interface Function<G extends GrammarMap> {\n\t\treadonly accessLevel?: ${type};\n\t}\n}\n` });
+		const EVERY = 'Modifier<V.AccessLevel.Any<G>>';
+
+		it('gives its paths to the narrowest features among those of the kind, the line that takes the value, and the value', async () => {
+			const gates = async (marker?: string): Promise<readonly string[] | undefined> =>
+				plan(await readVocabularySource(vocabulary({ ...CLEAN, ...FACTS, ...levels, ...line(EVERY, marker) }))).kinds.get('declaration.function.public')?.gates.map(({ name }) => name);
+			expect(await issues({ ...CLEAN, ...FACTS, ...levels, ...line(EVERY) })).toEqual([]);
+			expect(await gates()).toEqual(['Levels', 'Visible']);
+			expect(await gates('export interface Visible extends Levels {\n\treadonly visible: true;\n}')).toEqual(['Visible']);
+		});
+
+		it('is reported where no feature declares a value of it, no kind takes it, a line names what is no value of it, or a kind takes none that no kind above it takes', async () => {
+			expect(await issues({ ...CLEAN, ...FACTS })).toEqual(['accessLevel: a fact a path keeps, and no feature declares a value of it', 'accessLevel: a fact a path keeps, and no kind takes it']);
+			expect(await issues({ ...CLEAN, ...FACTS, ...levels, ...line('Modifier<V.AccessLevel.Private<G>>') })).toEqual([
+				'declaration.function says it takes AccessLevel.Private, which no feature declares as a value of accessLevel'
+			]);
+			expect(await issues({ ...CLEAN, ...FACTS, ...levels, ...line('never') })).toEqual([
+				'accessLevel: a fact a path keeps, and no kind takes it',
+				'declaration.function says it takes no accessLevel, and no kind above it takes one'
+			]);
+		});
 	});
 
 	it('reports a path segment that is also a modifier of the path before it', async () => {
@@ -626,7 +621,7 @@ describe('one owner of a modifier, in a kind and the kinds beneath it', () => {
 	});
 	const flagged = (name: string, at: string, parent = ''): Record<string, string> =>
 		feature(name.toLowerCase(), `export interface ${name}${parent === '' ? '' : ` extends ${parent}`} {\n\treadonly ${name.toLowerCase()}: true;\n}`, {
-			'declaration.ts': `export namespace Declaration {\n${at.replace('FLAG', 'readonly default?: Flag;')}\n}\n`
+			'declaration.ts': `export namespace Declaration {\n${at.replace('FLAG', 'readonly default?: Modifier;')}\n}\n`
 		});
 	const onFunction = 'export interface Function<G extends GrammarMap> {\n\tFLAG\n}';
 	const onInner = 'export namespace Function {\nexport interface Inner<G extends GrammarMap> {\n\tFLAG\n}\n}';
@@ -652,7 +647,7 @@ describe('the synonym collision rule', () => {
 		issues({
 			...CLEAN,
 			'declaration.ts': `${DECLARATION}export interface DeclarationSynonyms {\n${levels}}\n`,
-			'utils.ts': `export interface FlagSynonyms {\n${flags}}\n`
+			'utils.ts': `export interface ModifierSynonyms {\n${flags}}\n`
 		});
 
 	it('passes tables whose every synonym spells one name at each position it has', async () => {
@@ -716,38 +711,23 @@ export interface DeclarationSynonyms {
 		expect(await issues({ ...CLEAN, 'declaration.ts': prefixes })).toEqual(['declaration.port: the synonym slot is the sibling segment declaration.slot']);
 	});
 
-	it('counts a modifier a refinement inherits through RefinedBy as a modifier the refinement has', async () => {
-		const refined = DECLARATION.replace(
-			'\t}\n}\n',
-			`\t}
-	export interface Marker<G extends GrammarMap, K extends Under<'declaration.marker'> = 'declaration.marker'> extends SubKindOf<V.Declaration<G>> {
-		readonly $path: K;
-		readonly sealed?: Flag;
-	}
-	export namespace Function {
-		export interface Marked<G extends GrammarMap, K extends Under<'declaration.function.marked'> = 'declaration.function.marked'> extends RefinedBy<V.Declaration.Function<G>, V.Declaration.Marker<G>> {
-			readonly $path: K;
-		}
-		export namespace Marked {
-			export interface Inner<G extends GrammarMap, K extends Under<'declaration.function.marked.inner'> = 'declaration.function.marked.inner'> extends SubKindOf<V.Declaration.Function.Marked<G>> {
-				readonly $path: K;
-			}
-		}
-	}
-}
-export interface DeclarationSynonyms {
-	readonly inner: 'sealed';
-}
-`
-		);
-		expect(await issues({ ...CLEAN, 'declaration.ts': refined, 'utils.ts': "export interface FlagSynonyms {\n\treadonly sealed: 'inner';\n}\n" })).toEqual([
-			'declaration.function.marked.inner: the synonym sealed is the modifier sealed, which declaration.function.marked has',
-			'#sealed: the synonym inner spells declaration.function.marked.inner, beneath kinds that have the modifier'
-		]);
+	it('counts a modifier of a kind as a modifier of the paths its facts give, unless the value leaves it out', async () => {
+		const levels = (body: string): Record<string, string> =>
+			feature('levels', 'export interface Levels {\n\treadonly levels: true;\n}', {
+				'access-level.ts': `export namespace AccessLevel {\n\texport interface Marked<G extends GrammarMap, K extends string = string> {${body}}\n\texport namespace Marked {\n\t\texport interface Inner<G extends GrammarMap, K extends string = string> {${body}}\n\t}\n}\n`,
+				'declaration.ts':
+					'export namespace Declaration {\n\texport interface Function<G extends GrammarMap> {\n\t\treadonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;\n\t}\n}\n'
+			});
+		const tables = (synonym: string): Record<string, string> => ({
+			'declaration.ts': `${DECLARATION}export interface DeclarationSynonyms {\n\treadonly inner: '${synonym}';\n}\n`,
+			'utils.ts': "export type PathFacts = readonly ['accessLevel'];\n"
+		});
+		expect(await issues({ ...CLEAN, ...tables('async'), ...levels('') })).toEqual(['declaration.function.marked.inner: the synonym async is the modifier async, which declaration.function.marked has']);
+		expect(await issues({ ...CLEAN, ...tables('async'), ...levels(' readonly async?: never; ') })).toEqual([]);
 	});
 
 	it("checks a modifier's synonym against segments beneath every position the modifier applies at, a prefix-only one included", async () => {
-		const prefixed = DECLARATION.replace('\t\treadonly parameters: readonly unknown[];\n', '\t\treadonly parameters: readonly unknown[];\n\t\treadonly pure?: Flag;\n').replace(
+		const prefixed = DECLARATION.replace('\t\treadonly parameters: readonly unknown[];\n', '\t\treadonly parameters: readonly unknown[];\n\t\treadonly pure?: Modifier;\n').replace(
 			'\t}\n}\n',
 			`\t}
 	export namespace Function {
@@ -760,7 +740,7 @@ export interface DeclarationSynonyms {
 }
 `
 		);
-		expect(await issues({ ...CLEAN, 'declaration.ts': prefixed, 'utils.ts': "export interface FlagSynonyms {\n\treadonly pure: 'inner';\n}\n" })).toEqual([
+		expect(await issues({ ...CLEAN, 'declaration.ts': prefixed, 'utils.ts': "export interface ModifierSynonyms {\n\treadonly pure: 'inner';\n}\n" })).toEqual([
 			'#pure: the synonym inner spells declaration.function.port.inner, beneath kinds that have the modifier'
 		]);
 	});
@@ -831,7 +811,7 @@ describe('the generated files', () => {
 				'}',
 				'',
 				"declare module './utils.ts' {",
-				'\tinterface FlagFeatures {',
+				'\tinterface ModifierFeatures {',
 				"\t\treadonly 'declaration.function': { readonly async: features.AsyncAwait };",
 				"\t\treadonly 'declaration.method': { readonly static: object };",
 				"\t\treadonly 'declaration.method.getter': { readonly static: object };",

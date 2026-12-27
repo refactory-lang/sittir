@@ -13,11 +13,22 @@ export type SubKindOf<T extends { readonly $path: string }, Restated extends key
 export type Modified<T, F extends string> = [F] extends [never] ? T : T;
 
 /**
- * An owner refined by one value of an axis many owners share: the owner's members, with a `$path` beneath the owner's,
- * and the members the value's kind adds.
+ * A kind that takes one value of a fact its path keeps: the kind's members, and in place of those the value declares, the value's. A value adds a
+ * member, or leaves one out by declaring it `never`.
  */
-export type RefinedBy<Owner extends { readonly $path: string }, Value extends { readonly $path: string }> = SubKindOf<Owner> &
-	Omit<Value, '$path'>;
+export type RefinedBy<Owner extends { readonly $path: string }, Value> = SubKindOf<Owner, Extract<keyof Owner, keyof Value>> & Value;
+
+declare const modifier: unique symbol;
+
+/**
+ * Marks a modifier. `readonly async?: Modifier` declares one a node's `$modifiers` lists. `readonly accessLevel?: Modifier<Values>` says a kind takes
+ * a fact its path keeps: the kind, and every kind beneath it, has a path for each value of `Values` that its bound admits, and `never` in its place
+ * says that a kind beneath takes none. No value satisfies the marker, and the member itself is no slot.
+ */
+export type Modifier<Values = true> = { readonly [modifier]: Values };
+
+/** The facts a path keeps, in the order it writes them. */
+export type PathFacts = readonly ['extern', 'accessLevel'];
 
 type Composing<C, F, T> = C extends F ? T : Missing<F>;
 
@@ -35,18 +46,14 @@ export interface Missing<F> {
 	readonly $path: `$missing:${string}`;
 }
 
-declare const flag: unique symbol;
+export interface ModifierSynonyms {}
 
-export type Flag = typeof flag;
-
-export interface FlagSynonyms {}
-
-export interface FlagFeatures {}
+export interface ModifierFeatures {}
 
 type Has<C, F, N> = C extends F ? N : never;
 
-type FeatureModifiersAt<G extends GrammarMap, P> = P extends keyof FlagFeatures
-	? { readonly [N in keyof FlagFeatures[P]]-?: Has<G['features'], FlagFeatures[P][N], N> }[keyof FlagFeatures[P]] & string
+type FeatureModifiersAt<G extends GrammarMap, P> = P extends keyof ModifierFeatures
+	? { readonly [N in keyof ModifierFeatures[P]]-?: Has<G['features'], ModifierFeatures[P][N], N> }[keyof ModifierFeatures[P]] & string
 	: never;
 
 type ModifiersAt<G extends GrammarMap, P> = P extends keyof G['modifiers'] ? G['modifiers'][P] & string : FeatureModifiersAt<G, P>;

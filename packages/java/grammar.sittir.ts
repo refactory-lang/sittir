@@ -685,7 +685,6 @@ export default grammar(enrich(base), wire({
 		interface_body: { 'elements:/0/(_kw_semi)': ($) => $.empty_statement },
 		method_invocation: [{ '0/0': ($, original) => (original as FieldRule).content, '0/1': variant('member') }, { 0: field('callee') }],
 		method_invocation_member: { '0/0': orQualifiedSuper, 2: blank(), 'type_arguments:': optionalTypeArguments },
-		modifiers: { 'elements:/0/(_kw_native)': ($) => $.native_modifier },
 		method_reference: { 0: ($, objects) => field('object', orQualifiedSuper($, objects)), 2: ($) => optional(typeArguments($)), 3: field('name') },
 		explicit_constructor_invocation: { 0: variant('unqualified'), 1: variant('qualified') },
 		decimal_floating_point_literal: { 0: variant('point', { default: true }), 1: variant('leading_point'), 2: variant('scientific'), 3: variant('suffixed') },
@@ -787,7 +786,6 @@ export default grammar(enrich(base), wire({
 		constructor_body: reauthored('rejects-valid-syntax', CONSTRUCTOR_PROLOGUE_WITNESSES, ($) =>
 			seq('{', repeat(field('statements', choice($.explicit_constructor_invocation, $.statement))), '}')
 		),
-		native_modifier: vocabulary(() => 'native'),
 		explicit_constructor_invocation: reauthored('semantic-gap', QUALIFIED_CONSTRUCTOR_GAP, ($) =>
 			choice(
 				seq(optional(typeArguments($)), field('constructor', choice($.this, $.super)), field('arguments', $.argument_list), ';'),

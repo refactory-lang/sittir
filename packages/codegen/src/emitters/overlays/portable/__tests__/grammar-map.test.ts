@@ -169,6 +169,11 @@ describe('emitGrammarMap, python', () => {
 		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
 	});
 
+	it("reads a path by its arms at a slot that holds them all where a holder picks one of them, since the slot's builder takes them apart", () => {
+		expect(typeAt(map, 'pattern.expression.parenthesized', 'pattern')).toContain('V.Read<PythonMap, "pattern.expression.collection.list", "case_list_pattern" | "list_pattern">');
+		expect(typeAt(map, 'file', 'statements')).toContain('V.Read<PythonMap, "statement.print">');
+	});
+
 	it('names the arm a folded copy reads by after the kind it is folded into, never by the hidden rule it copies', () => {
 		expect(typeAt(map, 'identifier.qualified', '$arms')).toMatch(/readonly "dotted_name\$\d+": V\.Form</);
 		expect(map).toMatch(/V\.Read<PythonMap, "identifier\.qualified", [^>]*"dotted_name\$\d+"/);

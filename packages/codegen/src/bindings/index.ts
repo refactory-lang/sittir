@@ -1,6 +1,7 @@
 export * from './facts.ts';
 export * from './derive.ts';
 export * from './names.ts';
+export * from './path-facts.ts';
 export * from './routes.ts';
 export * from './input.ts';
 export * from './hash.ts';

@@ -722,16 +722,15 @@ export const pathOf380 = (node: any): any => {
 	const held0 = holds7(node_parameters_items);
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
-	const held2 =
+	const held1 =
 		node_name_items.some((item0: any): any => {
 			const text0 = valueText(item0, fixedText);
 			return text0 !== undefined && /^__.*__$/u.test(text0);
 		}) && holds7(node_parameters_items);
-	const held3 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__new__');
-	const held4 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__init_subclass__');
-	const held5 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__class_getitem__');
-	if (held0 && !held2 && !held3 && !held4 && !held5) return 'declaration.member.method';
-	const held1 =
+	const held2 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__new__');
+	const held3 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__init_subclass__');
+	const held4 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__class_getitem__');
+	const held5 =
 		node_name_items.some((item0: any): any => {
 			const text0 = valueText(item0, fixedText);
 			return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
@@ -742,11 +741,12 @@ export const pathOf380 = (node: any): any => {
 			.filter(isNode)
 			.flatMap((held: any) => anchoredValues(held.$type === 198 ? presentItems(held.items()) : [], 'first'))
 			.some((item0: any) => valueText(item0, fixedText) === 'self');
-	if (held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.member.method';
+	if (held0 && !held1 && !held2 && !held3 && !held4 && !held5) return 'declaration.member.method';
+	if (held1) return 'declaration.member.method.special';
 	if (held2) return 'declaration.member.method.special';
 	if (held3) return 'declaration.member.method.special';
 	if (held4) return 'declaration.member.method.special';
-	if (held5) return 'declaration.member.method.special';
+	if (held5) return 'declaration.member.method.private_name';
 	const held6 = node_name_items.some((item0: any) => valueText(item0, fixedText) === '__init__');
 	if (held6) return 'declaration.member.constructor';
 	return 'declaration.function';

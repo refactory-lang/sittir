@@ -580,6 +580,13 @@
 			"class": "whitespace",
 			"live": "fn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }",
 			"snapshot": "fn f() {"
+		},
+		{
+			"entry": "Functions with an ABI, at every access level",
+			"line": 2,
+			"class": "whitespace",
+			"live": "pub extern fn b() {}",
+			"snapshot": ""
 		}
 	],
 	"typescript": [

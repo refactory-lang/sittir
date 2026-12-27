@@ -33,6 +33,7 @@ const tell = (value: unknown, into: Told): Told => {
 	else if (Array.isArray(value)) for (const item of value) tell(item, into);
 	else if (isStructure(value)) {
 		into.paths.push(value.$path);
+		for (const { spelling } of Object.values((value.$at ?? {}) as Readonly<Record<string, { readonly spelling?: string }>>)) if (spelling !== undefined) into.texts.push(spelling);
 		for (const [slot, held] of Object.entries(value)) if (!slot.startsWith('$') || slot === '$value') tell(held, into);
 	} else if (hasKind(value)) into.raw = true;
 	return into;
@@ -44,14 +45,20 @@ const take = <T>(from: T[], wanted: (item: T) => boolean): T | undefined => {
 	return at < 0 ? undefined : from.splice(at, 1)[0];
 };
 
-const IMPLIED: Readonly<Record<string, readonly string[]>> = { python: ['self'], rust: ['c"', 'b"'] };
+const IMPLIED: Readonly<Record<string, readonly string[]>> = { python: ['self', 'cls'], rust: ['c"', 'b"'] };
+
+const PATH_SPELLS: Readonly<Record<string, readonly { readonly suffix: string; readonly text: (told: string) => string }[]>> = {
+	python: [{ suffix: '.private_name', text: (told) => `__${told}` }]
+};
 
 const untold = (grammar: string, read: Told, leaves: readonly { readonly text: string; readonly path?: string }[]): readonly string[] => {
 	const texts = [...read.texts];
 	const paths = [...read.paths];
 	let { numbers } = read;
 	const inexact = leaves.filter(({ text }) => take(texts, (told) => told === text) === undefined);
+	const spells = (PATH_SPELLS[grammar] ?? []).filter(({ suffix }) => paths.some((told) => told.endsWith(suffix)));
 	return inexact.flatMap(({ text, path }) => {
+		if (spells.some((spell) => take(texts, (told) => spell.text(told) === text) !== undefined)) return [];
 		const whole = take(texts, (told) => told.includes(text));
 		if (whole !== undefined) {
 			texts.push(whole.replace(text, ''));

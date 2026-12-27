@@ -77,8 +77,11 @@ export interface PortableIds {
 	'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method': TSKindId.MethodDeclaration;
 	'declaration.member.method.class': TSKindId.MethodDeclaration;
+	'declaration.member.method.class.private_name': TSKindId.MethodDeclaration;
+	'declaration.member.method.private_name': TSKindId.MethodDeclaration;
 	'declaration.member.method.special': TSKindId.MethodDeclaration;
 	'declaration.member.method.static': TSKindId.MethodDeclaration;
+	'declaration.member.method.static.private_name': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
 		| 314
@@ -978,8 +981,11 @@ export interface PortableTexts {
 	'declaration.member.constructor': never;
 	'declaration.member.method': never;
 	'declaration.member.method.class': never;
+	'declaration.member.method.class.private_name': never;
+	'declaration.member.method.private_name': never;
 	'declaration.member.method.special': never;
 	'declaration.member.method.static': never;
+	'declaration.member.method.static.private_name': never;
 	'declaration.member.type': never;
 	'declaration.parameter': never;
 	'declaration.parameter.identifier': never;
@@ -1282,12 +1288,22 @@ export interface PortableKindsAt {
 	'declaration.member.method': {
 		readonly $path: 'declaration.member.method';
 		readonly class: PortableKindsAt['declaration.member.method.class'];
+		readonly private_name: PortableKindsAt['declaration.member.method.private_name'];
 		readonly special: PortableKindsAt['declaration.member.method.special'];
 		readonly static: PortableKindsAt['declaration.member.method.static'];
 	};
-	'declaration.member.method.class': { readonly $path: 'declaration.member.method.class' };
+	'declaration.member.method.class': {
+		readonly $path: 'declaration.member.method.class';
+		readonly private_name: PortableKindsAt['declaration.member.method.class.private_name'];
+	};
+	'declaration.member.method.class.private_name': { readonly $path: 'declaration.member.method.class.private_name' };
+	'declaration.member.method.private_name': { readonly $path: 'declaration.member.method.private_name' };
 	'declaration.member.method.special': { readonly $path: 'declaration.member.method.special' };
-	'declaration.member.method.static': { readonly $path: 'declaration.member.method.static' };
+	'declaration.member.method.static': {
+		readonly $path: 'declaration.member.method.static';
+		readonly private_name: PortableKindsAt['declaration.member.method.static.private_name'];
+	};
+	'declaration.member.method.static.private_name': { readonly $path: 'declaration.member.method.static.private_name' };
 	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
@@ -2030,6 +2046,7 @@ export interface PortableIsAt {
 		PortableTexts['declaration.member.method']
 	> & {
 		readonly class: PortableIsAt['declaration.member.method.class'];
+		readonly private_name: PortableIsAt['declaration.member.method.private_name'];
 		readonly special: PortableIsAt['declaration.member.method.special'];
 		readonly static: PortableIsAt['declaration.member.method.static'];
 	};
@@ -2038,6 +2055,18 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.class']
+	> & { readonly private_name: PortableIsAt['declaration.member.method.class.private_name'] };
+	'declaration.member.method.class.private_name': PortableGuard<
+		PortableIds['declaration.member.method.class.private_name'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.class.private_name']
+	> & {};
+	'declaration.member.method.private_name': PortableGuard<
+		PortableIds['declaration.member.method.private_name'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.private_name']
 	> & {};
 	'declaration.member.method.special': PortableGuard<
 		PortableIds['declaration.member.method.special'],
@@ -2050,6 +2079,12 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.static']
+	> & { readonly private_name: PortableIsAt['declaration.member.method.static.private_name'] };
+	'declaration.member.method.static.private_name': PortableGuard<
+		PortableIds['declaration.member.method.static.private_name'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.private_name']
 	> & {};
 	'declaration.member.type': PortableGuard<
 		PortableIds['declaration.member.type'],
@@ -3685,7 +3720,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'debug';
 	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'async' | 'privateName';
+		readonly __modifiers__?: 'async';
 	}
 	interface PrintStatementChevron {
 		readonly __modifiers__?: 'suppressNewline';
@@ -4086,13 +4121,13 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly returnType: 'imaginary' | 'privateName' };
 	}
 	interface BlockClassDeclaration {
-		readonly __slotModifiers__?: { readonly statements: 'async' | 'privateName' };
+		readonly __slotModifiers__?: { readonly statements: 'async' };
 	}
 	interface SuiteBlockClassDeclaration {
-		readonly __slotModifiers__?: { readonly blockClassDeclaration: 'async' | 'privateName' };
+		readonly __slotModifiers__?: { readonly blockClassDeclaration: 'async' };
 	}
 	interface DecoratedDefinitionClassDeclaration {
-		readonly __slotModifiers__?: { readonly definition: 'async' | 'privateName' };
+		readonly __slotModifiers__?: { readonly definition: 'async' };
 	}
 	interface AsPatternTarget {
 		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' };

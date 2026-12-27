@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'a2b8507dc280b54b0f2b7dad119182fc6b94ee93885d138eaec6d551458fb13e';
+export const hash = 'e4221ab0527c5aa2fe0f86df3d7b7846297bd99fbace73cf41614adb1bd9f654';
 
 export const renames = {
 	program: 'file',
@@ -112,7 +112,6 @@ export const renames = {
 	regex_flags: 'flags_regex_literal',
 	this: 'receiver_identifier',
 	super: 'super_identifier',
-	accessibility_modifier: 'visibility_modifier',
 	decorator: 'attribute',
 	comment_block: 'block_comment',
 	comment_line: 'line_comment'

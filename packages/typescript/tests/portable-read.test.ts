@@ -220,6 +220,22 @@ describe('the portable read', () => {
 		}
 	});
 
+	it.each([
+		['abstract', 'declaration.member.property.signature.abstract'],
+		['private abstract', 'declaration.member.property.signature.abstract.private'],
+		['protected abstract', 'declaration.member.property.signature.abstract.protected'],
+		['public abstract', 'declaration.member.property.signature.abstract.public']
+	])('reads an auto-accessor marked `%s` with both words in its path, and builds it back', (words, path) => {
+		const source = `abstract class A {\n  ${words} accessor x: number;\n}\n`;
+		expect((firstOf(source) as { readonly members: readonly unknown[] }).members[0]).toEqual({ $path: path, attributes: [], name: 'x', type: 'number' });
+		expect(roundTrip(source)).toBe(source);
+	});
+
+	it.each(['private #x', 'abstract #x', 'private accessor #x', 'abstract accessor #x', 'private abstract accessor #x'])('keeps every word of `%s`, which the parser takes and typescript refuses', (member) => {
+		const source = `abstract class A {\n  ${member}: number;\n}\n`;
+		expect(roundTrip(source)).toBe(source);
+	});
+
 	it('keeps a private name whole where no modifier of its holder writes its #, and reads it as the modifier where one does', () => {
 		for (const source of ['class C {\n  #x = 1;\n  f(o) {\n    return #x in o;\n  }\n}\n', 'class C {\n  #x = 1;\n  f() {\n    let y: typeof this.#x;\n  }\n}\n']) {
 			const carried: unknown[] = [];

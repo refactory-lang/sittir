@@ -3379,8 +3379,8 @@
             "named": true
           },
           {
-            "type": "native_modifier",
-            "named": true
+            "type": "native",
+            "named": false
           },
           {
             "type": "non-sealed",
@@ -5870,8 +5870,8 @@
     "named": true
   },
   {
-    "type": "native_modifier",
-    "named": true
+    "type": "native",
+    "named": false
   },
   {
     "type": "new",

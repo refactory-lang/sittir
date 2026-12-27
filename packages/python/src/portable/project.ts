@@ -3855,55 +3855,112 @@ const placed380_339 = (node: any, container: any): any => {
 			)
 		: -1;
 	const fact1 = factAt(index1, (_position: number) => []);
-	const index2 = attributes_items.findIndex(
-		(decoration: any, position: number) =>
-			isNode(decoration) &&
-			position !== index0 &&
-			position !== index1 &&
-			attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'staticmethod')
-	);
+	const index2 = presentItems(node_name).some((item0: any): any => {
+		const text0 = valueText(item0, fixedText);
+		return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
+	})
+		? attributes_items.findIndex(
+				(decoration: any, position: number) =>
+					isNode(decoration) &&
+					position !== index0 &&
+					position !== index1 &&
+					attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'staticmethod')
+			)
+		: -1;
 	const fact2 = factAt(index2, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
-	const index3 = presentItems(node_parameters)
-		.filter(isNode)
-		.some(
-			(child0: any) =>
-				(child0.$type === 172 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
-					anchoredValues(
-						(child1.$type === 198 ? presentItems(node_parameters_elements_items) : []).filter(
-							(item: any) => valueKind(item) >= 0
-						),
-						'first'
-					).some(
-						(child2: any) =>
-							[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
-							[child2].some((item3: any) => valueKind(item3) === 1)
-					)
-				) &&
-				(child0.$type === 172 ? presentItems(node_parameters_elements) : []).some(
-					(item1: any) => valueKind(item1) === 198
-				)
-		)
+	const index3 = !(index2 >= 0)
 		? attributes_items.findIndex(
 				(decoration: any, position: number) =>
 					isNode(decoration) &&
 					position !== index0 &&
 					position !== index1 &&
 					position !== index2 &&
-					attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'classmethod')
+					attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'staticmethod')
 			)
 		: -1;
 	const fact3 = factAt(index3, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
-	const index4 = attributes_items.findIndex(
+	const index4 =
+		presentItems(node_parameters)
+			.filter(isNode)
+			.some(
+				(child0: any) =>
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+						anchoredValues(
+							(child1.$type === 198 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKind(item) >= 0
+							),
+							'first'
+						).some(
+							(child2: any) =>
+								[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
+								[child2].some((item3: any) => valueKind(item3) === 1)
+						)
+					) &&
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).some(
+						(item1: any) => valueKind(item1) === 198
+					)
+			) &&
+		presentItems(node_name).some((item0: any): any => {
+			const text0 = valueText(item0, fixedText);
+			return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
+		})
+			? attributes_items.findIndex(
+					(decoration: any, position: number) =>
+						isNode(decoration) &&
+						position !== index0 &&
+						position !== index1 &&
+						position !== index2 &&
+						position !== index3 &&
+						attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'classmethod')
+				)
+			: -1;
+	const fact4 = factAt(index4, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
+	const index5 =
+		presentItems(node_parameters)
+			.filter(isNode)
+			.some(
+				(child0: any) =>
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+						anchoredValues(
+							(child1.$type === 198 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKind(item) >= 0
+							),
+							'first'
+						).some(
+							(child2: any) =>
+								[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
+								[child2].some((item3: any) => valueKind(item3) === 1)
+						)
+					) &&
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).some(
+						(item1: any) => valueKind(item1) === 198
+					)
+			) && !(index4 >= 0)
+			? attributes_items.findIndex(
+					(decoration: any, position: number) =>
+						isNode(decoration) &&
+						position !== index0 &&
+						position !== index1 &&
+						position !== index2 &&
+						position !== index3 &&
+						position !== index4 &&
+						attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'classmethod')
+				)
+			: -1;
+	const fact5 = factAt(index5, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
+	const index6 = attributes_items.findIndex(
 		(decoration: any, position: number) =>
 			isNode(decoration) &&
 			position !== index0 &&
 			position !== index1 &&
 			position !== index2 &&
 			position !== index3 &&
+			position !== index4 &&
+			position !== index5 &&
 			attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'override')
 	);
-	const fact4 = factAt(index4, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
-	const index5 = !(index4 >= 0)
+	const fact6 = factAt(index6, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
+	const index7 = !(index6 >= 0)
 		? attributes_items.findIndex(
 				(decoration: any, position: number) =>
 					isNode(decoration) &&
@@ -3912,6 +3969,8 @@ const placed380_339 = (node: any, container: any): any => {
 					position !== index2 &&
 					position !== index3 &&
 					position !== index4 &&
+					position !== index5 &&
+					position !== index6 &&
 					attributes_items_path[position]!.filter(isNode).some(
 						(child0: any) =>
 							(child0.$type === 188 ? presentItems(child0.qualifier()) : [])
@@ -3930,8 +3989,20 @@ const placed380_339 = (node: any, container: any): any => {
 					)
 			)
 		: -1;
-	const fact5 = factAt(index5, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
-	if (!(index0 >= 0 || index1 >= 0 || index2 >= 0 || index3 >= 0 || index4 >= 0 || index5 >= 0)) return undefined;
+	const fact7 = factAt(index7, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
+	if (
+		!(
+			index0 >= 0 ||
+			index1 >= 0 ||
+			index2 >= 0 ||
+			index3 >= 0 ||
+			index4 >= 0 ||
+			index5 >= 0 ||
+			index6 >= 0 ||
+			index7 >= 0
+		)
+	)
+		return undefined;
 	return {
 		path:
 			index0 >= 0
@@ -3939,19 +4010,25 @@ const placed380_339 = (node: any, container: any): any => {
 				: index1 >= 0
 					? 'declaration.member.accessor.setter'
 					: index2 >= 0
-						? 'declaration.member.method.static'
+						? 'declaration.member.method.static.private_name'
 						: index3 >= 0
-							? 'declaration.member.method.class'
-							: undefined,
+							? 'declaration.member.method.static'
+							: index4 >= 0
+								? 'declaration.member.method.class.private_name'
+								: index5 >= 0
+									? 'declaration.member.method.class'
+									: undefined,
 		at: {
 			...(fact0 === undefined ? {} : { getter: fact0 }),
 			...(fact1 === undefined ? {} : { setter: fact1 }),
-			...(fact2 === undefined ? {} : { static: fact2 }),
-			...(fact3 === undefined ? {} : { class: fact3 }),
-			...((fact4 ?? fact5) === undefined ? {} : { override: fact4 ?? fact5 })
+			...((fact2 ?? fact3) === undefined ? {} : { static: fact2 ?? fact3 }),
+			...((fact4 ?? fact5) === undefined ? {} : { class: fact4 ?? fact5 }),
+			...((fact6 ?? fact7) === undefined ? {} : { override: fact6 ?? fact7 })
 		},
-		modifiers: index4 >= 0 || index5 >= 0 ? ['override'] : [],
-		taken: { attributes: [index0, index1, index2, index3, index4, index5].filter((index: number) => index >= 0) }
+		modifiers: index6 >= 0 || index7 >= 0 ? ['override'] : [],
+		taken: {
+			attributes: [index0, index1, index2, index3, index4, index5, index6, index7].filter((index: number) => index >= 0)
+		}
 	};
 };
 const placed380_339_stated1 = (node: any, container: any): any => {
@@ -4056,45 +4133,100 @@ const placed380_339_stated1 = (node: any, container: any): any => {
 			)
 		: -1;
 	const fact1 = factAt(index1, (_position: number) => []);
-	const index2 = attributes_items.findIndex(
-		(decoration: any, position: number) =>
-			isNode(decoration) &&
-			position !== index0 &&
-			position !== index1 &&
-			attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'staticmethod')
-	);
+	const index2 = presentItems(node_name).some((item0: any): any => {
+		const text0 = valueText(item0, fixedText);
+		return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
+	})
+		? attributes_items.findIndex(
+				(decoration: any, position: number) =>
+					isNode(decoration) &&
+					position !== index0 &&
+					position !== index1 &&
+					attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'staticmethod')
+			)
+		: -1;
 	const fact2 = factAt(index2, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
-	const index3 = presentItems(node_parameters)
-		.filter(isNode)
-		.some(
-			(child0: any) =>
-				(child0.$type === 172 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
-					anchoredValues(
-						(child1.$type === 198 ? presentItems(node_parameters_elements_items) : []).filter(
-							(item: any) => valueKind(item) >= 0
-						),
-						'first'
-					).some(
-						(child2: any) =>
-							[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
-							[child2].some((item3: any) => valueKind(item3) === 1)
-					)
-				) &&
-				(child0.$type === 172 ? presentItems(node_parameters_elements) : []).some(
-					(item1: any) => valueKind(item1) === 198
-				)
-		)
+	const index3 = !(index2 >= 0)
 		? attributes_items.findIndex(
 				(decoration: any, position: number) =>
 					isNode(decoration) &&
 					position !== index0 &&
 					position !== index1 &&
 					position !== index2 &&
-					attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'classmethod')
+					attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'staticmethod')
 			)
 		: -1;
 	const fact3 = factAt(index3, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
-	if (!(index0 >= 0 || index1 >= 0 || index2 >= 0 || index3 >= 0)) return undefined;
+	const index4 =
+		presentItems(node_parameters)
+			.filter(isNode)
+			.some(
+				(child0: any) =>
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+						anchoredValues(
+							(child1.$type === 198 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKind(item) >= 0
+							),
+							'first'
+						).some(
+							(child2: any) =>
+								[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
+								[child2].some((item3: any) => valueKind(item3) === 1)
+						)
+					) &&
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).some(
+						(item1: any) => valueKind(item1) === 198
+					)
+			) &&
+		presentItems(node_name).some((item0: any): any => {
+			const text0 = valueText(item0, fixedText);
+			return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
+		})
+			? attributes_items.findIndex(
+					(decoration: any, position: number) =>
+						isNode(decoration) &&
+						position !== index0 &&
+						position !== index1 &&
+						position !== index2 &&
+						position !== index3 &&
+						attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'classmethod')
+				)
+			: -1;
+	const fact4 = factAt(index4, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
+	const index5 =
+		presentItems(node_parameters)
+			.filter(isNode)
+			.some(
+				(child0: any) =>
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).filter(isNode).some((child1: any) =>
+						anchoredValues(
+							(child1.$type === 198 ? presentItems(node_parameters_elements_items) : []).filter(
+								(item: any) => valueKind(item) >= 0
+							),
+							'first'
+						).some(
+							(child2: any) =>
+								[child2].some((item3: any) => valueText(item3, fixedText) === 'cls') &&
+								[child2].some((item3: any) => valueKind(item3) === 1)
+						)
+					) &&
+					(child0.$type === 172 ? presentItems(node_parameters_elements) : []).some(
+						(item1: any) => valueKind(item1) === 198
+					)
+			) && !(index4 >= 0)
+			? attributes_items.findIndex(
+					(decoration: any, position: number) =>
+						isNode(decoration) &&
+						position !== index0 &&
+						position !== index1 &&
+						position !== index2 &&
+						position !== index3 &&
+						position !== index4 &&
+						attributes_items_path[position]!.some((item0: any) => valueText(item0, fixedText) === 'classmethod')
+				)
+			: -1;
+	const fact5 = factAt(index5, (position: number) => textsOf(attributes_items_path[position]!, fixedText));
+	if (!(index0 >= 0 || index1 >= 0 || index2 >= 0 || index3 >= 0 || index4 >= 0 || index5 >= 0)) return undefined;
 	return {
 		path:
 			index0 >= 0
@@ -4102,18 +4234,22 @@ const placed380_339_stated1 = (node: any, container: any): any => {
 				: index1 >= 0
 					? 'declaration.member.accessor.setter'
 					: index2 >= 0
-						? 'declaration.member.method.static'
+						? 'declaration.member.method.static.private_name'
 						: index3 >= 0
-							? 'declaration.member.method.class'
-							: undefined,
+							? 'declaration.member.method.static'
+							: index4 >= 0
+								? 'declaration.member.method.class.private_name'
+								: index5 >= 0
+									? 'declaration.member.method.class'
+									: undefined,
 		at: {
 			...(fact0 === undefined ? {} : { getter: fact0 }),
 			...(fact1 === undefined ? {} : { setter: fact1 }),
-			...(fact2 === undefined ? {} : { static: fact2 }),
-			...(fact3 === undefined ? {} : { class: fact3 })
+			...((fact2 ?? fact3) === undefined ? {} : { static: fact2 ?? fact3 }),
+			...((fact4 ?? fact5) === undefined ? {} : { class: fact4 ?? fact5 })
 		},
 		modifiers: [],
-		taken: { attributes: [index0, index1, index2, index3].filter((index: number) => index >= 0) }
+		taken: { attributes: [index0, index1, index2, index3, index4, index5].filter((index: number) => index >= 0) }
 	};
 };
 const argument_named$235 = (
@@ -4743,16 +4879,9 @@ const declaration_member_method$380 = (
 	const doc_seated = route27(node);
 	const parameters_seated = route44(node);
 	const node_async = node.async();
-	const node_name = node.name();
 	const flags = [
 		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
 			? ['async']
-			: []),
-		...(presentItems(node_name).some((item0: any): any => {
-			const text0 = valueText(item0, fixedText);
-			return text0 !== undefined && /^__(?<name>.*[^_]_?)$/u.test(text0);
-		})
-			? ['privateName']
 			: []),
 		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
 	];
@@ -4776,12 +4905,9 @@ const declaration_member_method$380 = (
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
 	};
-	const structure1 = flags.includes('privateName')
-		? templated(structure0, 'name', /^__(?<name>.*[^_]_?)$/u, ['name'], 'privateName')
-		: structure0;
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure1, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
 		read(item, carried, 1)
 	);
 };
@@ -4838,6 +4964,133 @@ const declaration_member_method_class$380 = (
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const declaration_member_method_class_private_name$380 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const node_parameters = storedRead(node, nativeSlots[380]!.parameters!, 'parameters', '_parameters');
+	const preset0_0 = node_parameters;
+	const preset0_1 = read_elements(preset0_0);
+	const preset0_2 = read_items(preset0_1);
+	const preset0_text = valueText(preset0_2, fixedText);
+	if (!Array.isArray(preset0_2) && preset0_text !== undefined && !['cls'].includes(preset0_text))
+		return kept(node, { reason: 'preset' }, carried);
+	const own = nodeText(node);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.member.method.class.private_name', carried);
+	const name_seated = route32(node);
+	const typeParameters_seated = route33(node);
+	const returnType_seated = route35(node);
+	const statements_seated = route26(node);
+	const doc_seated = route27(node);
+	const parameters_seated = route45(node);
+	const node_async = node.async();
+	const flags = [
+		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['async']
+			: []),
+		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
+	];
+	const structure0 = {
+		$path: 'declaration.member.method.class.private_name',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
+		...(placed === undefined ? {} : { $at: placed.at }),
+		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
+		statements:
+			statements_seated === undefined
+				? []
+				: read(
+						doc_seated !== undefined && Array.isArray(statements_seated)
+							? statements_seated.slice(1)
+							: statements_seated,
+						carried,
+						1
+					),
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+	};
+	const structure1 = templated(
+		structure0,
+		'name',
+		/^__(?<name>.*[^_]_?)$/u,
+		['name'],
+		'declaration.member.method.class.private_name'
+	);
+	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
+	return withHeld(structure1, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const declaration_member_method_private_name$380 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const node_parameters = storedRead(node, nativeSlots[380]!.parameters!, 'parameters', '_parameters');
+	const preset0_0 = node_parameters;
+	const preset0_1 = read_elements(preset0_0);
+	const preset0_2 = read_items(preset0_1);
+	const preset0_text = valueText(preset0_2, fixedText);
+	if (!Array.isArray(preset0_2) && preset0_text !== undefined && !['self'].includes(preset0_text))
+		return kept(node, { reason: 'preset' }, carried);
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, false, 'declaration.member.method.private_name', carried);
+	const name_seated = route32(node);
+	const typeParameters_seated = route33(node);
+	const returnType_seated = route35(node);
+	const statements_seated = route26(node);
+	const doc_seated = route27(node);
+	const parameters_seated = route44(node);
+	const node_async = node.async();
+	const flags = [
+		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['async']
+			: []),
+		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
+	];
+	const structure0 = {
+		$path: 'declaration.member.method.private_name',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
+		...(placed === undefined ? {} : { $at: placed.at }),
+		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
+		statements:
+			statements_seated === undefined
+				? []
+				: read(
+						doc_seated !== undefined && Array.isArray(statements_seated)
+							? statements_seated.slice(1)
+							: statements_seated,
+						carried,
+						1
+					),
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+	};
+	const structure1 = templated(
+		structure0,
+		'name',
+		/^__(?<name>.*[^_]_?)$/u,
+		['name'],
+		'declaration.member.method.private_name'
+	);
+	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
+	return withHeld(structure1, held, placed === undefined ? undefined : placed.taken, (item: any) =>
 		read(item, carried, 1)
 	);
 };
@@ -4992,6 +5245,63 @@ const declaration_member_method_static$380 = (
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
 	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
+		read(item, carried, 1)
+	);
+};
+const declaration_member_method_static_private_name$380 = (
+	node: any,
+	held: any,
+	placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.member.method.static.private_name', carried);
+	const name_seated = route32(node);
+	const typeParameters_seated = route33(node);
+	const parameters_seated = route34(node);
+	const returnType_seated = route35(node);
+	const statements_seated = route26(node);
+	const doc_seated = route27(node);
+	const node_async = node.async();
+	const flags = [
+		...(keywordItems(node_async, 'async', 74).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['async']
+			: []),
+		...((placed === undefined ? [] : placed.modifiers).includes('override') ? ['override'] : [])
+	];
+	const structure0 = {
+		$path: 'declaration.member.method.static.private_name',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
+		...(placed === undefined ? {} : { $at: placed.at }),
+		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
+		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
+		statements:
+			statements_seated === undefined
+				? []
+				: read(
+						doc_seated !== undefined && Array.isArray(statements_seated)
+							? statements_seated.slice(1)
+							: statements_seated,
+						carried,
+						1
+					),
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+	};
+	const structure1 = templated(
+		structure0,
+		'name',
+		/^__(?<name>.*[^_]_?)$/u,
+		['name'],
+		'declaration.member.method.static.private_name'
+	);
+	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
+	return withHeld(structure1, held, placed === undefined ? undefined : placed.taken, (item: any) =>
 		read(item, carried, 1)
 	);
 };
@@ -13243,12 +13553,18 @@ const read380 = (
 			return declaration_member_method$380(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.class':
 			return declaration_member_method_class$380(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.class.private_name':
+			return declaration_member_method_class_private_name$380(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.private_name':
+			return declaration_member_method_private_name$380(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.special':
 			return textIsOneOf(valueText(node.name(), fixedText), ['__class_getitem__', '__init_subclass__', '__new__'])
 				? declaration_member_method_special$380$picked0(node, held, placed, carried, mode, extra)
 				: declaration_member_method_special$380(node, held, placed, carried, mode, extra);
 		case 'declaration.member.method.static':
 			return declaration_member_method_static$380(node, held, placed, carried, mode, extra);
+		case 'declaration.member.method.static.private_name':
+			return declaration_member_method_static_private_name$380(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}
