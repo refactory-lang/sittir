@@ -1,4 +1,4 @@
-import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
+import { assemblePredicted, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { collectKindEntries } from '../model/kind-discriminant.ts';
@@ -169,7 +169,7 @@ describe('terminated separated lists', () => {
 			emitFactories({
 				grammar: 'rust',
 				nodeMap,
-				generatedIdTables: rustIdTables,
+				generatedIdTables: withFixtureLexicalRanks(rustIdTables),
 				reparseHosts: REPARSE_HOSTS,
 				triviaKinds: ['block_comment', 'line_comment']
 			})

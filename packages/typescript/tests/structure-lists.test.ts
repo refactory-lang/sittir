@@ -8,7 +8,7 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { verifyStructure: 'runtime', nodeStorage: 'object' }))
 };
 
-describe.each(['arena', 'object'] as const)('a terminator preference, its structure verified at run time, in %s storage', (storage) => {
+describe.each([['arena', 'takes one of'], ['object', 'holds one value, not a list']] as const)('a terminator preference, its structure verified at run time, in %s storage', (storage, refusal) => {
 	const ts = engines[storage];
 	const statement = () => ts.parse('debugger;\n').$query().$descendants.ofType(ts.kinds.DebuggerStatement).at(0)!;
 
@@ -17,8 +17,13 @@ describe.each(['arena', 'object'] as const)('a terminator preference, its struct
 		expect(String(ts.render(node.$with.terminator(node.terminator()!)))).toBe('debugger;');
 	});
 
+	it('names a built leaf it refuses by its text', () => {
+		const node = ts.build.debuggerStatement();
+		expect(() => node.$with.terminator(ts.build.identifier('x') as never)).toThrow('DebuggerStatement.terminator: takes one of "\\n", ";", not "x"');
+	});
+
 	it('refuses a list, at the edit', () => {
 		const node = statement();
-		expect(() => node.$with.terminator([node.terminator()!] as never)).toThrow('DebuggerStatement.terminator: holds one value, not a list');
+		expect(() => node.$with.terminator([node.terminator()!] as never)).toThrow(`DebuggerStatement.terminator: ${refusal}`);
 	});
 });

@@ -31,6 +31,7 @@ Wrong code is text that the language's parser or compiler refuses, or that reads
 The user decided this for every rule of the kind on 2026-12-25 ("Write it; 'runtime' throws"), after deciding it for keys a kind doesn't have (2026-11-29: "I just don't want to give up runtime performance for a redundant check") and for parentheses (2026-12-23).
 
 - **One check always runs.** A text is tested against the pattern of the leaf it becomes, because the text decides which leaf that is.
+- **An option takes only its own values, in every mode.** A value that is none of the slot's kind ids or texts is refused at the call, with the name of the slot. The refusal is reached only when no case matched, so a right value costs nothing extra, and such a value can't be printed. An option takes the kind id itself: `{ $type: kinds.Semi }` is refused too (the user, 2026-12-26).
 - **Checks are code.** The generator writes a kind's checks as tests on kind ids and slots. No generated table is read at run time, and nothing is looked up by a name (the user, 2026-12-23 and 2026-12-25). The keys and slots that `'runtime'` checks today still come from a table, `hooks.structure`; the rules of sections 8 and 9 don't join it.
 - **A check that is off costs nothing.** No argument is made for it and no function is called.
 - **Reading refuses nothing and marks nothing.** The parser accepted the source, so the node is read. It doesn't say that it breaks a rule, nor whether it was parsed or built. Who wants to know builds it again under `'runtime'`, as the validators do.
@@ -188,7 +189,7 @@ A node of such a kind is typed with the branch or without it (the user, 2026-11-
 
 ### A setter crosses arms
 
-Setting a slot that only another arm holds gives that arm and clears the slots only the old arm held (the user, 2026-11-23): on the `= 1` of rust's `#[a = 1]`, `$with.arguments(x)` gives `(x)`. A slot every arm holds keeps its value. Clearing a slot its arm requires is a type error, unless the choice has an empty arm. By default a setter checks nothing beyond the types. An edit that gets past them and leaves the node in no arm is written as it is, and `'runtime'` throws (the user, 2026-12-26, on the check that every setter of such a choice ran: "That simply shouldn't be there"). That check is [still in the code](https://github.com/refactory-lang/sittir/issues/1709).
+Setting a slot that only another arm holds gives that arm and clears the slots only the old arm held (the user, 2026-11-23): on the `= 1` of rust's `#[a = 1]`, `$with.arguments(x)` gives `(x)`. A slot every arm holds keeps its value. Clearing a slot its arm requires is a type error, unless the choice has an empty arm. By default a setter checks nothing beyond the types. An edit that gets past them and leaves the node in no arm is written as it is, and `'runtime'` throws (the user, 2026-12-26, on the check that every setter of such a choice ran: "That simply shouldn't be there").
 
 This is not an [exclusion](#9-what-one-node-may-hold-exclusions). An arm says which slots a node has. An exclusion forbids two facts that the arm has room for, and there a setter clears nothing.
 

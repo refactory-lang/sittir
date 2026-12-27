@@ -1,9 +1,8 @@
 import { bootstrapDir, isBootstrapped } from '../../bootstrap/bootstrap.ts';
 import { beforeAll, describe as suite, expect, it } from 'vitest';
 import { stripTypes } from '../../__tests__/helpers/strip-types.ts';
-import { emitted, typeProbe } from '../../__tests__/helpers/emitted-package.ts';
+import { emitted, typeProbe, type EmittedPackage } from '../../__tests__/helpers/emitted-package.ts';
 import { runLoose, type LooseBuilders } from '../../__tests__/helpers/loose-module.ts';
-import type { EmitAllResult } from '../emit.ts';
 import { isNodeValue, SOURCE } from '@sittir/common/utils';
 
 const describe = suite.skipIf(!isBootstrapped(bootstrapDir()));
@@ -180,7 +179,7 @@ describe('an option chain is refused by name when an option bag is two or more h
 
 describe('a forwarder whose option bag is one hop away is supported', () => {
 	let factories: string;
-	let pkg: EmitAllResult;
+	let pkg: EmittedPackage;
 
 	beforeAll(async () => {
 		({ factories, pkg } = await emitted(oneLevel));
