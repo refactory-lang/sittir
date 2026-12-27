@@ -8046,7 +8046,7 @@ The node kinds a slot of several kinds takes besides those it holds: the kinds o
 The node kinds a slot takes besides those it holds, each with the one of the slot's kinds it is put into (`taker`). It is the one answer to where a node goes: the types, the routes and the generated placement functions (`emitters/place.ts`) all read it, so a builder, a setter and a parsed node's setter put a node into the same kind. At a slot that holds one kind, that kind takes the node. At a slot of several, the kind is chosen in this order:
 
 1. the only kind that takes the node and writes nothing of its own (`kindsTakenAlone`);
-2. the only kind that takes it bare (`kindsTakenBare`), unless that one gives way to the slot's default (`givesWay`): then no kind takes the node;
+2. the only kind that takes it bare (`kindsTakenBare`), if it takes it by the text it writes around it (`takesNodeBare`); if not, no kind takes the node;
 3. the slot's declared default, when that takes it and holds no list;
 4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
 
@@ -8108,15 +8108,27 @@ For each kind, the node kinds it takes without writing anything of its own: what
 
 The model asks it to choose a slot's kind for a node or a text. The coercer has the same answer as code for a text (`_takesAlone`); for a node it calls the slot's placement function.
 
-### `packages/codegen/src/compiler/model/from.ts::givesWay`
+### `packages/codegen/src/compiler/model/from.ts::takesNodeBare`
 
-Whether a kind gives way to a slot's declared default: it writes text of its own, and its content slot holds some of the kinds the default's holds. Where both take expressions, the default says which expressions stand in the slot. A node that the default refuses is then refused, though the other kind could hold it: java's `throw` holds every expression, but a sum given as the arm of a switch that runs statements is no `throw`. A default that takes other nodes than its neighbour says nothing about the neighbour's, so a computed key beside a quoted one still takes an expression. Nothing gives way to a default that holds a list, because that default only says which kind an array builds.
+Whether a kind of a slot takes a node nobody named that kind for, by the text it writes around the node. It does where that text is
 
-The model asks it when it chooses a slot's kind for a lone node (`takerOf`), and the slot's placement function is generated from that choice.
+- nothing else a caller could have meant, because the slot holds one kind, or the grammar declares the kind the slot's default;
+- marks on both sides, none of them a word (`( … )`, `${ … }`);
+- text that every other kind of the slot starts, or ends, with as well: the `:` of a typescript return type. Where the text is a mark, a kind that is only a fixed word is left out of the comparison, since no node goes into it: java's modifiers hold `native` beside the annotations.
+
+Everything is read from the kinds' normalized rules (`writtenBy`); no slot or kind is listed. It is asked of the one kind that can hold the node, after that kind is chosen (`takerOf`), so a node that several kinds can hold stays refused: leaving out the kinds that refuse it first would put C#'s `b` in `a?…` into `[b]`, because `.b` is out.
+
+### `packages/codegen/src/compiler/model/from.ts::writtenBy`
+
+What a kind always writes, in order: its fixed texts as strings, and each slot it writes as that slot. An optional part gives its slots and no text; a choice gives the arm that writes text, where one does. A layout token is no text.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsRefusingBareNodes`
+
+The kinds of a slot that could hold a node but take it only where the caller names them (`takesNodeBare`). Stamped on the slot as `refusesBare`.
 
 ### `packages/codegen/src/compiler/model/from.ts::addsNoText`
 
-Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it never gives way to a slot's default (`givesWay`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
+Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it takes a node bare wherever it alone can hold it (`takesNodeBare`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
@@ -8845,6 +8857,14 @@ The slot a kind's items stand in, and the kind that has that slot: a list's elem
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 
 Stamps how a slot derives its bare routes, once. A second stamp throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::refusesBare`
+
+The kinds of the slot a caller has to name to put a node into them (`from.ts::kindsRefusingBareNodes`). The node model writes it, and the loose printer reads it there: it keeps the builder call of such a kind where it drops the others'.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampRefusesBare`
+
+Gives the slot the derivation of `refusesBare`, read when the node model is written.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::bareRoutes`
 

@@ -306,27 +306,31 @@ export function rebuildFormatLoose() {
 								ts.build.returnStatement(
 									ts.build.object(
 										ts.build.spreadElement('format'),
-										ts.build.parenthesizedExpression(
-											ts.build.binaryExpressionDefault({
-												left: ts.build.binaryExpressionDefault({
-													left: 'trivia',
-													operator: ts.kinds.BangEqEq,
-													right: ts.kinds.Undefined
-												}),
-												operator: ts.kinds.AmpAmp,
-												right: ts.build.object('trivia')
-											})
+										ts.build.spreadElement(
+											ts.build.parenthesizedExpression(
+												ts.build.binaryExpressionDefault({
+													left: ts.build.binaryExpressionDefault({
+														left: 'trivia',
+														operator: ts.kinds.BangEqEq,
+														right: ts.kinds.Undefined
+													}),
+													operator: ts.kinds.AmpAmp,
+													right: ts.build.object('trivia')
+												})
+											)
 										),
-										ts.build.parenthesizedExpression(
-											ts.build.binaryExpressionDefault({
-												left: ts.build.binaryExpressionDefault({
-													left: 'kinds',
-													operator: ts.kinds.BangEqEq,
-													right: ts.kinds.Undefined
-												}),
-												operator: ts.kinds.AmpAmp,
-												right: ts.build.object('kinds')
-											})
+										ts.build.spreadElement(
+											ts.build.parenthesizedExpression(
+												ts.build.binaryExpressionDefault({
+													left: ts.build.binaryExpressionDefault({
+														left: 'kinds',
+														operator: ts.kinds.BangEqEq,
+														right: ts.kinds.Undefined
+													}),
+													operator: ts.kinds.AmpAmp,
+													right: ts.build.object('kinds')
+												})
+											)
 										)
 									)
 								)

@@ -3002,7 +3002,10 @@
                   "name": "value",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "arrow_expression_clause"
+                    "name": "arrow_expression_clause",
+                    "annotations": {
+                      "default": true
+                    }
                   }
                 },
                 {
@@ -3621,7 +3624,10 @@
               "name": "body",
               "content": {
                 "type": "SYMBOL",
-                "name": "arrow_expression_clause"
+                "name": "arrow_expression_clause",
+                "annotations": {
+                  "default": true
+                }
               }
             },
             {
@@ -9436,7 +9442,8 @@
           "annotations": {
             "variant": "select_clause",
             "variantOf": "_select_or_group_clause",
-            "definedBy": "enrich"
+            "definedBy": "enrich",
+            "default": true
           }
         }
       ]

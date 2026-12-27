@@ -886,7 +886,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		expression_statement: {
-			0: variant('terminated')
+			0: variant('terminated', { default: true })
 		},
 
 		match_arm: [

@@ -37,7 +37,7 @@ describe('where a node goes in the grammars', () => {
 
 	it('opens no kind that takes only its own body there', async () => {
 		const { nodeMap } = await emitReadyModel('typescript');
-		expect(takerAt(nodeMap, 'class_body', 'members', 'statement_block')).toBe('class_static_block');
+		expect(takerAt(nodeMap, 'class_body', 'members', 'statement_block')).toBeUndefined();
 		expect(takerAt(nodeMap, 'class_body', 'members', 'yield_expression')).toBeUndefined();
 	});
 
@@ -60,5 +60,43 @@ describe('where a node goes in the grammars', () => {
 		expect(placementAt(nodeMap, 'while_statement', 'body', 'identifier')).toEqual({ kind: 'identifier', taker: 'suite_inline', takerWithLeading: 'suite_block' });
 		expect(placementAt(nodeMap, 'while_statement', 'body', 'if_statement')).toEqual({ kind: 'if_statement', taker: 'suite_block' });
 		expect(placementAt(nodeMap, 'class_definition', 'body', 'identifier')?.takerWithLeading).toBe('suite_block_class_declaration');
+	});
+
+	it('puts no bare node into a kind that writes a word or a mark on one side, at any depth', async () => {
+		const { nodeMap: go } = await emitReadyModel('go');
+		expect(takerAt(go, 'select_statement', 'cases', 'identifier')).toBeUndefined();
+		expect(takerAt(go, 'block', 'statements', 'const_spec_explicit')).toBeUndefined();
+		const { nodeMap: rust } = await emitReadyModel('rust');
+		expect(takerAt(rust, 'field_initializer_list_elements', 'item', 'call_expression')).toBeUndefined();
+		const { nodeMap: python } = await emitReadyModel('python');
+		expect(takerAt(python, 'dictionary', 'elements', 'call')).toBeUndefined();
+		expect(takerAt(python, 'set_comprehension', 'clauses', 'await')).toBeUndefined();
+	});
+
+	it('puts a bare node into a kind whose marks enclose it', async () => {
+		const { nodeMap: go } = await emitReadyModel('go');
+		expect(takerAt(go, 'if_statement', 'alternative', 'identifier')).toBe('block');
+		const { nodeMap: typescript } = await emitReadyModel('typescript');
+		expect(takerAt(typescript, 'template_string', 'elements', 'identifier')).toBe('template_substitution');
+	});
+
+	it('puts a bare node into a kind whose text every kind of the slot writes', async () => {
+		const { nodeMap: typescript } = await emitReadyModel('typescript');
+		expect(takerAt(typescript, 'function_declaration', 'return_type', 'array_type')).toBe('type_annotation');
+		expect(takerAt(typescript, 'if_statement', 'alternative', 'return_statement')).toBe('else_clause');
+		const { nodeMap: java } = await emitReadyModel('java');
+		expect(takerAt(java, 'modifiers', 'elements', 'scoped_identifier')).toBe('marker_annotation');
+		expect(takerAt(java, 'class_declaration', 'extends', 'annotated_type')).toBe('superclass');
+	});
+
+	it('puts a bare node into the kind the grammar declares the default, whatever that writes', async () => {
+		const { nodeMap: python } = await emitReadyModel('python');
+		expect(takerAt(python, 'print_statement', 'content', 'call')).toBe('print_statement_plain');
+		expect(takerAt(python, 'elif_clause', 'alternative', 'call')).toBe('else_clause');
+		const { nodeMap: rust } = await emitReadyModel('rust');
+		expect(takerAt(rust, 'expression_statement', 'content', 'call_expression')).toBe('expression_statement_terminated');
+		const { nodeMap: csharp } = await emitReadyModel('csharp');
+		expect(takerAt(csharp, 'method_declaration', 'body', 'invocation_expression')).toBe('arrow_expression_clause');
+		expect(takerAt(csharp, 'query_expression', 'select_or_group_clause', 'invocation_expression')).toBe('select_clause');
 	});
 });

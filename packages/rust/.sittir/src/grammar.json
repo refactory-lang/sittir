@@ -77,7 +77,8 @@
           "name": "expression_statement_terminated",
           "annotations": {
             "variant": "terminated",
-            "variantOf": "expression_statement"
+            "variantOf": "expression_statement",
+            "default": true
           }
         },
         {

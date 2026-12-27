@@ -70,7 +70,7 @@ export function rebuildKeywordOpenersPythonLoose() {
 							body: 'i',
 							clauses: [
 								py.build.forInClause({ target: 'i', iterables: [py.build.parenthesizedExpression('a')] }),
-								py.build.parenthesizedExpression('i')
+								py.build.ifClause(py.build.parenthesizedExpression('i'))
 							]
 						})
 					})

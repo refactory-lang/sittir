@@ -37,7 +37,7 @@ describe('a lone node in a slot that declares a default', () => {
 		expect(await nodesTakenAt(DEFAULTS, 'entry', 'key')).toEqual(['call', 'fragment', 'sum', 'update']);
 	});
 
-	it('goes into the only kind that can hold it where no default is declared', async () => {
-		expect(await nodesTakenAt('', 'rule', 'body')).toEqual(['sum']);
+	it('goes nowhere where no default is declared and the only kind that can hold it writes a word', async () => {
+		expect(await nodesTakenAt('', 'rule', 'body')).toEqual([]);
 	});
 });

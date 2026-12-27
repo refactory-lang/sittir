@@ -90,7 +90,7 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 The first of these that applies decides, in the types and at run time alike:
 
 1. **Its own kind.** The slot holds it: the node goes in as it is.
-2. **The one kind that can hold it.** A kind that writes text of its own gives way to the slot's declared default where both hold some of the same nodes: there the default says which of them stand in the slot, and the others are refused. The arm of a java `switch` that runs statements takes a call, as an expression statement, and refuses `x + 1`, which only a `throw` could hold.
+2. **The one kind that can hold it,** if it takes a bare node by [what it writes around it](#what-a-kind-may-write-around-it); if not, the node is refused. The arm of a java `switch` that runs statements takes a call, as an expression statement, and refuses `x + 1`, which only a `throw` could hold. A node that several kinds can hold isn't given to one of them because the others are refused: C#'s `a?…` given `b` is neither `a?.b` nor `a?[b]`.
 3. **The one that writes nothing of its own,** all the way down, where several can hold it. What prints is then the node's own text. A comment before the node ends its line. So where that kind stays on the line it opens on, and the slot also holds a list that starts on a new one, the node goes into the list: python's `whileStatement({ condition, body: foo })` is `while a: foo`, and with `# note` before `foo` it is a block that holds both.
 4. **The slot's declared default,** where it is no list and can hold the node. In java, C# and typescript an expression given where a statement goes becomes an expression statement this way (the user, 2026-12-23): typescript's `ifStatement({ condition, consequence: call })` is `if (c) f();`.
 5. **The only item of the list** that an array at the slot builds: `node` means `[node]` (the user, 2026-12-24). Python's `whileStatement({ condition, body: ifStatement })` is a loop with that one statement in it, and go's `returnType: (Map)` is `((Map))`. A slot takes what the list's own builder takes. A kind of the slot that takes one item of its list this way takes every item that no other kind of the slot can hold: go's `ifStatement({ …, alternative: call })` is `else { a() }`, as it is for a name.
@@ -113,7 +113,7 @@ A kind takes a bare node only in one of these cases (the user, 2026-12-26):
 
 Otherwise the types refuse the node, and the caller names the kind. So rust's `{ ..g() }`, python's `{**x}` and go's `default: a()` are never written for a bare `g()`, `x` or `a()`. A line break or an indent that a kind brings with it is layout, not text.
 
-The generator reads all of this from the grammar; no slot or kind is listed by name. Today the builders hold back only a word that a kind folds into itself: rust's `lineComment` takes no bare doc comment, `visibilityModifier` no bare path, and java's `parenthesizedExpression` no `a.b` for `(a.b.this)` (the user, 2026-11-08: "Approve both", then "Keep it general (Recommended)"). The rest is [being built](https://github.com/refactory-lang/sittir/issues/1710).
+The generator reads all of this from the grammar; no slot or kind is listed by name. A word that a kind folds into itself is never written for a bare node, not even at a slot of one kind: rust's `lineComment` takes no bare doc comment, `visibilityModifier` no bare path, and java's `parenthesizedExpression` no `a.b` for `(a.b.this)` (the user, 2026-11-08: "Approve both", then "Keep it general (Recommended)").
 
 ### Texts, numbers and booleans
 

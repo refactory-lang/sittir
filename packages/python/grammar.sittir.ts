@@ -593,13 +593,14 @@ export default grammar(enrich(base), wire({
 		},
 		if_statement: [
 			{ 4: ($) => optional(field('alternative', choice($.elif_clause, $.else_clause))), 5: blank() },
-			{ '4/0/0/0': arm.default }
+			{ '4/0/0/1': arm.default }
 		],
 		elif_clause: [
 			{ 3: ($) => seq(field('consequence', $._suite), optional(field('alternative', choice($.elif_clause, $.else_clause)))) },
-			{ '3/1/0/0/0': arm.default }
+			{ '3/1/0/0/1': arm.default }
 		],
 		if_clause: { 1: field('condition') },
+		print_statement: { '(print_statement_plain)': arm.default },
 
 		assignment: { '1/0': variant('untyped'), '1/1': variant('uninitialized'), '1/2': variant('typed') },
 
