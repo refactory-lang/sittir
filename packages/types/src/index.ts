@@ -996,6 +996,10 @@ type IsSingleType<T> = [T] extends [{ readonly $type: number }] ? (IsUnion<T> ex
  * is `never` has no coercer, so a bag could never be built from it — that
  * arm stays the node alone. Without a namespace map the discriminant itself
  * is the tag.
+ *
+ * A bag that is its row's projection is the same at every `Depth` and
+ * `Visited`, so it is a type of its own that names neither: the checker then
+ * makes it once, and not again for each path of bare hops that leads here.
  */
 type TagEachArm<
 	T,
@@ -1004,20 +1008,38 @@ type TagEachArm<
 	Depth extends number[],
 	NsMap,
 	Visited extends number[] = []
-> = T extends infer U
-	? U extends { readonly $type: infer K extends keyof NsMap }
+> =
+	| Admit<T>
+	| TaggedProjections<T, Scalars, Strings, NsMap>
+	| ([Unprojected<T, Scalars, Strings, NsMap>] extends [never] ? never : TaggedConfigs<Unprojected<T, Scalars, Strings, NsMap>, Scalars, Strings, Depth, NsMap, Visited>);
+
+/** @internal — the tagged bag of each member of `T` whose row has a {@link LooseProjection}. */
+type TaggedProjections<T, Scalars, Strings, NsMap> = T extends { readonly $type: infer K extends keyof NsMap }
+	? NsMap[K] extends { readonly Kind: infer Name extends number }
+		? [Name] extends [never]
+			? never
+			: [LooseProjection<T, Scalars, Strings, NsMap>] extends [never]
+				? never
+				: { $type: Name } & LooseProjection<T, Scalars, Strings, NsMap>
+		: never
+	: never;
+
+/** @internal — the members of `T` that take a tagged bag and have no {@link LooseProjection} for it. */
+type Unprojected<T, Scalars, Strings, NsMap> = T extends { readonly $type: infer K extends number }
+	? K extends keyof NsMap
 		? NsMap[K] extends { readonly Kind: infer Name extends number }
-			? [Name] extends [never]
-				? Admit<U>
-				:
-						| ({ $type: Name } & ([LooseProjection<U, Scalars, Strings, NsMap>] extends [never]
-								? LooseConfigOf<U, Scalars, Strings, [...Depth, 0], NsMap, Visited>
-								: LooseProjection<U, Scalars, Strings, NsMap>))
-						| Admit<U>
-			: Admit<U>
-		: U extends { readonly $type: infer K extends number }
-			? ({ $type: K } & LooseConfigOf<U, Scalars, Strings, [...Depth, 0], NsMap, Visited>) | Admit<U>
+			? [Name, LooseProjection<T, Scalars, Strings, NsMap>] extends [infer Tag, never]
+				? [Tag] extends [never]
+					? never
+					: T
+				: never
 			: never
+		: T
+	: never;
+
+/** @internal — the tagged bag of each member of `T`, projected from the kind's own interface. */
+type TaggedConfigs<T, Scalars, Strings, Depth extends number[], NsMap, Visited extends number[]> = T extends { readonly $type: infer K extends number }
+	? { $type: K extends keyof NsMap ? (NsMap[K] extends { readonly Kind: infer Name } ? Name : never) : K } & LooseConfigOf<T, Scalars, Strings, [...Depth, 0], NsMap, Visited>
 	: never;
 
 /**
