@@ -23,8 +23,8 @@ function errorsOf(grammar: string, map: string, lines: readonly string[], before
 }
 
 const FIRST: readonly (readonly [grammar: string, map: string, paths: readonly string[]])[] = [
-	['java', 'JavaMap', ['clause.case.switch', 'declaration.constant', 'declaration.type.interface', 'statement.switch']],
-	['python', 'PythonMap', ['declaration.type.type_alias', 'declaration.type_parameter', 'declaration.type_parameter.parameters', 'declaration.type_parameter.variadic']]
+	['java', 'JavaMap', ['clause.case.switch', 'declaration.constant', 'declaration.type.interface', 'statement.loop.counted', 'statement.switch', 'statement.throw']],
+	['python', 'PythonMap', ['expression.lambda', 'declaration.type.type_alias', 'declaration.type_parameter', 'declaration.type_parameter.parameters', 'declaration.type_parameter.variadic']]
 ];
 
 describe('a program whose first portable line gives a read back to its path', () => {

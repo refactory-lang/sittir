@@ -2172,9 +2172,15 @@ A path's input as a structure: the input of what reads as that path (`FormsRead`
 
 ### `packages/types/src/vocabulary/input.ts::MemberInput`
 
-What a place takes, from what it reads as: for a structure the read itself, its input (`Inputs`), and the shorter forms the place allows, down to its bare text and its nodes. A list becomes the list of its items' inputs.
+What a place takes, from what it reads as: for a structure the read itself, its input (`_Inputs`), and the shorter forms the place allows, down to its bare text and its nodes. A list becomes the list of its items' inputs.
 
 The read adds no value, since every read fits its own input, and leaving it out changes no answer in principle. It is named so that a read given back to its place is found in the union as the same type. Otherwise the compiler compares the two structures, level by level. In a program that has compared nothing yet, that can take more type instantiations than one statement may use. And three levels down it stops comparing, answers that the two fit, and keeps that answer for the rest of the program, also where they don't.
+
+### `packages/types/src/vocabulary/input.ts::_Inputs`
+
+A read type's members, each as its input (`Member`).
+
+The underscore is part of how it works. TypeScript 7 keeps the members of a union in the order of their names and gives a value to them in that order, and `_` sorts after every capital letter. In `MemberInput`'s union the read therefore stands ahead of its input, and a read given back is taken as the same type. Under a name such as `Inputs`, which sorts ahead of `Sequence` or `Throw`, the compiler compares the structures first, and the first line of a program can exceed the limit of type instantiations.
 
 ### `packages/types/src/vocabulary/input.ts::AtSlot`
 
