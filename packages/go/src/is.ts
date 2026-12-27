@@ -4063,79 +4063,238 @@ export interface IsGuards {
 	): v is NarrowTo<T, TSKindId.DefaultCaseLabel>;
 }
 
-const _supertype_constSpec_ids = new Set<number>([278, 277]);
-const _supertype_varSpec_ids = new Set<number>([293, 294]);
-const _supertype_type_ids = new Set<number>([
-	1, 170, 238, 172, 176, 180, 173, 175, 183, 274, 275, 276, 185, 177, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
-	27, 28, 29, 30, 168
-]);
-const _supertype_simpleType_ids = new Set<number>([
-	1, 170, 238, 172, 176, 180, 173, 175, 183, 274, 275, 276, 185, 177, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
-	27, 28, 29, 30
-]);
-const _supertype_fieldDeclaration_ids = new Set<number>([280, 281]);
-const _supertype_channelType_ids = new Set<number>([274, 275, 276]);
-const _supertype_statement_ids = new Set<number>([
-	152, 165, 154, 191, 192, 194, 195, 270, 271, 197, 204, 205, 206, 207, 283, 284, 285, 282, 211, 214, 217, 198, 200,
-	201, 202, 203, 186, 189
-]);
-const _supertype_simpleStatement_ids = new Set<number>([191, 192, 194, 195, 270, 271, 197]);
-const _supertype_assignmentStatement_ids = new Set<number>([270, 271]);
-const _supertype_forStatement_ids = new Set<number>([283, 284, 285, 282]);
-const _supertype_rangeClause_ids = new Set<number>([287, 288, 289]);
-const _supertype_expression_ids = new Set<number>([
-	236, 237, 225, 226, 291, 292, 272, 273, 228, 229, 230, 1, 231, 235, 239, 240, 123, 124, 126, 127, 125, 110, 111, 112,
-	113, 115, 116, 117, 118, 119, 120, 121, 122, 129, 130, 131, 132, 133, 134, 246, 247, 248, 249, 220
-]);
-const _supertype_callExpression_ids = new Set<number>([272, 273]);
-const _supertype_sliceExpression_ids = new Set<number>([291, 292]);
-const _supertype_escapeSequence_ids = new Set<number>([105, 106, 107, 108, 109]);
-const _supertype_intLiteral_ids = new Set<number>([123, 124, 126, 127, 125]);
-const _supertype_floatLiteral_ids = new Set<number>([110, 111, 112, 113]);
-const _supertype_imaginaryLiteral_ids = new Set<number>([115, 116, 117, 118, 119, 120, 121, 122]);
-const _supertype_runeLiteral_ids = new Set<number>([129, 130, 131, 132, 133, 134]);
-const _supertype_comment_ids = new Set<number>([102, 103]);
-const _supertype_intLiteralOctal_ids = new Set<number>([126, 127]);
-const _supertype_runeLiteralEscaped_ids = new Set<number>([130, 131, 132, 133, 134]);
-const _supertype_layout_ids = new Set<number>([136, 137, 138, 139, 140, 141, 142, 143]);
-const _members = new Map<number, ReadonlySet<number>>([
-	[TSKindId.ConstSpec, _supertype_constSpec_ids],
-	[TSKindId.VarSpec, _supertype_varSpec_ids],
-	[TSKindId.SimpleType, _supertype_simpleType_ids],
-	[TSKindId.FieldDeclaration, _supertype_fieldDeclaration_ids],
-	[TSKindId.ChannelType, _supertype_channelType_ids],
-	[TSKindId.Statement, _supertype_statement_ids],
-	[TSKindId.SimpleStatement, _supertype_simpleStatement_ids],
-	[TSKindId.AssignmentStatement, _supertype_assignmentStatement_ids],
-	[TSKindId.ForStatement, _supertype_forStatement_ids],
-	[TSKindId.RangeClause, _supertype_rangeClause_ids],
-	[TSKindId.Expression, _supertype_expression_ids],
-	[TSKindId.CallExpression, _supertype_callExpression_ids],
-	[TSKindId.SliceExpression, _supertype_sliceExpression_ids],
-	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
-	[TSKindId.IntLiteral, _supertype_intLiteral_ids],
-	[TSKindId.FloatLiteral, _supertype_floatLiteral_ids],
-	[TSKindId.ImaginaryLiteral, _supertype_imaginaryLiteral_ids],
-	[TSKindId.RuneLiteral, _supertype_runeLiteral_ids],
-	[TSKindId.IntLiteralOctal, _supertype_intLiteralOctal_ids],
-	[TSKindId.RuneLiteralEscaped, _supertype_runeLiteralEscaped_ids],
-	[TSKindId.PrimitiveType, new Set<number>([15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30])]
-]);
-const _single = new Map<number, ReadonlySet<number>>();
-function _kinds(kind: number): ReadonlySet<number> {
-	const members = _members.get(kind);
-	if (members !== undefined) return members;
-	let single = _single.get(kind);
-	if (single === undefined) _single.set(kind, (single = new Set([kind])));
-	return single;
+function _holds_constSpec(kind: number): boolean {
+	return kind === 277 || kind === 278;
+}
+
+function _holds_varSpec(kind: number): boolean {
+	return kind === 293 || kind === 294;
+}
+
+function _holds_type(kind: number): boolean {
+	return kind < 175
+		? kind < 168
+			? kind === 1 || (kind >= 15 && kind <= 30)
+			: kind === 168 || kind === 170 || kind === 172 || kind === 173
+		: kind < 185
+			? (kind >= 175 && kind <= 177) || kind === 180 || kind === 183
+			: kind === 185 || kind === 238 || (kind >= 274 && kind <= 276);
+}
+
+function _holds_simpleType(kind: number): boolean {
+	return kind < 180
+		? kind < 170
+			? kind === 1 || (kind >= 15 && kind <= 30)
+			: kind === 170 || kind === 172 || kind === 173 || (kind >= 175 && kind <= 177)
+		: kind < 185
+			? kind === 180 || kind === 183
+			: kind === 185 || kind === 238 || (kind >= 274 && kind <= 276);
+}
+
+function _holds_fieldDeclaration(kind: number): boolean {
+	return kind === 280 || kind === 281;
+}
+
+function _holds_channelType(kind: number): boolean {
+	return kind >= 274 && kind <= 276;
+}
+
+function _holds_statement(kind: number): boolean {
+	return kind < 197
+		? kind < 186
+			? kind === 152 || kind === 154 || kind === 165
+			: kind < 191
+				? kind === 186 || kind === 189
+				: kind === 191 || kind === 192 || kind === 194 || kind === 195
+		: kind < 214
+			? kind === 197 || kind === 198 || (kind >= 200 && kind <= 207) || kind === 211
+			: kind < 270
+				? kind === 214 || kind === 217
+				: kind === 270 || kind === 271 || (kind >= 282 && kind <= 285);
+}
+
+function _holds_simpleStatement(kind: number): boolean {
+	return kind < 197
+		? kind === 191 || kind === 192 || kind === 194 || kind === 195
+		: kind === 197 || kind === 270 || kind === 271;
+}
+
+function _holds_assignmentStatement(kind: number): boolean {
+	return kind === 270 || kind === 271;
+}
+
+function _holds_forStatement(kind: number): boolean {
+	return kind >= 282 && kind <= 285;
+}
+
+function _holds_rangeClause(kind: number): boolean {
+	return kind >= 287 && kind <= 289;
+}
+
+function _holds_expression(kind: number): boolean {
+	return kind < 228
+		? kind < 129
+			? kind === 1 || (kind >= 110 && kind <= 113) || (kind >= 115 && kind <= 127)
+			: (kind >= 129 && kind <= 134) || kind === 220 || kind === 225 || kind === 226
+		: kind < 246
+			? (kind >= 228 && kind <= 231) || (kind >= 235 && kind <= 237) || kind === 239 || kind === 240
+			: (kind >= 246 && kind <= 249) || kind === 272 || kind === 273 || kind === 291 || kind === 292;
+}
+
+function _holds_callExpression(kind: number): boolean {
+	return kind === 272 || kind === 273;
+}
+
+function _holds_sliceExpression(kind: number): boolean {
+	return kind === 291 || kind === 292;
+}
+
+function _holds_escapeSequence(kind: number): boolean {
+	return kind >= 105 && kind <= 109;
+}
+
+function _holds_intLiteral(kind: number): boolean {
+	return kind >= 123 && kind <= 127;
+}
+
+function _holds_floatLiteral(kind: number): boolean {
+	return kind >= 110 && kind <= 113;
+}
+
+function _holds_imaginaryLiteral(kind: number): boolean {
+	return kind >= 115 && kind <= 122;
+}
+
+function _holds_runeLiteral(kind: number): boolean {
+	return kind >= 129 && kind <= 134;
+}
+
+function _holds_comment(kind: number): boolean {
+	return kind === 102 || kind === 103;
+}
+
+function _holds_intLiteralOctal(kind: number): boolean {
+	return kind === 126 || kind === 127;
+}
+
+function _holds_runeLiteralEscaped(kind: number): boolean {
+	return kind >= 130 && kind <= 134;
+}
+
+function _holds_layout(kind: number): boolean {
+	return kind >= 136 && kind <= 143;
+}
+
+function _holds_primitiveType(kind: number): boolean {
+	return kind >= 15 && kind <= 30;
 }
 
 export function isMember(kind: number, type: number): boolean {
-	return _kinds(kind).has(type);
+	if ((type | 0) !== type) return false;
+	switch (kind) {
+		case TSKindId.ConstSpec:
+			return _holds_constSpec(type);
+		case TSKindId.VarSpec:
+			return _holds_varSpec(type);
+		case TSKindId.SimpleType:
+			return _holds_simpleType(type);
+		case TSKindId.FieldDeclaration:
+			return _holds_fieldDeclaration(type);
+		case TSKindId.ChannelType:
+			return _holds_channelType(type);
+		case TSKindId.Statement:
+			return _holds_statement(type);
+		case TSKindId.SimpleStatement:
+			return _holds_simpleStatement(type);
+		case TSKindId.AssignmentStatement:
+			return _holds_assignmentStatement(type);
+		case TSKindId.ForStatement:
+			return _holds_forStatement(type);
+		case TSKindId.RangeClause:
+			return _holds_rangeClause(type);
+		case TSKindId.Expression:
+			return _holds_expression(type);
+		case TSKindId.CallExpression:
+			return _holds_callExpression(type);
+		case TSKindId.SliceExpression:
+			return _holds_sliceExpression(type);
+		case TSKindId.EscapeSequence:
+			return _holds_escapeSequence(type);
+		case TSKindId.IntLiteral:
+			return _holds_intLiteral(type);
+		case TSKindId.FloatLiteral:
+			return _holds_floatLiteral(type);
+		case TSKindId.ImaginaryLiteral:
+			return _holds_imaginaryLiteral(type);
+		case TSKindId.RuneLiteral:
+			return _holds_runeLiteral(type);
+		case TSKindId.IntLiteralOctal:
+			return _holds_intLiteralOctal(type);
+		case TSKindId.RuneLiteralEscaped:
+			return _holds_runeLiteralEscaped(type);
+		case TSKindId.PrimitiveType:
+			return _holds_primitiveType(type);
+		default:
+			return kind === type;
+	}
 }
 
 export function membersOf(kind: number): readonly number[] {
-	return [..._kinds(kind)];
+	switch (kind) {
+		case TSKindId.ConstSpec:
+			return [278, 277];
+		case TSKindId.VarSpec:
+			return [293, 294];
+		case TSKindId.SimpleType:
+			return [
+				1, 170, 238, 172, 176, 180, 173, 175, 183, 274, 275, 276, 185, 177, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+				26, 27, 28, 29, 30
+			];
+		case TSKindId.FieldDeclaration:
+			return [280, 281];
+		case TSKindId.ChannelType:
+			return [274, 275, 276];
+		case TSKindId.Statement:
+			return [
+				152, 165, 154, 191, 192, 194, 195, 270, 271, 197, 204, 205, 206, 207, 283, 284, 285, 282, 211, 214, 217, 198,
+				200, 201, 202, 203, 186, 189
+			];
+		case TSKindId.SimpleStatement:
+			return [191, 192, 194, 195, 270, 271, 197];
+		case TSKindId.AssignmentStatement:
+			return [270, 271];
+		case TSKindId.ForStatement:
+			return [283, 284, 285, 282];
+		case TSKindId.RangeClause:
+			return [287, 288, 289];
+		case TSKindId.Expression:
+			return [
+				236, 237, 225, 226, 291, 292, 272, 273, 228, 229, 230, 1, 231, 235, 239, 240, 123, 124, 126, 127, 125, 110, 111,
+				112, 113, 115, 116, 117, 118, 119, 120, 121, 122, 129, 130, 131, 132, 133, 134, 246, 247, 248, 249, 220
+			];
+		case TSKindId.CallExpression:
+			return [272, 273];
+		case TSKindId.SliceExpression:
+			return [291, 292];
+		case TSKindId.EscapeSequence:
+			return [105, 106, 107, 108, 109];
+		case TSKindId.IntLiteral:
+			return [123, 124, 126, 127, 125];
+		case TSKindId.FloatLiteral:
+			return [110, 111, 112, 113];
+		case TSKindId.ImaginaryLiteral:
+			return [115, 116, 117, 118, 119, 120, 121, 122];
+		case TSKindId.RuneLiteral:
+			return [129, 130, 131, 132, 133, 134];
+		case TSKindId.IntLiteralOctal:
+			return [126, 127];
+		case TSKindId.RuneLiteralEscaped:
+			return [130, 131, 132, 133, 134];
+		case TSKindId.PrimitiveType:
+			return [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
+		default:
+			return [kind];
+	}
 }
 
 function _vg<G extends object>(guard: G, variants: object): G {
@@ -4165,18 +4324,16 @@ function _at<G extends object>(
 
 // Runtime: every guard holds through the one kind test it is built with; an engine's `ofType` reads the same test.
 export function guardsWith(test: KindTest): IsGuards {
-	const _g = (id: number) => {
-		const kinds = _kinds(id);
-		return (v: unknown): boolean => typeof v !== 'number' && test(v, kinds);
-	};
-	const _mg = (kind: number) => {
-		const kinds = _kinds(kind);
-		return (v: unknown): boolean => test(v, kinds);
-	};
-	const _sg =
-		(kinds: ReadonlySet<number>) =>
+	const _ng =
+		(holds: (kind: number) => boolean) =>
 		(v: unknown): boolean =>
-			test(v, kinds);
+			typeof v !== 'number' && test(v, holds);
+	const _sg =
+		(holds: (kind: number) => boolean) =>
+		(v: unknown): boolean =>
+			test(v, holds);
+	const _g = (id: number) => _ng((kind: number): boolean => kind === id);
+	const _mg = (id: number) => _sg((kind: number): boolean => kind === id);
 	const _kind_ConstSpecExplicit_guard = _g(TSKindId.ConstSpecExplicit);
 	const _kind_ConstSpecImplicit_guard = _g(TSKindId.ConstSpecImplicit);
 	const _kind_VarSpecTyped_guard = _g(TSKindId.VarSpecTyped);
@@ -4343,7 +4500,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_RawStringLiteralContent_guard = _g(TSKindId.RawStringLiteralContent);
 	const _kind_InterpretedStringLiteralContent_guard = _g(TSKindId.InterpretedStringLiteralContent);
 	const _kind_LineBreak_guard = _mg(TSKindId.LineBreak);
-	const _kind_PrimitiveType_guard = _mg(TSKindId.PrimitiveType);
+	const _kind_PrimitiveType_guard = _sg(_holds_primitiveType);
 	const _kind_DefaultCaseLabel_guard = _mg(TSKindId.DefaultCaseLabel);
 	const _form_ImportSpecList_guard = _vg(_g(TSKindId.ImportSpecList), {
 		importSpecs: _at(_kind_ImportSpecList_guard, 'importSpecs', _kind_ImportSpecs_guard, false, '_import_specs')
@@ -4376,60 +4533,60 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _form_LiteralElement_guard = _vg(_g(TSKindId.LiteralElement), {
 		elidedLiteralValue: _at(_kind_LiteralElement_guard, 'content', _kind_ElidedLiteralValue_guard, true)
 	});
-	const _supertype_constSpec_guard = _vg(_mg(153), {
+	const _supertype_constSpec_guard = _vg(_sg(_holds_constSpec), {
 		explicit: _kind_ConstSpecExplicit_guard,
 		implicit: _kind_ConstSpecImplicit_guard
 	});
-	const _supertype_varSpec_guard = _vg(_mg(155), {
+	const _supertype_varSpec_guard = _vg(_sg(_holds_varSpec), {
 		typed: _kind_VarSpecTyped_guard,
 		inferred: _kind_VarSpecInferred_guard
 	});
-	const _supertype_fieldDeclaration_guard = _vg(_mg(179), {
+	const _supertype_fieldDeclaration_guard = _vg(_sg(_holds_fieldDeclaration), {
 		named: _kind_FieldDeclarationNamed_guard,
 		embedded: _kind_FieldDeclarationEmbedded_guard
 	});
-	const _supertype_channelType_guard = _vg(_mg(184), {
+	const _supertype_channelType_guard = _vg(_sg(_holds_channelType), {
 		bidirectional: _kind_ChannelTypeBidirectional_guard,
 		sendOnly: _kind_ChannelTypeSendOnly_guard,
 		receiveOnly: _kind_ChannelTypeReceiveOnly_guard
 	});
-	const _supertype_assignmentStatement_guard = _vg(_mg(196), {
+	const _supertype_assignmentStatement_guard = _vg(_sg(_holds_assignmentStatement), {
 		plain: _kind_AssignmentStatementPlain_guard,
 		compound: _kind_AssignmentStatementCompound_guard
 	});
-	const _supertype_forStatement_guard = _vg(_mg(208), {
+	const _supertype_forStatement_guard = _vg(_sg(_holds_forStatement), {
 		condition: _kind_ForStatementCondition_guard,
 		clause: _kind_ForStatementClause_guard,
 		range: _kind_ForStatementRange_guard,
 		bare: _kind_ForStatementBare_guard
 	});
-	const _supertype_rangeClause_guard = _vg(_mg(210), {
+	const _supertype_rangeClause_guard = _vg(_sg(_holds_rangeClause), {
 		bare: _kind_RangeClauseBare_guard,
 		assign: _kind_RangeClauseAssign_guard,
 		define: _kind_RangeClauseDefine_guard
 	});
-	const _supertype_callExpression_guard = _vg(_mg(221), {
+	const _supertype_callExpression_guard = _vg(_sg(_holds_callExpression), {
 		allocation: _kind_CallExpressionAllocation_guard,
 		call: _kind_CallExpressionCall_guard
 	});
-	const _supertype_sliceExpression_guard = _vg(_mg(227), {
+	const _supertype_sliceExpression_guard = _vg(_sg(_holds_sliceExpression), {
 		simple: _kind_SliceExpressionSimple_guard,
 		full: _kind_SliceExpressionFull_guard
 	});
-	const _supertype_escapeSequence_guard = _vg(_mg(241), {
+	const _supertype_escapeSequence_guard = _vg(_sg(_holds_escapeSequence), {
 		simple: _kind_EscapeSequenceSimple_guard,
 		octal: _kind_EscapeSequenceOctal_guard,
 		hex: _kind_EscapeSequenceHex_guard,
 		unicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
 		unicodeWide: _kind_EscapeSequenceUnicodeWide_guard
 	});
-	const _supertype_floatLiteral_guard = _vg(_mg(243), {
+	const _supertype_floatLiteral_guard = _vg(_sg(_holds_floatLiteral), {
 		point: _kind_FloatLiteralPoint_guard,
 		leadingPoint: _kind_FloatLiteralLeadingPoint_guard,
 		scientific: _kind_FloatLiteralScientific_guard,
 		hex: _kind_FloatLiteralHex_guard
 	});
-	const _supertype_imaginaryLiteral_guard = _vg(_mg(244), {
+	const _supertype_imaginaryLiteral_guard = _vg(_sg(_holds_imaginaryLiteral), {
 		decimal: _kind_ImaginaryLiteralDecimal_guard,
 		binary: _kind_ImaginaryLiteralBinary_guard,
 		octal: _kind_ImaginaryLiteralOctal_guard,
@@ -4439,22 +4596,22 @@ export function guardsWith(test: KindTest): IsGuards {
 		floatScientific: _kind_ImaginaryLiteralFloatScientific_guard,
 		floatHex: _kind_ImaginaryLiteralFloatHex_guard
 	});
-	const _supertype_comment_guard = _vg(_sg(_supertype_comment_ids), {
+	const _supertype_comment_guard = _vg(_sg(_holds_comment), {
 		line: _kind_CommentLine_guard,
 		block: _kind_CommentBlock_guard
 	});
-	const _supertype_intLiteralOctal_guard = _vg(_mg(286), {
+	const _supertype_intLiteralOctal_guard = _vg(_sg(_holds_intLiteralOctal), {
 		prefixed: _kind_IntLiteralOctalPrefixed_guard,
 		legacy: _kind_IntLiteralOctalLegacy_guard
 	});
-	const _supertype_runeLiteralEscaped_guard = _vg(_mg(290), {
+	const _supertype_runeLiteralEscaped_guard = _vg(_sg(_holds_runeLiteralEscaped), {
 		hex: _kind_RuneLiteralEscapedHex_guard,
 		octal: _kind_RuneLiteralEscapedOctal_guard,
 		unicodeFixed: _kind_RuneLiteralEscapedUnicodeFixed_guard,
 		unicodeWide: _kind_RuneLiteralEscapedUnicodeWide_guard,
 		simple: _kind_RuneLiteralEscapedSimple_guard
 	});
-	const _supertype_simpleStatement_guard = _vg(_mg(190), {
+	const _supertype_simpleStatement_guard = _vg(_sg(_holds_simpleStatement), {
 		expression: _kind_ExpressionStatement_guard,
 		send: _kind_SendStatement_guard,
 		inc: _kind_IncStatement_guard,
@@ -4462,13 +4619,13 @@ export function guardsWith(test: KindTest): IsGuards {
 		assignment: _supertype_assignmentStatement_guard,
 		shortVar: _kind_ShortVarDeclaration_guard
 	});
-	const _supertype_intLiteral_guard = _vg(_mg(242), {
+	const _supertype_intLiteral_guard = _vg(_sg(_holds_intLiteral), {
 		decimal: _kind_IntLiteralDecimal_guard,
 		binary: _kind_IntLiteralBinary_guard,
 		octal: _supertype_intLiteralOctal_guard,
 		hex: _kind_IntLiteralHex_guard
 	});
-	const _supertype_runeLiteral_guard = _vg(_mg(245), {
+	const _supertype_runeLiteral_guard = _vg(_sg(_holds_runeLiteral), {
 		plain: _kind_RuneLiteralPlain_guard,
 		escaped: _supertype_runeLiteralEscaped_guard
 	});
@@ -4629,19 +4786,19 @@ export function guardsWith(test: KindTest): IsGuards {
 				readonly $type: number;
 			},
 			k: number
-		): boolean => typeof v !== 'number' && test(v, _kinds(k)),
+		): boolean => typeof v !== 'number' && test(v, (type: number): boolean => isMember(k, type)),
 		constSpec: _supertype_constSpec_guard,
 		varSpec: _supertype_varSpec_guard,
-		type: _sg(_supertype_type_ids),
-		simpleType: _mg(169),
+		type: _sg(_holds_type),
+		simpleType: _sg(_holds_simpleType),
 		fieldDeclaration: _supertype_fieldDeclaration_guard,
 		channelType: _supertype_channelType_guard,
-		statement: _mg(188),
+		statement: _sg(_holds_statement),
 		simpleStatement: _supertype_simpleStatement_guard,
 		assignmentStatement: _supertype_assignmentStatement_guard,
 		forStatement: _supertype_forStatement_guard,
 		rangeClause: _supertype_rangeClause_guard,
-		expression: _mg(219),
+		expression: _sg(_holds_expression),
 		callExpression: _supertype_callExpression_guard,
 		sliceExpression: _supertype_sliceExpression_guard,
 		escapeSequence: _supertype_escapeSequence_guard,
@@ -4652,7 +4809,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		comment: _supertype_comment_guard,
 		intLiteralOctal: _supertype_intLiteralOctal_guard,
 		runeLiteralEscaped: _supertype_runeLiteralEscaped_guard,
-		layout: _sg(_supertype_layout_ids),
+		layout: _sg(_holds_layout),
 		sourceFileText: _kind_SourceFileText_guard,
 		dot: _kind_Dot_guard,
 		blankIdentifier: _kind_BlankIdentifier_guard,

@@ -2,16 +2,18 @@ import type { NodeMap } from '../types.ts';
 import { guaranteesOne } from '@sittir/model/multiplicity';
 import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { RenderRule } from '@sittir/model/rule';
-import { AbstractAssembledCompound, AssembledSupertype, foldedKindOf, canonicalSeparatedListField, isFoldedCopy, isMultiple, nodeOfRef, isRequired, ownedSlotsOf, slotWrittenAt, type NodeBackedRef } from './node-map.ts';
+import { AbstractAssembledCompound, AssembledSupertype, foldedKindOf, canonicalSeparatedListField, isFixedTextLeaf, isFoldedCopy, isMultiple, nodeOfRef, isRequired, ownedSlotsOf, slotWrittenAt, type NodeBackedRef } from './node-map.ts';
+import { matchesWordShape } from '../../util/word-matcher.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import { isOwnText } from './interior.ts';
+import { bareInteriorText, isOwnText } from './interior.ts';
+import { defaultFormOf, pinnedPropertiesOf } from './refine-forms.ts';
 import { heldSlotOf, onlyNodeKind } from './wrapper-chain.ts';
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from './node-map.ts';
 import { constructorHolderOf } from './factories.ts';
-import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentContentKindNames, transparentWrapperContentSlot, classifyKindsForResolver } from './shared.ts';
+import { bareValueSlot, classifyChildFactorySurface, classifyFactoryShape, fromBareInput, isSlotBearingCompound, lexedContentSlot, soleSlotFacts, transparentContentKindNames, transparentWrapperContentSlot, classifyKindsForResolver } from './shared.ts';
 import { classifyFromEmission } from './shared.ts';
-import { AssembledList, AssembledEnvelope, AssembledEnum, isNodeRef, isTerminalValue, storageKindIdByNameOf, storageKindOfRef, storageNodeOf } from './node-map.ts';
+import { AssembledList, AssembledEnvelope, AssembledEnum, holdsFixedText, isNodeRef, isTerminalValue, storageKindIdByNameOf, storageKindOfRef, storageNodeOf } from './node-map.ts';
 import type { NodeOrTerminal } from './node-map.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from './slot-kinds.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
@@ -207,13 +209,14 @@ function opensOnNewLine(kind: string, nodeMap: NodeMap): boolean {
 	return first?.type === SYMBOL && nodeMap.layout.has(first.name);
 }
 
-function furtherItemsOf(placed: readonly NodePlacement[], own: ReadonlySet<string>, { branchKinds, forms }: ResolvedArms, nodeMap: NodeMap): readonly NodePlacement[] {
+function furtherItemsOf(placed: readonly NodePlacement[], own: ReadonlySet<string>, arms: ResolvedArms, nodeMap: NodeMap): readonly NodePlacement[] {
+	const { branchKinds, forms } = arms;
 	const formsOf = (branch: string): readonly string[] => forms.get(branch) ?? [branch];
 	const taken = new Map(branchKinds.map((branch) => [branch, new Set(formsOf(branch).flatMap((form) => [...kindsTakenAround(form, nodeMap)]))]));
 	const known = new Set([...own, ...placed.map(({ kind }) => kind)]);
 	return [...taken].flatMap(([taker, items]) => {
 		const held = new Set(formsOf(taker).flatMap((form) => contentOf(form, nodeMap)?.holds ?? []));
-		const takesAnItem = placed.some((one) => one.taker === taker && items.has(one.kind) && !held.has(one.kind));
+		const takesAnItem = takesNodeBare(taker, arms, nodeMap) && placed.some((one) => one.taker === taker && items.has(one.kind) && !held.has(one.kind));
 		const onlyHere = (kind: string): boolean => [...taken].every(([other, others]) => other === taker || !others.has(kind));
 		return takesAnItem ? [...items].filter((kind) => !known.has(kind) && onlyHere(kind)).map((kind) => ({ kind, taker })) : [];
 	});
@@ -246,6 +249,11 @@ export function placedSlotOf(kind: string, nodeMap: NodeMap): AssembledNontermin
 	return node === undefined ? undefined : (bareSlotOf(node, nodeMap) ?? heldContentSlot(node, nodeMap) ?? listSlotOf(node, nodeMap));
 }
 
+export function kindsRefusingBareNodes(slot: AssembledNonterminal, nodeMap: NodeMap): readonly string[] {
+	const arms = armsOf(slot, nodeMap);
+	return arms.branchKinds.filter((branch) => kindsTakenBare(branch, nodeMap).size > 0 && !takesNodeBare(branch, arms, nodeMap));
+}
+
 export function itemSlotAt(slot: AssembledNonterminal, nodeMap: NodeMap, within: ReadonlySet<string> = new Set()): AssembledNonterminal | undefined {
 	if (isMultiple(slot)) return slot;
 	const { list, forms } = armsOf(slot, nodeMap);
@@ -258,7 +266,7 @@ function takerOf(kind: string, arms: ResolvedArms, nodeMap: NodeMap, entered: Re
 	const inAnyForm = (branch: string, test: (form: string) => boolean): boolean => (forms.get(branch) ?? [branch]).some(test);
 	const alone = branchKinds.filter((branch) => inAnyForm(branch, (form) => takesAlone(form, kind, nodeMap, entered)));
 	const takers = alone.length > 0 ? alone : branchKinds.filter((branch) => inAnyForm(branch, (form) => kindsTakenBare(form, nodeMap).has(kind)));
-	if (takers.length === 1) return defaultArm !== undefined && givesWay(takers[0]!, defaultArm, nodeMap) ? undefined : takers[0];
+	if (takers.length === 1) return takesNodeBare(takers[0]!, arms, nodeMap) ? takers[0] : undefined;
 	const holdsOne = defaultArm !== undefined && !holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap);
 	if (holdsOne && (alone.includes(defaultArm) || inAnyForm(defaultArm, (form) => kindsTakenBare(form, nodeMap).has(kind)))) return defaultArm;
 	return list !== undefined && inAnyForm(list, (form) => placesNode(form, kind, nodeMap, entered)) ? list : undefined;
@@ -276,20 +284,6 @@ export function kindsTakenBare(kind: string, nodeMap: NodeMap): ReadonlySet<stri
 	const taken = known.get(kind) ?? acceptedBy(kind, nodeMap, new Set());
 	known.set(kind, taken);
 	return taken;
-}
-
-const givesWayByNodeMap = new WeakMap<NodeMap, Map<string, boolean>>();
-
-function givesWay(branch: string, defaultArm: string, nodeMap: NodeMap): boolean {
-	const known = givesWayByNodeMap.get(nodeMap) ?? new Map<string, boolean>();
-	givesWayByNodeMap.set(nodeMap, known);
-	const key = `${branch} ${defaultArm}`;
-	const held = known.get(key);
-	if (held !== undefined) return held;
-	const byDefault = new Set(branch === defaultArm || addsNoText(branch, nodeMap) || holdsList(nodeMap.nodes.get(defaultArm)!, nodeMap) ? [] : bareSlotKinds(defaultArm, nodeMap));
-	const answer = byDefault.size > 0 && bareSlotKinds(branch, nodeMap)?.some((kind) => byDefault.has(kind)) === true;
-	known.set(key, answer);
-	return answer;
 }
 
 export function kindsTakenByDefault(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
@@ -374,7 +368,7 @@ export function addsNoText(kind: string, nodeMap: NodeMap): boolean {
 		content !== undefined &&
 		(!(storage instanceof AssembledList) || writesOneItemAlone(storage)) &&
 		storage.slots.every((slot) => slot.name === content.name || !isRequired(slot)) &&
-		writesOnlySlots(nodeMap.normalizedRules[storage.kind]!, storage.slots, nodeMap.layout);
+		textsOf(writtenBy(kind, nodeMap)).length === 0;
 	known.set(kind, answer);
 	return answer;
 }
@@ -383,18 +377,67 @@ function writesOneItemAlone(list: AssembledList): boolean {
 	return list.minimum <= 1 && !list.terminatedSeparator && !list.singleElementNeedsTrailing && !list.singleElementNeedsLeading;
 }
 
-function writesOnlySlots(root: RenderRule, slots: readonly AssembledNonterminal[], layout: ReadonlySet<string>): boolean {
+type WrittenPiece = string | AssembledNonterminal | undefined;
+
+const writtenByNodeMap = new WeakMap<NodeMap, Map<string, readonly WrittenPiece[]>>();
+
+function writtenBy(kind: string, nodeMap: NodeMap): readonly WrittenPiece[] {
+	const known = writtenByNodeMap.get(nodeMap) ?? new Map<string, readonly WrittenPiece[]>();
+	writtenByNodeMap.set(nodeMap, known);
+	const held = known.get(kind);
+	if (held !== undefined) return held;
+	const storage = storageNodeOf(nodeMap.nodes.get(kind));
+	const root = storage === undefined ? undefined : nodeMap.normalizedRules[storage.kind];
+	const pieces = storage === undefined || root === undefined ? [] : writtenPieces(root, storage.slots, nodeMap);
+	known.set(kind, pieces);
+	return pieces;
+}
+
+function writtenPieces(root: RenderRule, slots: readonly AssembledNonterminal[], nodeMap: NodeMap): readonly WrittenPiece[] {
 	const owned = { owned: ownedSlotsOf(slots) };
-	const rootIsSlot = slotWrittenAt(root, owned) !== undefined;
-	const walk = (rule: RenderRule, isValue: boolean): boolean => {
-		if (!guaranteesOne(rule.multiplicity) || rule.optionalElement === true) return true;
-		if (rule !== root && slotWrittenAt(rule, owned) !== undefined) return true;
-		if (rule.type === STRING) return isValue || rule.value === '';
-		if (rule.type === SYMBOL) return isValue || rule.nonterminal !== false || layout.has(rule.name);
+	const rootSlot = slotWrittenAt(root, owned);
+	const walk = (rule: RenderRule, value: AssembledNonterminal | undefined): readonly WrittenPiece[] => {
+		const slot = rule === root ? undefined : slotWrittenAt(rule, owned);
+		if (slot !== undefined) return [slot];
+		if (!guaranteesOne(rule.multiplicity) || rule.optionalElement === true) return value === undefined ? ruleWalker.childrenOf(rule).flatMap((child) => walk(child, undefined)).filter((piece) => typeof piece !== 'string') : [value];
+		if (rule.type === STRING) return value === undefined ? (rule.value === '' ? [] : [rule.value]) : [value];
+		if (rule.type === SYMBOL) return value !== undefined || rule.nonterminal !== false || nodeMap.layout.has(rule.name) ? [value] : [fixedTextOf(rule.name, nodeMap)];
 		const children = ruleWalker.childrenOf(rule);
-		return children.length === 0 ? isValue : children.every((child) => walk(child, isValue && rule.type === CHOICE));
+		if (children.length === 0) return [value ?? rule.type];
+		const written = children.map((child) => walk(child, rule.type === CHOICE ? value : undefined));
+		return rule.type === CHOICE ? (written.find((pieces) => pieces.some((piece) => typeof piece === 'string')) ?? written.flat()) : written.flat();
 	};
-	return walk(root, rootIsSlot);
+	return walk(root, rootSlot);
+}
+
+function fixedTextOf(kind: string, nodeMap: NodeMap): string {
+	const storage = storageNodeOf(nodeMap.nodes.get(kind));
+	return storage !== undefined && isFixedTextLeaf(storage) ? storage.text : kind;
+}
+
+function textsOf(pieces: readonly WrittenPiece[]): readonly string[] {
+	return pieces.filter((piece) => typeof piece === 'string');
+}
+
+function isFixedWordKind(kind: string, nodeMap: NodeMap): boolean {
+	const storage = storageNodeOf(nodeMap.nodes.get(kind));
+	return storage instanceof AssembledEnum || (storage !== undefined && isFixedTextLeaf(storage));
+}
+
+function takesNodeBare(branch: string, { leafKinds, branchKinds, defaultArm, forms }: ResolvedArms, nodeMap: NodeMap): boolean {
+	const kinds = [...leafKinds, ...branchKinds];
+	return kinds.length === 1 || branch === defaultArm || (forms.get(branch) ?? [branch]).some((form) => {
+		const pieces = writtenBy(form, nodeMap);
+		const content = placedSlotOf(form, nodeMap);
+		const at = pieces.findIndex((piece) => piece === content);
+		const [before, after] = at < 0 ? [textsOf(pieces), []] : [textsOf(pieces.slice(0, at)), textsOf(pieces.slice(at))];
+		const writesWord = [...before, ...after].some((text) => matchesWordShape(text, nodeMap.wordMatcher));
+		if (before.length > 0 && after.length > 0 && !writesWord) return true;
+		return kinds.filter((kind) => writesWord || !isFixedWordKind(kind, nodeMap)).every((kind) => {
+			const texts = textsOf(writtenBy(kind, nodeMap));
+			return before.every((text, index) => texts[index] === text) && after.every((text, index) => texts.at(index - after.length) === text);
+		});
+	});
 }
 
 function placesNode(holder: string, kind: string, nodeMap: NodeMap, entered: ReadonlySet<string>): boolean {
@@ -416,6 +459,16 @@ export function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNont
 		case null:
 			return undefined;
 	}
+}
+
+export function directSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
+	const storage = storageNodeOf(node);
+	if (!(storage instanceof AbstractAssembledCompound) || storage.configSlots.length < 2 || classifyFactoryShape(node, nodeMap) !== 'config') return undefined;
+	if (lexedContentSlot(node) !== undefined || bareInteriorText(node.kind, node) !== undefined) return undefined;
+	const form = defaultFormOf(node, nodeMap);
+	const pinned = new Set(form === undefined ? [] : pinnedPropertiesOf(form));
+	const [slot, ...others] = storage.configSlots.filter((held) => isRequired(held) && !holdsFixedText(held) && !pinned.has(held.propertyName));
+	return slot === undefined || others.length > 0 || storage.delimiterSlots?.includes(slot.fieldName ?? slot.name) === true ? undefined : slot;
 }
 
 export function bareContentSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {

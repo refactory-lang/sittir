@@ -1401,7 +1401,8 @@ export function foldSlotsOf(node: AssembledNode, nodeMap: NodeMap): readonly Ass
 
 export type FoldInput =
 	| { readonly shape: 'slots'; readonly reads: readonly { readonly slot: AssembledNonterminal; readonly param: string }[] }
-	| { readonly shape: 'config' | 'value'; readonly param: string }
+	| { readonly shape: 'config'; readonly param: string; readonly direct?: AssembledNonterminal }
+	| { readonly shape: 'value'; readonly param: string }
 	| { readonly shape: 'items'; readonly param: string; readonly options: boolean; readonly keyed: boolean };
 
 export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
@@ -1410,14 +1411,15 @@ export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: No
 	const id = kindDiscriminantExpr(node.kind, nodeMap, kindEntries);
 	const slot = asciiJson(first.propertyName);
 	const selfHeld = holdsOwnKind(node, nodeMap);
+	const valueAt = (param: string, key: string): string => `FoldGiven<${param}, ${id}, ${key}${selfHeld ? ', true' : ''}>`;
 	const given = ((): string => {
 		switch (input.shape) {
 			case 'slots':
 				return `{ ${input.reads.map((read) => `readonly ${quoteKey(read.slot.propertyName)}: ${read.param}`).join('; ')} }`;
 			case 'config':
-				return input.param;
+				return input.direct === undefined ? input.param : valueAt(input.param, asciiJson(input.direct.propertyName));
 			case 'value':
-				return `FoldGiven<${input.param}, ${id}, ${slot}${selfHeld ? ', true' : ''}>`;
+				return valueAt(input.param, slot);
 			case 'items':
 				return `FoldItems<${input.param}, ${id}, ${slot}, ${input.options}, ${input.keyed}${selfHeld ? ', true' : ''}>`;
 		}
@@ -3328,7 +3330,7 @@ function listMakeText(holder: AssembledNonterminal, kind: AssembledNode, nodeMap
 
 function arrayMakeText({ holder, kind, through }: ArrayBuild, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], factoryScope: string): string {
 	const make = listMakeText(holder, kind, nodeMap, kindEntries, factoryScope);
-	return through.length === 0 ? make : `(...items: never[]) => ${through.reduceRight((held, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${held})`, `(${make} as unknown as (...items: never[]) => never)(...items)`)}`;
+	return through.length === 0 ? make : `(...items: never[]) => ${through.reduceRight((held, wrapper) => `${factoryScope}${wrapper.rawFactoryName}(${held})`, `((${make}) as unknown as (...items: never[]) => never)(...items)`)}`;
 }
 
 function itemsNameOf(kind: AssembledNode, nodeMap: NodeMap): string {

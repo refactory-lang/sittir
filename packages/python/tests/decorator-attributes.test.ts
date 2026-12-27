@@ -115,10 +115,15 @@ describe('a low-level decorator has a form for a plain name, a called one and an
 		expect(String(build.decoratedDefinition({ decorators, definition }))).toBe('@a\n@a()\n@a + b\ndef f(): pass\n');
 	});
 
-	it('refuses any other expression bare, since a bare node is a name', () => {
+	it('takes any other expression bare too, since every form writes the same @', () => {
 		const sum = build.binaryOperator({ left: 'a', operator: '+', right: 'b' });
-		// @ts-expect-error -- the default form takes names; an expression has a builder of its own
-		const refused = () => String(build.decoratedDefinition({ decorators: [sum], definition }));
-		expect(refused).toThrow();
+		const call = build.call({ callee: 'a', arguments: ['b'] });
+		expect(String(build.decoratedDefinition({ decorators: [sum, call], definition }))).toBe('@a + b\n@a(b)\ndef f(): pass\n');
+	});
+
+	it('refuses an expression at the decorator itself, whose plain form holds a name', () => {
+		const sum = build.binaryOperator({ left: 'a', operator: '+', right: 'b' });
+		// @ts-expect-error -- the plain form takes names; an expression has a form of its own
+		expect(() => String(build.decorator(sum))).toThrow();
 	});
 });

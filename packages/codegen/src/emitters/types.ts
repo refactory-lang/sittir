@@ -55,9 +55,9 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, isNonEmpty, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { placedIdsAt } from './place.ts';
-import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, heldContentSlot } from '../compiler/model/from.ts';
+import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, directSlotOf, heldContentSlot, slotResolverKinds } from '../compiler/model/from.ts';
 import { fromBareInput, bareValueSlot, soleSlotFacts } from '../compiler/model/shared.ts';
 import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleTexts } from '../compiler/model/bare-text.ts';
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
@@ -207,7 +207,6 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const internalLines = new TypesLines();
 	const emittedSupertypes = emitSupertypeUnionDeclarations(lines, internalLines, supertypes, nodeMap, generatedTypes, kindEntries);
 	emitSupertypeNamespaces(lines, internalLines, emittedSupertypes);
-	const narrowingNames = emitFoldNarrowings(internalLines, nodeMap, generatedTypes, kindEntries);
 	emitFoldFacts(internalLines, nodeMap, kindEntries);
 
 	collectAndEmitTokenTypeAliases(lines, nodeMap, generatedTypes, kindEntries);
@@ -347,6 +346,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		});
 	}
 
+	const narrowingNames = emitFoldNarrowings(lines, internalLines, nodeMap, generatedTypes, kindEntries);
 	const typeItems = lines.items();
 	const used = referencesOf(typeItems);
 	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal && used.names.has(st.typeName)).map((st) => st.typeName), ...narrowingNames])];
@@ -357,7 +357,6 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 			{ kind: 'import', source: './kinds.js', typeOnly: false, specifiers: [{ name: 'TSKindId' }], reexport: true },
 			...(internalNames.length > 0 ? [{ kind: 'import' as const, source: './types-internal.js', typeOnly: true, specifiers: internalNames.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }] : []),
 			{ kind: 'namespaceImport', source: './types-internal.js', name: 'T', typeOnly: true },
-			...(narrowingNames.length > 0 ? [{ kind: 'exportTypes' as const, names: narrowingNames as [string, ...string[]] }] : []),
 			{ kind: 'import', source: '@sittir/common/error-kind', typeOnly: true, specifiers: [{ name: 'ERROR_KIND_ID' }] },
 			{ kind: 'import', source: './is.js', typeOnly: true, specifiers: [{ name: 'KindMembers' }] },
 			{ kind: 'namespaceImport', source: './factories/raw.js', name: 'F$', typeOnly: true },
@@ -395,6 +394,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'LooseValue',
 	'ArrayArgs',
 	'BareArray',
+	'DirectValue',
 	'BareNodesAt',
 	'NodeNs',
 	'KeywordNs',
@@ -1090,12 +1090,32 @@ function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: r
 	});
 }
 
-function emitFoldNarrowings(internalLines: TypesLines, nodeMap: NodeMap, generatedTypes: ReadonlySet<string>, kindEntries: readonly KindEnumEntry[]): string[] {
+function emitFoldNarrowings(lines: TypesLines, internalLines: TypesLines, nodeMap: NodeMap, generatedTypes: ReadonlySet<string>, kindEntries: readonly KindEnumEntry[]): string[] {
 	const names: string[] = [];
-	for (const [member, slots] of foldNarrowingsOf(nodeMap, kindEntries)) {
-		if (isFoldedCopy(member)) continue;
+	const narrowings = foldNarrowingsOf(nodeMap, kindEntries);
+	const taken = new Set(lines.items().flatMap((item) => item.kind === 'namespace' ? item.members.map((member) => `${item.name}.${member.name}`) : []));
+	for (const member of narrowings.keys()) {
+		if (isFoldedCopy(member) || member.foldPlace === undefined) continue;
+		const owner = member.foldedInto!.typeName;
+		const name = member.foldPlace;
+		const full = `${owner}.${name}`;
+		if (name === owner) throw emitShapeFailure({ code: 'fold-name-collision', ownerKind: member.kind, message: `the narrowing '${full}' has the name of its own kind, which it would hide inside that namespace` });
+		if (taken.has(full)) throw emitShapeFailure({ code: 'fold-name-collision', ownerKind: member.kind, message: `the narrowing '${full}' collides with another member of '${owner}'` });
+		taken.add(full);
 		if (generatedTypes.has(member.typeName)) throw new Error(`types: the narrowing of '${member.kind}' under its fold collides with the type '${member.typeName}'.`);
-		internalLines.item({ kind: 'typeAlias', name: member.typeName, exported: true, type: narrowingType(member, slots, nodeMap, kindEntries) });
+		const type = qualifiedIdentifier(owner, name);
+		const slots = narrowedSlotsOf(member, nodeMap, kindEntries, narrowings, 'T.');
+		const surface = (read: 'Bound' | 'Parsed'): TypeAliasItem => ({ kind: 'typeAlias', name: read, exported: true, type: genericType('SupertypeSurface', type, typeIdentifier(`${read}ByKindId`)) });
+		lines.item({
+			kind: 'namespace',
+			name: owner,
+			exported: true,
+			members: [
+				{ kind: 'interface', name, exported: true, members: narrowingMembers(member, slots, nodeMap, kindEntries) },
+				{ kind: 'namespace', name, exported: true, members: [surface('Bound'), surface('Parsed')] }
+			]
+		});
+		internalLines.item({ kind: 'typeAlias', name: member.typeName, exported: true, type });
 		names.push(member.typeName);
 	}
 	return names;
@@ -1116,8 +1136,8 @@ export function foldPlaceDiagnostics(nodeMap: NodeMap, grammar: string, kindEntr
 	return [...new Set(nodeMap.nodes.values())].flatMap((member) => {
 		if (member.foldedInto === undefined || isFoldedCopy(member) || narrowings.has(member) === (member.foldPlace !== undefined)) return [];
 		return member.foldPlace === undefined
-			? [failure(member, 'fold-place-missing', `'${member.kind}' shows as '${member.foldedInto.kind}' and reads narrower, so its type needs a name of its own; state its place on its claim with #set! place`)]
-			: [failure(member, 'fold-place-unused', `'${member.kind}' reads as '${member.foldedInto.kind}' does, so it has no type of its own; its place '${member.foldPlace}' names nothing`)];
+			? [failure(member, 'fold-place-missing', `'${member.kind}' shows as '${member.foldedInto.kind}' and reads narrower, so its type needs a name of its own; append a PascalCase narrowing name to its claim`)]
+			: [failure(member, 'fold-place-unused', `'${member.kind}' reads as '${member.foldedInto.kind}' does, so it has no type of its own; the name '${member.foldPlace}' on its claim names nothing`)];
 	});
 }
 
@@ -1197,16 +1217,16 @@ export function foldPositionTypes(
 }
 
 export function foldMemberType(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): TypeExpression {
-	return isFoldedCopy(member) ? narrowingType(member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing, prefix), nodeMap, kindEntries) : typeNamed(prefix, member.typeName);
+	return isFoldedCopy(member) ? objectType(narrowingMembers(member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing, prefix), nodeMap, kindEntries)) : namedMemberType(member, prefix);
 }
 
 export const foldMemberTypeText = (...args: Parameters<typeof foldMemberType>): string => printTypeExpression(foldMemberType(...args));
 
-function narrowingType(member: AssembledNode, slots: readonly (readonly [accessor: string, read: TypeExpression])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
-	return objectType([
+function narrowingMembers(member: AssembledNode, slots: readonly (readonly [accessor: string, read: TypeExpression])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): PropertySignature[] {
+	return [
 		{ name: '$type', readonly: true, type: kindDiscriminantType(member.foldedInto!.kind, nodeMap, kindEntries) },
 		...slots.map(([accessor, read]) => ({ name: propertyName(accessor), readonly: true, type: functionType(read) }))
-	]);
+	];
 }
 
 function listSlotHintType({ holder, kind, empty, alone, arrays }: ListSlotHintFacts, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): TypeExpression {
@@ -1554,6 +1574,8 @@ const bareArrayKindOf = (slot: AssembledNonterminal, nodeMap: NodeMap): Assemble
 export function bareArrayType(holder: AssembledNonterminal, kind: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix = ''): TypeExpression {
 	const storage = storageNodeOf(kind);
 	const slot = storage instanceof AssembledList ? canonicalSeparatedListField(storage) : soleSlotFacts(kind, nodeMap)!.slot;
+	const within = isMultiple(slot) || slotResolverKinds(slot, nodeMap).branchKinds.length === 1 ? undefined : defaultArrayKind(slot, nodeMap);
+	if (within !== undefined) return bareArrayType(slot, within, nodeMap, kindEntries, narrowing, prefix);
 	const form = arrayFormAt(holder, nodeMap);
 	const whole = typeNamed(prefix, kind.typeName);
 	const items = form === undefined ? undefined : genericType('ReturnType', lookupType(foldMemberType(form, nodeMap, kindEntries, narrowing, prefix), literalType(slot.propertyName)));
@@ -1693,6 +1715,7 @@ function namespaceSugarOf(
 	const widenedLooseConfig = widenSlotInputsType(looseConfig, node, nodeMap, kindEntries);
 	const bareShape = kindNumberShape(kind, node);
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
+	const directSlot = directSlotOf(node, nodeMap);
 	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeTypeExpression(bareSlot, nodeMap, kindEntries);
 	members.push(
 		alias(
@@ -1702,7 +1725,8 @@ function namespaceSugarOf(
 				...(widenedLooseConfig === heldConfig ? [] : [widenedLooseConfig]),
 				...(bareInteriorText(kind, node) === undefined ? [] : [predefinedType('string')]),
 				...(bareShape === undefined ? [] : [numberInputTypeOf(bareShape)]),
-				...(bareEnvelope === undefined ? [] : [bareEnvelope])
+				...(bareEnvelope === undefined ? [] : [bareEnvelope]),
+				...(directSlot === undefined ? [] : [genericType('DirectValue', lookupType(typeIdentifier('LooseConfig'), literalType(directSlot.propertyName)))])
 			])
 		)
 	);

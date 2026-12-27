@@ -103,7 +103,6 @@ import {
 	place20,
 	place23,
 	place24,
-	placeModuleDirective,
 	place29,
 	place33,
 	place34,
@@ -7304,10 +7303,7 @@ function withModuleDeclaration(node: object, setter: string, args: readonly unkn
 									kind: TSKindId.ModuleBody as const,
 									items: 'moduleDirectives',
 									optional: false,
-									make: (...items: never[]) =>
-										(buildModuleBody as unknown as (...items: never[]) => never)(
-											...placeEach(items, placeModuleDirective)
-										)
+									make: buildModuleBody
 								},
 								(value: Admit<NonNullable<T.ModuleDeclaration.Config>['body']>) =>
 									buildModuleDeclaration$set(node, 'body', { body: value })
@@ -7319,9 +7315,7 @@ function withModuleDeclaration(node: object, setter: string, args: readonly unkn
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildModuleBody()
-							: (buildModuleBody as unknown as (...items: never[]) => never)(
-									...(placeEach(v, placeModuleDirective) as never[])
-								))(args)
+							: (buildModuleBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				(kind) => kind === TSKindId.ModuleBody,
 				(kind) => kind === TSKindId.ModuleBody
@@ -7373,7 +7367,7 @@ function withModuleBody(node: object, setter: string, args: readonly unknown[]):
 	switch (setter) {
 		case 'moduleDirectives':
 			return applySetter(args, (...vs: Admit<T.ModuleDirective>[]) =>
-				rebuilt(node, handle, () => buildModuleBody$patch(node, ...placeEach(restItems(vs), placeModuleDirective)))
+				rebuilt(node, handle, () => buildModuleBody$patch(node, ...restItems(vs)))
 			);
 	}
 	throw new Error(`module_body has no $with.${setter}`);

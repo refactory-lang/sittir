@@ -1487,8 +1487,8 @@ export const structure: StructureTable = Object.freeze({
 					1, 117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 200, 207, 208, 209, 210, 211, 213, 215,
 					216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 235, 236, 239, 240, 244, 247, 248, 250,
 					251, 252, 253, 254, 259, 260, 261, 262, 264, 266, 270, 272, 274, 276, 278, 281, 282, 283, 284, 285, 301, 304,
-					305, 306, 307, 308, 312, 313, 314, 315, 319, 321, 324, 388, 422, 423, 432, 433, 434, 435, 436, 437, 438, 439,
-					445, 446, 490, 491, 500, 501, 502, 503, 504, 505, 506, 507
+					305, 306, 307, 308, 312, 313, 314, 315, 319, 321, 324, 422, 423, 432, 433, 434, 435, 436, 437, 438, 439, 445,
+					446, 490, 491, 500, 501, 502, 503, 504, 505, 506, 507
 				]
 			]
 		],
@@ -1663,32 +1663,14 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'object',
 		single: [['_properties', 'Object.properties']],
 		nodeOnly: [['_properties', 'Object.properties', 'a built ObjectProperties', [498]]],
-		hoisted: [
-			[
-				'properties',
-				'Object.properties',
-				'a built ObjectProperties',
-				[
-					1, 117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 236, 239, 240, 244, 247, 250, 252, 254,
-					259, 260, 261, 262, 264, 266, 269, 270, 272, 276, 278, 281, 282, 283, 284, 285, 294, 295, 301, 305, 306, 307,
-					308, 422, 423, 433, 434, 435, 436, 437, 438, 439, 445, 446, 498
-				]
-			]
-		],
+		hoisted: [['properties', 'Object.properties', 'a built ObjectProperties', [1, 269, 294, 295, 498]]],
 		config: ['properties']
 	},
 	241: {
 		kind: 'object_pattern',
 		single: [['_properties', 'ObjectPattern.properties']],
 		nodeOnly: [['_properties', 'ObjectPattern.properties', 'a built ObjectPatternProperties', [499]]],
-		hoisted: [
-			[
-				'properties',
-				'ObjectPattern.properties',
-				'a built ObjectPatternProperties',
-				[1, 117, 241, 243, 245, 261, 262, 293, 296, 301, 499]
-			]
-		],
+		hoisted: [['properties', 'ObjectPattern.properties', 'a built ObjectPatternProperties', [1, 243, 293, 296, 499]]],
 		config: ['properties']
 	},
 	242: {
@@ -1778,7 +1760,7 @@ export const structure: StructureTable = Object.freeze({
 			],
 			['typeParameters', 'Class.typeParameters', 'a built TypeParameters', [1, 362, 363, 382]],
 			['heritage', 'Class.heritage', 'a built ClassHeritage', [249, 309, 311, 441]],
-			['body', 'Class.body', 'a built ClassBody', [213, 289, 367, 376, 483, 484, 485, 492, 493, 494, 495, 496, 497]]
+			['body', 'Class.body', 'a built ClassBody', [289, 367, 376, 483, 484, 485, 492, 493, 494, 495, 496, 497]]
 		],
 		config: ['attributes', 'name', 'typeParameters', 'heritage', 'body'],
 		lists: [['attributes', false, 'key']]
@@ -1821,7 +1803,7 @@ export const structure: StructureTable = Object.freeze({
 				'body',
 				'ClassDeclaration.body',
 				'a built ClassBody',
-				[213, 289, 367, 376, 483, 484, 485, 492, 493, 494, 495, 496, 497]
+				[289, 367, 376, 483, 484, 485, 492, 493, 494, 495, 496, 497]
 			]
 		],
 		config: ['attributes', 'name', 'typeParameters', 'heritage', 'body', 'terminator'],
@@ -2540,7 +2522,7 @@ export const structure: StructureTable = Object.freeze({
 				'body',
 				'AbstractClassDeclaration.body',
 				'a built ClassBody',
-				[213, 289, 367, 376, 483, 484, 485, 492, 493, 494, 495, 496, 497]
+				[289, 367, 376, 483, 484, 485, 492, 493, 494, 495, 496, 497]
 			]
 		],
 		config: ['attributes', 'name', 'typeParameters', 'heritage', 'body'],
@@ -4146,7 +4128,7 @@ export const structure: StructureTable = Object.freeze({
 				'declarators',
 				'ForDeclarationFunctionScoped.declarators',
 				'a built ForBinding',
-				[1, 117, 241, 243, 245, 261, 262, 293, 296, 301, 418, 499]
+				[1, 241, 243, 245, 293, 296, 418, 499]
 			]
 		],
 		config: ['declarators']
@@ -4172,7 +4154,7 @@ export const structure: StructureTable = Object.freeze({
 				'declarators',
 				'ForDeclarationBlockScoped.declarators',
 				'a built ForBinding',
-				[1, 117, 241, 243, 245, 261, 262, 293, 296, 301, 418, 499]
+				[1, 241, 243, 245, 293, 296, 418, 499]
 			]
 		],
 		config: ['kind', 'declarators', 'terminator'],
@@ -4194,7 +4176,7 @@ export const structure: StructureTable = Object.freeze({
 				'declarators',
 				'ForDeclarationDisposable.declarators',
 				'a built ForBinding',
-				[1, 117, 241, 243, 245, 261, 262, 293, 296, 301, 418, 499]
+				[1, 241, 243, 245, 293, 296, 418, 499]
 			]
 		],
 		config: ['async', 'declarators', 'terminator'],

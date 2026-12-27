@@ -4897,6 +4897,8 @@ Stamps `delimited` on every compound whose render sequence opens and closes with
 
 `excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
+It also stamps `delimiterSlots`, the slots that hold the opening or the closing token of such a kind (rust `string_literal`'s `string_open`), on every compound, whether or not its content can end it early.
+
 ### `packages/codegen/src/compiler/model/delimited.ts::delimitedLeafVerdicts`
 
 One verdict per text leaf of every delimited composite the stamp skips (it opens and closes with a token around free text, and no arm is hazardous or the closer is word-shaped). A composite is judged by its free-text arms only: an arm that holds node content is left to that node, while a referenced compound that is wholly text counts as the composite's own text, so its leaves are judged here as well as at that compound if it is itself delimited. The verdict says why the skipped composite is safe for that leaf, in this order:
@@ -6599,8 +6601,6 @@ model-level builder decision.
  * Map a kind name to its `TSKindId.X` member name. Prefers the
  * AssembledNode's `typeName` when available (so `_function_item`
  * becomes `FunctionItem`), falls back to PascalCase of the raw kind.
- * A kind whose type is named by its place under a fold falls back too:
- * its id names the kind, not the type.
  *
  * For catalog kinds NOT in `nodeMap.nodes` (children-only named kinds
  * like `empty_statement`, anonymous tokens like `PLUS`), the PascalCase
@@ -6776,7 +6776,7 @@ The shape of a builder that takes the given config slots of a kind. `classifyFac
 
 ### `packages/codegen/src/compiler/model/kind-discriminant.ts::KindEnumEntry::member`
 
-The kind's generated enum member name, as `kindIdMemberName` derives it: the node map's `typeName` when set, unless the kind's type is named by its place under a fold (`foldPlace`), else the kind's type name with its leading underscores kept as a prefix. Discriminant expressions name it as `TSKindId.<member>`.
+The kind's generated enum member name, as `kindIdMemberName` derives it: the node map's `typeName` when set, else the kind's type name with its leading underscores kept as a prefix. Discriminant expressions name it as `TSKindId.<member>`.
 
 ### `packages/codegen/src/compiler/model/shared.ts::isTextLeaf`
 
@@ -8080,7 +8080,7 @@ The node kinds a slot of several kinds takes besides those it holds: the kinds o
 The node kinds a slot takes besides those it holds, each with the one of the slot's kinds it is put into (`taker`). It is the one answer to where a node goes: the types, the routes and the generated placement functions (`emitters/place.ts`) all read it, so a builder, a setter and a parsed node's setter put a node into the same kind. At a slot that holds one kind, that kind takes the node. At a slot of several, the kind is chosen in this order:
 
 1. the only kind that takes the node and writes nothing of its own (`kindsTakenAlone`);
-2. the only kind that takes it bare (`kindsTakenBare`), unless that one gives way to the slot's default (`givesWay`): then no kind takes the node;
+2. the only kind that takes it bare (`kindsTakenBare`), if it takes it by the text it writes around it (`takesNodeBare`); if not, no kind takes the node;
 3. the slot's declared default, when that takes it and holds no list;
 4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
 
@@ -8142,15 +8142,27 @@ For each kind, the node kinds it takes without writing anything of its own: what
 
 The model asks it to choose a slot's kind for a node or a text. The coercer has the same answer as code for a text (`_takesAlone`); for a node it calls the slot's placement function.
 
-### `packages/codegen/src/compiler/model/from.ts::givesWay`
+### `packages/codegen/src/compiler/model/from.ts::takesNodeBare`
 
-Whether a kind gives way to a slot's declared default: it writes text of its own, and its content slot holds some of the kinds the default's holds. Where both take expressions, the default says which expressions stand in the slot. A node that the default refuses is then refused, though the other kind could hold it: java's `throw` holds every expression, but a sum given as the arm of a switch that runs statements is no `throw`. A default that takes other nodes than its neighbour says nothing about the neighbour's, so a computed key beside a quoted one still takes an expression. Nothing gives way to a default that holds a list, because that default only says which kind an array builds.
+Whether a kind of a slot takes a node nobody named that kind for, by the text it writes around the node. It does where that text is
 
-The model asks it when it chooses a slot's kind for a lone node (`takerOf`), and the slot's placement function is generated from that choice.
+- nothing else a caller could have meant, because the slot holds one kind, or the grammar declares the kind the slot's default;
+- marks on both sides, none of them a word (`( … )`, `${ … }`);
+- text that every other kind of the slot starts, or ends, with as well: the `:` of a typescript return type. Where the text is a mark, a kind that is only a fixed word is left out of the comparison, since no node goes into it: java's modifiers hold `native` beside the annotations.
+
+Everything is read from the kinds' normalized rules (`writtenBy`); no slot or kind is listed. It is asked of the one kind that can hold the node, after that kind is chosen (`takerOf`), so a node that several kinds can hold stays refused: leaving out the kinds that refuse it first would put C#'s `b` in `a?…` into `[b]`, because `.b` is out.
+
+### `packages/codegen/src/compiler/model/from.ts::writtenBy`
+
+What a kind always writes, in order: its fixed texts as strings, and each slot it writes as that slot. An optional part gives its slots and no text; a choice gives the arm that writes text, where one does. A layout token is no text.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsRefusingBareNodes`
+
+The kinds of a slot that could hold a node but take it only where the caller names them (`takesNodeBare`). Stamped on the slot as `refusesBare`.
 
 ### `packages/codegen/src/compiler/model/from.ts::addsNoText`
 
-Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it never gives way to a slot's default (`givesWay`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
+Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it takes a node bare wherever it alone can hold it (`takesNodeBare`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
@@ -8260,6 +8272,12 @@ The slot a holder fills through a kind whose own builder takes no bare value: th
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByContent`
 
 What the content slot of such a kind (`heldContentSlot`) takes beyond `kindsTakenAlone`: nodes that a kind further in writes something around. It counts only where the kind is all a slot holds, since the node then has nowhere else to go: C#'s `positionalPatternClause(call)` puts the call into a subpattern, whose pattern takes it as a constant in parentheses. A content slot that holds one kind takes what that kind takes in turn: go's `import_spec_list_group` holds only `import_specs`, so the text of a raw string goes through it into a quoted import.
+
+### `packages/codegen/src/compiler/model/from.ts::directSlotOf`
+
+The slot whose value a config-shaped kind's loose builder takes in place of the config: the one slot the grammar requires. A slot of fixed text doesn't count, nor does one the kind's default form pins. A kind that requires more slots has none, also where defaults fill the others, since the config's type asks for them. A slot that holds the token the kind opens or closes with is never it (`delimiterSlots`), and neither is one of a kind that reads its own text, where a text already means the whole literal.
+
+It is no part of `bareSlotOf`: that names what a slot holding the kind takes for it, and this is about a call of the builder alone. The loose emitter and the types emitter both read it, so the builder and its `Loose` type agree.
 
 ### `packages/codegen/src/compiler/model/from.ts::bareContentSlot`
 
@@ -8874,6 +8892,14 @@ The slot a kind's items stand in, and the kind that has that slot: a list's elem
 
 Stamps how a slot derives its bare routes, once. A second stamp throws.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::refusesBare`
+
+The kinds of the slot a caller has to name to put a node into them (`from.ts::kindsRefusingBareNodes`). The node model writes it, and the loose printer reads it there: it keeps the builder call of such a kind where it drops the others'.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampRefusesBare`
+
+Gives the slot the derivation of `refusesBare`, read when the node model is written.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::bareRoutes`
 
 The member texts a bare string at this slot reaches a wrapper kind with, each mapped to that kind. Throws before the surface pass.
@@ -8884,7 +8910,7 @@ Whether this copy, folded into its source, admits just the kinds its source does
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldPlace`
 
-The place this `merge` member stands in, as its claim states it. `compiler/alias-envelopes.ts::linkFold` stamps it and names the member's type for the fold and the place (`QualifiedIdentifierInType`). The kind's id keeps the kind's own name.
+The name of this member's narrowing in its display kind's namespace. `compiler/alias-envelopes.ts::linkFold` keeps the grammar production's own type name for internal references and its kind id.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storedFoldKindOf`
 

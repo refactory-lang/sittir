@@ -144,7 +144,14 @@ export function isEmitInput(config: EmitIsConfig): IsEmitInput {
 		return shape === 'unit' || shape === 'enum';
 	};
 	const ownPredicate = (kind: string): PredicateInput => (testsIdOnly(kind) ? supertypePredicate(single(kind)) : kindPredicate(single(kind)));
-	const baseGuard = (kind: string): GuardValueInput => ({ form: 'kind', test: testsIdOnly(kind) ? 'mg' : 'g', ref: refOfKind(kind) });
+	const enumMembers = new Map(leafGuards.filter((leaf) => leaf.shape === 'enum' && leaf.memberIds.length > 0).map((leaf) => [leaf.kind, leaf]));
+	const supertypeOf = new Map(supertypes.filter((s) => s.memberIds.length > 0).map((s) => [s.kind, s]));
+	const holdsOf = (guardKey: string): string => `_holds_${guardKey}`;
+	const baseGuard = (kind: string): GuardValueInput => {
+		const held = enumMembers.get(kind) ?? supertypeOf.get(kind);
+		if (held === undefined) return { form: 'kind', test: testsIdOnly(kind) ? 'mg' : 'g', ref: refOfKind(kind) };
+		return { form: 'members', holds: holdsOf(held.guardKey), ...(testsIdOnly(kind) ? {} : { nodesOnly: true }) };
+	};
 	const named = (name: string): GuardValueInput => ({ form: 'name', name });
 	const formGuardConst = (kind: string): string => `_form_${nodeMap.nodes.get(kind)!.typeName}_guard`;
 	const kindConsts: GuardConstInput[] = [];
@@ -224,11 +231,11 @@ export function isEmitInput(config: EmitIsConfig): IsEmitInput {
 	const memberRows: MemberRowInput[] = [
 		...supertypes.flatMap((s): MemberRowInput[] => {
 			const key = supertypeKey(s);
-			return key === undefined ? [] : [{ key, members: s.memberKindIds, set: { form: 'name', name: `_supertype_${s.guardKey}_ids` } }];
+			return key === undefined ? [] : [{ key, members: s.memberKindIds, holds: holdsOf(s.guardKey), ids: s.memberIds }];
 		}),
 		...leafGuards.flatMap((leaf): MemberRowInput[] => {
 			const key = enumKey(leaf);
-			return key === undefined ? [] : [{ key, members: leaf.memberRefs, set: { form: 'ids', ids: leaf.memberIds } }];
+			return key === undefined ? [] : [{ key, members: leaf.memberRefs, holds: holdsOf(leaf.guardKey), ids: leaf.memberIds }];
 		})
 	];
 	const membersOfKey = (key: KindRefInput | undefined, inline: DiscriminantInput): DiscriminantInput => (key === undefined ? inline : { form: 'members', key });
@@ -264,23 +271,26 @@ export function isEmitInput(config: EmitIsConfig): IsEmitInput {
 
 	const idSets: IdSetInput[] = [];
 	for (const s of supertypes) {
-		if (s.memberIds.length > 0 && (supertypeKey(s) !== undefined || s.guarded || s.variants.length > 0)) idSets.push({ name: `_supertype_${s.guardKey}_ids`, ids: s.memberIds });
+		if (s.memberIds.length > 0 && (supertypeKey(s) !== undefined || s.guarded || s.variants.length > 0)) idSets.push({ name: holdsOf(s.guardKey), ids: s.memberIds });
 	}
+	for (const leaf of enumMembers.values()) idSets.push({ name: holdsOf(leaf.guardKey), ids: leaf.memberIds });
+	const supertypeGuard = (s: (typeof supertypes)[number]): GuardValueInput => {
+		if (s.memberIds.length > 0) return { form: 'members', holds: holdsOf(s.guardKey) };
+		return s.ref === undefined ? { form: 'empty' } : { form: 'kind', test: 'mg', ref: s.ref };
+	};
 
 	const supertypeConsts: GuardConstInput[] = [];
 	for (const parent of variantParents) {
 		const s = supertypes.find((candidate) => candidate.kind === parent.node.kind);
 		if (s === undefined || s.variants.length === 0) continue;
 		const members = s.variants.map((variant) => ({ name: variant.name, value: variantGuard(variant).value }));
-		const base: GuardValueInput = s.id !== undefined ? { form: 'id', id: s.id } : { form: 'set', set: `_supertype_${s.guardKey}_ids` };
-		supertypeConsts.push({ name: `_supertype_${s.guardKey}_guard`, value: { form: 'tree', base, members } });
+		supertypeConsts.push({ name: `_supertype_${s.guardKey}_guard`, value: { form: 'tree', base: supertypeGuard(s), members } });
 	}
 	const structuralTable: GuardTableEntryInput[] = structuralKinds.map((s) => ({ key: s.guardKey, value: named(selfTest(s.kind)) }));
 	const otherTable: GuardTableEntryInput[] = [];
 	for (const s of supertypes.filter((candidate) => candidate.guarded)) {
 		if (s.variants.length > 0) otherTable.push({ key: s.guardKey, value: named(`_supertype_${s.guardKey}_guard`) });
-		else if (s.memberIds.length > 0) otherTable.push({ key: s.guardKey, value: s.id !== undefined ? { form: 'id', id: s.id } : { form: 'set', set: `_supertype_${s.guardKey}_ids` } });
-		else otherTable.push({ key: s.guardKey, value: { form: 'empty' } });
+		else otherTable.push({ key: s.guardKey, value: s.memberIds.length > 0 ? supertypeGuard(s) : { form: 'empty' } });
 	}
 	for (const leaf of leafGuards) otherTable.push({ key: leaf.guardKey, value: named(selfTest(leaf.kind)) });
 

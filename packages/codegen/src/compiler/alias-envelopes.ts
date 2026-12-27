@@ -10,7 +10,6 @@ import type { DisplayUnions } from '@sittir/model/node-model-members';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { runToFixpoint } from './fixpoint.ts';
-import { pascalCase } from './model/casing.ts';
 import { wideningOf, withoutLeftOut, type KindOf, type NarrowingCtx } from './copy-narrowing.ts';
 import { asSourceHolds, copyDifference, foldDifference, heldFoldDifference, heldFoldShape, isSlotLayout, layoutOf, slotKindsInLayout, slotText, type HeldFoldShape, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledSupertype, aliasContentRefs, concreteKindsOf, foldedKindOf, isAliasEnvelopeKind, isFixedTextLeaf, isMergeDisplay, isMultiple, isNamelessCopy, isNodeRef, isRequired, isTerminalValue, isUnresolvedRef, nodeOfRef, slotMaximum, slotMinimum, storageKindOfRef, storageKindOfValue, storageNodeOf, surfaceNodeOf, withoutMinimum, type AssembledNode, type AssembledNonterminal, type DeriveCtx, type NodeBackedRef, type NodeOrTerminal, type NodesCtx, type StorageNode, type SubtypeRef } from './model/node-map.ts';
@@ -539,10 +538,7 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 	for (const member of kinds) {
 		member.foldedInto = display;
 		member.userFacing = false;
-		const place = foldPlaces.get(member.kind);
-		if (place === undefined) continue;
-		member.foldPlace = place;
-		member.typeName = `${display.typeName}In${pascalCase(place)}`;
+		member.foldPlace = foldPlaces.get(member.kind);
 	}
 	const heldOf = (slot: AssembledNonterminal): readonly AssembledNonterminal[] => kinds.flatMap((member) => member.slots.filter((held) => held.name === slot.name));
 	display.foldedKinds = kinds;

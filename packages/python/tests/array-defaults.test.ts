@@ -33,6 +33,20 @@ describe.each(engines)('an array where a suite goes ($nodeStorage storage)', ({ 
 	});
 });
 
+describe.each(engines)("the alternative of an if ($nodeStorage storage)", ({ engine }) => {
+	const { build } = engine;
+	const branch = { condition: 'a', consequence: [build.returnStatement('b')] };
+
+	it('is its else for a statement, a text and an array, and an elif only by name', () => {
+		const one = build.assignment.untyped({ name: 'x', value: 'y' });
+		const elseOf = (body: string) => `if a:\n    return b\nelse:${body}\n`;
+		expect(String(build.ifStatement({ ...branch, alternative: build.returnStatement('c') }))).toBe(elseOf(' return c'));
+		expect(String(build.ifStatement({ ...branch, alternative: 'c' }))).toBe(elseOf(' c'));
+		expect(String(build.ifStatement({ ...branch, alternative: [one, one] }))).toBe(elseOf('\n    x = y\n    x = y'));
+		expect(String(build.ifStatement({ ...branch, alternative: build.elifClause(branch) }))).toBe('if a:\n    return b\nelif a:\n    return b\n');
+	});
+});
+
 describe.each(engines)("an array where a call's arguments go ($nodeStorage storage)", ({ engine }) => {
 	const { build, kinds } = engine;
 

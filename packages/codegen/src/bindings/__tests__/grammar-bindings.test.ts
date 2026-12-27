@@ -338,10 +338,10 @@ describe('deriveGrammarBindings', () => {
 			expect([...bindings.patches.values()].flat(2).filter((patch) => 'alias' in patch.edit)).toEqual([]);
 		});
 
-		it('gives the merge the place each claim states, and refuses a place on a kind no merge holds', () => {
-			const placed = (path: string): BindingFacts => ({ ...FACTS, claims: [claim('expression.call', 'call', { place: 'value' }), claim(path, 'let_item', { place: 'statement' })], slots: [] });
+		it('gives the merge the narrowing each claim names, and refuses a name on a kind no merge holds', () => {
+			const placed = (path: string): BindingFacts => ({ ...FACTS, claims: [claim('expression.call', 'call', { place: 'Value' }), claim(path, 'let_item', { place: 'Statement' })], slots: [] });
 			const merged = derive(placed('expression.call'), routed([], []));
-			expect(merged.bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'], places: { call: 'value', let_item: 'statement' } }]);
+			expect(merged.bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'], places: { call: 'Value', let_item: 'Statement' } }]);
 			expect(merged.diagnostics).toEqual([]);
 			const apart = derive(placed('expression.let'), routed([], []));
 			expect(apart.bindings.merges).toEqual([]);
@@ -349,6 +349,18 @@ describe('deriveGrammarBindings', () => {
 				['place-without-merge', 'call', false],
 				['place-without-merge', 'let_item', false]
 			]);
+		});
+
+		it('refuses a kind whose claims name two narrowings, and takes one name stated twice', () => {
+			const named = (second: string): BindingFacts => ({
+				...FACTS,
+				claims: [claim('expression.call', 'call', { place: 'Value' }), claim('expression.call', 'call', { place: second }), claim('expression.call', 'let_item')],
+				slots: []
+			});
+			expect(derive(named('Statement'), routed([], [])).diagnostics.map(({ code, ownerKind, canProceed, message }) => [code, ownerKind, canProceed, message])).toEqual([
+				['place-ambiguous', 'call', false, 'the claims of call name its narrowing Value and Statement; a kind has one']
+			]);
+			expect(derive(named('Value'), routed([], [])).diagnostics).toEqual([]);
 		});
 
 		it('keeps both kinds under their own grammar names, neither renamed nor merged, when their slots differ only in requiredness or arity', () => {

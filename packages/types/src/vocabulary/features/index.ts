@@ -152,6 +152,7 @@ export type { LoopLabels } from './labeled-control-flow/loop-labels/index.ts';
 export type { ManifestTyping } from './type-annotations/manifest-typing/index.ts';
 export type { MapLiterals } from './map-literals/index.ts';
 export type { MapTypes } from './map-types/index.ts';
+export type { MappedTypes } from './type-annotations/type-algebra/mapped-types/index.ts';
 export type { MappingPatterns } from './match-expressions/mapping-patterns/index.ts';
 export type { MatchExpressions } from './match-expressions/index.ts';
 export type { MemberOverrides } from './methods/classes/explicit-overrides/member-overrides/index.ts';

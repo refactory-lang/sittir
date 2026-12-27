@@ -1563,7 +1563,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'dict_pattern',
 		single: [['_elements', 'DictPattern.elements']],
 		nodeOnly: [['_elements', 'DictPattern.elements', 'a built DictPatternElements', [268]]],
-		hoisted: [['elements', 'DictPattern.elements', 'a built DictPatternElements', [1, 194, 207, 268]]],
+		hoisted: [['elements', 'DictPattern.elements', 'a built DictPatternElements', [194, 207, 268]]],
 		config: ['elements']
 	},
 	194: {
@@ -2121,17 +2121,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'dictionary',
 		single: [['_elements', 'Dictionary.elements']],
 		nodeOnly: [['_elements', 'Dictionary.elements', 'a built DictionaryElements', [270]]],
-		hoisted: [
-			[
-				'elements',
-				'Dictionary.elements',
-				'a built DictionaryElements',
-				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 149, 175, 211, 212, 213, 214,
-					217, 218, 224, 225, 227, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 249, 250, 251, 260, 270
-				]
-			]
-		],
+		hoisted: [['elements', 'Dictionary.elements', 'a built DictionaryElements', [175, 240, 270]]],
 		config: ['elements']
 	},
 	240: {
@@ -2164,17 +2154,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ListComprehension.body', 'a built Expression / ListSplat', [174, 209]],
 			['_clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [
-			[
-				'clauses',
-				'ListComprehension.clauses',
-				'a built ComprehensionClauses',
-				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 149, 211, 212, 213, 214, 217,
-					218, 224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 247, 248, 249, 250, 251, 260, 289
-				]
-			]
-		],
+		hoisted: [['clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [247, 248, 289]]],
 		config: ['body', 'clauses']
 	},
 	242: {
@@ -2191,17 +2171,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'DictionaryComprehension.body', 'a built Pair / DictionarySplat', [175, 240]],
 			['_clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [
-			[
-				'clauses',
-				'DictionaryComprehension.clauses',
-				'a built ComprehensionClauses',
-				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 149, 211, 212, 213, 214, 217,
-					218, 224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 247, 248, 249, 250, 251, 260, 289
-				]
-			]
-		],
+		hoisted: [['clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [247, 248, 289]]],
 		config: ['body', 'clauses']
 	},
 	243: {
@@ -2218,17 +2188,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'SetComprehension.body', 'a built Expression / ListSplat', [174, 209]],
 			['_clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [
-			[
-				'clauses',
-				'SetComprehension.clauses',
-				'a built ComprehensionClauses',
-				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 149, 211, 212, 213, 214, 217,
-					218, 224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 247, 248, 249, 250, 251, 260, 289
-				]
-			]
-		],
+		hoisted: [['clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [247, 248, 289]]],
 		config: ['body', 'clauses']
 	},
 	244: {
@@ -2245,17 +2205,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'GeneratorExpression.body', 'a built Expression / ListSplat', [174, 209]],
 			['_clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [289]]
 		],
-		hoisted: [
-			[
-				'clauses',
-				'GeneratorExpression.clauses',
-				'a built ComprehensionClauses',
-				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 149, 211, 212, 213, 214, 217,
-					218, 224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 247, 248, 249, 250, 251, 260, 289
-				]
-			]
-		],
+		hoisted: [['clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [247, 248, 289]]],
 		config: ['body', 'clauses']
 	},
 	245: {
@@ -2727,10 +2677,10 @@ export const structure: StructureTable = Object.freeze({
 				'SuiteBlock.block',
 				'a built Block',
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 135, 137, 140, 141, 142, 143,
-					145, 147, 148, 149, 151, 152, 153, 154, 155, 156, 174, 176, 177, 178, 179, 186, 188, 211, 212, 213, 214, 217,
-					218, 220, 223, 224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 249, 250, 251, 260, 263, 283, 285,
-					286, 299, 302, 303, 304, 305
+					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 135, 137, 140, 141, 145, 147,
+					148, 149, 151, 152, 153, 154, 155, 156, 174, 176, 177, 178, 179, 186, 211, 212, 213, 214, 217, 218, 220, 223,
+					224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 249, 250, 251, 260, 263, 283, 285, 286, 302, 303,
+					304, 305
 				]
 			]
 		],
@@ -2926,7 +2876,9 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'parenthesized_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'ParenthesizedPattern.pattern']],
-		nodeOnly: [['_pattern', 'ParenthesizedPattern.pattern', 'a built Exclude<Pattern, SpreadPatternInTarget>', [320]]],
+		nodeOnly: [
+			['_pattern', 'ParenthesizedPattern.pattern', 'a built Exclude<Pattern, SpreadPattern.Assignable>', [320]]
+		],
 		config: ['pattern']
 	},
 	335: {
@@ -2986,10 +2938,10 @@ export const structure: StructureTable = Object.freeze({
 				'SuiteBlockClassDeclaration.blockClassDeclaration',
 				'a built BlockClassDeclaration',
 				[
-					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 137, 140, 141, 142, 143, 145,
-					147, 148, 149, 151, 152, 153, 154, 155, 156, 174, 176, 177, 178, 179, 188, 211, 212, 213, 214, 217, 218, 220,
-					223, 224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 249, 250, 251, 260, 263, 283, 285, 286, 299,
-					302, 303, 304, 305, 336, 337
+					1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 137, 140, 141, 145, 147, 148,
+					149, 151, 152, 153, 154, 155, 156, 174, 176, 177, 178, 179, 211, 212, 213, 214, 217, 218, 220, 223, 224, 225,
+					227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 249, 250, 251, 260, 263, 283, 285, 286, 302, 303, 304, 305,
+					336, 337
 				]
 			]
 		],

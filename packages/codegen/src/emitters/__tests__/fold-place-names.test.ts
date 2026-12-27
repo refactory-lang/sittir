@@ -27,21 +27,30 @@ async function emitted(places: string) {
 
 describe('the type of a kind that reads narrower than the kind it shows as', () => {
 	it('is named by that kind and the place its claim states, and the types export it', async () => {
-		const { types, internal, diagnostics } = await emitted(", { scoped_type: 'type' }");
-		expect(internal).toMatch(/export type PathInType = \{/);
-		expect(internal).not.toMatch(/ScopedType\b/);
-		expect(types).toMatch(/export type \{ PathInType \};/);
+		const { types, internal, diagnostics } = await emitted(", { scoped_type: 'TypePath' }");
+		expect(types).toMatch(/export namespace Path \{\s*export interface TypePath \{/);
+		expect(types).toContain('Path.TypePath');
+		expect(types).not.toContain('PathInType');
+		expect(internal).toContain('export type ScopedType = Path.TypePath;');
 		expect(diagnostics).toEqual([]);
 	});
 
+	it('refuses a narrowing that would replace an existing member of its kind', async () => {
+		await expect(emitted(", { scoped_type: 'Bound' }")).rejects.toThrow(/Path.Bound/);
+	});
+
+	it("refuses a narrowing with its kind's own name, which would hide the kind inside its namespace", async () => {
+		await expect(emitted(", { scoped_type: 'Path' }")).rejects.toThrow(/'Path\.Path' has the name of its own kind/);
+	});
+
 	it("leaves the kind's id under the kind's own name", async () => {
-		const { kinds } = await emitted(", { scoped: 'call', scoped_type: 'type' }");
+		const { kinds } = await emitted(", { scoped: 'Call', scoped_type: 'TypePath' }");
 		expect(kinds.filter((name) => /^(Path|Scoped)/.test(name))).toEqual((await emitted('')).kinds.filter((name) => /^(Path|Scoped)/.test(name)));
 		expect(kinds).toContain('ScopedType');
 	});
 
 	it('is a failure without a place, and so is a place on a kind that reads no narrower', async () => {
 		expect((await emitted('')).diagnostics).toEqual([['fold-place-missing', 'scoped_type', false]]);
-		expect((await emitted(", { scoped: 'call', scoped_type: 'type' }")).diagnostics).toEqual([['fold-place-unused', 'scoped', false]]);
+		expect((await emitted(", { scoped: 'Call', scoped_type: 'TypePath' }")).diagnostics).toEqual([['fold-place-unused', 'scoped', false]]);
 	});
 });

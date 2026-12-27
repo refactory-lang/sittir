@@ -293,11 +293,6 @@ export function placeEach<A extends readonly unknown[]>(items: A, place: (item: 
 
 export function place0<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ScopedIdentifier:
-			return (
-				recordBuilders<{ readonly buildModuleImportDeclaration: typeof buildModuleImportDeclaration }>()
-					?.buildModuleImportDeclaration ?? buildModuleImportDeclaration
-			)(value as never) as T;
 		case TSKindId.AssignmentExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.UnqualifiedObjectCreationExpression:
@@ -777,11 +772,6 @@ export function place13<T>(value: T): T {
 
 export function placeStatement<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ScopedIdentifier:
-			return (
-				recordBuilders<{ readonly buildModuleImportDeclaration: typeof buildModuleImportDeclaration }>()
-					?.buildModuleImportDeclaration ?? buildModuleImportDeclaration
-			)(value as never) as T;
 		case TSKindId.AssignmentExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.UnqualifiedObjectCreationExpression:
@@ -868,7 +858,6 @@ export function place16<T>(value: T): T {
 		case TSKindId.ImportDeclaration:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
-		case TSKindId.ScopedIdentifier:
 		case TSKindId.RecordDeclaration:
 		case TSKindId.AnnotationTypeDeclaration:
 		case TSKindId.InterfaceDeclaration:
@@ -982,7 +971,6 @@ export function place20<T>(value: T): T {
 		case TSKindId.ImportDeclaration:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
-		case TSKindId.ScopedIdentifier:
 		case TSKindId.RecordDeclaration:
 		case TSKindId.AnnotationTypeDeclaration:
 		case TSKindId.InterfaceDeclaration:
@@ -1180,28 +1168,13 @@ export function place26<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ModuleBody:
 			return value;
-		case TSKindId.Identifier:
 		case TSKindId.RequiresModuleDirective:
 		case TSKindId.ExportsModuleDirective:
 		case TSKindId.OpensModuleDirective:
 		case TSKindId.UsesModuleDirective:
 		case TSKindId.ProvidesModuleDirective:
-		case TSKindId.ScopedIdentifier:
 			return (
 				recordBuilders<{ readonly buildModuleBody: typeof buildModuleBody }>()?.buildModuleBody ?? buildModuleBody
-			)(placeModuleDirective(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function placeModuleDirective<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.Identifier:
-		case TSKindId.ScopedIdentifier:
-			return (
-				recordBuilders<{ readonly buildUsesModuleDirective: typeof buildUsesModuleDirective }>()
-					?.buildUsesModuleDirective ?? buildUsesModuleDirective
 			)(value as never) as T;
 		default:
 			return value;
@@ -1487,7 +1460,6 @@ export function place39<T>(value: T): T {
 		case TSKindId.ImportDeclaration:
 		case TSKindId.EnumDeclaration:
 		case TSKindId.ClassDeclaration:
-		case TSKindId.ScopedIdentifier:
 		case TSKindId.RecordDeclaration:
 		case TSKindId.AnnotationTypeDeclaration:
 		case TSKindId.InterfaceDeclaration:
@@ -1513,11 +1485,6 @@ export function place39<T>(value: T): T {
 
 export function place40<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ScopedIdentifier:
-			return (
-				recordBuilders<{ readonly buildModuleImportDeclaration: typeof buildModuleImportDeclaration }>()
-					?.buildModuleImportDeclaration ?? buildModuleImportDeclaration
-			)(value as never) as T;
 		case TSKindId.AssignmentExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.UnqualifiedObjectCreationExpression:
@@ -7816,10 +7783,7 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 									kind: TSKindId.ModuleBody as const,
 									items: 'moduleDirectives',
 									optional: false,
-									make: (...items: never[]) =>
-										(buildModuleBody as unknown as (...items: never[]) => never)(
-											...placeEach(items, placeModuleDirective)
-										)
+									make: buildModuleBody
 								},
 								(value: Admit<NonNullable<T.ModuleDeclaration.Config>['body']>) =>
 									buildModuleDeclaration({ ...config, body: value })
@@ -7831,9 +7795,7 @@ function buildModuleDeclaration$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildModuleBody()
-							: (buildModuleBody as unknown as (...items: never[]) => never)(
-									...(placeEach(v, placeModuleDirective) as never[])
-								))(args)
+							: (buildModuleBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				(kind) => kind === TSKindId.ModuleBody,
 				(kind) => kind === TSKindId.ModuleBody
@@ -7912,7 +7874,7 @@ function buildModuleBody$with(node: Held, setter: string, args: readonly unknown
 	switch (setter) {
 		case 'moduleDirectives':
 			return applySetter(args, (...vs: Admit<T.ModuleDirective>[]) =>
-				rebuilt(node, handle, () => buildModuleBody(...placeEach(restItems(vs), placeModuleDirective)))
+				rebuilt(node, handle, () => buildModuleBody(...restItems(vs)))
 			);
 	}
 	throw new Error(`module_body has no $with.${setter}`);

@@ -1234,7 +1234,7 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
 					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars>>);
 
-/** @internal — `V` with only those nodes, tagged bags and kind ids whose kind is one of `Nodes` ({@link BareNodesAt}),
+/** @internal — `V` with only those nodes, config bags and kind ids whose kind is one of `Nodes` ({@link BareNodesAt}),
  *  and only those numbers and booleans that are the literal of one of them. */
 type WithNodesOf<V, Nodes, Scalars> = unknown extends Nodes
 	? V
@@ -1246,7 +1246,13 @@ type WithNodesOf<V, Nodes, Scalars> = unknown extends Nodes
 			? V extends (V extends number ? (0.5 extends V ? ScalarsOfKinds<Nodes, Scalars> : Nodes) : ScalarsOfKinds<Nodes, Scalars>)
 				? V
 				: never
-			: V;
+			: V extends { readonly $type?: unknown }
+				? '$type' extends keyof V
+					? Exclude<V['$type'], undefined> extends Nodes
+						? V
+						: never
+					: V
+				: V;
 
 /** @internal — the numbers and booleans that stand for a literal of one of the kinds `Kinds`. */
 type ScalarsOfKinds<Kinds, Scalars> = Scalars[Extract<keyof Scalars, Kinds>];

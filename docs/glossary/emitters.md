@@ -143,7 +143,7 @@ An entry of the `IsGuards` interface: a method for a guard with no variants, or 
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::GuardValueInput`
 
-The value of one guard in the runtime table: a named constant, a kind test (`_g`, or `_mg` for a kind that is only a membership), a supertype test by id (`_mg`) or by set (`_sg`), the empty set test, a tree (`_vg` over a base guard with its variant members), or a seat (`_at` over a host constant, the seat name and the child guard).
+The value of one guard in the runtime table: a named constant, a kind test (`_g`, or `_mg` for a kind that is only a membership), a membership test (`_sg` over the `_holds_*` function it names, or `_ng` when only a node may pass), the test that holds for no kind, a tree (`_vg` over a base guard with its variant members), or a seat (`_at` over a host constant, the seat name and the child guard).
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::GuardValueMemberInput`
 
@@ -155,11 +155,11 @@ A guard constant declared inside `guardsWith`: its name and the guard it holds.
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::MemberRowInput`
 
-A row of `KindMembers` and of the `_members` map: the key kind, the kind references it holds for, and the set the map holds, either a named id set or an inline one.
+A row of `KindMembers`, `isMember` and `membersOf`: the key kind, the kind references it holds for, the `_holds_*` function that tests them, and their ids in the order `membersOf` returns them.
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::IdSetInput`
 
-A named set of kind ids, declared at module level for a supertype.
+The kind ids one `_holds_*` function holds for, and the function's name: one for each supertype, polymorph parent and enum kind.
 
 ### `packages/codegen/src/emitters/inputs/guards.ts::GuardTableEntryInput`
 
@@ -179,7 +179,9 @@ The catalog entry of a kind, found by catalog key or symbol name. Throws `kind-w
 
 ### `packages/codegen/src/emitters/pinned/guards.ts::emitIs`
 
-Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), the id sets, the `_members` map and the `_kinds`, `isMember` and `membersOf` helpers, `_vg` and `_at` only when the input needs them, `guardsWith` with its kind, form and supertype constants, and `export const is`.
+Writes the generated `is.ts` from the guards input through the pinned builders: the `KindMembers` and `IsGuards` interfaces (each guard a generic method with a type predicate; an object-form guard a call signature plus its variant members), a `_holds_*` function for each supertype, polymorph parent and enum kind, `isMember` and `membersOf` as a `switch` over the kinds that have members, `_vg` and `_at` only when the input needs them, `guardsWith` with its kind, form and supertype constants, and `export const is`.
+
+A `_holds_*` function compares the kind with the runs of adjacent ids it holds for, split in half until at most three runs are left. A range would also take a fraction between two ids, so whoever calls a `_holds_*` function has checked that the kind is a whole number: `holdsKinds` for the guards, `isMember` for its own argument. A supertype's ids lie too far apart for a `switch` to become a jump table: it is compared case by case, which costs more than a set's lookup, where the split comparisons cost less.
 
 ### `packages/codegen/src/emitters/consts.ts::BitflagBinding`
 
@@ -5362,7 +5364,7 @@ All producers emit a numeric `$type`, so the emitted guards compare numeric
 `generatedIdTables` is absent — unit-test callers that bypass the full codegen
 pipeline — which falls back to string equality, and whose `guardsWith` takes no test and returns that one table.
 
-The guard table is built by `guardsWith(test)`, and every guard holds through the one kind test it is given: it reads the set its kind holds for (`_kinds`: a kind with a row in `_members` holds its members; any other kind, a set of itself) and asks `test(value, set)`. The module's `is` is `guardsWith(holdsKinds)`, membership alone; the descriptor passes the language's test (`kindTestOf`: the language check, then membership), and an engine's `ofType` runs that same test over elements after an opaque step, so a node of another language passes neither. `_members` holds each declared supertype's member ids (a polymorph parent's arms included) and each enum kind's member ids, both from one derivation (`membershipKindsOf`), so a supertype that holds an enum kind holds the enum's members, the keyword ids its nodes read as, and an enum kind's guard is `_mg` over its row like any other. A supertype, a polymorph parent or an enum kind is never a value's own kind, so no row lists its own kind. A read stores an enum's member id, never the enum's (`memberKindsOf`), and a query walk yields a node its read stores as a unit as that bare id, as a slot read stores it, never as a coordinate. A coordinate's `$type` is the one shared stamp (the grammar id, or the display id at an alias envelope), so no element a guard or `ofType` meets has the enum's own kind. `isMember(kind, type)` and `membersOf(kind)` read the same sets, which is what a walk selects and a `where` compiles against; the language's hooks export both as `membership`. `KindMembers` is the same rows as types, each row's kind id mapped to its member ids, emitted from the same row list as `_members`. A supertype with no kind id (a phantom) keeps a guard over its id set and its member union inline, since no query can name it.
+The guard table is built by `guardsWith(test)`, and every guard holds through the one kind test it is given: it asks `test(value, holds)`, where `holds` says whether a kind id is one the guard holds for: the `_holds_*` function of a kind with members, or a comparison with the one id of any other kind. The module's `is` is `guardsWith(holdsKinds)`, membership alone; the descriptor passes the language's test (`kindTestOf`: the language check, then membership), and an engine's `ofType` runs that same test over elements after an opaque step, so a node of another language passes neither. The member rows hold each declared supertype's member ids (a polymorph parent's arms included) and each enum kind's member ids, both from one derivation (`membershipKindsOf`), so a supertype that holds an enum kind holds the enum's members, the keyword ids its nodes read as, and an enum kind's guard is `_sg` over its `_holds_*` function like any other. A supertype, a polymorph parent or an enum kind is never a value's own kind, so no row lists its own kind. A read stores an enum's member id, never the enum's (`memberKindsOf`), and a query walk yields a node its read stores as a unit as that bare id, as a slot read stores it, never as a coordinate. A coordinate's `$type` is the one shared stamp (the grammar id, or the display id at an alias envelope), so no element a guard or `ofType` meets has the enum's own kind. `isMember(kind, type)` and `membersOf(kind)` are written from the same rows; `membersOf` returns a list because the native walk takes the ids as its argument. Those rows are what a walk selects and a `where` compiles against; the language's hooks export both as `membership`. `KindMembers` is the same rows as types, each row's kind id mapped to its member ids, emitted from the same row list. A supertype with no kind id (a phantom) keeps a guard over its `_holds_*` function and its member union inline, since no query can name it.
 
 A supertype or enum guard is generic over its input and narrows through the shared `NarrowTo<T, KindMembers[K]>`, as a query view's `ofType` does for a supertype or enum kind: storage data stays storage, and a `.Bound` or `.Parsed` node stays `.Bound` or `.Parsed`, so a guard never claims node methods its input lacks. A numeric input narrows to its member ids, and a node broadly typed `{ $type: number }` narrows to the intersection with them, so the declared narrowing matches the runtime guard, which accepts raw kind ids. The check reads one property, where relating a `.Parsed` union to a storage member walks both interfaces past the checker's relation depth.
 
@@ -5643,7 +5645,7 @@ Each kind test and each host's form guard is built once, as a const (`_kind_<Typ
 
 ### `packages/codegen/src/emitters/is.ts::leafShapeOf`
 
-The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like a node, by its kind (`_g`). An enum is `'enum'` and a fixed-text leaf is `'unit'`; both are tested by id (`_mg`), since either can sit in a slot as a bare kind id. Anything else is no leaf (`undefined`). The leaf guards and the guard of a form route's child both read it.
+The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like a node, by its kind (`_g`). An enum is `'enum'` and a fixed-text leaf is `'unit'`; both are tested by id (an enum by its members through `_sg`, a fixed text by its one id through `_mg`), since either can sit in a slot as a bare kind id. Anything else is no leaf (`undefined`). The leaf guards and the guard of a form route's child both read it.
 
 ### `packages/codegen/src/emitters/shared.ts::module`
 
@@ -9979,7 +9981,9 @@ Each shape also states the arity of the call it declares, `max`: 1 for a value a
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::flattenShape`
 
-The method behind a flatten seat. For a config parent: partition the
+The method behind a flatten seat. Only a plain object is taken apart: any other
+value is for the parent's builder, which may take its one slot's value directly.
+For a config parent: partition the
 caller's keys into the group's (`configKeysOf`) and the rest; when any group
 key carries a value, build the group from them and seat it under the slot
 key, otherwise pass the rest through — the type is the parent's own input
@@ -10097,7 +10101,7 @@ One form of a kind (`BuilderForm`), a declared one and one named after a token a
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::formMethod`
 
-The generated function of a form. It writes the config the kind's builder takes as an object literal of its own, instead of calling a shared merge, because every form then has one object shape the engine can optimise; a shared merge at run time costs about half of a small build. A form that leaves one slot takes that slot's value, or a config that holds it (`isFormConfig`, `packages/common/src/utils.ts`) where its types admit one: always for a bare builder with a default (`takesConfig`), and only on the default engine for a form. On the strict engine a form makes no test and hands on what it was given as the value, so the strict builder refuses a config under `'runtime'` as it does for a kind with one slot. A config goes through `formConfig`, so a key the form sets is refused where structure is checked at run time.
+The generated function of a form. It writes the config the kind's builder takes as an object literal of its own, instead of calling a shared merge, because every form then has one object shape the engine can optimise; a shared merge at run time costs about half of a small build. A form that leaves one slot takes that slot's value, or a config that holds it (`isFormConfig`, `packages/common/src/utils.ts`) where its types admit one: always for a bare builder with a default (`takesConfig`), and only on the default engine for a form. A bare builder also hands on a node of its own kind, which the kind's builder gives back as it is. On the strict engine a form makes no test and hands on what it was given as the value, so the strict builder refuses a config under `'runtime'` as it does for a kind with one slot. A config goes through `formConfig`, so a key the form sets is refused where structure is checked at run time.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::formTypeName`
 
@@ -12137,7 +12141,7 @@ The fold positions among a slot's values: for each fold the values reference, th
 
 ### `packages/codegen/src/emitters/types.ts::bareArrayType`
 
-The `BareArray` marker for the kind an array builds at the slot `holder`: the kind's type, and the key of its slot that takes the items. Where the slot holds the kind only in a form that takes fewer items (`from.ts::arrayFormAt`), the items are the form's own: a rust macro's matcher takes matcher tokens in an array and no transcriber's repetition, as it does in a built token tree. `prefix` is the namespace the types stand under where the text is written.
+The `BareArray` marker for the kind an array builds at the slot `holder`: the kind's type, and the key of its slot that takes the items. Where the slot holds the kind only in a form that takes fewer items (`from.ts::arrayFormAt`), the items are the form's own: a rust macro's matcher takes matcher tokens in an array and no transcriber's repetition, as it does in a built token tree. Where the kind's own slot holds several kinds and an array builds one of them, the marker is that inner kind's: an array as the alternative of python's `if` takes what the block inside the `else` takes. `prefix` is the namespace the types stand under where the text is written.
 
 ### `packages/codegen/src/emitters/types.ts::foldPositionTypes`
 
@@ -12145,7 +12149,7 @@ The `BareArray` marker for the kind an array builds at the slot `holder`: the ki
 
 ### `packages/codegen/src/emitters/types.ts::foldNarrowingsOf`
 
-The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: two kinds that hold the same wrapper don't narrow that slot. A kind that holds a copy of the wrapper reads the copy's items there (`compiler/model/wrapper-chain.ts::chainHeldBy`), so it narrows the accessor when the copy's items do. A copy that folds whole narrows nothing and is left out. A kind whose reads all equal the display's has none. Where the display takes a list of one item, a kind that needs two is read at the display's minimum (`withoutMinimum`), so how many items it needs is no narrowing: a node of the fold takes its form from its items. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as a type of its own, named for the fold and the kind's place (`narrowingTypeText`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
+The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: two kinds that hold the same wrapper don't narrow that slot. A kind that holds a copy of the wrapper reads the copy's items there (`compiler/model/wrapper-chain.ts::chainHeldBy`), so it narrows the accessor when the copy's items do. A copy that folds whole narrows nothing and is left out. A kind whose reads all equal the display's has none. Where the display takes a list of one item, a kind that needs two is read at the display's minimum (`withoutMinimum`), so how many items it needs is no narrowing: a node of the fold takes its form from its items. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as a type of its own, named under the fold by the claim's final PascalCase segment (`narrowingType`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberNameOf`
 
@@ -12153,23 +12157,27 @@ The name of a folded kind built from any name of a node: a folded copy takes its
 
 ### `packages/codegen/src/emitters/types.ts::foldNarrowingNameOf`
 
-The name generated types give a folded kind's narrowed form. A folded copy has no type name of its own and must not appear in generated code under its rule's name, so it is its source's type name and its kind id, `Pair$261`; a `merge`'s member has its type name, the fold's and its place: `QualifiedIdentifierInType`.
+The internal name used to refer to a narrowing in the portable map. A folded copy takes its source's type name and its kind id, as in `Pair$261`. A merge member keeps its grammar type name, as in `ScopedTypeIdentifier`, an internal alias for `QualifiedIdentifier.TypePath`.
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberType`
 
-The type expression of one kind under a fold at a position that holds it narrowed: a folded copy is the object of its fold's kind id and the accessors it narrows, and any other kind is its type name. `foldMemberTypeText` prints it for the producers that hold text.
+A named narrowing references its public type under the fold's namespace, as in `QualifiedIdentifier.TypePath`. A folded copy reads as an inline object containing its fold's kind id and the accessors it narrows.
 
 ### `packages/codegen/src/emitters/types.ts::foldMemberTypeText`
 
-The type text of one kind under a fold at a position that holds it narrowed, written for a module whose type names take `prefix` (empty in `types.ts` and `types-internal.ts`, `T.` in the factory, coerce and wrap modules). A `merge` member is its alias (`${prefix}${typeName}`, declared by `emitFoldNarrowings` in the internal types and exported from `types.ts`, so that a project's declaration file can name it), since its narrowing can refer to itself. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) gets no type of its own: its narrowing is written inline (`narrowingTypeText` over `narrowedSlotsOf` read with the same prefix), so go's embedded field reads `{ readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType } | Identifier | …`. Inline always ends, because the fold check refuses a copy that holds itself or another copy (`compiler/alias-envelopes.ts::decideCopyFolds`).
+The text of `foldMemberType` with the prefix required by the consuming module. A merge member can refer to itself through its public name. A folded copy is written inline because the fold check excludes recursive copies.
 
-### `packages/codegen/src/emitters/types.ts::narrowingType`
+### `packages/codegen/src/emitters/types.ts::narrowingMembers`
 
-The type of a fold member's narrowing: the fold's kind discriminant as `$type`, and each narrowed accessor returning its read type. `emitFoldNarrowings` writes it as a `merge` member's internal alias; `foldMemberTypeText` writes it inline for a folded copy. `Resolve` maps it to the fold's surface with those accessors replaced.
+The fold's kind discriminant and each narrowed accessor's read type. `emitFoldNarrowings` declares an interface under the display kind's namespace to keep recursive reads tractable. A folded copy uses it inline.
+
+### `packages/codegen/src/emitters/types.ts::emitFoldNarrowings`
+
+Declares a named narrowing under its kind, together with its bound and parsed surfaces. The portable map can refer to it through an internal alias under the grammar production's name. A name already used in that namespace stops generation, and so does the kind's own name, which would hide the kind inside it.
 
 ### `packages/codegen/src/emitters/types.ts::foldPlaceDiagnostics`
 
-The failures of a grammar's fold places: a `merge` member that reads narrower than its fold and states no place, so its type has no name that tells what it is (`fold-place-missing`), and a member that states a place and reads as its fold does, so the place names nothing (`fold-place-unused`). A folded copy is neither, since its narrowing is written inline. `generate` stops on either.
+Generation fails when a merge member with narrower reads lacks a name (`fold-place-missing`) or a member with no narrower reads has one (`fold-place-unused`). Folded copies have no name and read inline.
 
 ### `packages/codegen/src/emitters/types.ts::fieldInputHintMembers`
 
@@ -13028,6 +13036,10 @@ The read expression for a slot value: `blankArmRead(expr)` when the slot has a b
 
 A type named by a module's type names: a plain identifier, or one qualified by the prefix (`T.`) under which a factory module imports them.
 
+### `packages/codegen/src/emitters/shared.ts::namedMemberType`
+
+The public reference to a named member in a union or an exclusion. A narrowing lives under its display kind, even in a module that prefixes imports with `T.`.
+
 ### `packages/codegen/src/emitters/shared.ts::narrowedType`
 
 The type expression behind `narrowedTypeText`: a supertype copy narrowed from its source, or nothing for a kind that is no narrowing.
@@ -13354,7 +13366,7 @@ The slots a fold's builder gives values for, in the order its config lists them:
 
 ### `packages/codegen/src/emitters/factories.ts::FoldInput`
 
-Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config; `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
+Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
 
 ### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 

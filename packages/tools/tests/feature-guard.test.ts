@@ -1,9 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { readVocabulary, readVocabularySource, VOCABULARY_DIR, type Vocabulary } from '@sittir/codegen/bindings';
 import { featureGuard, guardRows, heldBy, holdsSlot, UNHELD_SLOTS } from '../src/portable/feature-guard.ts';
+import type { GrammarName } from '@sittir/model/grammars';
 import { plan, type Plan } from '../src/vocabulary/plan.ts';
 
-const CEILINGS: Readonly<Record<string, number>> = { python: 0, rust: 0, typescript: 0 };
+const CEILINGS: Readonly<Record<string, number>> = { go: 159, java: 185, python: 0, rust: 0, typescript: 0 };
 
 describe('feature guard', () => {
 	let p: Plan;
@@ -49,6 +50,16 @@ describe('feature guard', () => {
 		expect(annotated).not.toContain('declaration.member.property');
 	});
 
+	it('asks no claim for a refinement whose parent the grammar does not compose, and gives a claim of one a row for the missing feature', () => {
+		const java = vocabulary.featuresOf('JavaFeatures');
+		const path = 'declaration.member.property.private';
+		expect(p.kinds.get(path)!.gates.map(({ name }) => name)).toEqual(['AutoAccessors', 'ClassVisibility']);
+		expect([java.has('AutoAccessors'), java.has('ClassVisibility')]).toEqual([false, true]);
+		const rowsAt = (paths: readonly string[]) => guardRows(p, vocabulary, java, { paths: new Set(paths), slots: new Set() }).filter((row) => row.path === path && row.slot === undefined);
+		expect(rowsAt([])).toEqual([]);
+		expect(rowsAt([path])).toEqual([{ feature: 'AutoAccessors', path, side: 'claimed-not-composed' }]);
+	});
+
 	it("holds the split count a path's reads divide a list by, and not where no read counts one", async () => {
 		const splits = async (grammar: 'python' | 'rust') => [...(await heldBy(grammar)).slots].filter((key) => key.endsWith('.split')).sort();
 		expect(await splits('rust')).toContain('declaration.type.type_alias.split');
@@ -61,7 +72,7 @@ describe('feature guard', () => {
 		const owned = new Set([...p.owned].flatMap(([path, slots]) => [...slots.keys()].map((slot) => `${path}.${slot}`)));
 		expect(UNHELD_SLOTS.filter((key) => !owned.has(key))).toEqual([]);
 		for (const grammar of Object.keys(CEILINGS)) {
-			const held = await heldBy(grammar as 'python' | 'rust' | 'typescript');
+			const held = await heldBy(grammar as GrammarName);
 			const split = (key: string): [string, string] => [key.slice(0, key.lastIndexOf('.')), key.slice(key.lastIndexOf('.') + 1)];
 			expect(UNHELD_SLOTS.filter((key) => holdsSlot(held, ...split(key))), `${grammar} holds an exempted slot: drop it from UNHELD_SLOTS`).toEqual([]);
 		}
@@ -69,7 +80,7 @@ describe('feature guard', () => {
 
 	for (const [grammar, ceiling] of Object.entries(CEILINGS))
 		it(`${grammar}: ${ceiling} rows where its claims and its composition disagree`, async () => {
-			const rows = await featureGuard(grammar as 'python' | 'rust' | 'typescript');
+			const rows = await featureGuard(grammar as GrammarName);
 			const shown = rows.map((row) => `${row.side} ${row.feature} ${row.path}${row.slot === undefined ? '' : `.${row.slot}`}`).join('\n');
 			expect(rows.length, rows.length < ceiling ? `fell to ${rows.length}: lower the ceiling\n${shown}` : `rose above the ceiling\n${shown}`).toBe(ceiling);
 		}, 600_000);

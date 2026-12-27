@@ -1,4 +1,4 @@
-import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
+import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
 import { byCodepoint, compositionOf, declaredModifiers, takesLists, textKind, type VocabularySlot } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
@@ -15,7 +15,7 @@ import { emitPortableNodeModel } from './node-model.ts';
 import { familyCoverageOf } from './covered.ts';
 import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@sittir/model/render-body';
-import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotSubjectOf } from './read-tests.ts';
+import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotsTestedPresent, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface, fixedTextsOf } from './surface.ts';
 import { claimedTextsOf } from './guarded-paths.ts';
 import { descendants, namespaceTree } from './namespaces.ts';
@@ -24,7 +24,7 @@ import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE } from './grammar-map.ts';
 import type { ExactSlots } from './exact.ts';
-import { type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@sittir/model/portable-table';
+import { type PortableBuildArm, type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@sittir/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
@@ -169,6 +169,8 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			...unreadClaims(routes).map(({ kind, vocab, claim }): PickDiagnostic => ({ code: 'portable-claim-unread', path: vocab, kinds: [kind], holder: claim.within[0]!, line: claim.line })),
 			...uncapturedKinds(input, routes).map(({ entry, names, holder, slot, kinds }): PickDiagnostic => ({ code: 'portable-kind-uncaptured', path: entry.vocab, kinds, holder, slot, slots: names, line: entry.claim.line })),
 			...unwrittenModifiers(routes, build.table, typeOf),
+			...undeclaredSlots(input, routes),
+			...unreadSlots(input, routes, build.table, typeOf),
 			...[...map.slots].flatMap(([path, sets]) =>
 				[...sets].flatMap(([slot, set]) =>
 					Object.entries(set.narrowings)
@@ -202,6 +204,36 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
 		})
 	};
+}
+
+const slotNames = (slots: ReadEntry['slots']): ReadonlySet<string> => new Set(slots.flatMap(({ name, modifier }) => (modifier === true || name.startsWith('$') ? [] : [name])));
+
+function undeclaredSlots(input: GrammarInput, routes: GrammarRoutes): readonly PickDiagnostic[] {
+	const undeclared = (path: string, slot: string, kind: string, line: number): readonly PickDiagnostic[] => (input.vocabulary.slots(path).has(slot) ? [] : [{ code: 'portable-slot-undeclared', path, kinds: [kind], slot, line }]);
+	const found = [
+		...[...routes.readEntries].flatMap(([kind, entries]) => entries.flatMap(({ vocab, claim, slots }) => [...slotNames(slots)].flatMap((slot) => undeclared(vocab, slot, kind, claim.line)))),
+		...wrappedSlots(input, routes).flatMap(({ container, entry, name }) => undeclared(entry.vocab, name, container.kind, container.pattern.line))
+	];
+	return [...new Map(found.map((diagnostic) => [JSON.stringify(diagnostic), diagnostic] as const)).values()];
+}
+
+const alwaysReads = (arm: PortableBuildArm, slot: string): boolean =>
+	readsEmptyWhenAbsent([{ slots: arm.slots.map((route) => (route.readsAsList === true ? { ...route, list: true as const } : route)) }], slot) ||
+	arm.when.some((test) => 'spelled' in test && test.spelled === slot) ||
+	arm.slots.some((route) => route.name === slot && route.steps.every((step) => step.optional !== true));
+
+function unreadSlots({ vocabulary }: GrammarInput, { readEntries }: GrammarRoutes, table: PortableBuildTable, typeOf: (kind: string) => number | undefined): readonly PickDiagnostic[] {
+	return [...readEntries].flatMap(([kind, entries]) =>
+		entries.flatMap((entry) => {
+			const { vocab, claim, slots, emptySlots = [] } = entry;
+			if (textKind(vocabulary, vocab)) return [];
+			const present = slotsTestedPresent(entry);
+			const read = slotNames(slots).union(new Set(emptySlots));
+			const arms = (table.paths[vocab]?.arms ?? []).filter((arm) => arm.kind === typeOf(kind));
+			const unread = [...vocabulary.slots(vocab)].filter(([slot, facts]) => !facts.optional && !slot.startsWith('$') && (!read.has(slot) || (!facts.modifier && facts.arity !== 'list' && !present.has(slot) && arms.some((arm) => !alwaysReads(arm, slot)))));
+			return unread.map(([slot]): PickDiagnostic => ({ code: 'portable-slot-unread', path: vocab, kinds: [kind], slot, line: claim.line }));
+		})
+	);
 }
 
 function unwrittenModifiers({ readEntries }: GrammarRoutes, table: PortableBuildTable, typeOf: (kind: string) => number | undefined): readonly PickDiagnostic[] {
