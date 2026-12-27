@@ -894,6 +894,21 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 	const placedClaims = facts.claims.filter((c): c is ClaimFact & { readonly kind: string; readonly place: string } => c.kind !== null && c.place !== undefined);
 	const places = Object.fromEntries(placedClaims.map(({ kind, place }) => [kind, place]));
 	const merges = mergesOf(aliases, places);
+	const ambiguousPlaces = Object.keys(places).flatMap((kind): GrammarDiagnostic[] => {
+		const claims = placedClaims.filter((claim) => claim.kind === kind);
+		const names = [...new Set(claims.map(({ place }) => place))];
+		if (names.length < 2) return [];
+		return [{
+			scope: 'grammar',
+			code: 'place-ambiguous',
+			severity: 'fail',
+			grammar: base.name,
+			ownerKind: kind,
+			message: `the claims of ${kind} name its narrowing ${names.join(' and ')}; a kind has one`,
+			canProceed: false,
+			details: { kind, names, lines: claims.map(({ line }) => line) }
+		}];
+	});
 	const placeDiagnostics = placedClaims
 		.filter(({ kind }) => !Object.hasOwn(aliases, kind))
 		.map(({ kind, place, line }): GrammarDiagnostic => ({
@@ -902,7 +917,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			severity: 'fail',
 			grammar: base.name,
 			ownerKind: kind,
-			message: `the claim of ${kind} states the place ${place}, but no other kind is shown under its path; a place tells apart the kinds of one path`,
+			message: `the claim of ${kind} names the narrowing ${place}, but no other kind is shown under its path; the name tells apart the kinds of one path`,
 			canProceed: false,
 			details: { kind, place, line }
 		}));
@@ -919,7 +934,7 @@ export function deriveGrammarBindings(input: GrammarBindingsInput): {
 			details: { name, kind, other }
 		})
 	);
-	const diagnostics = [...collisionDiagnostics, ...placeDiagnostics, ...leadDiagnostics, ...literalDiagnostics];
+	const diagnostics = [...collisionDiagnostics, ...placeDiagnostics, ...ambiguousPlaces, ...leadDiagnostics, ...literalDiagnostics];
 	return {
 		bindings: { patches, renames, merges, leads, splits: layerSplits },
 		diagnostics,

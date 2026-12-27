@@ -9,8 +9,10 @@ import { loadNodeModel } from '../src/validate/common.ts';
 const project = mkdtempSync(join(tmpdir(), 'declaration-names-'));
 afterAll(() => rmSync(project, { recursive: true, force: true }));
 mkdirSync(join(project, 'node_modules/@sittir'), { recursive: true });
-for (const name of ['common', 'types', ...allGrammars()]) symlinkSync(join(REPO_ROOT, 'packages', name), join(project, 'node_modules/@sittir', name));
-writeFileSync(join(project, 'package.json'), '{"type":"module"}');
+const packages = ['common', 'types', ...allGrammars()];
+for (const name of packages) symlinkSync(join(REPO_ROOT, 'packages', name), join(project, 'node_modules/@sittir', name));
+const dependencies = Object.fromEntries(packages.map((name) => [`@sittir/${name}`, '*']));
+writeFileSync(join(project, 'package.json'), JSON.stringify({ type: 'module', dependencies }));
 
 /** One exported function per slot of every kind, built and parsed, each returning what the slot reads as. */
 async function readsOf(grammar: string): Promise<readonly string[]> {
@@ -24,16 +26,42 @@ async function readsOf(grammar: string): Promise<readonly string[]> {
 	});
 }
 
+function compile(name: string, skipLibCheck: boolean) {
+	const compilerOptions = { strict: true, target: 'esnext', module: 'nodenext', skipLibCheck, declaration: true, emitDeclarationOnly: true, allowImportingTsExtensions: true, rootDir: '/', outDir: join(project, 'out'), types: [] };
+	const config = join(project, `${name}.json`);
+	writeFileSync(config, JSON.stringify({ compilerOptions, files: [`${name}.ts`] }));
+	return parseTypeCheckDiagnostics(tsrsOutput(['-p', config], REPO_ROOT));
+}
+
 describe.each(allGrammars())('a project that exports a read of every slot of %s', (grammar) => {
 	it('writes declarations for all of them, each type by a name its packages export', async () => {
 		const reads = await readsOf(grammar);
-		writeFileSync(join(project, `${grammar}.ts`), [`import ${grammar} from '@sittir/${grammar}';`, "import type {} from '@sittir/types';", ...reads, ''].join('\n'));
-		const compilerOptions = { strict: true, target: 'esnext', module: 'nodenext', skipLibCheck: true, declaration: true, emitDeclarationOnly: true, allowImportingTsExtensions: true, rootDir: '/', outDir: join(project, 'out'), types: [] };
-		writeFileSync(join(project, `${grammar}.json`), JSON.stringify({ compilerOptions, files: [`${grammar}.ts`] }));
-		const diagnostics = parseTypeCheckDiagnostics(tsrsOutput(['-p', join(project, `${grammar}.json`)], REPO_ROOT));
+		writeFileSync(join(project, `${grammar}.ts`), [`import ${grammar} from '@sittir/${grammar}';`, ...reads, ''].join('\n'));
+		const diagnostics = compile(grammar, true);
 		const unnamed = diagnostics.map(({ head, message }) => /(?:reference to|using name) '(\w+)'/.exec(message)?.[1] ?? head);
 		expect([...new Set(unnamed)].sort()).toEqual([]);
 		expect(reads.length).toBeGreaterThan(80);
 		expect(readFileSync(join(project, 'out', project, `${grammar}.d.ts`), 'utf8')).not.toMatch(/\): any;/);
 	}, 120_000);
 });
+
+it('names recursive narrowings through the grammar namespace in inferred declarations', () => {
+	const source = [
+		"import rust from '@sittir/rust';",
+		"import python from '@sittir/python';",
+		"import { createEngine } from '@sittir/common';",
+		'const ir = (await createEngine(rust)).build;',
+		"export const path = ir.useDeclaration({ argument: 'x' }).argument();",
+		'export function expression(call: rust.CallExpression.Parsed) { return call.function(); }',
+		'export function value(node: python.AssignmentUntyped.Bound) { return node.value(); }',
+		'export function name(path: rust.QualifiedIdentifier.TypePath.Bound): rust.Identifier.Bound { return path.name(); }',
+		'export function parsed(path: rust.QualifiedIdentifier.TypePath.Parsed): rust.Identifier.Parsed { return path.name(); }',
+		''
+	].join('\n');
+	writeFileSync(join(project, 'narrowings.ts'), source);
+	expect(compile('narrowings', false)).toEqual([]);
+	const output = readFileSync(join(project, 'out', project, 'narrowings.d.ts'), 'utf8');
+	expect(output).toContain('rust.QualifiedIdentifier.Path');
+	expect(output).toContain('python.BareTuplePattern.PatternElements');
+	expect(output).not.toMatch(/types-internal|node-surface|\bany\b/);
+}, 120_000);

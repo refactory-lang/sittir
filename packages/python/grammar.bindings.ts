@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '441204d0b5903972d32bd9fe1e322e39b5ebfb2f82b2f64a54520d36c23b1a5b';
+export const hash = '35edc5c84089873effd16144404ac16bb4507038d9fcf7e19d367fa1ef4f65e2';
 
 export const renames = {
 	module: 'file',
@@ -132,7 +132,7 @@ export default grammar(
 				{ '1': field('pattern') },
 				{
 					'.': merge('map_spread_pattern', ['dictionary_splat_pattern', 'splat_pattern_dictionary'], {
-						splat_pattern_dictionary: 'case'
+						splat_pattern_dictionary: 'Case'
 					})
 				}
 			],
@@ -151,8 +151,8 @@ export default grammar(
 				{ '1': field('pattern') },
 				{
 					'.': merge('spread_pattern', ['list_splat_pattern', 'splat_pattern_list'], {
-						list_splat_pattern: 'target',
-						splat_pattern_list: 'case'
+						list_splat_pattern: 'Assignable',
+						splat_pattern_list: 'Case'
 					})
 				}
 			],
@@ -163,8 +163,8 @@ export default grammar(
 				{ '0': field('elements'), '1/1/0/0/1': field('elements') },
 				{
 					'.': merge('bare_tuple_pattern', ['pattern_list', 'case_pattern_list'], {
-						pattern_list: 'target',
-						case_pattern_list: 'case'
+						pattern_list: 'PatternElements',
+						case_pattern_list: 'CaseElements'
 					})
 				}
 			],
@@ -181,7 +181,7 @@ export default grammar(
 			union_type: { '0': field('types'), '1/0/1': field('types') },
 			with_statement: { '2': field('resources') },
 			lambda_within_for_in_clause: {
-				'.': merge('lambda_expression', ['lambda_within_for_in_clause', 'lambda'], { lambda: 'expression' })
+				'.': merge('lambda_expression', ['lambda_within_for_in_clause', 'lambda'], { lambda: 'ExpressionBody' })
 			}
 		}
 	})
