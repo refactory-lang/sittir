@@ -153,13 +153,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).content()?.$type).toBe(TSKindId.ConstBlock);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('labelBlockExpression builds the parent', () => {
-			const node = ir.expressionStatement.labelBlockExpression({
+		it('labeledBlock builds the parent', () => {
+			const node = ir.expressionStatement.labeledBlock({
 				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				body: { $type: TSKindId.Block, statements: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.ExpressionStatement);
-			expect((node as any).content()?.$type).toBe(TSKindId.LabelBlockExpression);
+			expect((node as any).content()?.$type).toBe(TSKindId.LabeledBlock);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -2899,17 +2899,17 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('label_block_expression', () => {
+	describe('labeled_block', () => {
 		it('factory produces correct type', () => {
-			const node = ir.labelBlockExpression({
+			const node = ir.labeledBlock({
 				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				body: { $type: TSKindId.Block, statements: [] } as never
 			});
-			expect(node.$type).toBe(TSKindId.LabelBlockExpression);
+			expect(node.$type).toBe(TSKindId.LabeledBlock);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.labelBlockExpression({
+			const node = ir.labeledBlock({
 				label: { $type: TSKindId.Label, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never,
 				body: { $type: TSKindId.Block, statements: [] } as never
 			});

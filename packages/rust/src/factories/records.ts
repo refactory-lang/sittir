@@ -290,7 +290,7 @@ export function buildExpressionStatement<
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-		| T.LabelBlockExpression
+		| T.LabeledBlock
 	>
 >(value: V & RefuseUndeclared<V>): T.ExpressionStatement.Bound;
 export function buildExpressionStatement(
@@ -307,7 +307,7 @@ export function buildExpressionStatement(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-		| T.LabelBlockExpression
+		| T.LabeledBlock
 	>
 ): T.ExpressionStatement.Bound {
 	const _content = value;
@@ -338,7 +338,7 @@ function buildExpressionStatement$patch(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-		| T.LabelBlockExpression
+		| T.LabeledBlock
 	>
 ): T.ExpressionStatement.Bound {
 	const _content = value;
@@ -373,7 +373,7 @@ function withExpressionStatement(node: object, setter: string, args: readonly un
 						| T.LoopExpression
 						| T.ForExpression
 						| T.ConstBlock
-						| T.LabelBlockExpression
+						| T.LabeledBlock
 					>
 				) => rebuilt(node, handle, () => buildExpressionStatement$patch(node, place0(value)))
 			);
@@ -20580,61 +20580,53 @@ function withClosureParametersElements(node: object, setter: string, args: reado
 	throw new Error(`closure_parameters_elements has no $with.${setter}`);
 }
 
-export function buildLabelBlockExpression<
-	LabelSlot extends T.LabelBlockExpression.Config['label'],
-	BodySlot extends T.LabelBlockExpression.Config['body']
->(
-	config: RefusingConfig<T.LabelBlockExpression.Config, { label: LabelSlot; body: BodySlot }>
-): T.LabelBlockExpression.Bound;
-export function buildLabelBlockExpression(config: T.LabelBlockExpression.Config): T.LabelBlockExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.LabelBlockExpression, [config]);
+export function buildLabeledBlock<
+	LabelSlot extends T.LabeledBlock.Config['label'],
+	BodySlot extends T.LabeledBlock.Config['body']
+>(config: RefusingConfig<T.LabeledBlock.Config, { label: LabelSlot; body: BodySlot }>): T.LabeledBlock.Bound;
+export function buildLabeledBlock(config: T.LabeledBlock.Config): T.LabeledBlock.Bound {
+	currentHandle()?.admit?.(TSKindId.LabeledBlock, [config]);
 	const _label = config.label;
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'label_block_expression', { label: _label, body: _body });
+	if (handle !== undefined) admitChildren(handle, 'labeled_block', { label: _label, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.LabelBlockExpression as const, { _label, _body });
+	handle?.verifyStored?.(TSKindId.LabeledBlock as const, { _label, _body });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.LabelBlockExpression as const);
+		const record = arena.record(TSKindId.LabeledBlock as const);
 		storeCell(arena, record, 2, _label);
 		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
-		return node as unknown as T.LabelBlockExpression.Bound;
+		return node as unknown as T.LabeledBlock.Bound;
 	});
 }
 
-function buildLabelBlockExpression$patch(
-	source: object,
-	config: T.LabelBlockExpression.Config
-): T.LabelBlockExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.LabelBlockExpression, [config]);
+function buildLabeledBlock$patch(source: object, config: T.LabeledBlock.Config): T.LabeledBlock.Bound {
+	currentHandle()?.admit?.(TSKindId.LabeledBlock, [config]);
 	const _label = config.label;
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'label_block_expression', { label: _label, body: _body });
+	if (handle !== undefined) admitChildren(handle, 'labeled_block', { label: _label, body: _body });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.LabelBlockExpression as const, { _label, _body });
+	handle?.verifyStored?.(TSKindId.LabeledBlock as const, { _label, _body });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.LabelBlockExpression as const);
+		const record = arena.copy(source, TSKindId.LabeledBlock as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'label', _label));
 		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
-		return node as unknown as T.LabelBlockExpression.Bound;
+		return node as unknown as T.LabeledBlock.Bound;
 	});
 }
-function buildLabelBlockExpression$set(
+function buildLabeledBlock$set(
 	source: object,
-	...[slot, input]: ['label', Partial<T.LabelBlockExpression.Config>] | ['body', Partial<T.LabelBlockExpression.Config>]
-): T.LabelBlockExpression.Bound {
+	...[slot, input]: ['label', Partial<T.LabeledBlock.Config>] | ['body', Partial<T.LabeledBlock.Config>]
+): T.LabeledBlock.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'label':
 			case 'body':
-				return buildLabelBlockExpression$patch(source, {
-					...(inputs.config as T.LabelBlockExpression.Config),
-					...input
-				});
+				return buildLabeledBlock$patch(source, { ...(inputs.config as T.LabeledBlock.Config), ...input });
 		}
 	}
 	switch (slot) {
@@ -20643,40 +20635,40 @@ function buildLabelBlockExpression$set(
 			const _label = config.label;
 			return setSlot(
 				source,
-				TSKindId.LabelBlockExpression as const,
-				'label_block_expression',
+				TSKindId.LabeledBlock as const,
+				'labeled_block',
 				0,
 				'label',
 				_label
-			) as unknown as T.LabelBlockExpression.Bound;
+			) as unknown as T.LabeledBlock.Bound;
 		}
 		case 'body': {
 			const config = input;
 			const _body = orDefault(config.body, () => buildBlock());
 			return setSlot(
 				source,
-				TSKindId.LabelBlockExpression as const,
-				'label_block_expression',
+				TSKindId.LabeledBlock as const,
+				'labeled_block',
 				1,
 				'body',
 				_body
-			) as unknown as T.LabelBlockExpression.Bound;
+			) as unknown as T.LabeledBlock.Bound;
 		}
 	}
 }
-function withLabelBlockExpression(node: object, setter: string, args: readonly unknown[]): unknown {
+function withLabeledBlock(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'label':
 			return applySetter(args, (value: Admit<T.Label>) =>
-				rebuilt(node, handle, () => buildLabelBlockExpression$set(node, 'label', { label: place46(value) }))
+				rebuilt(node, handle, () => buildLabeledBlock$set(node, 'label', { label: place46(value) }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.Block>) =>
-				rebuilt(node, handle, () => buildLabelBlockExpression$set(node, 'body', { body: value }))
+				rebuilt(node, handle, () => buildLabeledBlock$set(node, 'body', { body: value }))
 			);
 	}
-	throw new Error(`label_block_expression has no $with.${setter}`);
+	throw new Error(`labeled_block has no $with.${setter}`);
 }
 
 export function buildAttributedElement<
@@ -25829,7 +25821,7 @@ function withMatchArmBlock(node: object, setter: string, args: readonly unknown[
 						| T.LoopExpression
 						| T.ForExpression
 						| T.ConstBlock
-						| T.LabelBlockExpression
+						| T.LabeledBlock
 					>
 				) => rebuilt(node, handle, () => buildMatchArmBlock$set(node, 'body', { body: value }))
 			);
@@ -33592,7 +33584,7 @@ export type FluentKindMap = {
 	tuple_type_elements: T.TupleTypeElements.Bound;
 	slice_type: T.SliceType.Bound;
 	closure_parameters_elements: T.ClosureParametersElements.Bound;
-	label_block_expression: T.LabelBlockExpression.Bound;
+	labeled_block: T.LabeledBlock.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -33870,7 +33862,7 @@ export const _factoryMap = {
 	tuple_type_elements: buildTupleTypeElements,
 	slice_type: buildSliceType,
 	closure_parameters_elements: buildClosureParametersElements,
-	label_block_expression: buildLabelBlockExpression,
+	labeled_block: buildLabeledBlock,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -34153,7 +34145,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		366: withTupleTypeElements,
 		367: withSliceType,
 		372: withClosureParametersElements,
-		373: withLabelBlockExpression,
+		373: withLabeledBlock,
 		374: withAttributedElement,
 		375: withArrayExpressionListElements,
 		376: withTupleExpressionElements,

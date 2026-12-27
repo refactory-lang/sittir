@@ -624,14 +624,16 @@ export const querySlots: QuerySlots = Object.freeze({
 		['members', 6, undefined, '_members']
 	],
 	408: [
-		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
-		['parameters', 1, undefined, '_parameters'],
-		['body', 2, undefined, '_body']
+		['attributes', 0, undefined, '_attributes'],
+		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
+		['parameters', 2, undefined, '_parameters'],
+		['body', 3, undefined, '_body']
 	],
 	409: [
-		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
-		['parameters', 1, undefined, '_parameters'],
-		['terminator', 2, undefined, '_terminator']
+		['attributes', 0, undefined, '_attributes'],
+		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
+		['parameters', 2, undefined, '_parameters'],
+		['terminator', 3, undefined, '_terminator']
 	],
 	418: [['name', 0, undefined, '_name']],
 	419: [['items', 0, undefined, '_item']],
@@ -912,7 +914,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	],
 	502: [
 		['typeOnly', 0, 'type', '_type_only', 43],
-		['exportClause', 1, undefined, '_export_clause'],
+		['names', 1, undefined, '_names'],
 		['source', 2, undefined, '_source'],
 		['terminator', 3, undefined, '_terminator']
 	],
@@ -3663,11 +3665,22 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ConstructorDeclaration.body']
 		],
 		nodeOnly: [
+			['_attributes', 'ConstructorDeclaration.attributes', 'a built Decorator', [287]],
 			['_parameters', 'ConstructorDeclaration.parameters', 'a built FormalParameters', [290]],
 			['_body', 'ConstructorDeclaration.body', 'a built StatementBlock', [213]]
 		],
 		kindIds: [['_accessibility_modifier', 'ConstructorDeclaration.accessibilityModifier', [52, 53, 54]]],
 		hoisted: [
+			[
+				'attributes',
+				'ConstructorDeclaration.attributes',
+				'a built Decorator',
+				[
+					1, 117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 236, 239, 240, 244, 246, 247, 250, 252,
+					254, 259, 260, 261, 262, 264, 266, 270, 272, 274, 276, 278, 281, 282, 283, 284, 285, 287, 288, 301, 305, 306,
+					307, 308, 422, 423, 433, 434, 435, 436, 437, 438, 439, 445, 446
+				]
+			],
 			[
 				'parameters',
 				'ConstructorDeclaration.parameters',
@@ -3683,7 +3696,8 @@ export const structure: StructureTable = Object.freeze({
 				['a formal_parameters whose elements is formal_parameters_elements or absent']
 			]
 		],
-		config: ['accessibilityModifier', 'parameters', 'body']
+		config: ['attributes', 'accessibilityModifier', 'parameters', 'body'],
+		lists: [['attributes', false, 'key']]
 	},
 	409: {
 		kind: 'constructor_signature',
@@ -3693,12 +3707,25 @@ export const structure: StructureTable = Object.freeze({
 			['_parameters', 'ConstructorSignature.parameters'],
 			['_terminator', 'ConstructorSignature.terminator']
 		],
-		nodeOnly: [['_parameters', 'ConstructorSignature.parameters', 'a built FormalParameters', [290]]],
+		nodeOnly: [
+			['_attributes', 'ConstructorSignature.attributes', 'a built Decorator', [287]],
+			['_parameters', 'ConstructorSignature.parameters', 'a built FormalParameters', [290]]
+		],
 		kindIds: [
 			['_accessibility_modifier', 'ConstructorSignature.accessibilityModifier', [52, 53, 54]],
 			['_terminator', 'ConstructorSignature.terminator', [48, 170, 175]]
 		],
 		hoisted: [
+			[
+				'attributes',
+				'ConstructorSignature.attributes',
+				'a built Decorator',
+				[
+					1, 117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 236, 239, 240, 244, 246, 247, 250, 252,
+					254, 259, 260, 261, 262, 264, 266, 270, 272, 274, 276, 278, 281, 282, 283, 284, 285, 287, 288, 301, 305, 306,
+					307, 308, 422, 423, 433, 434, 435, 436, 437, 438, 439, 445, 446
+				]
+			],
 			[
 				'parameters',
 				'ConstructorSignature.parameters',
@@ -3714,7 +3741,8 @@ export const structure: StructureTable = Object.freeze({
 				['a formal_parameters whose elements is formal_parameters_elements or absent']
 			]
 		],
-		config: ['accessibilityModifier', 'parameters', 'terminator'],
+		config: ['attributes', 'accessibilityModifier', 'parameters', 'terminator'],
+		lists: [['attributes', false, 'key']],
 		options: ['terminator']
 	},
 	418: {
@@ -4882,22 +4910,22 @@ export const structure: StructureTable = Object.freeze({
 	502: {
 		kind: 'export_declaration_namespace',
 		required: [
-			['_export_clause', 'exportClause'],
+			['_names', 'names'],
 			['_source', 'source']
 		],
 		single: [
 			['_type_only', 'ExportDeclarationNamespace.typeOnly'],
-			['_export_clause', 'ExportDeclarationNamespace.exportClause'],
+			['_names', 'ExportDeclarationNamespace.names'],
 			['_source', 'ExportDeclarationNamespace.source'],
 			['_terminator', 'ExportDeclarationNamespace.terminator']
 		],
 		nodeOnly: [
-			['_export_clause', 'ExportDeclarationNamespace.exportClause', 'a built NamespaceExport', [194]],
+			['_names', 'ExportDeclarationNamespace.names', 'a built NamespaceExport', [194]],
 			['_source', 'ExportDeclarationNamespace.source', 'a built String', [275]]
 		],
 		booleans: [['_type_only', 'ExportDeclarationNamespace.typeOnly']],
 		kindIds: [['_terminator', 'ExportDeclarationNamespace.terminator', [48, 170]]],
-		config: ['typeOnly', 'exportClause', 'source', 'terminator'],
+		config: ['typeOnly', 'names', 'source', 'terminator'],
 		options: ['terminator']
 	},
 	503: {

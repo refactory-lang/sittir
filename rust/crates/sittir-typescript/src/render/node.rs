@@ -35542,22 +35542,28 @@ fn prepare_mapped_type<N: MappedTypePrepare + ?Sized>(node: &mut N, overlay: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::CONSTRUCTOR_DECLARATION, layout = [kind::CONSTRUCTOR_KEYWORD], words = 5, order = [accessibility_modifier, parameters, body], edges =([slot(accessibility_modifier), token(kind::CONSTRUCTOR_KEYWORD)], [slot(body)]), fields = ConstructorDeclarationFields, prepare = ConstructorDeclarationPrepare, view = ConstructorDeclarationNodeRecord, prepare_fn = prepare_constructor_declaration)]
+#[node(kind = kind::CONSTRUCTOR_DECLARATION, layout = [kind::CONSTRUCTOR_KEYWORD], words = 6, order = [attributes, accessibility_modifier, parameters, body], edges =([slot(attributes), slot(accessibility_modifier), token(kind::CONSTRUCTOR_KEYWORD)], [slot(body)]), fields = ConstructorDeclarationFields, prepare = ConstructorDeclarationPrepare, view = ConstructorDeclarationNodeRecord, prepare_fn = prepare_constructor_declaration)]
 pub struct ConstructorDeclarationNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
+    #[wire(key = "_attributes")]
+    #[slot(field = field::ATTRIBUTES, word = 2, run, seated)]
+    pub attributes: Vec<::sittir_core::SlotValue<DecoratorNode>>,
     #[wire(key = "_accessibility_modifier")]
-    #[slot(field = field::ACCESSIBILITY_MODIFIER, word = 2)]
+    #[slot(field = field::ACCESSIBILITY_MODIFIER, word = 3)]
     pub accessibility_modifier: Option<::sittir_core::SlotValue<AccessibilityModifierEnum>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 3)]
+    #[slot(field = field::PARAMETERS, word = 4)]
     pub parameters: ::sittir_core::SlotValue<FormalParametersNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 4)]
+    #[slot(field = field::BODY, word = 5)]
     pub body: ::sittir_core::SlotValue<StatementBlockNode>,
+    #[wire(key = "_attributes_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_CONSTRUCTOR_DECLARATION_ATTRIBUTES_SEPARATOR_SPACE)]
+    pub attributes_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for ConstructorDeclarationNode {
@@ -35623,6 +35629,12 @@ fn prepare_constructor_declaration<N: ConstructorDeclarationPrepare + ?Sized>(no
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(408), (None, None), ctx);
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
+    }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.attributes, overlay, options::SEATS_CONSTRUCTOR_DECLARATION_ATTRIBUTES, ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.body, overlay, ctx)?;
@@ -35630,22 +35642,28 @@ fn prepare_constructor_declaration<N: ConstructorDeclarationPrepare + ?Sized>(no
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::CONSTRUCTOR_SIGNATURE, layout = [kind::CONSTRUCTOR_KEYWORD], words = 5, order = [accessibility_modifier, parameters, terminator], edges =([slot(accessibility_modifier), token(kind::CONSTRUCTOR_KEYWORD)], [slot(terminator), slot(parameters)]), fields = ConstructorSignatureFields, prepare = ConstructorSignaturePrepare, view = ConstructorSignatureNodeRecord, prepare_fn = prepare_constructor_signature)]
+#[node(kind = kind::CONSTRUCTOR_SIGNATURE, layout = [kind::CONSTRUCTOR_KEYWORD], words = 6, order = [attributes, accessibility_modifier, parameters, terminator], edges =([slot(attributes), slot(accessibility_modifier), token(kind::CONSTRUCTOR_KEYWORD)], [slot(terminator), slot(parameters)]), fields = ConstructorSignatureFields, prepare = ConstructorSignaturePrepare, view = ConstructorSignatureNodeRecord, prepare_fn = prepare_constructor_signature)]
 pub struct ConstructorSignatureNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
+    #[wire(key = "_attributes")]
+    #[slot(field = field::ATTRIBUTES, word = 2, run, seated)]
+    pub attributes: Vec<::sittir_core::SlotValue<DecoratorNode>>,
     #[wire(key = "_accessibility_modifier")]
-    #[slot(field = field::ACCESSIBILITY_MODIFIER, word = 2)]
+    #[slot(field = field::ACCESSIBILITY_MODIFIER, word = 3)]
     pub accessibility_modifier: Option<::sittir_core::SlotValue<AccessibilityModifierEnum>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 3)]
+    #[slot(field = field::PARAMETERS, word = 4)]
     pub parameters: ::sittir_core::SlotValue<FormalParametersNode>,
     #[wire(key = "_terminator")]
-    #[slot(field = field::TERMINATOR, word = 4, defaulted)]
+    #[slot(field = field::TERMINATOR, word = 5, defaulted)]
     pub terminator: Option<::sittir_core::SlotValue<FunctionSignatureTerminatorNodeSlot>>,
+    #[wire(key = "_attributes_separator_space")]
+    #[space(slot = 2, side = after, site = options::SITE_CONSTRUCTOR_SIGNATURE_ATTRIBUTES_SEPARATOR_SPACE)]
+    pub attributes_separator_space: Option<KindId>,
 }
 
 impl ::sittir_core::view::KindOf for ConstructorSignatureNode {
@@ -35711,7 +35729,13 @@ fn prepare_constructor_signature<N: ConstructorSignaturePrepare + ?Sized>(node: 
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(409), (None, None), ctx);
+    {
+        let slot = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_attributes");
+        ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.attributes, overlay, slot.as_deref());
+    }
+    ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.attributes, overlay, options::SEATS_CONSTRUCTOR_SIGNATURE_ATTRIBUTES, ctx);
     ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_CONSTRUCTOR_SIGNATURE_TERMINATOR).arm);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.accessibility_modifier, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.parameters, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
@@ -41685,7 +41709,7 @@ fn prepare_export_declaration_from<N: ExportDeclarationFromPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::EXPORT_DECLARATION_NAMESPACE, layout = [kind::EXPORT_KEYWORD, kind::FROM_KEYWORD], words = 6, order = [type_only, export_clause, source, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(source)]), fields = ExportDeclarationNamespaceFields, prepare = ExportDeclarationNamespacePrepare, view = ExportDeclarationNamespaceNodeRecord, prepare_fn = prepare_export_declaration_namespace)]
+#[node(kind = kind::EXPORT_DECLARATION_NAMESPACE, layout = [kind::EXPORT_KEYWORD, kind::FROM_KEYWORD], words = 6, order = [type_only, names, source, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(source)]), fields = ExportDeclarationNamespaceFields, prepare = ExportDeclarationNamespacePrepare, view = ExportDeclarationNamespaceNodeRecord, prepare_fn = prepare_export_declaration_namespace)]
 pub struct ExportDeclarationNamespaceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -41695,9 +41719,9 @@ pub struct ExportDeclarationNamespaceNode {
     #[wire(key = "_type_only")]
     #[slot(field = field::TYPE_ONLY, presence = kind::TYPE_KEYWORD, word = 2, bit = 0)]
     pub type_only: bool,
-    #[wire(key = "_export_clause")]
-    #[slot(field = field::EXPORT_CLAUSE, word = 3)]
-    pub export_clause: ::sittir_core::SlotValue<NamespaceExportNode>,
+    #[wire(key = "_names")]
+    #[slot(field = field::NAMES, word = 3)]
+    pub names: ::sittir_core::SlotValue<NamespaceExportNode>,
     #[wire(key = "_source")]
     #[slot(field = field::SOURCE, word = 4)]
     pub source: ::sittir_core::SlotValue<StringNode>,
@@ -41770,7 +41794,7 @@ fn prepare_export_declaration_namespace<N: ExportDeclarationNamespacePrepare + ?
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(502), (None, None), ctx);
     ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_EXPORT_DECLARATION_NAMESPACE_TERMINATOR).arm);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.export_clause, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.names, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.source, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
     Ok(())
@@ -54515,10 +54539,25 @@ fn render_mapped_type<N: MappedTypeFields + ?Sized>(node: &N, w: &mut dyn ::sitt
 
 fn render_constructor_declaration<N: ConstructorDeclarationFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let accessibility_modifier = View::new(node.accessibility_modifier(), "{}");
+    let attributes = ListView {
+        items: node.attributes(),
+        template: "{}",
+        token: "",
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.attributes_separator_space(), site: Some(options::SITE_CONSTRUCTOR_DECLARATION_ATTRIBUTES_SEPARATOR_SPACE) },
+        leading: ::sittir_core::view::Leading::No,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_CONSTRUCTOR_DECLARATION_ATTRIBUTES_START),
+        tail: Some(options::SITE_CONSTRUCTOR_DECLARATION_ATTRIBUTES_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_attributes"),
+        join: ::sittir_core::render::JoinArm::NONE,
+    };
     let body = node.body();
     let parameters = node.parameters();
     w.edge(::sittir_core::types::KindId(408), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    attributes.render(w)?;
     if accessibility_modifier.is_present() {
+        w.site_at(options::SITE_CONSTRUCTOR_DECLARATION_ACCESSIBILITY_MODIFIER_BEFORE);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_CONSTRUCTOR_DECLARATION_ACCESSIBILITY_MODIFIER_AFTER);
     }
@@ -54532,10 +54571,25 @@ fn render_constructor_declaration<N: ConstructorDeclarationFields + ?Sized>(node
 
 fn render_constructor_signature<N: ConstructorSignatureFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let accessibility_modifier = View::new(node.accessibility_modifier(), "{}");
+    let attributes = ListView {
+        items: node.attributes(),
+        template: "{}",
+        token: "",
+        before: SeparatorSpacing { stamped: None, site: None },
+        after: SeparatorSpacing { stamped: node.attributes_separator_space(), site: Some(options::SITE_CONSTRUCTOR_SIGNATURE_ATTRIBUTES_SEPARATOR_SPACE) },
+        leading: ::sittir_core::view::Leading::No,
+        trailing: ::sittir_core::view::Trailing::No,
+        head: Some(options::SITE_CONSTRUCTOR_SIGNATURE_ATTRIBUTES_START),
+        tail: Some(options::SITE_CONSTRUCTOR_SIGNATURE_ATTRIBUTES_END),
+        units: ::sittir_core::layout::BodyLayout::list_units(node.layout(), "_attributes"),
+        join: ::sittir_core::render::JoinArm::NONE,
+    };
     let parameters = node.parameters();
     let terminator = View::new(node.terminator(), "{}");
     w.edge(::sittir_core::types::KindId(409), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    attributes.render(w)?;
     if accessibility_modifier.is_present() {
+        w.site_at(options::SITE_CONSTRUCTOR_SIGNATURE_ACCESSIBILITY_MODIFIER_BEFORE);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_accessibility_modifier", ::sittir_core::types::ItemIndex(0), w, |w| accessibility_modifier.render(w))?;
         w.site_at(options::SITE_CONSTRUCTOR_SIGNATURE_ACCESSIBILITY_MODIFIER_AFTER);
     }
@@ -55929,7 +55983,7 @@ fn render_export_declaration_from<N: ExportDeclarationFromFields + ?Sized>(node:
 }
 
 fn render_export_declaration_namespace<N: ExportDeclarationNamespaceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let export_clause = node.export_clause();
+    let names = node.names();
     let source = node.source();
     let terminator = View::new(node.terminator(), "{}");
     let type_only = View::new(node.type_only(), "type");
@@ -55941,7 +55995,7 @@ fn render_export_declaration_namespace<N: ExportDeclarationNamespaceFields + ?Si
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type_only", ::sittir_core::types::ItemIndex(0), w, |w| type_only.render(w))?;
         w.site_at(options::SITE_EXPORT_DECLARATION_NAMESPACE_TYPE_ONLY_AFTER);
     }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_export_clause", ::sittir_core::types::ItemIndex(0), w, |w| export_clause.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_names", ::sittir_core::types::ItemIndex(0), w, |w| names.render(w))?;
     w.site_at(options::SITE_EXPORT_DECLARATION_NAMESPACE_FROM_KEYWORD_BEFORE);
     w.text("from")?;
     w.site_at(options::SITE_EXPORT_DECLARATION_NAMESPACE_FROM_KEYWORD_AFTER);
@@ -60274,7 +60328,7 @@ const _: () = assert!(::core::mem::size_of::<ClassBodyMemberMethodSigNode>() == 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ClassBodyMemberMethodSigTerminatorNodeSlot>() == 1, "ClassBodyMemberMethodSigTerminatorNodeSlot is not the 1 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ClassBodyMemberNode>() == 192, "ClassBodyMemberNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ClassBodyMemberNode>() == 216, "ClassBodyMemberNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ClassBodyNode>() == 40, "ClassBodyNode is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -60312,11 +60366,11 @@ const _: () = assert!(::core::mem::size_of::<ConstraintOperatorNodeSlot>() == 1,
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstructSignatureNode>() == 192, "ConstructSignatureNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstructorDeclarationNode>() == 192, "ConstructorDeclarationNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstructorDeclarationNode>() == 216, "ConstructorDeclarationNode is not the 216 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstructorKeywordNode>() == 0, "ConstructorKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ConstructorSignatureNode>() == 152, "ConstructorSignatureNode is not the 152 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ConstructorSignatureNode>() == 176, "ConstructorSignatureNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ConstructorTypeNode>() == 160, "ConstructorTypeNode is not the 160 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

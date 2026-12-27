@@ -350,16 +350,18 @@ export const records = {
 		members: { word: 8 }
 	},
 	ConstructorDeclarationNode: {
-		words: 5,
-		accessibility_modifier: { word: 2 },
-		parameters: { word: 3 },
-		body: { word: 4 }
+		words: 6,
+		attributes: { word: 2, run: true },
+		accessibility_modifier: { word: 3 },
+		parameters: { word: 4 },
+		body: { word: 5 }
 	},
 	ConstructorSignatureNode: {
-		words: 5,
-		accessibility_modifier: { word: 2 },
-		parameters: { word: 3 },
-		terminator: { word: 4 }
+		words: 6,
+		attributes: { word: 2, run: true },
+		accessibility_modifier: { word: 3 },
+		parameters: { word: 4 },
+		terminator: { word: 5 }
 	},
 	ForBindingNode: { words: 3, name: { word: 2 } },
 	ObjectTypeContentNode: { words: 3, item: { word: 2, run: true } },
@@ -593,7 +595,7 @@ export const records = {
 	ExportDeclarationNamespaceNode: {
 		words: 6,
 		type_only: { word: 2, bit: 0 },
-		export_clause: { word: 3 },
+		names: { word: 3 },
 		source: { word: 4 },
 		terminator: { word: 5 }
 	},

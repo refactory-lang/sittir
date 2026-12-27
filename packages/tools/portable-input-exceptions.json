@@ -529,7 +529,7 @@
 					"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters, returnType)"
 				],
 				"statement.export.module, left out": [
-					"statement.export.exportClause takes no declaration.export.namespace"
+					"statement.export.names takes no declaration.export.namespace"
 				]
 			}
 		},
@@ -704,9 +704,6 @@
 					],
 					"expression.lambda.typeParameters, declaration.type_parameter": [
 						"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters)"
-					],
-					"statement.export.exportClause, declaration.export.namespace": [
-						"statement.export.exportClause takes no declaration.export.namespace"
 					],
 					"statement.loop.for_each.enumerate.target, declaration.variable.constant": [
 						"declaration.variable has no slot type"

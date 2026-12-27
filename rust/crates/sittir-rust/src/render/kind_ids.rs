@@ -379,7 +379,7 @@ pub const _PATTERN_WITHOUT_REST: KindId = KindId(369);
 pub const _TOKEN_TREE_PUNCTUATION: KindId = KindId(370);
 pub const _TOKEN_KEYWORDS: KindId = KindId(371);
 pub const _CLOSURE_PARAMETERS_ELEMENTS: KindId = KindId(372);
-pub const LABEL_BLOCK_EXPRESSION: KindId = KindId(373);
+pub const LABELED_BLOCK: KindId = KindId(373);
 pub const ATTRIBUTED_ELEMENT: KindId = KindId(374);
 pub const _ARRAY_EXPRESSION_LIST_ELEMENTS: KindId = KindId(375);
 pub const _TUPLE_EXPRESSION_ELEMENTS: KindId = KindId(376);
@@ -912,7 +912,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         370 => "token_tree_punctuation", // "_token_tree_punctuation"
         371 => "_token_keywords", // "_token_keywords"
         372 => "closure_parameters_elements", // "_closure_parameters_elements"
-        373 => "label_block_expression", // "label_block_expression"
+        373 => "labeled_block", // "labeled_block"
         374 => "attributed_element", // "attributed_element"
         375 => "array_expression_list_elements", // "_array_expression_list_elements"
         376 => "tuple_expression_elements", // "_tuple_expression_elements"

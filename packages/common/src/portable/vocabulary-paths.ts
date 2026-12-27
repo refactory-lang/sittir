@@ -19,7 +19,6 @@ export const vocabularyPaths = /* @__PURE__ */ Object.freeze([
 	'clause.comprehension',
 	'clause.comprehension.for',
 	'clause.comprehension.if',
-	'clause.export',
 	'clause.extends',
 	'clause.extends.type',
 	'clause.implements',

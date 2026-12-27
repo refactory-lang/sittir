@@ -1030,7 +1030,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'ExpressionStatement.content',
-				'a built ExpressionStatementTerminated / UnsafeBlock / AsyncBlock / GenBlock / TryBlock / Block / IfExpression / MatchExpression / WhileExpression / LoopExpression / ForExpression / ConstBlock / LabelBlockExpression',
+				'a built ExpressionStatementTerminated / UnsafeBlock / AsyncBlock / GenBlock / TryBlock / Block / IfExpression / MatchExpression / WhileExpression / LoopExpression / ForExpression / ConstBlock / LabeledBlock',
 				[287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313, 373, 405]
 			]
 		],
@@ -3265,18 +3265,18 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['items', false, 0]]
 	},
 	373: {
-		kind: 'label_block_expression',
+		kind: 'labeled_block',
 		required: [
 			['_label', 'label'],
 			['_body', 'body']
 		],
 		single: [
-			['_label', 'LabelBlockExpression.label'],
-			['_body', 'LabelBlockExpression.body']
+			['_label', 'LabeledBlock.label'],
+			['_body', 'LabeledBlock.body']
 		],
 		nodeOnly: [
-			['_label', 'LabelBlockExpression.label', 'a built Label', [303]],
-			['_body', 'LabelBlockExpression.body', 'a built Block', [313]]
+			['_label', 'LabeledBlock.label', 'a built Label', [303]],
+			['_body', 'LabeledBlock.body', 'a built Block', [313]]
 		],
 		config: ['label', 'body']
 	},
@@ -3788,7 +3788,7 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_body',
 				'MatchArmBlock.body',
-				'a built UnsafeBlock / AsyncBlock / GenBlock / TryBlock / Block / IfExpression / MatchExpression / WhileExpression / LoopExpression / ForExpression / ConstBlock / LabelBlockExpression',
+				'a built UnsafeBlock / AsyncBlock / GenBlock / TryBlock / Block / IfExpression / MatchExpression / WhileExpression / LoopExpression / ForExpression / ConstBlock / LabeledBlock',
 				[287, 292, 297, 298, 299, 300, 309, 310, 311, 312, 313, 373]
 			]
 		],

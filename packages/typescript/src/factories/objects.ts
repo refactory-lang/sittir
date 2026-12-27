@@ -22059,15 +22059,22 @@ export function objectMappedType$with$members(this: WithMembers, ...args: unknow
 }
 
 export function buildConstructorDeclaration<
+	AttributesSlot extends T.ConstructorDeclaration.Config['attributes'],
 	ParametersSlot extends T.ConstructorDeclaration.Config['parameters'],
 	BodySlot extends T.ConstructorDeclaration.Config['body']
 >(
-	config?: RefusingConfig<Partial<T.ConstructorDeclaration.Config>, { parameters: ParametersSlot; body: BodySlot }>
+	config?: RefusingConfig<
+		Partial<T.ConstructorDeclaration.Config>,
+		{ attributes: AttributesSlot; parameters: ParametersSlot; body: BodySlot }
+	>
 ): T.ConstructorDeclaration.Bound;
 export function buildConstructorDeclaration(
 	config: Partial<T.ConstructorDeclaration.Config> = {}
 ): T.ConstructorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
+	const _attributes = listStorage<NonNullable<T.ConstructorDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -22079,17 +22086,20 @@ export function buildConstructorDeclaration(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_declaration', {
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			parameters: _parameters,
 			body: _body
 		});
 	const node = {
 		$type: TSKindId.ConstructorDeclaration as const,
+		_attributes,
 		_accessibility_modifier,
 		_parameters,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		attributes: objectConstructorDeclaration$attributes,
 		accessibilityModifier: objectConstructorDeclaration$accessibilityModifier,
 		parameters: objectConstructorDeclaration$parameters,
 		body: objectConstructorDeclaration$body,
@@ -22106,6 +22116,7 @@ export function buildConstructorDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		attributes: objectConstructorDeclaration$with$attributes,
 		accessibilityModifier: objectConstructorDeclaration$with$accessibilityModifier,
 		parameters: objectConstructorDeclaration$with$parameters,
 		body: objectConstructorDeclaration$with$body,
@@ -22119,6 +22130,34 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ConstructorDeclaration.Config;
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.ConstructorDeclaration.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) => rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, attributes: restItems(values) }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
+				(kind) => kind === TSKindId.Decorator
+			);
 		case 'accessibilityModifier':
 			return applySetter(args, (value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['accessibilityModifier']>) =>
 				rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, accessibilityModifier: value }))
@@ -22185,6 +22224,15 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 	}
 	throw new Error(`constructor_declaration has no $with.${setter}`);
 }
+export function objectConstructorDeclaration$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
+}
 export function objectConstructorDeclaration$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
@@ -22202,6 +22250,9 @@ export function objectConstructorDeclaration$parameters(this: Held & Readonly<Re
 export function objectConstructorDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
 }
+export function objectConstructorDeclaration$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
+}
 export function objectConstructorDeclaration$with$accessibilityModifier(
 	this: WithMembers,
 	...args: unknown[]
@@ -22215,8 +22266,14 @@ export function objectConstructorDeclaration$with$body(this: WithMembers, ...arg
 	return callSetter(this, 'body', args);
 }
 
-export function buildConstructorSignature<ParametersSlot extends T.ConstructorSignature.Config['parameters']>(
-	config?: RefusingConfig<Partial<T.ConstructorSignature.Config>, { parameters: ParametersSlot }>,
+export function buildConstructorSignature<
+	AttributesSlot extends T.ConstructorSignature.Config['attributes'],
+	ParametersSlot extends T.ConstructorSignature.Config['parameters']
+>(
+	config?: RefusingConfig<
+		Partial<T.ConstructorSignature.Config>,
+		{ attributes: AttributesSlot; parameters: ParametersSlot }
+	>,
 	options?: T.ConstructorSignature.Options
 ): T.ConstructorSignature.Bound;
 export function buildConstructorSignature(
@@ -22224,6 +22281,9 @@ export function buildConstructorSignature(
 	options?: T.ConstructorSignature.Options
 ): T.ConstructorSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorSignature, [config]);
+	const _attributes = listStorage<NonNullable<T.ConstructorSignature['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorSignature['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -22237,17 +22297,20 @@ export function buildConstructorSignature(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_signature', {
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			parameters: _parameters,
 			terminator: _terminator
 		});
 	const node = {
 		$type: TSKindId.ConstructorSignature as const,
+		_attributes,
 		_accessibility_modifier,
 		_parameters,
 		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
+		attributes: objectConstructorSignature$attributes,
 		accessibilityModifier: objectConstructorSignature$accessibilityModifier,
 		parameters: objectConstructorSignature$parameters,
 		terminator: objectConstructorSignature$terminator,
@@ -22265,6 +22328,7 @@ export function buildConstructorSignature(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		attributes: objectConstructorSignature$with$attributes,
 		accessibilityModifier: objectConstructorSignature$with$accessibilityModifier,
 		parameters: objectConstructorSignature$with$parameters,
 		terminator: objectConstructorSignature$with$terminator,
@@ -22279,6 +22343,37 @@ function buildConstructorSignature$with(node: Held, setter: string, args: readon
 	const config = node[INPUT] as T.ConstructorSignature.Config;
 	const options = node[OPTIONS] as T.ConstructorSignature.Options;
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.ConstructorSignature.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildConstructorSignature({ ...config, attributes: restItems(values) }, options)
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
+				(kind) => kind === TSKindId.Decorator
+			);
 		case 'accessibilityModifier':
 			return applySetter(args, (value?: Admit<NonNullable<T.ConstructorSignature.Config>['accessibilityModifier']>) =>
 				rebuilt(node, handle, () => buildConstructorSignature({ ...config, accessibilityModifier: value }, options))
@@ -22332,6 +22427,15 @@ function buildConstructorSignature$with(node: Held, setter: string, args: readon
 	}
 	throw new Error(`constructor_signature has no $with.${setter}`);
 }
+export function objectConstructorSignature$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
+}
 export function objectConstructorSignature$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
@@ -22348,6 +22452,9 @@ export function objectConstructorSignature$parameters(this: Held & Readonly<Reco
 }
 export function objectConstructorSignature$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._terminator;
+}
+export function objectConstructorSignature$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'attributes', args);
 }
 export function objectConstructorSignature$with$accessibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'accessibilityModifier', args);
@@ -30371,10 +30478,10 @@ export function objectExportDeclarationFrom$with$terminator(this: WithMembers, .
 }
 
 export function buildExportDeclarationNamespace<
-	ExportClauseSlot extends T.ExportDeclarationNamespace.Config['exportClause'],
+	NamesSlot extends T.ExportDeclarationNamespace.Config['names'],
 	SourceSlot extends T.ExportDeclarationNamespace.Config['source']
 >(
-	config: RefusingConfig<T.ExportDeclarationNamespace.Config, { exportClause: ExportClauseSlot; source: SourceSlot }>,
+	config: RefusingConfig<T.ExportDeclarationNamespace.Config, { names: NamesSlot; source: SourceSlot }>,
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound;
 export function buildExportDeclarationNamespace(
@@ -30383,7 +30490,7 @@ export function buildExportDeclarationNamespace(
 ): T.ExportDeclarationNamespace.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _export_clause = config.exportClause;
+	const _names = config.names;
 	const _source = config.source;
 	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationNamespace.terminator') as NonNullable<
 		T.ExportDeclarationNamespace['_terminator']
@@ -30392,20 +30499,20 @@ export function buildExportDeclarationNamespace(
 	if (handle !== undefined)
 		admitChildren(handle, 'export_declaration_namespace', {
 			typeOnly: _type_only,
-			exportClause: _export_clause,
+			names: _names,
 			source: _source,
 			terminator: _terminator
 		});
 	const node = {
 		$type: TSKindId.ExportDeclarationNamespace as const,
 		_type_only,
-		_export_clause,
+		_names,
 		_source,
 		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		typeOnly: objectExportDeclarationNamespace$typeOnly,
-		exportClause: objectExportDeclarationNamespace$exportClause,
+		names: objectExportDeclarationNamespace$names,
 		source: objectExportDeclarationNamespace$source,
 		terminator: objectExportDeclarationNamespace$terminator,
 		$render: objectRender,
@@ -30423,7 +30530,7 @@ export function buildExportDeclarationNamespace(
 	};
 	node.$with = {
 		typeOnly: objectExportDeclarationNamespace$with$typeOnly,
-		exportClause: objectExportDeclarationNamespace$with$exportClause,
+		names: objectExportDeclarationNamespace$with$names,
 		source: objectExportDeclarationNamespace$with$source,
 		terminator: objectExportDeclarationNamespace$with$terminator,
 		[RECEIVER]: node
@@ -30441,14 +30548,14 @@ function buildExportDeclarationNamespace$with(node: Held, setter: string, args: 
 			return applySetter(args, (value?: Admit<NonNullable<T.ExportDeclarationNamespace.Config>['typeOnly']>) =>
 				rebuilt(node, handle, () => buildExportDeclarationNamespace({ ...config, typeOnly: value }, options))
 			);
-		case 'exportClause':
+		case 'names':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						node,
 						args,
 						{
-							slot: 'exportClause',
+							slot: 'names',
 							kind: TSKindId.NamespaceExport as const,
 							items: 'moduleExportName',
 							optional: false,
@@ -30458,7 +30565,7 @@ function buildExportDeclarationNamespace$with(node: Held, setter: string, args: 
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.NamespaceExport>) =>
-							buildExportDeclarationNamespace({ ...config, exportClause: place87(value) }, options)
+							buildExportDeclarationNamespace({ ...config, names: place87(value) }, options)
 					)
 				)
 			);
@@ -30492,8 +30599,8 @@ function buildExportDeclarationNamespace$with(node: Held, setter: string, args: 
 export function objectExportDeclarationNamespace$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._type_only;
 }
-export function objectExportDeclarationNamespace$exportClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_export_clause');
+export function objectExportDeclarationNamespace$names(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_names');
 }
 export function objectExportDeclarationNamespace$source(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_source');
@@ -30504,8 +30611,8 @@ export function objectExportDeclarationNamespace$terminator(this: Held & Readonl
 export function objectExportDeclarationNamespace$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeOnly', args);
 }
-export function objectExportDeclarationNamespace$with$exportClause(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exportClause', args);
+export function objectExportDeclarationNamespace$with$names(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'names', args);
 }
 export function objectExportDeclarationNamespace$with$source(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'source', args);

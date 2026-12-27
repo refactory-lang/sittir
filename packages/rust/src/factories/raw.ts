@@ -342,9 +342,7 @@ export const buildSliceType = /* @__PURE__ */ dispatched(() => records()?.buildS
 export const buildClosureParametersElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildClosureParametersElements ?? O.buildClosureParametersElements
 );
-export const buildLabelBlockExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildLabelBlockExpression ?? O.buildLabelBlockExpression
-);
+export const buildLabeledBlock = /* @__PURE__ */ dispatched(() => records()?.buildLabeledBlock ?? O.buildLabeledBlock);
 export const buildAttributedElement = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedElement ?? O.buildAttributedElement
 );
@@ -815,7 +813,7 @@ export const _factoryMap = {
 	tuple_type_elements: buildTupleTypeElements,
 	slice_type: buildSliceType,
 	closure_parameters_elements: buildClosureParametersElements,
-	label_block_expression: buildLabelBlockExpression,
+	labeled_block: buildLabeledBlock,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,

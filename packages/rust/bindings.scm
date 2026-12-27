@@ -248,9 +248,9 @@
 
 ; ── statement ──────────────────────────────────────────────────────────────────
 (block) @statement.block
-(label_block_expression) @statement.block
-(label_block_expression body: (block statements: (_) @statements))
-(label_block_expression body: (block trailing_expression: (_) @trailingExpression))
+(labeled_block) @statement.block
+(labeled_block body: (block statements: (_) @statements))
+(labeled_block body: (block trailing_expression: (_) @trailingExpression))
 (if_expression) @statement.if
 (if_expression consequence: (block statements: (_) @statements))
 (if_expression consequence: (block trailing_expression: (_) @trailingExpression))

@@ -9,13 +9,11 @@ export interface PortableIds {
 	clause:
 		| TSKindId.CatchClause
 		| TSKindId.DefaultCaseLabel
-		| TSKindId.ExportClause
 		| TSKindId.ExtendsClause
 		| TSKindId.ExtendsTypeClause
 		| TSKindId.ImplementsClause
 		| TSKindId.ImportAttribute
 		| TSKindId.ImportTypeAttributes
-		| TSKindId.ReexportClause
 		| TSKindId.SwitchCase
 		| TSKindId.SwitchDefault;
 	'clause.case': TSKindId.DefaultCaseLabel | TSKindId.SwitchCase | TSKindId.SwitchDefault;
@@ -23,7 +21,6 @@ export interface PortableIds {
 	'clause.case.label.default': TSKindId.DefaultCaseLabel;
 	'clause.case.switch': TSKindId.SwitchCase | TSKindId.SwitchDefault;
 	'clause.catch': TSKindId.CatchClause;
-	'clause.export': TSKindId.ExportClause | TSKindId.ReexportClause;
 	'clause.extends': TSKindId.ExtendsClause | TSKindId.ExtendsTypeClause;
 	'clause.extends.type': TSKindId.ExtendsTypeClause;
 	'clause.implements': TSKindId.ImplementsClause;
@@ -1339,7 +1336,6 @@ export interface PortableTexts {
 	'clause.case.label.default': 'default';
 	'clause.case.switch': never;
 	'clause.catch': never;
-	'clause.export': never;
 	'clause.extends': never;
 	'clause.extends.type': never;
 	'clause.implements': never;
@@ -1731,7 +1727,6 @@ export interface PortableKindsAt {
 		readonly $path: 'clause';
 		readonly case: PortableKindsAt['clause.case'];
 		readonly catch: PortableKindsAt['clause.catch'];
-		readonly export: PortableKindsAt['clause.export'];
 		readonly extends: PortableKindsAt['clause.extends'];
 		readonly implements: PortableKindsAt['clause.implements'];
 		readonly import: PortableKindsAt['clause.import'];
@@ -1748,7 +1743,6 @@ export interface PortableKindsAt {
 	'clause.case.label.default': { readonly $path: 'clause.case.label.default' };
 	'clause.case.switch': { readonly $path: 'clause.case.switch' };
 	'clause.catch': { readonly $path: 'clause.catch' };
-	'clause.export': { readonly $path: 'clause.export' };
 	'clause.extends': { readonly $path: 'clause.extends'; readonly type: PortableKindsAt['clause.extends.type'] };
 	'clause.extends.type': { readonly $path: 'clause.extends.type' };
 	'clause.implements': { readonly $path: 'clause.implements' };
@@ -2696,7 +2690,6 @@ export interface PortableIsAt {
 	clause: PortableGuard<PortableIds['clause'], TypescriptNode, TSKindId, PortableTexts['clause']> & {
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
-		readonly export: PortableIsAt['clause.export'];
 		readonly extends: PortableIsAt['clause.extends'];
 		readonly implements: PortableIsAt['clause.implements'];
 		readonly import: PortableIsAt['clause.import'];
@@ -2728,12 +2721,6 @@ export interface PortableIsAt {
 		TypescriptNode,
 		TSKindId,
 		PortableTexts['clause.catch']
-	> & {};
-	'clause.export': PortableGuard<
-		PortableIds['clause.export'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['clause.export']
 	> & {};
 	'clause.extends': PortableGuard<
 		PortableIds['clause.extends'],

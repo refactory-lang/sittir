@@ -1792,11 +1792,19 @@
 			"field": "constructor_declaration_before"
 		},
 		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "accessibility_modifier",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_before"
+						},
 						{
 							"kind": "slot",
 							"name": "accessibility_modifier"
@@ -1835,11 +1843,19 @@
 			"field": "constructor_signature_before"
 		},
 		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "accessibility_modifier",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_before"
+						},
 						{
 							"kind": "slot",
 							"name": "accessibility_modifier"
@@ -2675,7 +2691,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "export_clause"
+			"name": "names"
 		},
 		{
 			"kind": "seam",

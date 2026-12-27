@@ -146,7 +146,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly tupleTypeElements: Builders['buildTupleTypeElements'];
 	readonly sliceType: Builders['buildSliceType'];
 	readonly closureParametersElements: Builders['buildClosureParametersElements'];
-	readonly labelBlockExpression: Builders['buildLabelBlockExpression'];
+	readonly labeledBlock: Builders['buildLabeledBlock'];
 	readonly attributedElement: Builders['buildAttributedElement'];
 	readonly arrayExpressionListElements: Builders['buildArrayExpressionListElements'];
 	readonly tupleExpressionElements: Builders['buildTupleExpressionElements'];
@@ -307,8 +307,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$forExpression(F.buildExpressionStatement, $at('buildForExpression'));
 	const expressionStatement$constBlock: Overlay.Routes<Builders>['expressionStatement$constBlock'] =
 		K.expressionStatement$constBlock(F.buildExpressionStatement, $at('buildConstBlock'));
-	const expressionStatement$labelBlockExpression: Overlay.Routes<Builders>['expressionStatement$labelBlockExpression'] =
-		K.expressionStatement$labelBlockExpression(F.buildExpressionStatement, $at('buildLabelBlockExpression'));
+	const expressionStatement$labeledBlock: Overlay.Routes<Builders>['expressionStatement$labeledBlock'] =
+		K.expressionStatement$labeledBlock(F.buildExpressionStatement, $at('buildLabeledBlock'));
 	const expressionStatement: Overlay.Routes<Builders>['expressionStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildExpressionStatement')), {
 			terminated: expressionStatement$terminated,
@@ -323,7 +323,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			loopExpression: expressionStatement$loopExpression,
 			forExpression: expressionStatement$forExpression,
 			constBlock: expressionStatement$constBlock,
-			labelBlockExpression: expressionStatement$labelBlockExpression
+			labeledBlock: expressionStatement$labeledBlock
 		} as const)
 	);
 	const rawStringLiteral: Overlay.Routes<Builders>['rawStringLiteral'] = $at('rawStringLiteral$seated');
@@ -1180,7 +1180,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tupleTypeElements: $at('buildTupleTypeElements'),
 		sliceType: $at('buildSliceType'),
 		closureParametersElements: $at('buildClosureParametersElements'),
-		labelBlockExpression: $at('buildLabelBlockExpression'),
+		labeledBlock: $at('buildLabeledBlock'),
 		attributedElement: $at('buildAttributedElement'),
 		arrayExpressionListElements: $at('buildArrayExpressionListElements'),
 		tupleExpressionElements: $at('buildTupleExpressionElements'),
@@ -1383,7 +1383,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			loop: $at('buildLoopExpression'),
 			for: $at('buildForExpression'),
 			constBlock: $at('buildConstBlock'),
-			labelBlock: $at('buildLabelBlockExpression'),
+			labeledBlock: $at('buildLabeledBlock'),
 			range: rangeExpression
 		} as const),
 		pattern: Object.freeze({ or: orPattern } as const),

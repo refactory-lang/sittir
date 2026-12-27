@@ -3074,12 +3074,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between class_body_member_method, public_field_definition_plain, public_field_definition_accessor, public_field_definition_accessor_definite on 'export' resolved by AddConflict (default)",
+    "message": "conflict between constructor_declaration, constructor_signature, class_body_member_method, public_field_definition_plain, public_field_definition_accessor, public_field_definition_accessor_definite on 'export' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
+          "constructor_declaration",
+          "constructor_signature",
           "class_body_member_method",
           "public_field_definition_plain",
           "public_field_definition_accessor",
@@ -3088,6 +3090,14 @@
       },
       "step": "default",
       "sourceChains": [
+        [
+          "constructor_declaration",
+          "_class_body_member"
+        ],
+        [
+          "constructor_signature",
+          "_class_body_member"
+        ],
         [
           "class_body_member_method",
           "_class_body_member"

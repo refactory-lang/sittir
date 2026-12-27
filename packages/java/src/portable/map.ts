@@ -12437,14 +12437,14 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly $forms:
 				| V.Form<never, 'attributes' | 'dimensions' | 'lengths' | 'type'>
-				| V.Form<'type', 'lengths', {}, 'dimensions'>
+				| V.Form<'elements' | 'type', 'lengths', {}, 'dimensions'>
 				| V.Form<'type', 'elements', {}, 'lengths'>;
 			readonly $arms: {
 				readonly array_creation_expression_initialized: V.Form<
 					'type',
 					'lengths',
 					{
-						readonly elements?: (
+						readonly elements: (
 							| V.Read<JavaMap, 'expression.assignment'>
 							| V.Read<JavaMap, 'expression.assignment.compound.add'>
 							| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>

@@ -2029,113 +2029,6 @@
 				"group"
 			]
 		},
-		"clause.export": {
-			"root": false,
-			"arms": [
-				{
-					"kind": 195,
-					"builder": "exportClause",
-					"slots": [
-						{
-							"name": "specifiers",
-							"steps": [
-								{
-									"key": "exportSpecifiers",
-									"stored": "_export_specifiers",
-									"builder": "exportSpecifiers",
-									"optional": true
-								},
-								{
-									"key": "items"
-								}
-							],
-							"multiple": false,
-							"list": true,
-							"seats": [
-								{
-									"at": [
-										374,
-										"items"
-									],
-									"kinds": [
-										196
-									],
-									"many": true
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"slot": "specifiers",
-							"kinds": [
-								196
-							]
-						}
-					],
-					"holders": [
-						[
-							500,
-							"exportClause"
-						]
-					],
-					"valueless": true
-				},
-				{
-					"kind": 396,
-					"builder": "reexportClause",
-					"slots": [
-						{
-							"name": "specifiers",
-							"steps": [
-								{
-									"key": "specifiers",
-									"stored": "_specifiers",
-									"builder": "reexportSpecifiers",
-									"optional": true
-								},
-								{
-									"key": "items"
-								}
-							],
-							"multiple": false,
-							"list": true,
-							"seats": [
-								{
-									"at": [
-										395,
-										"items"
-									],
-									"kinds": [
-										392
-									],
-									"many": true
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"slot": "specifiers",
-							"kinds": [
-								392
-							]
-						}
-					],
-					"holders": [
-						[
-							501,
-							"exportClause"
-						]
-					],
-					"valueless": true
-				}
-			]
-		},
 		"clause.extends": {
 			"root": true,
 			"arms": [
@@ -15449,6 +15342,30 @@
 					"builder": "constructorDeclaration",
 					"slots": [
 						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										408,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
+						{
 							"name": "parameters",
 							"steps": [
 								{
@@ -15762,6 +15679,30 @@
 					"kind": 408,
 					"builder": "constructorDeclaration",
 					"slots": [
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										408,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
 						{
 							"name": "parameters",
 							"steps": [
@@ -16087,6 +16028,30 @@
 					"builder": "constructorDeclaration",
 					"slots": [
 						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										408,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
+						{
 							"name": "parameters",
 							"steps": [
 								{
@@ -16410,6 +16375,30 @@
 					"kind": 408,
 					"builder": "constructorDeclaration",
 					"slots": [
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										408,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
 						{
 							"name": "parameters",
 							"steps": [
@@ -16735,6 +16724,30 @@
 					"builder": "constructorSignature",
 					"slots": [
 						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										409,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
+						{
 							"name": "parameters",
 							"steps": [
 								{
@@ -16785,6 +16798,30 @@
 					"kind": 409,
 					"builder": "constructorSignature",
 					"slots": [
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										409,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
 						{
 							"name": "parameters",
 							"steps": [
@@ -16847,6 +16884,30 @@
 					"builder": "constructorSignature",
 					"slots": [
 						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										409,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
+						{
 							"name": "parameters",
 							"steps": [
 								{
@@ -16907,6 +16968,30 @@
 					"kind": 409,
 					"builder": "constructorSignature",
 					"slots": [
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"stored": "_attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										409,
+										"attributes"
+									],
+									"kinds": [
+										287
+									],
+									"many": true
+								}
+							]
+						},
 						{
 							"name": "parameters",
 							"steps": [
@@ -81027,8 +81112,8 @@
 							"absent": [
 								"attributes",
 								"declaration",
-								"exportClause",
-								"name"
+								"name",
+								"names"
 							],
 							"required": [
 								"module"
@@ -81045,24 +81130,35 @@
 					"builder": "exportDeclarationNamed",
 					"slots": [
 						{
-							"name": "exportClause",
+							"name": "names",
 							"steps": [
 								{
 									"key": "exportClause",
-									"stored": "_export_clause"
+									"stored": "_export_clause",
+									"builder": "exportClause"
+								},
+								{
+									"key": "exportSpecifiers",
+									"stored": "_export_specifiers",
+									"builder": "exportSpecifiers",
+									"optional": true
+								},
+								{
+									"key": "items"
 								}
 							],
-							"multiple": false,
-							"list": false,
+							"multiple": true,
+							"list": true,
 							"seats": [
 								{
 									"at": [
-										500,
-										"exportClause"
+										374,
+										"items"
 									],
 									"kinds": [
-										195
-									]
+										196
+									],
+									"many": true
 								}
 							]
 						}
@@ -81093,7 +81189,7 @@
 								"name"
 							],
 							"required": [
-								"exportClause"
+								"names"
 							]
 						}
 					],
@@ -81144,8 +81240,8 @@
 							"absent": [
 								"attributes",
 								"declaration",
-								"exportClause",
-								"module"
+								"module",
+								"names"
 							],
 							"required": [
 								"name"
@@ -81161,28 +81257,6 @@
 					"kind": 501,
 					"builder": "exportDeclarationFrom",
 					"slots": [
-						{
-							"name": "exportClause",
-							"steps": [
-								{
-									"key": "exportClause",
-									"stored": "_export_clause"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										501,
-										"exportClause"
-									],
-									"kinds": [
-										396
-									]
-								}
-							]
-						},
 						{
 							"name": "module",
 							"steps": [
@@ -81203,6 +81277,39 @@
 										436,
 										437
 									]
+								}
+							]
+						},
+						{
+							"name": "names",
+							"steps": [
+								{
+									"key": "exportClause",
+									"stored": "_export_clause",
+									"builder": "reexportClause"
+								},
+								{
+									"key": "specifiers",
+									"stored": "_specifiers",
+									"builder": "reexportSpecifiers",
+									"optional": true
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										395,
+										"items"
+									],
+									"kinds": [
+										392
+									],
+									"many": true
 								}
 							]
 						}
@@ -81226,9 +81333,9 @@
 					},
 					"when": [
 						{
-							"slot": "exportClause",
+							"slot": "names",
 							"kinds": [
-								396
+								392
 							]
 						},
 						{
@@ -81238,8 +81345,8 @@
 								"name"
 							],
 							"required": [
-								"exportClause",
-								"module"
+								"module",
+								"names"
 							]
 						}
 					],
@@ -81253,19 +81360,20 @@
 					"builder": "exportDeclarationNamespace",
 					"slots": [
 						{
-							"name": "exportClause",
+							"name": "names",
 							"steps": [
 								{
-									"key": "exportClause"
+									"key": "names"
 								}
 							],
 							"multiple": false,
-							"list": false,
+							"minimum": 1,
+							"list": true,
 							"seats": [
 								{
 									"at": [
 										502,
-										"exportClause"
+										"names"
 									],
 									"kinds": [
 										194
@@ -81316,7 +81424,7 @@
 					},
 					"when": [
 						{
-							"slot": "exportClause",
+							"slot": "names",
 							"kinds": [
 								194
 							]
@@ -81328,8 +81436,8 @@
 								"name"
 							],
 							"required": [
-								"exportClause",
-								"module"
+								"module",
+								"names"
 							]
 						}
 					],
@@ -81443,9 +81551,9 @@
 					"when": [
 						{
 							"absent": [
-								"exportClause",
 								"module",
-								"name"
+								"name",
+								"names"
 							],
 							"required": [
 								"declaration"
@@ -102258,8 +102366,15 @@
 			}
 		},
 		"408": {
-			"accessibilityModifier": {
+			"attributes": {
 				"number": 0,
+				"kinds": [
+					287
+				],
+				"many": true
+			},
+			"accessibilityModifier": {
+				"number": 1,
 				"kinds": [
 					52,
 					53,
@@ -102267,7 +102382,7 @@
 				]
 			},
 			"parameters": {
-				"number": 1,
+				"number": 2,
 				"kinds": [
 					290,
 					475
@@ -102277,15 +102392,22 @@
 				}
 			},
 			"body": {
-				"number": 2,
+				"number": 3,
 				"kinds": [
 					213
 				]
 			}
 		},
 		"409": {
-			"accessibilityModifier": {
+			"attributes": {
 				"number": 0,
+				"kinds": [
+					287
+				],
+				"many": true
+			},
+			"accessibilityModifier": {
+				"number": 1,
 				"kinds": [
 					52,
 					53,
@@ -102293,7 +102415,7 @@
 				]
 			},
 			"parameters": {
-				"number": 1,
+				"number": 2,
 				"kinds": [
 					290,
 					475
@@ -102303,7 +102425,7 @@
 				}
 			},
 			"terminator": {
-				"number": 2,
+				"number": 3,
 				"kinds": [
 					48,
 					170,
@@ -104837,7 +104959,7 @@
 					43
 				]
 			},
-			"exportClause": {
+			"names": {
 				"number": 1,
 				"kinds": [
 					194

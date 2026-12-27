@@ -478,7 +478,7 @@ The generated grammar bindings use it: each derived kind rename (§2.4) is a `re
     - the rule `serves` names is `reauthored` with witnessed causes only, each judged clean (otherwise `vocabulary-serves-unwitnessed`);
     - the helper's body references that rule, or another helper that serves it (otherwise `vocabulary-serves-unrelated`). The link runs from the helper to the served rule only. It passes through minted rules and copies by their own bodies' references: a copy does not stand for its source, since its body may no longer reach what its source reaches.
 
-    Rust's `block` is reauthored with `accepts-invalid-syntax` to drop the label rustc rejects on a body. `label_block_expression` serves it: the labelled block the reauthoring moves out of `block`. `_block_or_label_block_expression` serves it too, admitting both where an expression ends with a block.
+    Rust's `block` is reauthored with `accepts-invalid-syntax` to drop the label rustc rejects on a body. `labeled_block` serves it: the labelled block the reauthoring moves out of `block`. `_block_or_labeled_block` serves it too, admitting both where an expression ends with a block.
   - **Not built:** an `alias-shape` reauthoring may be proved a regrouping: its language is upstream's, regrouped into helpers. The proof both justifies the cause and verifies the rule.
     - **Justified.** A rule no `PROVOKING_CODES` code provokes is justified by a passing proof. A failing proof leaves `rule-reauthored-without-cause`, and its message says the proof failed. A provoked rule is justified by its codes as before. It raises nothing either way.
     - **Verified.** A passing proof verifies the rule. A failing one leaves it counted by the hand-written rule ratchet.

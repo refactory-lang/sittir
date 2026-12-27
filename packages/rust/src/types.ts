@@ -722,7 +722,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[370, 'token_tree_punctuation'],
 	[371, '_token_keywords'],
 	[372, 'closure_parameters_elements'],
-	[373, 'label_block_expression'],
+	[373, 'labeled_block'],
 	[374, 'attributed_element'],
 	[375, 'array_expression_list_elements'],
 	[376, 'tuple_expression_elements'],
@@ -1223,7 +1223,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[370, 'token_tree_punctuation'],
 	[371, '_token_keywords'],
 	[372, 'closure_parameters_elements'],
-	[373, 'label_block_expression'],
+	[373, 'labeled_block'],
 	[374, 'attributed_element'],
 	[375, 'array_expression_list_elements'],
 	[376, 'tuple_expression_elements'],
@@ -2098,8 +2098,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TokenKeywords;
 		case 'closure_parameters_elements':
 			return TSKindId.ClosureParametersElements;
-		case 'label_block_expression':
-			return TSKindId.LabelBlockExpression;
+		case 'labeled_block':
+			return TSKindId.LabeledBlock;
 		case 'attributed_element':
 			return TSKindId.AttributedElement;
 		case 'array_expression_list_elements':
@@ -2797,7 +2797,7 @@ export enum ExpressionExceptRangeKind {
 	LoopExpression = 'loop_expression',
 	ForExpression = 'for_expression',
 	ConstBlock = 'const_block',
-	LabelBlockExpression = 'label_block_expression'
+	LabeledBlock = 'labeled_block'
 }
 
 export enum ExpressionKind {
@@ -2839,7 +2839,7 @@ export enum ExpressionKind {
 	LoopExpression = 'loop_expression',
 	ForExpression = 'for_expression',
 	ConstBlock = 'const_block',
-	LabelBlockExpression = 'label_block_expression',
+	LabeledBlock = 'labeled_block',
 	RangeExpression = 'range_expression'
 }
 
@@ -3080,7 +3080,7 @@ export interface ExpressionStatement {
 		| LoopExpression
 		| ForExpression
 		| ConstBlock
-		| LabelBlockExpression;
+		| LabeledBlock;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
@@ -3104,7 +3104,7 @@ export interface ExpressionStatement {
 			| T.LoopExpression
 			| T.ForExpression
 			| T.ConstBlock
-			| T.LabelBlockExpression
+			| T.LabeledBlock
 		>;
 		readonly $placed: {
 			readonly content: PlacedHint<T.ExpressionStatement.LooseConfig['content'], _N1, never>;
@@ -3123,7 +3123,7 @@ export interface ExpressionStatement {
 		| LoopExpression
 		| ForExpression
 		| ConstBlock
-		| LabelBlockExpression;
+		| LabeledBlock;
 }
 
 export interface MacroRule {
@@ -5736,7 +5736,7 @@ export interface ConstParameter {
 	readonly $type: TSKindId.ConstParameter;
 	readonly _name: Identifier;
 	readonly _type: Type;
-	readonly _default?: Block | Identifier | Literal | NegativeLiteral | LabelBlockExpression;
+	readonly _default?: Block | Identifier | Literal | NegativeLiteral | LabeledBlock;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _type: 'type';
@@ -5790,7 +5790,7 @@ export interface ConstParameter {
 			| Identifier
 			| Literal
 			| NegativeLiteral
-			| LabelBlockExpression;
+			| LabeledBlock;
 	};
 	readonly __bareNodes__?: {
 		readonly type: _N17;
@@ -5815,7 +5815,7 @@ export interface ConstParameter {
 	};
 	readonly name: () => Identifier;
 	readonly type: () => Type;
-	readonly default: () => Block | Identifier | Literal | NegativeLiteral | LabelBlockExpression | undefined;
+	readonly default: () => Block | Identifier | Literal | NegativeLiteral | LabeledBlock | undefined;
 }
 
 export interface TypeParameter {
@@ -8064,7 +8064,7 @@ export interface CallExpression {
 		| LoopExpression
 		| ForExpression
 		| ConstBlock
-		| LabelBlockExpression;
+		| LabeledBlock;
 	readonly _arguments: Arguments;
 	readonly __slotNames__?: {
 		readonly _function: 'function';
@@ -8112,7 +8112,7 @@ export interface CallExpression {
 			| LoopExpression
 			| ForExpression
 			| ConstBlock
-			| LabelBlockExpression;
+			| LabeledBlock;
 		readonly arguments: readonly Argument[];
 	};
 	readonly __wrapperHints__?: {
@@ -8184,7 +8184,7 @@ export interface CallExpression {
 		| LoopExpression
 		| ForExpression
 		| ConstBlock
-		| LabelBlockExpression;
+		| LabeledBlock;
 	readonly arguments: () => readonly Argument[];
 }
 
@@ -10792,8 +10792,8 @@ export interface ClosureParametersElements {
 	readonly items: () => NonEmptyArray<ClosureParameter | Parameter>;
 }
 
-export interface LabelBlockExpression {
-	readonly $type: TSKindId.LabelBlockExpression;
+export interface LabeledBlock {
+	readonly $type: TSKindId.LabeledBlock;
 	readonly _label: Label;
 	readonly _body: Block;
 	readonly __slotNames__?: {
@@ -10804,7 +10804,7 @@ export interface LabelBlockExpression {
 		readonly label: SlotHint<T.Label>;
 		readonly body: SlotHint<T.Block>;
 		readonly $placed: {
-			readonly label: PlacedHint<T.LabelBlockExpression.LooseConfig['label'], never, never>;
+			readonly label: PlacedHint<T.LabeledBlock.LooseConfig['label'], never, never>;
 		};
 	};
 	readonly label: () => Label;
@@ -12719,7 +12719,7 @@ export interface MatchArmBlock {
 		| LoopExpression
 		| ForExpression
 		| ConstBlock
-		| LabelBlockExpression;
+		| LabeledBlock;
 	readonly __slotNames__?: {
 		readonly _attributes: 'attributes';
 		readonly _match: 'match';
@@ -12751,7 +12751,7 @@ export interface MatchArmBlock {
 			| T.LoopExpression
 			| T.ForExpression
 			| T.ConstBlock
-			| T.LabelBlockExpression
+			| T.LabeledBlock
 		>;
 		readonly $placed: {
 			readonly match: PlacedHint<T.MatchArmBlock.LooseConfig['match'], _N45, never>;
@@ -12780,7 +12780,7 @@ export interface MatchArmBlock {
 		| LoopExpression
 		| ForExpression
 		| ConstBlock
-		| LabelBlockExpression;
+		| LabeledBlock;
 }
 
 export interface LineCommentDocOuter {
@@ -15492,7 +15492,7 @@ type _N0 =
 	| TSKindId.Block
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.LabelBlockExpression
+	| TSKindId.LabeledBlock
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
 	| TSKindId.ReferenceExpressionRaw
@@ -16658,7 +16658,7 @@ type _N38 =
 	| TSKindId.Block
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.LabelBlockExpression
+	| TSKindId.LabeledBlock
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
 	| TSKindId.ReferenceExpressionRaw
@@ -16722,7 +16722,7 @@ type _N39 =
 	| TSKindId.Block
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.LabelBlockExpression
+	| TSKindId.LabeledBlock
 	| TSKindId.AttributedElement
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
@@ -16789,7 +16789,7 @@ type _N40 =
 	| TSKindId.Block
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.LabelBlockExpression
+	| TSKindId.LabeledBlock
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
 	| TSKindId.ReferenceExpressionRaw
@@ -17045,7 +17045,7 @@ type _N52 =
 	| TSKindId.Block
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
-	| TSKindId.LabelBlockExpression
+	| TSKindId.LabeledBlock
 	| TSKindId.ClosureExpressionBlock
 	| TSKindId.ClosureExpressionExpr
 	| TSKindId.ReferenceExpressionRaw
@@ -17528,7 +17528,7 @@ export type Expression =
 	| LoopExpression
 	| ForExpression
 	| ConstBlock
-	| LabelBlockExpression
+	| LabeledBlock
 	| RangeExpression;
 
 export type DelimTokenTree = DelimTokenTreeParen | DelimTokenTreeBracket | DelimTokenTreeBrace;
@@ -17939,7 +17939,7 @@ export interface OptionsHintMap {
 	tupleTypeElements: TupleTypeElements.Hints;
 	sliceType: SliceType.Hints;
 	closureParametersElements: ClosureParametersElements.Hints;
-	labelBlockExpression: LabelBlockExpression.Hints;
+	labeledBlock: LabeledBlock.Hints;
 	attributedElement: AttributedElement.Hints;
 	arrayExpressionListElements: ArrayExpressionListElements.Hints;
 	tupleExpressionElements: TupleExpressionElements.Hints;
@@ -18101,7 +18101,7 @@ export namespace SourceFile {
 				readonly innerAttributeItem?: {
 					readonly after?: LayoutKindId;
 				};
-				readonly labelBlockExpression?: {
+				readonly labeledBlock?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly letDeclaration?: {
@@ -19690,7 +19690,7 @@ export namespace LetChain {
 				readonly indexExpression?: {
 					readonly after?: LayoutKindId;
 				};
-				readonly labelBlockExpression?: {
+				readonly labeledBlock?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly letCondition?: {
@@ -20149,7 +20149,7 @@ export namespace Block {
 				readonly innerAttributeItem?: {
 					readonly after?: LayoutKindId;
 				};
-				readonly labelBlockExpression?: {
+				readonly labeledBlock?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly letDeclaration?: {
@@ -21155,7 +21155,7 @@ export namespace ClosureParametersElements {
 	}
 }
 
-export namespace LabelBlockExpression {
+export namespace LabeledBlock {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
@@ -21256,7 +21256,7 @@ export namespace ArrayExpressionListElements {
 				readonly indexExpression?: {
 					readonly after?: LayoutKindId;
 				};
-				readonly labelBlockExpression?: {
+				readonly labeledBlock?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly loopExpression?: {
@@ -21420,7 +21420,7 @@ export namespace TupleExpressionElements {
 				readonly indexExpression?: {
 					readonly after?: LayoutKindId;
 				};
-				readonly labelBlockExpression?: {
+				readonly labeledBlock?: {
 					readonly after?: LayoutKindId;
 				};
 				readonly loopExpression?: {
@@ -25491,19 +25491,19 @@ export interface ClosureParametersElementsNs extends NodeNs<
 	readonly LooseArgs: ClosureParametersElements.LooseArgs;
 }
 
-export interface LabelBlockExpressionNs extends NodeNs<
-	LabelBlockExpression,
+export interface LabeledBlockNs extends NodeNs<
+	LabeledBlock,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	LabelBlockExpression.Bound,
+	LabeledBlock.Bound,
 	never,
-	TSKindId.LabelBlockExpression,
-	LabelBlockExpression.Parsed,
+	TSKindId.LabeledBlock,
+	LabeledBlock.Parsed,
 	never
 > {
-	readonly BuildArgs: LabelBlockExpression.BuildArgs;
-	readonly LooseArgs: LabelBlockExpression.LooseArgs;
+	readonly BuildArgs: LabeledBlock.BuildArgs;
+	readonly LooseArgs: LabeledBlock.LooseArgs;
 }
 
 export interface AttributedElementNs extends NodeNs<
@@ -27240,7 +27240,7 @@ export interface NamespaceMap {
 	[TSKindId.TupleTypeElements]: TupleTypeElementsNs;
 	[TSKindId.SliceType]: SliceTypeNs;
 	[TSKindId.ClosureParametersElements]: ClosureParametersElementsNs;
-	[TSKindId.LabelBlockExpression]: LabelBlockExpressionNs;
+	[TSKindId.LabeledBlock]: LabeledBlockNs;
 	[TSKindId.AttributedElement]: AttributedElementNs;
 	[TSKindId.ArrayExpressionListElements]: ArrayExpressionListElementsNs;
 	[TSKindId.TupleExpressionElements]: TupleExpressionElementsNs;
@@ -27519,7 +27519,7 @@ export interface BoundByKindId {
 	[TSKindId.TupleTypeElements]: TupleTypeElements.Bound;
 	[TSKindId.SliceType]: SliceType.Bound;
 	[TSKindId.ClosureParametersElements]: ClosureParametersElements.Bound;
-	[TSKindId.LabelBlockExpression]: LabelBlockExpression.Bound;
+	[TSKindId.LabeledBlock]: LabeledBlock.Bound;
 	[TSKindId.AttributedElement]: AttributedElement.Bound;
 	[TSKindId.ArrayExpressionListElements]: ArrayExpressionListElements.Bound;
 	[TSKindId.TupleExpressionElements]: TupleExpressionElements.Bound;
@@ -27773,7 +27773,7 @@ export interface ParsedByKindId {
 	[TSKindId.TupleTypeElements]: TupleTypeElements.Parsed;
 	[TSKindId.SliceType]: SliceType.Parsed;
 	[TSKindId.ClosureParametersElements]: ClosureParametersElements.Parsed;
-	[TSKindId.LabelBlockExpression]: LabelBlockExpression.Parsed;
+	[TSKindId.LabeledBlock]: LabeledBlock.Parsed;
 	[TSKindId.AttributedElement]: AttributedElement.Parsed;
 	[TSKindId.ArrayExpressionListElements]: ArrayExpressionListElements.Parsed;
 	[TSKindId.TupleExpressionElements]: TupleExpressionElements.Parsed;
@@ -28184,7 +28184,7 @@ export interface TypeKeyOf {
 	[TSKindId.TupleTypeElements]: 'tupleTypeElements';
 	[TSKindId.SliceType]: 'sliceType';
 	[TSKindId.ClosureParametersElements]: 'closureParametersElements';
-	[TSKindId.LabelBlockExpression]: 'labelBlockExpression';
+	[TSKindId.LabeledBlock]: 'labeledBlock';
 	[TSKindId.AttributedElement]: 'attributedElement';
 	[TSKindId.ArrayExpressionListElements]: 'arrayExpressionListElements';
 	[TSKindId.TupleExpressionElements]: 'tupleExpressionElements';
@@ -28382,7 +28382,7 @@ export namespace ExpressionStatement {
 			| T.LoopExpression
 			| T.ForExpression
 			| T.ConstBlock
-			| T.LabelBlockExpression
+			| T.LabeledBlock
 		>
 	];
 	export type LooseArgs = [value: T.ExpressionStatement.Loose];
@@ -32845,24 +32845,23 @@ export namespace ClosureParametersElements {
 	>;
 }
 
-export namespace LabelBlockExpression {
-	export type Config = ConfigFor<TSKindId.LabelBlockExpression>;
-	export interface Bound extends BoundOf<T.LabelBlockExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.LabelBlockExpression['$type'];
+export namespace LabeledBlock {
+	export type Config = ConfigFor<TSKindId.LabeledBlock>;
+	export interface Bound extends BoundOf<T.LabeledBlock, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.LabeledBlock['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.LabelBlockExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.LabelBlockExpression['$type'];
+	export interface Parsed extends ParsedOf<T.LabeledBlock, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.LabeledBlock['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.LabelBlockExpression['$type']>;
+		readonly $snapshot: () => Snapshot<T.LabeledBlock['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.LabelBlockExpression>;
-	export type LooseConfig = LooseConfigFor<TSKindId.LabelBlockExpression>;
-	export type BuildArgs = [config: ConfigOf<T.LabelBlockExpression>];
-	export type LooseArgs = [config: T.LabelBlockExpression.Loose];
-	export type Kind = TSKindId.LabelBlockExpression;
+	export type Loose = LooseFor<TSKindId.LabeledBlock>;
+	export type LooseConfig = LooseConfigFor<TSKindId.LabeledBlock>;
+	export type BuildArgs = [config: ConfigOf<T.LabeledBlock>];
+	export type LooseArgs = [config: T.LabeledBlock.Loose];
+	export type Kind = TSKindId.LabeledBlock;
 }
 
 export namespace AttributedElement {

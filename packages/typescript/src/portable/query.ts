@@ -656,7 +656,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'attribute':
 			return { kinds: [287] };
 		case 'clause':
-			return { kinds: [195, 206, 232, 233, 234, 309, 311, 320, 396, 399, 424], reads: reads0 };
+			return { kinds: [206, 232, 233, 234, 309, 311, 320, 399, 424], reads: reads0 };
 		case 'clause.case':
 			return { kinds: [232, 233, 424] };
 		case 'clause.case.label':
@@ -667,8 +667,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [232, 233] };
 		case 'clause.catch':
 			return { kinds: [234] };
-		case 'clause.export':
-			return { kinds: [195, 396] };
 		case 'clause.extends':
 			return { kinds: [309, 320] };
 		case 'clause.extends.type':

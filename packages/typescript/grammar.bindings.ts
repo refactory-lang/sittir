@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '895ed68081f5e494e26455a74fa790c64fd8ac7af2da0000defc68fe9ac176b6';
+export const hash = 'c3d2c7b962267c3e67a5690ee9cac781607d6264ad0f09eb84cb2c79a1b49585';
 
 export const renames = {
 	program: 'file',
@@ -149,12 +149,14 @@ export default grammar(
 			class: { '0/0': field('attributes') },
 			class_declaration: { '0/0': field('attributes') },
 			conditional_type: { '0': field('check_type'), '2': field('extends_type') },
+			constructor_declaration: { '0/0': field('attributes') },
+			constructor_signature: { '0/0': field('attributes') },
 			export_assignment_default: { '0/0': field('attributes') },
 			export_assignment_equals: { '1': field('equals') },
 			export_declaration_all: { '1/0': field('type_only') },
-			export_declaration_from: { '1/0': field('type_only'), '2/0': field('export_clause') },
-			export_declaration_named: { '1/0': field('type_only'), '2': field('export_clause') },
-			export_declaration_namespace: { '1/0': field('type_only'), '2/0': field('export_clause') },
+			export_declaration_from: { '1/0': field('type_only') },
+			export_declaration_named: { '1/0': field('type_only') },
+			export_declaration_namespace: { '1/0': field('type_only'), '2/0': field('names') },
 			export_specifier: { '0/0': field('type_only') },
 			exported_declaration_default: { '0/0': field('attributes') },
 			exported_declaration_plain: { '0/0': field('attributes') },

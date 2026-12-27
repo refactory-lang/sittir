@@ -5073,9 +5073,9 @@
         },
         {
           "type": "SYMBOL",
-          "name": "label_block_expression",
+          "name": "labeled_block",
           "annotations": {
-            "variant": "label_block_expression",
+            "variant": "labeled_block",
             "variantOf": "_expression_ending_with_block",
             "definedBy": "enrich"
           }
@@ -9897,7 +9897,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "label_block_expression"
+                "name": "labeled_block"
               }
             ]
           },
@@ -11831,7 +11831,7 @@
         }
       ]
     },
-    "label_block_expression": {
+    "labeled_block": {
       "type": "SEQ",
       "members": [
         {

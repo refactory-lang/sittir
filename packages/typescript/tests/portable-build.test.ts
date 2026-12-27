@@ -6,11 +6,12 @@ import typescript from '../src/index.ts';
 const runtime = await portableOn(await createEngine(typescript, { api: 'strict' }));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 
+const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
+
 type Structure = Parameters<typeof runtime.build>[0];
 
 describe('the portable build through the strict table', () => {
 	it("reads a function's, a method's, a constructor's and an accessor's block as their statements, and builds the block from them", () => {
-		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const fn = firstOf('function f() { x(); }');
 		expect(fn).toMatchObject({ $path: 'declaration.function', statements: [{ $path: 'expression.call', callee: 'x' }] });
 		expect(fn).not.toHaveProperty('body');
@@ -73,20 +74,38 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'expression.binary.membership.in', left: 'a', right: 'b' }))).toBe('a in b');
 	});
 
-	it('takes the export form whose slot seats the clause given: a namespace export through the namespace form', () => {
+	it('takes the export form whose slot seats the names given: a namespace export through the namespace form, which holds nothing beside it', () => {
 		const module = { $path: 'literal.string', elements: ['m'] };
-		expect(render(runtime.build({ $path: 'statement.export', exportClause: { $path: 'declaration.export.namespace', name: 'ns' }, module }))).toBe('export * as ns from "m";');
+		const namespace = { $path: 'declaration.export.namespace', name: 'ns' };
+		expect(render(runtime.build({ $path: 'statement.export', names: [namespace], module }))).toBe('export * as ns from "m";');
+		expect(() => runtime.build({ $path: 'statement.export', names: [namespace, { $path: 'declaration.export.specifier', name: 'a' }], module })).toThrow('statement.export has no slot names');
 	});
 
-	it('builds an export from a module through the form that takes the clause and the module together, in either order, and everything where the module stands alone', () => {
+	it('builds an export from a module through the form that takes the names and the module together, in either order, and everything where the module stands alone', () => {
 		const module = { $path: 'literal.string', elements: ['m'] };
-		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'declaration.export.specifier', name: 'a' }] };
-		for (const structure of [{ $path: 'statement.export', module, exportClause }, { $path: 'statement.export', exportClause, module }]) {
+		const names = [{ $path: 'declaration.export.specifier', name: 'a' }];
+		for (const structure of [{ $path: 'statement.export', module, names }, { $path: 'statement.export', names, module }]) {
 			const built = runtime.build(structure);
 			expect(render(built)).toBe('export { a } from "m";');
-			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', exportClause, module });
+			expect(runtime.read(built as never)).toEqual({ $path: 'statement.export', names, module });
 		}
 		expect(render(runtime.build({ $path: 'statement.export', module }))).toBe('export * from "m";');
+	});
+
+	it('keeps an export of nothing apart from an export of everything: an empty list is given, and a missing one is asked for', () => {
+		const module = { $path: 'literal.string', elements: ['m'] };
+		expect(render(runtime.build({ $path: 'statement.export', names: [] }))).toBe('export {};');
+		expect(render(runtime.build({ $path: 'statement.export', names: [], module }))).toBe('export {} from "m";');
+		expect(() => runtime.build({ $path: 'statement.export' })).toThrow('statement.export.declaration is required');
+	});
+
+	it.each([
+		['class C { @d constructor() {} }', 'declaration.member.constructor', 'class C {\n  @d\n  constructor() {}\n}'],
+		['class C { @d constructor(a: A); }', 'declaration.member.constructor.signature', 'class C {\n  @d\n  constructor(a: A)\n}']
+	])('%j holds its decorator on the constructor, and builds back', (source, path, built) => {
+		const member = (firstOf(source).members as readonly Readonly<Record<string, unknown>>[])[0]!;
+		expect(member).toMatchObject({ $path: path, attributes: [{ $path: 'attribute', path: 'd' }] });
+		expect(render(runtime.build(firstOf(source) as never))).toBe(built);
 	});
 
 	it('builds an exported declaration in the plain form at statement.export and through the default keyword at statement.export.default, each reading back as its path', () => {

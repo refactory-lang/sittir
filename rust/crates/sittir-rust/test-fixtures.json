@@ -176557,7 +176557,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (let_declaration name: (identifier) value: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))) trailing_expression: (identifier))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))))) statements: (struct_item_unit name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (if_expression condition: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))) statements: (expression_statement (loop_expression label: (label name: (identifier)) body: (block))) statements: (expression_statement (while_expression label: (label name: (identifier)) condition: (boolean_literal) body: (block))) statements: (expression_statement (for_expression label: (label name: (identifier)) target: (wildcard_pattern) iterable: (identifier) body: (block))))))",
+    "expectedReparseTree": "(source_file statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (let_declaration name: (identifier) value: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))) trailing_expression: (identifier))) statements: (function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (expression_statement (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))))) statements: (struct_item_unit name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))))))) statements: (function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (if_expression condition: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))) statements: (expression_statement (loop_expression label: (label name: (identifier)) body: (block))) statements: (expression_statement (while_expression label: (label name: (identifier)) condition: (boolean_literal) body: (block))) statements: (expression_statement (for_expression label: (label name: (identifier)) target: (wildcard_pattern) iterable: (identifier) body: (block))))))",
     "expectedSourceOut": "\nfn f() {\n    'a: {\n        break 'a;\n    }\n}\n\nfn f() -> u8 {\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}\n\nfn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}\n\nfn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}\n\nfn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}\n\nstruct S<const N: usize = 'a: {\n    1\n}>;\nfn f() {\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -176628,7 +176628,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))",
     "expectedSourceOut": "fn f() {\n    'a: {\n        break 'a;\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -176706,7 +176706,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (let_declaration name: (identifier) value: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))) trailing_expression: (identifier)))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (let_declaration name: (identifier) value: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))) trailing_expression: (identifier)))",
     "expectedSourceOut": "fn f() -> u8 {\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -176775,7 +176775,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal)))))))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) return_type: (primitive_type) body: (block statements: (expression_statement (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal)))))))",
     "expectedSourceOut": "fn f() -> u8 {\n    'a: {\n        break 'a 1\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -176857,7 +176857,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))",
     "expectedSourceOut": "fn f() {\n    let _ = | | 'a: {\n        break 'a;\n    };\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -176952,7 +176952,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))))))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))))))",
     "expectedSourceOut": "fn f() {\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -177071,7 +177071,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (if_expression condition: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))) statements: (expression_statement (loop_expression label: (label name: (identifier)) body: (block))) statements: (expression_statement (while_expression label: (label name: (identifier)) condition: (boolean_literal) body: (block))) statements: (expression_statement (for_expression label: (label name: (identifier)) target: (wildcard_pattern) iterable: (identifier) body: (block)))))",
+    "expectedReparseTree": "(function_item name: (identifier) parameters: (parameters) body: (block statements: (expression_statement (if_expression condition: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))) statements: (expression_statement (loop_expression label: (label name: (identifier)) body: (block))) statements: (expression_statement (while_expression label: (label name: (identifier)) condition: (boolean_literal) body: (block))) statements: (expression_statement (for_expression label: (label name: (identifier)) target: (wildcard_pattern) iterable: (identifier) body: (block)))))",
     "expectedSourceOut": "fn f() {\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -177254,7 +177254,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))",
+    "expectedReparseTree": "(block statements: (expression_statement (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))",
     "expectedSourceOut": "{\n    'a: {\n        break 'a;\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -177356,7 +177356,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (let_declaration name: (identifier) value: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))) trailing_expression: (identifier))",
+    "expectedReparseTree": "(block statements: (let_declaration name: (identifier) value: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))) trailing_expression: (identifier))",
     "expectedSourceOut": "{\n    let x = 'a: {\n        break 'a 1\n    };\n    x\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -177446,7 +177446,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (expression_statement (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))))",
+    "expectedReparseTree": "(block statements: (expression_statement (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))))",
     "expectedSourceOut": "{\n    'a: {\n        break 'a 1\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -177550,7 +177550,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))",
+    "expectedReparseTree": "(block statements: (let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))",
     "expectedSourceOut": "{\n    let _ = | | 'a: {\n        break 'a;\n    };\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -177670,7 +177670,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))))",
+    "expectedReparseTree": "(block statements: (expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))))",
     "expectedSourceOut": "{\n    match x {\n        _ => 'a: {\n            break 'a;\n        }\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -177840,7 +177840,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (expression_statement (if_expression condition: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))) statements: (expression_statement (loop_expression label: (label name: (identifier)) body: (block))) statements: (expression_statement (while_expression label: (label name: (identifier)) condition: (boolean_literal) body: (block))) statements: (expression_statement (for_expression label: (label name: (identifier)) target: (wildcard_pattern) iterable: (identifier) body: (block))))",
+    "expectedReparseTree": "(block statements: (expression_statement (if_expression condition: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))) statements: (expression_statement (loop_expression label: (label name: (identifier)) body: (block))) statements: (expression_statement (while_expression label: (label name: (identifier)) condition: (boolean_literal) body: (block))) statements: (expression_statement (for_expression label: (label name: (identifier)) target: (wildcard_pattern) iterable: (identifier) body: (block))))",
     "expectedSourceOut": "{\n    if 'a: {\n        true\n    } {}\n    'a: loop {}\n    'b: while true {}\n    'c: for _ in x {}\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -178003,7 +178003,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))",
+    "expectedReparseTree": "(expression_statement (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))",
     "expectedSourceOut": "'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -178086,7 +178086,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal)))))",
+    "expectedReparseTree": "(expression_statement (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal)))))",
     "expectedSourceOut": "'a: {\n    break 'a 1\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -178196,7 +178196,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))))",
+    "expectedReparseTree": "(expression_statement (match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))))",
     "expectedSourceOut": "match x {\n    _ => 'a: {\n        break 'a;\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -178273,7 +178273,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement (if_expression condition: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block)))",
+    "expectedReparseTree": "(expression_statement (if_expression condition: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block)))",
     "expectedSourceOut": "if 'a: {\n    true\n} {}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -178428,16 +178428,16 @@
       }
     },
     "kind": "render",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))",
+    "expectedReparseTree": "(labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))",
     "expectedSourceOut": "'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "sourceIn": "'a: { break 'a; }",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 'a: {\n    break 'a;\n}; }"
@@ -178474,16 +178474,16 @@
       }
     },
     "kind": "render",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))",
+    "expectedReparseTree": "(labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))",
     "expectedSourceOut": "'a: {\n    break 'a 1\n}",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "sourceIn": "'a: { break 'a 1 }",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 'a: {\n    break 'a 1\n}; }"
@@ -178520,16 +178520,16 @@
       }
     },
     "kind": "render",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))",
+    "expectedReparseTree": "(labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal))))",
     "expectedSourceOut": "'a: {\n    break 'a 1\n}",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "sourceIn": "'a: { break 'a 1 }",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 'a: {\n    break 'a 1\n}; }"
@@ -178569,16 +178569,16 @@
       }
     },
     "kind": "render",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))",
+    "expectedReparseTree": "(labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))",
     "expectedSourceOut": "'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "sourceIn": "'a: { break 'a; }",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 'a: {\n    break 'a;\n}; }"
@@ -178618,16 +178618,16 @@
       }
     },
     "kind": "render",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))",
+    "expectedReparseTree": "(labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))",
     "expectedSourceOut": "'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "sourceIn": "'a: { break 'a; }",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 'a: {\n    break 'a;\n}; }"
@@ -178654,16 +178654,16 @@
       }
     },
     "kind": "render",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))",
+    "expectedReparseTree": "(labeled_block label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))",
     "expectedSourceOut": "'a: {\n    1\n}",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "sourceIn": "'a: { 1 }",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 'a: {\n    1\n}; }"
@@ -178687,16 +178687,16 @@
       }
     },
     "kind": "render",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "source": "\nfn f() { 'a: { break 'a; } }\nfn f() -> u8 { let x = 'a: { break 'a 1 }; x }\nfn f() -> u8 { 'a: { break 'a 1 } }\nfn f() { let _ = || 'a: { break 'a; }; }\nfn f() { match x { _ => 'a: { break 'a; } } }\nstruct S<const N: usize = 'a: { 1 }>;\nfn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal)))",
+    "expectedReparseTree": "(labeled_block label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal)))",
     "expectedSourceOut": "'a: {\n    true\n}",
     "grammar": "rust",
     "kind": "roundtrip",
-    "pattern": "label_block_expression",
+    "pattern": "labeled_block",
     "sourceIn": "'a: { true }",
     "wrappedOffset": 18,
     "wrappedText": "fn _f() { let _ = 'a: {\n    true\n}; }"
@@ -179362,7 +179362,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(let_declaration name: (identifier) value: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal)))))",
+    "expectedReparseTree": "(let_declaration name: (identifier) value: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (break_expression label: (label name: (identifier)) (integer_literal_decimal)))))",
     "expectedSourceOut": "let x = 'a: {\n    break 'a 1\n};",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179425,7 +179425,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))",
+    "expectedReparseTree": "(let_declaration name: (wildcard_pattern) value: (closure_expression_expr parameters: (closure_parameters) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))",
     "expectedSourceOut": "let _ = | | 'a: {\n    break 'a;\n};",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179549,7 +179549,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))",
+    "expectedReparseTree": "(closure_expression_expr parameters: (closure_parameters) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))",
     "expectedSourceOut": "| | 'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179643,7 +179643,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))",
+    "expectedReparseTree": "(match_expression subject: (identifier) body: (match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))))",
     "expectedSourceOut": "match x {\n    _ => 'a: {\n        break 'a;\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179709,7 +179709,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))",
+    "expectedReparseTree": "(match_block (match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))))",
     "expectedSourceOut": "{\n    _ => 'a: {\n        break 'a;\n    }\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179772,7 +179772,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))",
+    "expectedReparseTree": "(match_block_arms arms: (last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier)))))))))",
     "expectedSourceOut": "_ => 'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179830,7 +179830,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (label_block_expression label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))",
+    "expectedReparseTree": "(last_match_arm match: (match_pattern pattern: (wildcard_pattern)) body: (labeled_block label: (label name: (identifier)) body: (block statements: (expression_statement (expression_statement_terminated expression: (break_expression label: (label name: (identifier))))))))",
     "expectedSourceOut": "_ => 'a: {\n    break 'a;\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179916,7 +179916,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(struct_item_unit name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal))))))))",
+    "expectedReparseTree": "(struct_item_unit name: (identifier) type_parameters: (type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal))))))))",
     "expectedSourceOut": "struct S<const N: usize = 'a: {\n    1\n}>;",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -179973,7 +179973,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))))))",
+    "expectedReparseTree": "(type_parameters elements: (type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))))))",
     "expectedSourceOut": "<const N: usize = 'a: {\n    1\n}>",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -180027,7 +180027,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal))))))",
+    "expectedReparseTree": "(type_parameters_elements item: (attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal))))))",
     "expectedSourceOut": "const N: usize = 'a: {\n    1\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -180075,7 +180075,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))))",
+    "expectedReparseTree": "(attributed_type_parameter (const_parameter name: (identifier) type: (primitive_type) default: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal)))))",
     "expectedSourceOut": "const N: usize = 'a: {\n    1\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -180119,7 +180119,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(const_parameter name: (identifier) type: (primitive_type) default: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal))))",
+    "expectedReparseTree": "(const_parameter name: (identifier) type: (primitive_type) default: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (integer_literal_decimal))))",
     "expectedSourceOut": "const N: usize = 'a: {\n    1\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -180159,7 +180159,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(if_expression condition: (label_block_expression label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))",
+    "expectedReparseTree": "(if_expression condition: (labeled_block label: (label name: (identifier)) body: (block trailing_expression: (boolean_literal))) consequence: (block))",
     "expectedSourceOut": "if 'a: {\n    true\n} {}",
     "grammar": "rust",
     "kind": "roundtrip",

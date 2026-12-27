@@ -31,7 +31,7 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['N18', 'type A = T["a"];\n', 'type.expression.subscript', { objectType: 'T', indexType: { $path: 'literal.string' } }, ['type']],
 	['N19', 'type A = keyof T;\n', 'type.expression.unary.keyof', { type: 'T' }, []],
 	['N27', 'type A = readonly string[];\n', 'type.expression.unary.readonly', { type: { $path: 'type.expression.collection.list' } }, []],
-	['N20', 'export { a as b };\n', 'clause.export', { specifiers: [{ $path: 'declaration.export.specifier', local: 'a', name: 'b' }] }, ['exportSpecifiers']],
+	['N20', 'export { a as b };\n', 'statement.export', { names: [{ $path: 'declaration.export.specifier', local: 'a', name: 'b' }] }, ['exportClause', 'exportSpecifiers']],
 	['N21', 'export * as ns from "m";\n', 'declaration.export.namespace', { name: 'ns' }, ['moduleExportName']],
 	['N22', 'let [a = 1] = x;\n', 'pattern.expression.assignment', { name: 'a', default: integer }, ['left', 'right']],
 	['N22', 'let { a = 1 } = x;\n', 'pattern.expression.assignment', { name: 'a', default: integer }, ['left', 'right']],

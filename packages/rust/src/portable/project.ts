@@ -29001,7 +29001,7 @@ const read373 = (
 	if (blocked === 'opaque')
 		throw new Error(
 			"portable read: rust's " +
-				'label_block_expression' +
+				'labeled_block' +
 				' token ' +
 				JSON.stringify(node.$verbatim) +
 				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'

@@ -465,9 +465,9 @@ describe('a fixed-text arm builds as its kind id', () => {
 		[{ name: { $path: 'identifier', $value: 'x' } }, 'x'],
 		[{ name: { $path: 'identifier', $value: 'default' } }, 'default'],
 		[{ local: 'x', name: { $path: 'identifier', $value: 'y' } }, 'x as y']
-	] as const)('typescript: the specifier %j builds in its clause, where a fixed-text arm shares its path', async (slots, rendered) => {
-		const exportClause = { $path: 'clause.export', specifiers: [{ $path: 'declaration.export.specifier', ...slots }] };
-		expect(await builtText('typescript', { $path: 'statement.export', exportClause })).toBe(`export { ${rendered} };`);
+	] as const)('typescript: the specifier %j builds in its export, where a fixed-text arm shares its path', async (slots, rendered) => {
+		const names = [{ $path: 'declaration.export.specifier', ...slots }];
+		expect(await builtText('typescript', { $path: 'statement.export', names })).toBe(`export { ${rendered} };`);
 	});
 
 	it('typescript: a specifier has no root build, since a local export and a re-export each have one', async () => {

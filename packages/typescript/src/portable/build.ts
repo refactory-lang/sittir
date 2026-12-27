@@ -3070,9 +3070,6 @@ type _I7 =
 			readonly $value: number | bigint;
 	  };
 type _I8 =
-	| PathInput<TypeScriptMap, 'declaration.export.specifier'>
-	| TypeScriptMap['nodes']['declaration.export.specifier'];
-type _I9 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
@@ -3085,7 +3082,7 @@ type _I9 =
 			type_expression_instantiation$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.instantiation'];
-type _I10 =
+type _I9 =
 	| 'default'
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
@@ -3093,11 +3090,11 @@ type _I10 =
 	| PathInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string'];
-type _I11 =
+type _I10 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I12 =
+type _I11 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter', 'optional_parameter' | 'required_parameter'>,
 			declaration_parameter$327$Slots
@@ -3176,10 +3173,10 @@ type _I12 =
 			declaration_parameter_public$328$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-type _I13 =
+type _I12 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-type _I14 =
+type _I13 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -3433,26 +3430,26 @@ type _I14 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I15 =
+type _I14 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 	| TypeScriptMap['nodes']['declaration.type_parameter'];
-type _I16 =
+type _I15 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'qualified_identifier$482'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'qualified_identifier$482'>
 	| TypeScriptMap['nodes']['identifier.qualified'];
-type _I17 = PathInput<TypeScriptMap, 'literal.string'> | TypeScriptMap['nodes']['literal.string'];
-type _I18 =
+type _I16 = PathInput<TypeScriptMap, 'literal.string'> | TypeScriptMap['nodes']['literal.string'];
+type _I17 =
 	| BuildInput<TypeScriptMap, 'declaration.import.namespace'>
 	| TailInput<TypeScriptMap, 'declaration.import.namespace', 'namespace'>
 	| TypeScriptMap['nodes']['declaration.import.namespace']
 	| BuildInput<TypeScriptMap, 'declaration.import.specifier'>
 	| TailInput<TypeScriptMap, 'declaration.import.specifier', 'specifier'>
 	| TypeScriptMap['nodes']['declaration.import.specifier'];
-type _I19 = ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots> | TypeScriptMap['nodes']['attribute'];
-type _I20 =
+type _I18 = ArmInput<PathInput<TypeScriptMap, 'attribute'>, attribute$Slots> | TypeScriptMap['nodes']['attribute'];
+type _I19 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -3933,7 +3930,7 @@ type _I20 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I21 =
+type _I20 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.parameter', 'setter_parameter'>, declaration_parameter$460$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.parameter', 'parameter', 'setter_parameter'>,
@@ -3967,7 +3964,7 @@ type _I21 =
 			declaration_parameter_public$460$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-type _I22 =
+type _I21 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>,
 			declaration_parameter$328$Slots
@@ -4066,7 +4063,7 @@ type _I22 =
 			declaration_parameter_public$477$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-type _I23 =
+type _I22 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -4548,7 +4545,7 @@ type _I23 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:private_property_identifier'>;
-type _I24 =
+type _I23 =
 	| ArmInput<
 			BuildInput<
 				TypeScriptMap,
@@ -4689,7 +4686,7 @@ type _I24 =
 			declaration_parameter_public$328$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.parameter.public'];
-type _I25 =
+type _I24 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
@@ -4699,7 +4696,7 @@ type _I25 =
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string'];
-type _I26 =
+type _I25 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
@@ -4735,7 +4732,7 @@ type _I26 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I27 =
+type _I26 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
@@ -4768,8 +4765,8 @@ type _I27 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I28 = PathInput<TypeScriptMap, 'clause.extends'> | TypeScriptMap['nodes']['clause.extends'];
-type _I29 =
+type _I27 = PathInput<TypeScriptMap, 'clause.extends'> | TypeScriptMap['nodes']['clause.extends'];
+type _I28 =
 	| ';'
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 	| ArmInput<
@@ -5422,10 +5419,10 @@ type _I29 =
 			declaration_member_static_block$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.member.static_block'];
-type _I30 =
+type _I29 =
 	| ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 	| TypeScriptMap['nodes']['declaration.member.enum_member'];
-type _I31 =
+type _I30 =
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
 			declaration_member_accessor_getter_signature$Slots
@@ -5624,7 +5621,7 @@ type _I31 =
 			declaration_member_signature_index$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.member.signature.index'];
-type _I32 =
+type _I31 =
 	| ArmInput<
 			BuildInput<
 				TypeScriptMap,
@@ -5663,7 +5660,7 @@ type _I32 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.variable.pattern'>, declaration_variable_pattern$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.variable.pattern', 'pattern'>, declaration_variable_pattern$Slots>
 	| TypeScriptMap['nodes']['declaration.variable.pattern'];
-type _I33 =
+type _I32 =
 	| BuildInput<
 			TypeScriptMap,
 			'declaration.variable',
@@ -5682,7 +5679,7 @@ type _I33 =
 			declaration_variable_pattern$418$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.variable.pattern'];
-type _I34 =
+type _I33 =
 	| ArmInput<BuildInput<TypeScriptMap, 'pattern.expression.collection.list'>, pattern_expression_collection_list$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'pattern.expression.collection.list', 'list'>,
@@ -5698,7 +5695,7 @@ type _I34 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I35 =
+type _I34 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -5738,7 +5735,7 @@ type _I35 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:private_property_identifier'>;
-type _I36 =
+type _I35 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -5772,7 +5769,7 @@ type _I36 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I37 =
+type _I36 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -5788,7 +5785,7 @@ type _I37 =
 	| TypeScriptMap['nodes']['expression.subscript']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I38 =
+type _I37 =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -5900,7 +5897,7 @@ type _I38 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I39 =
+type _I38 =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -5919,6 +5916,118 @@ type _I39 =
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
 	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| TypeScriptMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
+	| TypeScriptMap['nodes']['expression.call.template']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| TypeScriptMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
+	| TypeScriptMap['nodes']['expression.class']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| TypeScriptMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| TypeScriptMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
+	| TypeScriptMap['nodes']['expression.function']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
+	| TypeScriptMap['nodes']['expression.member']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| TypeScriptMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| TypeScriptMap['nodes']['expression.subscript']
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier']
+	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
+	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
+	| TypeScriptMap['nodes']['literal.boolean.false']
+	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
+	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
+	| TypeScriptMap['nodes']['literal.boolean.true']
+	| BuildInput<TypeScriptMap, 'literal.null'>
+	| TailInput<TypeScriptMap, 'literal.null', 'null'>
+	| TypeScriptMap['nodes']['literal.null']
+	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
+	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
+	| TypeScriptMap['nodes']['literal.null.undefined']
+	| BuildInput<TypeScriptMap, 'literal.number.float'>
+	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
+	| TypeScriptMap['nodes']['literal.number.float']
+	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
+	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
+	| TypeScriptMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
+	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
+	| TypeScriptMap['nodes']['literal.number.float.scientific']
+	| BuildInput<TypeScriptMap, 'literal.number.integer'>
+	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
+	| TypeScriptMap['nodes']['literal.number.integer']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
+	| TypeScriptMap['nodes']['literal.number.integer.big']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
+	| TypeScriptMap['nodes']['literal.number.integer.binary']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
+	| TypeScriptMap['nodes']['literal.number.integer.hex']
+	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
+	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
+	| TypeScriptMap['nodes']['literal.number.integer.octal']
+	| BuildInput<TypeScriptMap, 'literal.regex'>
+	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
+	| TypeScriptMap['nodes']['literal.regex']
+	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
+	| TypeScriptMap['nodes']['literal.string']
+	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| TypeScriptMap['nodes']['literal.string.interpolated']
+	| {
+			readonly $path: 'literal.number';
+			readonly $value: number | bigint;
+	  };
+type _I39 =
+	| 'import.meta'
+	| 'new.target'
+	| 'super'
+	| 'this'
+	| Text<TypeScriptMap, 'expression.meta'>
+	| Text<TypeScriptMap, 'identifier'>
+	| Text<TypeScriptMap, 'identifier.receiver'>
+	| Text<TypeScriptMap, 'identifier.super'>
+	| Text<TypeScriptMap, 'literal.number.integer'>
+	| bigint
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
+	| TypeScriptMap['nodes']['expression.call']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
+	| TypeScriptMap['nodes']['expression.call.construct.bare']
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
 	| TypeScriptMap['nodes']['expression.call.member']
@@ -6009,124 +6118,12 @@ type _I39 =
 			readonly $value: number | bigint;
 	  };
 type _I40 =
-	| 'import.meta'
-	| 'new.target'
-	| 'super'
-	| 'this'
-	| Text<TypeScriptMap, 'expression.meta'>
-	| Text<TypeScriptMap, 'identifier'>
-	| Text<TypeScriptMap, 'identifier.receiver'>
-	| Text<TypeScriptMap, 'identifier.super'>
-	| Text<TypeScriptMap, 'literal.number.integer'>
-	| bigint
-	| false
-	| number
-	| true
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call'>, expression_call$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call', 'call'>, expression_call$Slots>
-	| TypeScriptMap['nodes']['expression.call']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct'>, expression_call_construct$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct', 'construct'>, expression_call_construct$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.construct.bare'>, expression_call_construct_bare$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.construct.bare', 'bare'>, expression_call_construct_bare$Slots>
-	| TypeScriptMap['nodes']['expression.call.construct.bare']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.member'>, expression_call_member$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
-	| TypeScriptMap['nodes']['expression.call.member']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.call.template'>, expression_call_template$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.call.template', 'template'>, expression_call_template$Slots>
-	| TypeScriptMap['nodes']['expression.call.template']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
-	| TypeScriptMap['nodes']['expression.cast.non_null']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.class'>, expression_class$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.class', 'class'>, expression_class$Slots>
-	| TypeScriptMap['nodes']['expression.class']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.list'>, expression_collection_list$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
-	| TypeScriptMap['nodes']['expression.collection.list']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.collection.object'>, expression_collection_object$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
-	| TypeScriptMap['nodes']['expression.collection.object']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.function'>, expression_function$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.function', 'function'>, expression_function$Slots>
-	| TypeScriptMap['nodes']['expression.function']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
-	| TypeScriptMap['nodes']['expression.member']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
-	| TypeScriptMap['nodes']['expression.parenthesized']
-	| ArmInput<BuildInput<TypeScriptMap, 'expression.subscript'>, expression_subscript$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
-	| TypeScriptMap['nodes']['expression.subscript']
-	| BuildInput<TypeScriptMap, 'identifier'>
-	| TypeScriptMap['nodes']['identifier']
-	| BuildInput<TypeScriptMap, 'literal.boolean.false'>
-	| TailInput<TypeScriptMap, 'literal.boolean.false', 'false'>
-	| TypeScriptMap['nodes']['literal.boolean.false']
-	| BuildInput<TypeScriptMap, 'literal.boolean.true'>
-	| TailInput<TypeScriptMap, 'literal.boolean.true', 'true'>
-	| TypeScriptMap['nodes']['literal.boolean.true']
-	| BuildInput<TypeScriptMap, 'literal.null'>
-	| TailInput<TypeScriptMap, 'literal.null', 'null'>
-	| TypeScriptMap['nodes']['literal.null']
-	| BuildInput<TypeScriptMap, 'literal.null.undefined'>
-	| TailInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>
-	| TypeScriptMap['nodes']['literal.null.undefined']
-	| BuildInput<TypeScriptMap, 'literal.number.float'>
-	| TailInput<TypeScriptMap, 'literal.number.float', 'float'>
-	| TypeScriptMap['nodes']['literal.number.float']
-	| BuildInput<TypeScriptMap, 'literal.number.float.leading_point'>
-	| TailInput<TypeScriptMap, 'literal.number.float.leading_point', 'leading_point'>
-	| TypeScriptMap['nodes']['literal.number.float.leading_point']
-	| BuildInput<TypeScriptMap, 'literal.number.float.scientific'>
-	| TailInput<TypeScriptMap, 'literal.number.float.scientific', 'scientific'>
-	| TypeScriptMap['nodes']['literal.number.float.scientific']
-	| BuildInput<TypeScriptMap, 'literal.number.integer'>
-	| TailInput<TypeScriptMap, 'literal.number.integer', 'integer'>
-	| TypeScriptMap['nodes']['literal.number.integer']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big', 'big'>
-	| TypeScriptMap['nodes']['literal.number.integer.big']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.binary', 'big.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.binary']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.hex', 'big.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.hex']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.big.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.big.octal', 'big.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.big.octal']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.binary'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.binary', 'integer.binary'>
-	| TypeScriptMap['nodes']['literal.number.integer.binary']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.hex'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.hex', 'integer.hex'>
-	| TypeScriptMap['nodes']['literal.number.integer.hex']
-	| BuildInput<TypeScriptMap, 'literal.number.integer.octal'>
-	| TailInput<TypeScriptMap, 'literal.number.integer.octal', 'integer.octal'>
-	| TypeScriptMap['nodes']['literal.number.integer.octal']
-	| BuildInput<TypeScriptMap, 'literal.regex'>
-	| TailInput<TypeScriptMap, 'literal.regex', 'regex'>
-	| TypeScriptMap['nodes']['literal.regex']
-	| BuildInput<TypeScriptMap, 'literal.string'>
-	| TailInput<TypeScriptMap, 'literal.string', 'string'>
-	| TypeScriptMap['nodes']['literal.string']
-	| ArmInput<BuildInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
-	| TypeScriptMap['nodes']['literal.string.interpolated']
-	| {
-			readonly $path: 'literal.number';
-			readonly $value: number | bigint;
-	  };
-type _I41 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.member'>, expression_member$Slots>
 	| TypeScriptMap['nodes']['expression.member'];
-type _I42 =
+type _I41 =
 	| ArmInput<PathInput<TypeScriptMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
 	| TypeScriptMap['nodes']['literal.string.interpolated'];
-type _I43 =
+type _I42 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -6247,7 +6244,7 @@ type _I43 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I44 =
+type _I43 =
 	| null
 	| 'import.meta'
 	| 'new.target'
@@ -6732,7 +6729,7 @@ type _I44 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I45 =
+type _I44 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 	| ArmInput<
@@ -6865,7 +6862,7 @@ type _I45 =
 	| TypeScriptMap['nodes']['element.spread']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I46 =
+type _I45 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -6978,7 +6975,7 @@ type _I46 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I47 =
+type _I46 =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -7018,7 +7015,7 @@ type _I47 =
 			readonly $value: number | bigint;
 	  }
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I48 =
+type _I47 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>,
@@ -7120,7 +7117,7 @@ type _I48 =
 	| TypeScriptMap['nodes']['declaration.parameter.public']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I49 =
+type _I48 =
 	| 'import'
 	| 'import.meta'
 	| 'new.target'
@@ -7234,12 +7231,12 @@ type _I49 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I50 =
+type _I49 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| Unmapped<'typescript:private_property_identifier'>;
-type _I51 =
+type _I50 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
@@ -7249,7 +7246,7 @@ type _I51 =
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
 	| TypeScriptMap['nodes']['identifier.qualified']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I52 =
+type _I51 =
 	| bigint
 	| number
 	| BuildInput<TypeScriptMap, 'literal.number.float'>
@@ -7289,15 +7286,15 @@ type _I52 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I53 =
+type _I52 =
 	| Text<TypeScriptMap, 'literal.regex.flags'>
 	| BuildInput<TypeScriptMap, 'literal.regex.flags'>
 	| TypeScriptMap['nodes']['literal.regex.flags'];
-type _I54 =
+type _I53 =
 	| Text<TypeScriptMap, 'literal.regex.pattern'>
 	| BuildInput<TypeScriptMap, 'literal.regex.pattern'>
 	| TypeScriptMap['nodes']['literal.regex.pattern'];
-type _I55 =
+type _I54 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| BuildInput<TypeScriptMap, 'literal.string.escape'>
 	| TailInput<TypeScriptMap, 'literal.string.escape', 'escape'>
@@ -7314,7 +7311,7 @@ type _I55 =
 			'unescaped_double_string_fragment' | 'unescaped_single_string_fragment'
 	  >
 	| TypeScriptMap['nodes']['literal.string.text'];
-type _I56 =
+type _I55 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'expression.interpolation'>, expression_interpolation$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.interpolation', 'interpolation'>, expression_interpolation$Slots>
@@ -7325,7 +7322,7 @@ type _I56 =
 	| BuildInput<TypeScriptMap, 'literal.string.text', '_template_chars'>
 	| TailInput<TypeScriptMap, 'literal.string.text', 'text', '_template_chars'>
 	| TypeScriptMap['nodes']['literal.string.text'];
-type _I57 =
+type _I56 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -7368,7 +7365,7 @@ type _I57 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I58 =
+type _I57 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -7399,7 +7396,7 @@ type _I58 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I59 =
+type _I58 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
@@ -7433,7 +7430,7 @@ type _I59 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I60 =
+type _I59 =
 	| null
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<BuildInput<TypeScriptMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
@@ -7477,7 +7474,7 @@ type _I60 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I61 =
+type _I60 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
@@ -7496,14 +7493,14 @@ type _I61 =
 			pattern_expression_assignment$243$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.assignment'];
-type _I62 =
-	| BuildInput<TypeScriptMap, 'clause.export'>
-	| TailInput<TypeScriptMap, 'clause.export', 'export'>
-	| TypeScriptMap['nodes']['clause.export']
+type _I61 =
 	| BuildInput<TypeScriptMap, 'declaration.export.namespace'>
 	| TailInput<TypeScriptMap, 'declaration.export.namespace', 'namespace'>
-	| TypeScriptMap['nodes']['declaration.export.namespace'];
-type _I63 =
+	| TypeScriptMap['nodes']['declaration.export.namespace']
+	| BuildInput<TypeScriptMap, 'declaration.export.specifier'>
+	| TailInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
+	| TypeScriptMap['nodes']['declaration.export.specifier'];
+type _I62 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -7569,7 +7566,7 @@ type _I63 =
 			declaration_variable_reassignable_function_scoped$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.variable.reassignable.function_scoped'];
-type _I64 =
+type _I63 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.function', 'function'>, declaration_function$Slots>
 	| TypeScriptMap['nodes']['declaration.function']
@@ -7585,10 +7582,10 @@ type _I64 =
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'declaration.type.interface', 'interface'>, declaration_type_interface$Slots>
 	| TypeScriptMap['nodes']['declaration.type.interface'];
-type _I65 =
+type _I64 =
 	| ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
 	| TypeScriptMap['nodes']['expression.parenthesized'];
-type _I66 =
+type _I65 =
 	| ArmInput<BuildInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$206$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'clause.import.attributes', 'attributes'>, clause_import_attributes$206$Slots>
 	| TypeScriptMap['nodes']['clause.import.attributes']
@@ -7598,8 +7595,8 @@ type _I66 =
 			clause_import_attributes_legacy$Slots
 	  >
 	| TypeScriptMap['nodes']['clause.import.attributes.legacy'];
-type _I67 = PathInput<TypeScriptMap, 'declaration.import.clause'> | TypeScriptMap['nodes']['declaration.import.clause'];
-type _I68 =
+type _I66 = PathInput<TypeScriptMap, 'declaration.import.clause'> | TypeScriptMap['nodes']['declaration.import.clause'];
+type _I67 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8136,7 +8133,7 @@ type _I68 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I69 =
+type _I68 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8622,7 +8619,7 @@ type _I69 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I70 =
+type _I69 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -9149,7 +9146,7 @@ type _I70 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I71 =
+type _I70 =
 	| Text<TypeScriptMap, 'identifier'>
 	| ArmInput<
 			BuildInput<TypeScriptMap, 'declaration.variable', 'for_declaration_disposable'>,
@@ -9224,7 +9221,7 @@ type _I71 =
 			pattern_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['pattern.expression.collection.object'];
-type _I72 =
+type _I71 =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -9787,20 +9784,20 @@ type _I72 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I73 =
+type _I72 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| TypeScriptMap['nodes']['clause.case.switch'];
-type _I74 =
+type _I73 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.catch'>, clause_catch$Slots>
 	| TypeScriptMap['nodes']['clause.catch'];
-type _I75 =
+type _I74 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| ArmInput<PathInput<TypeScriptMap, 'pattern.element.spread'>, pattern_element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$Slots>
 	| TypeScriptMap['nodes']['pattern.element.spread'];
-type _I76 =
+type _I75 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10024,7 +10021,7 @@ type _I76 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I77 =
+type _I76 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10254,17 +10251,17 @@ type _I77 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I78 =
+type _I77 =
 	| ArmInput<PathInput<TypeScriptMap, 'clause.import.attributes'>, clause_import_attributes$399$Slots>
 	| TypeScriptMap['nodes']['clause.import.attributes'];
-type _I79 =
+type _I78 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'qualified_identifier$474'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'qualified_identifier$474'>
 	| TypeScriptMap['nodes']['identifier.qualified'];
-type _I80 =
+type _I79 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10476,7 +10473,7 @@ type _I80 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I81 =
+type _I80 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10739,20 +10736,20 @@ type _I81 =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-type _I82 =
+type _I81 =
 	| ArmInput<
 			PathInput<TypeScriptMap, 'type.declaration.type_parameter', never, 'mapped_type_type_parameter'>,
 			type_declaration_type_parameter$403$Slots
 	  >
 	| TypeScriptMap['nodes']['type.declaration.type_parameter'];
-type _I83 =
+type _I82 =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier']
 	| PathInput<TypeScriptMap, 'identifier.qualified', never, 'nested_type_identifier'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified', 'nested_type_identifier'>
 	| TypeScriptMap['nodes']['identifier.qualified'];
-type _I84 =
+type _I83 =
 	| 'this'
 	| Text<TypeScriptMap, 'identifier'>
 	| Text<TypeScriptMap, 'identifier.receiver'>
@@ -10774,7 +10771,7 @@ type _I84 =
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
 	| TypeScriptMap['nodes']['type.expression.call.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
-type _I85 =
+type _I84 =
 	| 'any'
 	| 'bigint'
 	| 'boolean'
@@ -10802,7 +10799,7 @@ type _I85 =
 	| Text<TypeScriptMap, 'type.primitive.void'>
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-type _I86 =
+type _I85 =
 	| Text<TypeScriptMap, 'literal.string.text'>
 	| ArmInput<PathInput<TypeScriptMap, 'element.template.substitution'>, element_template_substitution$Slots>
 	| ArmInput<
@@ -10981,31 +10978,39 @@ type declaration_member_accessor_setter_signature_public$Slots = {
 	readonly parameter: declaration_member_accessor_setter_signature_public$488_parameter$Item;
 };
 type declaration_member_constructor$Slots = {
+	readonly attributes: declaration_member_constructor$408_attributes$Item;
 	readonly parameters: declaration_member_constructor$408_parameters$Item;
 	readonly statements: declaration_member_constructor$408_statements$Item;
 };
 type declaration_member_constructor_private$Slots = {
+	readonly attributes: declaration_member_constructor_private$408_attributes$Item;
 	readonly parameters: declaration_member_constructor_private$408_parameters$Item;
 	readonly statements: declaration_member_constructor_private$408_statements$Item;
 };
 type declaration_member_constructor_protected$Slots = {
+	readonly attributes: declaration_member_constructor_protected$408_attributes$Item;
 	readonly parameters: declaration_member_constructor_protected$408_parameters$Item;
 	readonly statements: declaration_member_constructor_protected$408_statements$Item;
 };
 type declaration_member_constructor_public$Slots = {
+	readonly attributes: declaration_member_constructor_public$408_attributes$Item;
 	readonly parameters: declaration_member_constructor_public$408_parameters$Item;
 	readonly statements: declaration_member_constructor_public$408_statements$Item;
 };
 type declaration_member_constructor_signature$Slots = {
+	readonly attributes: declaration_member_constructor_signature$409_attributes$Item;
 	readonly parameters: declaration_member_constructor_signature$409_parameters$Item;
 };
 type declaration_member_constructor_signature_private$Slots = {
+	readonly attributes: declaration_member_constructor_signature_private$409_attributes$Item;
 	readonly parameters: declaration_member_constructor_signature_private$409_parameters$Item;
 };
 type declaration_member_constructor_signature_protected$Slots = {
+	readonly attributes: declaration_member_constructor_signature_protected$409_attributes$Item;
 	readonly parameters: declaration_member_constructor_signature_protected$409_parameters$Item;
 };
 type declaration_member_constructor_signature_public$Slots = {
+	readonly attributes: declaration_member_constructor_signature_public$409_attributes$Item;
 	readonly parameters: declaration_member_constructor_signature_public$409_parameters$Item;
 };
 type declaration_member_enum_member$Slots = {
@@ -15243,12 +15248,12 @@ const clause_catch$234_statements = (value: clause_catch$Slots['statements']) =>
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -15259,25 +15264,24 @@ const clause_catch$234_statements = (value: clause_catch$Slots['statements']) =>
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -15618,50 +15622,6 @@ const clause_catch$234_type = (value: clause_catch$Slots['type']) => {
 			return unbuilt('clause.catch.type', value);
 	}
 };
-type clause_export$195_specifiers$Item = _I8;
-const clause_export$195_specifiers = (value: clause_export$195_specifiers$Item) => {
-	if (typeof value === 'string') {
-		return untexted('clause.export.specifiers', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.export.specifiers', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [196])) return value;
-		return unseated('clause.export.specifiers', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.export.specifiers', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.export.specifiers', value);
-		case 'declaration.export.specifier':
-			return declaration_export_specifier$196(value);
-		default:
-			return unbuilt('clause.export.specifiers', value);
-	}
-};
-type clause_export$396_specifiers$Item = _I8;
-const clause_export$396_specifiers = (value: clause_export$396_specifiers$Item) => {
-	if (typeof value === 'string') {
-		return untexted('clause.export.specifiers', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.export.specifiers', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [392])) return value;
-		return unseated('clause.export.specifiers', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.export.specifiers', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.export.specifiers', value);
-		case 'declaration.export.specifier':
-			return declaration_export_specifier$392(value);
-		default:
-			return unbuilt('clause.export.specifiers', value);
-	}
-};
 type clause_extends$309_types$Item = Unmapped<'typescript:extends_clause_single'>;
 const clause_extends$309_types = (value: clause_extends$309_types$Item) => {
 	if (typeof value === 'string') {
@@ -15677,7 +15637,7 @@ const clause_extends$309_types = (value: clause_extends$309_types$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('clause.extends.types', value);
 	throw new Error('clause.extends.types takes no structure');
 };
-type clause_extends_type$320_types$Item = _I9;
+type clause_extends_type$320_types$Item = _I8;
 const clause_extends_type$320_types = (value: clause_extends_type$Slots['types']) => {
 	if (typeof value === 'string') {
 		if (
@@ -16009,7 +15969,7 @@ const clause_import_attributes_legacy$206_elements = (value: clause_import_attri
 			return unbuilt('clause.import.attributes.legacy.elements', value);
 	}
 };
-type declaration_export_namespace$194_name$Item = _I10;
+type declaration_export_namespace$194_name$Item = _I9;
 const declaration_export_namespace$194_name = (value: declaration_export_namespace$194_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16051,7 +16011,7 @@ const declaration_export_namespace$194_name = (value: declaration_export_namespa
 			return unbuilt('declaration.export.namespace.name', value);
 	}
 };
-type declaration_export_specifier$196_local$Item = _I10;
+type declaration_export_specifier$196_local$Item = _I9;
 const declaration_export_specifier$196_local = (value: declaration_export_specifier$196_local$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16093,7 +16053,7 @@ const declaration_export_specifier$196_local = (value: declaration_export_specif
 			return unbuilt('declaration.export.specifier.local', value);
 	}
 };
-type declaration_export_specifier$196_name$Item = _I10;
+type declaration_export_specifier$196_name$Item = _I9;
 const declaration_export_specifier$196_name = (value: declaration_export_specifier$196_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16135,7 +16095,7 @@ const declaration_export_specifier$196_name = (value: declaration_export_specifi
 			return unbuilt('declaration.export.specifier.name', value);
 	}
 };
-type declaration_export_specifier$392_export$Item = _I10;
+type declaration_export_specifier$392_export$Item = _I9;
 const declaration_export_specifier$392_export = (value: declaration_export_specifier$392_export$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16177,7 +16137,7 @@ const declaration_export_specifier$392_export = (value: declaration_export_speci
 			return unbuilt('declaration.export.specifier.export', value);
 	}
 };
-type declaration_export_specifier$392_name$Item = _I10;
+type declaration_export_specifier$392_name$Item = _I9;
 const declaration_export_specifier$392_name = (value: declaration_export_specifier$392_name$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16219,7 +16179,7 @@ const declaration_export_specifier$392_name = (value: declaration_export_specifi
 			return unbuilt('declaration.export.specifier.name', value);
 	}
 };
-type declaration_function$251_name$Item = _I11;
+type declaration_function$251_name$Item = _I10;
 const declaration_function$251_name = (value: declaration_function$251_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -16245,7 +16205,7 @@ const declaration_function$251_name = (value: declaration_function$251_name$Item
 			return unbuilt('declaration.function.name', value);
 	}
 };
-type declaration_function$251_parameters$Item = _I12;
+type declaration_function$251_parameters$Item = _I11;
 const declaration_function$251_parameters = (value: declaration_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.parameters', value);
@@ -16299,7 +16259,7 @@ const declaration_function$251_parameters = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$251_parameters$1$Item = _I12;
+type declaration_function$251_parameters$1$Item = _I11;
 const declaration_function$251_parameters$1 = (value: declaration_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.parameters', value);
@@ -16353,7 +16313,7 @@ const declaration_function$251_parameters$1 = (value: declaration_function$Slots
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$251_receiver$Item = _I13;
+type declaration_function$251_receiver$Item = _I12;
 const declaration_function$251_receiver = (value: declaration_function$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.receiver', value);
@@ -16375,7 +16335,7 @@ const declaration_function$251_receiver = (value: declaration_function$Slots['re
 			return unbuilt('declaration.function.receiver', value);
 	}
 };
-type declaration_function$251_returnType$Item = _I14;
+type declaration_function$251_returnType$Item = _I13;
 const declaration_function$251_returnType = (value: declaration_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17126,12 +17086,12 @@ const declaration_function$251_statements = (value: declaration_function$Slots['
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -17142,25 +17102,24 @@ const declaration_function$251_statements = (value: declaration_function$Slots['
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -17269,7 +17228,7 @@ const declaration_function$251_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
-type declaration_function$251_typeParameters$Item = _I15;
+type declaration_function$251_typeParameters$Item = _I14;
 const declaration_function$251_typeParameters = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -17291,7 +17250,7 @@ const declaration_function$251_typeParameters = (value: declaration_function$Slo
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function$251_typeParameters$item$Item = _I15;
+type declaration_function$251_typeParameters$item$Item = _I14;
 const declaration_function$251_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -17313,7 +17272,7 @@ const declaration_function$251_typeParameters$item = (value: declaration_functio
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function$253_name$Item = _I11;
+type declaration_function$253_name$Item = _I10;
 const declaration_function$253_name = (value: declaration_function$253_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -17339,7 +17298,7 @@ const declaration_function$253_name = (value: declaration_function$253_name$Item
 			return unbuilt('declaration.function.name', value);
 	}
 };
-type declaration_function$253_parameters$Item = _I12;
+type declaration_function$253_parameters$Item = _I11;
 const declaration_function$253_parameters = (value: declaration_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.parameters', value);
@@ -17393,7 +17352,7 @@ const declaration_function$253_parameters = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$253_parameters$1$Item = _I12;
+type declaration_function$253_parameters$1$Item = _I11;
 const declaration_function$253_parameters$1 = (value: declaration_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.parameters', value);
@@ -17447,7 +17406,7 @@ const declaration_function$253_parameters$1 = (value: declaration_function$Slots
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$253_receiver$Item = _I13;
+type declaration_function$253_receiver$Item = _I12;
 const declaration_function$253_receiver = (value: declaration_function$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.receiver', value);
@@ -17469,7 +17428,7 @@ const declaration_function$253_receiver = (value: declaration_function$Slots['re
 			return unbuilt('declaration.function.receiver', value);
 	}
 };
-type declaration_function$253_returnType$Item = _I14;
+type declaration_function$253_returnType$Item = _I13;
 const declaration_function$253_returnType = (value: declaration_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -18220,12 +18179,12 @@ const declaration_function$253_statements = (value: declaration_function$Slots['
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -18236,25 +18195,24 @@ const declaration_function$253_statements = (value: declaration_function$Slots['
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -18363,7 +18321,7 @@ const declaration_function$253_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
-type declaration_function$253_typeParameters$Item = _I15;
+type declaration_function$253_typeParameters$Item = _I14;
 const declaration_function$253_typeParameters = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -18385,7 +18343,7 @@ const declaration_function$253_typeParameters = (value: declaration_function$Slo
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function$253_typeParameters$item$Item = _I15;
+type declaration_function$253_typeParameters$item$Item = _I14;
 const declaration_function$253_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -18407,7 +18365,7 @@ const declaration_function$253_typeParameters$item = (value: declaration_functio
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function_signature$304_name$Item = _I11;
+type declaration_function_signature$304_name$Item = _I10;
 const declaration_function_signature$304_name = (value: declaration_function_signature$304_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -18433,7 +18391,7 @@ const declaration_function_signature$304_name = (value: declaration_function_sig
 			return unbuilt('declaration.function.signature.name', value);
 	}
 };
-type declaration_function_signature$304_parameters$Item = _I12;
+type declaration_function_signature$304_parameters$Item = _I11;
 const declaration_function_signature$304_parameters = (value: declaration_function_signature$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.signature.parameters', value);
@@ -18487,7 +18445,7 @@ const declaration_function_signature$304_parameters = (value: declaration_functi
 			return unbuilt('declaration.function.signature.parameters', value);
 	}
 };
-type declaration_function_signature$304_parameters$1$Item = _I12;
+type declaration_function_signature$304_parameters$1$Item = _I11;
 const declaration_function_signature$304_parameters$1 = (value: declaration_function_signature$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.signature.parameters', value);
@@ -18541,7 +18499,7 @@ const declaration_function_signature$304_parameters$1 = (value: declaration_func
 			return unbuilt('declaration.function.signature.parameters', value);
 	}
 };
-type declaration_function_signature$304_receiver$Item = _I13;
+type declaration_function_signature$304_receiver$Item = _I12;
 const declaration_function_signature$304_receiver = (value: declaration_function_signature$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.signature.receiver', value);
@@ -18563,7 +18521,7 @@ const declaration_function_signature$304_receiver = (value: declaration_function
 			return unbuilt('declaration.function.signature.receiver', value);
 	}
 };
-type declaration_function_signature$304_returnType$Item = _I14;
+type declaration_function_signature$304_returnType$Item = _I13;
 const declaration_function_signature$304_returnType = (value: declaration_function_signature$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -18802,7 +18760,7 @@ const declaration_function_signature$304_returnType = (value: declaration_functi
 			return unbuilt('declaration.function.signature.returnType', value);
 	}
 };
-type declaration_function_signature$304_typeParameters$item$Item = _I15;
+type declaration_function_signature$304_typeParameters$item$Item = _I14;
 const declaration_function_signature$304_typeParameters$item = (
 	value: declaration_function_signature$Slots['typeParameters']
 ) => {
@@ -18830,7 +18788,7 @@ const declaration_function_signature$304_typeParameters$item = (
 			return unbuilt('declaration.function.signature.typeParameters', value);
 	}
 };
-type declaration_import_alias$490_name$Item = _I11;
+type declaration_import_alias$490_name$Item = _I10;
 const declaration_import_alias$490_name = (value: declaration_import_alias$490_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -18856,7 +18814,7 @@ const declaration_import_alias$490_name = (value: declaration_import_alias$490_n
 			return unbuilt('declaration.import.alias.name', value);
 	}
 };
-type declaration_import_alias$490_path$Item = _I16;
+type declaration_import_alias$490_path$Item = _I15;
 const declaration_import_alias$490_path = (value: declaration_import_alias$490_path$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -18887,7 +18845,7 @@ const declaration_import_alias$490_path = (value: declaration_import_alias$490_p
 			return unbuilt('declaration.import.alias.path', value);
 	}
 };
-type declaration_import_alias$491_module$Item = _I17;
+type declaration_import_alias$491_module$Item = _I16;
 const declaration_import_alias$491_module = (value: declaration_import_alias$491_module$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.alias.module', value);
@@ -18911,7 +18869,7 @@ const declaration_import_alias$491_module = (value: declaration_import_alias$491
 			return unbuilt('declaration.import.alias.module', value);
 	}
 };
-type declaration_import_alias$491_name$Item = _I11;
+type declaration_import_alias$491_name$Item = _I10;
 const declaration_import_alias$491_name = (value: declaration_import_alias$491_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -18937,7 +18895,7 @@ const declaration_import_alias$491_name = (value: declaration_import_alias$491_n
 			return unbuilt('declaration.import.alias.name', value);
 	}
 };
-type declaration_import_clause$201_name$Item = _I11;
+type declaration_import_clause$201_name$Item = _I10;
 const declaration_import_clause$201_name = (value: declaration_import_clause$201_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -18963,7 +18921,7 @@ const declaration_import_clause$201_name = (value: declaration_import_clause$201
 			return unbuilt('declaration.import.clause.name', value);
 	}
 };
-type declaration_import_clause$201_specifiers$Item = _I18;
+type declaration_import_clause$201_specifiers$Item = _I17;
 const declaration_import_clause$201_specifiers = (value: declaration_import_clause$201_specifiers$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.clause.specifiers', value);
@@ -18987,7 +18945,7 @@ const declaration_import_clause$201_specifiers = (value: declaration_import_clau
 			return unbuilt('declaration.import.clause.specifiers', value);
 	}
 };
-type declaration_import_clause$201_specifiers$1$Item = _I18;
+type declaration_import_clause$201_specifiers$1$Item = _I17;
 const declaration_import_clause$201_specifiers$1 = (value: declaration_import_clause$201_specifiers$1$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.clause.specifiers', value);
@@ -19011,7 +18969,7 @@ const declaration_import_clause$201_specifiers$1 = (value: declaration_import_cl
 			return unbuilt('declaration.import.clause.specifiers', value);
 	}
 };
-type declaration_import_clause$201_specifiers$1$item$Item = _I18;
+type declaration_import_clause$201_specifiers$1$item$Item = _I17;
 const declaration_import_clause$201_specifiers$1$item = (
 	value: declaration_import_clause$201_specifiers$1$item$Item
 ) => {
@@ -19037,7 +18995,7 @@ const declaration_import_clause$201_specifiers$1$item = (
 			return unbuilt('declaration.import.clause.specifiers', value);
 	}
 };
-type declaration_import_clause$201_specifiers$item$Item = _I18;
+type declaration_import_clause$201_specifiers$item$Item = _I17;
 const declaration_import_clause$201_specifiers$item = (value: declaration_import_clause$201_specifiers$item$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.clause.specifiers', value);
@@ -19061,7 +19019,7 @@ const declaration_import_clause$201_specifiers$item = (value: declaration_import
 			return unbuilt('declaration.import.clause.specifiers', value);
 	}
 };
-type declaration_import_namespace$203_name$Item = _I11;
+type declaration_import_namespace$203_name$Item = _I10;
 const declaration_import_namespace$203_name = (value: declaration_import_namespace$203_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -19087,7 +19045,7 @@ const declaration_import_namespace$203_name = (value: declaration_import_namespa
 			return unbuilt('declaration.import.namespace.name', value);
 	}
 };
-type declaration_import_specifier$205_export$Item = _I10;
+type declaration_import_specifier$205_export$Item = _I9;
 const declaration_import_specifier$205_export = (value: declaration_import_specifier$205_export$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -19129,7 +19087,7 @@ const declaration_import_specifier$205_export = (value: declaration_import_speci
 			return unbuilt('declaration.import.specifier.export', value);
 	}
 };
-type declaration_import_specifier$205_name$Item = _I11;
+type declaration_import_specifier$205_name$Item = _I10;
 const declaration_import_specifier$205_name = (value: declaration_import_specifier$205_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -19155,7 +19113,7 @@ const declaration_import_specifier$205_name = (value: declaration_import_specifi
 			return unbuilt('declaration.import.specifier.name', value);
 	}
 };
-type declaration_member_accessor_getter$484_attributes$Item = _I19;
+type declaration_member_accessor_getter$484_attributes$Item = _I18;
 const declaration_member_accessor_getter$484_attributes = (
 	value: declaration_member_accessor_getter$Slots['attributes']
 ) => {
@@ -19183,7 +19141,7 @@ const declaration_member_accessor_getter$484_attributes = (
 			return unbuilt('declaration.member.accessor.getter.attributes', value);
 	}
 };
-type declaration_member_accessor_getter$484_name$Item = _I20;
+type declaration_member_accessor_getter$484_name$Item = _I19;
 const declaration_member_accessor_getter$484_name = (value: declaration_member_accessor_getter$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -20087,12 +20045,12 @@ const declaration_member_accessor_getter$484_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -20103,25 +20061,24 @@ const declaration_member_accessor_getter$484_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -20230,7 +20187,7 @@ const declaration_member_accessor_getter$484_statements = (
 			return unbuilt('declaration.member.accessor.getter.statements', value);
 	}
 };
-type declaration_member_accessor_getter$484_type$Item = _I14;
+type declaration_member_accessor_getter$484_type$Item = _I13;
 const declaration_member_accessor_getter$484_type = (value: declaration_member_accessor_getter$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -20469,7 +20426,7 @@ const declaration_member_accessor_getter$484_type = (value: declaration_member_a
 			return unbuilt('declaration.member.accessor.getter.type', value);
 	}
 };
-type declaration_member_accessor_getter_private$484_attributes$Item = _I19;
+type declaration_member_accessor_getter_private$484_attributes$Item = _I18;
 const declaration_member_accessor_getter_private$484_attributes = (
 	value: declaration_member_accessor_getter_private$Slots['attributes']
 ) => {
@@ -20497,7 +20454,7 @@ const declaration_member_accessor_getter_private$484_attributes = (
 			return unbuilt('declaration.member.accessor.getter.private.attributes', value);
 	}
 };
-type declaration_member_accessor_getter_private$484_name$Item = _I20;
+type declaration_member_accessor_getter_private$484_name$Item = _I19;
 const declaration_member_accessor_getter_private$484_name = (
 	value: declaration_member_accessor_getter_private$Slots['name']
 ) => {
@@ -21404,12 +21361,12 @@ const declaration_member_accessor_getter_private$484_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -21420,25 +21377,24 @@ const declaration_member_accessor_getter_private$484_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -21547,7 +21503,7 @@ const declaration_member_accessor_getter_private$484_statements = (
 			return unbuilt('declaration.member.accessor.getter.private.statements', value);
 	}
 };
-type declaration_member_accessor_getter_private$484_type$Item = _I14;
+type declaration_member_accessor_getter_private$484_type$Item = _I13;
 const declaration_member_accessor_getter_private$484_type = (
 	value: declaration_member_accessor_getter_private$Slots['type']
 ) => {
@@ -21789,7 +21745,7 @@ const declaration_member_accessor_getter_private$484_type = (
 			return unbuilt('declaration.member.accessor.getter.private.type', value);
 	}
 };
-type declaration_member_accessor_getter_protected$484_attributes$Item = _I19;
+type declaration_member_accessor_getter_protected$484_attributes$Item = _I18;
 const declaration_member_accessor_getter_protected$484_attributes = (
 	value: declaration_member_accessor_getter_protected$Slots['attributes']
 ) => {
@@ -21817,7 +21773,7 @@ const declaration_member_accessor_getter_protected$484_attributes = (
 			return unbuilt('declaration.member.accessor.getter.protected.attributes', value);
 	}
 };
-type declaration_member_accessor_getter_protected$484_name$Item = _I20;
+type declaration_member_accessor_getter_protected$484_name$Item = _I19;
 const declaration_member_accessor_getter_protected$484_name = (
 	value: declaration_member_accessor_getter_protected$Slots['name']
 ) => {
@@ -22724,12 +22680,12 @@ const declaration_member_accessor_getter_protected$484_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -22740,25 +22696,24 @@ const declaration_member_accessor_getter_protected$484_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -22867,7 +22822,7 @@ const declaration_member_accessor_getter_protected$484_statements = (
 			return unbuilt('declaration.member.accessor.getter.protected.statements', value);
 	}
 };
-type declaration_member_accessor_getter_protected$484_type$Item = _I14;
+type declaration_member_accessor_getter_protected$484_type$Item = _I13;
 const declaration_member_accessor_getter_protected$484_type = (
 	value: declaration_member_accessor_getter_protected$Slots['type']
 ) => {
@@ -23109,7 +23064,7 @@ const declaration_member_accessor_getter_protected$484_type = (
 			return unbuilt('declaration.member.accessor.getter.protected.type', value);
 	}
 };
-type declaration_member_accessor_getter_public$484_attributes$Item = _I19;
+type declaration_member_accessor_getter_public$484_attributes$Item = _I18;
 const declaration_member_accessor_getter_public$484_attributes = (
 	value: declaration_member_accessor_getter_public$Slots['attributes']
 ) => {
@@ -23137,7 +23092,7 @@ const declaration_member_accessor_getter_public$484_attributes = (
 			return unbuilt('declaration.member.accessor.getter.public.attributes', value);
 	}
 };
-type declaration_member_accessor_getter_public$484_name$Item = _I20;
+type declaration_member_accessor_getter_public$484_name$Item = _I19;
 const declaration_member_accessor_getter_public$484_name = (
 	value: declaration_member_accessor_getter_public$Slots['name']
 ) => {
@@ -24044,12 +23999,12 @@ const declaration_member_accessor_getter_public$484_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -24060,25 +24015,24 @@ const declaration_member_accessor_getter_public$484_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -24187,7 +24141,7 @@ const declaration_member_accessor_getter_public$484_statements = (
 			return unbuilt('declaration.member.accessor.getter.public.statements', value);
 	}
 };
-type declaration_member_accessor_getter_public$484_type$Item = _I14;
+type declaration_member_accessor_getter_public$484_type$Item = _I13;
 const declaration_member_accessor_getter_public$484_type = (
 	value: declaration_member_accessor_getter_public$Slots['type']
 ) => {
@@ -24429,7 +24383,7 @@ const declaration_member_accessor_getter_public$484_type = (
 			return unbuilt('declaration.member.accessor.getter.public.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature$487_name$Item = _I20;
+type declaration_member_accessor_getter_signature$487_name$Item = _I19;
 const declaration_member_accessor_getter_signature$487_name = (
 	value: declaration_member_accessor_getter_signature$Slots['name']
 ) => {
@@ -24819,7 +24773,7 @@ const declaration_member_accessor_getter_signature$487_name$computedPropertyName
 			);
 	}
 };
-type declaration_member_accessor_getter_signature$487_type$Item = _I14;
+type declaration_member_accessor_getter_signature$487_type$Item = _I13;
 const declaration_member_accessor_getter_signature$487_type = (
 	value: declaration_member_accessor_getter_signature$Slots['type']
 ) => {
@@ -25061,7 +25015,7 @@ const declaration_member_accessor_getter_signature$487_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract$493_name$Item = _I20;
+type declaration_member_accessor_getter_signature_abstract$493_name$Item = _I19;
 const declaration_member_accessor_getter_signature_abstract$493_name = (
 	value: declaration_member_accessor_getter_signature_abstract$Slots['name']
 ) => {
@@ -25451,7 +25405,7 @@ const declaration_member_accessor_getter_signature_abstract$493_name$computedPro
 			);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract$493_type$Item = _I14;
+type declaration_member_accessor_getter_signature_abstract$493_type$Item = _I13;
 const declaration_member_accessor_getter_signature_abstract$493_type = (
 	value: declaration_member_accessor_getter_signature_abstract$Slots['type']
 ) => {
@@ -25693,7 +25647,7 @@ const declaration_member_accessor_getter_signature_abstract$493_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_private$493_name$Item = _I20;
+type declaration_member_accessor_getter_signature_abstract_private$493_name$Item = _I19;
 const declaration_member_accessor_getter_signature_abstract_private$493_name = (
 	value: declaration_member_accessor_getter_signature_abstract_private$Slots['name']
 ) => {
@@ -26083,7 +26037,7 @@ const declaration_member_accessor_getter_signature_abstract_private$493_name$com
 			);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_private$493_type$Item = _I14;
+type declaration_member_accessor_getter_signature_abstract_private$493_type$Item = _I13;
 const declaration_member_accessor_getter_signature_abstract_private$493_type = (
 	value: declaration_member_accessor_getter_signature_abstract_private$Slots['type']
 ) => {
@@ -26325,7 +26279,7 @@ const declaration_member_accessor_getter_signature_abstract_private$493_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.private.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_protected$493_name$Item = _I20;
+type declaration_member_accessor_getter_signature_abstract_protected$493_name$Item = _I19;
 const declaration_member_accessor_getter_signature_abstract_protected$493_name = (
 	value: declaration_member_accessor_getter_signature_abstract_protected$Slots['name']
 ) => {
@@ -26717,7 +26671,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$493_name$c
 			);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_protected$493_type$Item = _I14;
+type declaration_member_accessor_getter_signature_abstract_protected$493_type$Item = _I13;
 const declaration_member_accessor_getter_signature_abstract_protected$493_type = (
 	value: declaration_member_accessor_getter_signature_abstract_protected$Slots['type']
 ) => {
@@ -26959,7 +26913,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$493_type =
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.protected.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_public$493_name$Item = _I20;
+type declaration_member_accessor_getter_signature_abstract_public$493_name$Item = _I19;
 const declaration_member_accessor_getter_signature_abstract_public$493_name = (
 	value: declaration_member_accessor_getter_signature_abstract_public$Slots['name']
 ) => {
@@ -27349,7 +27303,7 @@ const declaration_member_accessor_getter_signature_abstract_public$493_name$comp
 			);
 	}
 };
-type declaration_member_accessor_getter_signature_abstract_public$493_type$Item = _I14;
+type declaration_member_accessor_getter_signature_abstract_public$493_type$Item = _I13;
 const declaration_member_accessor_getter_signature_abstract_public$493_type = (
 	value: declaration_member_accessor_getter_signature_abstract_public$Slots['type']
 ) => {
@@ -27591,7 +27545,7 @@ const declaration_member_accessor_getter_signature_abstract_public$493_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.abstract.public.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_private$487_name$Item = _I20;
+type declaration_member_accessor_getter_signature_private$487_name$Item = _I19;
 const declaration_member_accessor_getter_signature_private$487_name = (
 	value: declaration_member_accessor_getter_signature_private$Slots['name']
 ) => {
@@ -27981,7 +27935,7 @@ const declaration_member_accessor_getter_signature_private$487_name$computedProp
 			);
 	}
 };
-type declaration_member_accessor_getter_signature_private$487_type$Item = _I14;
+type declaration_member_accessor_getter_signature_private$487_type$Item = _I13;
 const declaration_member_accessor_getter_signature_private$487_type = (
 	value: declaration_member_accessor_getter_signature_private$Slots['type']
 ) => {
@@ -28223,7 +28177,7 @@ const declaration_member_accessor_getter_signature_private$487_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.private.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_protected$487_name$Item = _I20;
+type declaration_member_accessor_getter_signature_protected$487_name$Item = _I19;
 const declaration_member_accessor_getter_signature_protected$487_name = (
 	value: declaration_member_accessor_getter_signature_protected$Slots['name']
 ) => {
@@ -28613,7 +28567,7 @@ const declaration_member_accessor_getter_signature_protected$487_name$computedPr
 			);
 	}
 };
-type declaration_member_accessor_getter_signature_protected$487_type$Item = _I14;
+type declaration_member_accessor_getter_signature_protected$487_type$Item = _I13;
 const declaration_member_accessor_getter_signature_protected$487_type = (
 	value: declaration_member_accessor_getter_signature_protected$Slots['type']
 ) => {
@@ -28855,7 +28809,7 @@ const declaration_member_accessor_getter_signature_protected$487_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.protected.type', value);
 	}
 };
-type declaration_member_accessor_getter_signature_public$487_name$Item = _I20;
+type declaration_member_accessor_getter_signature_public$487_name$Item = _I19;
 const declaration_member_accessor_getter_signature_public$487_name = (
 	value: declaration_member_accessor_getter_signature_public$Slots['name']
 ) => {
@@ -29245,7 +29199,7 @@ const declaration_member_accessor_getter_signature_public$487_name$computedPrope
 			);
 	}
 };
-type declaration_member_accessor_getter_signature_public$487_type$Item = _I14;
+type declaration_member_accessor_getter_signature_public$487_type$Item = _I13;
 const declaration_member_accessor_getter_signature_public$487_type = (
 	value: declaration_member_accessor_getter_signature_public$Slots['type']
 ) => {
@@ -29487,7 +29441,7 @@ const declaration_member_accessor_getter_signature_public$487_type = (
 			return unbuilt('declaration.member.accessor.getter.signature.public.type', value);
 	}
 };
-type declaration_member_accessor_setter$485_attributes$Item = _I19;
+type declaration_member_accessor_setter$485_attributes$Item = _I18;
 const declaration_member_accessor_setter$485_attributes = (
 	value: declaration_member_accessor_setter$Slots['attributes']
 ) => {
@@ -29515,7 +29469,7 @@ const declaration_member_accessor_setter$485_attributes = (
 			return unbuilt('declaration.member.accessor.setter.attributes', value);
 	}
 };
-type declaration_member_accessor_setter$485_name$Item = _I20;
+type declaration_member_accessor_setter$485_name$Item = _I19;
 const declaration_member_accessor_setter$485_name = (value: declaration_member_accessor_setter$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -29902,7 +29856,7 @@ const declaration_member_accessor_setter$485_name$computedPropertyName = (value:
 			);
 	}
 };
-type declaration_member_accessor_setter$485_parameter$Item = _I21;
+type declaration_member_accessor_setter$485_parameter$Item = _I20;
 const declaration_member_accessor_setter$485_parameter = (
 	value: declaration_member_accessor_setter$Slots['parameter']
 ) => {
@@ -30471,12 +30425,12 @@ const declaration_member_accessor_setter$485_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -30487,25 +30441,24 @@ const declaration_member_accessor_setter$485_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -30614,7 +30567,7 @@ const declaration_member_accessor_setter$485_statements = (
 			return unbuilt('declaration.member.accessor.setter.statements', value);
 	}
 };
-type declaration_member_accessor_setter_private$485_attributes$Item = _I19;
+type declaration_member_accessor_setter_private$485_attributes$Item = _I18;
 const declaration_member_accessor_setter_private$485_attributes = (
 	value: declaration_member_accessor_setter_private$Slots['attributes']
 ) => {
@@ -30642,7 +30595,7 @@ const declaration_member_accessor_setter_private$485_attributes = (
 			return unbuilt('declaration.member.accessor.setter.private.attributes', value);
 	}
 };
-type declaration_member_accessor_setter_private$485_name$Item = _I20;
+type declaration_member_accessor_setter_private$485_name$Item = _I19;
 const declaration_member_accessor_setter_private$485_name = (
 	value: declaration_member_accessor_setter_private$Slots['name']
 ) => {
@@ -31032,7 +30985,7 @@ const declaration_member_accessor_setter_private$485_name$computedPropertyName =
 			);
 	}
 };
-type declaration_member_accessor_setter_private$485_parameter$Item = _I21;
+type declaration_member_accessor_setter_private$485_parameter$Item = _I20;
 const declaration_member_accessor_setter_private$485_parameter = (
 	value: declaration_member_accessor_setter_private$Slots['parameter']
 ) => {
@@ -31601,12 +31554,12 @@ const declaration_member_accessor_setter_private$485_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -31617,25 +31570,24 @@ const declaration_member_accessor_setter_private$485_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -31744,7 +31696,7 @@ const declaration_member_accessor_setter_private$485_statements = (
 			return unbuilt('declaration.member.accessor.setter.private.statements', value);
 	}
 };
-type declaration_member_accessor_setter_protected$485_attributes$Item = _I19;
+type declaration_member_accessor_setter_protected$485_attributes$Item = _I18;
 const declaration_member_accessor_setter_protected$485_attributes = (
 	value: declaration_member_accessor_setter_protected$Slots['attributes']
 ) => {
@@ -31772,7 +31724,7 @@ const declaration_member_accessor_setter_protected$485_attributes = (
 			return unbuilt('declaration.member.accessor.setter.protected.attributes', value);
 	}
 };
-type declaration_member_accessor_setter_protected$485_name$Item = _I20;
+type declaration_member_accessor_setter_protected$485_name$Item = _I19;
 const declaration_member_accessor_setter_protected$485_name = (
 	value: declaration_member_accessor_setter_protected$Slots['name']
 ) => {
@@ -32162,7 +32114,7 @@ const declaration_member_accessor_setter_protected$485_name$computedPropertyName
 			);
 	}
 };
-type declaration_member_accessor_setter_protected$485_parameter$Item = _I21;
+type declaration_member_accessor_setter_protected$485_parameter$Item = _I20;
 const declaration_member_accessor_setter_protected$485_parameter = (
 	value: declaration_member_accessor_setter_protected$Slots['parameter']
 ) => {
@@ -32731,12 +32683,12 @@ const declaration_member_accessor_setter_protected$485_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -32747,25 +32699,24 @@ const declaration_member_accessor_setter_protected$485_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -32874,7 +32825,7 @@ const declaration_member_accessor_setter_protected$485_statements = (
 			return unbuilt('declaration.member.accessor.setter.protected.statements', value);
 	}
 };
-type declaration_member_accessor_setter_public$485_attributes$Item = _I19;
+type declaration_member_accessor_setter_public$485_attributes$Item = _I18;
 const declaration_member_accessor_setter_public$485_attributes = (
 	value: declaration_member_accessor_setter_public$Slots['attributes']
 ) => {
@@ -32902,7 +32853,7 @@ const declaration_member_accessor_setter_public$485_attributes = (
 			return unbuilt('declaration.member.accessor.setter.public.attributes', value);
 	}
 };
-type declaration_member_accessor_setter_public$485_name$Item = _I20;
+type declaration_member_accessor_setter_public$485_name$Item = _I19;
 const declaration_member_accessor_setter_public$485_name = (
 	value: declaration_member_accessor_setter_public$Slots['name']
 ) => {
@@ -33292,7 +33243,7 @@ const declaration_member_accessor_setter_public$485_name$computedPropertyName = 
 			);
 	}
 };
-type declaration_member_accessor_setter_public$485_parameter$Item = _I21;
+type declaration_member_accessor_setter_public$485_parameter$Item = _I20;
 const declaration_member_accessor_setter_public$485_parameter = (
 	value: declaration_member_accessor_setter_public$Slots['parameter']
 ) => {
@@ -33861,12 +33812,12 @@ const declaration_member_accessor_setter_public$485_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -33877,25 +33828,24 @@ const declaration_member_accessor_setter_public$485_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -34004,7 +33954,7 @@ const declaration_member_accessor_setter_public$485_statements = (
 			return unbuilt('declaration.member.accessor.setter.public.statements', value);
 	}
 };
-type declaration_member_accessor_setter_signature$488_name$Item = _I20;
+type declaration_member_accessor_setter_signature$488_name$Item = _I19;
 const declaration_member_accessor_setter_signature$488_name = (
 	value: declaration_member_accessor_setter_signature$Slots['name']
 ) => {
@@ -34394,7 +34344,7 @@ const declaration_member_accessor_setter_signature$488_name$computedPropertyName
 			);
 	}
 };
-type declaration_member_accessor_setter_signature$488_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature$488_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature$488_parameter = (
 	value: declaration_member_accessor_setter_signature$Slots['parameter']
 ) => {
@@ -34446,7 +34396,7 @@ const declaration_member_accessor_setter_signature$488_parameter = (
 			return unbuilt('declaration.member.accessor.setter.signature.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract$494_name$Item = _I20;
+type declaration_member_accessor_setter_signature_abstract$494_name$Item = _I19;
 const declaration_member_accessor_setter_signature_abstract$494_name = (
 	value: declaration_member_accessor_setter_signature_abstract$Slots['name']
 ) => {
@@ -34836,7 +34786,7 @@ const declaration_member_accessor_setter_signature_abstract$494_name$computedPro
 			);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract$494_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature_abstract$494_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature_abstract$494_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract$Slots['parameter']
 ) => {
@@ -34888,7 +34838,7 @@ const declaration_member_accessor_setter_signature_abstract$494_parameter = (
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_private$494_name$Item = _I20;
+type declaration_member_accessor_setter_signature_abstract_private$494_name$Item = _I19;
 const declaration_member_accessor_setter_signature_abstract_private$494_name = (
 	value: declaration_member_accessor_setter_signature_abstract_private$Slots['name']
 ) => {
@@ -35278,7 +35228,7 @@ const declaration_member_accessor_setter_signature_abstract_private$494_name$com
 			);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_private$494_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature_abstract_private$494_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature_abstract_private$494_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract_private$Slots['parameter']
 ) => {
@@ -35330,7 +35280,7 @@ const declaration_member_accessor_setter_signature_abstract_private$494_paramete
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.private.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_protected$494_name$Item = _I20;
+type declaration_member_accessor_setter_signature_abstract_protected$494_name$Item = _I19;
 const declaration_member_accessor_setter_signature_abstract_protected$494_name = (
 	value: declaration_member_accessor_setter_signature_abstract_protected$Slots['name']
 ) => {
@@ -35722,7 +35672,7 @@ const declaration_member_accessor_setter_signature_abstract_protected$494_name$c
 			);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_protected$494_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature_abstract_protected$494_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature_abstract_protected$494_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract_protected$Slots['parameter']
 ) => {
@@ -35774,7 +35724,7 @@ const declaration_member_accessor_setter_signature_abstract_protected$494_parame
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.protected.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_public$494_name$Item = _I20;
+type declaration_member_accessor_setter_signature_abstract_public$494_name$Item = _I19;
 const declaration_member_accessor_setter_signature_abstract_public$494_name = (
 	value: declaration_member_accessor_setter_signature_abstract_public$Slots['name']
 ) => {
@@ -36164,7 +36114,7 @@ const declaration_member_accessor_setter_signature_abstract_public$494_name$comp
 			);
 	}
 };
-type declaration_member_accessor_setter_signature_abstract_public$494_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature_abstract_public$494_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature_abstract_public$494_parameter = (
 	value: declaration_member_accessor_setter_signature_abstract_public$Slots['parameter']
 ) => {
@@ -36216,7 +36166,7 @@ const declaration_member_accessor_setter_signature_abstract_public$494_parameter
 			return unbuilt('declaration.member.accessor.setter.signature.abstract.public.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_private$488_name$Item = _I20;
+type declaration_member_accessor_setter_signature_private$488_name$Item = _I19;
 const declaration_member_accessor_setter_signature_private$488_name = (
 	value: declaration_member_accessor_setter_signature_private$Slots['name']
 ) => {
@@ -36606,7 +36556,7 @@ const declaration_member_accessor_setter_signature_private$488_name$computedProp
 			);
 	}
 };
-type declaration_member_accessor_setter_signature_private$488_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature_private$488_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature_private$488_parameter = (
 	value: declaration_member_accessor_setter_signature_private$Slots['parameter']
 ) => {
@@ -36658,7 +36608,7 @@ const declaration_member_accessor_setter_signature_private$488_parameter = (
 			return unbuilt('declaration.member.accessor.setter.signature.private.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_protected$488_name$Item = _I20;
+type declaration_member_accessor_setter_signature_protected$488_name$Item = _I19;
 const declaration_member_accessor_setter_signature_protected$488_name = (
 	value: declaration_member_accessor_setter_signature_protected$Slots['name']
 ) => {
@@ -37048,7 +36998,7 @@ const declaration_member_accessor_setter_signature_protected$488_name$computedPr
 			);
 	}
 };
-type declaration_member_accessor_setter_signature_protected$488_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature_protected$488_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature_protected$488_parameter = (
 	value: declaration_member_accessor_setter_signature_protected$Slots['parameter']
 ) => {
@@ -37100,7 +37050,7 @@ const declaration_member_accessor_setter_signature_protected$488_parameter = (
 			return unbuilt('declaration.member.accessor.setter.signature.protected.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_signature_public$488_name$Item = _I20;
+type declaration_member_accessor_setter_signature_public$488_name$Item = _I19;
 const declaration_member_accessor_setter_signature_public$488_name = (
 	value: declaration_member_accessor_setter_signature_public$Slots['name']
 ) => {
@@ -37490,7 +37440,7 @@ const declaration_member_accessor_setter_signature_public$488_name$computedPrope
 			);
 	}
 };
-type declaration_member_accessor_setter_signature_public$488_parameter$Item = _I21;
+type declaration_member_accessor_setter_signature_public$488_parameter$Item = _I20;
 const declaration_member_accessor_setter_signature_public$488_parameter = (
 	value: declaration_member_accessor_setter_signature_public$Slots['parameter']
 ) => {
@@ -37542,7 +37492,29 @@ const declaration_member_accessor_setter_signature_public$488_parameter = (
 			return unbuilt('declaration.member.accessor.setter.signature.public.parameter', value);
 	}
 };
-type declaration_member_constructor$408_parameters$Item = _I22;
+type declaration_member_constructor$408_attributes$Item = _I18;
+const declaration_member_constructor$408_attributes = (value: declaration_member_constructor$Slots['attributes']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.constructor.attributes', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.attributes', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.attributes', value);
+	}
+};
+type declaration_member_constructor$408_parameters$Item = _I21;
 const declaration_member_constructor$408_parameters = (value: declaration_member_constructor$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.parameters', value);
@@ -38110,12 +38082,12 @@ const declaration_member_constructor$408_statements = (value: declaration_member
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -38126,25 +38098,24 @@ const declaration_member_constructor$408_statements = (value: declaration_member
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -38253,7 +38224,35 @@ const declaration_member_constructor$408_statements = (value: declaration_member
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor_private$408_parameters$Item = _I22;
+type declaration_member_constructor_private$408_attributes$Item = _I18;
+const declaration_member_constructor_private$408_attributes = (
+	value: declaration_member_constructor_private$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.private.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.constructor.private.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.private.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.constructor.private.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.private.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.private.attributes', value);
+	}
+};
+type declaration_member_constructor_private$408_parameters$Item = _I21;
 const declaration_member_constructor_private$408_parameters = (
 	value: declaration_member_constructor_private$Slots['parameters']
 ) => {
@@ -38830,12 +38829,12 @@ const declaration_member_constructor_private$408_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -38846,25 +38845,24 @@ const declaration_member_constructor_private$408_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -38973,7 +38971,35 @@ const declaration_member_constructor_private$408_statements = (
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
-type declaration_member_constructor_protected$408_parameters$Item = _I22;
+type declaration_member_constructor_protected$408_attributes$Item = _I18;
+const declaration_member_constructor_protected$408_attributes = (
+	value: declaration_member_constructor_protected$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.protected.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.constructor.protected.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.protected.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.constructor.protected.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.protected.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.protected.attributes', value);
+	}
+};
+type declaration_member_constructor_protected$408_parameters$Item = _I21;
 const declaration_member_constructor_protected$408_parameters = (
 	value: declaration_member_constructor_protected$Slots['parameters']
 ) => {
@@ -39550,12 +39576,12 @@ const declaration_member_constructor_protected$408_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -39566,25 +39592,24 @@ const declaration_member_constructor_protected$408_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -39693,7 +39718,35 @@ const declaration_member_constructor_protected$408_statements = (
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
-type declaration_member_constructor_public$408_parameters$Item = _I22;
+type declaration_member_constructor_public$408_attributes$Item = _I18;
+const declaration_member_constructor_public$408_attributes = (
+	value: declaration_member_constructor_public$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.public.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.constructor.public.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.public.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.constructor.public.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.public.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.public.attributes', value);
+	}
+};
+type declaration_member_constructor_public$408_parameters$Item = _I21;
 const declaration_member_constructor_public$408_parameters = (
 	value: declaration_member_constructor_public$Slots['parameters']
 ) => {
@@ -40270,12 +40323,12 @@ const declaration_member_constructor_public$408_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -40286,25 +40339,24 @@ const declaration_member_constructor_public$408_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -40413,7 +40465,35 @@ const declaration_member_constructor_public$408_statements = (
 			return unbuilt('declaration.member.constructor.public.statements', value);
 	}
 };
-type declaration_member_constructor_signature$409_parameters$Item = _I22;
+type declaration_member_constructor_signature$409_attributes$Item = _I18;
+const declaration_member_constructor_signature$409_attributes = (
+	value: declaration_member_constructor_signature$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.signature.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.constructor.signature.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.signature.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.constructor.signature.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.signature.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.signature.attributes', value);
+	}
+};
+type declaration_member_constructor_signature$409_parameters$Item = _I21;
 const declaration_member_constructor_signature$409_parameters = (
 	value: declaration_member_constructor_signature$Slots['parameters']
 ) => {
@@ -40473,7 +40553,35 @@ const declaration_member_constructor_signature$409_parameters = (
 			return unbuilt('declaration.member.constructor.signature.parameters', value);
 	}
 };
-type declaration_member_constructor_signature_private$409_parameters$Item = _I22;
+type declaration_member_constructor_signature_private$409_attributes$Item = _I18;
+const declaration_member_constructor_signature_private$409_attributes = (
+	value: declaration_member_constructor_signature_private$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.signature.private.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.constructor.signature.private.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.signature.private.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.constructor.signature.private.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.signature.private.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.signature.private.attributes', value);
+	}
+};
+type declaration_member_constructor_signature_private$409_parameters$Item = _I21;
 const declaration_member_constructor_signature_private$409_parameters = (
 	value: declaration_member_constructor_signature_private$Slots['parameters']
 ) => {
@@ -40533,7 +40641,35 @@ const declaration_member_constructor_signature_private$409_parameters = (
 			return unbuilt('declaration.member.constructor.signature.private.parameters', value);
 	}
 };
-type declaration_member_constructor_signature_protected$409_parameters$Item = _I22;
+type declaration_member_constructor_signature_protected$409_attributes$Item = _I18;
+const declaration_member_constructor_signature_protected$409_attributes = (
+	value: declaration_member_constructor_signature_protected$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.signature.protected.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.constructor.signature.protected.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.signature.protected.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.constructor.signature.protected.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.signature.protected.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.signature.protected.attributes', value);
+	}
+};
+type declaration_member_constructor_signature_protected$409_parameters$Item = _I21;
 const declaration_member_constructor_signature_protected$409_parameters = (
 	value: declaration_member_constructor_signature_protected$Slots['parameters']
 ) => {
@@ -40593,7 +40729,35 @@ const declaration_member_constructor_signature_protected$409_parameters = (
 			return unbuilt('declaration.member.constructor.signature.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_signature_public$409_parameters$Item = _I22;
+type declaration_member_constructor_signature_public$409_attributes$Item = _I18;
+const declaration_member_constructor_signature_public$409_attributes = (
+	value: declaration_member_constructor_signature_public$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.constructor.signature.public.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.constructor.signature.public.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.constructor.signature.public.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.constructor.signature.public.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.constructor.signature.public.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.constructor.signature.public.attributes', value);
+	}
+};
+type declaration_member_constructor_signature_public$409_parameters$Item = _I21;
 const declaration_member_constructor_signature_public$409_parameters = (
 	value: declaration_member_constructor_signature_public$Slots['parameters']
 ) => {
@@ -40653,7 +40817,7 @@ const declaration_member_constructor_signature_public$409_parameters = (
 			return unbuilt('declaration.member.constructor.signature.public.parameters', value);
 	}
 };
-type declaration_member_enum_member$323_name$Item = _I23;
+type declaration_member_enum_member$323_name$Item = _I22;
 const declaration_member_enum_member$323_name = (value: declaration_member_enum_member$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -41016,7 +41180,7 @@ const declaration_member_enum_member$323_name = (value: declaration_member_enum_
 			return unbuilt('declaration.member.enum_member.name', value);
 	}
 };
-type declaration_member_enum_member$323_value$Item = _I20;
+type declaration_member_enum_member$323_value$Item = _I19;
 const declaration_member_enum_member$323_value = (value: declaration_member_enum_member$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -41367,7 +41531,7 @@ const declaration_member_enum_member$323_value = (value: declaration_member_enum
 			return unbuilt('declaration.member.enum_member.value', value);
 	}
 };
-type declaration_member_enum_member$378_name$Item = _I23;
+type declaration_member_enum_member$378_name$Item = _I22;
 const declaration_member_enum_member$378_name = (value: declaration_member_enum_member$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -41730,7 +41894,7 @@ const declaration_member_enum_member$378_name = (value: declaration_member_enum_
 			return unbuilt('declaration.member.enum_member.name', value);
 	}
 };
-type declaration_member_field$495_attributes$Item = _I19;
+type declaration_member_field$495_attributes$Item = _I18;
 const declaration_member_field$495_attributes = (value: declaration_member_field$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.attributes', value);
@@ -41752,7 +41916,7 @@ const declaration_member_field$495_attributes = (value: declaration_member_field
 			return unbuilt('declaration.member.field.attributes', value);
 	}
 };
-type declaration_member_field$495_name$Item = _I20;
+type declaration_member_field$495_name$Item = _I19;
 const declaration_member_field$495_name = (value: declaration_member_field$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -42371,7 +42535,7 @@ const declaration_member_field$495_type = (value: declaration_member_field$Slots
 			return unbuilt('declaration.member.field.type', value);
 	}
 };
-type declaration_member_field$495_value$Item = _I20;
+type declaration_member_field$495_value$Item = _I19;
 const declaration_member_field$495_value = (value: declaration_member_field$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -42722,7 +42886,7 @@ const declaration_member_field$495_value = (value: declaration_member_field$Slot
 			return unbuilt('declaration.member.field.value', value);
 	}
 };
-type declaration_member_field_definite$495_attributes$Item = _I19;
+type declaration_member_field_definite$495_attributes$Item = _I18;
 const declaration_member_field_definite$495_attributes = (
 	value: declaration_member_field_definite$Slots['attributes']
 ) => {
@@ -42750,7 +42914,7 @@ const declaration_member_field_definite$495_attributes = (
 			return unbuilt('declaration.member.field.definite.attributes', value);
 	}
 };
-type declaration_member_field_definite$495_name$Item = _I20;
+type declaration_member_field_definite$495_name$Item = _I19;
 const declaration_member_field_definite$495_name = (value: declaration_member_field_definite$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43369,7 +43533,7 @@ const declaration_member_field_definite$495_type = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.definite.type', value);
 	}
 };
-type declaration_member_field_definite$495_value$Item = _I20;
+type declaration_member_field_definite$495_value$Item = _I19;
 const declaration_member_field_definite$495_value = (value: declaration_member_field_definite$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -43720,7 +43884,7 @@ const declaration_member_field_definite$495_value = (value: declaration_member_f
 			return unbuilt('declaration.member.field.definite.value', value);
 	}
 };
-type declaration_member_field_definite_private$495_attributes$Item = _I19;
+type declaration_member_field_definite_private$495_attributes$Item = _I18;
 const declaration_member_field_definite_private$495_attributes = (
 	value: declaration_member_field_definite_private$Slots['attributes']
 ) => {
@@ -43748,7 +43912,7 @@ const declaration_member_field_definite_private$495_attributes = (
 			return unbuilt('declaration.member.field.definite.private.attributes', value);
 	}
 };
-type declaration_member_field_definite_private$495_name$Item = _I20;
+type declaration_member_field_definite_private$495_name$Item = _I19;
 const declaration_member_field_definite_private$495_name = (
 	value: declaration_member_field_definite_private$Slots['name']
 ) => {
@@ -44373,7 +44537,7 @@ const declaration_member_field_definite_private$495_type = (
 			return unbuilt('declaration.member.field.definite.private.type', value);
 	}
 };
-type declaration_member_field_definite_private$495_value$Item = _I20;
+type declaration_member_field_definite_private$495_value$Item = _I19;
 const declaration_member_field_definite_private$495_value = (
 	value: declaration_member_field_definite_private$Slots['value']
 ) => {
@@ -44727,7 +44891,7 @@ const declaration_member_field_definite_private$495_value = (
 			return unbuilt('declaration.member.field.definite.private.value', value);
 	}
 };
-type declaration_member_field_definite_protected$495_attributes$Item = _I19;
+type declaration_member_field_definite_protected$495_attributes$Item = _I18;
 const declaration_member_field_definite_protected$495_attributes = (
 	value: declaration_member_field_definite_protected$Slots['attributes']
 ) => {
@@ -44755,7 +44919,7 @@ const declaration_member_field_definite_protected$495_attributes = (
 			return unbuilt('declaration.member.field.definite.protected.attributes', value);
 	}
 };
-type declaration_member_field_definite_protected$495_name$Item = _I20;
+type declaration_member_field_definite_protected$495_name$Item = _I19;
 const declaration_member_field_definite_protected$495_name = (
 	value: declaration_member_field_definite_protected$Slots['name']
 ) => {
@@ -45380,7 +45544,7 @@ const declaration_member_field_definite_protected$495_type = (
 			return unbuilt('declaration.member.field.definite.protected.type', value);
 	}
 };
-type declaration_member_field_definite_protected$495_value$Item = _I20;
+type declaration_member_field_definite_protected$495_value$Item = _I19;
 const declaration_member_field_definite_protected$495_value = (
 	value: declaration_member_field_definite_protected$Slots['value']
 ) => {
@@ -45734,7 +45898,7 @@ const declaration_member_field_definite_protected$495_value = (
 			return unbuilt('declaration.member.field.definite.protected.value', value);
 	}
 };
-type declaration_member_field_definite_public$495_attributes$Item = _I19;
+type declaration_member_field_definite_public$495_attributes$Item = _I18;
 const declaration_member_field_definite_public$495_attributes = (
 	value: declaration_member_field_definite_public$Slots['attributes']
 ) => {
@@ -45762,7 +45926,7 @@ const declaration_member_field_definite_public$495_attributes = (
 			return unbuilt('declaration.member.field.definite.public.attributes', value);
 	}
 };
-type declaration_member_field_definite_public$495_name$Item = _I20;
+type declaration_member_field_definite_public$495_name$Item = _I19;
 const declaration_member_field_definite_public$495_name = (
 	value: declaration_member_field_definite_public$Slots['name']
 ) => {
@@ -46387,7 +46551,7 @@ const declaration_member_field_definite_public$495_type = (
 			return unbuilt('declaration.member.field.definite.public.type', value);
 	}
 };
-type declaration_member_field_definite_public$495_value$Item = _I20;
+type declaration_member_field_definite_public$495_value$Item = _I19;
 const declaration_member_field_definite_public$495_value = (
 	value: declaration_member_field_definite_public$Slots['value']
 ) => {
@@ -46741,7 +46905,7 @@ const declaration_member_field_definite_public$495_value = (
 			return unbuilt('declaration.member.field.definite.public.value', value);
 	}
 };
-type declaration_member_field_optional$495_attributes$Item = _I19;
+type declaration_member_field_optional$495_attributes$Item = _I18;
 const declaration_member_field_optional$495_attributes = (
 	value: declaration_member_field_optional$Slots['attributes']
 ) => {
@@ -46769,7 +46933,7 @@ const declaration_member_field_optional$495_attributes = (
 			return unbuilt('declaration.member.field.optional.attributes', value);
 	}
 };
-type declaration_member_field_optional$495_name$Item = _I20;
+type declaration_member_field_optional$495_name$Item = _I19;
 const declaration_member_field_optional$495_name = (value: declaration_member_field_optional$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -47388,7 +47552,7 @@ const declaration_member_field_optional$495_type = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.optional.type', value);
 	}
 };
-type declaration_member_field_optional$495_value$Item = _I20;
+type declaration_member_field_optional$495_value$Item = _I19;
 const declaration_member_field_optional$495_value = (value: declaration_member_field_optional$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -47739,7 +47903,7 @@ const declaration_member_field_optional$495_value = (value: declaration_member_f
 			return unbuilt('declaration.member.field.optional.value', value);
 	}
 };
-type declaration_member_field_optional_private$495_attributes$Item = _I19;
+type declaration_member_field_optional_private$495_attributes$Item = _I18;
 const declaration_member_field_optional_private$495_attributes = (
 	value: declaration_member_field_optional_private$Slots['attributes']
 ) => {
@@ -47767,7 +47931,7 @@ const declaration_member_field_optional_private$495_attributes = (
 			return unbuilt('declaration.member.field.optional.private.attributes', value);
 	}
 };
-type declaration_member_field_optional_private$495_name$Item = _I20;
+type declaration_member_field_optional_private$495_name$Item = _I19;
 const declaration_member_field_optional_private$495_name = (
 	value: declaration_member_field_optional_private$Slots['name']
 ) => {
@@ -48392,7 +48556,7 @@ const declaration_member_field_optional_private$495_type = (
 			return unbuilt('declaration.member.field.optional.private.type', value);
 	}
 };
-type declaration_member_field_optional_private$495_value$Item = _I20;
+type declaration_member_field_optional_private$495_value$Item = _I19;
 const declaration_member_field_optional_private$495_value = (
 	value: declaration_member_field_optional_private$Slots['value']
 ) => {
@@ -48746,7 +48910,7 @@ const declaration_member_field_optional_private$495_value = (
 			return unbuilt('declaration.member.field.optional.private.value', value);
 	}
 };
-type declaration_member_field_optional_protected$495_attributes$Item = _I19;
+type declaration_member_field_optional_protected$495_attributes$Item = _I18;
 const declaration_member_field_optional_protected$495_attributes = (
 	value: declaration_member_field_optional_protected$Slots['attributes']
 ) => {
@@ -48774,7 +48938,7 @@ const declaration_member_field_optional_protected$495_attributes = (
 			return unbuilt('declaration.member.field.optional.protected.attributes', value);
 	}
 };
-type declaration_member_field_optional_protected$495_name$Item = _I20;
+type declaration_member_field_optional_protected$495_name$Item = _I19;
 const declaration_member_field_optional_protected$495_name = (
 	value: declaration_member_field_optional_protected$Slots['name']
 ) => {
@@ -49399,7 +49563,7 @@ const declaration_member_field_optional_protected$495_type = (
 			return unbuilt('declaration.member.field.optional.protected.type', value);
 	}
 };
-type declaration_member_field_optional_protected$495_value$Item = _I20;
+type declaration_member_field_optional_protected$495_value$Item = _I19;
 const declaration_member_field_optional_protected$495_value = (
 	value: declaration_member_field_optional_protected$Slots['value']
 ) => {
@@ -49753,7 +49917,7 @@ const declaration_member_field_optional_protected$495_value = (
 			return unbuilt('declaration.member.field.optional.protected.value', value);
 	}
 };
-type declaration_member_field_optional_public$495_attributes$Item = _I19;
+type declaration_member_field_optional_public$495_attributes$Item = _I18;
 const declaration_member_field_optional_public$495_attributes = (
 	value: declaration_member_field_optional_public$Slots['attributes']
 ) => {
@@ -49781,7 +49945,7 @@ const declaration_member_field_optional_public$495_attributes = (
 			return unbuilt('declaration.member.field.optional.public.attributes', value);
 	}
 };
-type declaration_member_field_optional_public$495_name$Item = _I20;
+type declaration_member_field_optional_public$495_name$Item = _I19;
 const declaration_member_field_optional_public$495_name = (
 	value: declaration_member_field_optional_public$Slots['name']
 ) => {
@@ -50406,7 +50570,7 @@ const declaration_member_field_optional_public$495_type = (
 			return unbuilt('declaration.member.field.optional.public.type', value);
 	}
 };
-type declaration_member_field_optional_public$495_value$Item = _I20;
+type declaration_member_field_optional_public$495_value$Item = _I19;
 const declaration_member_field_optional_public$495_value = (
 	value: declaration_member_field_optional_public$Slots['value']
 ) => {
@@ -50760,7 +50924,7 @@ const declaration_member_field_optional_public$495_value = (
 			return unbuilt('declaration.member.field.optional.public.value', value);
 	}
 };
-type declaration_member_field_private$495_attributes$Item = _I19;
+type declaration_member_field_private$495_attributes$Item = _I18;
 const declaration_member_field_private$495_attributes = (
 	value: declaration_member_field_private$Slots['attributes']
 ) => {
@@ -50784,7 +50948,7 @@ const declaration_member_field_private$495_attributes = (
 			return unbuilt('declaration.member.field.private.attributes', value);
 	}
 };
-type declaration_member_field_private$495_name$Item = _I20;
+type declaration_member_field_private$495_name$Item = _I19;
 const declaration_member_field_private$495_name = (value: declaration_member_field_private$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -51403,7 +51567,7 @@ const declaration_member_field_private$495_type = (value: declaration_member_fie
 			return unbuilt('declaration.member.field.private.type', value);
 	}
 };
-type declaration_member_field_private$495_value$Item = _I20;
+type declaration_member_field_private$495_value$Item = _I19;
 const declaration_member_field_private$495_value = (value: declaration_member_field_private$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -51754,7 +51918,7 @@ const declaration_member_field_private$495_value = (value: declaration_member_fi
 			return unbuilt('declaration.member.field.private.value', value);
 	}
 };
-type declaration_member_field_protected$495_attributes$Item = _I19;
+type declaration_member_field_protected$495_attributes$Item = _I18;
 const declaration_member_field_protected$495_attributes = (
 	value: declaration_member_field_protected$Slots['attributes']
 ) => {
@@ -51782,7 +51946,7 @@ const declaration_member_field_protected$495_attributes = (
 			return unbuilt('declaration.member.field.protected.attributes', value);
 	}
 };
-type declaration_member_field_protected$495_name$Item = _I20;
+type declaration_member_field_protected$495_name$Item = _I19;
 const declaration_member_field_protected$495_name = (value: declaration_member_field_protected$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -52401,7 +52565,7 @@ const declaration_member_field_protected$495_type = (value: declaration_member_f
 			return unbuilt('declaration.member.field.protected.type', value);
 	}
 };
-type declaration_member_field_protected$495_value$Item = _I20;
+type declaration_member_field_protected$495_value$Item = _I19;
 const declaration_member_field_protected$495_value = (value: declaration_member_field_protected$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -52752,7 +52916,7 @@ const declaration_member_field_protected$495_value = (value: declaration_member_
 			return unbuilt('declaration.member.field.protected.value', value);
 	}
 };
-type declaration_member_field_public$495_attributes$Item = _I19;
+type declaration_member_field_public$495_attributes$Item = _I18;
 const declaration_member_field_public$495_attributes = (value: declaration_member_field_public$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.field.public.attributes', value);
@@ -52774,7 +52938,7 @@ const declaration_member_field_public$495_attributes = (value: declaration_membe
 			return unbuilt('declaration.member.field.public.attributes', value);
 	}
 };
-type declaration_member_field_public$495_name$Item = _I20;
+type declaration_member_field_public$495_name$Item = _I19;
 const declaration_member_field_public$495_name = (value: declaration_member_field_public$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -53393,7 +53557,7 @@ const declaration_member_field_public$495_type = (value: declaration_member_fiel
 			return unbuilt('declaration.member.field.public.type', value);
 	}
 };
-type declaration_member_field_public$495_value$Item = _I20;
+type declaration_member_field_public$495_value$Item = _I19;
 const declaration_member_field_public$495_value = (value: declaration_member_field_public$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -53744,7 +53908,7 @@ const declaration_member_field_public$495_value = (value: declaration_member_fie
 			return unbuilt('declaration.member.field.public.value', value);
 	}
 };
-type declaration_member_field_signature$361_name$Item = _I20;
+type declaration_member_field_signature$361_name$Item = _I19;
 const declaration_member_field_signature$361_name = (value: declaration_member_field_signature$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -54363,7 +54527,7 @@ const declaration_member_field_signature$361_type = (value: declaration_member_f
 			return unbuilt('declaration.member.field.signature.type', value);
 	}
 };
-type declaration_member_field_signature_private$361_name$Item = _I20;
+type declaration_member_field_signature_private$361_name$Item = _I19;
 const declaration_member_field_signature_private$361_name = (
 	value: declaration_member_field_signature_private$Slots['name']
 ) => {
@@ -54988,7 +55152,7 @@ const declaration_member_field_signature_private$361_type = (
 			return unbuilt('declaration.member.field.signature.private.type', value);
 	}
 };
-type declaration_member_field_signature_protected$361_name$Item = _I20;
+type declaration_member_field_signature_protected$361_name$Item = _I19;
 const declaration_member_field_signature_protected$361_name = (
 	value: declaration_member_field_signature_protected$Slots['name']
 ) => {
@@ -55613,7 +55777,7 @@ const declaration_member_field_signature_protected$361_type = (
 			return unbuilt('declaration.member.field.signature.protected.type', value);
 	}
 };
-type declaration_member_field_signature_public$361_name$Item = _I20;
+type declaration_member_field_signature_public$361_name$Item = _I19;
 const declaration_member_field_signature_public$361_name = (
 	value: declaration_member_field_signature_public$Slots['name']
 ) => {
@@ -56238,7 +56402,7 @@ const declaration_member_field_signature_public$361_type = (
 			return unbuilt('declaration.member.field.signature.public.type', value);
 	}
 };
-type declaration_member_method$483_attributes$Item = _I19;
+type declaration_member_method$483_attributes$Item = _I18;
 const declaration_member_method$483_attributes = (value: declaration_member_method$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.attributes', value);
@@ -56260,7 +56424,7 @@ const declaration_member_method$483_attributes = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.attributes', value);
 	}
 };
-type declaration_member_method$483_name$Item = _I20;
+type declaration_member_method$483_name$Item = _I19;
 const declaration_member_method$483_name = (value: declaration_member_method$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -56647,7 +56811,7 @@ const declaration_member_method$483_name$computedPropertyName = (value: string) 
 			);
 	}
 };
-type declaration_member_method$483_parameters$Item = _I12;
+type declaration_member_method$483_parameters$Item = _I11;
 const declaration_member_method$483_parameters = (value: declaration_member_method$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.parameters', value);
@@ -56701,7 +56865,7 @@ const declaration_member_method$483_parameters = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.parameters', value);
 	}
 };
-type declaration_member_method$483_parameters$1$Item = _I12;
+type declaration_member_method$483_parameters$1$Item = _I11;
 const declaration_member_method$483_parameters$1 = (value: declaration_member_method$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.parameters', value);
@@ -56755,7 +56919,7 @@ const declaration_member_method$483_parameters$1 = (value: declaration_member_me
 			return unbuilt('declaration.member.method.parameters', value);
 	}
 };
-type declaration_member_method$483_receiver$Item = _I13;
+type declaration_member_method$483_receiver$Item = _I12;
 const declaration_member_method$483_receiver = (value: declaration_member_method$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.receiver', value);
@@ -56777,7 +56941,7 @@ const declaration_member_method$483_receiver = (value: declaration_member_method
 			return unbuilt('declaration.member.method.receiver', value);
 	}
 };
-type declaration_member_method$483_returnType$Item = _I14;
+type declaration_member_method$483_returnType$Item = _I13;
 const declaration_member_method$483_returnType = (value: declaration_member_method$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -57530,12 +57694,12 @@ const declaration_member_method$483_statements = (value: declaration_member_meth
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -57546,25 +57710,24 @@ const declaration_member_method$483_statements = (value: declaration_member_meth
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -57673,7 +57836,7 @@ const declaration_member_method$483_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
-type declaration_member_method$483_typeParameters$Item = _I15;
+type declaration_member_method$483_typeParameters$Item = _I14;
 const declaration_member_method$483_typeParameters = (value: declaration_member_method$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.typeParameters', value);
@@ -57695,7 +57858,7 @@ const declaration_member_method$483_typeParameters = (value: declaration_member_
 			return unbuilt('declaration.member.method.typeParameters', value);
 	}
 };
-type declaration_member_method$483_typeParameters$item$Item = _I15;
+type declaration_member_method$483_typeParameters$item$Item = _I14;
 const declaration_member_method$483_typeParameters$item = (
 	value: declaration_member_method$Slots['typeParameters']
 ) => {
@@ -57719,7 +57882,7 @@ const declaration_member_method$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.typeParameters', value);
 	}
 };
-type declaration_member_method_private$483_attributes$Item = _I19;
+type declaration_member_method_private$483_attributes$Item = _I18;
 const declaration_member_method_private$483_attributes = (
 	value: declaration_member_method_private$Slots['attributes']
 ) => {
@@ -57747,7 +57910,7 @@ const declaration_member_method_private$483_attributes = (
 			return unbuilt('declaration.member.method.private.attributes', value);
 	}
 };
-type declaration_member_method_private$483_name$Item = _I20;
+type declaration_member_method_private$483_name$Item = _I19;
 const declaration_member_method_private$483_name = (value: declaration_member_method_private$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -58134,7 +58297,7 @@ const declaration_member_method_private$483_name$computedPropertyName = (value: 
 			);
 	}
 };
-type declaration_member_method_private$483_parameters$Item = _I12;
+type declaration_member_method_private$483_parameters$Item = _I11;
 const declaration_member_method_private$483_parameters = (
 	value: declaration_member_method_private$Slots['parameters']
 ) => {
@@ -58194,7 +58357,7 @@ const declaration_member_method_private$483_parameters = (
 			return unbuilt('declaration.member.method.private.parameters', value);
 	}
 };
-type declaration_member_method_private$483_parameters$1$Item = _I12;
+type declaration_member_method_private$483_parameters$1$Item = _I11;
 const declaration_member_method_private$483_parameters$1 = (
 	value: declaration_member_method_private$Slots['parameters']
 ) => {
@@ -58254,7 +58417,7 @@ const declaration_member_method_private$483_parameters$1 = (
 			return unbuilt('declaration.member.method.private.parameters', value);
 	}
 };
-type declaration_member_method_private$483_receiver$Item = _I13;
+type declaration_member_method_private$483_receiver$Item = _I12;
 const declaration_member_method_private$483_receiver = (value: declaration_member_method_private$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.private.receiver', value);
@@ -58276,7 +58439,7 @@ const declaration_member_method_private$483_receiver = (value: declaration_membe
 			return unbuilt('declaration.member.method.private.receiver', value);
 	}
 };
-type declaration_member_method_private$483_returnType$Item = _I14;
+type declaration_member_method_private$483_returnType$Item = _I13;
 const declaration_member_method_private$483_returnType = (
 	value: declaration_member_method_private$Slots['returnType']
 ) => {
@@ -59035,12 +59198,12 @@ const declaration_member_method_private$483_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -59051,25 +59214,24 @@ const declaration_member_method_private$483_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -59178,7 +59340,7 @@ const declaration_member_method_private$483_statements = (
 			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
-type declaration_member_method_private$483_typeParameters$Item = _I15;
+type declaration_member_method_private$483_typeParameters$Item = _I14;
 const declaration_member_method_private$483_typeParameters = (
 	value: declaration_member_method_private$Slots['typeParameters']
 ) => {
@@ -59206,7 +59368,7 @@ const declaration_member_method_private$483_typeParameters = (
 			return unbuilt('declaration.member.method.private.typeParameters', value);
 	}
 };
-type declaration_member_method_private$483_typeParameters$item$Item = _I15;
+type declaration_member_method_private$483_typeParameters$item$Item = _I14;
 const declaration_member_method_private$483_typeParameters$item = (
 	value: declaration_member_method_private$Slots['typeParameters']
 ) => {
@@ -59234,7 +59396,7 @@ const declaration_member_method_private$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.private.typeParameters', value);
 	}
 };
-type declaration_member_method_protected$483_attributes$Item = _I19;
+type declaration_member_method_protected$483_attributes$Item = _I18;
 const declaration_member_method_protected$483_attributes = (
 	value: declaration_member_method_protected$Slots['attributes']
 ) => {
@@ -59262,7 +59424,7 @@ const declaration_member_method_protected$483_attributes = (
 			return unbuilt('declaration.member.method.protected.attributes', value);
 	}
 };
-type declaration_member_method_protected$483_name$Item = _I20;
+type declaration_member_method_protected$483_name$Item = _I19;
 const declaration_member_method_protected$483_name = (value: declaration_member_method_protected$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -59649,7 +59811,7 @@ const declaration_member_method_protected$483_name$computedPropertyName = (value
 			);
 	}
 };
-type declaration_member_method_protected$483_parameters$Item = _I12;
+type declaration_member_method_protected$483_parameters$Item = _I11;
 const declaration_member_method_protected$483_parameters = (
 	value: declaration_member_method_protected$Slots['parameters']
 ) => {
@@ -59709,7 +59871,7 @@ const declaration_member_method_protected$483_parameters = (
 			return unbuilt('declaration.member.method.protected.parameters', value);
 	}
 };
-type declaration_member_method_protected$483_parameters$1$Item = _I12;
+type declaration_member_method_protected$483_parameters$1$Item = _I11;
 const declaration_member_method_protected$483_parameters$1 = (
 	value: declaration_member_method_protected$Slots['parameters']
 ) => {
@@ -59769,7 +59931,7 @@ const declaration_member_method_protected$483_parameters$1 = (
 			return unbuilt('declaration.member.method.protected.parameters', value);
 	}
 };
-type declaration_member_method_protected$483_receiver$Item = _I13;
+type declaration_member_method_protected$483_receiver$Item = _I12;
 const declaration_member_method_protected$483_receiver = (
 	value: declaration_member_method_protected$Slots['receiver']
 ) => {
@@ -59797,7 +59959,7 @@ const declaration_member_method_protected$483_receiver = (
 			return unbuilt('declaration.member.method.protected.receiver', value);
 	}
 };
-type declaration_member_method_protected$483_returnType$Item = _I14;
+type declaration_member_method_protected$483_returnType$Item = _I13;
 const declaration_member_method_protected$483_returnType = (
 	value: declaration_member_method_protected$Slots['returnType']
 ) => {
@@ -60556,12 +60718,12 @@ const declaration_member_method_protected$483_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -60572,25 +60734,24 @@ const declaration_member_method_protected$483_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -60699,7 +60860,7 @@ const declaration_member_method_protected$483_statements = (
 			return unbuilt('declaration.member.method.protected.statements', value);
 	}
 };
-type declaration_member_method_protected$483_typeParameters$Item = _I15;
+type declaration_member_method_protected$483_typeParameters$Item = _I14;
 const declaration_member_method_protected$483_typeParameters = (
 	value: declaration_member_method_protected$Slots['typeParameters']
 ) => {
@@ -60727,7 +60888,7 @@ const declaration_member_method_protected$483_typeParameters = (
 			return unbuilt('declaration.member.method.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_protected$483_typeParameters$item$Item = _I15;
+type declaration_member_method_protected$483_typeParameters$item$Item = _I14;
 const declaration_member_method_protected$483_typeParameters$item = (
 	value: declaration_member_method_protected$Slots['typeParameters']
 ) => {
@@ -60755,7 +60916,7 @@ const declaration_member_method_protected$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_public$483_attributes$Item = _I19;
+type declaration_member_method_public$483_attributes$Item = _I18;
 const declaration_member_method_public$483_attributes = (
 	value: declaration_member_method_public$Slots['attributes']
 ) => {
@@ -60779,7 +60940,7 @@ const declaration_member_method_public$483_attributes = (
 			return unbuilt('declaration.member.method.public.attributes', value);
 	}
 };
-type declaration_member_method_public$483_name$Item = _I20;
+type declaration_member_method_public$483_name$Item = _I19;
 const declaration_member_method_public$483_name = (value: declaration_member_method_public$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -61166,7 +61327,7 @@ const declaration_member_method_public$483_name$computedPropertyName = (value: s
 			);
 	}
 };
-type declaration_member_method_public$483_parameters$Item = _I12;
+type declaration_member_method_public$483_parameters$Item = _I11;
 const declaration_member_method_public$483_parameters = (
 	value: declaration_member_method_public$Slots['parameters']
 ) => {
@@ -61222,7 +61383,7 @@ const declaration_member_method_public$483_parameters = (
 			return unbuilt('declaration.member.method.public.parameters', value);
 	}
 };
-type declaration_member_method_public$483_parameters$1$Item = _I12;
+type declaration_member_method_public$483_parameters$1$Item = _I11;
 const declaration_member_method_public$483_parameters$1 = (
 	value: declaration_member_method_public$Slots['parameters']
 ) => {
@@ -61278,7 +61439,7 @@ const declaration_member_method_public$483_parameters$1 = (
 			return unbuilt('declaration.member.method.public.parameters', value);
 	}
 };
-type declaration_member_method_public$483_receiver$Item = _I13;
+type declaration_member_method_public$483_receiver$Item = _I12;
 const declaration_member_method_public$483_receiver = (value: declaration_member_method_public$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.public.receiver', value);
@@ -61300,7 +61461,7 @@ const declaration_member_method_public$483_receiver = (value: declaration_member
 			return unbuilt('declaration.member.method.public.receiver', value);
 	}
 };
-type declaration_member_method_public$483_returnType$Item = _I14;
+type declaration_member_method_public$483_returnType$Item = _I13;
 const declaration_member_method_public$483_returnType = (
 	value: declaration_member_method_public$Slots['returnType']
 ) => {
@@ -62057,12 +62218,12 @@ const declaration_member_method_public$483_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -62073,25 +62234,24 @@ const declaration_member_method_public$483_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -62200,7 +62360,7 @@ const declaration_member_method_public$483_statements = (
 			return unbuilt('declaration.member.method.public.statements', value);
 	}
 };
-type declaration_member_method_public$483_typeParameters$Item = _I15;
+type declaration_member_method_public$483_typeParameters$Item = _I14;
 const declaration_member_method_public$483_typeParameters = (
 	value: declaration_member_method_public$Slots['typeParameters']
 ) => {
@@ -62228,7 +62388,7 @@ const declaration_member_method_public$483_typeParameters = (
 			return unbuilt('declaration.member.method.public.typeParameters', value);
 	}
 };
-type declaration_member_method_public$483_typeParameters$item$Item = _I15;
+type declaration_member_method_public$483_typeParameters$item$Item = _I14;
 const declaration_member_method_public$483_typeParameters$item = (
 	value: declaration_member_method_public$Slots['typeParameters']
 ) => {
@@ -62256,7 +62416,7 @@ const declaration_member_method_public$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.public.typeParameters', value);
 	}
 };
-type declaration_member_method_signature$486_name$Item = _I20;
+type declaration_member_method_signature$486_name$Item = _I19;
 const declaration_member_method_signature$486_name = (value: declaration_member_method_signature$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -62643,7 +62803,7 @@ const declaration_member_method_signature$486_name$computedPropertyName = (value
 			);
 	}
 };
-type declaration_member_method_signature$486_parameters$Item = _I12;
+type declaration_member_method_signature$486_parameters$Item = _I11;
 const declaration_member_method_signature$486_parameters = (
 	value: declaration_member_method_signature$Slots['parameters']
 ) => {
@@ -62703,7 +62863,7 @@ const declaration_member_method_signature$486_parameters = (
 			return unbuilt('declaration.member.method.signature.parameters', value);
 	}
 };
-type declaration_member_method_signature$486_parameters$1$Item = _I12;
+type declaration_member_method_signature$486_parameters$1$Item = _I11;
 const declaration_member_method_signature$486_parameters$1 = (
 	value: declaration_member_method_signature$Slots['parameters']
 ) => {
@@ -62763,7 +62923,7 @@ const declaration_member_method_signature$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.parameters', value);
 	}
 };
-type declaration_member_method_signature$486_receiver$Item = _I13;
+type declaration_member_method_signature$486_receiver$Item = _I12;
 const declaration_member_method_signature$486_receiver = (
 	value: declaration_member_method_signature$Slots['receiver']
 ) => {
@@ -62791,7 +62951,7 @@ const declaration_member_method_signature$486_receiver = (
 			return unbuilt('declaration.member.method.signature.receiver', value);
 	}
 };
-type declaration_member_method_signature$486_returnType$Item = _I14;
+type declaration_member_method_signature$486_returnType$Item = _I13;
 const declaration_member_method_signature$486_returnType = (
 	value: declaration_member_method_signature$Slots['returnType']
 ) => {
@@ -63033,7 +63193,7 @@ const declaration_member_method_signature$486_returnType = (
 			return unbuilt('declaration.member.method.signature.returnType', value);
 	}
 };
-type declaration_member_method_signature$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature$486_typeParameters$item = (
 	value: declaration_member_method_signature$Slots['typeParameters']
 ) => {
@@ -63061,7 +63221,7 @@ const declaration_member_method_signature$486_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract$492_name$Item = _I20;
+type declaration_member_method_signature_abstract$492_name$Item = _I19;
 const declaration_member_method_signature_abstract$492_name = (
 	value: declaration_member_method_signature_abstract$Slots['name']
 ) => {
@@ -63451,7 +63611,7 @@ const declaration_member_method_signature_abstract$492_name$computedPropertyName
 			);
 	}
 };
-type declaration_member_method_signature_abstract$492_parameters$Item = _I12;
+type declaration_member_method_signature_abstract$492_parameters$Item = _I11;
 const declaration_member_method_signature_abstract$492_parameters = (
 	value: declaration_member_method_signature_abstract$Slots['parameters']
 ) => {
@@ -63511,7 +63671,7 @@ const declaration_member_method_signature_abstract$492_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract$492_parameters$1$Item = _I12;
+type declaration_member_method_signature_abstract$492_parameters$1$Item = _I11;
 const declaration_member_method_signature_abstract$492_parameters$1 = (
 	value: declaration_member_method_signature_abstract$Slots['parameters']
 ) => {
@@ -63571,7 +63731,7 @@ const declaration_member_method_signature_abstract$492_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.abstract.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract$492_receiver$Item = _I13;
+type declaration_member_method_signature_abstract$492_receiver$Item = _I12;
 const declaration_member_method_signature_abstract$492_receiver = (
 	value: declaration_member_method_signature_abstract$Slots['receiver']
 ) => {
@@ -63599,7 +63759,7 @@ const declaration_member_method_signature_abstract$492_receiver = (
 			return unbuilt('declaration.member.method.signature.abstract.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract$492_returnType$Item = _I14;
+type declaration_member_method_signature_abstract$492_returnType$Item = _I13;
 const declaration_member_method_signature_abstract$492_returnType = (
 	value: declaration_member_method_signature_abstract$Slots['returnType']
 ) => {
@@ -63841,7 +64001,7 @@ const declaration_member_method_signature_abstract$492_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract$492_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_abstract$492_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_abstract$492_typeParameters$item = (
 	value: declaration_member_method_signature_abstract$Slots['typeParameters']
 ) => {
@@ -63869,7 +64029,7 @@ const declaration_member_method_signature_abstract$492_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.abstract.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$492_name$Item = _I20;
+type declaration_member_method_signature_abstract_private$492_name$Item = _I19;
 const declaration_member_method_signature_abstract_private$492_name = (
 	value: declaration_member_method_signature_abstract_private$Slots['name']
 ) => {
@@ -64259,7 +64419,7 @@ const declaration_member_method_signature_abstract_private$492_name$computedProp
 			);
 	}
 };
-type declaration_member_method_signature_abstract_private$492_parameters$Item = _I12;
+type declaration_member_method_signature_abstract_private$492_parameters$Item = _I11;
 const declaration_member_method_signature_abstract_private$492_parameters = (
 	value: declaration_member_method_signature_abstract_private$Slots['parameters']
 ) => {
@@ -64319,7 +64479,7 @@ const declaration_member_method_signature_abstract_private$492_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$492_parameters$1$Item = _I12;
+type declaration_member_method_signature_abstract_private$492_parameters$1$Item = _I11;
 const declaration_member_method_signature_abstract_private$492_parameters$1 = (
 	value: declaration_member_method_signature_abstract_private$Slots['parameters']
 ) => {
@@ -64379,7 +64539,7 @@ const declaration_member_method_signature_abstract_private$492_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.abstract.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$492_receiver$Item = _I13;
+type declaration_member_method_signature_abstract_private$492_receiver$Item = _I12;
 const declaration_member_method_signature_abstract_private$492_receiver = (
 	value: declaration_member_method_signature_abstract_private$Slots['receiver']
 ) => {
@@ -64407,7 +64567,7 @@ const declaration_member_method_signature_abstract_private$492_receiver = (
 			return unbuilt('declaration.member.method.signature.abstract.private.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$492_returnType$Item = _I14;
+type declaration_member_method_signature_abstract_private$492_returnType$Item = _I13;
 const declaration_member_method_signature_abstract_private$492_returnType = (
 	value: declaration_member_method_signature_abstract_private$Slots['returnType']
 ) => {
@@ -64649,7 +64809,7 @@ const declaration_member_method_signature_abstract_private$492_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.private.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract_private$492_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_abstract_private$492_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_abstract_private$492_typeParameters$item = (
 	value: declaration_member_method_signature_abstract_private$Slots['typeParameters']
 ) => {
@@ -64678,7 +64838,7 @@ const declaration_member_method_signature_abstract_private$492_typeParameters$it
 			return unbuilt('declaration.member.method.signature.abstract.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$492_name$Item = _I20;
+type declaration_member_method_signature_abstract_protected$492_name$Item = _I19;
 const declaration_member_method_signature_abstract_protected$492_name = (
 	value: declaration_member_method_signature_abstract_protected$Slots['name']
 ) => {
@@ -65068,7 +65228,7 @@ const declaration_member_method_signature_abstract_protected$492_name$computedPr
 			);
 	}
 };
-type declaration_member_method_signature_abstract_protected$492_parameters$Item = _I12;
+type declaration_member_method_signature_abstract_protected$492_parameters$Item = _I11;
 const declaration_member_method_signature_abstract_protected$492_parameters = (
 	value: declaration_member_method_signature_abstract_protected$Slots['parameters']
 ) => {
@@ -65128,7 +65288,7 @@ const declaration_member_method_signature_abstract_protected$492_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$492_parameters$1$Item = _I12;
+type declaration_member_method_signature_abstract_protected$492_parameters$1$Item = _I11;
 const declaration_member_method_signature_abstract_protected$492_parameters$1 = (
 	value: declaration_member_method_signature_abstract_protected$Slots['parameters']
 ) => {
@@ -65188,7 +65348,7 @@ const declaration_member_method_signature_abstract_protected$492_parameters$1 = 
 			return unbuilt('declaration.member.method.signature.abstract.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$492_receiver$Item = _I13;
+type declaration_member_method_signature_abstract_protected$492_receiver$Item = _I12;
 const declaration_member_method_signature_abstract_protected$492_receiver = (
 	value: declaration_member_method_signature_abstract_protected$Slots['receiver']
 ) => {
@@ -65217,7 +65377,7 @@ const declaration_member_method_signature_abstract_protected$492_receiver = (
 			return unbuilt('declaration.member.method.signature.abstract.protected.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$492_returnType$Item = _I14;
+type declaration_member_method_signature_abstract_protected$492_returnType$Item = _I13;
 const declaration_member_method_signature_abstract_protected$492_returnType = (
 	value: declaration_member_method_signature_abstract_protected$Slots['returnType']
 ) => {
@@ -65459,7 +65619,7 @@ const declaration_member_method_signature_abstract_protected$492_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.protected.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract_protected$492_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_abstract_protected$492_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_abstract_protected$492_typeParameters$item = (
 	value: declaration_member_method_signature_abstract_protected$Slots['typeParameters']
 ) => {
@@ -65488,7 +65648,7 @@ const declaration_member_method_signature_abstract_protected$492_typeParameters$
 			return unbuilt('declaration.member.method.signature.abstract.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$492_name$Item = _I20;
+type declaration_member_method_signature_abstract_public$492_name$Item = _I19;
 const declaration_member_method_signature_abstract_public$492_name = (
 	value: declaration_member_method_signature_abstract_public$Slots['name']
 ) => {
@@ -65878,7 +66038,7 @@ const declaration_member_method_signature_abstract_public$492_name$computedPrope
 			);
 	}
 };
-type declaration_member_method_signature_abstract_public$492_parameters$Item = _I12;
+type declaration_member_method_signature_abstract_public$492_parameters$Item = _I11;
 const declaration_member_method_signature_abstract_public$492_parameters = (
 	value: declaration_member_method_signature_abstract_public$Slots['parameters']
 ) => {
@@ -65938,7 +66098,7 @@ const declaration_member_method_signature_abstract_public$492_parameters = (
 			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$492_parameters$1$Item = _I12;
+type declaration_member_method_signature_abstract_public$492_parameters$1$Item = _I11;
 const declaration_member_method_signature_abstract_public$492_parameters$1 = (
 	value: declaration_member_method_signature_abstract_public$Slots['parameters']
 ) => {
@@ -65998,7 +66158,7 @@ const declaration_member_method_signature_abstract_public$492_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.abstract.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$492_receiver$Item = _I13;
+type declaration_member_method_signature_abstract_public$492_receiver$Item = _I12;
 const declaration_member_method_signature_abstract_public$492_receiver = (
 	value: declaration_member_method_signature_abstract_public$Slots['receiver']
 ) => {
@@ -66026,7 +66186,7 @@ const declaration_member_method_signature_abstract_public$492_receiver = (
 			return unbuilt('declaration.member.method.signature.abstract.public.receiver', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$492_returnType$Item = _I14;
+type declaration_member_method_signature_abstract_public$492_returnType$Item = _I13;
 const declaration_member_method_signature_abstract_public$492_returnType = (
 	value: declaration_member_method_signature_abstract_public$Slots['returnType']
 ) => {
@@ -66268,7 +66428,7 @@ const declaration_member_method_signature_abstract_public$492_returnType = (
 			return unbuilt('declaration.member.method.signature.abstract.public.returnType', value);
 	}
 };
-type declaration_member_method_signature_abstract_public$492_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_abstract_public$492_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_abstract_public$492_typeParameters$item = (
 	value: declaration_member_method_signature_abstract_public$Slots['typeParameters']
 ) => {
@@ -66297,7 +66457,7 @@ const declaration_member_method_signature_abstract_public$492_typeParameters$ite
 			return unbuilt('declaration.member.method.signature.abstract.public.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_private$486_name$Item = _I20;
+type declaration_member_method_signature_private$486_name$Item = _I19;
 const declaration_member_method_signature_private$486_name = (
 	value: declaration_member_method_signature_private$Slots['name']
 ) => {
@@ -66687,7 +66847,7 @@ const declaration_member_method_signature_private$486_name$computedPropertyName 
 			);
 	}
 };
-type declaration_member_method_signature_private$486_parameters$Item = _I12;
+type declaration_member_method_signature_private$486_parameters$Item = _I11;
 const declaration_member_method_signature_private$486_parameters = (
 	value: declaration_member_method_signature_private$Slots['parameters']
 ) => {
@@ -66747,7 +66907,7 @@ const declaration_member_method_signature_private$486_parameters = (
 			return unbuilt('declaration.member.method.signature.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_private$486_parameters$1$Item = _I12;
+type declaration_member_method_signature_private$486_parameters$1$Item = _I11;
 const declaration_member_method_signature_private$486_parameters$1 = (
 	value: declaration_member_method_signature_private$Slots['parameters']
 ) => {
@@ -66807,7 +66967,7 @@ const declaration_member_method_signature_private$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_private$486_receiver$Item = _I13;
+type declaration_member_method_signature_private$486_receiver$Item = _I12;
 const declaration_member_method_signature_private$486_receiver = (
 	value: declaration_member_method_signature_private$Slots['receiver']
 ) => {
@@ -66835,7 +66995,7 @@ const declaration_member_method_signature_private$486_receiver = (
 			return unbuilt('declaration.member.method.signature.private.receiver', value);
 	}
 };
-type declaration_member_method_signature_private$486_returnType$Item = _I14;
+type declaration_member_method_signature_private$486_returnType$Item = _I13;
 const declaration_member_method_signature_private$486_returnType = (
 	value: declaration_member_method_signature_private$Slots['returnType']
 ) => {
@@ -67077,7 +67237,7 @@ const declaration_member_method_signature_private$486_returnType = (
 			return unbuilt('declaration.member.method.signature.private.returnType', value);
 	}
 };
-type declaration_member_method_signature_private$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_private$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_private$486_typeParameters$item = (
 	value: declaration_member_method_signature_private$Slots['typeParameters']
 ) => {
@@ -67105,7 +67265,7 @@ const declaration_member_method_signature_private$486_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_protected$486_name$Item = _I20;
+type declaration_member_method_signature_protected$486_name$Item = _I19;
 const declaration_member_method_signature_protected$486_name = (
 	value: declaration_member_method_signature_protected$Slots['name']
 ) => {
@@ -67495,7 +67655,7 @@ const declaration_member_method_signature_protected$486_name$computedPropertyNam
 			);
 	}
 };
-type declaration_member_method_signature_protected$486_parameters$Item = _I12;
+type declaration_member_method_signature_protected$486_parameters$Item = _I11;
 const declaration_member_method_signature_protected$486_parameters = (
 	value: declaration_member_method_signature_protected$Slots['parameters']
 ) => {
@@ -67555,7 +67715,7 @@ const declaration_member_method_signature_protected$486_parameters = (
 			return unbuilt('declaration.member.method.signature.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_protected$486_parameters$1$Item = _I12;
+type declaration_member_method_signature_protected$486_parameters$1$Item = _I11;
 const declaration_member_method_signature_protected$486_parameters$1 = (
 	value: declaration_member_method_signature_protected$Slots['parameters']
 ) => {
@@ -67615,7 +67775,7 @@ const declaration_member_method_signature_protected$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_protected$486_receiver$Item = _I13;
+type declaration_member_method_signature_protected$486_receiver$Item = _I12;
 const declaration_member_method_signature_protected$486_receiver = (
 	value: declaration_member_method_signature_protected$Slots['receiver']
 ) => {
@@ -67643,7 +67803,7 @@ const declaration_member_method_signature_protected$486_receiver = (
 			return unbuilt('declaration.member.method.signature.protected.receiver', value);
 	}
 };
-type declaration_member_method_signature_protected$486_returnType$Item = _I14;
+type declaration_member_method_signature_protected$486_returnType$Item = _I13;
 const declaration_member_method_signature_protected$486_returnType = (
 	value: declaration_member_method_signature_protected$Slots['returnType']
 ) => {
@@ -67885,7 +68045,7 @@ const declaration_member_method_signature_protected$486_returnType = (
 			return unbuilt('declaration.member.method.signature.protected.returnType', value);
 	}
 };
-type declaration_member_method_signature_protected$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_protected$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_protected$486_typeParameters$item = (
 	value: declaration_member_method_signature_protected$Slots['typeParameters']
 ) => {
@@ -67913,7 +68073,7 @@ const declaration_member_method_signature_protected$486_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_public$486_name$Item = _I20;
+type declaration_member_method_signature_public$486_name$Item = _I19;
 const declaration_member_method_signature_public$486_name = (
 	value: declaration_member_method_signature_public$Slots['name']
 ) => {
@@ -68303,7 +68463,7 @@ const declaration_member_method_signature_public$486_name$computedPropertyName =
 			);
 	}
 };
-type declaration_member_method_signature_public$486_parameters$Item = _I12;
+type declaration_member_method_signature_public$486_parameters$Item = _I11;
 const declaration_member_method_signature_public$486_parameters = (
 	value: declaration_member_method_signature_public$Slots['parameters']
 ) => {
@@ -68363,7 +68523,7 @@ const declaration_member_method_signature_public$486_parameters = (
 			return unbuilt('declaration.member.method.signature.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_public$486_parameters$1$Item = _I12;
+type declaration_member_method_signature_public$486_parameters$1$Item = _I11;
 const declaration_member_method_signature_public$486_parameters$1 = (
 	value: declaration_member_method_signature_public$Slots['parameters']
 ) => {
@@ -68423,7 +68583,7 @@ const declaration_member_method_signature_public$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_public$486_receiver$Item = _I13;
+type declaration_member_method_signature_public$486_receiver$Item = _I12;
 const declaration_member_method_signature_public$486_receiver = (
 	value: declaration_member_method_signature_public$Slots['receiver']
 ) => {
@@ -68451,7 +68611,7 @@ const declaration_member_method_signature_public$486_receiver = (
 			return unbuilt('declaration.member.method.signature.public.receiver', value);
 	}
 };
-type declaration_member_method_signature_public$486_returnType$Item = _I14;
+type declaration_member_method_signature_public$486_returnType$Item = _I13;
 const declaration_member_method_signature_public$486_returnType = (
 	value: declaration_member_method_signature_public$Slots['returnType']
 ) => {
@@ -68693,7 +68853,7 @@ const declaration_member_method_signature_public$486_returnType = (
 			return unbuilt('declaration.member.method.signature.public.returnType', value);
 	}
 };
-type declaration_member_method_signature_public$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_public$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_public$486_typeParameters$item = (
 	value: declaration_member_method_signature_public$Slots['typeParameters']
 ) => {
@@ -68721,7 +68881,7 @@ const declaration_member_method_signature_public$486_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.public.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static$486_name$Item = _I20;
+type declaration_member_method_signature_static$486_name$Item = _I19;
 const declaration_member_method_signature_static$486_name = (
 	value: declaration_member_method_signature_static$Slots['name']
 ) => {
@@ -69111,7 +69271,7 @@ const declaration_member_method_signature_static$486_name$computedPropertyName =
 			);
 	}
 };
-type declaration_member_method_signature_static$486_parameters$Item = _I12;
+type declaration_member_method_signature_static$486_parameters$Item = _I11;
 const declaration_member_method_signature_static$486_parameters = (
 	value: declaration_member_method_signature_static$Slots['parameters']
 ) => {
@@ -69171,7 +69331,7 @@ const declaration_member_method_signature_static$486_parameters = (
 			return unbuilt('declaration.member.method.signature.static.parameters', value);
 	}
 };
-type declaration_member_method_signature_static$486_parameters$1$Item = _I12;
+type declaration_member_method_signature_static$486_parameters$1$Item = _I11;
 const declaration_member_method_signature_static$486_parameters$1 = (
 	value: declaration_member_method_signature_static$Slots['parameters']
 ) => {
@@ -69231,7 +69391,7 @@ const declaration_member_method_signature_static$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.static.parameters', value);
 	}
 };
-type declaration_member_method_signature_static$486_receiver$Item = _I13;
+type declaration_member_method_signature_static$486_receiver$Item = _I12;
 const declaration_member_method_signature_static$486_receiver = (
 	value: declaration_member_method_signature_static$Slots['receiver']
 ) => {
@@ -69259,7 +69419,7 @@ const declaration_member_method_signature_static$486_receiver = (
 			return unbuilt('declaration.member.method.signature.static.receiver', value);
 	}
 };
-type declaration_member_method_signature_static$486_returnType$Item = _I14;
+type declaration_member_method_signature_static$486_returnType$Item = _I13;
 const declaration_member_method_signature_static$486_returnType = (
 	value: declaration_member_method_signature_static$Slots['returnType']
 ) => {
@@ -69501,7 +69661,7 @@ const declaration_member_method_signature_static$486_returnType = (
 			return unbuilt('declaration.member.method.signature.static.returnType', value);
 	}
 };
-type declaration_member_method_signature_static$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_static$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_static$486_typeParameters$item = (
 	value: declaration_member_method_signature_static$Slots['typeParameters']
 ) => {
@@ -69529,7 +69689,7 @@ const declaration_member_method_signature_static$486_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.static.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_private$486_name$Item = _I20;
+type declaration_member_method_signature_static_private$486_name$Item = _I19;
 const declaration_member_method_signature_static_private$486_name = (
 	value: declaration_member_method_signature_static_private$Slots['name']
 ) => {
@@ -69919,7 +70079,7 @@ const declaration_member_method_signature_static_private$486_name$computedProper
 			);
 	}
 };
-type declaration_member_method_signature_static_private$486_parameters$Item = _I12;
+type declaration_member_method_signature_static_private$486_parameters$Item = _I11;
 const declaration_member_method_signature_static_private$486_parameters = (
 	value: declaration_member_method_signature_static_private$Slots['parameters']
 ) => {
@@ -69979,7 +70139,7 @@ const declaration_member_method_signature_static_private$486_parameters = (
 			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_private$486_parameters$1$Item = _I12;
+type declaration_member_method_signature_static_private$486_parameters$1$Item = _I11;
 const declaration_member_method_signature_static_private$486_parameters$1 = (
 	value: declaration_member_method_signature_static_private$Slots['parameters']
 ) => {
@@ -70039,7 +70199,7 @@ const declaration_member_method_signature_static_private$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.static.private.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_private$486_receiver$Item = _I13;
+type declaration_member_method_signature_static_private$486_receiver$Item = _I12;
 const declaration_member_method_signature_static_private$486_receiver = (
 	value: declaration_member_method_signature_static_private$Slots['receiver']
 ) => {
@@ -70067,7 +70227,7 @@ const declaration_member_method_signature_static_private$486_receiver = (
 			return unbuilt('declaration.member.method.signature.static.private.receiver', value);
 	}
 };
-type declaration_member_method_signature_static_private$486_returnType$Item = _I14;
+type declaration_member_method_signature_static_private$486_returnType$Item = _I13;
 const declaration_member_method_signature_static_private$486_returnType = (
 	value: declaration_member_method_signature_static_private$Slots['returnType']
 ) => {
@@ -70309,7 +70469,7 @@ const declaration_member_method_signature_static_private$486_returnType = (
 			return unbuilt('declaration.member.method.signature.static.private.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_private$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_static_private$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_static_private$486_typeParameters$item = (
 	value: declaration_member_method_signature_static_private$Slots['typeParameters']
 ) => {
@@ -70338,7 +70498,7 @@ const declaration_member_method_signature_static_private$486_typeParameters$item
 			return unbuilt('declaration.member.method.signature.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_protected$486_name$Item = _I20;
+type declaration_member_method_signature_static_protected$486_name$Item = _I19;
 const declaration_member_method_signature_static_protected$486_name = (
 	value: declaration_member_method_signature_static_protected$Slots['name']
 ) => {
@@ -70728,7 +70888,7 @@ const declaration_member_method_signature_static_protected$486_name$computedProp
 			);
 	}
 };
-type declaration_member_method_signature_static_protected$486_parameters$Item = _I12;
+type declaration_member_method_signature_static_protected$486_parameters$Item = _I11;
 const declaration_member_method_signature_static_protected$486_parameters = (
 	value: declaration_member_method_signature_static_protected$Slots['parameters']
 ) => {
@@ -70788,7 +70948,7 @@ const declaration_member_method_signature_static_protected$486_parameters = (
 			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_protected$486_parameters$1$Item = _I12;
+type declaration_member_method_signature_static_protected$486_parameters$1$Item = _I11;
 const declaration_member_method_signature_static_protected$486_parameters$1 = (
 	value: declaration_member_method_signature_static_protected$Slots['parameters']
 ) => {
@@ -70848,7 +71008,7 @@ const declaration_member_method_signature_static_protected$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.static.protected.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_protected$486_receiver$Item = _I13;
+type declaration_member_method_signature_static_protected$486_receiver$Item = _I12;
 const declaration_member_method_signature_static_protected$486_receiver = (
 	value: declaration_member_method_signature_static_protected$Slots['receiver']
 ) => {
@@ -70876,7 +71036,7 @@ const declaration_member_method_signature_static_protected$486_receiver = (
 			return unbuilt('declaration.member.method.signature.static.protected.receiver', value);
 	}
 };
-type declaration_member_method_signature_static_protected$486_returnType$Item = _I14;
+type declaration_member_method_signature_static_protected$486_returnType$Item = _I13;
 const declaration_member_method_signature_static_protected$486_returnType = (
 	value: declaration_member_method_signature_static_protected$Slots['returnType']
 ) => {
@@ -71118,7 +71278,7 @@ const declaration_member_method_signature_static_protected$486_returnType = (
 			return unbuilt('declaration.member.method.signature.static.protected.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_protected$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_static_protected$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_static_protected$486_typeParameters$item = (
 	value: declaration_member_method_signature_static_protected$Slots['typeParameters']
 ) => {
@@ -71147,7 +71307,7 @@ const declaration_member_method_signature_static_protected$486_typeParameters$it
 			return unbuilt('declaration.member.method.signature.static.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_public$486_name$Item = _I20;
+type declaration_member_method_signature_static_public$486_name$Item = _I19;
 const declaration_member_method_signature_static_public$486_name = (
 	value: declaration_member_method_signature_static_public$Slots['name']
 ) => {
@@ -71537,7 +71697,7 @@ const declaration_member_method_signature_static_public$486_name$computedPropert
 			);
 	}
 };
-type declaration_member_method_signature_static_public$486_parameters$Item = _I12;
+type declaration_member_method_signature_static_public$486_parameters$Item = _I11;
 const declaration_member_method_signature_static_public$486_parameters = (
 	value: declaration_member_method_signature_static_public$Slots['parameters']
 ) => {
@@ -71597,7 +71757,7 @@ const declaration_member_method_signature_static_public$486_parameters = (
 			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_public$486_parameters$1$Item = _I12;
+type declaration_member_method_signature_static_public$486_parameters$1$Item = _I11;
 const declaration_member_method_signature_static_public$486_parameters$1 = (
 	value: declaration_member_method_signature_static_public$Slots['parameters']
 ) => {
@@ -71657,7 +71817,7 @@ const declaration_member_method_signature_static_public$486_parameters$1 = (
 			return unbuilt('declaration.member.method.signature.static.public.parameters', value);
 	}
 };
-type declaration_member_method_signature_static_public$486_receiver$Item = _I13;
+type declaration_member_method_signature_static_public$486_receiver$Item = _I12;
 const declaration_member_method_signature_static_public$486_receiver = (
 	value: declaration_member_method_signature_static_public$Slots['receiver']
 ) => {
@@ -71685,7 +71845,7 @@ const declaration_member_method_signature_static_public$486_receiver = (
 			return unbuilt('declaration.member.method.signature.static.public.receiver', value);
 	}
 };
-type declaration_member_method_signature_static_public$486_returnType$Item = _I14;
+type declaration_member_method_signature_static_public$486_returnType$Item = _I13;
 const declaration_member_method_signature_static_public$486_returnType = (
 	value: declaration_member_method_signature_static_public$Slots['returnType']
 ) => {
@@ -71927,7 +72087,7 @@ const declaration_member_method_signature_static_public$486_returnType = (
 			return unbuilt('declaration.member.method.signature.static.public.returnType', value);
 	}
 };
-type declaration_member_method_signature_static_public$486_typeParameters$item$Item = _I15;
+type declaration_member_method_signature_static_public$486_typeParameters$item$Item = _I14;
 const declaration_member_method_signature_static_public$486_typeParameters$item = (
 	value: declaration_member_method_signature_static_public$Slots['typeParameters']
 ) => {
@@ -71956,7 +72116,7 @@ const declaration_member_method_signature_static_public$486_typeParameters$item 
 			return unbuilt('declaration.member.method.signature.static.public.typeParameters', value);
 	}
 };
-type declaration_member_method_static$483_attributes$Item = _I19;
+type declaration_member_method_static$483_attributes$Item = _I18;
 const declaration_member_method_static$483_attributes = (
 	value: declaration_member_method_static$Slots['attributes']
 ) => {
@@ -71980,7 +72140,7 @@ const declaration_member_method_static$483_attributes = (
 			return unbuilt('declaration.member.method.static.attributes', value);
 	}
 };
-type declaration_member_method_static$483_name$Item = _I20;
+type declaration_member_method_static$483_name$Item = _I19;
 const declaration_member_method_static$483_name = (value: declaration_member_method_static$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -72367,7 +72527,7 @@ const declaration_member_method_static$483_name$computedPropertyName = (value: s
 			);
 	}
 };
-type declaration_member_method_static$483_parameters$Item = _I12;
+type declaration_member_method_static$483_parameters$Item = _I11;
 const declaration_member_method_static$483_parameters = (
 	value: declaration_member_method_static$Slots['parameters']
 ) => {
@@ -72423,7 +72583,7 @@ const declaration_member_method_static$483_parameters = (
 			return unbuilt('declaration.member.method.static.parameters', value);
 	}
 };
-type declaration_member_method_static$483_parameters$1$Item = _I12;
+type declaration_member_method_static$483_parameters$1$Item = _I11;
 const declaration_member_method_static$483_parameters$1 = (
 	value: declaration_member_method_static$Slots['parameters']
 ) => {
@@ -72479,7 +72639,7 @@ const declaration_member_method_static$483_parameters$1 = (
 			return unbuilt('declaration.member.method.static.parameters', value);
 	}
 };
-type declaration_member_method_static$483_receiver$Item = _I13;
+type declaration_member_method_static$483_receiver$Item = _I12;
 const declaration_member_method_static$483_receiver = (value: declaration_member_method_static$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.static.receiver', value);
@@ -72501,7 +72661,7 @@ const declaration_member_method_static$483_receiver = (value: declaration_member
 			return unbuilt('declaration.member.method.static.receiver', value);
 	}
 };
-type declaration_member_method_static$483_returnType$Item = _I14;
+type declaration_member_method_static$483_returnType$Item = _I13;
 const declaration_member_method_static$483_returnType = (
 	value: declaration_member_method_static$Slots['returnType']
 ) => {
@@ -73258,12 +73418,12 @@ const declaration_member_method_static$483_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -73274,25 +73434,24 @@ const declaration_member_method_static$483_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -73401,7 +73560,7 @@ const declaration_member_method_static$483_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
-type declaration_member_method_static$483_typeParameters$Item = _I15;
+type declaration_member_method_static$483_typeParameters$Item = _I14;
 const declaration_member_method_static$483_typeParameters = (
 	value: declaration_member_method_static$Slots['typeParameters']
 ) => {
@@ -73429,7 +73588,7 @@ const declaration_member_method_static$483_typeParameters = (
 			return unbuilt('declaration.member.method.static.typeParameters', value);
 	}
 };
-type declaration_member_method_static$483_typeParameters$item$Item = _I15;
+type declaration_member_method_static$483_typeParameters$item$Item = _I14;
 const declaration_member_method_static$483_typeParameters$item = (
 	value: declaration_member_method_static$Slots['typeParameters']
 ) => {
@@ -73457,7 +73616,7 @@ const declaration_member_method_static$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.typeParameters', value);
 	}
 };
-type declaration_member_method_static_private$483_attributes$Item = _I19;
+type declaration_member_method_static_private$483_attributes$Item = _I18;
 const declaration_member_method_static_private$483_attributes = (
 	value: declaration_member_method_static_private$Slots['attributes']
 ) => {
@@ -73485,7 +73644,7 @@ const declaration_member_method_static_private$483_attributes = (
 			return unbuilt('declaration.member.method.static.private.attributes', value);
 	}
 };
-type declaration_member_method_static_private$483_name$Item = _I20;
+type declaration_member_method_static_private$483_name$Item = _I19;
 const declaration_member_method_static_private$483_name = (
 	value: declaration_member_method_static_private$Slots['name']
 ) => {
@@ -73875,7 +74034,7 @@ const declaration_member_method_static_private$483_name$computedPropertyName = (
 			);
 	}
 };
-type declaration_member_method_static_private$483_parameters$Item = _I12;
+type declaration_member_method_static_private$483_parameters$Item = _I11;
 const declaration_member_method_static_private$483_parameters = (
 	value: declaration_member_method_static_private$Slots['parameters']
 ) => {
@@ -73935,7 +74094,7 @@ const declaration_member_method_static_private$483_parameters = (
 			return unbuilt('declaration.member.method.static.private.parameters', value);
 	}
 };
-type declaration_member_method_static_private$483_parameters$1$Item = _I12;
+type declaration_member_method_static_private$483_parameters$1$Item = _I11;
 const declaration_member_method_static_private$483_parameters$1 = (
 	value: declaration_member_method_static_private$Slots['parameters']
 ) => {
@@ -73995,7 +74154,7 @@ const declaration_member_method_static_private$483_parameters$1 = (
 			return unbuilt('declaration.member.method.static.private.parameters', value);
 	}
 };
-type declaration_member_method_static_private$483_receiver$Item = _I13;
+type declaration_member_method_static_private$483_receiver$Item = _I12;
 const declaration_member_method_static_private$483_receiver = (
 	value: declaration_member_method_static_private$Slots['receiver']
 ) => {
@@ -74023,7 +74182,7 @@ const declaration_member_method_static_private$483_receiver = (
 			return unbuilt('declaration.member.method.static.private.receiver', value);
 	}
 };
-type declaration_member_method_static_private$483_returnType$Item = _I14;
+type declaration_member_method_static_private$483_returnType$Item = _I13;
 const declaration_member_method_static_private$483_returnType = (
 	value: declaration_member_method_static_private$Slots['returnType']
 ) => {
@@ -74782,12 +74941,12 @@ const declaration_member_method_static_private$483_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -74798,25 +74957,24 @@ const declaration_member_method_static_private$483_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -74925,7 +75083,7 @@ const declaration_member_method_static_private$483_statements = (
 			return unbuilt('declaration.member.method.static.private.statements', value);
 	}
 };
-type declaration_member_method_static_private$483_typeParameters$Item = _I15;
+type declaration_member_method_static_private$483_typeParameters$Item = _I14;
 const declaration_member_method_static_private$483_typeParameters = (
 	value: declaration_member_method_static_private$Slots['typeParameters']
 ) => {
@@ -74953,7 +75111,7 @@ const declaration_member_method_static_private$483_typeParameters = (
 			return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_static_private$483_typeParameters$item$Item = _I15;
+type declaration_member_method_static_private$483_typeParameters$item$Item = _I14;
 const declaration_member_method_static_private$483_typeParameters$item = (
 	value: declaration_member_method_static_private$Slots['typeParameters']
 ) => {
@@ -74981,7 +75139,7 @@ const declaration_member_method_static_private$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_static_protected$483_attributes$Item = _I19;
+type declaration_member_method_static_protected$483_attributes$Item = _I18;
 const declaration_member_method_static_protected$483_attributes = (
 	value: declaration_member_method_static_protected$Slots['attributes']
 ) => {
@@ -75009,7 +75167,7 @@ const declaration_member_method_static_protected$483_attributes = (
 			return unbuilt('declaration.member.method.static.protected.attributes', value);
 	}
 };
-type declaration_member_method_static_protected$483_name$Item = _I20;
+type declaration_member_method_static_protected$483_name$Item = _I19;
 const declaration_member_method_static_protected$483_name = (
 	value: declaration_member_method_static_protected$Slots['name']
 ) => {
@@ -75399,7 +75557,7 @@ const declaration_member_method_static_protected$483_name$computedPropertyName =
 			);
 	}
 };
-type declaration_member_method_static_protected$483_parameters$Item = _I12;
+type declaration_member_method_static_protected$483_parameters$Item = _I11;
 const declaration_member_method_static_protected$483_parameters = (
 	value: declaration_member_method_static_protected$Slots['parameters']
 ) => {
@@ -75459,7 +75617,7 @@ const declaration_member_method_static_protected$483_parameters = (
 			return unbuilt('declaration.member.method.static.protected.parameters', value);
 	}
 };
-type declaration_member_method_static_protected$483_parameters$1$Item = _I12;
+type declaration_member_method_static_protected$483_parameters$1$Item = _I11;
 const declaration_member_method_static_protected$483_parameters$1 = (
 	value: declaration_member_method_static_protected$Slots['parameters']
 ) => {
@@ -75519,7 +75677,7 @@ const declaration_member_method_static_protected$483_parameters$1 = (
 			return unbuilt('declaration.member.method.static.protected.parameters', value);
 	}
 };
-type declaration_member_method_static_protected$483_receiver$Item = _I13;
+type declaration_member_method_static_protected$483_receiver$Item = _I12;
 const declaration_member_method_static_protected$483_receiver = (
 	value: declaration_member_method_static_protected$Slots['receiver']
 ) => {
@@ -75547,7 +75705,7 @@ const declaration_member_method_static_protected$483_receiver = (
 			return unbuilt('declaration.member.method.static.protected.receiver', value);
 	}
 };
-type declaration_member_method_static_protected$483_returnType$Item = _I14;
+type declaration_member_method_static_protected$483_returnType$Item = _I13;
 const declaration_member_method_static_protected$483_returnType = (
 	value: declaration_member_method_static_protected$Slots['returnType']
 ) => {
@@ -76306,12 +76464,12 @@ const declaration_member_method_static_protected$483_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -76322,25 +76480,24 @@ const declaration_member_method_static_protected$483_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -76449,7 +76606,7 @@ const declaration_member_method_static_protected$483_statements = (
 			return unbuilt('declaration.member.method.static.protected.statements', value);
 	}
 };
-type declaration_member_method_static_protected$483_typeParameters$Item = _I15;
+type declaration_member_method_static_protected$483_typeParameters$Item = _I14;
 const declaration_member_method_static_protected$483_typeParameters = (
 	value: declaration_member_method_static_protected$Slots['typeParameters']
 ) => {
@@ -76477,7 +76634,7 @@ const declaration_member_method_static_protected$483_typeParameters = (
 			return unbuilt('declaration.member.method.static.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_static_protected$483_typeParameters$item$Item = _I15;
+type declaration_member_method_static_protected$483_typeParameters$item$Item = _I14;
 const declaration_member_method_static_protected$483_typeParameters$item = (
 	value: declaration_member_method_static_protected$Slots['typeParameters']
 ) => {
@@ -76505,7 +76662,7 @@ const declaration_member_method_static_protected$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.protected.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public$483_attributes$Item = _I19;
+type declaration_member_method_static_public$483_attributes$Item = _I18;
 const declaration_member_method_static_public$483_attributes = (
 	value: declaration_member_method_static_public$Slots['attributes']
 ) => {
@@ -76533,7 +76690,7 @@ const declaration_member_method_static_public$483_attributes = (
 			return unbuilt('declaration.member.method.static.public.attributes', value);
 	}
 };
-type declaration_member_method_static_public$483_name$Item = _I20;
+type declaration_member_method_static_public$483_name$Item = _I19;
 const declaration_member_method_static_public$483_name = (
 	value: declaration_member_method_static_public$Slots['name']
 ) => {
@@ -76923,7 +77080,7 @@ const declaration_member_method_static_public$483_name$computedPropertyName = (v
 			);
 	}
 };
-type declaration_member_method_static_public$483_parameters$Item = _I12;
+type declaration_member_method_static_public$483_parameters$Item = _I11;
 const declaration_member_method_static_public$483_parameters = (
 	value: declaration_member_method_static_public$Slots['parameters']
 ) => {
@@ -76983,7 +77140,7 @@ const declaration_member_method_static_public$483_parameters = (
 			return unbuilt('declaration.member.method.static.public.parameters', value);
 	}
 };
-type declaration_member_method_static_public$483_parameters$1$Item = _I12;
+type declaration_member_method_static_public$483_parameters$1$Item = _I11;
 const declaration_member_method_static_public$483_parameters$1 = (
 	value: declaration_member_method_static_public$Slots['parameters']
 ) => {
@@ -77043,7 +77200,7 @@ const declaration_member_method_static_public$483_parameters$1 = (
 			return unbuilt('declaration.member.method.static.public.parameters', value);
 	}
 };
-type declaration_member_method_static_public$483_receiver$Item = _I13;
+type declaration_member_method_static_public$483_receiver$Item = _I12;
 const declaration_member_method_static_public$483_receiver = (
 	value: declaration_member_method_static_public$Slots['receiver']
 ) => {
@@ -77071,7 +77228,7 @@ const declaration_member_method_static_public$483_receiver = (
 			return unbuilt('declaration.member.method.static.public.receiver', value);
 	}
 };
-type declaration_member_method_static_public$483_returnType$Item = _I14;
+type declaration_member_method_static_public$483_returnType$Item = _I13;
 const declaration_member_method_static_public$483_returnType = (
 	value: declaration_member_method_static_public$Slots['returnType']
 ) => {
@@ -77830,12 +77987,12 @@ const declaration_member_method_static_public$483_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -77846,25 +78003,24 @@ const declaration_member_method_static_public$483_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -77973,7 +78129,7 @@ const declaration_member_method_static_public$483_statements = (
 			return unbuilt('declaration.member.method.static.public.statements', value);
 	}
 };
-type declaration_member_method_static_public$483_typeParameters$Item = _I15;
+type declaration_member_method_static_public$483_typeParameters$Item = _I14;
 const declaration_member_method_static_public$483_typeParameters = (
 	value: declaration_member_method_static_public$Slots['typeParameters']
 ) => {
@@ -78001,7 +78157,7 @@ const declaration_member_method_static_public$483_typeParameters = (
 			return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public$483_typeParameters$item$Item = _I15;
+type declaration_member_method_static_public$483_typeParameters$item$Item = _I14;
 const declaration_member_method_static_public$483_typeParameters$item = (
 	value: declaration_member_method_static_public$Slots['typeParameters']
 ) => {
@@ -78029,7 +78185,7 @@ const declaration_member_method_static_public$483_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	}
 };
-type declaration_member_property$496_attributes$Item = _I19;
+type declaration_member_property$496_attributes$Item = _I18;
 const declaration_member_property$496_attributes = (value: declaration_member_property$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.property.attributes', value);
@@ -78051,7 +78207,7 @@ const declaration_member_property$496_attributes = (value: declaration_member_pr
 			return unbuilt('declaration.member.property.attributes', value);
 	}
 };
-type declaration_member_property$496_name$Item = _I20;
+type declaration_member_property$496_name$Item = _I19;
 const declaration_member_property$496_name = (value: declaration_member_property$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -78670,7 +78826,7 @@ const declaration_member_property$496_type = (value: declaration_member_property
 			return unbuilt('declaration.member.property.type', value);
 	}
 };
-type declaration_member_property$496_value$Item = _I20;
+type declaration_member_property$496_value$Item = _I19;
 const declaration_member_property$496_value = (value: declaration_member_property$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -79021,7 +79177,7 @@ const declaration_member_property$496_value = (value: declaration_member_propert
 			return unbuilt('declaration.member.property.value', value);
 	}
 };
-type declaration_member_property_definite$497_attributes$Item = _I19;
+type declaration_member_property_definite$497_attributes$Item = _I18;
 const declaration_member_property_definite$497_attributes = (
 	value: declaration_member_property_definite$Slots['attributes']
 ) => {
@@ -79049,7 +79205,7 @@ const declaration_member_property_definite$497_attributes = (
 			return unbuilt('declaration.member.property.definite.attributes', value);
 	}
 };
-type declaration_member_property_definite$497_name$Item = _I20;
+type declaration_member_property_definite$497_name$Item = _I19;
 const declaration_member_property_definite$497_name = (value: declaration_member_property_definite$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -79668,7 +79824,7 @@ const declaration_member_property_definite$497_type = (value: declaration_member
 			return unbuilt('declaration.member.property.definite.type', value);
 	}
 };
-type declaration_member_property_definite_private$497_attributes$Item = _I19;
+type declaration_member_property_definite_private$497_attributes$Item = _I18;
 const declaration_member_property_definite_private$497_attributes = (
 	value: declaration_member_property_definite_private$Slots['attributes']
 ) => {
@@ -79696,7 +79852,7 @@ const declaration_member_property_definite_private$497_attributes = (
 			return unbuilt('declaration.member.property.definite.private.attributes', value);
 	}
 };
-type declaration_member_property_definite_private$497_name$Item = _I20;
+type declaration_member_property_definite_private$497_name$Item = _I19;
 const declaration_member_property_definite_private$497_name = (
 	value: declaration_member_property_definite_private$Slots['name']
 ) => {
@@ -80321,7 +80477,7 @@ const declaration_member_property_definite_private$497_type = (
 			return unbuilt('declaration.member.property.definite.private.type', value);
 	}
 };
-type declaration_member_property_definite_protected$497_attributes$Item = _I19;
+type declaration_member_property_definite_protected$497_attributes$Item = _I18;
 const declaration_member_property_definite_protected$497_attributes = (
 	value: declaration_member_property_definite_protected$Slots['attributes']
 ) => {
@@ -80349,7 +80505,7 @@ const declaration_member_property_definite_protected$497_attributes = (
 			return unbuilt('declaration.member.property.definite.protected.attributes', value);
 	}
 };
-type declaration_member_property_definite_protected$497_name$Item = _I20;
+type declaration_member_property_definite_protected$497_name$Item = _I19;
 const declaration_member_property_definite_protected$497_name = (
 	value: declaration_member_property_definite_protected$Slots['name']
 ) => {
@@ -80974,7 +81130,7 @@ const declaration_member_property_definite_protected$497_type = (
 			return unbuilt('declaration.member.property.definite.protected.type', value);
 	}
 };
-type declaration_member_property_definite_public$497_attributes$Item = _I19;
+type declaration_member_property_definite_public$497_attributes$Item = _I18;
 const declaration_member_property_definite_public$497_attributes = (
 	value: declaration_member_property_definite_public$Slots['attributes']
 ) => {
@@ -81002,7 +81158,7 @@ const declaration_member_property_definite_public$497_attributes = (
 			return unbuilt('declaration.member.property.definite.public.attributes', value);
 	}
 };
-type declaration_member_property_definite_public$497_name$Item = _I20;
+type declaration_member_property_definite_public$497_name$Item = _I19;
 const declaration_member_property_definite_public$497_name = (
 	value: declaration_member_property_definite_public$Slots['name']
 ) => {
@@ -81627,7 +81783,7 @@ const declaration_member_property_definite_public$497_type = (
 			return unbuilt('declaration.member.property.definite.public.type', value);
 	}
 };
-type declaration_member_property_private$496_attributes$Item = _I19;
+type declaration_member_property_private$496_attributes$Item = _I18;
 const declaration_member_property_private$496_attributes = (
 	value: declaration_member_property_private$Slots['attributes']
 ) => {
@@ -81655,7 +81811,7 @@ const declaration_member_property_private$496_attributes = (
 			return unbuilt('declaration.member.property.private.attributes', value);
 	}
 };
-type declaration_member_property_private$496_name$Item = _I20;
+type declaration_member_property_private$496_name$Item = _I19;
 const declaration_member_property_private$496_name = (value: declaration_member_property_private$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -82274,7 +82430,7 @@ const declaration_member_property_private$496_type = (value: declaration_member_
 			return unbuilt('declaration.member.property.private.type', value);
 	}
 };
-type declaration_member_property_private$496_value$Item = _I20;
+type declaration_member_property_private$496_value$Item = _I19;
 const declaration_member_property_private$496_value = (value: declaration_member_property_private$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -82625,7 +82781,7 @@ const declaration_member_property_private$496_value = (value: declaration_member
 			return unbuilt('declaration.member.property.private.value', value);
 	}
 };
-type declaration_member_property_protected$496_attributes$Item = _I19;
+type declaration_member_property_protected$496_attributes$Item = _I18;
 const declaration_member_property_protected$496_attributes = (
 	value: declaration_member_property_protected$Slots['attributes']
 ) => {
@@ -82653,7 +82809,7 @@ const declaration_member_property_protected$496_attributes = (
 			return unbuilt('declaration.member.property.protected.attributes', value);
 	}
 };
-type declaration_member_property_protected$496_name$Item = _I20;
+type declaration_member_property_protected$496_name$Item = _I19;
 const declaration_member_property_protected$496_name = (value: declaration_member_property_protected$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -83272,7 +83428,7 @@ const declaration_member_property_protected$496_type = (value: declaration_membe
 			return unbuilt('declaration.member.property.protected.type', value);
 	}
 };
-type declaration_member_property_protected$496_value$Item = _I20;
+type declaration_member_property_protected$496_value$Item = _I19;
 const declaration_member_property_protected$496_value = (
 	value: declaration_member_property_protected$Slots['value']
 ) => {
@@ -83625,7 +83781,7 @@ const declaration_member_property_protected$496_value = (
 			return unbuilt('declaration.member.property.protected.value', value);
 	}
 };
-type declaration_member_property_public$496_attributes$Item = _I19;
+type declaration_member_property_public$496_attributes$Item = _I18;
 const declaration_member_property_public$496_attributes = (
 	value: declaration_member_property_public$Slots['attributes']
 ) => {
@@ -83653,7 +83809,7 @@ const declaration_member_property_public$496_attributes = (
 			return unbuilt('declaration.member.property.public.attributes', value);
 	}
 };
-type declaration_member_property_public$496_name$Item = _I20;
+type declaration_member_property_public$496_name$Item = _I19;
 const declaration_member_property_public$496_name = (value: declaration_member_property_public$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -84272,7 +84428,7 @@ const declaration_member_property_public$496_type = (value: declaration_member_p
 			return unbuilt('declaration.member.property.public.type', value);
 	}
 };
-type declaration_member_property_public$496_value$Item = _I20;
+type declaration_member_property_public$496_value$Item = _I19;
 const declaration_member_property_public$496_value = (value: declaration_member_property_public$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -84623,7 +84779,7 @@ const declaration_member_property_public$496_value = (value: declaration_member_
 			return unbuilt('declaration.member.property.public.value', value);
 	}
 };
-type declaration_member_property_signature_abstract$496_attributes$Item = _I19;
+type declaration_member_property_signature_abstract$496_attributes$Item = _I18;
 const declaration_member_property_signature_abstract$496_attributes = (
 	value: declaration_member_property_signature_abstract$Slots['attributes']
 ) => {
@@ -84651,7 +84807,7 @@ const declaration_member_property_signature_abstract$496_attributes = (
 			return unbuilt('declaration.member.property.signature.abstract.attributes', value);
 	}
 };
-type declaration_member_property_signature_abstract$496_name$Item = _I20;
+type declaration_member_property_signature_abstract$496_name$Item = _I19;
 const declaration_member_property_signature_abstract$496_name = (
 	value: declaration_member_property_signature_abstract$Slots['name']
 ) => {
@@ -85276,7 +85432,7 @@ const declaration_member_property_signature_abstract$496_type = (
 			return unbuilt('declaration.member.property.signature.abstract.type', value);
 	}
 };
-type declaration_member_property_signature_abstract$496_value$Item = _I20;
+type declaration_member_property_signature_abstract$496_value$Item = _I19;
 const declaration_member_property_signature_abstract$496_value = (
 	value: declaration_member_property_signature_abstract$Slots['value']
 ) => {
@@ -85630,7 +85786,7 @@ const declaration_member_property_signature_abstract$496_value = (
 			return unbuilt('declaration.member.property.signature.abstract.value', value);
 	}
 };
-type declaration_member_signature_call$360_parameters$Item = _I24;
+type declaration_member_signature_call$360_parameters$Item = _I23;
 const declaration_member_signature_call$360_parameters = (
 	value: declaration_member_signature_call$Slots['parameters']
 ) => {
@@ -85690,7 +85846,7 @@ const declaration_member_signature_call$360_parameters = (
 			return unbuilt('declaration.member.signature.call.parameters', value);
 	}
 };
-type declaration_member_signature_call$360_parameters$1$Item = _I24;
+type declaration_member_signature_call$360_parameters$1$Item = _I23;
 const declaration_member_signature_call$360_parameters$1 = (
 	value: declaration_member_signature_call$Slots['parameters']
 ) => {
@@ -85750,7 +85906,7 @@ const declaration_member_signature_call$360_parameters$1 = (
 			return unbuilt('declaration.member.signature.call.parameters', value);
 	}
 };
-type declaration_member_signature_call$360_receiver$Item = _I13;
+type declaration_member_signature_call$360_receiver$Item = _I12;
 const declaration_member_signature_call$360_receiver = (value: declaration_member_signature_call$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.signature.call.receiver', value);
@@ -85772,7 +85928,7 @@ const declaration_member_signature_call$360_receiver = (value: declaration_membe
 			return unbuilt('declaration.member.signature.call.receiver', value);
 	}
 };
-type declaration_member_signature_call$360_returnType$Item = _I14;
+type declaration_member_signature_call$360_returnType$Item = _I13;
 const declaration_member_signature_call$360_returnType = (
 	value: declaration_member_signature_call$Slots['returnType']
 ) => {
@@ -86014,7 +86170,7 @@ const declaration_member_signature_call$360_returnType = (
 			return unbuilt('declaration.member.signature.call.returnType', value);
 	}
 };
-type declaration_member_signature_call$360_typeParameters$item$Item = _I15;
+type declaration_member_signature_call$360_typeParameters$item$Item = _I14;
 const declaration_member_signature_call$360_typeParameters$item = (
 	value: declaration_member_signature_call$Slots['typeParameters']
 ) => {
@@ -86042,7 +86198,7 @@ const declaration_member_signature_call$360_typeParameters$item = (
 			return unbuilt('declaration.member.signature.call.typeParameters', value);
 	}
 };
-type declaration_member_signature_construct$366_parameters$Item = _I22;
+type declaration_member_signature_construct$366_parameters$Item = _I21;
 const declaration_member_signature_construct$366_parameters = (
 	value: declaration_member_signature_construct$Slots['parameters']
 ) => {
@@ -86336,7 +86492,7 @@ const declaration_member_signature_construct$366_type = (
 			return unbuilt('declaration.member.signature.construct.type', value);
 	}
 };
-type declaration_member_signature_construct$366_typeParameters$item$Item = _I15;
+type declaration_member_signature_construct$366_typeParameters$item$Item = _I14;
 const declaration_member_signature_construct$366_typeParameters$item = (
 	value: declaration_member_signature_construct$Slots['typeParameters']
 ) => {
@@ -86595,7 +86751,7 @@ const declaration_member_signature_index$367_indexType = (
 			return unbuilt('declaration.member.signature.index.indexType', value);
 	}
 };
-type declaration_member_signature_index$367_name$Item = _I11;
+type declaration_member_signature_index$367_name$Item = _I10;
 const declaration_member_signature_index$367_name = (value: declaration_member_signature_index$367_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -87367,12 +87523,12 @@ const declaration_member_static_block$291_statements = (value: declaration_membe
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -87383,25 +87539,24 @@ const declaration_member_static_block$291_statements = (value: declaration_membe
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -87510,7 +87665,7 @@ const declaration_member_static_block$291_statements = (value: declaration_membe
 			return unbuilt('declaration.member.static_block.statements', value);
 	}
 };
-type declaration_module$315_name$Item = _I25;
+type declaration_module$315_name$Item = _I24;
 const declaration_module$315_name = (value: declaration_module$315_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -88056,12 +88211,12 @@ const declaration_module$315_statements = (value: declaration_module$Slots['stat
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -88072,25 +88227,24 @@ const declaration_module$315_statements = (value: declaration_module$Slots['stat
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -88199,7 +88353,7 @@ const declaration_module$315_statements = (value: declaration_module$Slots['stat
 			return unbuilt('declaration.module.statements', value);
 	}
 };
-type declaration_module_external$314_name$Item = _I25;
+type declaration_module_external$314_name$Item = _I24;
 const declaration_module_external$314_name = (value: declaration_module_external$314_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -88747,12 +88901,12 @@ const declaration_module_external$314_statements = (value: declaration_module_ex
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -88763,25 +88917,24 @@ const declaration_module_external$314_statements = (value: declaration_module_ex
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -89404,12 +89557,12 @@ const declaration_module_global$388_statements = (value: declaration_module_glob
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -89420,25 +89573,24 @@ const declaration_module_global$388_statements = (value: declaration_module_glob
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -89547,7 +89699,7 @@ const declaration_module_global$388_statements = (value: declaration_module_glob
 			return unbuilt('declaration.module.global.statements', value);
 	}
 };
-type declaration_parameter$327_attributes$Item = _I19;
+type declaration_parameter$327_attributes$Item = _I18;
 const declaration_parameter$327_attributes = (value: declaration_parameter$328_327_477$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.attributes', value);
@@ -89569,7 +89721,7 @@ const declaration_parameter$327_attributes = (value: declaration_parameter$328_3
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$327_default$Item = _I20;
+type declaration_parameter$327_default$Item = _I19;
 const declaration_parameter$327_default = (value: declaration_parameter$328_327_477$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -89920,7 +90072,7 @@ const declaration_parameter$327_default = (value: declaration_parameter$328_327_
 			return unbuilt('declaration.parameter.default', value);
 	}
 };
-type declaration_parameter$327_name$Item = _I26;
+type declaration_parameter$327_name$Item = _I25;
 const declaration_parameter$327_name = (value: declaration_parameter$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -90207,7 +90359,7 @@ const declaration_parameter$327_type = (value: declaration_parameter$328_327_477
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_parameter$328_attributes$Item = _I19;
+type declaration_parameter$328_attributes$Item = _I18;
 const declaration_parameter$328_attributes = (value: declaration_parameter$328_327_477$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.attributes', value);
@@ -90229,7 +90381,7 @@ const declaration_parameter$328_attributes = (value: declaration_parameter$328_3
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$328_default$Item = _I20;
+type declaration_parameter$328_default$Item = _I19;
 const declaration_parameter$328_default = (value: declaration_parameter$328_327_477$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -90580,7 +90732,7 @@ const declaration_parameter$328_default = (value: declaration_parameter$328_327_
 			return unbuilt('declaration.parameter.default', value);
 	}
 };
-type declaration_parameter$328_name$Item = _I26;
+type declaration_parameter$328_name$Item = _I25;
 const declaration_parameter$328_name = (value: declaration_parameter$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -90867,7 +91019,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_327_477
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_parameter$460_attributes$Item = _I19;
+type declaration_parameter$460_attributes$Item = _I18;
 const declaration_parameter$460_attributes = (value: declaration_parameter$460$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.attributes', value);
@@ -90889,7 +91041,7 @@ const declaration_parameter$460_attributes = (value: declaration_parameter$460$S
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$460_name$Item = _I27;
+type declaration_parameter$460_name$Item = _I26;
 const declaration_parameter$460_name = (value: declaration_parameter$460$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -91178,7 +91330,7 @@ const declaration_parameter$460_type = (value: declaration_parameter$460$Slots['
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_parameter$477_attributes$Item = _I19;
+type declaration_parameter$477_attributes$Item = _I18;
 const declaration_parameter$477_attributes = (value: declaration_parameter$328_327_477$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.attributes', value);
@@ -91200,7 +91352,7 @@ const declaration_parameter$477_attributes = (value: declaration_parameter$328_3
 			return unbuilt('declaration.parameter.attributes', value);
 	}
 };
-type declaration_parameter$477_default$Item = _I20;
+type declaration_parameter$477_default$Item = _I19;
 const declaration_parameter$477_default = (value: declaration_parameter$328_327_477$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -91551,7 +91703,7 @@ const declaration_parameter$477_default = (value: declaration_parameter$328_327_
 			return unbuilt('declaration.parameter.default', value);
 	}
 };
-type declaration_parameter$477_name$Item = _I26;
+type declaration_parameter$477_name$Item = _I25;
 const declaration_parameter$477_name = (value: declaration_parameter$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -91838,7 +91990,7 @@ const declaration_parameter$477_type = (value: declaration_parameter$328_327_477
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_parameter_private$327_attributes$Item = _I19;
+type declaration_parameter_private$327_attributes$Item = _I18;
 const declaration_parameter_private$327_attributes = (
 	value: declaration_parameter_private$328_327_477$Slots['attributes']
 ) => {
@@ -91862,7 +92014,7 @@ const declaration_parameter_private$327_attributes = (
 			return unbuilt('declaration.parameter.private.attributes', value);
 	}
 };
-type declaration_parameter_private$327_default$Item = _I20;
+type declaration_parameter_private$327_default$Item = _I19;
 const declaration_parameter_private$327_default = (
 	value: declaration_parameter_private$328_327_477$Slots['default']
 ) => {
@@ -92215,7 +92367,7 @@ const declaration_parameter_private$327_default = (
 			return unbuilt('declaration.parameter.private.default', value);
 	}
 };
-type declaration_parameter_private$327_name$Item = _I26;
+type declaration_parameter_private$327_name$Item = _I25;
 const declaration_parameter_private$327_name = (value: declaration_parameter_private$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -92502,7 +92654,7 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 			return unbuilt('declaration.parameter.private.type', value);
 	}
 };
-type declaration_parameter_private$328_attributes$Item = _I19;
+type declaration_parameter_private$328_attributes$Item = _I18;
 const declaration_parameter_private$328_attributes = (
 	value: declaration_parameter_private$328_327_477$Slots['attributes']
 ) => {
@@ -92526,7 +92678,7 @@ const declaration_parameter_private$328_attributes = (
 			return unbuilt('declaration.parameter.private.attributes', value);
 	}
 };
-type declaration_parameter_private$328_default$Item = _I20;
+type declaration_parameter_private$328_default$Item = _I19;
 const declaration_parameter_private$328_default = (
 	value: declaration_parameter_private$328_327_477$Slots['default']
 ) => {
@@ -92879,7 +93031,7 @@ const declaration_parameter_private$328_default = (
 			return unbuilt('declaration.parameter.private.default', value);
 	}
 };
-type declaration_parameter_private$328_name$Item = _I26;
+type declaration_parameter_private$328_name$Item = _I25;
 const declaration_parameter_private$328_name = (value: declaration_parameter_private$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -93166,7 +93318,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			return unbuilt('declaration.parameter.private.type', value);
 	}
 };
-type declaration_parameter_private$460_attributes$Item = _I19;
+type declaration_parameter_private$460_attributes$Item = _I18;
 const declaration_parameter_private$460_attributes = (value: declaration_parameter_private$460$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.private.attributes', value);
@@ -93188,7 +93340,7 @@ const declaration_parameter_private$460_attributes = (value: declaration_paramet
 			return unbuilt('declaration.parameter.private.attributes', value);
 	}
 };
-type declaration_parameter_private$460_name$Item = _I27;
+type declaration_parameter_private$460_name$Item = _I26;
 const declaration_parameter_private$460_name = (value: declaration_parameter_private$460$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -93477,7 +93629,7 @@ const declaration_parameter_private$460_type = (value: declaration_parameter_pri
 			return unbuilt('declaration.parameter.private.type', value);
 	}
 };
-type declaration_parameter_private$477_attributes$Item = _I19;
+type declaration_parameter_private$477_attributes$Item = _I18;
 const declaration_parameter_private$477_attributes = (
 	value: declaration_parameter_private$328_327_477$Slots['attributes']
 ) => {
@@ -93501,7 +93653,7 @@ const declaration_parameter_private$477_attributes = (
 			return unbuilt('declaration.parameter.private.attributes', value);
 	}
 };
-type declaration_parameter_private$477_default$Item = _I20;
+type declaration_parameter_private$477_default$Item = _I19;
 const declaration_parameter_private$477_default = (
 	value: declaration_parameter_private$328_327_477$Slots['default']
 ) => {
@@ -93854,7 +94006,7 @@ const declaration_parameter_private$477_default = (
 			return unbuilt('declaration.parameter.private.default', value);
 	}
 };
-type declaration_parameter_private$477_name$Item = _I26;
+type declaration_parameter_private$477_name$Item = _I25;
 const declaration_parameter_private$477_name = (value: declaration_parameter_private$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -94141,7 +94293,7 @@ const declaration_parameter_private$477_type = (value: declaration_parameter_pri
 			return unbuilt('declaration.parameter.private.type', value);
 	}
 };
-type declaration_parameter_protected$327_attributes$Item = _I19;
+type declaration_parameter_protected$327_attributes$Item = _I18;
 const declaration_parameter_protected$327_attributes = (
 	value: declaration_parameter_protected$328_327_477$Slots['attributes']
 ) => {
@@ -94165,7 +94317,7 @@ const declaration_parameter_protected$327_attributes = (
 			return unbuilt('declaration.parameter.protected.attributes', value);
 	}
 };
-type declaration_parameter_protected$327_default$Item = _I20;
+type declaration_parameter_protected$327_default$Item = _I19;
 const declaration_parameter_protected$327_default = (
 	value: declaration_parameter_protected$328_327_477$Slots['default']
 ) => {
@@ -94518,7 +94670,7 @@ const declaration_parameter_protected$327_default = (
 			return unbuilt('declaration.parameter.protected.default', value);
 	}
 };
-type declaration_parameter_protected$327_name$Item = _I26;
+type declaration_parameter_protected$327_name$Item = _I25;
 const declaration_parameter_protected$327_name = (value: declaration_parameter_protected$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -94805,7 +94957,7 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
 };
-type declaration_parameter_protected$328_attributes$Item = _I19;
+type declaration_parameter_protected$328_attributes$Item = _I18;
 const declaration_parameter_protected$328_attributes = (
 	value: declaration_parameter_protected$328_327_477$Slots['attributes']
 ) => {
@@ -94829,7 +94981,7 @@ const declaration_parameter_protected$328_attributes = (
 			return unbuilt('declaration.parameter.protected.attributes', value);
 	}
 };
-type declaration_parameter_protected$328_default$Item = _I20;
+type declaration_parameter_protected$328_default$Item = _I19;
 const declaration_parameter_protected$328_default = (
 	value: declaration_parameter_protected$328_327_477$Slots['default']
 ) => {
@@ -95182,7 +95334,7 @@ const declaration_parameter_protected$328_default = (
 			return unbuilt('declaration.parameter.protected.default', value);
 	}
 };
-type declaration_parameter_protected$328_name$Item = _I26;
+type declaration_parameter_protected$328_name$Item = _I25;
 const declaration_parameter_protected$328_name = (value: declaration_parameter_protected$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -95469,7 +95621,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
 };
-type declaration_parameter_protected$460_attributes$Item = _I19;
+type declaration_parameter_protected$460_attributes$Item = _I18;
 const declaration_parameter_protected$460_attributes = (
 	value: declaration_parameter_protected$460$Slots['attributes']
 ) => {
@@ -95493,7 +95645,7 @@ const declaration_parameter_protected$460_attributes = (
 			return unbuilt('declaration.parameter.protected.attributes', value);
 	}
 };
-type declaration_parameter_protected$460_name$Item = _I27;
+type declaration_parameter_protected$460_name$Item = _I26;
 const declaration_parameter_protected$460_name = (value: declaration_parameter_protected$460$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -95782,7 +95934,7 @@ const declaration_parameter_protected$460_type = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
 };
-type declaration_parameter_protected$477_attributes$Item = _I19;
+type declaration_parameter_protected$477_attributes$Item = _I18;
 const declaration_parameter_protected$477_attributes = (
 	value: declaration_parameter_protected$328_327_477$Slots['attributes']
 ) => {
@@ -95806,7 +95958,7 @@ const declaration_parameter_protected$477_attributes = (
 			return unbuilt('declaration.parameter.protected.attributes', value);
 	}
 };
-type declaration_parameter_protected$477_default$Item = _I20;
+type declaration_parameter_protected$477_default$Item = _I19;
 const declaration_parameter_protected$477_default = (
 	value: declaration_parameter_protected$328_327_477$Slots['default']
 ) => {
@@ -96159,7 +96311,7 @@ const declaration_parameter_protected$477_default = (
 			return unbuilt('declaration.parameter.protected.default', value);
 	}
 };
-type declaration_parameter_protected$477_name$Item = _I26;
+type declaration_parameter_protected$477_name$Item = _I25;
 const declaration_parameter_protected$477_name = (value: declaration_parameter_protected$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -96446,7 +96598,7 @@ const declaration_parameter_protected$477_type = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.protected.type', value);
 	}
 };
-type declaration_parameter_public$327_attributes$Item = _I19;
+type declaration_parameter_public$327_attributes$Item = _I18;
 const declaration_parameter_public$327_attributes = (
 	value: declaration_parameter_public$328_327_477$Slots['attributes']
 ) => {
@@ -96470,7 +96622,7 @@ const declaration_parameter_public$327_attributes = (
 			return unbuilt('declaration.parameter.public.attributes', value);
 	}
 };
-type declaration_parameter_public$327_default$Item = _I20;
+type declaration_parameter_public$327_default$Item = _I19;
 const declaration_parameter_public$327_default = (value: declaration_parameter_public$328_327_477$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -96821,7 +96973,7 @@ const declaration_parameter_public$327_default = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.public.default', value);
 	}
 };
-type declaration_parameter_public$327_name$Item = _I26;
+type declaration_parameter_public$327_name$Item = _I25;
 const declaration_parameter_public$327_name = (value: declaration_parameter_public$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -97108,7 +97260,7 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_public$328_attributes$Item = _I19;
+type declaration_parameter_public$328_attributes$Item = _I18;
 const declaration_parameter_public$328_attributes = (
 	value: declaration_parameter_public$328_327_477$Slots['attributes']
 ) => {
@@ -97132,7 +97284,7 @@ const declaration_parameter_public$328_attributes = (
 			return unbuilt('declaration.parameter.public.attributes', value);
 	}
 };
-type declaration_parameter_public$328_default$Item = _I20;
+type declaration_parameter_public$328_default$Item = _I19;
 const declaration_parameter_public$328_default = (value: declaration_parameter_public$328_327_477$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -97483,7 +97635,7 @@ const declaration_parameter_public$328_default = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.public.default', value);
 	}
 };
-type declaration_parameter_public$328_name$Item = _I26;
+type declaration_parameter_public$328_name$Item = _I25;
 const declaration_parameter_public$328_name = (value: declaration_parameter_public$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -97770,7 +97922,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_public$460_attributes$Item = _I19;
+type declaration_parameter_public$460_attributes$Item = _I18;
 const declaration_parameter_public$460_attributes = (value: declaration_parameter_public$460$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.public.attributes', value);
@@ -97792,7 +97944,7 @@ const declaration_parameter_public$460_attributes = (value: declaration_paramete
 			return unbuilt('declaration.parameter.public.attributes', value);
 	}
 };
-type declaration_parameter_public$460_name$Item = _I27;
+type declaration_parameter_public$460_name$Item = _I26;
 const declaration_parameter_public$460_name = (value: declaration_parameter_public$460$Slots['name']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -98081,7 +98233,7 @@ const declaration_parameter_public$460_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_public$477_attributes$Item = _I19;
+type declaration_parameter_public$477_attributes$Item = _I18;
 const declaration_parameter_public$477_attributes = (
 	value: declaration_parameter_public$328_327_477$Slots['attributes']
 ) => {
@@ -98105,7 +98257,7 @@ const declaration_parameter_public$477_attributes = (
 			return unbuilt('declaration.parameter.public.attributes', value);
 	}
 };
-type declaration_parameter_public$477_default$Item = _I20;
+type declaration_parameter_public$477_default$Item = _I19;
 const declaration_parameter_public$477_default = (value: declaration_parameter_public$328_327_477$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -98456,7 +98608,7 @@ const declaration_parameter_public$477_default = (value: declaration_parameter_p
 			return unbuilt('declaration.parameter.public.default', value);
 	}
 };
-type declaration_parameter_public$477_name$Item = _I26;
+type declaration_parameter_public$477_name$Item = _I25;
 const declaration_parameter_public$477_name = (value: declaration_parameter_public$328_327_477$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -98743,7 +98895,7 @@ const declaration_parameter_public$477_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_receiver$513_attributes$Item = _I19;
+type declaration_parameter_receiver$513_attributes$Item = _I18;
 const declaration_parameter_receiver$513_attributes = (value: declaration_parameter_receiver$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.parameter.receiver.attributes', value);
@@ -98765,7 +98917,7 @@ const declaration_parameter_receiver$513_attributes = (value: declaration_parame
 			return unbuilt('declaration.parameter.receiver.attributes', value);
 	}
 };
-type declaration_parameter_receiver$513_default$Item = _I20;
+type declaration_parameter_receiver$513_default$Item = _I19;
 const declaration_parameter_receiver$513_default = (value: declaration_parameter_receiver$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -99348,7 +99500,7 @@ const declaration_parameter_receiver$513_type = (value: declaration_parameter_re
 			return unbuilt('declaration.parameter.receiver.type', value);
 	}
 };
-type declaration_type_class$248_attributes$Item = _I19;
+type declaration_type_class$248_attributes$Item = _I18;
 const declaration_type_class$248_attributes = (value: declaration_type_class$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.attributes', value);
@@ -99370,7 +99522,7 @@ const declaration_type_class$248_attributes = (value: declaration_type_class$Slo
 			return unbuilt('declaration.type.class.attributes', value);
 	}
 };
-type declaration_type_class$248_extends$Item = _I28;
+type declaration_type_class$248_extends$Item = _I27;
 const declaration_type_class$248_extends = (value: declaration_type_class$248_extends$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.extends', value);
@@ -99849,7 +100001,7 @@ const declaration_type_class$248_implements$1 = (value: declaration_type_class$S
 	}
 };
 type declaration_type_class$248_members$item$Item =
-	| _I29
+	| _I28
 	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$248_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
@@ -100149,7 +100301,7 @@ const declaration_type_class$248_members$item = (value: declaration_type_class$S
 			return unbuilt('declaration.type.class.members', value);
 	}
 };
-type declaration_type_class$248_name$Item = _I11;
+type declaration_type_class$248_name$Item = _I10;
 const declaration_type_class$248_name = (value: declaration_type_class$248_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -100175,7 +100327,7 @@ const declaration_type_class$248_name = (value: declaration_type_class$248_name$
 			return unbuilt('declaration.type.class.name', value);
 	}
 };
-type declaration_type_class$248_typeParameters$Item = _I15;
+type declaration_type_class$248_typeParameters$Item = _I14;
 const declaration_type_class$248_typeParameters = (value: declaration_type_class$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.typeParameters', value);
@@ -100197,7 +100349,7 @@ const declaration_type_class$248_typeParameters = (value: declaration_type_class
 			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
-type declaration_type_class$248_typeParameters$item$Item = _I15;
+type declaration_type_class$248_typeParameters$item$Item = _I14;
 const declaration_type_class$248_typeParameters$item = (value: declaration_type_class$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.typeParameters', value);
@@ -100219,7 +100371,7 @@ const declaration_type_class$248_typeParameters$item = (value: declaration_type_
 			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
-type declaration_type_class$313_attributes$Item = _I19;
+type declaration_type_class$313_attributes$Item = _I18;
 const declaration_type_class$313_attributes = (value: declaration_type_class$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.attributes', value);
@@ -100241,7 +100393,7 @@ const declaration_type_class$313_attributes = (value: declaration_type_class$Slo
 			return unbuilt('declaration.type.class.attributes', value);
 	}
 };
-type declaration_type_class$313_extends$Item = _I28;
+type declaration_type_class$313_extends$Item = _I27;
 const declaration_type_class$313_extends = (value: declaration_type_class$313_extends$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.extends', value);
@@ -100720,7 +100872,7 @@ const declaration_type_class$313_implements$1 = (value: declaration_type_class$S
 	}
 };
 type declaration_type_class$313_members$item$Item =
-	| _I29
+	| _I28
 	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$313_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
@@ -101020,7 +101172,7 @@ const declaration_type_class$313_members$item = (value: declaration_type_class$S
 			return unbuilt('declaration.type.class.members', value);
 	}
 };
-type declaration_type_class$313_name$Item = _I11;
+type declaration_type_class$313_name$Item = _I10;
 const declaration_type_class$313_name = (value: declaration_type_class$313_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -101046,7 +101198,7 @@ const declaration_type_class$313_name = (value: declaration_type_class$313_name$
 			return unbuilt('declaration.type.class.name', value);
 	}
 };
-type declaration_type_class$313_typeParameters$Item = _I15;
+type declaration_type_class$313_typeParameters$Item = _I14;
 const declaration_type_class$313_typeParameters = (value: declaration_type_class$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.typeParameters', value);
@@ -101068,7 +101220,7 @@ const declaration_type_class$313_typeParameters = (value: declaration_type_class
 			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
-type declaration_type_class$313_typeParameters$item$Item = _I15;
+type declaration_type_class$313_typeParameters$item$Item = _I14;
 const declaration_type_class$313_typeParameters$item = (value: declaration_type_class$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.typeParameters', value);
@@ -101090,7 +101242,7 @@ const declaration_type_class$313_typeParameters$item = (value: declaration_type_
 			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
-type declaration_type_enum$321_members$item$Item = _I30;
+type declaration_type_enum$321_members$item$Item = _I29;
 const declaration_type_enum$321_members$item = (value: declaration_type_enum$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.members', value);
@@ -101113,7 +101265,7 @@ const declaration_type_enum$321_members$item = (value: declaration_type_enum$Slo
 			return unbuilt('declaration.type.enum.members', value);
 	}
 };
-type declaration_type_enum$321_name$Item = _I11;
+type declaration_type_enum$321_name$Item = _I10;
 const declaration_type_enum$321_name = (value: declaration_type_enum$321_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -101139,7 +101291,7 @@ const declaration_type_enum$321_name = (value: declaration_type_enum$321_name$It
 			return unbuilt('declaration.type.enum.name', value);
 	}
 };
-type declaration_type_interface$319_extends$Item = _I9;
+type declaration_type_interface$319_extends$Item = _I8;
 const declaration_type_interface$319_extends = (value: declaration_type_interface$Slots['extends']) => {
 	if (typeof value === 'string') {
 		if (
@@ -101171,7 +101323,7 @@ const declaration_type_interface$319_extends = (value: declaration_type_interfac
 			return unbuilt('declaration.type.interface.extends', value);
 	}
 };
-type declaration_type_interface$319_members$Item = _I31;
+type declaration_type_interface$319_members$Item = _I30;
 const declaration_type_interface$319_members = (value: declaration_type_interface$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.interface.members', value);
@@ -101258,7 +101410,7 @@ const declaration_type_interface$319_members = (value: declaration_type_interfac
 			return unbuilt('declaration.type.interface.members', value);
 	}
 };
-type declaration_type_interface$319_name$Item = _I11;
+type declaration_type_interface$319_name$Item = _I10;
 const declaration_type_interface$319_name = (value: declaration_type_interface$319_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -101284,7 +101436,7 @@ const declaration_type_interface$319_name = (value: declaration_type_interface$3
 			return unbuilt('declaration.type.interface.name', value);
 	}
 };
-type declaration_type_interface$319_typeParameters$item$Item = _I15;
+type declaration_type_interface$319_typeParameters$item$Item = _I14;
 const declaration_type_interface$319_typeParameters$item = (
 	value: declaration_type_interface$Slots['typeParameters']
 ) => {
@@ -101772,7 +101924,7 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			return unbuilt('declaration.type_parameter.default', value);
 	}
 };
-type declaration_type_parameter$363_name$Item = _I11;
+type declaration_type_parameter$363_name$Item = _I10;
 const declaration_type_parameter$363_name = (value: declaration_type_parameter$363_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -101798,7 +101950,7 @@ const declaration_type_parameter$363_name = (value: declaration_type_parameter$3
 			return unbuilt('declaration.type_parameter.name', value);
 	}
 };
-type declaration_type_type_alias$324_name$Item = _I11;
+type declaration_type_type_alias$324_name$Item = _I10;
 const declaration_type_type_alias$324_name = (value: declaration_type_type_alias$324_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -101824,7 +101976,7 @@ const declaration_type_type_alias$324_name = (value: declaration_type_type_alias
 			return unbuilt('declaration.type.type_alias.name', value);
 	}
 };
-type declaration_type_type_alias$324_typeParameters$item$Item = _I15;
+type declaration_type_type_alias$324_typeParameters$item$Item = _I14;
 const declaration_type_type_alias$324_typeParameters$item = (
 	value: declaration_type_type_alias$Slots['typeParameters']
 ) => {
@@ -102076,7 +102228,7 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 			return unbuilt('declaration.type.type_alias.value', value);
 	}
 };
-type declaration_variable$211_declarators$Item = _I32;
+type declaration_variable$211_declarators$Item = _I31;
 const declaration_variable$211_declarators = (value: declaration_variable$211$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -102108,7 +102260,7 @@ const declaration_variable$211_declarators = (value: declaration_variable$211$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$211_declarators$kind$Item = _I32;
+type declaration_variable$211_declarators$kind$Item = _I31;
 const declaration_variable$211_declarators$kind = (
 	value: declaration_variable$211$Slots['declarators']
 ): number | undefined => {
@@ -102136,7 +102288,7 @@ const declaration_variable$211_declarators$kind = (
 			return undefined;
 	}
 };
-type declaration_variable$418_name$Item = _I11;
+type declaration_variable$418_name$Item = _I10;
 const declaration_variable$418_name = (value: declaration_variable$418_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -102162,7 +102314,7 @@ const declaration_variable$418_name = (value: declaration_variable$418_name$Item
 			return unbuilt('declaration.variable.name', value);
 	}
 };
-type declaration_variable$443_name$Item = _I11;
+type declaration_variable$443_name$Item = _I10;
 const declaration_variable$443_name = (value: declaration_variable$443_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -102420,7 +102572,7 @@ const declaration_variable$443_type = (value: declaration_variable$444_443$Slots
 			return unbuilt('declaration.variable.type', value);
 	}
 };
-type declaration_variable$443_value$Item = _I20;
+type declaration_variable$443_value$Item = _I19;
 const declaration_variable$443_value = (value: declaration_variable$444_443$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -102771,7 +102923,7 @@ const declaration_variable$443_value = (value: declaration_variable$444_443$Slot
 			return unbuilt('declaration.variable.value', value);
 	}
 };
-type declaration_variable$444_name$Item = _I11;
+type declaration_variable$444_name$Item = _I10;
 const declaration_variable$444_name = (value: declaration_variable$444_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -103029,7 +103181,7 @@ const declaration_variable$444_type = (value: declaration_variable$444_443$Slots
 			return unbuilt('declaration.variable.type', value);
 	}
 };
-type declaration_variable$449_declarators$Item = _I33;
+type declaration_variable$449_declarators$Item = _I32;
 const declaration_variable$449_declarators = (value: declaration_variable$449$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -103053,7 +103205,7 @@ const declaration_variable$449_declarators = (value: declaration_variable$449$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$449_declarators$kind$Item = _I33;
+type declaration_variable$449_declarators$kind$Item = _I32;
 const declaration_variable$449_declarators$kind = (
 	value: declaration_variable$449$Slots['declarators']
 ): number | undefined => {
@@ -103084,7 +103236,7 @@ const declaration_variable$449_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable$449_declarators(item);
 };
-type declaration_variable$452_declarators$Item = _I32;
+type declaration_variable$452_declarators$Item = _I31;
 const declaration_variable$452_declarators = (value: declaration_variable$452$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.declarators', value);
@@ -103116,7 +103268,7 @@ const declaration_variable$452_declarators = (value: declaration_variable$452$Sl
 			return unbuilt('declaration.variable.declarators', value);
 	}
 };
-type declaration_variable$452_declarators$kind$Item = _I32;
+type declaration_variable$452_declarators$kind$Item = _I31;
 const declaration_variable$452_declarators$kind = (
 	value: declaration_variable$452$Slots['declarators']
 ): number | undefined => {
@@ -103144,7 +103296,7 @@ const declaration_variable$452_declarators$kind = (
 			return undefined;
 	}
 };
-type declaration_variable_constant$210_declarators$Item = _I32;
+type declaration_variable_constant$210_declarators$Item = _I31;
 const declaration_variable_constant$210_declarators = (value: declaration_variable_constant$Slots['declarators']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.constant.declarators', value);
@@ -103176,7 +103328,7 @@ const declaration_variable_constant$210_declarators = (value: declaration_variab
 			return unbuilt('declaration.variable.constant.declarators', value);
 	}
 };
-type declaration_variable_constant$448_declarators$Item = _I33;
+type declaration_variable_constant$448_declarators$Item = _I32;
 const declaration_variable_constant$448_declarators = (
 	value: declaration_variable_constant$448$Slots['declarators']
 ) => {
@@ -103213,7 +103365,7 @@ const declaration_variable_constant$448_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable_constant$448_declarators(item);
 };
-type declaration_variable_constant$450_declarators$Item = _I32;
+type declaration_variable_constant$450_declarators$Item = _I31;
 const declaration_variable_constant$450_declarators = (
 	value: declaration_variable_constant$450$Slots['declarators']
 ) => {
@@ -103247,7 +103399,7 @@ const declaration_variable_constant$450_declarators = (
 			return unbuilt('declaration.variable.constant.declarators', value);
 	}
 };
-type declaration_variable_pattern$418_name$Item = _I34;
+type declaration_variable_pattern$418_name$Item = _I33;
 const declaration_variable_pattern$418_name = (value: declaration_variable_pattern$418$Slots['name']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.pattern.name', value);
@@ -103271,7 +103423,7 @@ const declaration_variable_pattern$418_name = (value: declaration_variable_patte
 			return unbuilt('declaration.variable.pattern.name', value);
 	}
 };
-type declaration_variable_pattern$443_name$Item = _I34;
+type declaration_variable_pattern$443_name$Item = _I33;
 const declaration_variable_pattern$443_name = (value: declaration_variable_pattern$Slots['name']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.variable.pattern.name', value);
@@ -103527,7 +103679,7 @@ const declaration_variable_pattern$443_type = (value: declaration_variable_patte
 			return unbuilt('declaration.variable.pattern.type', value);
 	}
 };
-type declaration_variable_pattern$443_value$Item = _I20;
+type declaration_variable_pattern$443_value$Item = _I19;
 const declaration_variable_pattern$443_value = (value: declaration_variable_pattern$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -103878,7 +104030,7 @@ const declaration_variable_pattern$443_value = (value: declaration_variable_patt
 			return unbuilt('declaration.variable.pattern.value', value);
 	}
 };
-type declaration_variable_reassignable$210_declarators$Item = _I32;
+type declaration_variable_reassignable$210_declarators$Item = _I31;
 const declaration_variable_reassignable$210_declarators = (
 	value: declaration_variable_reassignable$Slots['declarators']
 ) => {
@@ -103916,7 +104068,7 @@ const declaration_variable_reassignable$210_declarators = (
 			return unbuilt('declaration.variable.reassignable.declarators', value);
 	}
 };
-type declaration_variable_reassignable$448_declarators$Item = _I33;
+type declaration_variable_reassignable$448_declarators$Item = _I32;
 const declaration_variable_reassignable$448_declarators = (
 	value: declaration_variable_reassignable$448$Slots['declarators']
 ) => {
@@ -103957,7 +104109,7 @@ const declaration_variable_reassignable$448_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable_reassignable$448_declarators(item);
 };
-type declaration_variable_reassignable$450_declarators$Item = _I32;
+type declaration_variable_reassignable$450_declarators$Item = _I31;
 const declaration_variable_reassignable$450_declarators = (
 	value: declaration_variable_reassignable$450$Slots['declarators']
 ) => {
@@ -103995,7 +104147,7 @@ const declaration_variable_reassignable$450_declarators = (
 			return unbuilt('declaration.variable.reassignable.declarators', value);
 	}
 };
-type declaration_variable_reassignable_function_scoped$209_declarators$Item = _I32;
+type declaration_variable_reassignable_function_scoped$209_declarators$Item = _I31;
 const declaration_variable_reassignable_function_scoped$209_declarators = (
 	value: declaration_variable_reassignable_function_scoped$Slots['declarators']
 ) => {
@@ -104033,7 +104185,7 @@ const declaration_variable_reassignable_function_scoped$209_declarators = (
 			return unbuilt('declaration.variable.reassignable.function_scoped.declarators', value);
 	}
 };
-type declaration_variable_reassignable_function_scoped$447_declarators$Item = _I33;
+type declaration_variable_reassignable_function_scoped$447_declarators$Item = _I32;
 const declaration_variable_reassignable_function_scoped$447_declarators = (
 	value: declaration_variable_reassignable_function_scoped$447$Slots['declarators']
 ) => {
@@ -104074,7 +104226,7 @@ const declaration_variable_reassignable_function_scoped$447_declarators$only = (
 	if (item === undefined) return undefined;
 	return declaration_variable_reassignable_function_scoped$447_declarators(item);
 };
-type declaration_variable_reassignable_function_scoped$451_declarators$Item = _I32;
+type declaration_variable_reassignable_function_scoped$451_declarators$Item = _I31;
 const declaration_variable_reassignable_function_scoped$451_declarators = (
 	value: declaration_variable_reassignable_function_scoped$451$Slots['declarators']
 ) => {
@@ -104112,7 +104264,7 @@ const declaration_variable_reassignable_function_scoped$451_declarators = (
 			return unbuilt('declaration.variable.reassignable.function_scoped.declarators', value);
 	}
 };
-type element_pair$295_key$Item = _I23;
+type element_pair$295_key$Item = _I22;
 const element_pair$295_key = (value: element_pair$Slots['key']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -104499,7 +104651,7 @@ const element_pair$295_key$computedPropertyName = (value: string) => {
 			);
 	}
 };
-type element_pair$295_value$Item = _I20;
+type element_pair$295_value$Item = _I19;
 const element_pair$295_value = (value: element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -104850,7 +105002,7 @@ const element_pair$295_value = (value: element_pair$Slots['value']) => {
 			return unbuilt('element.pair.value', value);
 	}
 };
-type element_pair$472_key$Item = _I35;
+type element_pair$472_key$Item = _I34;
 const element_pair$472_key = (value: element_pair$472$Slots['key']) => {
 	if (typeof value === 'string') {
 		if (
@@ -104887,7 +105039,7 @@ const element_pair$472_key = (value: element_pair$472$Slots['key']) => {
 			return unbuilt('element.pair.key', value);
 	}
 };
-type element_pair$472_value$Item = _I20;
+type element_pair$472_value$Item = _I19;
 const element_pair$472_value = (value: element_pair$472$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -105238,7 +105390,7 @@ const element_pair$472_value = (value: element_pair$472$Slots['value']) => {
 			return unbuilt('element.pair.value', value);
 	}
 };
-type element_spread$269_expression$Item = _I20;
+type element_spread$269_expression$Item = _I19;
 const element_spread$269_expression = (value: element_spread$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -105817,7 +105969,7 @@ const element_template_substitution$341_type = (value: element_template_substitu
 			return unbuilt('element.template.substitution.type', value);
 	}
 };
-type expression_assignment$264_left$Item = _I36;
+type expression_assignment$264_left$Item = _I35;
 const expression_assignment$264_left = (value: expression_assignment$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -105872,7 +106024,7 @@ const expression_assignment$264_left = (value: expression_assignment$Slots['left
 			return unbuilt('expression.assignment.left', value);
 	}
 };
-type expression_assignment$264_right$Item = _I20;
+type expression_assignment$264_right$Item = _I19;
 const expression_assignment$264_right = (value: expression_assignment$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -106223,7 +106375,7 @@ const expression_assignment$264_right = (value: expression_assignment$Slots['rig
 			return unbuilt('expression.assignment.right', value);
 	}
 };
-type expression_assignment_compound_add$266_left$Item = _I37;
+type expression_assignment_compound_add$266_left$Item = _I36;
 const expression_assignment_compound_add$266_left = (value: expression_assignment_compound_add$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -106261,7 +106413,7 @@ const expression_assignment_compound_add$266_left = (value: expression_assignmen
 			return unbuilt('expression.assignment.compound.add.left', value);
 	}
 };
-type expression_assignment_compound_add$266_right$Item = _I20;
+type expression_assignment_compound_add$266_right$Item = _I19;
 const expression_assignment_compound_add$266_right = (value: expression_assignment_compound_add$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -106612,7 +106764,7 @@ const expression_assignment_compound_add$266_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.add.right', value);
 	}
 };
-type expression_assignment_compound_and$266_left$Item = _I37;
+type expression_assignment_compound_and$266_left$Item = _I36;
 const expression_assignment_compound_and$266_left = (value: expression_assignment_compound_and$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -106650,7 +106802,7 @@ const expression_assignment_compound_and$266_left = (value: expression_assignmen
 			return unbuilt('expression.assignment.compound.and.left', value);
 	}
 };
-type expression_assignment_compound_and$266_right$Item = _I20;
+type expression_assignment_compound_and$266_right$Item = _I19;
 const expression_assignment_compound_and$266_right = (value: expression_assignment_compound_and$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -107001,7 +107153,7 @@ const expression_assignment_compound_and$266_right = (value: expression_assignme
 			return unbuilt('expression.assignment.compound.and.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_and$266_left$Item = _I37;
+type expression_assignment_compound_bitwise_and$266_left$Item = _I36;
 const expression_assignment_compound_bitwise_and$266_left = (
 	value: expression_assignment_compound_bitwise_and$Slots['left']
 ) => {
@@ -107045,7 +107197,7 @@ const expression_assignment_compound_bitwise_and$266_left = (
 			return unbuilt('expression.assignment.compound.bitwise_and.left', value);
 	}
 };
-type expression_assignment_compound_bitwise_and$266_right$Item = _I20;
+type expression_assignment_compound_bitwise_and$266_right$Item = _I19;
 const expression_assignment_compound_bitwise_and$266_right = (
 	value: expression_assignment_compound_bitwise_and$Slots['right']
 ) => {
@@ -107399,7 +107551,7 @@ const expression_assignment_compound_bitwise_and$266_right = (
 			return unbuilt('expression.assignment.compound.bitwise_and.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_or$266_left$Item = _I37;
+type expression_assignment_compound_bitwise_or$266_left$Item = _I36;
 const expression_assignment_compound_bitwise_or$266_left = (
 	value: expression_assignment_compound_bitwise_or$Slots['left']
 ) => {
@@ -107443,7 +107595,7 @@ const expression_assignment_compound_bitwise_or$266_left = (
 			return unbuilt('expression.assignment.compound.bitwise_or.left', value);
 	}
 };
-type expression_assignment_compound_bitwise_or$266_right$Item = _I20;
+type expression_assignment_compound_bitwise_or$266_right$Item = _I19;
 const expression_assignment_compound_bitwise_or$266_right = (
 	value: expression_assignment_compound_bitwise_or$Slots['right']
 ) => {
@@ -107797,7 +107949,7 @@ const expression_assignment_compound_bitwise_or$266_right = (
 			return unbuilt('expression.assignment.compound.bitwise_or.right', value);
 	}
 };
-type expression_assignment_compound_bitwise_xor$266_left$Item = _I37;
+type expression_assignment_compound_bitwise_xor$266_left$Item = _I36;
 const expression_assignment_compound_bitwise_xor$266_left = (
 	value: expression_assignment_compound_bitwise_xor$Slots['left']
 ) => {
@@ -107841,7 +107993,7 @@ const expression_assignment_compound_bitwise_xor$266_left = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.left', value);
 	}
 };
-type expression_assignment_compound_bitwise_xor$266_right$Item = _I20;
+type expression_assignment_compound_bitwise_xor$266_right$Item = _I19;
 const expression_assignment_compound_bitwise_xor$266_right = (
 	value: expression_assignment_compound_bitwise_xor$Slots['right']
 ) => {
@@ -108195,7 +108347,7 @@ const expression_assignment_compound_bitwise_xor$266_right = (
 			return unbuilt('expression.assignment.compound.bitwise_xor.right', value);
 	}
 };
-type expression_assignment_compound_coalesce$266_left$Item = _I37;
+type expression_assignment_compound_coalesce$266_left$Item = _I36;
 const expression_assignment_compound_coalesce$266_left = (
 	value: expression_assignment_compound_coalesce$Slots['left']
 ) => {
@@ -108239,7 +108391,7 @@ const expression_assignment_compound_coalesce$266_left = (
 			return unbuilt('expression.assignment.compound.coalesce.left', value);
 	}
 };
-type expression_assignment_compound_coalesce$266_right$Item = _I20;
+type expression_assignment_compound_coalesce$266_right$Item = _I19;
 const expression_assignment_compound_coalesce$266_right = (
 	value: expression_assignment_compound_coalesce$Slots['right']
 ) => {
@@ -108593,7 +108745,7 @@ const expression_assignment_compound_coalesce$266_right = (
 			return unbuilt('expression.assignment.compound.coalesce.right', value);
 	}
 };
-type expression_assignment_compound_divide$266_left$Item = _I37;
+type expression_assignment_compound_divide$266_left$Item = _I36;
 const expression_assignment_compound_divide$266_left = (value: expression_assignment_compound_divide$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -108631,7 +108783,7 @@ const expression_assignment_compound_divide$266_left = (value: expression_assign
 			return unbuilt('expression.assignment.compound.divide.left', value);
 	}
 };
-type expression_assignment_compound_divide$266_right$Item = _I20;
+type expression_assignment_compound_divide$266_right$Item = _I19;
 const expression_assignment_compound_divide$266_right = (
 	value: expression_assignment_compound_divide$Slots['right']
 ) => {
@@ -108984,7 +109136,7 @@ const expression_assignment_compound_divide$266_right = (
 			return unbuilt('expression.assignment.compound.divide.right', value);
 	}
 };
-type expression_assignment_compound_exponent$266_left$Item = _I37;
+type expression_assignment_compound_exponent$266_left$Item = _I36;
 const expression_assignment_compound_exponent$266_left = (
 	value: expression_assignment_compound_exponent$Slots['left']
 ) => {
@@ -109028,7 +109180,7 @@ const expression_assignment_compound_exponent$266_left = (
 			return unbuilt('expression.assignment.compound.exponent.left', value);
 	}
 };
-type expression_assignment_compound_exponent$266_right$Item = _I20;
+type expression_assignment_compound_exponent$266_right$Item = _I19;
 const expression_assignment_compound_exponent$266_right = (
 	value: expression_assignment_compound_exponent$Slots['right']
 ) => {
@@ -109382,7 +109534,7 @@ const expression_assignment_compound_exponent$266_right = (
 			return unbuilt('expression.assignment.compound.exponent.right', value);
 	}
 };
-type expression_assignment_compound_modulo$266_left$Item = _I37;
+type expression_assignment_compound_modulo$266_left$Item = _I36;
 const expression_assignment_compound_modulo$266_left = (value: expression_assignment_compound_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -109420,7 +109572,7 @@ const expression_assignment_compound_modulo$266_left = (value: expression_assign
 			return unbuilt('expression.assignment.compound.modulo.left', value);
 	}
 };
-type expression_assignment_compound_modulo$266_right$Item = _I20;
+type expression_assignment_compound_modulo$266_right$Item = _I19;
 const expression_assignment_compound_modulo$266_right = (
 	value: expression_assignment_compound_modulo$Slots['right']
 ) => {
@@ -109773,7 +109925,7 @@ const expression_assignment_compound_modulo$266_right = (
 			return unbuilt('expression.assignment.compound.modulo.right', value);
 	}
 };
-type expression_assignment_compound_multiply$266_left$Item = _I37;
+type expression_assignment_compound_multiply$266_left$Item = _I36;
 const expression_assignment_compound_multiply$266_left = (
 	value: expression_assignment_compound_multiply$Slots['left']
 ) => {
@@ -109817,7 +109969,7 @@ const expression_assignment_compound_multiply$266_left = (
 			return unbuilt('expression.assignment.compound.multiply.left', value);
 	}
 };
-type expression_assignment_compound_multiply$266_right$Item = _I20;
+type expression_assignment_compound_multiply$266_right$Item = _I19;
 const expression_assignment_compound_multiply$266_right = (
 	value: expression_assignment_compound_multiply$Slots['right']
 ) => {
@@ -110171,7 +110323,7 @@ const expression_assignment_compound_multiply$266_right = (
 			return unbuilt('expression.assignment.compound.multiply.right', value);
 	}
 };
-type expression_assignment_compound_or$266_left$Item = _I37;
+type expression_assignment_compound_or$266_left$Item = _I36;
 const expression_assignment_compound_or$266_left = (value: expression_assignment_compound_or$Slots['left']) => {
 	if (typeof value === 'string') {
 		if (
@@ -110209,7 +110361,7 @@ const expression_assignment_compound_or$266_left = (value: expression_assignment
 			return unbuilt('expression.assignment.compound.or.left', value);
 	}
 };
-type expression_assignment_compound_or$266_right$Item = _I20;
+type expression_assignment_compound_or$266_right$Item = _I19;
 const expression_assignment_compound_or$266_right = (value: expression_assignment_compound_or$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -110560,7 +110712,7 @@ const expression_assignment_compound_or$266_right = (value: expression_assignmen
 			return unbuilt('expression.assignment.compound.or.right', value);
 	}
 };
-type expression_assignment_compound_shift_left$266_left$Item = _I37;
+type expression_assignment_compound_shift_left$266_left$Item = _I36;
 const expression_assignment_compound_shift_left$266_left = (
 	value: expression_assignment_compound_shift_left$Slots['left']
 ) => {
@@ -110604,7 +110756,7 @@ const expression_assignment_compound_shift_left$266_left = (
 			return unbuilt('expression.assignment.compound.shift_left.left', value);
 	}
 };
-type expression_assignment_compound_shift_left$266_right$Item = _I20;
+type expression_assignment_compound_shift_left$266_right$Item = _I19;
 const expression_assignment_compound_shift_left$266_right = (
 	value: expression_assignment_compound_shift_left$Slots['right']
 ) => {
@@ -110958,7 +111110,7 @@ const expression_assignment_compound_shift_left$266_right = (
 			return unbuilt('expression.assignment.compound.shift_left.right', value);
 	}
 };
-type expression_assignment_compound_shift_right$266_left$Item = _I37;
+type expression_assignment_compound_shift_right$266_left$Item = _I36;
 const expression_assignment_compound_shift_right$266_left = (
 	value: expression_assignment_compound_shift_right$Slots['left']
 ) => {
@@ -111002,7 +111154,7 @@ const expression_assignment_compound_shift_right$266_left = (
 			return unbuilt('expression.assignment.compound.shift_right.left', value);
 	}
 };
-type expression_assignment_compound_shift_right$266_right$Item = _I20;
+type expression_assignment_compound_shift_right$266_right$Item = _I19;
 const expression_assignment_compound_shift_right$266_right = (
 	value: expression_assignment_compound_shift_right$Slots['right']
 ) => {
@@ -111356,7 +111508,7 @@ const expression_assignment_compound_shift_right$266_right = (
 			return unbuilt('expression.assignment.compound.shift_right.right', value);
 	}
 };
-type expression_assignment_compound_shift_right_unsigned$266_left$Item = _I37;
+type expression_assignment_compound_shift_right_unsigned$266_left$Item = _I36;
 const expression_assignment_compound_shift_right_unsigned$266_left = (
 	value: expression_assignment_compound_shift_right_unsigned$Slots['left']
 ) => {
@@ -111400,7 +111552,7 @@ const expression_assignment_compound_shift_right_unsigned$266_left = (
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.left', value);
 	}
 };
-type expression_assignment_compound_shift_right_unsigned$266_right$Item = _I20;
+type expression_assignment_compound_shift_right_unsigned$266_right$Item = _I19;
 const expression_assignment_compound_shift_right_unsigned$266_right = (
 	value: expression_assignment_compound_shift_right_unsigned$Slots['right']
 ) => {
@@ -111754,7 +111906,7 @@ const expression_assignment_compound_shift_right_unsigned$266_right = (
 			return unbuilt('expression.assignment.compound.shift_right_unsigned.right', value);
 	}
 };
-type expression_assignment_compound_subtract$266_left$Item = _I37;
+type expression_assignment_compound_subtract$266_left$Item = _I36;
 const expression_assignment_compound_subtract$266_left = (
 	value: expression_assignment_compound_subtract$Slots['left']
 ) => {
@@ -111798,7 +111950,7 @@ const expression_assignment_compound_subtract$266_left = (
 			return unbuilt('expression.assignment.compound.subtract.left', value);
 	}
 };
-type expression_assignment_compound_subtract$266_right$Item = _I20;
+type expression_assignment_compound_subtract$266_right$Item = _I19;
 const expression_assignment_compound_subtract$266_right = (
 	value: expression_assignment_compound_subtract$Slots['right']
 ) => {
@@ -112152,7 +112304,7 @@ const expression_assignment_compound_subtract$266_right = (
 			return unbuilt('expression.assignment.compound.subtract.right', value);
 	}
 };
-type expression_await$260_expression$Item = _I20;
+type expression_await$260_expression$Item = _I19;
 const expression_await$260_expression = (value: expression_await$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -112503,7 +112655,7 @@ const expression_await$260_expression = (value: expression_await$Slots['expressi
 			return unbuilt('expression.await.expression', value);
 	}
 };
-type expression_binary_arithmetic_add$423_left$Item = _I20;
+type expression_binary_arithmetic_add$423_left$Item = _I19;
 const expression_binary_arithmetic_add$423_left = (value: expression_binary_arithmetic_add$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -112854,7 +113006,7 @@ const expression_binary_arithmetic_add$423_left = (value: expression_binary_arit
 			return unbuilt('expression.binary.arithmetic.add.left', value);
 	}
 };
-type expression_binary_arithmetic_add$423_right$Item = _I20;
+type expression_binary_arithmetic_add$423_right$Item = _I19;
 const expression_binary_arithmetic_add$423_right = (value: expression_binary_arithmetic_add$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -113205,7 +113357,7 @@ const expression_binary_arithmetic_add$423_right = (value: expression_binary_ari
 			return unbuilt('expression.binary.arithmetic.add.right', value);
 	}
 };
-type expression_binary_arithmetic_divide$423_left$Item = _I20;
+type expression_binary_arithmetic_divide$423_left$Item = _I19;
 const expression_binary_arithmetic_divide$423_left = (value: expression_binary_arithmetic_divide$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -113556,7 +113708,7 @@ const expression_binary_arithmetic_divide$423_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.divide.left', value);
 	}
 };
-type expression_binary_arithmetic_divide$423_right$Item = _I20;
+type expression_binary_arithmetic_divide$423_right$Item = _I19;
 const expression_binary_arithmetic_divide$423_right = (value: expression_binary_arithmetic_divide$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -113907,7 +114059,7 @@ const expression_binary_arithmetic_divide$423_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.divide.right', value);
 	}
 };
-type expression_binary_arithmetic_exponent$423_left$Item = _I20;
+type expression_binary_arithmetic_exponent$423_left$Item = _I19;
 const expression_binary_arithmetic_exponent$423_left = (value: expression_binary_arithmetic_exponent$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -114258,7 +114410,7 @@ const expression_binary_arithmetic_exponent$423_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.exponent.left', value);
 	}
 };
-type expression_binary_arithmetic_exponent$423_right$Item = _I20;
+type expression_binary_arithmetic_exponent$423_right$Item = _I19;
 const expression_binary_arithmetic_exponent$423_right = (
 	value: expression_binary_arithmetic_exponent$Slots['right']
 ) => {
@@ -114611,7 +114763,7 @@ const expression_binary_arithmetic_exponent$423_right = (
 			return unbuilt('expression.binary.arithmetic.exponent.right', value);
 	}
 };
-type expression_binary_arithmetic_modulo$423_left$Item = _I20;
+type expression_binary_arithmetic_modulo$423_left$Item = _I19;
 const expression_binary_arithmetic_modulo$423_left = (value: expression_binary_arithmetic_modulo$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -114962,7 +115114,7 @@ const expression_binary_arithmetic_modulo$423_left = (value: expression_binary_a
 			return unbuilt('expression.binary.arithmetic.modulo.left', value);
 	}
 };
-type expression_binary_arithmetic_modulo$423_right$Item = _I20;
+type expression_binary_arithmetic_modulo$423_right$Item = _I19;
 const expression_binary_arithmetic_modulo$423_right = (value: expression_binary_arithmetic_modulo$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -115313,7 +115465,7 @@ const expression_binary_arithmetic_modulo$423_right = (value: expression_binary_
 			return unbuilt('expression.binary.arithmetic.modulo.right', value);
 	}
 };
-type expression_binary_arithmetic_multiply$423_left$Item = _I20;
+type expression_binary_arithmetic_multiply$423_left$Item = _I19;
 const expression_binary_arithmetic_multiply$423_left = (value: expression_binary_arithmetic_multiply$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -115664,7 +115816,7 @@ const expression_binary_arithmetic_multiply$423_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.multiply.left', value);
 	}
 };
-type expression_binary_arithmetic_multiply$423_right$Item = _I20;
+type expression_binary_arithmetic_multiply$423_right$Item = _I19;
 const expression_binary_arithmetic_multiply$423_right = (
 	value: expression_binary_arithmetic_multiply$Slots['right']
 ) => {
@@ -116017,7 +116169,7 @@ const expression_binary_arithmetic_multiply$423_right = (
 			return unbuilt('expression.binary.arithmetic.multiply.right', value);
 	}
 };
-type expression_binary_arithmetic_subtract$423_left$Item = _I20;
+type expression_binary_arithmetic_subtract$423_left$Item = _I19;
 const expression_binary_arithmetic_subtract$423_left = (value: expression_binary_arithmetic_subtract$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -116368,7 +116520,7 @@ const expression_binary_arithmetic_subtract$423_left = (value: expression_binary
 			return unbuilt('expression.binary.arithmetic.subtract.left', value);
 	}
 };
-type expression_binary_arithmetic_subtract$423_right$Item = _I20;
+type expression_binary_arithmetic_subtract$423_right$Item = _I19;
 const expression_binary_arithmetic_subtract$423_right = (
 	value: expression_binary_arithmetic_subtract$Slots['right']
 ) => {
@@ -116721,7 +116873,7 @@ const expression_binary_arithmetic_subtract$423_right = (
 			return unbuilt('expression.binary.arithmetic.subtract.right', value);
 	}
 };
-type expression_binary_bitwise_and$423_left$Item = _I20;
+type expression_binary_bitwise_and$423_left$Item = _I19;
 const expression_binary_bitwise_and$423_left = (value: expression_binary_bitwise_and$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -117072,7 +117224,7 @@ const expression_binary_bitwise_and$423_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.and.left', value);
 	}
 };
-type expression_binary_bitwise_and$423_right$Item = _I20;
+type expression_binary_bitwise_and$423_right$Item = _I19;
 const expression_binary_bitwise_and$423_right = (value: expression_binary_bitwise_and$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -117423,7 +117575,7 @@ const expression_binary_bitwise_and$423_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.and.right', value);
 	}
 };
-type expression_binary_bitwise_or$423_left$Item = _I20;
+type expression_binary_bitwise_or$423_left$Item = _I19;
 const expression_binary_bitwise_or$423_left = (value: expression_binary_bitwise_or$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -117774,7 +117926,7 @@ const expression_binary_bitwise_or$423_left = (value: expression_binary_bitwise_
 			return unbuilt('expression.binary.bitwise.or.left', value);
 	}
 };
-type expression_binary_bitwise_or$423_right$Item = _I20;
+type expression_binary_bitwise_or$423_right$Item = _I19;
 const expression_binary_bitwise_or$423_right = (value: expression_binary_bitwise_or$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -118125,7 +118277,7 @@ const expression_binary_bitwise_or$423_right = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.or.right', value);
 	}
 };
-type expression_binary_bitwise_xor$423_left$Item = _I20;
+type expression_binary_bitwise_xor$423_left$Item = _I19;
 const expression_binary_bitwise_xor$423_left = (value: expression_binary_bitwise_xor$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -118476,7 +118628,7 @@ const expression_binary_bitwise_xor$423_left = (value: expression_binary_bitwise
 			return unbuilt('expression.binary.bitwise.xor.left', value);
 	}
 };
-type expression_binary_bitwise_xor$423_right$Item = _I20;
+type expression_binary_bitwise_xor$423_right$Item = _I19;
 const expression_binary_bitwise_xor$423_right = (value: expression_binary_bitwise_xor$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -118827,7 +118979,7 @@ const expression_binary_bitwise_xor$423_right = (value: expression_binary_bitwis
 			return unbuilt('expression.binary.bitwise.xor.right', value);
 	}
 };
-type expression_binary_coalesce$423_left$Item = _I20;
+type expression_binary_coalesce$423_left$Item = _I19;
 const expression_binary_coalesce$423_left = (value: expression_binary_coalesce$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -119178,7 +119330,7 @@ const expression_binary_coalesce$423_left = (value: expression_binary_coalesce$S
 			return unbuilt('expression.binary.coalesce.left', value);
 	}
 };
-type expression_binary_coalesce$423_right$Item = _I20;
+type expression_binary_coalesce$423_right$Item = _I19;
 const expression_binary_coalesce$423_right = (value: expression_binary_coalesce$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -119529,7 +119681,7 @@ const expression_binary_coalesce$423_right = (value: expression_binary_coalesce$
 			return unbuilt('expression.binary.coalesce.right', value);
 	}
 };
-type expression_binary_comparison_equal$423_left$Item = _I20;
+type expression_binary_comparison_equal$423_left$Item = _I19;
 const expression_binary_comparison_equal$423_left = (value: expression_binary_comparison_equal$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -119880,7 +120032,7 @@ const expression_binary_comparison_equal$423_left = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.equal.left', value);
 	}
 };
-type expression_binary_comparison_equal$423_right$Item = _I20;
+type expression_binary_comparison_equal$423_right$Item = _I19;
 const expression_binary_comparison_equal$423_right = (value: expression_binary_comparison_equal$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -120231,7 +120383,7 @@ const expression_binary_comparison_equal$423_right = (value: expression_binary_c
 			return unbuilt('expression.binary.comparison.equal.right', value);
 	}
 };
-type expression_binary_comparison_greater$423_left$Item = _I20;
+type expression_binary_comparison_greater$423_left$Item = _I19;
 const expression_binary_comparison_greater$423_left = (value: expression_binary_comparison_greater$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -120582,7 +120734,7 @@ const expression_binary_comparison_greater$423_left = (value: expression_binary_
 			return unbuilt('expression.binary.comparison.greater.left', value);
 	}
 };
-type expression_binary_comparison_greater$423_right$Item = _I20;
+type expression_binary_comparison_greater$423_right$Item = _I19;
 const expression_binary_comparison_greater$423_right = (value: expression_binary_comparison_greater$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -120933,7 +121085,7 @@ const expression_binary_comparison_greater$423_right = (value: expression_binary
 			return unbuilt('expression.binary.comparison.greater.right', value);
 	}
 };
-type expression_binary_comparison_greater_equal$423_left$Item = _I20;
+type expression_binary_comparison_greater_equal$423_left$Item = _I19;
 const expression_binary_comparison_greater_equal$423_left = (
 	value: expression_binary_comparison_greater_equal$Slots['left']
 ) => {
@@ -121287,7 +121439,7 @@ const expression_binary_comparison_greater_equal$423_left = (
 			return unbuilt('expression.binary.comparison.greater_equal.left', value);
 	}
 };
-type expression_binary_comparison_greater_equal$423_right$Item = _I20;
+type expression_binary_comparison_greater_equal$423_right$Item = _I19;
 const expression_binary_comparison_greater_equal$423_right = (
 	value: expression_binary_comparison_greater_equal$Slots['right']
 ) => {
@@ -121641,7 +121793,7 @@ const expression_binary_comparison_greater_equal$423_right = (
 			return unbuilt('expression.binary.comparison.greater_equal.right', value);
 	}
 };
-type expression_binary_comparison_less$423_left$Item = _I20;
+type expression_binary_comparison_less$423_left$Item = _I19;
 const expression_binary_comparison_less$423_left = (value: expression_binary_comparison_less$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -121992,7 +122144,7 @@ const expression_binary_comparison_less$423_left = (value: expression_binary_com
 			return unbuilt('expression.binary.comparison.less.left', value);
 	}
 };
-type expression_binary_comparison_less$423_right$Item = _I20;
+type expression_binary_comparison_less$423_right$Item = _I19;
 const expression_binary_comparison_less$423_right = (value: expression_binary_comparison_less$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -122343,7 +122495,7 @@ const expression_binary_comparison_less$423_right = (value: expression_binary_co
 			return unbuilt('expression.binary.comparison.less.right', value);
 	}
 };
-type expression_binary_comparison_less_equal$423_left$Item = _I20;
+type expression_binary_comparison_less_equal$423_left$Item = _I19;
 const expression_binary_comparison_less_equal$423_left = (
 	value: expression_binary_comparison_less_equal$Slots['left']
 ) => {
@@ -122697,7 +122849,7 @@ const expression_binary_comparison_less_equal$423_left = (
 			return unbuilt('expression.binary.comparison.less_equal.left', value);
 	}
 };
-type expression_binary_comparison_less_equal$423_right$Item = _I20;
+type expression_binary_comparison_less_equal$423_right$Item = _I19;
 const expression_binary_comparison_less_equal$423_right = (
 	value: expression_binary_comparison_less_equal$Slots['right']
 ) => {
@@ -123051,7 +123203,7 @@ const expression_binary_comparison_less_equal$423_right = (
 			return unbuilt('expression.binary.comparison.less_equal.right', value);
 	}
 };
-type expression_binary_comparison_loose_equal$423_left$Item = _I20;
+type expression_binary_comparison_loose_equal$423_left$Item = _I19;
 const expression_binary_comparison_loose_equal$423_left = (
 	value: expression_binary_comparison_loose_equal$Slots['left']
 ) => {
@@ -123405,7 +123557,7 @@ const expression_binary_comparison_loose_equal$423_left = (
 			return unbuilt('expression.binary.comparison.loose_equal.left', value);
 	}
 };
-type expression_binary_comparison_loose_equal$423_right$Item = _I20;
+type expression_binary_comparison_loose_equal$423_right$Item = _I19;
 const expression_binary_comparison_loose_equal$423_right = (
 	value: expression_binary_comparison_loose_equal$Slots['right']
 ) => {
@@ -123759,7 +123911,7 @@ const expression_binary_comparison_loose_equal$423_right = (
 			return unbuilt('expression.binary.comparison.loose_equal.right', value);
 	}
 };
-type expression_binary_comparison_loose_not_equal$423_left$Item = _I20;
+type expression_binary_comparison_loose_not_equal$423_left$Item = _I19;
 const expression_binary_comparison_loose_not_equal$423_left = (
 	value: expression_binary_comparison_loose_not_equal$Slots['left']
 ) => {
@@ -124113,7 +124265,7 @@ const expression_binary_comparison_loose_not_equal$423_left = (
 			return unbuilt('expression.binary.comparison.loose_not_equal.left', value);
 	}
 };
-type expression_binary_comparison_loose_not_equal$423_right$Item = _I20;
+type expression_binary_comparison_loose_not_equal$423_right$Item = _I19;
 const expression_binary_comparison_loose_not_equal$423_right = (
 	value: expression_binary_comparison_loose_not_equal$Slots['right']
 ) => {
@@ -124467,7 +124619,7 @@ const expression_binary_comparison_loose_not_equal$423_right = (
 			return unbuilt('expression.binary.comparison.loose_not_equal.right', value);
 	}
 };
-type expression_binary_comparison_not_equal$423_left$Item = _I20;
+type expression_binary_comparison_not_equal$423_left$Item = _I19;
 const expression_binary_comparison_not_equal$423_left = (
 	value: expression_binary_comparison_not_equal$Slots['left']
 ) => {
@@ -124820,7 +124972,7 @@ const expression_binary_comparison_not_equal$423_left = (
 			return unbuilt('expression.binary.comparison.not_equal.left', value);
 	}
 };
-type expression_binary_comparison_not_equal$423_right$Item = _I20;
+type expression_binary_comparison_not_equal$423_right$Item = _I19;
 const expression_binary_comparison_not_equal$423_right = (
 	value: expression_binary_comparison_not_equal$Slots['right']
 ) => {
@@ -125174,7 +125326,7 @@ const expression_binary_comparison_not_equal$423_right = (
 			return unbuilt('expression.binary.comparison.not_equal.right', value);
 	}
 };
-type expression_binary_logical_and$423_left$Item = _I20;
+type expression_binary_logical_and$423_left$Item = _I19;
 const expression_binary_logical_and$423_left = (value: expression_binary_logical_and$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125525,7 +125677,7 @@ const expression_binary_logical_and$423_left = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.and.left', value);
 	}
 };
-type expression_binary_logical_and$423_right$Item = _I20;
+type expression_binary_logical_and$423_right$Item = _I19;
 const expression_binary_logical_and$423_right = (value: expression_binary_logical_and$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -125876,7 +126028,7 @@ const expression_binary_logical_and$423_right = (value: expression_binary_logica
 			return unbuilt('expression.binary.logical.and.right', value);
 	}
 };
-type expression_binary_logical_or$423_left$Item = _I20;
+type expression_binary_logical_or$423_left$Item = _I19;
 const expression_binary_logical_or$423_left = (value: expression_binary_logical_or$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126227,7 +126379,7 @@ const expression_binary_logical_or$423_left = (value: expression_binary_logical_
 			return unbuilt('expression.binary.logical.or.left', value);
 	}
 };
-type expression_binary_logical_or$423_right$Item = _I20;
+type expression_binary_logical_or$423_right$Item = _I19;
 const expression_binary_logical_or$423_right = (value: expression_binary_logical_or$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126578,7 +126730,7 @@ const expression_binary_logical_or$423_right = (value: expression_binary_logical
 			return unbuilt('expression.binary.logical.or.right', value);
 	}
 };
-type expression_binary_membership_in$422_left$Item = _I23;
+type expression_binary_membership_in$422_left$Item = _I22;
 const expression_binary_membership_in$422_left = (value: expression_binary_membership_in$Slots['left']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -126929,7 +127081,7 @@ const expression_binary_membership_in$422_left = (value: expression_binary_membe
 			return unbuilt('expression.binary.membership.in.left', value);
 	}
 };
-type expression_binary_membership_in$422_right$Item = _I20;
+type expression_binary_membership_in$422_right$Item = _I19;
 const expression_binary_membership_in$422_right = (value: expression_binary_membership_in$Slots['right']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -127280,7 +127432,7 @@ const expression_binary_membership_in$422_right = (value: expression_binary_memb
 			return unbuilt('expression.binary.membership.in.right', value);
 	}
 };
-type expression_binary_membership_instanceof$423_left$Item = _I20;
+type expression_binary_membership_instanceof$423_left$Item = _I19;
 const expression_binary_membership_instanceof$423_left = (
 	value: expression_binary_membership_instanceof$Slots['left']
 ) => {
@@ -127634,7 +127786,7 @@ const expression_binary_membership_instanceof$423_left = (
 			return unbuilt('expression.binary.membership.instanceof.left', value);
 	}
 };
-type expression_binary_membership_instanceof$423_right$Item = _I20;
+type expression_binary_membership_instanceof$423_right$Item = _I19;
 const expression_binary_membership_instanceof$423_right = (
 	value: expression_binary_membership_instanceof$Slots['right']
 ) => {
@@ -127988,7 +128140,7 @@ const expression_binary_membership_instanceof$423_right = (
 			return unbuilt('expression.binary.membership.instanceof.right', value);
 	}
 };
-type expression_binary_shift_left$423_count$Item = _I20;
+type expression_binary_shift_left$423_count$Item = _I19;
 const expression_binary_shift_left$423_count = (value: expression_binary_shift_left$Slots['count']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -128339,7 +128491,7 @@ const expression_binary_shift_left$423_count = (value: expression_binary_shift_l
 			return unbuilt('expression.binary.shift.left.count', value);
 	}
 };
-type expression_binary_shift_left$423_operand$Item = _I20;
+type expression_binary_shift_left$423_operand$Item = _I19;
 const expression_binary_shift_left$423_operand = (value: expression_binary_shift_left$Slots['operand']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -128690,7 +128842,7 @@ const expression_binary_shift_left$423_operand = (value: expression_binary_shift
 			return unbuilt('expression.binary.shift.left.operand', value);
 	}
 };
-type expression_binary_shift_right$423_count$Item = _I20;
+type expression_binary_shift_right$423_count$Item = _I19;
 const expression_binary_shift_right$423_count = (value: expression_binary_shift_right$Slots['count']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -129041,7 +129193,7 @@ const expression_binary_shift_right$423_count = (value: expression_binary_shift_
 			return unbuilt('expression.binary.shift.right.count', value);
 	}
 };
-type expression_binary_shift_right$423_operand$Item = _I20;
+type expression_binary_shift_right$423_operand$Item = _I19;
 const expression_binary_shift_right$423_operand = (value: expression_binary_shift_right$Slots['operand']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -129392,7 +129544,7 @@ const expression_binary_shift_right$423_operand = (value: expression_binary_shif
 			return unbuilt('expression.binary.shift.right.operand', value);
 	}
 };
-type expression_binary_shift_right_unsigned$423_count$Item = _I20;
+type expression_binary_shift_right_unsigned$423_count$Item = _I19;
 const expression_binary_shift_right_unsigned$423_count = (
 	value: expression_binary_shift_right_unsigned$Slots['count']
 ) => {
@@ -129746,7 +129898,7 @@ const expression_binary_shift_right_unsigned$423_count = (
 			return unbuilt('expression.binary.shift.right_unsigned.count', value);
 	}
 };
-type expression_binary_shift_right_unsigned$423_operand$Item = _I20;
+type expression_binary_shift_right_unsigned$423_operand$Item = _I19;
 const expression_binary_shift_right_unsigned$423_operand = (
 	value: expression_binary_shift_right_unsigned$Slots['operand']
 ) => {
@@ -130811,7 +130963,7 @@ const expression_call$433_arguments$item = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$433_callee$Item = _I38;
+type expression_call$433_callee$Item = _I37;
 const expression_call$433_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -131924,7 +132076,7 @@ const expression_call$435_arguments$item = (value: expression_call$Slots['argume
 			return unbuilt('expression.call.arguments', value);
 	}
 };
-type expression_call$435_callee$Item = _I39;
+type expression_call$435_callee$Item = _I38;
 const expression_call$435_callee = (value: expression_call$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -132669,7 +132821,7 @@ const expression_call_construct$259_arguments$item = (value: expression_call_con
 			return unbuilt('expression.call.construct.arguments', value);
 	}
 };
-type expression_call_construct$259_callee$Item = _I40;
+type expression_call_construct$259_callee$Item = _I39;
 const expression_call_construct$259_callee = (value: expression_call_construct$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -133066,7 +133218,7 @@ const expression_call_construct$259_typeArguments$item = (value: expression_call
 			return unbuilt('expression.call.construct.typeArguments', value);
 	}
 };
-type expression_call_construct_bare$259_callee$Item = _I40;
+type expression_call_construct_bare$259_callee$Item = _I39;
 const expression_call_construct_bare$259_callee = (value: expression_call_construct_bare$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -134177,7 +134329,7 @@ const expression_call_member$433_arguments$item = (value: expression_call_member
 			return unbuilt('expression.call.member.arguments', value);
 	}
 };
-type expression_call_member$433_callee$Item = _I41;
+type expression_call_member$433_callee$Item = _I40;
 const expression_call_member$433_callee = (value: expression_call_member$Slots['callee']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.member.callee', value);
@@ -134427,7 +134579,7 @@ const expression_call_member$433_typeArguments$item = (value: expression_call_me
 			return unbuilt('expression.call.member.typeArguments', value);
 	}
 };
-type expression_call_template$434_arguments$Item = _I42;
+type expression_call_template$434_arguments$Item = _I41;
 const expression_call_template$434_arguments = (value: expression_call_template$Slots['arguments']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.call.template.arguments', value);
@@ -134449,7 +134601,7 @@ const expression_call_template$434_arguments = (value: expression_call_template$
 			return unbuilt('expression.call.template.arguments', value);
 	}
 };
-type expression_call_template$434_callee$Item = _I40;
+type expression_call_template$434_callee$Item = _I39;
 const expression_call_template$434_callee = (value: expression_call_template$Slots['callee']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -134618,7 +134770,7 @@ const expression_call_template$434_callee = (value: expression_call_template$Slo
 			return unbuilt('expression.call.template.callee', value);
 	}
 };
-type expression_cast_assertion$306_expression$Item = _I20;
+type expression_cast_assertion$306_expression$Item = _I19;
 const expression_cast_assertion$306_expression = (value: expression_cast_assertion$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135202,7 +135354,7 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$Slo
 			return unbuilt('expression.cast.assertion.type', value);
 	}
 };
-type expression_cast_assertion_angle_bracket$305_expression$Item = _I20;
+type expression_cast_assertion_angle_bracket$305_expression$Item = _I19;
 const expression_cast_assertion_angle_bracket$305_expression = (
 	value: expression_cast_assertion_angle_bracket$Slots['expression']
 ) => {
@@ -135787,7 +135939,7 @@ const expression_cast_assertion_angle_bracket$305_type = (
 			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
 	}
 };
-type expression_cast_non_null$301_expression$Item = _I43;
+type expression_cast_non_null$301_expression$Item = _I42;
 const expression_cast_non_null$301_expression = (value: expression_cast_non_null$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135960,7 +136112,7 @@ const expression_cast_non_null$301_expression = (value: expression_cast_non_null
 			return unbuilt('expression.cast.non_null.expression', value);
 	}
 };
-type expression_cast_satisfies$307_expression$Item = _I20;
+type expression_cast_satisfies$307_expression$Item = _I19;
 const expression_cast_satisfies$307_expression = (value: expression_cast_satisfies$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -136539,7 +136691,7 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$Slo
 			return unbuilt('expression.cast.satisfies.type', value);
 	}
 };
-type expression_class$247_attributes$Item = _I19;
+type expression_class$247_attributes$Item = _I18;
 const expression_class$247_attributes = (value: expression_class$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.class.attributes', value);
@@ -136561,7 +136713,7 @@ const expression_class$247_attributes = (value: expression_class$Slots['attribut
 			return unbuilt('expression.class.attributes', value);
 	}
 };
-type expression_class$247_extends$Item = _I28;
+type expression_class$247_extends$Item = _I27;
 const expression_class$247_extends = (value: expression_class$247_extends$Item) => {
 	if (typeof value === 'string') {
 		return untexted('expression.class.extends', value);
@@ -137039,7 +137191,7 @@ const expression_class$247_implements$1 = (value: expression_class$Slots['implem
 			return unbuilt('expression.class.implements', value);
 	}
 };
-type expression_class$247_members$item$Item = _I29 | TypeScriptMap['wrappers']['expression.class']['members'];
+type expression_class$247_members$item$Item = _I28 | TypeScriptMap['wrappers']['expression.class']['members'];
 const expression_class$247_members$item = (value: expression_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -137338,7 +137490,7 @@ const expression_class$247_members$item = (value: expression_class$Slots['member
 			return unbuilt('expression.class.members', value);
 	}
 };
-type expression_class$247_name$Item = _I11;
+type expression_class$247_name$Item = _I10;
 const expression_class$247_name = (value: expression_class$247_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -137364,7 +137516,7 @@ const expression_class$247_name = (value: expression_class$247_name$Item) => {
 			return unbuilt('expression.class.name', value);
 	}
 };
-type expression_class$247_typeParameters$item$Item = _I15;
+type expression_class$247_typeParameters$item$Item = _I14;
 const expression_class$247_typeParameters$item = (value: expression_class$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.class.typeParameters', value);
@@ -137386,7 +137538,7 @@ const expression_class$247_typeParameters$item = (value: expression_class$Slots[
 			return unbuilt('expression.class.typeParameters', value);
 	}
 };
-type expression_collection_list$244_elements$Item = _I44;
+type expression_collection_list$244_elements$Item = _I43;
 const expression_collection_list$244_elements = (value: expression_collection_list$Slots['elements']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -137741,7 +137893,7 @@ const expression_collection_list$244_elements = (value: expression_collection_li
 			return unbuilt('expression.collection.list.elements', value);
 	}
 };
-type expression_collection_object$240_properties$Item = _I45;
+type expression_collection_object$240_properties$Item = _I44;
 const expression_collection_object$240_properties = (value: expression_collection_object$Slots['properties']) => {
 	if (typeof value === 'string') {
 		if (
@@ -137853,7 +138005,7 @@ const expression_collection_object$240_properties = (value: expression_collectio
 			return unbuilt('expression.collection.object.properties', value);
 	}
 };
-type expression_conditional$270_alternative$Item = _I20;
+type expression_conditional$270_alternative$Item = _I19;
 const expression_conditional$270_alternative = (value: expression_conditional$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138204,7 +138356,7 @@ const expression_conditional$270_alternative = (value: expression_conditional$Sl
 			return unbuilt('expression.conditional.alternative', value);
 	}
 };
-type expression_conditional$270_condition$Item = _I20;
+type expression_conditional$270_condition$Item = _I19;
 const expression_conditional$270_condition = (value: expression_conditional$Slots['condition']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138555,7 +138707,7 @@ const expression_conditional$270_condition = (value: expression_conditional$Slot
 			return unbuilt('expression.conditional.condition', value);
 	}
 };
-type expression_conditional$270_consequence$Item = _I20;
+type expression_conditional$270_consequence$Item = _I19;
 const expression_conditional$270_consequence = (value: expression_conditional$Slots['consequence']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138906,7 +139058,7 @@ const expression_conditional$270_consequence = (value: expression_conditional$Sl
 			return unbuilt('expression.conditional.consequence', value);
 	}
 };
-type expression_function$250_name$Item = _I11;
+type expression_function$250_name$Item = _I10;
 const expression_function$250_name = (value: expression_function$250_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -138932,7 +139084,7 @@ const expression_function$250_name = (value: expression_function$250_name$Item) 
 			return unbuilt('expression.function.name', value);
 	}
 };
-type expression_function$250_parameters$Item = _I12;
+type expression_function$250_parameters$Item = _I11;
 const expression_function$250_parameters = (value: expression_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.parameters', value);
@@ -138986,7 +139138,7 @@ const expression_function$250_parameters = (value: expression_function$Slots['pa
 			return unbuilt('expression.function.parameters', value);
 	}
 };
-type expression_function$250_parameters$1$Item = _I12;
+type expression_function$250_parameters$1$Item = _I11;
 const expression_function$250_parameters$1 = (value: expression_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.parameters', value);
@@ -139040,7 +139192,7 @@ const expression_function$250_parameters$1 = (value: expression_function$Slots['
 			return unbuilt('expression.function.parameters', value);
 	}
 };
-type expression_function$250_receiver$Item = _I13;
+type expression_function$250_receiver$Item = _I12;
 const expression_function$250_receiver = (value: expression_function$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.receiver', value);
@@ -139062,7 +139214,7 @@ const expression_function$250_receiver = (value: expression_function$Slots['rece
 			return unbuilt('expression.function.receiver', value);
 	}
 };
-type expression_function$250_returnType$Item = _I14;
+type expression_function$250_returnType$Item = _I13;
 const expression_function$250_returnType = (value: expression_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -139813,12 +139965,12 @@ const expression_function$250_statements = (value: expression_function$Slots['st
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -139829,25 +139981,24 @@ const expression_function$250_statements = (value: expression_function$Slots['st
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -139956,7 +140107,7 @@ const expression_function$250_statements = (value: expression_function$Slots['st
 			return unbuilt('expression.function.statements', value);
 	}
 };
-type expression_function$250_typeParameters$item$Item = _I15;
+type expression_function$250_typeParameters$item$Item = _I14;
 const expression_function$250_typeParameters$item = (value: expression_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.typeParameters', value);
@@ -139978,7 +140129,7 @@ const expression_function$250_typeParameters$item = (value: expression_function$
 			return unbuilt('expression.function.typeParameters', value);
 	}
 };
-type expression_function$252_name$Item = _I11;
+type expression_function$252_name$Item = _I10;
 const expression_function$252_name = (value: expression_function$252_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -140004,7 +140155,7 @@ const expression_function$252_name = (value: expression_function$252_name$Item) 
 			return unbuilt('expression.function.name', value);
 	}
 };
-type expression_function$252_parameters$Item = _I12;
+type expression_function$252_parameters$Item = _I11;
 const expression_function$252_parameters = (value: expression_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.parameters', value);
@@ -140058,7 +140209,7 @@ const expression_function$252_parameters = (value: expression_function$Slots['pa
 			return unbuilt('expression.function.parameters', value);
 	}
 };
-type expression_function$252_parameters$1$Item = _I12;
+type expression_function$252_parameters$1$Item = _I11;
 const expression_function$252_parameters$1 = (value: expression_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.parameters', value);
@@ -140112,7 +140263,7 @@ const expression_function$252_parameters$1 = (value: expression_function$Slots['
 			return unbuilt('expression.function.parameters', value);
 	}
 };
-type expression_function$252_receiver$Item = _I13;
+type expression_function$252_receiver$Item = _I12;
 const expression_function$252_receiver = (value: expression_function$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.receiver', value);
@@ -140134,7 +140285,7 @@ const expression_function$252_receiver = (value: expression_function$Slots['rece
 			return unbuilt('expression.function.receiver', value);
 	}
 };
-type expression_function$252_returnType$Item = _I14;
+type expression_function$252_returnType$Item = _I13;
 const expression_function$252_returnType = (value: expression_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -140885,12 +141036,12 @@ const expression_function$252_statements = (value: expression_function$Slots['st
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -140901,25 +141052,24 @@ const expression_function$252_statements = (value: expression_function$Slots['st
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -141028,7 +141178,7 @@ const expression_function$252_statements = (value: expression_function$Slots['st
 			return unbuilt('expression.function.statements', value);
 	}
 };
-type expression_function$252_typeParameters$item$Item = _I15;
+type expression_function$252_typeParameters$item$Item = _I14;
 const expression_function$252_typeParameters$item = (value: expression_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.function.typeParameters', value);
@@ -141050,7 +141200,7 @@ const expression_function$252_typeParameters$item = (value: expression_function$
 			return unbuilt('expression.function.typeParameters', value);
 	}
 };
-type expression_instantiation$308_function$Item = _I46;
+type expression_instantiation$308_function$Item = _I45;
 const expression_instantiation$308_function = (value: expression_instantiation$Slots['function']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -141447,7 +141597,7 @@ const expression_instantiation$308_typeArguments$item = (value: expression_insta
 			return unbuilt('expression.instantiation.typeArguments', value);
 	}
 };
-type expression_instantiation$350_function$Item = _I47;
+type expression_instantiation$350_function$Item = _I46;
 const expression_instantiation$350_function = (value: expression_instantiation$350$Slots['function']) => {
 	if (typeof value === 'string') {
 		if (
@@ -142066,7 +142216,7 @@ const expression_interpolation$277_expression = (value: expression_interpolation
 			return unbuilt('expression.interpolation.expression', value);
 	}
 };
-type expression_lambda$254_body$Item = _I20;
+type expression_lambda$254_body$Item = _I19;
 const expression_lambda$254_body = (value: expression_lambda$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -142417,7 +142567,7 @@ const expression_lambda$254_body = (value: expression_lambda$Slots['body']) => {
 			return unbuilt('expression.lambda.body', value);
 	}
 };
-type expression_lambda$254_parameters$Item = _I48;
+type expression_lambda$254_parameters$Item = _I47;
 const expression_lambda$254_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		if (
@@ -142455,7 +142605,7 @@ const expression_lambda$254_parameters = (value: expression_lambda$Slots['parame
 			return unbuilt('expression.lambda.parameters', value);
 	}
 };
-type expression_lambda$254_parameters$1$Item = _I48;
+type expression_lambda$254_parameters$1$Item = _I47;
 const expression_lambda$254_parameters$1 = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.lambda.parameters', value);
@@ -142511,7 +142661,7 @@ const expression_lambda$254_parameters$1 = (value: expression_lambda$Slots['para
 			return unbuilt('expression.lambda.parameters', value);
 	}
 };
-type expression_lambda$254_returnType$Item = _I14;
+type expression_lambda$254_returnType$Item = _I13;
 const expression_lambda$254_returnType = (value: expression_lambda$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -143262,12 +143412,12 @@ const expression_lambda$254_statements = (value: expression_lambda$Slots['statem
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -143278,25 +143428,24 @@ const expression_lambda$254_statements = (value: expression_lambda$Slots['statem
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -143405,7 +143554,7 @@ const expression_lambda$254_statements = (value: expression_lambda$Slots['statem
 			return unbuilt('expression.lambda.statements', value);
 	}
 };
-type expression_lambda$254_typeParameters$item$Item = _I15;
+type expression_lambda$254_typeParameters$item$Item = _I14;
 const expression_lambda$254_typeParameters$item = (value: expression_lambda$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('expression.lambda.typeParameters', value);
@@ -143427,7 +143576,7 @@ const expression_lambda$254_typeParameters$item = (value: expression_lambda$Slot
 			return unbuilt('expression.lambda.typeParameters', value);
 	}
 };
-type expression_member$261_object$Item = _I49;
+type expression_member$261_object$Item = _I48;
 const expression_member$261_object = (value: expression_member$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -143604,7 +143753,7 @@ const expression_member$261_object = (value: expression_member$Slots['object']) 
 			return unbuilt('expression.member.object', value);
 	}
 };
-type expression_member$261_property$Item = _I11;
+type expression_member$261_property$Item = _I10;
 const expression_member$261_property = (value: expression_member$261_property$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -143984,7 +144133,7 @@ const expression_parenthesized$236_expression = (value: expression_parenthesized
 			return unbuilt('expression.parenthesized.expression', value);
 	}
 };
-type expression_sequence$274_expressions$Item = _I20;
+type expression_sequence$274_expressions$Item = _I19;
 const expression_sequence$274_expressions = (value: expression_sequence$Slots['expressions']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -144689,7 +144838,7 @@ const expression_subscript$262_index = (value: expression_subscript$Slots['index
 			return unbuilt('expression.subscript.index', value);
 	}
 };
-type expression_subscript$262_object$Item = _I40;
+type expression_subscript$262_object$Item = _I39;
 const expression_subscript$262_object = (value: expression_subscript$Slots['object']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -144858,7 +145007,7 @@ const expression_subscript$262_object = (value: expression_subscript$Slots['obje
 			return unbuilt('expression.subscript.object', value);
 	}
 };
-type expression_unary_bitwise_not$272_argument$Item = _I20;
+type expression_unary_bitwise_not$272_argument$Item = _I19;
 const expression_unary_bitwise_not$272_argument = (value: expression_unary_bitwise_not$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -145209,7 +145358,7 @@ const expression_unary_bitwise_not$272_argument = (value: expression_unary_bitwi
 			return unbuilt('expression.unary.bitwise_not.argument', value);
 	}
 };
-type expression_unary_delete$272_argument$Item = _I20;
+type expression_unary_delete$272_argument$Item = _I19;
 const expression_unary_delete$272_argument = (value: expression_unary_delete$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -145560,7 +145709,7 @@ const expression_unary_delete$272_argument = (value: expression_unary_delete$Slo
 			return unbuilt('expression.unary.delete.argument', value);
 	}
 };
-type expression_unary_negation$272_argument$Item = _I20;
+type expression_unary_negation$272_argument$Item = _I19;
 const expression_unary_negation$272_argument = (value: expression_unary_negation$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -145911,7 +146060,7 @@ const expression_unary_negation$272_argument = (value: expression_unary_negation
 			return unbuilt('expression.unary.negation.argument', value);
 	}
 };
-type expression_unary_not$272_argument$Item = _I20;
+type expression_unary_not$272_argument$Item = _I19;
 const expression_unary_not$272_argument = (value: expression_unary_not$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -146262,7 +146411,7 @@ const expression_unary_not$272_argument = (value: expression_unary_not$Slots['ar
 			return unbuilt('expression.unary.not.argument', value);
 	}
 };
-type expression_unary_plus$272_argument$Item = _I20;
+type expression_unary_plus$272_argument$Item = _I19;
 const expression_unary_plus$272_argument = (value: expression_unary_plus$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -146613,7 +146762,7 @@ const expression_unary_plus$272_argument = (value: expression_unary_plus$Slots['
 			return unbuilt('expression.unary.plus.argument', value);
 	}
 };
-type expression_unary_typeof$272_argument$Item = _I20;
+type expression_unary_typeof$272_argument$Item = _I19;
 const expression_unary_typeof$272_argument = (value: expression_unary_typeof$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -146964,7 +147113,7 @@ const expression_unary_typeof$272_argument = (value: expression_unary_typeof$Slo
 			return unbuilt('expression.unary.typeof.argument', value);
 	}
 };
-type expression_unary_void$272_argument$Item = _I20;
+type expression_unary_void$272_argument$Item = _I19;
 const expression_unary_void$272_argument = (value: expression_unary_void$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -147315,7 +147464,7 @@ const expression_unary_void$272_argument = (value: expression_unary_void$Slots['
 			return unbuilt('expression.unary.void.argument', value);
 	}
 };
-type expression_update_decrement$438_argument$Item = _I20;
+type expression_update_decrement$438_argument$Item = _I19;
 const expression_update_decrement$438_argument = (value: expression_update_decrement$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -147666,7 +147815,7 @@ const expression_update_decrement$438_argument = (value: expression_update_decre
 			return unbuilt('expression.update.decrement.argument', value);
 	}
 };
-type expression_update_decrement$439_argument$Item = _I20;
+type expression_update_decrement$439_argument$Item = _I19;
 const expression_update_decrement$439_argument = (value: expression_update_decrement$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -148017,7 +148166,7 @@ const expression_update_decrement$439_argument = (value: expression_update_decre
 			return unbuilt('expression.update.decrement.argument', value);
 	}
 };
-type expression_update_increment$438_argument$Item = _I20;
+type expression_update_increment$438_argument$Item = _I19;
 const expression_update_increment$438_argument = (value: expression_update_increment$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -148368,7 +148517,7 @@ const expression_update_increment$438_argument = (value: expression_update_incre
 			return unbuilt('expression.update.increment.argument', value);
 	}
 };
-type expression_update_increment$439_argument$Item = _I20;
+type expression_update_increment$439_argument$Item = _I19;
 const expression_update_increment$439_argument = (value: expression_update_increment$Slots['argument']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -148719,7 +148868,7 @@ const expression_update_increment$439_argument = (value: expression_update_incre
 			return unbuilt('expression.update.increment.argument', value);
 	}
 };
-type expression_yield$239_expression$Item = _I20;
+type expression_yield$239_expression$Item = _I19;
 const expression_yield$239_expression = (value: expression_yield$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -149070,7 +149219,7 @@ const expression_yield$239_expression = (value: expression_yield$Slots['expressi
 			return unbuilt('expression.yield.expression', value);
 	}
 };
-type expression_yield_delegate$239_expression$Item = _I20;
+type expression_yield_delegate$239_expression$Item = _I19;
 const expression_yield_delegate$239_expression = (value: expression_yield_delegate$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -149947,12 +150096,12 @@ const file$192_statements = (value: file$Slots['statements']) => {
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -149963,25 +150112,24 @@ const file$192_statements = (value: file$Slots['statements']) => {
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -150090,7 +150238,7 @@ const file$192_statements = (value: file$Slots['statements']) => {
 			return unbuilt('file.statements', value);
 	}
 };
-type identifier_qualified$246_name$Item = _I50;
+type identifier_qualified$246_name$Item = _I49;
 const identifier_qualified$246_name = (value: identifier_qualified$246_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150116,7 +150264,7 @@ const identifier_qualified$246_name = (value: identifier_qualified$246_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$246_qualifier$Item = _I51;
+type identifier_qualified$246_qualifier$Item = _I50;
 const identifier_qualified$246_qualifier = (value: identifier_qualified$246_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150147,7 +150295,7 @@ const identifier_qualified$246_qualifier = (value: identifier_qualified$246_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$318_name$Item = _I50;
+type identifier_qualified$318_name$Item = _I49;
 const identifier_qualified$318_name = (value: identifier_qualified$318_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150173,7 +150321,7 @@ const identifier_qualified$318_name = (value: identifier_qualified$318_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$318_qualifier$Item = _I51;
+type identifier_qualified$318_qualifier$Item = _I50;
 const identifier_qualified$318_qualifier = (value: identifier_qualified$318_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150204,7 +150352,7 @@ const identifier_qualified$318_qualifier = (value: identifier_qualified$318_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$348_name$Item = _I50;
+type identifier_qualified$348_name$Item = _I49;
 const identifier_qualified$348_name = (value: identifier_qualified$348_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150230,7 +150378,7 @@ const identifier_qualified$348_name = (value: identifier_qualified$348_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$348_qualifier$Item = _I51;
+type identifier_qualified$348_qualifier$Item = _I50;
 const identifier_qualified$348_qualifier = (value: identifier_qualified$348_qualifier$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -150271,7 +150419,7 @@ const identifier_qualified$348_qualifier = (value: identifier_qualified$348_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$474_name$Item = _I50;
+type identifier_qualified$474_name$Item = _I49;
 const identifier_qualified$474_name = (value: identifier_qualified$474_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150297,7 +150445,7 @@ const identifier_qualified$474_name = (value: identifier_qualified$474_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$474_qualifier$Item = _I51;
+type identifier_qualified$474_qualifier$Item = _I50;
 const identifier_qualified$474_qualifier = (value: identifier_qualified$474_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150328,7 +150476,7 @@ const identifier_qualified$474_qualifier = (value: identifier_qualified$474_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$481_name$Item = _I50;
+type identifier_qualified$481_name$Item = _I49;
 const identifier_qualified$481_name = (value: identifier_qualified$481_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150354,7 +150502,7 @@ const identifier_qualified$481_name = (value: identifier_qualified$481_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$481_qualifier$Item = _I51;
+type identifier_qualified$481_qualifier$Item = _I50;
 const identifier_qualified$481_qualifier = (value: identifier_qualified$481_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150385,7 +150533,7 @@ const identifier_qualified$481_qualifier = (value: identifier_qualified$481_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type identifier_qualified$482_name$Item = _I50;
+type identifier_qualified$482_name$Item = _I49;
 const identifier_qualified$482_name = (value: identifier_qualified$482_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150411,7 +150559,7 @@ const identifier_qualified$482_name = (value: identifier_qualified$482_name$Item
 			return unbuilt('identifier.qualified.name', value);
 	}
 };
-type identifier_qualified$482_qualifier$Item = _I51;
+type identifier_qualified$482_qualifier$Item = _I50;
 const identifier_qualified$482_qualifier = (value: identifier_qualified$482_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -150442,7 +150590,7 @@ const identifier_qualified$482_qualifier = (value: identifier_qualified$482_qual
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
 };
-type literal_number_negative$420$354_value$Item = _I52;
+type literal_number_negative$420$354_value$Item = _I51;
 const literal_number_negative$420$354_value = (value: literal_number_negative$420$354_value$Item) => {
 	if (typeof value === 'string') {
 		return untexted('literal.number.negative.value', value);
@@ -150510,7 +150658,7 @@ const literal_number_negative$420$354_value = (value: literal_number_negative$42
 			return unbuilt('literal.number.negative.value', value);
 	}
 };
-type literal_regex$278_flags$Item = _I53;
+type literal_regex$278_flags$Item = _I52;
 const literal_regex$278_flags = (value: literal_regex$278_flags$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[a-z]+))$/u.test(value)) return b.regexFlags(value);
@@ -150531,7 +150679,7 @@ const literal_regex$278_flags = (value: literal_regex$278_flags$Item) => {
 			return unbuilt('literal.regex.flags', value);
 	}
 };
-type literal_regex$278_pattern$Item = _I54;
+type literal_regex$278_pattern$Item = _I53;
 const literal_regex$278_pattern = (value: literal_regex$278_pattern$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:\[(?:(?:\\(?:[^\x0A])|(?:[^\]\n\\])))*\]|\\(?:[^\x0A])|(?:[^/\\[\n])))+)$/u.test(value))
@@ -150553,7 +150701,7 @@ const literal_regex$278_pattern = (value: literal_regex$278_pattern$Item) => {
 			return unbuilt('literal.regex.pattern', value);
 	}
 };
-type literal_string$436_elements$Item = _I55;
+type literal_string$436_elements$Item = _I54;
 const literal_string$436_elements = (value: literal_string$436_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^"\\\r\n]+))$/u.test(value)) return b.unescapedDoubleStringFragment(value);
@@ -150578,7 +150726,7 @@ const literal_string$436_elements = (value: literal_string$436_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string$437_elements$Item = _I55;
+type literal_string$437_elements$Item = _I54;
 const literal_string$437_elements = (value: literal_string$437_elements$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[^'\\\r\n]+))$/u.test(value)) return b.unescapedSingleStringFragment(value);
@@ -150603,7 +150751,7 @@ const literal_string$437_elements = (value: literal_string$437_elements$Item) =>
 			return unbuilt('literal.string.elements', value);
 	}
 };
-type literal_string_interpolated$276_elements$Item = _I56;
+type literal_string_interpolated$276_elements$Item = _I55;
 const literal_string_interpolated$276_elements = (value: literal_string_interpolated$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);
@@ -150633,7 +150781,7 @@ const literal_string_interpolated$276_elements = (value: literal_string_interpol
 			return unbuilt('literal.string.interpolated.elements', value);
 	}
 };
-type pattern_element_pair$296_key$Item = _I23;
+type pattern_element_pair$296_key$Item = _I22;
 const pattern_element_pair$296_key = (value: pattern_element_pair$Slots['key']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -151020,7 +151168,7 @@ const pattern_element_pair$296_key$computedPropertyName = (value: string) => {
 			);
 	}
 };
-type pattern_element_pair$296_value$Item = _I57;
+type pattern_element_pair$296_value$Item = _I56;
 const pattern_element_pair$296_value = (value: pattern_element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		if (
@@ -151078,7 +151226,7 @@ const pattern_element_pair$296_value = (value: pattern_element_pair$Slots['value
 			return unbuilt('pattern.element.pair.value', value);
 	}
 };
-type pattern_element_spread$293_pattern$Item = _I58;
+type pattern_element_spread$293_pattern$Item = _I57;
 const pattern_element_spread$293_pattern = (value: pattern_element_spread$Slots['pattern']) => {
 	if (typeof value === 'string') {
 		if (
@@ -151127,7 +151275,7 @@ const pattern_element_spread$293_pattern = (value: pattern_element_spread$Slots[
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
 };
-type pattern_expression_assignment$242_default$Item = _I20;
+type pattern_expression_assignment$242_default$Item = _I19;
 const pattern_expression_assignment$242_default = (value: pattern_expression_assignment$242$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -151478,7 +151626,7 @@ const pattern_expression_assignment$242_default = (value: pattern_expression_ass
 			return unbuilt('pattern.expression.assignment.default', value);
 	}
 };
-type pattern_expression_assignment$242_name$Item = _I59;
+type pattern_expression_assignment$242_name$Item = _I58;
 const pattern_expression_assignment$242_name = (value: pattern_expression_assignment$242$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -151533,7 +151681,7 @@ const pattern_expression_assignment$242_name = (value: pattern_expression_assign
 			return unbuilt('pattern.expression.assignment.name', value);
 	}
 };
-type pattern_expression_assignment$243_default$Item = _I20;
+type pattern_expression_assignment$243_default$Item = _I19;
 const pattern_expression_assignment$243_default = (value: pattern_expression_assignment$243$Slots['default']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -151916,7 +152064,7 @@ const pattern_expression_assignment$243_name = (value: pattern_expression_assign
 			return unbuilt('pattern.expression.assignment.name', value);
 	}
 };
-type pattern_expression_collection_list$245_elements$Item = _I60;
+type pattern_expression_collection_list$245_elements$Item = _I59;
 const pattern_expression_collection_list$245_elements = (
 	value: pattern_expression_collection_list$Slots['elements']
 ) => {
@@ -151977,7 +152125,7 @@ const pattern_expression_collection_list$245_elements = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
-type pattern_expression_collection_object$241_properties$Item = _I61;
+type pattern_expression_collection_object$241_properties$Item = _I60;
 const pattern_expression_collection_object$241_properties = (
 	value: pattern_expression_collection_object$Slots['properties']
 ) => {
@@ -152018,7 +152166,7 @@ const pattern_expression_collection_object$241_properties = (
 			return unbuilt('pattern.expression.collection.object.properties', value);
 	}
 };
-type statement_block$213_label$Item = _I11;
+type statement_block$213_label$Item = _I10;
 const statement_block$213_label = (value: statement_block$213_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -152556,12 +152704,12 @@ const statement_block$213_statements = (value: statement_block$Slots['statements
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -152572,25 +152720,24 @@ const statement_block$213_statements = (value: statement_block$Slots['statements
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -152699,7 +152846,7 @@ const statement_block$213_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 	}
 };
-type statement_break$224_label$Item = _I11;
+type statement_break$224_label$Item = _I10;
 const statement_break$224_label = (value: statement_break$224_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -152725,7 +152872,7 @@ const statement_break$224_label = (value: statement_break$224_label$Item) => {
 			return unbuilt('statement.break.label', value);
 	}
 };
-type statement_continue$225_label$Item = _I11;
+type statement_continue$225_label$Item = _I10;
 const statement_continue$225_label = (value: statement_continue$225_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -152751,7 +152898,7 @@ const statement_continue$225_label = (value: statement_continue$225_label$Item) 
 			return unbuilt('statement.continue.label', value);
 	}
 };
-type statement_export$432_name$Item = _I11;
+type statement_export$432_name$Item = _I10;
 const statement_export$432_name = (value: statement_export$432_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -152777,72 +152924,31 @@ const statement_export$432_name = (value: statement_export$432_name$Item) => {
 			return unbuilt('statement.export.name', value);
 	}
 };
-type statement_export$500_exportClause$Item = _I62;
-const statement_export$500_exportClause = (value: statement_export$500_exportClause$Item) => {
+type statement_export$500_names$Item = _I61;
+const statement_export$500_names = (value: statement_export$500_names$Item) => {
 	if (typeof value === 'string') {
-		return untexted('statement.export.exportClause', value);
+		return untexted('statement.export.names', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('statement.export.exportClause', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('statement.export.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [195])) return value;
-		return unseated('statement.export.exportClause', value);
+		if (seated(value, [196])) return value;
+		return unseated('statement.export.names', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('statement.export.exportClause', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.names', value);
 	switch (value.$path) {
-		case 'export':
-		case 'clause.export':
-			return clause_export$195(value);
 		case 'namespace':
 		case 'declaration.export.namespace':
-			return unbuilt('statement.export.exportClause', value);
+			return unbuilt('statement.export.names', value);
+		case 'specifier':
+		case 'declaration.export.specifier':
+			return declaration_export_specifier$196(value);
 		default:
-			return unbuilt('statement.export.exportClause', value);
+			return unbuilt('statement.export.names', value);
 	}
 };
-type statement_export$501_exportClause$Item = _I62;
-const statement_export$501_exportClause = (value: statement_export$501_exportClause$Item) => {
-	if (typeof value === 'string') {
-		return untexted('statement.export.exportClause', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('statement.export.exportClause', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [396])) return value;
-		return unseated('statement.export.exportClause', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('statement.export.exportClause', value);
-	switch (value.$path) {
-		case 'export':
-		case 'clause.export':
-			return clause_export$396(value);
-		case 'namespace':
-		case 'declaration.export.namespace':
-			return unbuilt('statement.export.exportClause', value);
-		default:
-			return unbuilt('statement.export.exportClause', value);
-	}
-};
-type statement_export$501_exportClause$kind$Item = _I62;
-const statement_export$501_exportClause$kind = (
-	value: statement_export$501_exportClause$kind$Item
-): number | undefined => {
-	if (typeof value === 'number') {
-		return undefined;
-	}
-	if (isNode(value)) return value.$type;
-	if (value === null || typeof value !== 'object') return undefined;
-	switch (value.$path) {
-		case 'export':
-		case 'clause.export':
-			return 396;
-		default:
-			return undefined;
-	}
-};
-type statement_export$501_module$Item = _I17;
+type statement_export$501_module$Item = _I16;
 const statement_export$501_module = (value: statement_export$501_module$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.module', value);
@@ -152866,48 +152972,46 @@ const statement_export$501_module = (value: statement_export$501_module$Item) =>
 			return unbuilt('statement.export.module', value);
 	}
 };
-type statement_export$502_exportClause$Item = _I62;
-const statement_export$502_exportClause = (value: statement_export$502_exportClause$Item) => {
+type statement_export$501_names$Item = _I61;
+const statement_export$501_names = (value: statement_export$501_names$Item) => {
 	if (typeof value === 'string') {
-		return untexted('statement.export.exportClause', value);
+		return untexted('statement.export.names', value);
 	}
 	if (typeof value === 'number') {
-		return unnumbered('statement.export.exportClause', Number.isSafeInteger(value) ? 'integer' : 'float');
+		return unnumbered('statement.export.names', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [194])) return value;
-		return unseated('statement.export.exportClause', value);
+		if (seated(value, [392])) return value;
+		return unseated('statement.export.names', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('statement.export.exportClause', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.names', value);
 	switch (value.$path) {
-		case 'export':
-		case 'clause.export':
-			return unbuilt('statement.export.exportClause', value);
 		case 'namespace':
 		case 'declaration.export.namespace':
-			return declaration_export_namespace$194(value);
+			return unbuilt('statement.export.names', value);
+		case 'specifier':
+		case 'declaration.export.specifier':
+			return declaration_export_specifier$392(value);
 		default:
-			return unbuilt('statement.export.exportClause', value);
+			return unbuilt('statement.export.names', value);
 	}
 };
-type statement_export$502_exportClause$kind$Item = _I62;
-const statement_export$502_exportClause$kind = (
-	value: statement_export$502_exportClause$kind$Item
-): number | undefined => {
+type statement_export$501_names$kind$Item = _I61;
+const statement_export$501_names$kind = (value: statement_export$501_names$kind$Item): number | undefined => {
 	if (typeof value === 'number') {
 		return undefined;
 	}
 	if (isNode(value)) return value.$type;
 	if (value === null || typeof value !== 'object') return undefined;
 	switch (value.$path) {
-		case 'namespace':
-		case 'declaration.export.namespace':
-			return 194;
+		case 'specifier':
+		case 'declaration.export.specifier':
+			return 392;
 		default:
 			return undefined;
 	}
 };
-type statement_export$502_module$Item = _I17;
+type statement_export$502_module$Item = _I16;
 const statement_export$502_module = (value: statement_export$502_module$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.module', value);
@@ -152931,7 +153035,54 @@ const statement_export$502_module = (value: statement_export$502_module$Item) =>
 			return unbuilt('statement.export.module', value);
 	}
 };
-type statement_export$503_module$Item = _I17;
+type statement_export$502_names$Item = _I61;
+const statement_export$502_names = (value: statement_export$502_names$Item) => {
+	if (typeof value === 'string') {
+		return untexted('statement.export.names', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.export.names', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [194])) return value;
+		return unseated('statement.export.names', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.export.names', value);
+	switch (value.$path) {
+		case 'namespace':
+		case 'declaration.export.namespace':
+			return declaration_export_namespace$194(value);
+		case 'specifier':
+		case 'declaration.export.specifier':
+			return unbuilt('statement.export.names', value);
+		default:
+			return unbuilt('statement.export.names', value);
+	}
+};
+type statement_export$502_names$kind$Item = _I61;
+const statement_export$502_names$kind = (value: statement_export$502_names$kind$Item): number | undefined => {
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'namespace':
+		case 'declaration.export.namespace':
+			return 194;
+		default:
+			return undefined;
+	}
+};
+const statement_export$502_names$only = (
+	value: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>['names']
+) => {
+	if (!listed(value) || value.length !== 1) return undefined;
+	const item = value[0];
+	if (item === undefined) return undefined;
+	return statement_export$502_names(item);
+};
+type statement_export$503_module$Item = _I16;
 const statement_export$503_module = (value: statement_export$503_module$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.module', value);
@@ -152955,7 +153106,7 @@ const statement_export$503_module = (value: statement_export$503_module$Item) =>
 			return unbuilt('statement.export.module', value);
 	}
 };
-type statement_export$506_attributes$Item = _I19;
+type statement_export$506_attributes$Item = _I18;
 const statement_export$506_attributes = (value: statement_export$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.attributes', value);
@@ -152977,7 +153128,7 @@ const statement_export$506_attributes = (value: statement_export$Slots['attribut
 			return unbuilt('statement.export.attributes', value);
 	}
 };
-type statement_export$506_declaration$Item = _I63 | TypeScriptMap['wrappers']['statement.export']['declaration'];
+type statement_export$506_declaration$Item = _I62 | TypeScriptMap['wrappers']['statement.export']['declaration'];
 const statement_export$506_declaration = (value: statement_export$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.declaration', value);
@@ -153112,7 +153263,7 @@ const statement_export$506_declaration = (value: statement_export$Slots['declara
 			return unbuilt('statement.export.declaration', value);
 	}
 };
-type statement_export_assignment$504_attributes$Item = _I19;
+type statement_export_assignment$504_attributes$Item = _I18;
 const statement_export_assignment$504_attributes = (value: statement_export_assignment$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.assignment.attributes', value);
@@ -153134,7 +153285,7 @@ const statement_export_assignment$504_attributes = (value: statement_export_assi
 			return unbuilt('statement.export.assignment.attributes', value);
 	}
 };
-type statement_export_assignment$504_value$Item = _I20;
+type statement_export_assignment$504_value$Item = _I19;
 const statement_export_assignment$504_value = (value: statement_export_assignment$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -153485,7 +153636,7 @@ const statement_export_assignment$504_value = (value: statement_export_assignmen
 			return unbuilt('statement.export.assignment.value', value);
 	}
 };
-type statement_export_assignment$505_value$Item = _I20;
+type statement_export_assignment$505_value$Item = _I19;
 const statement_export_assignment$505_value = (value: statement_export_assignment$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -153836,7 +153987,7 @@ const statement_export_assignment$505_value = (value: statement_export_assignmen
 			return unbuilt('statement.export.assignment.value', value);
 	}
 };
-type statement_export_default$507_attributes$Item = _I19;
+type statement_export_default$507_attributes$Item = _I18;
 const statement_export_default$507_attributes = (value: statement_export_default$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.default.attributes', value);
@@ -153858,7 +154009,7 @@ const statement_export_default$507_attributes = (value: statement_export_default
 			return unbuilt('statement.export.default.attributes', value);
 	}
 };
-type statement_export_default$507_declaration$Item = _I64;
+type statement_export_default$507_declaration$Item = _I63;
 const statement_export_default$507_declaration = (value: statement_export_default$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.default.declaration', value);
@@ -154404,12 +154555,12 @@ const statement_if$215_alternative = (value: statement_if$Slots['alternative']) 
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -154420,25 +154571,24 @@ const statement_if$215_alternative = (value: statement_if$Slots['alternative']) 
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -154565,7 +154715,7 @@ const statement_if$215_alternative$1$only = (
 			return undefined;
 	}
 };
-type statement_if$215_condition$Item = _I65;
+type statement_if$215_condition$Item = _I64;
 const statement_if$215_condition = (value: statement_if$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.if.condition', value);
@@ -155099,12 +155249,12 @@ const statement_if$215_statements = (value: statement_if$Slots['statements']) =>
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -155115,25 +155265,24 @@ const statement_if$215_statements = (value: statement_if$Slots['statements']) =>
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -155242,7 +155391,7 @@ const statement_if$215_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$200_attributes$Item = _I66;
+type statement_import$200_attributes$Item = _I65;
 const statement_import$200_attributes = (value: statement_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.attributes', value);
@@ -155266,7 +155415,7 @@ const statement_import$200_attributes = (value: statement_import$Slots['attribut
 			return unbuilt('statement.import.attributes', value);
 	}
 };
-type statement_import$200_importClause$Item = _I67;
+type statement_import$200_importClause$Item = _I66;
 const statement_import$200_importClause = (value: statement_import$200_importClause$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.importClause', value);
@@ -155288,7 +155437,7 @@ const statement_import$200_importClause = (value: statement_import$200_importCla
 			return unbuilt('statement.import.importClause', value);
 	}
 };
-type statement_import$200_module$Item = _I17;
+type statement_import$200_module$Item = _I16;
 const statement_import$200_module = (value: statement_import$200_module$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.module', value);
@@ -155312,7 +155461,7 @@ const statement_import$200_module = (value: statement_import$200_module$Item) =>
 			return unbuilt('statement.import.module', value);
 	}
 };
-type statement_import$200_module$1$Item = _I17;
+type statement_import$200_module$1$Item = _I16;
 const statement_import$200_module$1 = (value: statement_import$200_module$1$Item) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.module', value);
@@ -155336,7 +155485,7 @@ const statement_import$200_module$1 = (value: statement_import$200_module$1$Item
 			return unbuilt('statement.import.module', value);
 	}
 };
-type statement_labeled$230_body$Item = _I68;
+type statement_labeled$230_body$Item = _I67;
 const statement_labeled$230_body = (value: statement_labeled$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -155795,7 +155944,7 @@ const statement_labeled$230_body = (value: statement_labeled$Slots['body']) => {
 			return unbuilt('statement.labeled.body', value);
 	}
 };
-type statement_labeled$230_label$Item = _I11;
+type statement_labeled$230_label$Item = _I10;
 const statement_labeled$230_label = (value: statement_labeled$230_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -155821,7 +155970,7 @@ const statement_labeled$230_label = (value: statement_labeled$230_label$Item) =>
 			return unbuilt('statement.labeled.label', value);
 	}
 };
-type statement_loop_counted$217_condition$Item = _I69;
+type statement_loop_counted$217_condition$Item = _I68;
 const statement_loop_counted$217_condition = (value: statement_loop_counted$Slots['condition']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156531,7 +156680,7 @@ const statement_loop_counted$217_increment = (value: statement_loop_counted$Slot
 			return unbuilt('statement.loop.counted.increment', value);
 	}
 };
-type statement_loop_counted$217_initializer$Item = _I70;
+type statement_loop_counted$217_initializer$Item = _I69;
 const statement_loop_counted$217_initializer = (value: statement_loop_counted$Slots['initializer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156912,7 +157061,7 @@ const statement_loop_counted$217_initializer = (value: statement_loop_counted$Sl
 			return unbuilt('statement.loop.counted.initializer', value);
 	}
 };
-type statement_loop_counted$217_label$Item = _I11;
+type statement_loop_counted$217_label$Item = _I10;
 const statement_loop_counted$217_label = (value: statement_loop_counted$217_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -157452,12 +157601,12 @@ const statement_loop_counted$217_statements = (value: statement_loop_counted$Slo
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -157468,25 +157617,24 @@ const statement_loop_counted$217_statements = (value: statement_loop_counted$Slo
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -157595,7 +157743,7 @@ const statement_loop_counted$217_statements = (value: statement_loop_counted$Slo
 			return unbuilt('statement.loop.counted.statements', value);
 	}
 };
-type statement_loop_do_while$221_condition$Item = _I65;
+type statement_loop_do_while$221_condition$Item = _I64;
 const statement_loop_do_while$221_condition = (value: statement_loop_do_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.do_while.condition', value);
@@ -157617,7 +157765,7 @@ const statement_loop_do_while$221_condition = (value: statement_loop_do_while$Sl
 			return unbuilt('statement.loop.do_while.condition', value);
 	}
 };
-type statement_loop_do_while$221_label$Item = _I11;
+type statement_loop_do_while$221_label$Item = _I10;
 const statement_loop_do_while$221_label = (value: statement_loop_do_while$221_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -158157,12 +158305,12 @@ const statement_loop_do_while$221_statements = (value: statement_loop_do_while$S
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -158173,25 +158321,24 @@ const statement_loop_do_while$221_statements = (value: statement_loop_do_while$S
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -158654,7 +158801,7 @@ const statement_loop_for_each$218_iterable = (value: statement_loop_for_each$Slo
 			return unbuilt('statement.loop.for_each.iterable', value);
 	}
 };
-type statement_loop_for_each$218_label$Item = _I11;
+type statement_loop_for_each$218_label$Item = _I10;
 const statement_loop_for_each$218_label = (value: statement_loop_for_each$218_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -159194,12 +159341,12 @@ const statement_loop_for_each$218_statements = (value: statement_loop_for_each$S
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -159210,25 +159357,24 @@ const statement_loop_for_each$218_statements = (value: statement_loop_for_each$S
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -159337,7 +159483,7 @@ const statement_loop_for_each$218_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
-type statement_loop_for_each$218_target$Item = _I71;
+type statement_loop_for_each$218_target$Item = _I70;
 const statement_loop_for_each$218_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -159770,7 +159916,7 @@ const statement_loop_for_each_enumerate$218_iterable = (value: statement_loop_fo
 			return unbuilt('statement.loop.for_each.enumerate.iterable', value);
 	}
 };
-type statement_loop_for_each_enumerate$218_label$Item = _I11;
+type statement_loop_for_each_enumerate$218_label$Item = _I10;
 const statement_loop_for_each_enumerate$218_label = (value: statement_loop_for_each_enumerate$218_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -160313,12 +160459,12 @@ const statement_loop_for_each_enumerate$218_statements = (
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -160329,25 +160475,24 @@ const statement_loop_for_each_enumerate$218_statements = (
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -160456,7 +160601,7 @@ const statement_loop_for_each_enumerate$218_statements = (
 			return unbuilt('statement.loop.for_each.enumerate.statements', value);
 	}
 };
-type statement_loop_for_each_enumerate$218_target$Item = _I71;
+type statement_loop_for_each_enumerate$218_target$Item = _I70;
 const statement_loop_for_each_enumerate$218_target = (value: statement_loop_for_each_enumerate$Slots['target']) => {
 	if (typeof value === 'string') {
 		if (
@@ -160535,7 +160680,7 @@ const statement_loop_for_each_enumerate$218_target = (value: statement_loop_for_
 			return unbuilt('statement.loop.for_each.enumerate.target', value);
 	}
 };
-type statement_loop_while$220_condition$Item = _I65;
+type statement_loop_while$220_condition$Item = _I64;
 const statement_loop_while$220_condition = (value: statement_loop_while$Slots['condition']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.loop.while.condition', value);
@@ -160557,7 +160702,7 @@ const statement_loop_while$220_condition = (value: statement_loop_while$Slots['c
 			return unbuilt('statement.loop.while.condition', value);
 	}
 };
-type statement_loop_while$220_label$Item = _I11;
+type statement_loop_while$220_label$Item = _I10;
 const statement_loop_while$220_label = (value: statement_loop_while$220_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -161095,12 +161240,12 @@ const statement_loop_while$220_statements = (value: statement_loop_while$Slots['
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -161111,25 +161256,24 @@ const statement_loop_while$220_statements = (value: statement_loop_while$Slots['
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -161592,7 +161736,7 @@ const statement_return$227_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type statement_scope$223_body$Item = _I72;
+type statement_scope$223_body$Item = _I71;
 const statement_scope$223_body = (value: statement_scope$Slots['body']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -162076,7 +162220,7 @@ const statement_scope$223_body = (value: statement_scope$Slots['body']) => {
 			return unbuilt('statement.scope.body', value);
 	}
 };
-type statement_scope$223_object$Item = _I65;
+type statement_scope$223_object$Item = _I64;
 const statement_scope$223_object = (value: statement_scope$Slots['object']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.scope.object', value);
@@ -162098,7 +162242,7 @@ const statement_scope$223_object = (value: statement_scope$Slots['object']) => {
 			return unbuilt('statement.scope.object', value);
 	}
 };
-type statement_switch$216_cases$item$Item = _I73;
+type statement_switch$216_cases$item$Item = _I72;
 const statement_switch$216_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -162121,7 +162265,7 @@ const statement_switch$216_cases$item = (value: statement_switch$Slots['cases'])
 			return unbuilt('statement.switch.cases', value);
 	}
 };
-type statement_switch$216_value$Item = _I65;
+type statement_switch$216_value$Item = _I64;
 const statement_switch$216_value = (value: statement_switch$Slots['value']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.value', value);
@@ -163009,12 +163153,12 @@ const statement_try$222_finalizer = (value: statement_try$Slots['finalizer']) =>
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -163025,25 +163169,24 @@ const statement_try$222_finalizer = (value: statement_try$Slots['finalizer']) =>
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -163152,7 +163295,7 @@ const statement_try$222_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$222_handlers$Item = _I74;
+type statement_try$222_handlers$Item = _I73;
 const statement_try$222_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -163694,12 +163837,12 @@ const statement_try$222_statements = (value: statement_try$Slots['statements']) 
 				value.module !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.name === undefined
+				value.name === undefined &&
+				value.names === undefined
 			)
 				return statement_export$503(value);
 			if (
-				value.exportClause !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.module === undefined &&
@@ -163710,25 +163853,24 @@ const statement_try$222_statements = (value: statement_try$Slots['statements']) 
 				value.name !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
-				value.exportClause === undefined &&
-				value.module === undefined
+				value.module === undefined &&
+				value.names === undefined
 			)
 				return statement_export$432(value);
 			if (
-				(value.exportClause === undefined ||
-					[396].includes(statement_export$501_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
 			)
 				return statement_export$501(value);
 			if (
-				(value.exportClause === undefined ||
-					[194].includes(statement_export$502_exportClause$kind(value.exportClause) ?? -1)) &&
-				value.exportClause !== undefined &&
+				(value.names ?? []).length > 0 &&
+				(value.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 				value.module !== undefined &&
+				value.names !== undefined &&
 				value.attributes === undefined &&
 				value.declaration === undefined &&
 				value.name === undefined
@@ -164065,7 +164207,7 @@ const type_declaration_type_parameter$343_bounds = (value: type_declaration_type
 			return unbuilt('type.declaration.type_parameter.bounds', value);
 	}
 };
-type type_declaration_type_parameter$343_name$Item = _I11;
+type type_declaration_type_parameter$343_name$Item = _I10;
 const type_declaration_type_parameter$343_name = (value: type_declaration_type_parameter$343_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -164319,7 +164461,7 @@ const type_declaration_type_parameter$403_bounds = (value: type_declaration_type
 			return unbuilt('type.declaration.type_parameter.bounds', value);
 	}
 };
-type type_declaration_type_parameter$403_name$Item = _I11;
+type type_declaration_type_parameter$403_name$Item = _I10;
 const type_declaration_type_parameter$403_name = (value: type_declaration_type_parameter$403_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -164573,7 +164715,7 @@ const type_element_spread$337_type = (value: type_element_spread$Slots['type']) 
 			return unbuilt('type.element.spread.type', value);
 	}
 };
-type type_element_tuple_member$334_name$Item = _I75;
+type type_element_tuple_member$334_name$Item = _I74;
 const type_element_tuple_member$334_name = (value: type_element_tuple_member$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (
@@ -164836,7 +164978,7 @@ const type_element_tuple_member$334_type = (value: type_element_tuple_member$Slo
 			return unbuilt('type.element.tuple.member.type', value);
 	}
 };
-type type_element_tuple_member_optional$335_name$Item = _I11;
+type type_element_tuple_member_optional$335_name$Item = _I10;
 const type_element_tuple_member_optional$335_name = (value: type_element_tuple_member_optional$335_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -165322,7 +165464,7 @@ const type_element_tuple_member_optional$336_type = (value: type_element_tuple_m
 			return unbuilt('type.element.tuple.member.optional.type', value);
 	}
 };
-type type_expression_binary_logical_and$455_types$Item = _I76;
+type type_expression_binary_logical_and$455_types$Item = _I75;
 const type_expression_binary_logical_and$455_types = (value: type_expression_binary_logical_and$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -165535,7 +165677,7 @@ const type_expression_binary_logical_and$455_types = (value: type_expression_bin
 			return unbuilt('type.expression.binary.logical.and.types', value);
 	}
 };
-type type_expression_binary_logical_or$453_types$Item = _I77;
+type type_expression_binary_logical_or$453_types$Item = _I76;
 const type_expression_binary_logical_or$453_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -165751,7 +165893,7 @@ const type_expression_binary_logical_or$453_types = (value: type_expression_bina
 			return unbuilt('type.expression.binary.logical.or.types', value);
 	}
 };
-type type_expression_call_import$402_attributes$Item = _I78;
+type type_expression_call_import$402_attributes$Item = _I77;
 const type_expression_call_import$402_attributes = (value: type_expression_call_import$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.call.import.attributes', value);
@@ -165773,7 +165915,7 @@ const type_expression_call_import$402_attributes = (value: type_expression_call_
 			return unbuilt('type.expression.call.import.attributes', value);
 	}
 };
-type type_expression_call_import$402_qualifier$Item = _I79;
+type type_expression_call_import$402_qualifier$Item = _I78;
 const type_expression_call_import$402_qualifier = (value: type_expression_call_import$402_qualifier$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -165804,7 +165946,7 @@ const type_expression_call_import$402_qualifier = (value: type_expression_call_i
 			return unbuilt('type.expression.call.import.qualifier', value);
 	}
 };
-type type_expression_call_import$402_source$Item = _I17;
+type type_expression_call_import$402_source$Item = _I16;
 const type_expression_call_import$402_source = (value: type_expression_call_import$402_source$Item) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.call.import.source', value);
@@ -166058,7 +166200,7 @@ const type_expression_call_import$402_typeArguments$item = (
 			return unbuilt('type.expression.call.import.typeArguments', value);
 	}
 };
-type type_expression_collection_list$368_element$Item = _I80;
+type type_expression_collection_list$368_element$Item = _I79;
 const type_expression_collection_list$368_element = (value: type_expression_collection_list$Slots['element']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -166265,7 +166407,7 @@ const type_expression_collection_list$368_element = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_expression_collection_object$359_members$item$Item = _I31;
+type type_expression_collection_object$359_members$item$Item = _I30;
 const type_expression_collection_object$359_members$item = (
 	value: type_expression_collection_object$Slots['members']
 ) => {
@@ -166354,7 +166496,7 @@ const type_expression_collection_object$359_members$item = (
 			return unbuilt('type.expression.collection.object.members', value);
 	}
 };
-type type_expression_collection_tuple$369_elements$Item = _I81;
+type type_expression_collection_tuple$369_elements$Item = _I80;
 const type_expression_collection_tuple$369_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -167048,7 +167190,7 @@ const type_expression_comprehension_map$407_type = (value: type_expression_compr
 			return unbuilt('type.expression.comprehension.map.type', value);
 	}
 };
-type type_expression_comprehension_map$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map$407_typeParameter = (
 	value: type_expression_comprehension_map$Slots['typeParameter']
 ) => {
@@ -167538,7 +167680,7 @@ const type_expression_comprehension_map_mutable$407_type = (
 			return unbuilt('type.expression.comprehension.map.mutable.type', value);
 	}
 };
-type type_expression_comprehension_map_mutable$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_mutable$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_mutable$407_typeParameter = (
 	value: type_expression_comprehension_map_mutable$Slots['typeParameter']
 ) => {
@@ -168028,7 +168170,7 @@ const type_expression_comprehension_map_mutable_optional$407_type = (
 			return unbuilt('type.expression.comprehension.map.mutable.optional.type', value);
 	}
 };
-type type_expression_comprehension_map_mutable_optional$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_mutable_optional$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_mutable_optional$407_typeParameter = (
 	value: type_expression_comprehension_map_mutable_optional$Slots['typeParameter']
 ) => {
@@ -168519,7 +168661,7 @@ const type_expression_comprehension_map_mutable_required$407_type = (
 			return unbuilt('type.expression.comprehension.map.mutable.required.type', value);
 	}
 };
-type type_expression_comprehension_map_mutable_required$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_mutable_required$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_mutable_required$407_typeParameter = (
 	value: type_expression_comprehension_map_mutable_required$Slots['typeParameter']
 ) => {
@@ -169010,7 +169152,7 @@ const type_expression_comprehension_map_optional$407_type = (
 			return unbuilt('type.expression.comprehension.map.optional.type', value);
 	}
 };
-type type_expression_comprehension_map_optional$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_optional$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_optional$407_typeParameter = (
 	value: type_expression_comprehension_map_optional$Slots['typeParameter']
 ) => {
@@ -169500,7 +169642,7 @@ const type_expression_comprehension_map_readonly$407_type = (
 			return unbuilt('type.expression.comprehension.map.readonly.type', value);
 	}
 };
-type type_expression_comprehension_map_readonly$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_readonly$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_readonly$407_typeParameter = (
 	value: type_expression_comprehension_map_readonly$Slots['typeParameter']
 ) => {
@@ -169990,7 +170132,7 @@ const type_expression_comprehension_map_readonly_optional$407_type = (
 			return unbuilt('type.expression.comprehension.map.readonly.optional.type', value);
 	}
 };
-type type_expression_comprehension_map_readonly_optional$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_readonly_optional$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_readonly_optional$407_typeParameter = (
 	value: type_expression_comprehension_map_readonly_optional$Slots['typeParameter']
 ) => {
@@ -170481,7 +170623,7 @@ const type_expression_comprehension_map_readonly_required$407_type = (
 			return unbuilt('type.expression.comprehension.map.readonly.required.type', value);
 	}
 };
-type type_expression_comprehension_map_readonly_required$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_readonly_required$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_readonly_required$407_typeParameter = (
 	value: type_expression_comprehension_map_readonly_required$Slots['typeParameter']
 ) => {
@@ -170972,7 +171114,7 @@ const type_expression_comprehension_map_required$407_type = (
 			return unbuilt('type.expression.comprehension.map.required.type', value);
 	}
 };
-type type_expression_comprehension_map_required$407_typeParameter$Item = _I82;
+type type_expression_comprehension_map_required$407_typeParameter$Item = _I81;
 const type_expression_comprehension_map_required$407_typeParameter = (
 	value: type_expression_comprehension_map_required$Slots['typeParameter']
 ) => {
@@ -171912,7 +172054,7 @@ const type_expression_conditional$344_extendsType = (value: type_expression_cond
 			return unbuilt('type.expression.conditional.extendsType', value);
 	}
 };
-type type_expression_function$373_parameters$Item = _I12;
+type type_expression_function$373_parameters$Item = _I11;
 const type_expression_function$373_parameters = (value: type_expression_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.function.parameters', value);
@@ -171966,7 +172108,7 @@ const type_expression_function$373_parameters = (value: type_expression_function
 			return unbuilt('type.expression.function.parameters', value);
 	}
 };
-type type_expression_function$373_parameters$1$Item = _I12;
+type type_expression_function$373_parameters$1$Item = _I11;
 const type_expression_function$373_parameters$1 = (value: type_expression_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.function.parameters', value);
@@ -172020,7 +172162,7 @@ const type_expression_function$373_parameters$1 = (value: type_expression_functi
 			return unbuilt('type.expression.function.parameters', value);
 	}
 };
-type type_expression_function$373_receiver$Item = _I13;
+type type_expression_function$373_receiver$Item = _I12;
 const type_expression_function$373_receiver = (value: type_expression_function$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.function.receiver', value);
@@ -172042,7 +172184,7 @@ const type_expression_function$373_receiver = (value: type_expression_function$S
 			return unbuilt('type.expression.function.receiver', value);
 	}
 };
-type type_expression_function$373_returnType$Item = _I14;
+type type_expression_function$373_returnType$Item = _I13;
 const type_expression_function$373_returnType = (value: type_expression_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -172275,7 +172417,7 @@ const type_expression_function$373_returnType = (value: type_expression_function
 			return unbuilt('type.expression.function.returnType', value);
 	}
 };
-type type_expression_function$373_typeParameters$item$Item = _I15;
+type type_expression_function$373_typeParameters$item$Item = _I14;
 const type_expression_function$373_typeParameters$item = (value: type_expression_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.function.typeParameters', value);
@@ -172297,7 +172439,7 @@ const type_expression_function$373_typeParameters$item = (value: type_expression
 			return unbuilt('type.expression.function.typeParameters', value);
 	}
 };
-type type_expression_function_constructor$339_parameters$Item = _I22;
+type type_expression_function_constructor$339_parameters$Item = _I21;
 const type_expression_function_constructor$339_parameters = (
 	value: type_expression_function_constructor$Slots['parameters']
 ) => {
@@ -172585,7 +172727,7 @@ const type_expression_function_constructor$339_type = (value: type_expression_fu
 			return unbuilt('type.expression.function.constructor.type', value);
 	}
 };
-type type_expression_function_constructor$339_typeParameters$item$Item = _I15;
+type type_expression_function_constructor$339_typeParameters$item$Item = _I14;
 const type_expression_function_constructor$339_typeParameters$item = (
 	value: type_expression_function_constructor$Slots['typeParameters']
 ) => {
@@ -172613,7 +172755,7 @@ const type_expression_function_constructor$339_typeParameters$item = (
 			return unbuilt('type.expression.function.constructor.typeParameters', value);
 	}
 };
-type type_expression_instantiation$345_type$Item = _I83;
+type type_expression_instantiation$345_type$Item = _I82;
 const type_expression_instantiation$345_type = (value: type_expression_instantiation$345_type$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -173330,7 +173472,7 @@ const type_expression_subscript$353_indexType = (value: type_expression_subscrip
 			return unbuilt('type.expression.subscript.indexType', value);
 	}
 };
-type type_expression_subscript$353_objectType$Item = _I80;
+type type_expression_subscript$353_objectType$Item = _I79;
 const type_expression_subscript$353_objectType = (value: type_expression_subscript$Slots['objectType']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -173537,7 +173679,7 @@ const type_expression_subscript$353_objectType = (value: type_expression_subscri
 			return unbuilt('type.expression.subscript.objectType', value);
 	}
 };
-type type_expression_unary_keyof$352_type$Item = _I76;
+type type_expression_unary_keyof$352_type$Item = _I75;
 const type_expression_unary_keyof$352_type = (value: type_expression_unary_keyof$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -173750,7 +173892,7 @@ const type_expression_unary_keyof$352_type = (value: type_expression_unary_keyof
 			return unbuilt('type.expression.unary.keyof.type', value);
 	}
 };
-type type_expression_unary_readonly$370_type$Item = _I76;
+type type_expression_unary_readonly$370_type$Item = _I75;
 const type_expression_unary_readonly$370_type = (value: type_expression_unary_readonly$Slots['type']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -173963,7 +174105,7 @@ const type_expression_unary_readonly$370_type = (value: type_expression_unary_re
 			return unbuilt('type.expression.unary.readonly.type', value);
 	}
 };
-type type_expression_unary_typeof$351_expression$Item = _I84;
+type type_expression_unary_typeof$351_expression$Item = _I83;
 const type_expression_unary_typeof$351_expression = (value: type_expression_unary_typeof$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -174008,7 +174150,7 @@ const type_expression_unary_typeof$351_expression = (value: type_expression_unar
 			return unbuilt('type.expression.unary.typeof.expression', value);
 	}
 };
-type type_predicate$331_parameter$Item = _I85;
+type type_predicate$331_parameter$Item = _I84;
 const type_predicate$331_parameter = (value: type_predicate$331_parameter$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -174042,7 +174184,7 @@ const type_predicate$331_parameter = (value: type_predicate$331_parameter$Item) 
 			return unbuilt('type.predicate.parameter', value);
 	}
 };
-type type_predicate$331_parameter$1$Item = _I85;
+type type_predicate$331_parameter$1$Item = _I84;
 const type_predicate$331_parameter$1 = (value: type_predicate$331_parameter$1$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -174368,7 +174510,7 @@ const type_predicate$331_type = (value: type_predicate$Slots['type']) => {
 			return unbuilt('type.predicate.type', value);
 	}
 };
-type type_predicate$346_parameter$Item = _I85;
+type type_predicate$346_parameter$Item = _I84;
 const type_predicate$346_parameter = (value: type_predicate$346_parameter$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -174694,7 +174836,7 @@ const type_predicate$346_type = (value: type_predicate$Slots['type']) => {
 			return unbuilt('type.predicate.type', value);
 	}
 };
-type type_template$342_elements$Item = _I86;
+type type_template$342_elements$Item = _I85;
 const type_template$342_elements = (value: type_template$Slots['elements']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(?:[^`\\$]|\$+[^`\\${])+\$*|\$+))$/u.test(value)) return b.templateChars(value);
@@ -174825,36 +174967,6 @@ const clause_catch$234 = (
 							: clause_catch$234_type(input.type)
 			});
 };
-const clause_export$195 = (
-	input: PathInput<TypeScriptMap, 'clause.export', 'export'>
-): ReturnType<typeof b.exportClause> => {
-	refuseUnheld('clause.export', input, ['specifiers']);
-	const specifiers$first = (input.specifiers ?? [])[0];
-	const specifiers$rest = (input.specifiers ?? []).slice(1);
-	return b.exportClause(
-		holdsNone('clause.export.specifiers', specifiers$first, input.specifiers ?? [])
-			? undefined
-			: b.exportSpecifiers(
-					clause_export$195_specifiers(specifiers$first),
-					...specifiers$rest.map(clause_export$195_specifiers)
-				)
-	);
-};
-const clause_export$396 = (
-	input: PathInput<TypeScriptMap, 'clause.export', 'export'>
-): ReturnType<typeof b.reexportClause> => {
-	refuseUnheld('clause.export', input, ['specifiers']);
-	const specifiers$first = (input.specifiers ?? [])[0];
-	const specifiers$rest = (input.specifiers ?? []).slice(1);
-	return b.reexportClause(
-		holdsNone('clause.export.specifiers', specifiers$first, input.specifiers ?? [])
-			? undefined
-			: b.reexportSpecifiers(
-					clause_export$396_specifiers(specifiers$first),
-					...specifiers$rest.map(clause_export$396_specifiers)
-				)
-	);
-};
 const clause_extends$309 = (input: PathInput<TypeScriptMap, 'clause.extends'>): ReturnType<typeof b.extendsClause> => {
 	refuseUnheld('clause.extends', input, ['types']);
 	if (input.types === undefined) return missing('clause.extends.types');
@@ -174964,7 +175076,7 @@ const declaration_export_namespace$194 = (
 	return b.namespaceExport(declaration_export_namespace$194_name(input.name));
 };
 const declaration_export_specifier$196 = (
-	input: PathInput<TypeScriptMap, 'declaration.export.specifier'>
+	input: PathInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
 ): ReturnType<typeof b.exportSpecifier> => {
 	refuseUnheld('declaration.export.specifier', input, ['local', 'name'], ['typeOnly']);
 	return b.exportSpecifier({
@@ -174974,7 +175086,7 @@ const declaration_export_specifier$196 = (
 	});
 };
 const declaration_export_specifier$392 = (
-	input: PathInput<TypeScriptMap, 'declaration.export.specifier'>
+	input: PathInput<TypeScriptMap, 'declaration.export.specifier', 'specifier'>
 ): ReturnType<typeof b.reexportSpecifier> => {
 	refuseUnheld('declaration.export.specifier', input, ['export', 'name'], ['typeOnly']);
 	return b.reexportSpecifier({
@@ -176115,13 +176227,14 @@ const declaration_member_constructor$408 = (
 		declaration_member_constructor$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor', input, ['parameters', 'statements']);
+	refuseUnheld('declaration.member.constructor', input, ['attributes', 'parameters', 'statements']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor$408_attributes),
 		parameters: b.formalParameters(
 			holdsNone('declaration.member.constructor.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -176144,13 +176257,14 @@ const declaration_member_constructor_private$408 = (
 		declaration_member_constructor_private$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.private', input, ['parameters', 'statements']);
+	refuseUnheld('declaration.member.constructor.private', input, ['attributes', 'parameters', 'statements']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.private.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor_private$408_attributes),
 		parameters: b.formalParameters(
 			holdsNone('declaration.member.constructor.private.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -176174,13 +176288,14 @@ const declaration_member_constructor_protected$408 = (
 		declaration_member_constructor_protected$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.protected', input, ['parameters', 'statements']);
+	refuseUnheld('declaration.member.constructor.protected', input, ['attributes', 'parameters', 'statements']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.protected.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor_protected$408_attributes),
 		parameters: b.formalParameters(
 			holdsNone('declaration.member.constructor.protected.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -176204,13 +176319,14 @@ const declaration_member_constructor_public$408 = (
 		declaration_member_constructor_public$Slots
 	>
 ): ReturnType<typeof b.constructorDeclaration> => {
-	refuseUnheld('declaration.member.constructor.public', input, ['parameters', 'statements']);
+	refuseUnheld('declaration.member.constructor.public', input, ['attributes', 'parameters', 'statements']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.public.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.constructorDeclaration({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor_public$408_attributes),
 		parameters: b.formalParameters(
 			holdsNone('declaration.member.constructor.public.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -176234,11 +176350,12 @@ const declaration_member_constructor_signature$409 = (
 		declaration_member_constructor_signature$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature', input, ['parameters']);
+	refuseUnheld('declaration.member.constructor.signature', input, ['attributes', 'parameters']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	return b.constructorSignature({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor_signature$409_attributes),
 		parameters: b.formalParameters(
 			holdsNone('declaration.member.constructor.signature.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -176255,11 +176372,12 @@ const declaration_member_constructor_signature_private$409 = (
 		declaration_member_constructor_signature_private$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature.private', input, ['parameters']);
+	refuseUnheld('declaration.member.constructor.signature.private', input, ['attributes', 'parameters']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.private.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	return b.constructorSignature({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor_signature_private$409_attributes),
 		parameters: b.formalParameters(
 			holdsNone('declaration.member.constructor.signature.private.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -176277,11 +176395,12 @@ const declaration_member_constructor_signature_protected$409 = (
 		declaration_member_constructor_signature_protected$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature.protected', input, ['parameters']);
+	refuseUnheld('declaration.member.constructor.signature.protected', input, ['attributes', 'parameters']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.protected.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	return b.constructorSignature({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor_signature_protected$409_attributes),
 		parameters: b.formalParameters(
 			holdsNone(
 				'declaration.member.constructor.signature.protected.parameters',
@@ -176303,11 +176422,12 @@ const declaration_member_constructor_signature_public$409 = (
 		declaration_member_constructor_signature_public$Slots
 	>
 ): ReturnType<typeof b.constructorSignature> => {
-	refuseUnheld('declaration.member.constructor.signature.public', input, ['parameters']);
+	refuseUnheld('declaration.member.constructor.signature.public', input, ['attributes', 'parameters']);
 	if (input.parameters === undefined) return missing('declaration.member.constructor.signature.public.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	return b.constructorSignature({
+		attributes: (input.attributes ?? []).map(declaration_member_constructor_signature_public$409_attributes),
 		parameters: b.formalParameters(
 			holdsNone('declaration.member.constructor.signature.public.parameters', parameters$first, input.parameters ?? [])
 				? undefined
@@ -182655,40 +182775,52 @@ const statement_export$432 = (
 const statement_export$500 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationNamed> => {
-	refuseUnheld('statement.export', input, ['exportClause'], ['typeOnly']);
+	refuseUnheld('statement.export', input, ['names'], ['typeOnly']);
+	if (input.names === undefined) return missing('statement.export.names');
+	const names$first = (input.names ?? [])[0];
+	const names$rest = (input.names ?? []).slice(1);
 	return b.exportDeclarationNamed({
-		exportClause:
-			input.exportClause === undefined
-				? missing('statement.export.exportClause')
-				: statement_export$500_exportClause(input.exportClause),
+		exportClause: b.exportClause(
+			holdsNone('statement.export.names', names$first, input.names ?? [])
+				? undefined
+				: b.exportSpecifiers(statement_export$500_names(names$first), ...names$rest.map(statement_export$500_names))
+		),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
 const statement_export$501 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationFrom> => {
-	refuseUnheld('statement.export', input, ['exportClause', 'module'], ['typeOnly']);
+	refuseUnheld('statement.export', input, ['module', 'names'], ['typeOnly']);
+	if (input.names === undefined) return missing('statement.export.names');
+	const names$first = (input.names ?? [])[0];
+	const names$rest = (input.names ?? []).slice(1);
 	return b.exportDeclarationFrom({
-		exportClause:
-			input.exportClause === undefined
-				? missing('statement.export.exportClause')
-				: statement_export$501_exportClause(input.exportClause),
 		source: input.module === undefined ? missing('statement.export.module') : statement_export$501_module(input.module),
+		exportClause: b.reexportClause(
+			holdsNone('statement.export.names', names$first, input.names ?? [])
+				? undefined
+				: b.reexportSpecifiers(statement_export$501_names(names$first), ...names$rest.map(statement_export$501_names))
+		),
 		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
 	});
 };
 const statement_export$502 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
 ): ReturnType<typeof b.exportDeclarationNamespace> => {
-	refuseUnheld('statement.export', input, ['exportClause', 'module'], ['typeOnly']);
-	return b.exportDeclarationNamespace({
-		exportClause:
-			input.exportClause === undefined
-				? missing('statement.export.exportClause')
-				: statement_export$502_exportClause(input.exportClause),
-		source: input.module === undefined ? missing('statement.export.module') : statement_export$502_module(input.module),
-		typeOnly: (input.$modifiers ?? []).includes('typeOnly')
-	});
+	refuseUnheld('statement.export', input, ['module', 'names'], ['typeOnly']);
+	if (input.names === undefined) return missing('statement.export.names');
+	const names$only = statement_export$502_names$only(input.names);
+	if (names$only !== undefined)
+		return b.exportDeclarationNamespace({
+			names: names$only,
+			source:
+				input.module === undefined ? missing('statement.export.module') : statement_export$502_module(input.module),
+			typeOnly: (input.$modifiers ?? []).includes('typeOnly')
+		});
+	if ((input.names ?? []).length > 1)
+		throw new Error('statement.export.names holds one value, not ' + (input.names ?? []).length);
+	throw noFormBuildsError('typescript', 'statement.export', input, []);
 };
 const statement_export$503 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -185912,12 +186044,12 @@ const statement_export = (
 		input.module !== undefined &&
 		input.attributes === undefined &&
 		input.declaration === undefined &&
-		input.exportClause === undefined &&
-		input.name === undefined
+		input.name === undefined &&
+		input.names === undefined
 	)
 		return statement_export$503(input);
 	if (
-		input.exportClause !== undefined &&
+		input.names !== undefined &&
 		input.attributes === undefined &&
 		input.declaration === undefined &&
 		input.module === undefined &&
@@ -185928,25 +186060,24 @@ const statement_export = (
 		input.name !== undefined &&
 		input.attributes === undefined &&
 		input.declaration === undefined &&
-		input.exportClause === undefined &&
-		input.module === undefined
+		input.module === undefined &&
+		input.names === undefined
 	)
 		return statement_export$432(input);
 	if (
-		(input.exportClause === undefined ||
-			[396].includes(statement_export$501_exportClause$kind(input.exportClause) ?? -1)) &&
-		input.exportClause !== undefined &&
+		(input.names ?? []).every((item) => [392].includes(statement_export$501_names$kind(item) ?? -1)) &&
 		input.module !== undefined &&
+		input.names !== undefined &&
 		input.attributes === undefined &&
 		input.declaration === undefined &&
 		input.name === undefined
 	)
 		return statement_export$501(input);
 	if (
-		(input.exportClause === undefined ||
-			[194].includes(statement_export$502_exportClause$kind(input.exportClause) ?? -1)) &&
-		input.exportClause !== undefined &&
+		(input.names ?? []).length > 0 &&
+		(input.names ?? []).every((item) => [194].includes(statement_export$502_names$kind(item) ?? -1)) &&
 		input.module !== undefined &&
+		input.names !== undefined &&
 		input.attributes === undefined &&
 		input.declaration === undefined &&
 		input.name === undefined

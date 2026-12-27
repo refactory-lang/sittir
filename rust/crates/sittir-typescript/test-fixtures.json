@@ -10172,8 +10172,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "private async() {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly private async() {} }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, private async() {} };"
   },
   {
     "expectedOutput": "get(): Result {}",
@@ -10218,8 +10218,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "get(): Result {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly get(): Result {} }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, get(): Result {} };"
   },
   {
     "expectedOutput": "private set(plugin) {}",
@@ -10277,8 +10277,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "private set(plugin) {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly private set(plugin) {} }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, private set(plugin) {} };"
   },
   {
     "expectedOutput": "()",
@@ -16409,8 +16409,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "method() {\n  }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly method() {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, method() {}\n };"
   },
   {
     "expectedOutput": "()",
@@ -18325,8 +18325,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "fooBar(@required param: any, @optional param2?: any) {\n  }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly fooBar(@required param: any, @optional param2?: any) {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, fooBar(@required param: any, @optional param2?: any) {}\n };"
   },
   {
     "expectedOutput": "(@required param: any, @optional param2?: any)",
@@ -19931,8 +19931,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "static one(a) { return a; }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly static one(a) {\n  return a;\n} }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, static one(a) {\n  return a;\n} };"
   },
   {
     "expectedOutput": "two(b) {\n  return b;\n}",
@@ -19998,8 +19998,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "two(b) { return b; }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly two(b) {\n  return b;\n} }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, two(b) {\n  return b;\n} };"
   },
   {
     "expectedOutput": "three(c) {\n  return c;\n}\n",
@@ -20065,8 +20065,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "three(c) { return c; }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly three(c) {\n  return c;\n}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, three(c) {\n  return c;\n}\n };"
   },
   {
     "expectedOutput": "(a)",
@@ -22988,8 +22988,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "move(): void {\n        console.log(\"roaming the earth...\");\n    }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly move(): void {\n    console.log(\"roaming the earth...\");\n}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, move(): void {\n    console.log(\"roaming the earth...\");\n}\n };"
   },
   {
     "expectedOutput": "{\n    console.log(\"roaming the earth...\");\n}\n",
@@ -23665,8 +23665,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "method2() { }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly method2() {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, method2() {}\n };"
   },
   {
     "expectedOutput": "()",
@@ -29223,8 +29223,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "public bar()\n  {\n  }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly public bar() {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, public bar() {}\n };"
   },
   {
     "expectedOutput": "()",
@@ -29956,8 +29956,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "override baz() {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly override baz() {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, override baz() {}\n };"
   },
   {
     "expectedOutput": "{}\n",
@@ -44392,6 +44392,7 @@
             "_members": [
               {
                 "$type": 408,
+                "_attributes": [],
                 "_body": {
                   "$type": 213,
                   "_statements": [
@@ -44587,6 +44588,7 @@
         "_members": [
           {
             "$type": 408,
+            "_attributes": [],
             "_body": {
               "$type": 213,
               "_statements": [
@@ -44901,6 +44903,7 @@
       "_members": [
         {
           "$type": 408,
+          "_attributes": [],
           "_body": {
             "$type": 213,
             "_statements": [
@@ -45064,6 +45067,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 408,
+      "_attributes": [],
       "_body": {
         "$type": 213,
         "_statements": [
@@ -45886,8 +45890,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "public toString() {\n        return super.toString() + \" y=\" + this.y;\n    }",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly public toString() {\n    return super.toString() + \" y=\" + this.y;\n}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, public toString() {\n    return super.toString() + \" y=\" + this.y;\n}\n };"
   },
   {
     "expectedOutput": "return super.toString() + \" y=\" + this.y;",
@@ -72455,8 +72459,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "test(): this is T {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly test(): this is T {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, test(): this is T {}\n };"
   },
   {
     "expectedOutput": ": this is T",
@@ -90430,6 +90434,7 @@
                     }
                   },
                   "$type": 409,
+                  "_attributes": [],
                   "_parameters": {
                     "$type": 290,
                     "_elements": {
@@ -91208,6 +91213,7 @@
                 }
               },
               "$type": 409,
+              "_attributes": [],
               "_parameters": {
                 "$type": 290,
                 "_elements": {
@@ -91682,6 +91688,7 @@
               }
             },
             "$type": 409,
+            "_attributes": [],
             "_parameters": {
               "$type": 290,
               "_elements": {
@@ -91840,6 +91847,7 @@
             }
           },
           "$type": 409,
+          "_attributes": [],
           "_parameters": {
             "$type": 290,
             "_elements": {
@@ -94436,6 +94444,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 409,
+      "_attributes": [],
       "_parameters": {
         "$type": 290,
         "_elements": {
@@ -97060,7 +97069,7 @@
       "_statements": [
         {
           "$type": 502,
-          "_export_clause": {
+          "_names": {
             "$type": 194,
             "_module_export_name": {
               "$text": "ns",
@@ -97087,7 +97096,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (export_declaration_namespace export_clause: (namespace_export (identifier)) source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(program statements: (export_declaration_namespace names: (namespace_export (identifier)) source: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "\nexport type * as ns from './y.ts';\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -97101,7 +97110,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 502,
-      "_export_clause": {
+      "_names": {
         "$type": 194,
         "_module_export_name": {
           "$text": "ns",
@@ -97126,7 +97135,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(export_declaration_namespace export_clause: (namespace_export (identifier)) source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(export_declaration_namespace names: (namespace_export (identifier)) source: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "export type * as ns from './y.ts';",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -97157,8 +97166,8 @@
     "kind": "roundtrip",
     "pattern": "namespace_export",
     "sourceIn": "* as ns",
-    "wrappedOffset": 12,
-    "wrappedText": "export type * as ns from './y.ts';"
+    "wrappedOffset": 7,
+    "wrappedText": "export * as ns from \"m\";"
   },
   {
     "expectedOutput": "'./y.ts'",
@@ -116532,8 +116541,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "m\n  (x: number) {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly m(x: number) {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, m(x: number) {}\n };"
   },
   {
     "expectedOutput": "{}\n",
@@ -130514,8 +130523,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "m(this: C) {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly m(this: C) {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, m(this: C) {}\n };"
   },
   {
     "expectedOutput": "m(this: string) {}",
@@ -130566,8 +130575,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "m(this: string) {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly m(this: string) {} }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, m(this: string) {} };"
   },
   {
     "expectedOutput": "constructor(this: string) {}\n",
@@ -130618,8 +130627,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "constructor(this: string) {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly constructor(this: string) {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, constructor(this: string) {}\n };"
   },
   {
     "expectedOutput": "{ m(this: string) {}, constructor(this: string) {} }",
@@ -131452,6 +131461,7 @@
             "_members": [
               {
                 "$type": 408,
+                "_attributes": [],
                 "_body": {
                   "$type": 213,
                   "_statements": [],
@@ -131518,6 +131528,7 @@
             "_members": [
               {
                 "$type": 409,
+                "_attributes": [],
                 "_parameters": {
                   "$type": 290,
                   "_elements": {
@@ -131548,6 +131559,7 @@
               },
               {
                 "$type": 408,
+                "_attributes": [],
                 "_body": {
                   "$type": 213,
                   "_statements": [],
@@ -131599,6 +131611,7 @@
                 {
                   "$type": 409,
                   "_accessibility_modifier": 53,
+                  "_attributes": [],
                   "_parameters": {
                     "$type": 290
                   },
@@ -131624,6 +131637,7 @@
                 {
                   "$type": 409,
                   "_accessibility_modifier": 54,
+                  "_attributes": [],
                   "_parameters": {
                     "$type": 290,
                     "_elements": {
@@ -131672,6 +131686,7 @@
                 {
                   "$type": 409,
                   "_accessibility_modifier": 52,
+                  "_attributes": [],
                   "_parameters": {
                     "$type": 290
                   },
@@ -131694,6 +131709,7 @@
             "_members": [
               {
                 "$type": 408,
+                "_attributes": [],
                 "_body": {
                   "$type": 213,
                   "_statements": [],
@@ -131833,6 +131849,7 @@
         "_members": [
           {
             "$type": 408,
+            "_attributes": [],
             "_body": {
               "$type": 213,
               "_statements": [],
@@ -131917,6 +131934,7 @@
         "_members": [
           {
             "$type": 409,
+            "_attributes": [],
             "_parameters": {
               "$type": 290,
               "_elements": {
@@ -131947,6 +131965,7 @@
           },
           {
             "$type": 408,
+            "_attributes": [],
             "_body": {
               "$type": 213,
               "_statements": [],
@@ -132014,6 +132033,7 @@
           {
             "$type": 409,
             "_accessibility_modifier": 53,
+            "_attributes": [],
             "_parameters": {
               "$type": 290
             },
@@ -132054,6 +132074,7 @@
           {
             "$type": 409,
             "_accessibility_modifier": 54,
+            "_attributes": [],
             "_parameters": {
               "$type": 290,
               "_elements": {
@@ -132117,6 +132138,7 @@
           {
             "$type": 409,
             "_accessibility_modifier": 52,
+            "_attributes": [],
             "_parameters": {
               "$type": 290
             },
@@ -132156,6 +132178,7 @@
         "_members": [
           {
             "$type": 408,
+            "_attributes": [],
             "_body": {
               "$type": 213,
               "_statements": [],
@@ -132196,6 +132219,7 @@
       "_members": [
         {
           "$type": 408,
+          "_attributes": [],
           "_body": {
             "$type": 213,
             "_statements": [],
@@ -132271,6 +132295,7 @@
       "_members": [
         {
           "$type": 409,
+          "_attributes": [],
           "_parameters": {
             "$type": 290,
             "_elements": {
@@ -132301,6 +132326,7 @@
         },
         {
           "$type": 408,
+          "_attributes": [],
           "_body": {
             "$type": 213,
             "_statements": [],
@@ -132359,6 +132385,7 @@
         {
           "$type": 409,
           "_accessibility_modifier": 53,
+          "_attributes": [],
           "_parameters": {
             "$type": 290
           },
@@ -132390,6 +132417,7 @@
         {
           "$type": 409,
           "_accessibility_modifier": 54,
+          "_attributes": [],
           "_parameters": {
             "$type": 290,
             "_elements": {
@@ -132444,6 +132472,7 @@
         {
           "$type": 409,
           "_accessibility_modifier": 52,
+          "_attributes": [],
           "_parameters": {
             "$type": 290
           },
@@ -132474,6 +132503,7 @@
       "_members": [
         {
           "$type": 408,
+          "_attributes": [],
           "_body": {
             "$type": 213,
             "_statements": [],
@@ -132505,6 +132535,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 408,
+      "_attributes": [],
       "_body": {
         "$type": 213,
         "_statements": [],
@@ -132575,6 +132606,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 408,
+      "_attributes": [],
       "_body": {
         "$type": 213,
         "_statements": [],
@@ -132627,6 +132659,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 408,
+      "_attributes": [],
       "_body": {
         "$type": 213,
         "_statements": [],
@@ -133633,6 +133666,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 409,
+      "_attributes": [],
       "_parameters": {
         "$type": 290,
         "_elements": {
@@ -133682,6 +133716,7 @@
     "input": {
       "$type": 409,
       "_accessibility_modifier": 53,
+      "_attributes": [],
       "_parameters": {
         "$type": 290
       },
@@ -133708,6 +133743,7 @@
     "input": {
       "$type": 409,
       "_accessibility_modifier": 54,
+      "_attributes": [],
       "_parameters": {
         "$type": 290,
         "_elements": {
@@ -133757,6 +133793,7 @@
     "input": {
       "$type": 409,
       "_accessibility_modifier": 52,
+      "_attributes": [],
       "_parameters": {
         "$type": 290
       },
@@ -133791,6 +133828,7 @@
             {
               "$type": 409,
               "_accessibility_modifier": 53,
+              "_attributes": [],
               "_parameters": {
                 "$type": 290
               },
@@ -133834,6 +133872,7 @@
             {
               "$type": 409,
               "_accessibility_modifier": 54,
+              "_attributes": [],
               "_parameters": {
                 "$type": 290,
                 "_elements": {
@@ -133900,6 +133939,7 @@
             {
               "$type": 409,
               "_accessibility_modifier": 52,
+              "_attributes": [],
               "_parameters": {
                 "$type": 290
               },
@@ -137367,8 +137407,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "instanceof() {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly instanceof() {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, instanceof() {}\n };"
   },
   {
     "expectedOutput": "{}\n",
@@ -141685,8 +141725,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "export() {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly export() {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, export() {}\n };"
   },
   {
     "expectedOutput": "new() {}\n",
@@ -141724,8 +141764,8 @@
     "kind": "roundtrip",
     "pattern": "method_definition_plain",
     "sourceIn": "new() {}",
-    "wrappedOffset": 21,
-    "wrappedText": "class _C { @readonly new() {}\n }"
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, new() {}\n };"
   },
   {
     "expectedOutput": "\nx = a ? .5 : b;\ny = a?.b ? c : d;\n",
@@ -142188,5 +142228,1967 @@
     "sourceIn": "a?.b",
     "wrappedOffset": 8,
     "wrappedText": "let _ = a?.b;"
+  },
+  {
+    "expectedOutput": "\nclass A {\n  @d\n  constructor() {}\n}\n\nclass B {\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$errors": [],
+      "$type": 192,
+      "_statements": [
+        {
+          "$type": 248,
+          "_attributes": [],
+          "_body": {
+            "$type": 289,
+            "_members": [
+              {
+                "$type": 408,
+                "_attributes": [
+                  {
+                    "$type": 287,
+                    "_expression": {
+                      "$text": "d",
+                      "$type": 1
+                    }
+                  }
+                ],
+                "_body": {
+                  "$type": 213,
+                  "_statements": [],
+                  "_terminator": 170
+                },
+                "_parameters": {
+                  "$type": 290
+                }
+              }
+            ]
+          },
+          "_name": {
+            "$text": "A",
+            "$type": 1
+          },
+          "_terminator": 170
+        },
+        {
+          "$type": 248,
+          "_attributes": [],
+          "_body": {
+            "$type": 289,
+            "_members": [
+              {
+                "$type": 409,
+                "_accessibility_modifier": 52,
+                "_attributes": [
+                  {
+                    "$type": 287,
+                    "_expression": {
+                      "$text": "d",
+                      "$type": 1
+                    }
+                  },
+                  {
+                    "$type": 287,
+                    "_expression": {
+                      "$type": 288,
+                      "_arguments": {
+                        "$type": 286,
+                        "_elements": []
+                      },
+                      "_function": {
+                        "$text": "e",
+                        "$type": 1
+                      }
+                    }
+                  }
+                ],
+                "_parameters": {
+                  "$type": 290,
+                  "_elements": {
+                    "$type": 377,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 327,
+                        "_attributes": [],
+                        "_name": {
+                          "$type": 263,
+                          "_content": {
+                            "$text": "a",
+                            "$type": 1
+                          }
+                        },
+                        "_override": false,
+                        "_readonly": false,
+                        "_type": {
+                          "$type": 330,
+                          "_type": 61
+                        }
+                      }
+                    ]
+                  }
+                },
+                "_terminator": 48
+              },
+              {
+                "$type": 408,
+                "_attributes": [
+                  {
+                    "$type": 287,
+                    "_expression": {
+                      "$text": "d",
+                      "$type": 1
+                    }
+                  }
+                ],
+                "_body": {
+                  "$type": 213,
+                  "_statements": [],
+                  "_terminator": 170
+                },
+                "_parameters": {
+                  "$type": 290,
+                  "_elements": {
+                    "$type": 377,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$type": 328,
+                        "_attributes": [],
+                        "_name": {
+                          "$type": 263,
+                          "_content": {
+                            "$text": "a",
+                            "$type": 1
+                          }
+                        },
+                        "_override": false,
+                        "_readonly": false,
+                        "_type": {
+                          "$type": 330,
+                          "_type": 61
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "_name": {
+            "$text": "B",
+            "$type": 1
+          },
+          "_terminator": 170
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program statements: (class_declaration name: (identifier) body: (class_body members: (constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)) statements: (class_declaration name: (identifier) body: (class_body members: (constructor_signature attributes: (decorator expression: (identifier)) attributes: (decorator expression: (decorator_call_expression function: (identifier) arguments: (arguments))) accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))))) members: (constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "\nclass A {\n  @d\n  constructor() {}\n}\n\nclass B {\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nclass A {\n  @d\n  constructor() {}\n}\n\nclass B {\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}\n"
+  },
+  {
+    "expectedOutput": "class A {\n  @d\n  constructor() {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 248,
+      "_attributes": [],
+      "_body": {
+        "$type": 289,
+        "_members": [
+          {
+            "$type": 408,
+            "_attributes": [
+              {
+                "$type": 287,
+                "_expression": {
+                  "$text": "d",
+                  "$type": 1
+                }
+              }
+            ],
+            "_body": {
+              "$type": 213,
+              "_statements": [],
+              "_terminator": 170
+            },
+            "_parameters": {
+              "$type": 290
+            }
+          }
+        ]
+      },
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      },
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "class_declaration",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "class A {\n  @d\n  constructor() {}\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_declaration",
+    "sourceIn": "class A { @d constructor() {} }",
+    "wrappedOffset": 0,
+    "wrappedText": "class A {\n  @d\n  constructor() {}\n}\n"
+  },
+  {
+    "expectedOutput": "class B {\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 248,
+      "_attributes": [],
+      "_body": {
+        "$type": 289,
+        "_members": [
+          {
+            "$type": 409,
+            "_accessibility_modifier": 52,
+            "_attributes": [
+              {
+                "$type": 287,
+                "_expression": {
+                  "$text": "d",
+                  "$type": 1
+                }
+              },
+              {
+                "$type": 287,
+                "_expression": {
+                  "$type": 288,
+                  "_arguments": {
+                    "$type": 286,
+                    "_elements": []
+                  },
+                  "_function": {
+                    "$text": "e",
+                    "$type": 1
+                  }
+                }
+              }
+            ],
+            "_parameters": {
+              "$type": 290,
+              "_elements": {
+                "$type": 377,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 327,
+                    "_attributes": [],
+                    "_name": {
+                      "$type": 263,
+                      "_content": {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    },
+                    "_override": false,
+                    "_readonly": false,
+                    "_type": {
+                      "$type": 330,
+                      "_type": 61
+                    }
+                  }
+                ]
+              }
+            },
+            "_terminator": 48
+          },
+          {
+            "$type": 408,
+            "_attributes": [
+              {
+                "$type": 287,
+                "_expression": {
+                  "$text": "d",
+                  "$type": 1
+                }
+              }
+            ],
+            "_body": {
+              "$type": 213,
+              "_statements": [],
+              "_terminator": 170
+            },
+            "_parameters": {
+              "$type": 290,
+              "_elements": {
+                "$type": 377,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$type": 328,
+                    "_attributes": [],
+                    "_name": {
+                      "$type": 263,
+                      "_content": {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    },
+                    "_override": false,
+                    "_readonly": false,
+                    "_type": {
+                      "$type": 330,
+                      "_type": 61
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "_name": {
+        "$text": "B",
+        "$type": 1
+      },
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "class_declaration",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (constructor_signature attributes: (decorator expression: (identifier)) attributes: (decorator expression: (decorator_call_expression function: (identifier) arguments: (arguments))) accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))))) members: (constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block terminator: (automatic_semicolon)))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "class B {\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_declaration",
+    "sourceIn": "class B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }",
+    "wrappedOffset": 0,
+    "wrappedText": "class B {\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}\n"
+  },
+  {
+    "expectedOutput": "{\n  @d\n  constructor() {}\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 289,
+      "_members": [
+        {
+          "$type": 408,
+          "_attributes": [
+            {
+              "$type": 287,
+              "_expression": {
+                "$text": "d",
+                "$type": 1
+              }
+            }
+          ],
+          "_body": {
+            "$type": 213,
+            "_statements": [],
+            "_terminator": 170
+          },
+          "_parameters": {
+            "$type": 290
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "class_body",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body members: (constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon))))",
+    "expectedSourceOut": "{\n  @d\n  constructor() {}\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body",
+    "sourceIn": "{ @d constructor() {} }",
+    "wrappedOffset": 9,
+    "wrappedText": "class _C {\n  @d\n  constructor() {}\n}"
+  },
+  {
+    "expectedOutput": "{\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 289,
+      "_members": [
+        {
+          "$type": 409,
+          "_accessibility_modifier": 52,
+          "_attributes": [
+            {
+              "$type": 287,
+              "_expression": {
+                "$text": "d",
+                "$type": 1
+              }
+            },
+            {
+              "$type": 287,
+              "_expression": {
+                "$type": 288,
+                "_arguments": {
+                  "$type": 286,
+                  "_elements": []
+                },
+                "_function": {
+                  "$text": "e",
+                  "$type": 1
+                }
+              }
+            }
+          ],
+          "_parameters": {
+            "$type": 290,
+            "_elements": {
+              "$type": 377,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 327,
+                  "_attributes": [],
+                  "_name": {
+                    "$type": 263,
+                    "_content": {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  },
+                  "_override": false,
+                  "_readonly": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 61
+                  }
+                }
+              ]
+            }
+          },
+          "_terminator": 48
+        },
+        {
+          "$type": 408,
+          "_attributes": [
+            {
+              "$type": 287,
+              "_expression": {
+                "$text": "d",
+                "$type": 1
+              }
+            }
+          ],
+          "_body": {
+            "$type": 213,
+            "_statements": [],
+            "_terminator": 170
+          },
+          "_parameters": {
+            "$type": 290,
+            "_elements": {
+              "$type": 377,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 328,
+                  "_attributes": [],
+                  "_name": {
+                    "$type": 263,
+                    "_content": {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  },
+                  "_override": false,
+                  "_readonly": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 61
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "class_body",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body members: (constructor_signature attributes: (decorator expression: (identifier)) attributes: (decorator expression: (decorator_call_expression function: (identifier) arguments: (arguments))) accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))))) members: (constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block terminator: (automatic_semicolon))))",
+    "expectedSourceOut": "{\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body",
+    "sourceIn": "{ @d @e() public constructor(a: string); @d constructor(a?: string) {} }",
+    "wrappedOffset": 9,
+    "wrappedText": "class _C {\n  @d\n  @e()\n  public constructor(a: string);\n  @d\n  constructor(a?: string) {}\n}"
+  },
+  {
+    "expectedOutput": "@d\nconstructor() {}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 408,
+      "_attributes": [
+        {
+          "$type": 287,
+          "_expression": {
+            "$text": "d",
+            "$type": 1
+          }
+        }
+      ],
+      "_body": {
+        "$type": 213,
+        "_statements": [],
+        "_terminator": 170
+      },
+      "_parameters": {
+        "$type": 290
+      }
+    },
+    "kind": "render",
+    "pattern": "constructor_declaration",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "@d\nconstructor() {}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constructor_declaration",
+    "sourceIn": "@d constructor() {}",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { @d\nconstructor() {}\n }"
+  },
+  {
+    "expectedOutput": "@d\nconstructor(a?: string) {}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 408,
+      "_attributes": [
+        {
+          "$type": 287,
+          "_expression": {
+            "$text": "d",
+            "$type": 1
+          }
+        }
+      ],
+      "_body": {
+        "$type": 213,
+        "_statements": [],
+        "_terminator": 170
+      },
+      "_parameters": {
+        "$type": 290,
+        "_elements": {
+          "$type": 377,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 328,
+              "_attributes": [],
+              "_name": {
+                "$type": 263,
+                "_content": {
+                  "$text": "a",
+                  "$type": 1
+                }
+              },
+              "_override": false,
+              "_readonly": false,
+              "_type": {
+                "$type": 330,
+                "_type": 61
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "constructor_declaration",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constructor_declaration attributes: (decorator expression: (identifier)) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))) body: (statement_block terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "@d\nconstructor(a?: string) {}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constructor_declaration",
+    "sourceIn": "@d constructor(a?: string) {}",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { @d\nconstructor(a?: string) {}\n }"
+  },
+  {
+    "expectedOutput": "@d",
+    "grammar": "typescript",
+    "input": {
+      "$type": 287,
+      "_expression": {
+        "$text": "d",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "decorator",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorator expression: (identifier))",
+    "expectedSourceOut": "@d",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "decorator",
+    "sourceIn": "@d",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(@d param: any) {}"
+  },
+  {
+    "expectedOutput": "@d",
+    "grammar": "typescript",
+    "input": {
+      "$type": 287,
+      "_expression": {
+        "$text": "d",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "decorator",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorator expression: (identifier))",
+    "expectedSourceOut": "@d",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "decorator",
+    "sourceIn": "@d",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(@d param: any) {}"
+  },
+  {
+    "expectedOutput": "@e()",
+    "grammar": "typescript",
+    "input": {
+      "$type": 287,
+      "_expression": {
+        "$type": 288,
+        "_arguments": {
+          "$type": 286,
+          "_elements": []
+        },
+        "_function": {
+          "$text": "e",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "decorator",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorator expression: (decorator_call_expression function: (identifier) arguments: (arguments)))",
+    "expectedSourceOut": "@e()",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "decorator",
+    "sourceIn": "@e()",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(@e() param: any) {}"
+  },
+  {
+    "expectedOutput": "@d",
+    "grammar": "typescript",
+    "input": {
+      "$type": 287,
+      "_expression": {
+        "$text": "d",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "decorator",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorator expression: (identifier))",
+    "expectedSourceOut": "@d",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "decorator",
+    "sourceIn": "@d",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(@d param: any) {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "typescript",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 14,
+    "wrappedText": "type _X = new ()\n=> T;"
+  },
+  {
+    "expectedOutput": "(a: string)",
+    "grammar": "typescript",
+    "input": {
+      "$type": 290,
+      "_elements": {
+        "$type": 377,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 327,
+            "_attributes": [],
+            "_name": {
+              "$type": 263,
+              "_content": {
+                "$text": "a",
+                "$type": 1
+              }
+            },
+            "_override": false,
+            "_readonly": false,
+            "_type": {
+              "$type": 330,
+              "_type": 61
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))))",
+    "expectedSourceOut": "(a: string)",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "(a: string)",
+    "wrappedOffset": 14,
+    "wrappedText": "type _X = new (a: string)\n=> T;"
+  },
+  {
+    "expectedOutput": "(a?: string)",
+    "grammar": "typescript",
+    "input": {
+      "$type": 290,
+      "_elements": {
+        "$type": 377,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 328,
+            "_attributes": [],
+            "_name": {
+              "$type": 263,
+              "_content": {
+                "$text": "a",
+                "$type": 1
+              }
+            },
+            "_override": false,
+            "_readonly": false,
+            "_type": {
+              "$type": 330,
+              "_type": 61
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters elements: (formal_parameters_elements item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))))",
+    "expectedSourceOut": "(a?: string)",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "(a?: string)",
+    "wrappedOffset": 14,
+    "wrappedText": "type _X = new (a?: string)\n=> T;"
+  },
+  {
+    "expectedOutput": "{}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 213,
+      "_statements": [],
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "statement_block",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(statement_block terminator: (automatic_semicolon))",
+    "expectedSourceOut": "{}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "statement_block",
+    "sourceIn": "{}",
+    "wrappedOffset": 0,
+    "wrappedText": "{}\n"
+  },
+  {
+    "expectedOutput": "{}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 213,
+      "_statements": [],
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "statement_block",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(statement_block terminator: (automatic_semicolon))",
+    "expectedSourceOut": "{}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "statement_block",
+    "sourceIn": "{}",
+    "wrappedOffset": 0,
+    "wrappedText": "{}\n"
+  },
+  {
+    "expectedOutput": "@d\n@e()\npublic constructor(a: string);",
+    "grammar": "typescript",
+    "input": {
+      "$type": 409,
+      "_accessibility_modifier": 52,
+      "_attributes": [
+        {
+          "$type": 287,
+          "_expression": {
+            "$text": "d",
+            "$type": 1
+          }
+        },
+        {
+          "$type": 287,
+          "_expression": {
+            "$type": 288,
+            "_arguments": {
+              "$type": 286,
+              "_elements": []
+            },
+            "_function": {
+              "$text": "e",
+              "$type": 1
+            }
+          }
+        }
+      ],
+      "_parameters": {
+        "$type": 290,
+        "_elements": {
+          "$type": 377,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 327,
+              "_attributes": [],
+              "_name": {
+                "$type": 263,
+                "_content": {
+                  "$text": "a",
+                  "$type": 1
+                }
+              },
+              "_override": false,
+              "_readonly": false,
+              "_type": {
+                "$type": 330,
+                "_type": 61
+              }
+            }
+          ]
+        }
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "constructor_signature",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(constructor_signature attributes: (decorator expression: (identifier)) attributes: (decorator expression: (decorator_call_expression function: (identifier) arguments: (arguments))) accessibility_modifier: (accessibility_modifier) name: (identifier) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))))",
+    "expectedSourceOut": "@d\n@e()\npublic constructor(a: string);",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "constructor_signature",
+    "sourceIn": "@d @e() public constructor(a: string);",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { @d\n@e()\npublic constructor(a: string); }"
+  },
+  {
+    "expectedOutput": "e()",
+    "grammar": "typescript",
+    "input": {
+      "$type": 288,
+      "_arguments": {
+        "$type": 286,
+        "_elements": []
+      },
+      "_function": {
+        "$text": "e",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "decorator_call_expression",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decorator_call_expression function: (identifier) arguments: (arguments))",
+    "expectedSourceOut": "e()",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "decorator_call_expression",
+    "sourceIn": "e()",
+    "wrappedOffset": 1,
+    "wrappedText": "@e()\nclass _W {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "typescript",
+    "input": {
+      "$type": 286,
+      "_elements": []
+    },
+    "kind": "render",
+    "pattern": "arguments",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(arguments)",
+    "expectedSourceOut": "()",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "arguments",
+    "sourceIn": "()",
+    "wrappedOffset": 2,
+    "wrappedText": "_f();"
+  },
+  {
+    "expectedOutput": "a: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 377,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 327,
+          "_attributes": [],
+          "_name": {
+            "$type": 263,
+            "_content": {
+              "$text": "a",
+              "$type": 1
+            }
+          },
+          "_override": false,
+          "_readonly": false,
+          "_type": {
+            "$type": 330,
+            "_type": 61
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "formal_parameters_elements",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "a: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters_elements",
+    "sourceIn": "a: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(a: string) {}"
+  },
+  {
+    "expectedOutput": "a?: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 377,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 328,
+          "_attributes": [],
+          "_name": {
+            "$type": 263,
+            "_content": {
+              "$text": "a",
+              "$type": 1
+            }
+          },
+          "_override": false,
+          "_readonly": false,
+          "_type": {
+            "$type": 330,
+            "_type": 61
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "formal_parameters_elements",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters_elements item: (optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "a?: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters_elements",
+    "sourceIn": "a?: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(a?: string) {}"
+  },
+  {
+    "expectedOutput": "a: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 327,
+      "_attributes": [],
+      "_name": {
+        "$type": 263,
+        "_content": {
+          "$text": "a",
+          "$type": 1
+        }
+      },
+      "_override": false,
+      "_readonly": false,
+      "_type": {
+        "$type": 330,
+        "_type": 61
+      }
+    },
+    "kind": "render",
+    "pattern": "required_parameter",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "a: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "required_parameter",
+    "sourceIn": "a: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(a: string) {}"
+  },
+  {
+    "expectedOutput": "a",
+    "grammar": "typescript",
+    "input": {
+      "$type": 263,
+      "_content": {
+        "$text": "a",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "_lhs_expression",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(lhs_expression (identifier))",
+    "expectedSourceOut": "a",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "_lhs_expression",
+    "sourceIn": "a",
+    "wrappedOffset": 1,
+    "wrappedText": "(a = null);"
+  },
+  {
+    "expectedOutput": "a",
+    "grammar": "typescript",
+    "input": {
+      "$type": 263,
+      "_content": {
+        "$text": "a",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "_lhs_expression",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(lhs_expression (identifier))",
+    "expectedSourceOut": "a",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "_lhs_expression",
+    "sourceIn": "a",
+    "wrappedOffset": 1,
+    "wrappedText": "(a = null);"
+  },
+  {
+    "expectedOutput": ": string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 61
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": string",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: string;"
+  },
+  {
+    "expectedOutput": ": string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 61
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": string",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: string;"
+  },
+  {
+    "expectedOutput": "a?: string",
+    "grammar": "typescript",
+    "input": {
+      "$type": 328,
+      "_attributes": [],
+      "_name": {
+        "$type": 263,
+        "_content": {
+          "$text": "a",
+          "$type": 1
+        }
+      },
+      "_override": false,
+      "_readonly": false,
+      "_type": {
+        "$type": 330,
+        "_type": 61
+      }
+    },
+    "kind": "render",
+    "pattern": "optional_parameter",
+    "source": "\nclass A { @d constructor() {} }\nclass B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(optional_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "a?: string",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "optional_parameter",
+    "sourceIn": "a?: string",
+    "wrappedOffset": 12,
+    "wrappedText": "function _f(a?: string) {}"
+  },
+  {
+    "expectedOutput": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n",
+    "grammar": "typescript",
+    "input": {
+      "$errors": [],
+      "$type": 192,
+      "_statements": [
+        {
+          "$type": 500,
+          "_export_clause": {
+            "$type": 195
+          },
+          "_terminator": 48,
+          "_type_only": false
+        },
+        {
+          "$type": 501,
+          "_export_clause": {
+            "$type": 396
+          },
+          "_source": {
+            "$type": 436,
+            "_elements": [
+              {
+                "$text": "m",
+                "$type": 107
+              }
+            ]
+          },
+          "_terminator": 48,
+          "_type_only": false
+        },
+        {
+          "$type": 503,
+          "_source": {
+            "$type": 436,
+            "_elements": [
+              {
+                "$text": "m",
+                "$type": 107
+              }
+            ]
+          },
+          "_terminator": 48,
+          "_type_only": false
+        },
+        {
+          "$type": 502,
+          "_names": {
+            "$type": 194,
+            "_module_export_name": {
+              "$text": "ns",
+              "$type": 1
+            }
+          },
+          "_source": {
+            "$type": 436,
+            "_elements": [
+              {
+                "$text": "m",
+                "$type": 107
+              }
+            ]
+          },
+          "_terminator": 48,
+          "_type_only": false
+        },
+        {
+          "$type": 500,
+          "_export_clause": {
+            "$type": 195,
+            "_export_specifiers": {
+              "$type": 374,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 196,
+                  "_name": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type_only": false
+                }
+              ]
+            }
+          },
+          "_terminator": 48,
+          "_type_only": false
+        },
+        {
+          "$type": 501,
+          "_export_clause": {
+            "$type": 396,
+            "_specifiers": {
+              "$type": 395,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 392,
+                  "_name": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_type_only": false
+                }
+              ]
+            }
+          },
+          "_source": {
+            "$type": 436,
+            "_elements": [
+              {
+                "$text": "m",
+                "$type": 107
+              }
+            ]
+          },
+          "_terminator": 48,
+          "_type_only": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program statements: (export_declaration_named export_clause: (export_clause)) statements: (export_declaration_from export_clause: (reexport_clause) source: (string_double elements: (string_fragment))) statements: (export_declaration_all source: (string_double elements: (string_fragment))) statements: (export_declaration_namespace names: (namespace_export (identifier)) source: (string_double elements: (string_fragment))) statements: (export_declaration_named export_clause: (export_clause (export_specifiers item: (export_specifier name: (identifier))))) statements: (export_declaration_from export_clause: (reexport_clause specifiers: (reexport_specifiers item: (reexport_specifier name: (identifier)))) source: (string_double elements: (string_fragment))))",
+    "expectedSourceOut": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "expectedOutput": "export {};",
+    "grammar": "typescript",
+    "input": {
+      "$type": 500,
+      "_export_clause": {
+        "$type": 195
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_named",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_named export_clause: (export_clause))",
+    "expectedSourceOut": "export {};",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_named",
+    "sourceIn": "export {};",
+    "wrappedOffset": 0,
+    "wrappedText": "export {};"
+  },
+  {
+    "expectedOutput": "export { a };",
+    "grammar": "typescript",
+    "input": {
+      "$type": 500,
+      "_export_clause": {
+        "$type": 195,
+        "_export_specifiers": {
+          "$type": 374,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 196,
+              "_name": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_type_only": false
+            }
+          ]
+        }
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_named",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_named export_clause: (export_clause (export_specifiers item: (export_specifier name: (identifier)))))",
+    "expectedSourceOut": "export { a };",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_named",
+    "sourceIn": "export { a };",
+    "wrappedOffset": 0,
+    "wrappedText": "export { a };"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 195
+    },
+    "kind": "render",
+    "pattern": "export_clause",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_clause)",
+    "expectedSourceOut": "{}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_clause",
+    "sourceIn": "{}",
+    "wrappedOffset": 7,
+    "wrappedText": "export {};"
+  },
+  {
+    "expectedOutput": "{ a }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 195,
+      "_export_specifiers": {
+        "$type": 374,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 196,
+            "_name": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type_only": false
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "export_clause",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_clause (export_specifiers item: (export_specifier name: (identifier))))",
+    "expectedSourceOut": "{ a }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_clause",
+    "sourceIn": "{ a }",
+    "wrappedOffset": 7,
+    "wrappedText": "export { a };"
+  },
+  {
+    "expectedOutput": "export {} from \"m\";",
+    "grammar": "typescript",
+    "input": {
+      "$type": 501,
+      "_export_clause": {
+        "$type": 396
+      },
+      "_source": {
+        "$type": 436,
+        "_elements": [
+          {
+            "$text": "m",
+            "$type": 107
+          }
+        ]
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_from",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_from export_clause: (reexport_clause) source: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "export {} from \"m\";",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_from",
+    "sourceIn": "export {} from \"m\";",
+    "wrappedOffset": 0,
+    "wrappedText": "export {} from \"m\";"
+  },
+  {
+    "expectedOutput": "export { a } from \"m\";",
+    "grammar": "typescript",
+    "input": {
+      "$type": 501,
+      "_export_clause": {
+        "$type": 396,
+        "_specifiers": {
+          "$type": 395,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 392,
+              "_name": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_type_only": false
+            }
+          ]
+        }
+      },
+      "_source": {
+        "$type": 436,
+        "_elements": [
+          {
+            "$text": "m",
+            "$type": 107
+          }
+        ]
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_from",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_from export_clause: (reexport_clause specifiers: (reexport_specifiers item: (reexport_specifier name: (identifier)))) source: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "export { a } from \"m\";",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_from",
+    "sourceIn": "export { a } from \"m\";",
+    "wrappedOffset": 0,
+    "wrappedText": "export { a } from \"m\";"
+  },
+  {
+    "expectedOutput": "{}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 396
+    },
+    "kind": "render",
+    "pattern": "reexport_clause",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(reexport_clause)",
+    "expectedSourceOut": "{}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "reexport_clause",
+    "sourceIn": "{}",
+    "wrappedOffset": 7,
+    "wrappedText": "export {} from \"m\";"
+  },
+  {
+    "expectedOutput": "{ a }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 396,
+      "_specifiers": {
+        "$type": 395,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 392,
+            "_name": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_type_only": false
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "reexport_clause",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(reexport_clause specifiers: (reexport_specifiers item: (reexport_specifier name: (identifier))))",
+    "expectedSourceOut": "{ a }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "reexport_clause",
+    "sourceIn": "{ a }",
+    "wrappedOffset": 7,
+    "wrappedText": "export { a } from \"m\";"
+  },
+  {
+    "expectedOutput": "\"m\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 436,
+      "_elements": [
+        {
+          "$text": "m",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"m\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"m\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"m\";"
+  },
+  {
+    "expectedOutput": "\"m\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 436,
+      "_elements": [
+        {
+          "$text": "m",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"m\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"m\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"m\";"
+  },
+  {
+    "expectedOutput": "\"m\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 436,
+      "_elements": [
+        {
+          "$text": "m",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"m\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"m\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"m\";"
+  },
+  {
+    "expectedOutput": "\"m\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 436,
+      "_elements": [
+        {
+          "$text": "m",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"m\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"m\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"m\";"
+  },
+  {
+    "expectedOutput": "export * from \"m\";",
+    "grammar": "typescript",
+    "input": {
+      "$type": 503,
+      "_source": {
+        "$type": 436,
+        "_elements": [
+          {
+            "$text": "m",
+            "$type": 107
+          }
+        ]
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_all",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_all source: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "export * from \"m\";",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_all",
+    "sourceIn": "export * from \"m\";",
+    "wrappedOffset": 0,
+    "wrappedText": "export * from \"m\";"
+  },
+  {
+    "expectedOutput": "export * as ns from \"m\";",
+    "grammar": "typescript",
+    "input": {
+      "$type": 502,
+      "_names": {
+        "$type": 194,
+        "_module_export_name": {
+          "$text": "ns",
+          "$type": 1
+        }
+      },
+      "_source": {
+        "$type": 436,
+        "_elements": [
+          {
+            "$text": "m",
+            "$type": 107
+          }
+        ]
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_namespace",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_namespace names: (namespace_export (identifier)) source: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "export * as ns from \"m\";",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_namespace",
+    "sourceIn": "export * as ns from \"m\";",
+    "wrappedOffset": 0,
+    "wrappedText": "export * as ns from \"m\";"
+  },
+  {
+    "expectedOutput": "* as ns",
+    "grammar": "typescript",
+    "input": {
+      "$type": 194,
+      "_module_export_name": {
+        "$text": "ns",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "namespace_export",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(namespace_export (identifier))",
+    "expectedSourceOut": "* as ns",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "namespace_export",
+    "sourceIn": "* as ns",
+    "wrappedOffset": 7,
+    "wrappedText": "export * as ns from \"m\";"
+  },
+  {
+    "expectedOutput": "a",
+    "grammar": "typescript",
+    "input": {
+      "$type": 374,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 196,
+          "_name": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type_only": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "export_specifiers",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_specifiers item: (export_specifier name: (identifier)))",
+    "expectedSourceOut": "a",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_specifiers",
+    "sourceIn": "a",
+    "wrappedOffset": 9,
+    "wrappedText": "export { a };"
+  },
+  {
+    "expectedOutput": "a",
+    "grammar": "typescript",
+    "input": {
+      "$type": 196,
+      "_name": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_specifier",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_specifier name: (identifier))",
+    "expectedSourceOut": "a",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_specifier",
+    "sourceIn": "a",
+    "wrappedOffset": 9,
+    "wrappedText": "export { a };"
+  },
+  {
+    "expectedOutput": "a",
+    "grammar": "typescript",
+    "input": {
+      "$type": 395,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 392,
+          "_name": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_type_only": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "reexport_specifiers",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(reexport_specifiers item: (reexport_specifier name: (identifier)))",
+    "expectedSourceOut": "a",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "reexport_specifiers",
+    "sourceIn": "a",
+    "wrappedOffset": 9,
+    "wrappedText": "export { a } from \"m\";"
+  },
+  {
+    "expectedOutput": "a",
+    "grammar": "typescript",
+    "input": {
+      "$type": 392,
+      "_name": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "reexport_specifier",
+    "source": "\nexport {};\nexport {} from \"m\";\nexport * from \"m\";\nexport * as ns from \"m\";\nexport { a };\nexport { a } from \"m\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(reexport_specifier name: (identifier))",
+    "expectedSourceOut": "a",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "reexport_specifier",
+    "sourceIn": "a",
+    "wrappedOffset": 9,
+    "wrappedText": "export { a } from \"m\";"
   }
 ]

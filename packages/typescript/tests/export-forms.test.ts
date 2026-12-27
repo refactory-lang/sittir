@@ -6,15 +6,16 @@ import typescript from '../src/index.ts';
 type Read = { readonly $path: string; readonly [member: string]: unknown };
 
 const fromModule = expect.objectContaining({ $path: 'literal.string' });
-const specifiers = (...items: readonly Read[]): Read => ({ $path: 'clause.export', specifiers: items });
 const specifier = (members: Omit<Read, '$path'>): Read => ({ $path: 'declaration.export.specifier', ...members });
 
 const EXPORTS: readonly (readonly [source: string, read: Read])[] = [
-	['export { a, b as c };', { $path: 'statement.export', exportClause: specifiers(specifier({ name: 'a' }), specifier({ local: 'b', name: 'c' })) }],
-	['export { a as b } from "m";', { $path: 'statement.export', exportClause: specifiers(specifier({ export: 'a', name: 'b' })), module: fromModule }],
-	['export type { T };', { $path: 'statement.export', $modifiers: ['typeOnly'], exportClause: specifiers(specifier({ name: 'T' })) }],
+	['export { a, b as c };', { $path: 'statement.export', names: [specifier({ name: 'a' }), specifier({ local: 'b', name: 'c' })] }],
+	['export { a as b } from "m";', { $path: 'statement.export', names: [specifier({ export: 'a', name: 'b' })], module: fromModule }],
+	['export type { T };', { $path: 'statement.export', $modifiers: ['typeOnly'], names: [specifier({ name: 'T' })] }],
+	['export {};', { $path: 'statement.export', names: [] }],
+	['export {} from "m";', { $path: 'statement.export', names: [], module: fromModule }],
 	['export * from "m";', { $path: 'statement.export', module: fromModule }],
-	['export * as ns from "m";', { $path: 'statement.export', exportClause: { $path: 'declaration.export.namespace', name: 'ns' }, module: fromModule }],
+	['export * as ns from "m";', { $path: 'statement.export', names: [{ $path: 'declaration.export.namespace', name: 'ns' }], module: fromModule }],
 	['export default x;', { $path: 'statement.export.assignment', attributes: [], value: 'x' }],
 	['export = x;', { $path: 'statement.export.assignment', $modifiers: ['equals'], value: 'x' }]
 ];
@@ -43,7 +44,7 @@ describe('the low-level export builders', async () => {
 		const clause = build.exportClause('a', { local: 'b', name: 'c' });
 		expect(String(build.exportDeclaration.named({ exportClause: clause }))).toBe('export { a, b as c };');
 		expect(String(build.exportDeclaration.from({ exportClause: ['a', { export: 'b', name: 'c' }], source: module }))).toBe('export { a, b as c } from "m";');
-		expect(String(build.exportDeclaration.namespace({ exportClause: 'ns', source: module }))).toBe('export * as ns from "m";');
+		expect(String(build.exportDeclaration.namespace({ names: 'ns', source: module }))).toBe('export * as ns from "m";');
 		expect(String(build.exportDeclaration.all({ typeOnly: true, source: module }))).toBe('export type * from "m";');
 	});
 

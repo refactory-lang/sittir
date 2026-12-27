@@ -11323,6 +11323,7 @@ export interface MappedType {
 
 export interface ConstructorDeclaration {
 	readonly $type: TSKindId.ConstructorDeclaration;
+	readonly _attributes: readonly Decorator[];
 	readonly _accessibility_modifier?: TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword;
 	readonly _parameters: {
 		readonly $type: TSKindId.FormalParameters;
@@ -11330,11 +11331,18 @@ export interface ConstructorDeclaration {
 	};
 	readonly _body: StatementBlock;
 	readonly __slotNames__?: {
+		readonly _attributes: 'attributes';
 		readonly _accessibility_modifier: 'accessibilityModifier';
 		readonly _parameters: 'parameters';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
+		readonly attributes?: readonly (
+			| Identifier
+			| QualifiedIdentifier
+			| DecoratorCallExpression
+			| ParenthesizedExpression
+		)[];
 		readonly accessibility_modifier?: KindEnum<
 			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
@@ -11342,24 +11350,39 @@ export interface ConstructorDeclaration {
 		readonly parameters: FormalParametersElements | readonly never[] | undefined;
 	};
 	readonly __wrapperHints__?: {
+		readonly attributes: Decorator;
 		readonly parameters: {
 			readonly $type: TSKindId.FormalParameters;
 			readonly elements: () => FormalParametersElements | undefined;
 		};
 	};
 	readonly __looseHints__?: {
+		readonly attributes?: readonly (
+			| Identifier
+			| QualifiedIdentifier
+			| DecoratorCallExpression
+			| ParenthesizedExpression
+			| Decorator
+		)[];
 		readonly parameters: readonly (RequiredParameter | OptionalParameter)[] | FormalParametersElements;
 		readonly body: readonly (KindEnum<';', TSKindId.EmptyStatement> | Statement)[];
 	};
 	readonly __bareNodes__?: {
+		readonly attributes: _N18;
 		readonly parameters: _N45;
 		readonly body: _N13;
 	};
 	readonly __placedIds__?: {
+		readonly attributes: _N1;
 		readonly parameters: _N12;
 		readonly body: _N9;
 	};
 	readonly __slotHints__?: {
+		readonly attributes: SlotHint<
+			Extract<NonNullable<NonNullable<T.ConstructorDeclaration.Config>['attributes']>, readonly unknown[]>[number][],
+			true,
+			true
+		>;
 		readonly accessibilityModifier: SlotHint<
 			NonNullable<T.ConstructorDeclaration.Config>['accessibilityModifier'],
 			true
@@ -11367,6 +11390,7 @@ export interface ConstructorDeclaration {
 		readonly parameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['parameters']>;
 		readonly body: SlotHint<T.StatementBlock>;
 		readonly $placed: {
+			readonly attributes: PlacedHint<T.ConstructorDeclaration.LooseConfig['attributes'], _N1, _N1>;
 			readonly parameters: PlacedHint<T.ConstructorDeclaration.LooseConfig['parameters'], _N12, _N12>;
 			readonly body: PlacedHint<T.ConstructorDeclaration.LooseConfig['body'], _N9, _N1>;
 		};
@@ -11375,6 +11399,12 @@ export interface ConstructorDeclaration {
 			readonly body: ListSlotHint<T.StatementBlock.BuildArgs | [readonly []]>;
 		};
 	};
+	readonly attributes: () => readonly (
+		| Identifier
+		| QualifiedIdentifier
+		| DecoratorCallExpression
+		| ParenthesizedExpression
+	)[];
 	readonly accessibilityModifier: () =>
 		| TSKindId.PublicKeyword
 		| TSKindId.PrivateKeyword
@@ -11386,6 +11416,7 @@ export interface ConstructorDeclaration {
 
 export interface ConstructorSignature {
 	readonly $type: TSKindId.ConstructorSignature;
+	readonly _attributes: readonly Decorator[];
 	readonly _accessibility_modifier?: TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword;
 	readonly _parameters: {
 		readonly $type: TSKindId.FormalParameters;
@@ -11393,11 +11424,18 @@ export interface ConstructorSignature {
 	};
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.FunctionSignatureAutomaticSemicolon;
 	readonly __slotNames__?: {
+		readonly _attributes: 'attributes';
 		readonly _accessibility_modifier: 'accessibilityModifier';
 		readonly _parameters: 'parameters';
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
+		readonly attributes?: readonly (
+			| Identifier
+			| QualifiedIdentifier
+			| DecoratorCallExpression
+			| ParenthesizedExpression
+		)[];
 		readonly accessibility_modifier?: KindEnum<
 			never,
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
@@ -11409,33 +11447,55 @@ export interface ConstructorSignature {
 		>;
 	};
 	readonly __wrapperHints__?: {
+		readonly attributes: Decorator;
 		readonly parameters: {
 			readonly $type: TSKindId.FormalParameters;
 			readonly elements: () => FormalParametersElements | undefined;
 		};
 	};
 	readonly __looseHints__?: {
+		readonly attributes?: readonly (
+			| Identifier
+			| QualifiedIdentifier
+			| DecoratorCallExpression
+			| ParenthesizedExpression
+			| Decorator
+		)[];
 		readonly parameters: readonly (RequiredParameter | OptionalParameter)[] | FormalParametersElements;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi | TSKindId.FunctionSignatureAutomaticSemicolon;
 	};
 	readonly __bareNodes__?: {
+		readonly attributes: _N18;
 		readonly parameters: _N45;
 		readonly terminator: never;
 	};
 	readonly __placedIds__?: {
+		readonly attributes: _N1;
 		readonly parameters: _N12;
 	};
 	readonly __slotHints__?: {
+		readonly attributes: SlotHint<
+			Extract<NonNullable<NonNullable<T.ConstructorSignature.Config>['attributes']>, readonly unknown[]>[number][],
+			true,
+			true
+		>;
 		readonly accessibilityModifier: SlotHint<NonNullable<T.ConstructorSignature.Config>['accessibilityModifier'], true>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructorSignature.Config>['parameters']>;
 		readonly terminator: SlotHint<NonNullable<T.ConstructorSignature.Options>['terminator']>;
 		readonly $placed: {
+			readonly attributes: PlacedHint<T.ConstructorSignature.LooseConfig['attributes'], _N1, _N1>;
 			readonly parameters: PlacedHint<T.ConstructorSignature.LooseConfig['parameters'], _N12, _N12>;
 		};
 		readonly $listSlots: {
 			readonly parameters: ListSlotHint<T.FormalParametersElements.BuildArgs | [] | [readonly []]>;
 		};
 	};
+	readonly attributes: () => readonly (
+		| Identifier
+		| QualifiedIdentifier
+		| DecoratorCallExpression
+		| ParenthesizedExpression
+	)[];
 	readonly accessibilityModifier: () =>
 		| TSKindId.PublicKeyword
 		| TSKindId.PrivateKeyword
@@ -14430,12 +14490,12 @@ export interface ExportDeclarationFrom {
 export interface ExportDeclarationNamespace {
 	readonly $type: TSKindId.ExportDeclarationNamespace;
 	readonly _type_only: boolean;
-	readonly _export_clause: NamespaceExport;
+	readonly _names: NamespaceExport;
 	readonly _source: String;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _type_only: 'typeOnly';
-		readonly _export_clause: 'exportClause';
+		readonly _names: 'names';
 		readonly _source: 'source';
 		readonly _terminator: 'terminator';
 	};
@@ -14444,7 +14504,7 @@ export interface ExportDeclarationNamespace {
 		readonly terminator: KindEnum<'\n' | ';', TSKindId.AutomaticSemicolon | TSKindId.Semi>;
 	};
 	readonly __looseHints__?: {
-		readonly export_clause: BareArray<StringDouble, 'elements'>;
+		readonly names: BareArray<StringDouble, 'elements'>;
 		readonly source: BareArray<StringDouble, 'elements'>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
@@ -14452,24 +14512,24 @@ export interface ExportDeclarationNamespace {
 		readonly source: _N2;
 	};
 	readonly __placedIds__?: {
-		readonly export_clause: _N4;
+		readonly names: _N4;
 	};
 	readonly __slotHints__?: {
 		readonly typeOnly: SlotHint<NonNullable<T.ExportDeclarationNamespace.Config>['typeOnly'], true>;
-		readonly exportClause: SlotHint<T.NamespaceExport>;
+		readonly names: SlotHint<T.NamespaceExport>;
 		readonly source: SlotHint<T.String>;
 		readonly terminator: SlotHint<NonNullable<T.ExportDeclarationNamespace.Options>['terminator']>;
 		readonly $placed: {
-			readonly exportClause: PlacedHint<T.ExportDeclarationNamespace.LooseConfig['exportClause'], _N4, never>;
+			readonly names: PlacedHint<T.ExportDeclarationNamespace.LooseConfig['names'], _N4, never>;
 			readonly source: PlacedHint<T.ExportDeclarationNamespace.LooseConfig['source'], never, never>;
 		};
 		readonly $listSlots: {
-			readonly exportClause: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
+			readonly names: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 		};
 	};
 	readonly typeOnly: () => boolean;
-	readonly exportClause: () => NamespaceExport;
+	readonly names: () => NamespaceExport;
 	readonly source: () => String;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
@@ -21210,8 +21270,17 @@ export namespace ConstructorDeclaration {
 		readonly __optionsHint__?: {
 			readonly accessibilityModifier?: {
 				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
 			};
 			readonly after?: LayoutKindId;
+			readonly attributes?: {
+				readonly decorator?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly end?: LayoutKindId;
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
 		};
 	}
@@ -21222,8 +21291,17 @@ export namespace ConstructorSignature {
 		readonly __optionsHint__?: {
 			readonly accessibilityModifier?: {
 				readonly after?: LayoutKindId;
+				readonly before?: LayoutKindId;
 			};
 			readonly after?: LayoutKindId;
+			readonly attributes?: {
+				readonly decorator?: {
+					readonly after?: LayoutKindId;
+				};
+				readonly end?: LayoutKindId;
+				readonly separator?: WhitespaceKindId;
+				readonly start?: LayoutKindId;
+			};
 			readonly before?: LayoutKindId;
 			readonly semi?: {
 				readonly before?: LayoutKindId;

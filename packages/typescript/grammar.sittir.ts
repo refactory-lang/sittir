@@ -722,8 +722,9 @@ export default grammar(enrich(base), wire({
 		for_declaration_block_scoped: { 'terminator:': preference('blank') },
 		for_declaration_disposable: { 'terminator:': preference('blank') },
 		class_body_member_method: { ...decoratorsOnLines(), 'terminator:': preference('blank') },
+		constructor_declaration: decoratorsOnLines(),
 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
-		constructor_signature: { 'terminator:': preference('function_signature_automatic_semicolon') },
+		constructor_signature: { ...decoratorsOnLines(), 'terminator:': preference('function_signature_automatic_semicolon') },
 		constraint: { 'operator:': preference('extends') },
 		class_body:{ before: preference('space') },
 		switch_body: { before: preference('space') },
@@ -1417,8 +1418,8 @@ export default grammar(enrich(base), wire({
 		class_body: reauthored('rejects-valid-syntax', CLASS_CONSTRUCTOR_WITNESSES, ($, original) =>
 			edit(original, { '1/0/2': choice($.class_static_block, $.constructor_declaration, $.constructor_signature) })
 		),
-		constructor_declaration: vocabulary(($) => seq($._constructor_head, field('body', $.statement_block))),
-		constructor_signature: vocabulary(($) => seq($._constructor_head, field('terminator', choice($._semicolon, $._function_signature_automatic_semicolon)))),
+		constructor_declaration: vocabulary(($) => seq(repeat(field('decorator', $.decorator)), $._constructor_head, field('body', $.statement_block))),
+		constructor_signature: vocabulary(($) => seq(repeat(field('decorator', $.decorator)), $._constructor_head, field('terminator', choice($._semicolon, $._function_signature_automatic_semicolon)))),
 		_constructor_head: vocabulary(($) =>
 			seq(
 				optional(field('accessibility_modifier', $.accessibility_modifier)),
@@ -1561,8 +1562,8 @@ export default grammar(enrich(base), wire({
 				'export',
 				optional(field('type', 'type')),
 				choice(
-					variant('named', $.export_clause),
-					variant('from', seq($.reexport_clause, $._from_clause)),
+					variant('named', field('export_clause', $.export_clause)),
+					variant('from', seq(field('export_clause', $.reexport_clause), $._from_clause)),
 					variant('namespace', seq($.namespace_export, $._from_clause)),
 					variant('all', seq('*', $._from_clause))
 				),

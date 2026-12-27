@@ -332,7 +332,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
 		| TSKindId.Label
-		| TSKindId.LabelBlockExpression
+		| TSKindId.LabeledBlock
 		| TSKindId.Lifetime
 		| TSKindId.LoopExpression
 		| TSKindId.MacroInvocation
@@ -411,7 +411,7 @@ export interface PortableIds {
 		| TSKindId.Block
 		| TSKindId.ConstBlock
 		| TSKindId.GenBlock
-		| TSKindId.LabelBlockExpression
+		| TSKindId.LabeledBlock
 		| TSKindId.TryBlock
 		| TSKindId.UnsafeBlock;
 	'expression.break': TSKindId.BreakExpression;
@@ -841,7 +841,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
 		| TSKindId.Label
-		| TSKindId.LabelBlockExpression
+		| TSKindId.LabeledBlock
 		| TSKindId.LetDeclaration
 		| TSKindId.Lifetime
 		| TSKindId.LifetimeParameter
@@ -907,7 +907,7 @@ export interface PortableIds {
 		| TSKindId.Block
 		| TSKindId.ConstBlock
 		| TSKindId.GenBlock
-		| TSKindId.LabelBlockExpression
+		| TSKindId.LabeledBlock
 		| TSKindId.TryBlock
 		| TSKindId.UnsafeBlock;
 	'statement.block.async': TSKindId.AsyncBlock;
@@ -998,7 +998,7 @@ export interface PortableIds {
 		| TSKindId.IntegerLiteralHex
 		| TSKindId.IntegerLiteralOctal
 		| TSKindId.Label
-		| TSKindId.LabelBlockExpression
+		| TSKindId.LabeledBlock
 		| TSKindId.Lifetime
 		| TSKindId.LoopExpression
 		| TSKindId.MacroInvocation

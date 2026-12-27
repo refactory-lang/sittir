@@ -265,7 +265,7 @@ export const records = {
 	TupleTypeElementsNode: { words: 3, item: { word: 2, run: true } },
 	SliceTypeNode: { words: 3, element: { word: 2 } },
 	ClosureParametersElementsNode: { words: 3, item: { word: 2, run: true } },
-	LabelBlockExpressionNode: { words: 4, label: { word: 2 }, body: { word: 3 } },
+	LabeledBlockNode: { words: 4, label: { word: 2 }, body: { word: 3 } },
 	AttributedElementNode: { words: 4, attributes: { word: 2, run: true }, expression: { word: 3 } },
 	ArrayExpressionListElementsNode: { words: 3, item: { word: 2, run: true } },
 	TupleExpressionElementsNode: { words: 3, item: { word: 2, run: true } },

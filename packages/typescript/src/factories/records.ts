@@ -21927,15 +21927,22 @@ function withMappedType(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildConstructorDeclaration<
+	AttributesSlot extends T.ConstructorDeclaration.Config['attributes'],
 	ParametersSlot extends T.ConstructorDeclaration.Config['parameters'],
 	BodySlot extends T.ConstructorDeclaration.Config['body']
 >(
-	config?: RefusingConfig<Partial<T.ConstructorDeclaration.Config>, { parameters: ParametersSlot; body: BodySlot }>
+	config?: RefusingConfig<
+		Partial<T.ConstructorDeclaration.Config>,
+		{ attributes: AttributesSlot; parameters: ParametersSlot; body: BodySlot }
+	>
 ): T.ConstructorDeclaration.Bound;
 export function buildConstructorDeclaration(
 	config: Partial<T.ConstructorDeclaration.Config> = {}
 ): T.ConstructorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
+	const _attributes = listStorage<NonNullable<T.ConstructorDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -21947,17 +21954,24 @@ export function buildConstructorDeclaration(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_declaration', {
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			parameters: _parameters,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstructorDeclaration as const, { _accessibility_modifier, _parameters, _body });
+	handle?.verifyStored?.(TSKindId.ConstructorDeclaration as const, {
+		_attributes,
+		_accessibility_modifier,
+		_parameters,
+		_body
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstructorDeclaration as const);
-		storeCell(arena, record, 2, _accessibility_modifier);
-		storeCell(arena, record, 3, _parameters);
-		storeCell(arena, record, 4, _body);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _accessibility_modifier);
+		storeCell(arena, record, 4, _parameters);
+		storeCell(arena, record, 5, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ConstructorDeclaration.Bound;
 	});
@@ -21968,6 +21982,9 @@ function buildConstructorDeclaration$patch(
 	config: Partial<T.ConstructorDeclaration.Config> = {}
 ): T.ConstructorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [config]);
+	const _attributes = listStorage<NonNullable<T.ConstructorDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -21979,17 +21996,24 @@ function buildConstructorDeclaration$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_declaration', {
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			parameters: _parameters,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstructorDeclaration as const, { _accessibility_modifier, _parameters, _body });
+	handle?.verifyStored?.(TSKindId.ConstructorDeclaration as const, {
+		_attributes,
+		_accessibility_modifier,
+		_parameters,
+		_body
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstructorDeclaration as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
-		patchCell(arena, record, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, carriedSlot(source, 'body', _body));
+		patchList(arena, record, 2, _attributes);
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ConstructorDeclaration.Bound;
 	});
@@ -21997,6 +22021,7 @@ function buildConstructorDeclaration$patch(
 function buildConstructorDeclaration$set(
 	source: object,
 	...[slot, input]:
+		| ['attributes', Partial<T.ConstructorDeclaration.Config>]
 		| ['accessibilityModifier', Partial<T.ConstructorDeclaration.Config>]
 		| ['parameters', Partial<T.ConstructorDeclaration.Config>]
 		| ['body', Partial<T.ConstructorDeclaration.Config>]
@@ -22004,6 +22029,7 @@ function buildConstructorDeclaration$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'attributes':
 			case 'accessibilityModifier':
 			case 'parameters':
 			case 'body':
@@ -22014,6 +22040,20 @@ function buildConstructorDeclaration$set(
 		}
 	}
 	switch (slot) {
+		case 'attributes': {
+			const config = input;
+			const _attributes = listStorage<NonNullable<T.ConstructorDeclaration['_attributes']>>(
+				wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+			);
+			return setSlot(
+				source,
+				TSKindId.ConstructorDeclaration as const,
+				'constructor_declaration',
+				0,
+				'attributes',
+				_attributes
+			) as unknown as T.ConstructorDeclaration.Bound;
+		}
 		case 'accessibilityModifier': {
 			const config = input;
 			const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
@@ -22023,7 +22063,7 @@ function buildConstructorDeclaration$set(
 				source,
 				TSKindId.ConstructorDeclaration as const,
 				'constructor_declaration',
-				0,
+				1,
 				'accessibilityModifier',
 				_accessibility_modifier
 			) as unknown as T.ConstructorDeclaration.Bound;
@@ -22038,7 +22078,7 @@ function buildConstructorDeclaration$set(
 				source,
 				TSKindId.ConstructorDeclaration as const,
 				'constructor_declaration',
-				1,
+				2,
 				'parameters',
 				_parameters
 			) as unknown as T.ConstructorDeclaration.Bound;
@@ -22050,7 +22090,7 @@ function buildConstructorDeclaration$set(
 				source,
 				TSKindId.ConstructorDeclaration as const,
 				'constructor_declaration',
-				2,
+				3,
 				'body',
 				_body
 			) as unknown as T.ConstructorDeclaration.Bound;
@@ -22060,6 +22100,37 @@ function buildConstructorDeclaration$set(
 function withConstructorDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.ConstructorDeclaration.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildConstructorDeclaration$set(node, 'attributes', { attributes: restItems(values) })
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
+				(kind) => kind === TSKindId.Decorator
+			);
 		case 'accessibilityModifier':
 			return applySetter(args, (value?: Admit<NonNullable<T.ConstructorDeclaration.Config>['accessibilityModifier']>) =>
 				rebuilt(node, handle, () =>
@@ -22129,8 +22200,14 @@ function withConstructorDeclaration(node: object, setter: string, args: readonly
 	throw new Error(`constructor_declaration has no $with.${setter}`);
 }
 
-export function buildConstructorSignature<ParametersSlot extends T.ConstructorSignature.Config['parameters']>(
-	config?: RefusingConfig<Partial<T.ConstructorSignature.Config>, { parameters: ParametersSlot }>,
+export function buildConstructorSignature<
+	AttributesSlot extends T.ConstructorSignature.Config['attributes'],
+	ParametersSlot extends T.ConstructorSignature.Config['parameters']
+>(
+	config?: RefusingConfig<
+		Partial<T.ConstructorSignature.Config>,
+		{ attributes: AttributesSlot; parameters: ParametersSlot }
+	>,
 	options?: T.ConstructorSignature.Options
 ): T.ConstructorSignature.Bound;
 export function buildConstructorSignature(
@@ -22138,6 +22215,9 @@ export function buildConstructorSignature(
 	options?: T.ConstructorSignature.Options
 ): T.ConstructorSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorSignature, [config]);
+	const _attributes = listStorage<NonNullable<T.ConstructorSignature['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorSignature['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -22151,17 +22231,24 @@ export function buildConstructorSignature(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_signature', {
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			parameters: _parameters,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstructorSignature as const, { _accessibility_modifier, _parameters, _terminator });
+	handle?.verifyStored?.(TSKindId.ConstructorSignature as const, {
+		_attributes,
+		_accessibility_modifier,
+		_parameters,
+		_terminator
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstructorSignature as const);
-		storeCell(arena, record, 2, _accessibility_modifier);
-		storeCell(arena, record, 3, _parameters);
-		storeCell(arena, record, 4, _terminator);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _accessibility_modifier);
+		storeCell(arena, record, 4, _parameters);
+		storeCell(arena, record, 5, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.ConstructorSignature.Bound;
 	});
@@ -22173,6 +22260,9 @@ function buildConstructorSignature$patch(
 	options?: T.ConstructorSignature.Options
 ): T.ConstructorSignature.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorSignature, [config]);
+	const _attributes = listStorage<NonNullable<T.ConstructorSignature['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
 	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorSignature['_accessibility_modifier']>>(
 		config.accessibilityModifier
 	);
@@ -22186,17 +22276,24 @@ function buildConstructorSignature$patch(
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'constructor_signature', {
+			attributes: _attributes,
 			accessibilityModifier: _accessibility_modifier,
 			parameters: _parameters,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ConstructorSignature as const, { _accessibility_modifier, _parameters, _terminator });
+	handle?.verifyStored?.(TSKindId.ConstructorSignature as const, {
+		_attributes,
+		_accessibility_modifier,
+		_parameters,
+		_terminator
+	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstructorSignature as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
-		patchCell(arena, record, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
+		patchList(arena, record, 2, _attributes);
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ConstructorSignature.Bound;
 	});
@@ -22204,6 +22301,7 @@ function buildConstructorSignature$patch(
 function buildConstructorSignature$set(
 	source: object,
 	...[slot, input]:
+		| ['attributes', Partial<T.ConstructorSignature.Config>]
 		| ['accessibilityModifier', Partial<T.ConstructorSignature.Config>]
 		| ['parameters', Partial<T.ConstructorSignature.Config>]
 		| ['terminator', T.ConstructorSignature.Options]
@@ -22211,6 +22309,7 @@ function buildConstructorSignature$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'attributes':
 			case 'accessibilityModifier':
 			case 'parameters':
 				return buildConstructorSignature$patch(
@@ -22226,6 +22325,20 @@ function buildConstructorSignature$set(
 		}
 	}
 	switch (slot) {
+		case 'attributes': {
+			const config = input;
+			const _attributes = listStorage<NonNullable<T.ConstructorSignature['_attributes']>>(
+				wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+			);
+			return setSlot(
+				source,
+				TSKindId.ConstructorSignature as const,
+				'constructor_signature',
+				0,
+				'attributes',
+				_attributes
+			) as unknown as T.ConstructorSignature.Bound;
+		}
 		case 'accessibilityModifier': {
 			const config = input;
 			const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorSignature['_accessibility_modifier']>>(
@@ -22235,7 +22348,7 @@ function buildConstructorSignature$set(
 				source,
 				TSKindId.ConstructorSignature as const,
 				'constructor_signature',
-				0,
+				1,
 				'accessibilityModifier',
 				_accessibility_modifier
 			) as unknown as T.ConstructorSignature.Bound;
@@ -22250,7 +22363,7 @@ function buildConstructorSignature$set(
 				source,
 				TSKindId.ConstructorSignature as const,
 				'constructor_signature',
-				1,
+				2,
 				'parameters',
 				_parameters
 			) as unknown as T.ConstructorSignature.Bound;
@@ -22264,7 +22377,7 @@ function buildConstructorSignature$set(
 				source,
 				TSKindId.ConstructorSignature as const,
 				'constructor_signature',
-				2,
+				3,
 				'terminator',
 				_terminator
 			) as unknown as T.ConstructorSignature.Bound;
@@ -22274,6 +22387,37 @@ function buildConstructorSignature$set(
 function withConstructorSignature(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(
+						args,
+						(
+							...values: Admit<
+								Extract<
+									NonNullable<NonNullable<T.ConstructorSignature.Config>['attributes']>,
+									readonly unknown[]
+								>[number][]
+							>
+						) =>
+							rebuilt(node, handle, () =>
+								buildConstructorSignature$set(node, 'attributes', { attributes: restItems(values) })
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
+				(kind) => kind === TSKindId.Decorator
+			);
 		case 'accessibilityModifier':
 			return applySetter(args, (value?: Admit<NonNullable<T.ConstructorSignature.Config>['accessibilityModifier']>) =>
 				rebuilt(node, handle, () =>
@@ -33295,10 +33439,10 @@ function withExportDeclarationFrom(node: object, setter: string, args: readonly 
 }
 
 export function buildExportDeclarationNamespace<
-	ExportClauseSlot extends T.ExportDeclarationNamespace.Config['exportClause'],
+	NamesSlot extends T.ExportDeclarationNamespace.Config['names'],
 	SourceSlot extends T.ExportDeclarationNamespace.Config['source']
 >(
-	config: RefusingConfig<T.ExportDeclarationNamespace.Config, { exportClause: ExportClauseSlot; source: SourceSlot }>,
+	config: RefusingConfig<T.ExportDeclarationNamespace.Config, { names: NamesSlot; source: SourceSlot }>,
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound;
 export function buildExportDeclarationNamespace(
@@ -33307,7 +33451,7 @@ export function buildExportDeclarationNamespace(
 ): T.ExportDeclarationNamespace.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _export_clause = config.exportClause;
+	const _names = config.names;
 	const _source = config.source;
 	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationNamespace.terminator') as NonNullable<
 		T.ExportDeclarationNamespace['_terminator']
@@ -33316,21 +33460,16 @@ export function buildExportDeclarationNamespace(
 	if (handle !== undefined)
 		admitChildren(handle, 'export_declaration_namespace', {
 			typeOnly: _type_only,
-			exportClause: _export_clause,
+			names: _names,
 			source: _source,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, {
-		_type_only,
-		_export_clause,
-		_source,
-		_terminator
-	});
+	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, { _type_only, _names, _source, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExportDeclarationNamespace as const);
 		if (_type_only) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _export_clause);
+		storeCell(arena, record, 3, _names);
 		storeCell(arena, record, 4, _source);
 		storeCell(arena, record, 5, _terminator);
 		const node = arena.view(record);
@@ -33345,7 +33484,7 @@ function buildExportDeclarationNamespace$patch(
 ): T.ExportDeclarationNamespace.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _export_clause = config.exportClause;
+	const _names = config.names;
 	const _source = config.source;
 	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationNamespace.terminator') as NonNullable<
 		T.ExportDeclarationNamespace['_terminator']
@@ -33354,21 +33493,16 @@ function buildExportDeclarationNamespace$patch(
 	if (handle !== undefined)
 		admitChildren(handle, 'export_declaration_namespace', {
 			typeOnly: _type_only,
-			exportClause: _export_clause,
+			names: _names,
 			source: _source,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, {
-		_type_only,
-		_export_clause,
-		_source,
-		_terminator
-	});
+	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, { _type_only, _names, _source, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportDeclarationNamespace as const);
 		patchFlag(record, 2, 1, _type_only);
-		patchCell(arena, record, 3, carriedSlot(source, 'exportClause', _export_clause));
+		patchCell(arena, record, 3, carriedSlot(source, 'names', _names));
 		patchCell(arena, record, 4, carriedSlot(source, 'source', _source));
 		patchCell(arena, record, 5, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
@@ -33379,7 +33513,7 @@ function buildExportDeclarationNamespace$set(
 	source: object,
 	...[slot, input]:
 		| ['typeOnly', Partial<T.ExportDeclarationNamespace.Config>]
-		| ['exportClause', Partial<T.ExportDeclarationNamespace.Config>]
+		| ['names', Partial<T.ExportDeclarationNamespace.Config>]
 		| ['source', Partial<T.ExportDeclarationNamespace.Config>]
 		| ['terminator', T.ExportDeclarationNamespace.Options]
 ): T.ExportDeclarationNamespace.Bound {
@@ -33387,7 +33521,7 @@ function buildExportDeclarationNamespace$set(
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'typeOnly':
-			case 'exportClause':
+			case 'names':
 			case 'source':
 				return buildExportDeclarationNamespace$patch(
 					source,
@@ -33414,16 +33548,16 @@ function buildExportDeclarationNamespace$set(
 				_type_only
 			) as unknown as T.ExportDeclarationNamespace.Bound;
 		}
-		case 'exportClause': {
+		case 'names': {
 			const config = input;
-			const _export_clause = config.exportClause;
+			const _names = config.names;
 			return setSlot(
 				source,
 				TSKindId.ExportDeclarationNamespace as const,
 				'export_declaration_namespace',
 				1,
-				'exportClause',
-				_export_clause
+				'names',
+				_names
 			) as unknown as T.ExportDeclarationNamespace.Bound;
 		}
 		case 'source': {
@@ -33461,14 +33595,14 @@ function withExportDeclarationNamespace(node: object, setter: string, args: read
 			return applySetter(args, (value?: Admit<NonNullable<T.ExportDeclarationNamespace.Config>['typeOnly']>) =>
 				rebuilt(node, handle, () => buildExportDeclarationNamespace$set(node, 'typeOnly', { typeOnly: value }))
 			);
-		case 'exportClause':
+		case 'names':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						node,
 						args,
 						{
-							slot: 'exportClause',
+							slot: 'names',
 							kind: TSKindId.NamespaceExport as const,
 							items: 'moduleExportName',
 							optional: false,
@@ -33478,7 +33612,7 @@ function withExportDeclarationNamespace(node: object, setter: string, args: read
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.NamespaceExport>) =>
-							buildExportDeclarationNamespace$set(node, 'exportClause', { exportClause: place87(value) })
+							buildExportDeclarationNamespace$set(node, 'names', { names: place87(value) })
 					)
 				)
 			);
@@ -36507,8 +36641,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		405: 3,
 		406: 3,
 		407: 9,
-		408: 5,
-		409: 5,
+		408: 6,
+		409: 6,
 		418: 3,
 		419: 3,
 		420: 3,
@@ -37394,14 +37528,16 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, false, '_members']
 		],
 		408: [
-			[2, false, '_accessibility_modifier'],
-			[3, false, '_parameters'],
-			[4, false, '_body']
+			[2, true, '_attributes'],
+			[3, false, '_accessibility_modifier'],
+			[4, false, '_parameters'],
+			[5, false, '_body']
 		],
 		409: [
-			[2, false, '_accessibility_modifier'],
-			[3, false, '_parameters'],
-			[4, false, '_terminator']
+			[2, true, '_attributes'],
+			[3, false, '_accessibility_modifier'],
+			[4, false, '_parameters'],
+			[5, false, '_terminator']
 		],
 		418: [[2, false, '_name']],
 		419: [
@@ -37663,7 +37799,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		502: [
 			[2, 0, '_type_only'],
-			[3, false, '_export_clause'],
+			[3, false, '_names'],
 			[4, false, '_source'],
 			[5, false, '_terminator']
 		],

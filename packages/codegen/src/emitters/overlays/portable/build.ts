@@ -1514,7 +1514,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 				path.slice(from).every((step, k) => {
 					const i = from + k;
 					return (
-						((emptied && i === path.length - 1) || requiredSlot(step.owner, step.slot) || guaranteed.present(path.slice(0, i + 1)) !== undefined) &&
+						((emptied && i > 0) || requiredSlot(step.owner, step.slot) || guaranteed.present(path.slice(0, i + 1)) !== undefined) &&
 						(i === 0 ||
 							(k === 0 && from > 0) ||
 							holdsOnly(path[i - 1]!, step.owner) ||

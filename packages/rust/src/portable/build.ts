@@ -6847,8 +6847,8 @@ type _I51 =
 	| BuildInput<RustMap, 'literal.string.raw'>
 	| TailInput<RustMap, 'literal.string.raw', 'string.raw'>
 	| RustMap['nodes']['literal.string.raw']
-	| ArmInput<BuildInput<RustMap, 'statement.block', 'label_block_expression'>, statement_block$Slots>
-	| ArmInput<TailInput<RustMap, 'statement.block', 'block', 'label_block_expression'>, statement_block$Slots>
+	| ArmInput<BuildInput<RustMap, 'statement.block', 'labeled_block'>, statement_block$Slots>
+	| ArmInput<TailInput<RustMap, 'statement.block', 'block', 'labeled_block'>, statement_block$Slots>
 	| RustMap['nodes']['statement.block']
 	| ArmInput<BuildInput<RustMap, 'statement.block.async'>, statement_block_async$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block.async', 'async'>, statement_block_async$Slots>
@@ -177872,11 +177872,11 @@ const statement_block$313 = (
 };
 const statement_block$373 = (
 	input: ArmInput<PathInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
-): ReturnType<typeof b.labelBlockExpression> => {
+): ReturnType<typeof b.labeledBlock> => {
 	refuseUnheld('statement.block', input, ['label', 'statements', 'trailingExpression']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
-	return b.labelBlockExpression({
+	return b.labeledBlock({
 		label: input.label === undefined ? missing('statement.block.label') : statement_block$373_label(input.label),
 		body: b.block({
 			statements: holdsNone('statement.block.statements', statements$first, input.statements ?? [])
@@ -180953,7 +180953,7 @@ const pattern_wildcard = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
 };
 const statement_block = (
 	input: ArmInput<PathInput<RustMap, 'statement.block'>, statement_block$Slots>
-): ReturnType<typeof b.block> | ReturnType<typeof b.labelBlockExpression> => {
+): ReturnType<typeof b.block> | ReturnType<typeof b.labeledBlock> => {
 	refuseOtherPath('statement.block', input);
 	if (input.label === undefined) return statement_block$313(input);
 	return statement_block$373(input);

@@ -3075,6 +3075,16 @@
           }
         ]
       },
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
       "body": {
         "multiple": false,
         "required": true,
@@ -3117,6 +3127,16 @@
         "types": [
           {
             "type": "accessibility_modifier",
+            "named": true
+          }
+        ]
+      },
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
             "named": true
           }
         ]
@@ -3783,7 +3803,7 @@
     "type": "export_declaration_namespace",
     "named": true,
     "fields": {
-      "export_clause": {
+      "names": {
         "multiple": false,
         "required": true,
         "types": [

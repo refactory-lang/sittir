@@ -25759,7 +25759,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c'>
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'statement.block', 'label_block_expression'>
+				| V.Read<RustMap, 'statement.block', 'labeled_block'>
 				| V.Read<RustMap, 'statement.block.async'>
 				| V.Read<RustMap, 'statement.block.const'>
 				| V.Read<RustMap, 'statement.block.generator'>
@@ -31827,7 +31827,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralOctal.Parsed
 				| T.RawStringLiteral.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $arms: { readonly block: V.Form<never, 'label'>; readonly label_block_expression: V.Form<'label'> };
+			readonly $arms: { readonly block: V.Form<never, 'label'>; readonly labeled_block: V.Form<'label'> };
 		};
 		readonly 'statement.block.async': {
 			readonly label: never;
@@ -36375,7 +36375,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'pattern.expression.reference': TSKindId.ReferencePattern;
 			readonly 'pattern.statement.block.const': TSKindId.ConstPattern;
 			readonly 'pattern.wildcard': TSKindId.WildcardPattern;
-			readonly 'statement.block': TSKindId.Block | TSKindId.LabelBlockExpression;
+			readonly 'statement.block': TSKindId.Block | TSKindId.LabeledBlock;
 			readonly 'statement.block.async': TSKindId.AsyncBlock;
 			readonly 'statement.block.const': TSKindId.ConstBlock;
 			readonly 'statement.block.generator': TSKindId.GenBlock;

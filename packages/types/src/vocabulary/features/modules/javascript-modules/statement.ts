@@ -11,9 +11,9 @@ export namespace Statement {
 		readonly $path: K;
 		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
 		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Declaration.Import.Alias<G>>;
-		readonly exportClause?: Slot<G, K, 'exportClause', V.Clause.Export<G> | V.Declaration.Export.Namespace<G>>;
 		readonly module?: Slot<G, K, 'module', V.Literal.String<G>>;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
+		readonly names?: Slot<G, K, 'names', V.Declaration.Export.Namespace<G> | V.Declaration.Export.Specifier<G>>[];
 	}
 	export namespace Export {
 		export interface Assignment<G extends GrammarMap, K extends Under<'statement.export.assignment'> = 'statement.export.assignment'> extends SubKindOf<V.Statement<G, K>> {

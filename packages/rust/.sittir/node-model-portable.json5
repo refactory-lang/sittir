@@ -6946,7 +6946,7 @@
           "loop_expression",
           "for_expression",
           "const_block",
-          "label_block_expression"
+          "labeled_block"
         ],
         "terminals": [],
         "list": false
@@ -11170,7 +11170,7 @@
         "list": false
       }
     },
-    "label_block_expression": {
+    "labeled_block": {
       "vocab": "statement.block",
       "read": [
         {
@@ -11188,7 +11188,7 @@
           "slot": "label",
           "path": [
             {
-              "owner": "label_block_expression",
+              "owner": "labeled_block",
               "slot": "label"
             }
           ]
@@ -11209,7 +11209,7 @@
           "multiple": false,
           "path": [
             {
-              "owner": "label_block_expression",
+              "owner": "labeled_block",
               "slot": "body"
             },
             {
@@ -11234,7 +11234,7 @@
           "multiple": false,
           "path": [
             {
-              "owner": "label_block_expression",
+              "owner": "labeled_block",
               "slot": "body"
             },
             {

@@ -824,9 +824,9 @@ export default grammar(enrich(base), wire({
 
 		attribute: [{ 0: field('path') }, { 'path:': orKeyword('unsafe') }, { '1/0': variant('input') }, { 1: field('input') }],
 
-		_expression_ending_with_block: { '.': orArm(($) => $.label_block_expression) },
+		_expression_ending_with_block: { '.': orArm(($) => $.labeled_block) },
 
-		const_parameter: { '4/0/1/0': orArm(($) => $.label_block_expression) },
+		const_parameter: { '4/0/1/0': orArm(($) => $.labeled_block) },
 
 		_let_chain: {
 			'0/0': field('left'),
@@ -1413,7 +1413,7 @@ export default grammar(enrich(base), wire({
 		block: reauthored('accepts-invalid-syntax', BLOCK_LABEL_WITNESSES, ($) =>
 			seq('{', field('statements', repeat($._statement)), field('trailing_expression', optional($._expression)), '}')
 		),
-		label_block_expression: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
+		labeled_block: vocabulary({ serves: 'block' }, ($) => seq($._while_expression_optional1, field('body', $.block))),
 
 		// The `<` that opens type arguments outranks a longer token, so `<=`
 		// after a type needs the same rank to be read whole.

@@ -42,14 +42,12 @@ import {
 } from './paths.js';
 const kinds0 = (kind: number): any => {
 	switch (kind) {
-		case 195:
 		case 232:
 		case 233:
 		case 234:
 		case 309:
 		case 311:
 		case 320:
-		case 396:
 		case 399:
 		case 424:
 			return true;
@@ -1821,7 +1819,6 @@ const tree = (path: any, namespace: any) => ({
 			switch: path('clause.case.switch', (kind: number) => kind === 232 || kind === 233)
 		}),
 		catch: path('clause.catch', (kind: number) => kind === 234),
-		export: path('clause.export', (kind: number) => kind === 195 || kind === 396),
 		extends: path('clause.extends', (kind: number) => kind === 309 || kind === 320, {
 			type: path('clause.extends.type', (kind: number) => kind === 320)
 		}),

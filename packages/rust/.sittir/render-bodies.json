@@ -4360,10 +4360,10 @@
 			"field": "label_after"
 		}
 	],
-	"label_block_expression": [
+	"labeled_block": [
 		{
 			"kind": "seam",
-			"field": "label_block_expression_before"
+			"field": "labeled_block_before"
 		},
 		{
 			"kind": "slot",
@@ -4387,7 +4387,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "label_block_expression_after"
+			"field": "labeled_block_after"
 		}
 	],
 	"last_match_arm": [

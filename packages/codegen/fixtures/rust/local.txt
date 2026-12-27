@@ -667,7 +667,7 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
     (parameters)
     (block
       (expression_statement
-        (label_block_expression
+        (labeled_block
           (label
             (identifier))
           (block
@@ -683,7 +683,7 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
     (block
       (let_declaration
         (identifier)
-        (label_block_expression
+        (labeled_block
           (label
             (identifier))
           (block
@@ -698,7 +698,7 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
     (primitive_type)
     (block
       (expression_statement
-        (label_block_expression
+        (labeled_block
           (label
             (identifier))
           (block
@@ -714,7 +714,7 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
         (wildcard_pattern)
         (closure_expression_expr
           (closure_parameters)
-          (label_block_expression
+          (labeled_block
             (label
               (identifier))
             (block
@@ -735,7 +735,7 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
               (last_match_arm
                 (match_pattern
                   (wildcard_pattern))
-                (label_block_expression
+                (labeled_block
                   (label
                     (identifier))
                   (block
@@ -752,7 +752,7 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
           (const_parameter
             (identifier)
             (primitive_type)
-            (label_block_expression
+            (labeled_block
               (label
                 (identifier))
               (block
@@ -763,7 +763,7 @@ fn f() { if 'a: { true } {} 'a: loop {} 'b: while true {} 'c: for _ in x {} }
     (block
       (expression_statement
         (if_expression
-          (label_block_expression
+          (labeled_block
             (label
               (identifier))
             (block

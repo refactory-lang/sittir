@@ -154,7 +154,7 @@
         "named": true
       },
       {
-        "type": "label_block_expression",
+        "type": "labeled_block",
         "named": true
       },
       {
@@ -2126,7 +2126,7 @@
             "named": true
           },
           {
-            "type": "label_block_expression",
+            "type": "labeled_block",
             "named": true
           },
           {
@@ -2567,7 +2567,7 @@
             "named": true
           },
           {
-            "type": "label_block_expression",
+            "type": "labeled_block",
             "named": true
           },
           {
@@ -3062,7 +3062,7 @@
           "named": true
         },
         {
-          "type": "label_block_expression",
+          "type": "labeled_block",
           "named": true
         },
         {
@@ -4395,7 +4395,7 @@
     }
   },
   {
-    "type": "label_block_expression",
+    "type": "labeled_block",
     "named": true,
     "fields": {
       "body": {
@@ -5014,7 +5014,7 @@
             "named": true
           },
           {
-            "type": "label_block_expression",
+            "type": "labeled_block",
             "named": true
           },
           {

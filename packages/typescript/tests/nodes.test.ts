@@ -4693,7 +4693,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.exportDeclarationNamespace(
 				{
-					exportClause: {
+					names: {
 						$type: TSKindId.NamespaceExport,
 						moduleExportName: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never,
@@ -4707,7 +4707,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.exportDeclarationNamespace(
 				{
-					exportClause: {
+					names: {
 						$type: TSKindId.NamespaceExport,
 						moduleExportName: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never,

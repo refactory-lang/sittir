@@ -783,27 +783,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatScientific.Parsed;
 			readonly $forms: V.Form<never, 'type'> | V.Form<'name', never, {}, never, never, 'type'>;
 		};
-		readonly 'clause.export': {
-			readonly specifiers: V.Read<TypeScriptMap, 'declaration.export.specifier'>;
-			readonly $forms:
-				| V.Form<
-						never,
-						never,
-						{ readonly specifiers?: V.Read<TypeScriptMap, 'declaration.export.specifier', 'export_specifier'>[] }
-				  >
-				| V.Form<
-						never,
-						never,
-						{ readonly specifiers?: V.Read<TypeScriptMap, 'declaration.export.specifier', 'reexport_specifier'>[] }
-				  >;
-			readonly $arms: {
-				readonly reexport_clause: V.Form<
-					never,
-					never,
-					{ readonly specifiers?: V.Read<TypeScriptMap, 'declaration.export.specifier', 'reexport_specifier'>[] }
-				>;
-			};
-		};
 		readonly 'clause.extends': {
 			readonly types: V.Unmapped<'typescript:extends_clause_single'>;
 			readonly $forms: V.Form<never, never, {}, 'types'>;
@@ -938,10 +917,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'literal.string'>
 				| 'default';
 			readonly $forms: V.Form<'name', 'export'> | V.Form<'name', 'local'>;
-			readonly $arms: {
-				readonly export_specifier: V.Form<'name', 'export'>;
-				readonly reexport_specifier: V.Form<'name', 'local'>;
-			};
+			readonly $arms: { readonly reexport_specifier: V.Form<'name', 'local'> };
 		};
 		readonly 'declaration.function': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -5978,6 +5954,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'parameter'>;
 		};
 		readonly 'declaration.member.constructor': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -6125,6 +6102,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.constructor.private': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -6272,6 +6250,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.constructor.protected': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -6419,6 +6398,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.constructor.public': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -6566,6 +6546,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatScientific.Parsed;
 		};
 		readonly 'declaration.member.constructor.signature': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -6574,6 +6555,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements: never;
 		};
 		readonly 'declaration.member.constructor.signature.private': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -6582,6 +6564,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements: never;
 		};
 		readonly 'declaration.member.constructor.signature.protected': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -6590,6 +6573,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly statements: never;
 		};
 		readonly 'declaration.member.constructor.signature.public': {
+			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
 			readonly parameters:
 				| V.Read<TypeScriptMap, 'declaration.parameter', 'required_parameter$477' | 'optional_parameter'>
 				| V.Read<TypeScriptMap, 'declaration.parameter.private', 'required_parameter$477' | 'optional_parameter'>
@@ -34980,26 +34964,29 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.variable.constant', 'lexical_declaration'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable', 'lexical_declaration'>
 				| V.Read<TypeScriptMap, 'declaration.variable.reassignable.function_scoped', 'variable_declaration'>;
-			readonly exportClause:
-				| V.Read<TypeScriptMap, 'clause.export'>
-				| V.Read<TypeScriptMap, 'declaration.export.namespace'>;
 			readonly module: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
+			readonly names:
+				| V.Read<TypeScriptMap, 'declaration.export.namespace'>
+				| V.Read<TypeScriptMap, 'declaration.export.specifier'>;
 			readonly $forms:
-				| V.Form<'module', 'attributes' | 'declaration' | 'exportClause' | 'name'>
-				| V.Form<'exportClause', 'attributes' | 'declaration' | 'module' | 'name'>
-				| V.Form<'name', 'attributes' | 'declaration' | 'exportClause' | 'module'>
+				| V.Form<'module', 'attributes' | 'declaration' | 'name' | 'names'>
+				| V.Form<'names', 'attributes' | 'declaration' | 'module' | 'name'>
+				| V.Form<'name', 'attributes' | 'declaration' | 'module' | 'names'>
 				| V.Form<
 						'module',
 						'attributes' | 'declaration' | 'name',
-						{ readonly exportClause: V.Read<TypeScriptMap, 'clause.export', 'reexport_clause'> }
+						{ readonly names: V.Read<TypeScriptMap, 'declaration.export.specifier', 'reexport_specifier'>[] }
 				  >
 				| V.Form<
 						'module',
 						'attributes' | 'declaration' | 'name',
-						{ readonly exportClause: V.Read<TypeScriptMap, 'declaration.export.namespace'> }
+						{ readonly names: V.Read<TypeScriptMap, 'declaration.export.namespace'>[] },
+						'names',
+						never,
+						'names'
 				  >
-				| V.Form<'declaration', 'exportClause' | 'module' | 'name'>;
+				| V.Form<'declaration', 'module' | 'name' | 'names'>;
 		};
 		readonly 'statement.export.assignment': {
 			readonly attributes: V.Read<TypeScriptMap, 'attribute'>;
@@ -35115,9 +35102,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.function.signature'>
 				| V.Read<TypeScriptMap, 'declaration.type.class'>
 				| V.Read<TypeScriptMap, 'declaration.type.interface'>;
-			readonly exportClause: never;
 			readonly module: never;
 			readonly name: never;
+			readonly names: never;
 			readonly $forms: V.Form<'declaration'>;
 		};
 		readonly 'statement.if': {
@@ -40719,7 +40706,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'clause.case.label.default': TSKindId.DefaultCaseLabel;
 			readonly 'clause.case.switch': TSKindId.SwitchCase | TSKindId.SwitchDefault;
 			readonly 'clause.catch': TSKindId.CatchClause;
-			readonly 'clause.export': TSKindId.ExportClause | TSKindId.ReexportClause;
 			readonly 'clause.extends': TSKindId.ExtendsClause;
 			readonly 'clause.extends.type': TSKindId.ExtendsTypeClause;
 			readonly 'clause.implements': TSKindId.ImplementsClause;
@@ -41060,7 +41046,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.case.label.default': never;
 		readonly 'clause.case.switch': never;
 		readonly 'clause.catch': never;
-		readonly 'clause.export': never;
 		readonly 'clause.extends': never;
 		readonly 'clause.extends.type': never;
 		readonly 'clause.implements': never;
@@ -41615,7 +41600,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 	readonly facts: {};
 	readonly decided: {
 		readonly attribute: { readonly path: 'identifier.qualified' };
-		readonly 'clause.export': { readonly specifiers: 'declaration.export.specifier' };
 		readonly 'clause.import.attributes': { readonly elements: 'element.pair' };
 		readonly 'clause.import.attributes.legacy': { readonly elements: 'element.pair' };
 		readonly 'declaration.export.namespace': { readonly name: 'literal.string' };
@@ -41642,6 +41626,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'declaration.member.accessor.setter.private': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.accessor.setter.protected': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.accessor.setter.public': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor.private': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor.protected': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor.public': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor.signature': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor.signature.private': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor.signature.protected': { readonly attributes: 'attribute' };
+		readonly 'declaration.member.constructor.signature.public': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.field': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.field.definite': { readonly attributes: 'attribute' };
 		readonly 'declaration.member.field.definite.private': { readonly attributes: 'attribute' };
@@ -69660,9 +69652,9 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'declaration.variable.reassignable': 'reassignable';
 				readonly 'declaration.variable.reassignable.function_scoped': 'function_scoped';
 			};
-			readonly exportClause: {
-				readonly 'clause.export': 'export';
+			readonly names: {
 				readonly 'declaration.export.namespace': 'namespace';
+				readonly 'declaration.export.specifier': 'specifier';
 			};
 		};
 		readonly 'statement.export.assignment': {

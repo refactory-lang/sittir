@@ -41773,6 +41773,7 @@
 							],
 							"required": [
 								"dimensions",
+								"elements",
 								"type"
 							]
 						}

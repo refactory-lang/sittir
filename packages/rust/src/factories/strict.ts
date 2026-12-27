@@ -163,7 +163,7 @@ export {
 	buildTupleTypeElements,
 	buildSliceType,
 	buildClosureParametersElements,
-	buildLabelBlockExpression,
+	buildLabeledBlock,
 	buildAttributedElement,
 	buildArrayExpressionListElements,
 	buildTupleExpressionElements,

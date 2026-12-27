@@ -280,10 +280,10 @@
 (import_statement module_specifier: (string) @module)
 (export_declaration) @statement.export
 (export_declaration type: _ @typeOnly)
-(export_declaration_named (export_clause) @exportClause)
-(export_declaration_from (reexport_clause) @exportClause)
+(export_declaration_named (export_clause (export_specifiers item: (_)* @names)?))
+(export_declaration_from (reexport_clause (reexport_specifiers item: (_)* @names)?))
 (export_declaration_from source: (_) @module)
-(export_declaration_namespace (namespace_export) @exportClause)
+(export_declaration_namespace (namespace_export) @names)
 (export_declaration_namespace source: (_) @module)
 (export_declaration_all source: (_) @module)
 (export_statement_namespace_export) @statement.export
@@ -319,10 +319,6 @@
 (extends_clause) @clause.extends
 (extends_type_clause) @clause.extends.type
 (implements_clause) @clause.implements
-(export_clause) @clause.export
-(export_clause (export_specifiers item: (_) @specifiers))
-(reexport_clause) @clause.export
-(reexport_clause (reexport_specifiers item: (_) @specifiers))
 (import_clause) @declaration.import.clause
 (import_clause [(namespace_import) (named_imports)] @specifiers)
 (import_clause (import_clause_default_import (identifier) @name))
@@ -610,6 +606,8 @@
 (abstract_class_declaration decorator: (_) @attributes)
 (class decorator: (_) @attributes)
 (class_declaration decorator: (_) @attributes)
+(constructor_declaration decorator: (_) @attributes)
+(constructor_signature decorator: (_) @attributes)
 (export_assignment_default decorator: (_) @attributes)
 (exported_declaration_default decorator: (_) @attributes)
 (exported_declaration_plain decorator: (_) @attributes)

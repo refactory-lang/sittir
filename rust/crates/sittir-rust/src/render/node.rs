@@ -325,8 +325,8 @@ pub enum AnyNode {
     TokenKeywords(TokenKeywordsEnum),
     #[kind(kind::_CLOSURE_PARAMETERS_ELEMENTS)]
     ClosureParametersElements(ClosureParametersElementsNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::ATTRIBUTED_ELEMENT)]
     AttributedElement(AttributedElementNode),
     #[kind(kind::_ARRAY_EXPRESSION_LIST_ELEMENTS)]
@@ -1016,7 +1016,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::TokenTreePunctuation(t) => t.prepare(ctx),
             AnyNode::TokenKeywords(t) => t.prepare(ctx),
             AnyNode::ClosureParametersElements(t) => t.prepare(ctx),
-            AnyNode::LabelBlockExpression(t) => t.prepare(ctx),
+            AnyNode::LabeledBlock(t) => t.prepare(ctx),
             AnyNode::AttributedElement(t) => t.prepare(ctx),
             AnyNode::ArrayExpressionListElements(t) => t.prepare(ctx),
             AnyNode::TupleExpressionElements(t) => t.prepare(ctx),
@@ -1433,7 +1433,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::TokenTreePunctuation(t) => t.gap_edges(),
             AnyNode::TokenKeywords(t) => t.gap_edges(),
             AnyNode::ClosureParametersElements(t) => t.gap_edges(),
-            AnyNode::LabelBlockExpression(t) => t.gap_edges(),
+            AnyNode::LabeledBlock(t) => t.gap_edges(),
             AnyNode::AttributedElement(t) => t.gap_edges(),
             AnyNode::ArrayExpressionListElements(t) => t.gap_edges(),
             AnyNode::TupleExpressionElements(t) => t.gap_edges(),
@@ -1850,7 +1850,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::TokenTreePunctuation(t) => t.snapshot_edge(),
             AnyNode::TokenKeywords(t) => t.snapshot_edge(),
             AnyNode::ClosureParametersElements(t) => t.snapshot_edge(),
-            AnyNode::LabelBlockExpression(t) => t.snapshot_edge(),
+            AnyNode::LabeledBlock(t) => t.snapshot_edge(),
             AnyNode::AttributedElement(t) => t.snapshot_edge(),
             AnyNode::ArrayExpressionListElements(t) => t.snapshot_edge(),
             AnyNode::TupleExpressionElements(t) => t.snapshot_edge(),
@@ -2267,7 +2267,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::TokenTreePunctuation(t) => t.source_coordinate(),
             AnyNode::TokenKeywords(t) => t.source_coordinate(),
             AnyNode::ClosureParametersElements(t) => t.source_coordinate(),
-            AnyNode::LabelBlockExpression(t) => t.source_coordinate(),
+            AnyNode::LabeledBlock(t) => t.source_coordinate(),
             AnyNode::AttributedElement(t) => t.source_coordinate(),
             AnyNode::ArrayExpressionListElements(t) => t.source_coordinate(),
             AnyNode::TupleExpressionElements(t) => t.source_coordinate(),
@@ -4093,8 +4093,8 @@ pub enum ExpressionNode {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::RANGE_EXPRESSION_BOUNDED, kind::RANGE_EXPRESSION_LOWER_BOUNDED, kind::RANGE_EXPRESSION_UPPER_BOUNDED, kind::RANGE_EXPRESSION_UNBOUNDED, kind::RANGE_EXPRESSION)]
     RangeExpression(RangeExpressionNode),
     #[node(verbatim)]
@@ -4147,7 +4147,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::LoopExpression(t) => t.prepare(ctx),
             ExpressionNode::ForExpression(t) => t.prepare(ctx),
             ExpressionNode::ConstBlock(t) => t.prepare(ctx),
-            ExpressionNode::LabelBlockExpression(t) => t.prepare(ctx),
+            ExpressionNode::LabeledBlock(t) => t.prepare(ctx),
             ExpressionNode::RangeExpression(t) => t.prepare(ctx),
             ExpressionNode::Verbatim(t) => t.prepare(ctx),
         }
@@ -4197,7 +4197,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::LoopExpression(t) => t.gap_edges(),
             ExpressionNode::ForExpression(t) => t.gap_edges(),
             ExpressionNode::ConstBlock(t) => t.gap_edges(),
-            ExpressionNode::LabelBlockExpression(t) => t.gap_edges(),
+            ExpressionNode::LabeledBlock(t) => t.gap_edges(),
             ExpressionNode::RangeExpression(t) => t.gap_edges(),
             ExpressionNode::Verbatim(t) => t.gap_edges(),
         }
@@ -4247,7 +4247,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::LoopExpression(t) => t.snapshot_edge(),
             ExpressionNode::ForExpression(t) => t.snapshot_edge(),
             ExpressionNode::ConstBlock(t) => t.snapshot_edge(),
-            ExpressionNode::LabelBlockExpression(t) => t.snapshot_edge(),
+            ExpressionNode::LabeledBlock(t) => t.snapshot_edge(),
             ExpressionNode::RangeExpression(t) => t.snapshot_edge(),
             ExpressionNode::Verbatim(t) => t.snapshot_edge(),
         }
@@ -4297,7 +4297,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::LoopExpression(t) => t.source_coordinate(),
             ExpressionNode::ForExpression(t) => t.source_coordinate(),
             ExpressionNode::ConstBlock(t) => t.source_coordinate(),
-            ExpressionNode::LabelBlockExpression(t) => t.source_coordinate(),
+            ExpressionNode::LabeledBlock(t) => t.source_coordinate(),
             ExpressionNode::RangeExpression(t) => t.source_coordinate(),
             ExpressionNode::Verbatim(t) => t.source_coordinate(),
         }
@@ -4356,7 +4356,7 @@ impl ::sittir_core::view::KindOf for ExpressionNode {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpression(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
@@ -4416,7 +4416,7 @@ impl ::sittir_core::view::KindOf for ExpressionNodeRecord<'_> {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpression(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
         }
@@ -6433,8 +6433,8 @@ pub enum ExpressionStatementContentNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
@@ -6452,7 +6452,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::LoopExpression(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::ForExpression(t) => t.prepare(ctx),
             ExpressionStatementContentNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            ExpressionStatementContentNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            ExpressionStatementContentNodeSlot::LabeledBlock(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
@@ -6469,7 +6469,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::LoopExpression(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::ForExpression(t) => t.gap_edges(),
             ExpressionStatementContentNodeSlot::ConstBlock(t) => t.gap_edges(),
-            ExpressionStatementContentNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            ExpressionStatementContentNodeSlot::LabeledBlock(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
@@ -6486,7 +6486,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             ExpressionStatementContentNodeSlot::ForExpression(t) => t.snapshot_edge(),
             ExpressionStatementContentNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            ExpressionStatementContentNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            ExpressionStatementContentNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6503,7 +6503,7 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::LoopExpression(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::ForExpression(t) => t.source_coordinate(),
             ExpressionStatementContentNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            ExpressionStatementContentNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            ExpressionStatementContentNodeSlot::LabeledBlock(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -6529,7 +6529,7 @@ impl ::sittir_core::view::KindOf for ExpressionStatementContentNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -6549,7 +6549,7 @@ impl ::sittir_core::render::Render for ExpressionStatementContentNodeSlot {
             ExpressionStatementContentNodeSlot::LoopExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::ForExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlot::ConstBlock(inner) => inner.render(w),
-            ExpressionStatementContentNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            ExpressionStatementContentNodeSlot::LabeledBlock(inner) => inner.render(w),
         }
     }
 }
@@ -6570,7 +6570,7 @@ impl ::sittir_core::view::KindOf for ExpressionStatementContentNodeSlotRecord<'_
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -6590,7 +6590,7 @@ impl ::sittir_core::render::Render for ExpressionStatementContentNodeSlotRecord<
             ExpressionStatementContentNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::ForExpression(inner) => inner.render(w),
             ExpressionStatementContentNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            ExpressionStatementContentNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            ExpressionStatementContentNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
         }
     }
 }
@@ -7969,8 +7969,8 @@ pub enum ConstParameterDefaultNodeSlot {
     FloatLiteral(FloatLiteralNode),
     #[kind(kind::NEGATIVE_LITERAL)]
     NegativeLiteral(NegativeLiteralNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[node(verbatim)]
     Verbatim(VerbatimNode),
 }
@@ -7995,7 +7995,7 @@ impl ::sittir_core::prepare::Prepare for ConstParameterDefaultNodeSlot {
             ConstParameterDefaultNodeSlot::IntegerLiteralOctal(t) => t.prepare(ctx),
             ConstParameterDefaultNodeSlot::FloatLiteral(t) => t.prepare(ctx),
             ConstParameterDefaultNodeSlot::NegativeLiteral(t) => t.prepare(ctx),
-            ConstParameterDefaultNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            ConstParameterDefaultNodeSlot::LabeledBlock(t) => t.prepare(ctx),
             ConstParameterDefaultNodeSlot::Verbatim(t) => t.prepare(ctx),
         }
     }
@@ -8018,7 +8018,7 @@ impl ::sittir_core::prepare::Prepare for ConstParameterDefaultNodeSlot {
             ConstParameterDefaultNodeSlot::IntegerLiteralOctal(t) => t.gap_edges(),
             ConstParameterDefaultNodeSlot::FloatLiteral(t) => t.gap_edges(),
             ConstParameterDefaultNodeSlot::NegativeLiteral(t) => t.gap_edges(),
-            ConstParameterDefaultNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            ConstParameterDefaultNodeSlot::LabeledBlock(t) => t.gap_edges(),
             ConstParameterDefaultNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
@@ -8041,7 +8041,7 @@ impl ::sittir_core::prepare::Prepare for ConstParameterDefaultNodeSlot {
             ConstParameterDefaultNodeSlot::IntegerLiteralOctal(t) => t.snapshot_edge(),
             ConstParameterDefaultNodeSlot::FloatLiteral(t) => t.snapshot_edge(),
             ConstParameterDefaultNodeSlot::NegativeLiteral(t) => t.snapshot_edge(),
-            ConstParameterDefaultNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            ConstParameterDefaultNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
             ConstParameterDefaultNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
@@ -8064,7 +8064,7 @@ impl ::sittir_core::prepare::Prepare for ConstParameterDefaultNodeSlot {
             ConstParameterDefaultNodeSlot::IntegerLiteralOctal(t) => t.source_coordinate(),
             ConstParameterDefaultNodeSlot::FloatLiteral(t) => t.source_coordinate(),
             ConstParameterDefaultNodeSlot::NegativeLiteral(t) => t.source_coordinate(),
-            ConstParameterDefaultNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            ConstParameterDefaultNodeSlot::LabeledBlock(t) => t.source_coordinate(),
             ConstParameterDefaultNodeSlot::Verbatim(t) => t.source_coordinate(),
         }
     }
@@ -8096,7 +8096,7 @@ impl ::sittir_core::view::KindOf for ConstParameterDefaultNodeSlot {
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(148)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -8122,7 +8122,7 @@ impl ::sittir_core::render::Render for ConstParameterDefaultNodeSlot {
             ConstParameterDefaultNodeSlot::IntegerLiteralOctal(inner) => inner.render(w),
             ConstParameterDefaultNodeSlot::FloatLiteral(inner) => inner.render(w),
             ConstParameterDefaultNodeSlot::NegativeLiteral(inner) => inner.render(w),
-            ConstParameterDefaultNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            ConstParameterDefaultNodeSlot::LabeledBlock(inner) => inner.render(w),
             ConstParameterDefaultNodeSlot::Verbatim(inner) => inner.render(w),
         }
     }
@@ -8149,7 +8149,7 @@ impl ::sittir_core::view::KindOf for ConstParameterDefaultNodeSlotRecord<'_> {
             Self::IntegerLiteralOctal(inner) => inner.kind_in(kinds),
             Self::FloatLiteral(inner) => inner.kind_in(kinds),
             Self::NegativeLiteral(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(148)].iter().any(|k| kinds.contains(k)),
         }
     }
@@ -8175,7 +8175,7 @@ impl ::sittir_core::render::Render for ConstParameterDefaultNodeSlotRecord<'_> {
             ConstParameterDefaultNodeSlotRecord::IntegerLiteralOctal(inner) => inner.render(w),
             ConstParameterDefaultNodeSlotRecord::FloatLiteral(inner) => inner.render(w),
             ConstParameterDefaultNodeSlotRecord::NegativeLiteral(inner) => inner.render(w),
-            ConstParameterDefaultNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            ConstParameterDefaultNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
             ConstParameterDefaultNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
@@ -9238,8 +9238,8 @@ pub enum CallExpressionFunctionNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::SELF)]
     #[node(edged)]
     Self_(::sittir_core::options::Edges),
@@ -9307,7 +9307,7 @@ impl ::sittir_core::prepare::Prepare for CallExpressionFunctionNodeSlot {
             CallExpressionFunctionNodeSlot::LoopExpression(t) => t.prepare(ctx),
             CallExpressionFunctionNodeSlot::ForExpression(t) => t.prepare(ctx),
             CallExpressionFunctionNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            CallExpressionFunctionNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            CallExpressionFunctionNodeSlot::LabeledBlock(t) => t.prepare(ctx),
             CallExpressionFunctionNodeSlot::Self_(_) => Ok(()),
             CallExpressionFunctionNodeSlot::UnitExpression(_) => Ok(()),
             CallExpressionFunctionNodeSlot::Verbatim(t) => t.prepare(ctx),
@@ -9369,7 +9369,7 @@ impl ::sittir_core::prepare::Prepare for CallExpressionFunctionNodeSlot {
             CallExpressionFunctionNodeSlot::LoopExpression(t) => t.gap_edges(),
             CallExpressionFunctionNodeSlot::ForExpression(t) => t.gap_edges(),
             CallExpressionFunctionNodeSlot::ConstBlock(t) => t.gap_edges(),
-            CallExpressionFunctionNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            CallExpressionFunctionNodeSlot::LabeledBlock(t) => t.gap_edges(),
             CallExpressionFunctionNodeSlot::Self_(edges) => Some(edges),
             CallExpressionFunctionNodeSlot::UnitExpression(edges) => Some(edges),
             CallExpressionFunctionNodeSlot::Verbatim(t) => t.gap_edges(),
@@ -9431,7 +9431,7 @@ impl ::sittir_core::prepare::Prepare for CallExpressionFunctionNodeSlot {
             CallExpressionFunctionNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             CallExpressionFunctionNodeSlot::ForExpression(t) => t.snapshot_edge(),
             CallExpressionFunctionNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            CallExpressionFunctionNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            CallExpressionFunctionNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
             CallExpressionFunctionNodeSlot::Self_(_) => None,
             CallExpressionFunctionNodeSlot::UnitExpression(_) => None,
             CallExpressionFunctionNodeSlot::Verbatim(t) => t.snapshot_edge(),
@@ -9493,7 +9493,7 @@ impl ::sittir_core::prepare::Prepare for CallExpressionFunctionNodeSlot {
             CallExpressionFunctionNodeSlot::LoopExpression(t) => t.source_coordinate(),
             CallExpressionFunctionNodeSlot::ForExpression(t) => t.source_coordinate(),
             CallExpressionFunctionNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            CallExpressionFunctionNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            CallExpressionFunctionNodeSlot::LabeledBlock(t) => t.source_coordinate(),
             CallExpressionFunctionNodeSlot::Self_(_) => None,
             CallExpressionFunctionNodeSlot::UnitExpression(_) => None,
             CallExpressionFunctionNodeSlot::Verbatim(t) => t.source_coordinate(),
@@ -9564,7 +9564,7 @@ impl ::sittir_core::view::KindOf for CallExpressionFunctionNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(281)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(148)].iter().any(|k| kinds.contains(k)),
@@ -9629,7 +9629,7 @@ impl ::sittir_core::render::Render for CallExpressionFunctionNodeSlot {
             CallExpressionFunctionNodeSlot::LoopExpression(inner) => inner.render(w),
             CallExpressionFunctionNodeSlot::ForExpression(inner) => inner.render(w),
             CallExpressionFunctionNodeSlot::ConstBlock(inner) => inner.render(w),
-            CallExpressionFunctionNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            CallExpressionFunctionNodeSlot::LabeledBlock(inner) => inner.render(w),
             CallExpressionFunctionNodeSlot::Self_(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(128), edges, w, render_self),
             CallExpressionFunctionNodeSlot::UnitExpression(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(281), edges, w, render_unit_expression),
             CallExpressionFunctionNodeSlot::Verbatim(inner) => inner.render(w),
@@ -9695,7 +9695,7 @@ impl ::sittir_core::view::KindOf for CallExpressionFunctionNodeSlotRecord<'_> {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::Self_(_) => [::sittir_core::types::KindId(128)].iter().any(|k| kinds.contains(k)),
             Self::UnitExpression(_) => [::sittir_core::types::KindId(281)].iter().any(|k| kinds.contains(k)),
             Self::Verbatim(_) => [::sittir_core::types::KindId(1), ::sittir_core::types::KindId(148)].iter().any(|k| kinds.contains(k)),
@@ -9760,7 +9760,7 @@ impl ::sittir_core::render::Render for CallExpressionFunctionNodeSlotRecord<'_> 
             CallExpressionFunctionNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             CallExpressionFunctionNodeSlotRecord::ForExpression(inner) => inner.render(w),
             CallExpressionFunctionNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            CallExpressionFunctionNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            CallExpressionFunctionNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
             CallExpressionFunctionNodeSlotRecord::Self_(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(128), edges, w, render_self),
             CallExpressionFunctionNodeSlotRecord::UnitExpression(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(281), edges, w, render_unit_expression),
             CallExpressionFunctionNodeSlotRecord::Verbatim(inner) => inner.render(w),
@@ -10100,8 +10100,8 @@ pub enum IfExpressionConditionNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::RANGE_EXPRESSION_BOUNDED)]
     RangeExpressionBounded(RangeExpressionBoundedNode),
     #[kind(kind::RANGE_EXPRESSION_LOWER_BOUNDED)]
@@ -10181,7 +10181,7 @@ impl ::sittir_core::prepare::Prepare for IfExpressionConditionNodeSlot {
             IfExpressionConditionNodeSlot::LoopExpression(t) => t.prepare(ctx),
             IfExpressionConditionNodeSlot::ForExpression(t) => t.prepare(ctx),
             IfExpressionConditionNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            IfExpressionConditionNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            IfExpressionConditionNodeSlot::LabeledBlock(t) => t.prepare(ctx),
             IfExpressionConditionNodeSlot::RangeExpressionBounded(t) => t.prepare(ctx),
             IfExpressionConditionNodeSlot::RangeExpressionLowerBounded(t) => t.prepare(ctx),
             IfExpressionConditionNodeSlot::RangeExpressionUpperBounded(t) => t.prepare(ctx),
@@ -10249,7 +10249,7 @@ impl ::sittir_core::prepare::Prepare for IfExpressionConditionNodeSlot {
             IfExpressionConditionNodeSlot::LoopExpression(t) => t.gap_edges(),
             IfExpressionConditionNodeSlot::ForExpression(t) => t.gap_edges(),
             IfExpressionConditionNodeSlot::ConstBlock(t) => t.gap_edges(),
-            IfExpressionConditionNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            IfExpressionConditionNodeSlot::LabeledBlock(t) => t.gap_edges(),
             IfExpressionConditionNodeSlot::RangeExpressionBounded(t) => t.gap_edges(),
             IfExpressionConditionNodeSlot::RangeExpressionLowerBounded(t) => t.gap_edges(),
             IfExpressionConditionNodeSlot::RangeExpressionUpperBounded(t) => t.gap_edges(),
@@ -10317,7 +10317,7 @@ impl ::sittir_core::prepare::Prepare for IfExpressionConditionNodeSlot {
             IfExpressionConditionNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             IfExpressionConditionNodeSlot::ForExpression(t) => t.snapshot_edge(),
             IfExpressionConditionNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            IfExpressionConditionNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            IfExpressionConditionNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
             IfExpressionConditionNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
             IfExpressionConditionNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
             IfExpressionConditionNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
@@ -10385,7 +10385,7 @@ impl ::sittir_core::prepare::Prepare for IfExpressionConditionNodeSlot {
             IfExpressionConditionNodeSlot::LoopExpression(t) => t.source_coordinate(),
             IfExpressionConditionNodeSlot::ForExpression(t) => t.source_coordinate(),
             IfExpressionConditionNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            IfExpressionConditionNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            IfExpressionConditionNodeSlot::LabeledBlock(t) => t.source_coordinate(),
             IfExpressionConditionNodeSlot::RangeExpressionBounded(t) => t.source_coordinate(),
             IfExpressionConditionNodeSlot::RangeExpressionLowerBounded(t) => t.source_coordinate(),
             IfExpressionConditionNodeSlot::RangeExpressionUpperBounded(t) => t.source_coordinate(),
@@ -10462,7 +10462,7 @@ impl ::sittir_core::view::KindOf for IfExpressionConditionNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -10533,7 +10533,7 @@ impl ::sittir_core::render::Render for IfExpressionConditionNodeSlot {
             IfExpressionConditionNodeSlot::LoopExpression(inner) => inner.render(w),
             IfExpressionConditionNodeSlot::ForExpression(inner) => inner.render(w),
             IfExpressionConditionNodeSlot::ConstBlock(inner) => inner.render(w),
-            IfExpressionConditionNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            IfExpressionConditionNodeSlot::LabeledBlock(inner) => inner.render(w),
             IfExpressionConditionNodeSlot::RangeExpressionBounded(inner) => inner.render(w),
             IfExpressionConditionNodeSlot::RangeExpressionLowerBounded(inner) => inner.render(w),
             IfExpressionConditionNodeSlot::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -10605,7 +10605,7 @@ impl ::sittir_core::view::KindOf for IfExpressionConditionNodeSlotRecord<'_> {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -10676,7 +10676,7 @@ impl ::sittir_core::render::Render for IfExpressionConditionNodeSlotRecord<'_> {
             IfExpressionConditionNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             IfExpressionConditionNodeSlotRecord::ForExpression(inner) => inner.render(w),
             IfExpressionConditionNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            IfExpressionConditionNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            IfExpressionConditionNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
             IfExpressionConditionNodeSlotRecord::RangeExpressionBounded(inner) => inner.render(w),
             IfExpressionConditionNodeSlotRecord::RangeExpressionLowerBounded(inner) => inner.render(w),
             IfExpressionConditionNodeSlotRecord::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -10806,8 +10806,8 @@ pub enum LetChainLeftNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::RANGE_EXPRESSION_BOUNDED)]
     RangeExpressionBounded(RangeExpressionBoundedNode),
     #[kind(kind::RANGE_EXPRESSION_LOWER_BOUNDED)]
@@ -10885,7 +10885,7 @@ impl ::sittir_core::prepare::Prepare for LetChainLeftNodeSlot {
             LetChainLeftNodeSlot::LoopExpression(t) => t.prepare(ctx),
             LetChainLeftNodeSlot::ForExpression(t) => t.prepare(ctx),
             LetChainLeftNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            LetChainLeftNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            LetChainLeftNodeSlot::LabeledBlock(t) => t.prepare(ctx),
             LetChainLeftNodeSlot::RangeExpressionBounded(t) => t.prepare(ctx),
             LetChainLeftNodeSlot::RangeExpressionLowerBounded(t) => t.prepare(ctx),
             LetChainLeftNodeSlot::RangeExpressionUpperBounded(t) => t.prepare(ctx),
@@ -10953,7 +10953,7 @@ impl ::sittir_core::prepare::Prepare for LetChainLeftNodeSlot {
             LetChainLeftNodeSlot::LoopExpression(t) => t.gap_edges(),
             LetChainLeftNodeSlot::ForExpression(t) => t.gap_edges(),
             LetChainLeftNodeSlot::ConstBlock(t) => t.gap_edges(),
-            LetChainLeftNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            LetChainLeftNodeSlot::LabeledBlock(t) => t.gap_edges(),
             LetChainLeftNodeSlot::RangeExpressionBounded(t) => t.gap_edges(),
             LetChainLeftNodeSlot::RangeExpressionLowerBounded(t) => t.gap_edges(),
             LetChainLeftNodeSlot::RangeExpressionUpperBounded(t) => t.gap_edges(),
@@ -11021,7 +11021,7 @@ impl ::sittir_core::prepare::Prepare for LetChainLeftNodeSlot {
             LetChainLeftNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             LetChainLeftNodeSlot::ForExpression(t) => t.snapshot_edge(),
             LetChainLeftNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            LetChainLeftNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            LetChainLeftNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
             LetChainLeftNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
             LetChainLeftNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
             LetChainLeftNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
@@ -11089,7 +11089,7 @@ impl ::sittir_core::prepare::Prepare for LetChainLeftNodeSlot {
             LetChainLeftNodeSlot::LoopExpression(t) => t.source_coordinate(),
             LetChainLeftNodeSlot::ForExpression(t) => t.source_coordinate(),
             LetChainLeftNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            LetChainLeftNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            LetChainLeftNodeSlot::LabeledBlock(t) => t.source_coordinate(),
             LetChainLeftNodeSlot::RangeExpressionBounded(t) => t.source_coordinate(),
             LetChainLeftNodeSlot::RangeExpressionLowerBounded(t) => t.source_coordinate(),
             LetChainLeftNodeSlot::RangeExpressionUpperBounded(t) => t.source_coordinate(),
@@ -11166,7 +11166,7 @@ impl ::sittir_core::view::KindOf for LetChainLeftNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -11237,7 +11237,7 @@ impl ::sittir_core::render::Render for LetChainLeftNodeSlot {
             LetChainLeftNodeSlot::LoopExpression(inner) => inner.render(w),
             LetChainLeftNodeSlot::ForExpression(inner) => inner.render(w),
             LetChainLeftNodeSlot::ConstBlock(inner) => inner.render(w),
-            LetChainLeftNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            LetChainLeftNodeSlot::LabeledBlock(inner) => inner.render(w),
             LetChainLeftNodeSlot::RangeExpressionBounded(inner) => inner.render(w),
             LetChainLeftNodeSlot::RangeExpressionLowerBounded(inner) => inner.render(w),
             LetChainLeftNodeSlot::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -11309,7 +11309,7 @@ impl ::sittir_core::view::KindOf for LetChainLeftNodeSlotRecord<'_> {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -11380,7 +11380,7 @@ impl ::sittir_core::render::Render for LetChainLeftNodeSlotRecord<'_> {
             LetChainLeftNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             LetChainLeftNodeSlotRecord::ForExpression(inner) => inner.render(w),
             LetChainLeftNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            LetChainLeftNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            LetChainLeftNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
             LetChainLeftNodeSlotRecord::RangeExpressionBounded(inner) => inner.render(w),
             LetChainLeftNodeSlotRecord::RangeExpressionLowerBounded(inner) => inner.render(w),
             LetChainLeftNodeSlotRecord::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -11506,8 +11506,8 @@ pub enum LetChainRightNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::RANGE_EXPRESSION_BOUNDED)]
     RangeExpressionBounded(RangeExpressionBoundedNode),
     #[kind(kind::RANGE_EXPRESSION_LOWER_BOUNDED)]
@@ -11584,7 +11584,7 @@ impl ::sittir_core::prepare::Prepare for LetChainRightNodeSlot {
             LetChainRightNodeSlot::LoopExpression(t) => t.prepare(ctx),
             LetChainRightNodeSlot::ForExpression(t) => t.prepare(ctx),
             LetChainRightNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            LetChainRightNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            LetChainRightNodeSlot::LabeledBlock(t) => t.prepare(ctx),
             LetChainRightNodeSlot::RangeExpressionBounded(t) => t.prepare(ctx),
             LetChainRightNodeSlot::RangeExpressionLowerBounded(t) => t.prepare(ctx),
             LetChainRightNodeSlot::RangeExpressionUpperBounded(t) => t.prepare(ctx),
@@ -11651,7 +11651,7 @@ impl ::sittir_core::prepare::Prepare for LetChainRightNodeSlot {
             LetChainRightNodeSlot::LoopExpression(t) => t.gap_edges(),
             LetChainRightNodeSlot::ForExpression(t) => t.gap_edges(),
             LetChainRightNodeSlot::ConstBlock(t) => t.gap_edges(),
-            LetChainRightNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            LetChainRightNodeSlot::LabeledBlock(t) => t.gap_edges(),
             LetChainRightNodeSlot::RangeExpressionBounded(t) => t.gap_edges(),
             LetChainRightNodeSlot::RangeExpressionLowerBounded(t) => t.gap_edges(),
             LetChainRightNodeSlot::RangeExpressionUpperBounded(t) => t.gap_edges(),
@@ -11718,7 +11718,7 @@ impl ::sittir_core::prepare::Prepare for LetChainRightNodeSlot {
             LetChainRightNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             LetChainRightNodeSlot::ForExpression(t) => t.snapshot_edge(),
             LetChainRightNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            LetChainRightNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            LetChainRightNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
             LetChainRightNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
             LetChainRightNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
             LetChainRightNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
@@ -11785,7 +11785,7 @@ impl ::sittir_core::prepare::Prepare for LetChainRightNodeSlot {
             LetChainRightNodeSlot::LoopExpression(t) => t.source_coordinate(),
             LetChainRightNodeSlot::ForExpression(t) => t.source_coordinate(),
             LetChainRightNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            LetChainRightNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            LetChainRightNodeSlot::LabeledBlock(t) => t.source_coordinate(),
             LetChainRightNodeSlot::RangeExpressionBounded(t) => t.source_coordinate(),
             LetChainRightNodeSlot::RangeExpressionLowerBounded(t) => t.source_coordinate(),
             LetChainRightNodeSlot::RangeExpressionUpperBounded(t) => t.source_coordinate(),
@@ -11861,7 +11861,7 @@ impl ::sittir_core::view::KindOf for LetChainRightNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -11931,7 +11931,7 @@ impl ::sittir_core::render::Render for LetChainRightNodeSlot {
             LetChainRightNodeSlot::LoopExpression(inner) => inner.render(w),
             LetChainRightNodeSlot::ForExpression(inner) => inner.render(w),
             LetChainRightNodeSlot::ConstBlock(inner) => inner.render(w),
-            LetChainRightNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            LetChainRightNodeSlot::LabeledBlock(inner) => inner.render(w),
             LetChainRightNodeSlot::RangeExpressionBounded(inner) => inner.render(w),
             LetChainRightNodeSlot::RangeExpressionLowerBounded(inner) => inner.render(w),
             LetChainRightNodeSlot::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -12002,7 +12002,7 @@ impl ::sittir_core::view::KindOf for LetChainRightNodeSlotRecord<'_> {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -12072,7 +12072,7 @@ impl ::sittir_core::render::Render for LetChainRightNodeSlotRecord<'_> {
             LetChainRightNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             LetChainRightNodeSlotRecord::ForExpression(inner) => inner.render(w),
             LetChainRightNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            LetChainRightNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            LetChainRightNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
             LetChainRightNodeSlotRecord::RangeExpressionBounded(inner) => inner.render(w),
             LetChainRightNodeSlotRecord::RangeExpressionLowerBounded(inner) => inner.render(w),
             LetChainRightNodeSlotRecord::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -13487,8 +13487,8 @@ pub enum ArrayExpressionListElementsItemNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::RANGE_EXPRESSION_BOUNDED)]
     RangeExpressionBounded(RangeExpressionBoundedNode),
     #[kind(kind::RANGE_EXPRESSION_LOWER_BOUNDED)]
@@ -13565,7 +13565,7 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionListElementsItemNodeSlot
             ArrayExpressionListElementsItemNodeSlot::LoopExpression(t) => t.prepare(ctx),
             ArrayExpressionListElementsItemNodeSlot::ForExpression(t) => t.prepare(ctx),
             ArrayExpressionListElementsItemNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            ArrayExpressionListElementsItemNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            ArrayExpressionListElementsItemNodeSlot::LabeledBlock(t) => t.prepare(ctx),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionBounded(t) => t.prepare(ctx),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionLowerBounded(t) => t.prepare(ctx),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionUpperBounded(t) => t.prepare(ctx),
@@ -13632,7 +13632,7 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionListElementsItemNodeSlot
             ArrayExpressionListElementsItemNodeSlot::LoopExpression(t) => t.gap_edges(),
             ArrayExpressionListElementsItemNodeSlot::ForExpression(t) => t.gap_edges(),
             ArrayExpressionListElementsItemNodeSlot::ConstBlock(t) => t.gap_edges(),
-            ArrayExpressionListElementsItemNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            ArrayExpressionListElementsItemNodeSlot::LabeledBlock(t) => t.gap_edges(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionBounded(t) => t.gap_edges(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionLowerBounded(t) => t.gap_edges(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionUpperBounded(t) => t.gap_edges(),
@@ -13699,7 +13699,7 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionListElementsItemNodeSlot
             ArrayExpressionListElementsItemNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             ArrayExpressionListElementsItemNodeSlot::ForExpression(t) => t.snapshot_edge(),
             ArrayExpressionListElementsItemNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            ArrayExpressionListElementsItemNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            ArrayExpressionListElementsItemNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
@@ -13766,7 +13766,7 @@ impl ::sittir_core::prepare::Prepare for ArrayExpressionListElementsItemNodeSlot
             ArrayExpressionListElementsItemNodeSlot::LoopExpression(t) => t.source_coordinate(),
             ArrayExpressionListElementsItemNodeSlot::ForExpression(t) => t.source_coordinate(),
             ArrayExpressionListElementsItemNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            ArrayExpressionListElementsItemNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            ArrayExpressionListElementsItemNodeSlot::LabeledBlock(t) => t.source_coordinate(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionBounded(t) => t.source_coordinate(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionLowerBounded(t) => t.source_coordinate(),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionUpperBounded(t) => t.source_coordinate(),
@@ -13842,7 +13842,7 @@ impl ::sittir_core::view::KindOf for ArrayExpressionListElementsItemNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -13912,7 +13912,7 @@ impl ::sittir_core::render::Render for ArrayExpressionListElementsItemNodeSlot {
             ArrayExpressionListElementsItemNodeSlot::LoopExpression(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlot::ForExpression(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlot::ConstBlock(inner) => inner.render(w),
-            ArrayExpressionListElementsItemNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            ArrayExpressionListElementsItemNodeSlot::LabeledBlock(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionBounded(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionLowerBounded(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlot::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -13983,7 +13983,7 @@ impl ::sittir_core::view::KindOf for ArrayExpressionListElementsItemNodeSlotReco
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -14053,7 +14053,7 @@ impl ::sittir_core::render::Render for ArrayExpressionListElementsItemNodeSlotRe
             ArrayExpressionListElementsItemNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlotRecord::ForExpression(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            ArrayExpressionListElementsItemNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            ArrayExpressionListElementsItemNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlotRecord::RangeExpressionBounded(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlotRecord::RangeExpressionLowerBounded(inner) => inner.render(w),
             ArrayExpressionListElementsItemNodeSlotRecord::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -14469,8 +14469,8 @@ pub enum ClosureExpressionExprBodyNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
     #[kind(kind::RANGE_EXPRESSION_BOUNDED)]
     RangeExpressionBounded(RangeExpressionBoundedNode),
     #[kind(kind::RANGE_EXPRESSION_LOWER_BOUNDED)]
@@ -14548,7 +14548,7 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionExprBodyNodeSlot {
             ClosureExpressionExprBodyNodeSlot::LoopExpression(t) => t.prepare(ctx),
             ClosureExpressionExprBodyNodeSlot::ForExpression(t) => t.prepare(ctx),
             ClosureExpressionExprBodyNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            ClosureExpressionExprBodyNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            ClosureExpressionExprBodyNodeSlot::LabeledBlock(t) => t.prepare(ctx),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionBounded(t) => t.prepare(ctx),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionLowerBounded(t) => t.prepare(ctx),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionUpperBounded(t) => t.prepare(ctx),
@@ -14615,7 +14615,7 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionExprBodyNodeSlot {
             ClosureExpressionExprBodyNodeSlot::LoopExpression(t) => t.gap_edges(),
             ClosureExpressionExprBodyNodeSlot::ForExpression(t) => t.gap_edges(),
             ClosureExpressionExprBodyNodeSlot::ConstBlock(t) => t.gap_edges(),
-            ClosureExpressionExprBodyNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            ClosureExpressionExprBodyNodeSlot::LabeledBlock(t) => t.gap_edges(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionBounded(t) => t.gap_edges(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionLowerBounded(t) => t.gap_edges(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionUpperBounded(t) => t.gap_edges(),
@@ -14682,7 +14682,7 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionExprBodyNodeSlot {
             ClosureExpressionExprBodyNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             ClosureExpressionExprBodyNodeSlot::ForExpression(t) => t.snapshot_edge(),
             ClosureExpressionExprBodyNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            ClosureExpressionExprBodyNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            ClosureExpressionExprBodyNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionBounded(t) => t.snapshot_edge(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionLowerBounded(t) => t.snapshot_edge(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionUpperBounded(t) => t.snapshot_edge(),
@@ -14749,7 +14749,7 @@ impl ::sittir_core::prepare::Prepare for ClosureExpressionExprBodyNodeSlot {
             ClosureExpressionExprBodyNodeSlot::LoopExpression(t) => t.source_coordinate(),
             ClosureExpressionExprBodyNodeSlot::ForExpression(t) => t.source_coordinate(),
             ClosureExpressionExprBodyNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            ClosureExpressionExprBodyNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            ClosureExpressionExprBodyNodeSlot::LabeledBlock(t) => t.source_coordinate(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionBounded(t) => t.source_coordinate(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionLowerBounded(t) => t.source_coordinate(),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionUpperBounded(t) => t.source_coordinate(),
@@ -14825,7 +14825,7 @@ impl ::sittir_core::view::KindOf for ClosureExpressionExprBodyNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -14895,7 +14895,7 @@ impl ::sittir_core::render::Render for ClosureExpressionExprBodyNodeSlot {
             ClosureExpressionExprBodyNodeSlot::LoopExpression(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlot::ForExpression(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlot::ConstBlock(inner) => inner.render(w),
-            ClosureExpressionExprBodyNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            ClosureExpressionExprBodyNodeSlot::LabeledBlock(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionBounded(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionLowerBounded(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlot::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -14966,7 +14966,7 @@ impl ::sittir_core::view::KindOf for ClosureExpressionExprBodyNodeSlotRecord<'_>
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::RangeExpressionBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionLowerBounded(inner) => inner.kind_in(kinds),
             Self::RangeExpressionUpperBounded(inner) => inner.kind_in(kinds),
@@ -15036,7 +15036,7 @@ impl ::sittir_core::render::Render for ClosureExpressionExprBodyNodeSlotRecord<'
             ClosureExpressionExprBodyNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlotRecord::ForExpression(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            ClosureExpressionExprBodyNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            ClosureExpressionExprBodyNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlotRecord::RangeExpressionBounded(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlotRecord::RangeExpressionLowerBounded(inner) => inner.render(w),
             ClosureExpressionExprBodyNodeSlotRecord::RangeExpressionUpperBounded(inner) => inner.render(w),
@@ -15367,8 +15367,8 @@ pub enum MatchArmBlockBodyNodeSlot {
     ForExpression(ForExpressionNode),
     #[kind(kind::CONST_BLOCK)]
     ConstBlock(ConstBlockNode),
-    #[kind(kind::LABEL_BLOCK_EXPRESSION)]
-    LabelBlockExpression(LabelBlockExpressionNode),
+    #[kind(kind::LABELED_BLOCK)]
+    LabeledBlock(LabeledBlockNode),
 }
 
 impl ::sittir_core::prepare::Prepare for MatchArmBlockBodyNodeSlot {
@@ -15385,7 +15385,7 @@ impl ::sittir_core::prepare::Prepare for MatchArmBlockBodyNodeSlot {
             MatchArmBlockBodyNodeSlot::LoopExpression(t) => t.prepare(ctx),
             MatchArmBlockBodyNodeSlot::ForExpression(t) => t.prepare(ctx),
             MatchArmBlockBodyNodeSlot::ConstBlock(t) => t.prepare(ctx),
-            MatchArmBlockBodyNodeSlot::LabelBlockExpression(t) => t.prepare(ctx),
+            MatchArmBlockBodyNodeSlot::LabeledBlock(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
@@ -15401,7 +15401,7 @@ impl ::sittir_core::prepare::Prepare for MatchArmBlockBodyNodeSlot {
             MatchArmBlockBodyNodeSlot::LoopExpression(t) => t.gap_edges(),
             MatchArmBlockBodyNodeSlot::ForExpression(t) => t.gap_edges(),
             MatchArmBlockBodyNodeSlot::ConstBlock(t) => t.gap_edges(),
-            MatchArmBlockBodyNodeSlot::LabelBlockExpression(t) => t.gap_edges(),
+            MatchArmBlockBodyNodeSlot::LabeledBlock(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
@@ -15417,7 +15417,7 @@ impl ::sittir_core::prepare::Prepare for MatchArmBlockBodyNodeSlot {
             MatchArmBlockBodyNodeSlot::LoopExpression(t) => t.snapshot_edge(),
             MatchArmBlockBodyNodeSlot::ForExpression(t) => t.snapshot_edge(),
             MatchArmBlockBodyNodeSlot::ConstBlock(t) => t.snapshot_edge(),
-            MatchArmBlockBodyNodeSlot::LabelBlockExpression(t) => t.snapshot_edge(),
+            MatchArmBlockBodyNodeSlot::LabeledBlock(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -15433,7 +15433,7 @@ impl ::sittir_core::prepare::Prepare for MatchArmBlockBodyNodeSlot {
             MatchArmBlockBodyNodeSlot::LoopExpression(t) => t.source_coordinate(),
             MatchArmBlockBodyNodeSlot::ForExpression(t) => t.source_coordinate(),
             MatchArmBlockBodyNodeSlot::ConstBlock(t) => t.source_coordinate(),
-            MatchArmBlockBodyNodeSlot::LabelBlockExpression(t) => t.source_coordinate(),
+            MatchArmBlockBodyNodeSlot::LabeledBlock(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -15458,7 +15458,7 @@ impl ::sittir_core::view::KindOf for MatchArmBlockBodyNodeSlot {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -15477,7 +15477,7 @@ impl ::sittir_core::render::Render for MatchArmBlockBodyNodeSlot {
             MatchArmBlockBodyNodeSlot::LoopExpression(inner) => inner.render(w),
             MatchArmBlockBodyNodeSlot::ForExpression(inner) => inner.render(w),
             MatchArmBlockBodyNodeSlot::ConstBlock(inner) => inner.render(w),
-            MatchArmBlockBodyNodeSlot::LabelBlockExpression(inner) => inner.render(w),
+            MatchArmBlockBodyNodeSlot::LabeledBlock(inner) => inner.render(w),
         }
     }
 }
@@ -15497,7 +15497,7 @@ impl ::sittir_core::view::KindOf for MatchArmBlockBodyNodeSlotRecord<'_> {
             Self::LoopExpression(inner) => inner.kind_in(kinds),
             Self::ForExpression(inner) => inner.kind_in(kinds),
             Self::ConstBlock(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -15516,7 +15516,7 @@ impl ::sittir_core::render::Render for MatchArmBlockBodyNodeSlotRecord<'_> {
             MatchArmBlockBodyNodeSlotRecord::LoopExpression(inner) => inner.render(w),
             MatchArmBlockBodyNodeSlotRecord::ForExpression(inner) => inner.render(w),
             MatchArmBlockBodyNodeSlotRecord::ConstBlock(inner) => inner.render(w),
-            MatchArmBlockBodyNodeSlotRecord::LabelBlockExpression(inner) => inner.render(w),
+            MatchArmBlockBodyNodeSlotRecord::LabeledBlock(inner) => inner.render(w),
         }
     }
 }
@@ -31776,8 +31776,8 @@ fn prepare_closure_parameters_elements<N: ClosureParametersElementsPrepare + ?Si
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::LABEL_BLOCK_EXPRESSION, layout = [kind::COLON], words = 4, order = [label, body], edges =([slot(label)], [slot(body)]), fields = LabelBlockExpressionFields, prepare = LabelBlockExpressionPrepare, view = LabelBlockExpressionNodeRecord, prepare_fn = prepare_label_block_expression)]
-pub struct LabelBlockExpressionNode {
+#[node(kind = kind::LABELED_BLOCK, layout = [kind::COLON], words = 4, order = [label, body], edges =([slot(label)], [slot(body)]), fields = LabeledBlockFields, prepare = LabeledBlockPrepare, view = LabeledBlockNodeRecord, prepare_fn = prepare_labeled_block)]
+pub struct LabeledBlockNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
@@ -31791,13 +31791,13 @@ pub struct LabelBlockExpressionNode {
     pub body: ::sittir_core::SlotValue<Box<BlockNode>>,
 }
 
-impl ::sittir_core::view::KindOf for LabelBlockExpressionNode {
+impl ::sittir_core::view::KindOf for LabeledBlockNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(373)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::options::Edged for LabelBlockExpressionNode {
+impl ::sittir_core::options::Edged for LabeledBlockNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId {
         ::sittir_core::types::KindId(373)
     }
@@ -31809,29 +31809,29 @@ impl ::sittir_core::options::Edged for LabelBlockExpressionNode {
     }
 }
 
-impl ::sittir_core::render::Render for LabelBlockExpressionNode {
+impl ::sittir_core::render::Render for LabeledBlockNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(373)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_label_block_expression(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(373)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_labeled_block(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for LabelBlockExpressionNodeRecord<'_> {
+impl ::sittir_core::view::KindOf for LabeledBlockNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         [::sittir_core::types::KindId(373)].iter().any(|k| kinds.contains(k))
     }
 }
 
-impl ::sittir_core::render::Render for LabelBlockExpressionNodeRecord<'_> {
+impl ::sittir_core::render::Render for LabeledBlockNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(LabelBlockExpressionFields::layout(self), Some(::sittir_core::types::KindId(373)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_label_block_expression(self, w))
+        ::sittir_core::arena::RecordLayout::render(LabeledBlockFields::layout(self), Some(::sittir_core::types::KindId(373)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_labeled_block(self, w))
     }
 }
 }
 
-impl ::sittir_core::prepare::Prepare for LabelBlockExpressionNode {
+impl ::sittir_core::prepare::Prepare for LabeledBlockNode {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_label_block_expression(self, &mut (), ctx)
+        prepare_labeled_block(self, &mut (), ctx)
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
@@ -31850,7 +31850,7 @@ impl ::sittir_core::prepare::Prepare for LabelBlockExpressionNode {
     }
 }
 
-fn prepare_label_block_expression<N: LabelBlockExpressionPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+fn prepare_labeled_block<N: LabeledBlockPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(373), (None, None), ctx);
@@ -45693,7 +45693,7 @@ impl ::sittir_core::prepare::SeatTarget for SliceTypeNode {
     }
 }
 
-impl ::sittir_core::prepare::SeatTarget for LabelBlockExpressionNode {
+impl ::sittir_core::prepare::SeatTarget for LabeledBlockNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(373)) {
             return Some((self.layout.edges_mut(), site));
@@ -46424,7 +46424,7 @@ impl ::sittir_core::prepare::SeatTarget for ExpressionNode {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::RangeExpression(t) => t.seat_target(table, ctx),
                 Self::CharLiteral { .. } |
                 Self::BooleanLiteral { .. } |
@@ -46665,7 +46665,7 @@ impl ::sittir_core::prepare::SeatTarget for ExpressionStatementContentNodeSlot {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -46801,7 +46801,7 @@ impl ::sittir_core::prepare::SeatTarget for ConstParameterDefaultNodeSlot {
             Self::StringLiteral(t) => t.seat_target(table, ctx),
             Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::NegativeLiteral(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
                 Self::Identifier { .. } |
                 Self::CharLiteralEscapedSimple { .. } |
                 Self::CharLiteralEscapedUnicodeFixed { .. } |
@@ -46928,7 +46928,7 @@ impl ::sittir_core::prepare::SeatTarget for CallExpressionFunctionNodeSlot {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::Self_(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(128)).map(|site| (edges, site)),
             Self::UnitExpression(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(281)).map(|site| (edges, site)),
                 Self::CharLiteralEscapedSimple { .. } |
@@ -47008,7 +47008,7 @@ impl ::sittir_core::prepare::SeatTarget for IfExpressionConditionNodeSlot {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::RangeExpressionBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionLowerBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionUpperBounded(t) => t.seat_target(table, ctx),
@@ -47081,7 +47081,7 @@ impl ::sittir_core::prepare::SeatTarget for LetChainLeftNodeSlot {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::RangeExpressionBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionLowerBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionUpperBounded(t) => t.seat_target(table, ctx),
@@ -47153,7 +47153,7 @@ impl ::sittir_core::prepare::SeatTarget for LetChainRightNodeSlot {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::RangeExpressionBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionLowerBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionUpperBounded(t) => t.seat_target(table, ctx),
@@ -47312,7 +47312,7 @@ impl ::sittir_core::prepare::SeatTarget for ArrayExpressionListElementsItemNodeS
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::RangeExpressionBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionLowerBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionUpperBounded(t) => t.seat_target(table, ctx),
@@ -47413,7 +47413,7 @@ impl ::sittir_core::prepare::SeatTarget for ClosureExpressionExprBodyNodeSlot {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::RangeExpressionBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionLowerBounded(t) => t.seat_target(table, ctx),
             Self::RangeExpressionUpperBounded(t) => t.seat_target(table, ctx),
@@ -47475,7 +47475,7 @@ impl ::sittir_core::prepare::SeatTarget for MatchArmBlockBodyNodeSlot {
             Self::LoopExpression(t) => t.seat_target(table, ctx),
             Self::ForExpression(t) => t.seat_target(table, ctx),
             Self::ConstBlock(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
         }
     }
 }
@@ -47774,7 +47774,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::Crate(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(130)).map(|site| (edges, site)),
             Self::ParenthesizedType(t) => t.seat_target(table, ctx),
             Self::SliceType(t) => t.seat_target(table, ctx),
-            Self::LabelBlockExpression(t) => t.seat_target(table, ctx),
+            Self::LabeledBlock(t) => t.seat_target(table, ctx),
             Self::AttributedElement(t) => t.seat_target(table, ctx),
             Self::AttributedParameter(t) => t.seat_target(table, ctx),
             Self::AttributeInput(t) => t.seat_target(table, ctx),
@@ -50686,14 +50686,14 @@ fn render_closure_parameters_elements<N: ClosureParametersElementsFields + ?Size
     Ok(())
 }
 
-fn render_label_block_expression<N: LabelBlockExpressionFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+fn render_labeled_block<N: LabeledBlockFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let body = node.body();
     let label = node.label();
     w.edge(::sittir_core::types::KindId(373), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_label", ::sittir_core::types::ItemIndex(0), w, |w| label.render(w))?;
-    w.site_at(options::SITE_LABEL_BLOCK_EXPRESSION_COLON_BEFORE);
+    w.site_at(options::SITE_LABELED_BLOCK_COLON_BEFORE);
     w.text(":")?;
-    w.site_at(options::SITE_LABEL_BLOCK_EXPRESSION_COLON_AFTER);
+    w.site_at(options::SITE_LABELED_BLOCK_COLON_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_body", ::sittir_core::types::ItemIndex(0), w, |w| body.render(w))?;
     w.edge(::sittir_core::types::KindId(373), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -53312,7 +53312,7 @@ fn render_expression(t: &ExpressionNode, w: &mut dyn ::sittir_core::render::Rend
         ExpressionNode::LoopExpression(inner) => inner.render(w),
         ExpressionNode::ForExpression(inner) => inner.render(w),
         ExpressionNode::ConstBlock(inner) => inner.render(w),
-        ExpressionNode::LabelBlockExpression(inner) => inner.render(w),
+        ExpressionNode::LabeledBlock(inner) => inner.render(w),
         ExpressionNode::RangeExpression(inner) => inner.render(w),
         ExpressionNode::Verbatim(inner) => inner.render(w),
     }
@@ -53364,7 +53364,7 @@ fn render_expression_record(t: &ExpressionNodeRecord<'_>, w: &mut dyn ::sittir_c
         ExpressionNodeRecord::LoopExpression(inner) => inner.render(w),
         ExpressionNodeRecord::ForExpression(inner) => inner.render(w),
         ExpressionNodeRecord::ConstBlock(inner) => inner.render(w),
-        ExpressionNodeRecord::LabelBlockExpression(inner) => inner.render(w),
+        ExpressionNodeRecord::LabeledBlock(inner) => inner.render(w),
         ExpressionNodeRecord::RangeExpression(inner) => inner.render(w),
         ExpressionNodeRecord::Verbatim(inner) => inner.render(w),
     }
@@ -54194,7 +54194,7 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::TokenTreePunctuation(inner) => inner.kind_in(kinds),
             Self::TokenKeywords(inner) => inner.kind_in(kinds),
             Self::ClosureParametersElements(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::AttributedElement(inner) => inner.kind_in(kinds),
             Self::ArrayExpressionListElements(inner) => inner.kind_in(kinds),
             Self::TupleExpressionElements(inner) => inner.kind_in(kinds),
@@ -54614,7 +54614,7 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::TokenTreePunctuation(t) => t.render(w),
             AnyNode::TokenKeywords(t) => t.render(w),
             AnyNode::ClosureParametersElements(t) => t.render(w),
-            AnyNode::LabelBlockExpression(t) => t.render(w),
+            AnyNode::LabeledBlock(t) => t.render(w),
             AnyNode::AttributedElement(t) => t.render(w),
             AnyNode::ArrayExpressionListElements(t) => t.render(w),
             AnyNode::TupleExpressionElements(t) => t.render(w),
@@ -55035,7 +55035,7 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::TokenTreePunctuation(inner) => inner.kind_in(kinds),
             Self::TokenKeywords(inner) => inner.kind_in(kinds),
             Self::ClosureParametersElements(inner) => inner.kind_in(kinds),
-            Self::LabelBlockExpression(inner) => inner.kind_in(kinds),
+            Self::LabeledBlock(inner) => inner.kind_in(kinds),
             Self::AttributedElement(inner) => inner.kind_in(kinds),
             Self::ArrayExpressionListElements(inner) => inner.kind_in(kinds),
             Self::TupleExpressionElements(inner) => inner.kind_in(kinds),
@@ -55455,7 +55455,7 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::TokenTreePunctuation(t) => t.render(w),
             AnyNodeRecord::TokenKeywords(t) => t.render(w),
             AnyNodeRecord::ClosureParametersElements(t) => t.render(w),
-            AnyNodeRecord::LabelBlockExpression(t) => t.render(w),
+            AnyNodeRecord::LabeledBlock(t) => t.render(w),
             AnyNodeRecord::AttributedElement(t) => t.render(w),
             AnyNodeRecord::ArrayExpressionListElements(t) => t.render(w),
             AnyNodeRecord::TupleExpressionElements(t) => t.render(w),
@@ -55858,8 +55858,8 @@ const _: () = assert!(::core::mem::size_of::<IntegerLiteralDecimalNode>() <= 256
 const _: () = assert!(::core::mem::size_of::<IntegerLiteralHexNode>() <= 256, "IntegerLiteralHexNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IntegerLiteralNode>() <= 256, "IntegerLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<IntegerLiteralOctalNode>() <= 256, "IntegerLiteralOctalNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<LabelBlockExpressionNode>() <= 256, "LabelBlockExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LabelNode>() <= 256, "LabelNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<LabeledBlockNode>() <= 256, "LabeledBlockNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LastMatchArmNode>()> 256, "LastMatchArmNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<LetChainNode>() <= 256, "LetChainNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<LetConditionNode>() <= 256, "LetConditionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -56009,7 +56009,7 @@ const _: () = assert!(::core::mem::size_of::<WherePredicatesNode>() <= 256, "Whe
 const _: () = assert!(::core::mem::size_of::<WhileExpressionNode>() <= 256, "WhileExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldExpressionNode>() <= 256, "YieldExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, StructItemNode, WherePredicateNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokensNodeSlot, TokenRepetitionPatternKleeneNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationModuleNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, TupleStructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ClosureParametersElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, AttributedParameterContentNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPublicScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, RangeExpressionUpperBoundedOperatorNodeSlot, MatchArmBlockBodyNodeSlot, DelimTokenTreeParenTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, ParenthesizedPatternPatternNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, ParenTokenTreeMacroTokensNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, ForeignModItemNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, ArrayTypeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, SliceTypeNode, TokenTreePunctuationEnum, TokenKeywordsEnum, ClosureParametersElementsNode, LabelBlockExpressionNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, AttributedParameterNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawNode, ReferenceExpressionRawMutableNode, ReferenceExpressionMutableNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPublicScopePathNode, VisibilityModifierPublicScopeNode, VisibilityModifierPublicNode, FunctionTypeTraitNode, FunctionTypePointerNode, WherePredicateLifetimeNode, WherePredicateTypeBoundNode, ModItemExternalNode, ModItemInlineNode, PointerTypeImmutableNode, PointerTypeMutableNode, _RangeExpressionUnboundedNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementTerminatedNode, MatchArmExpressionNode, MatchArmBlockNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, TuplePatternElementsNode, ArrayExpressionRepeatNode, ArrayExpressionListNode, StructItemNamedNode, StructItemTupleNode, StructItemUnitNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, ParenTokenTreeMacroNode, BracketTokenTreeMacroNode, BraceTokenTreeMacroNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, UnsafeKeywordNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, SafeKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ImplKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, TildeNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, StatementNode, DeclarationStatementNode, MacroDefinitionNode, TokenTreePatternNode, TokenTreeNode, ModItemNode, StructItemNode, WherePredicateNode, TypeNode, FunctionTypeNode, PointerTypeNode, ExpressionNode, DelimTokenTreeNode, RangeExpressionNode, ReferenceExpressionNode, ArrayExpressionNode, ClosureExpressionNode, PatternNode, RangePatternNode, OrPatternNode, LiteralPatternNode, IntegerLiteralNode, CharLiteralNode, PatternNoTopAltNode, CharLiteralEscapedNode, BoundTypeNode, PatternWithoutRangeNode, DeclarationStatementTraitItemNode, DeclarationStatementImplItemNode, ExpressionStatementContentNodeSlot, TokenRepetitionPatternTokensNodeSlot, TokenRepetitionPatternKleeneNodeSlot, TokenRepetitionTokensNodeSlot, NonSpecialTokenContentNodeSlot, AttributePathNodeSlot, EnumVariantBodyNodeSlot, ExternCrateDeclarationModuleNodeSlot, ImplItemTraitNodeSlot, TraitBoundsBoundsNodeSlot, HigherRankedTraitBoundTypeNodeSlot, ConstParameterDefaultNodeSlot, UseDeclarationArgumentNodeSlot, ParametersElementsNodeSlot, VisibilityModifierContentNodeSlot, GenericFunctionFunctionNodeSlot, GenericTypeTypeNodeSlot, GenericTypeWithTurbofishTypeNodeSlot, MacroInvocationCalleeNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, CompoundAssignmentExprOperatorNodeSlot, CallExpressionFunctionNodeSlot, StructExpressionTypeNodeSlot, FieldInitializerNameNodeSlot, IfExpressionConditionNodeSlot, LetChainLeftNodeSlot, LetChainRightNodeSlot, ElseClauseBodyNodeSlot, LastMatchArmAttributesNodeSlot, LastMatchArmTrailingCommaNodeSlot, TupleStructPatternTypeNodeSlot, NegativeLiteralValueNodeSlot, StringLiteralElementsNodeSlot, LineCommentContentNodeSlot, BlockCommentContentNodeSlot, UseBoundsElementsItemNodeSlot, FieldInitializerListElementsItemNodeSlot, StructPatternElementsItemNodeSlot, DynamicTypeElementsItemNodeSlot, ClosureParametersElementsItemNodeSlot, ArrayExpressionListElementsItemNodeSlot, AttributedParameterContentNodeSlot, ClosureExpressionExprBodyNodeSlot, ImplItemPositiveClauseTraitNodeSlot, VisibilityModifierPublicScopeContentNodeSlot, RangeExpressionBoundedOperatorNodeSlot, RangeExpressionUpperBoundedOperatorNodeSlot, MatchArmBlockBodyNodeSlot, DelimTokenTreeParenTokensNodeSlot, RangePatternUpperBoundedEndNodeSlot, RangePatternUpperBoundedOperatorNodeSlot, RangePatternBoundedOperatorNodeSlot, TypeArgumentContentNodeSlot, MatchBlockArmsArmsNodeSlot, ParenthesizedTraitBoundTypeNodeSlot, ParenthesizedPatternPatternNodeSlot, OrPatternListLeadingVertNodeSlot, AttributedTypeParameterContentNodeSlot, AttributedParameterReceiverContentNodeSlot, ParenTokenTreeMacroTokensNodeSlot, QualifiedIdentifierQualifierNodeSlot, QualifiedIdentifierNameNodeSlot, SourceFileNode, EmptyStatementNode, ExpressionStatementNode, MacroRuleNode, TokenBindingPatternNode, TokenRepetitionPatternNode, TokenRepetitionPatternTextNode, FragmentSpecifierEnum, TokenRepetitionNode, NonSpecialTokenNode, AttributeItemNode, InnerAttributeItemNode, AttributeNode, ForeignModItemNode, DeclarationListNode, UnionItemNode, EnumItemNode, EnumVariantListNode, EnumVariantNode, FieldDeclarationListNode, FieldDeclarationNode, OrderedFieldDeclarationListNode, ExternCrateDeclarationNode, ConstItemNode, StaticItemNode, TypeItemNode, FunctionItemNode, FunctionSignatureItemNode, WhereClauseNode, ImplItemNode, TraitItemNode, AssociatedTypeNode, TraitBoundsNode, HigherRankedTraitBoundNode, RemovedTraitBoundNode, TypeParametersNode, ConstParameterNode, TypeParameterNode, LifetimeParameterNode, LetDeclarationNode, UseDeclarationNode, ScopedUseListNode, UseListNode, UseAsClauseNode, UseWildcardNode, ParametersNode, SelfParameterNode, VariadicParameterNode, ParameterNode, ExternModifierNode, VisibilityModifierNode, BracketedTypeNode, LifetimeNode, ArrayTypeNode, TupleTypeNode, UnitTypeNode, GenericFunctionNode, GenericTypeNode, GenericTypeWithTurbofishNode, BoundedTypeNode, UseBoundsNode, TypeArgumentsNode, TypeBindingNode, ReferenceTypeNode, NeverTypeNode, AbstractTypeNode, DynamicTypeNode, MutableSpecifierNode, MacroInvocationNode, UnaryExpressionNode, TryExpressionNode, BinaryExpressionNode, AssignmentExpressionNode, CompoundAssignmentExprNode, TypeCastExpressionNode, ReturnExpressionNode, YieldExpressionNode, CallExpressionNode, ArgumentsNode, ParenthesizedExpressionNode, TupleExpressionNode, UnitExpressionNode, StructExpressionNode, FieldInitializerListNode, ShorthandFieldInitializerNode, FieldInitializerNode, BaseFieldInitializerNode, IfExpressionNode, LetConditionNode, LetChainNode, ElseClauseNode, MatchExpressionNode, MatchBlockNode, LastMatchArmNode, MatchPatternNode, WhileExpressionNode, LoopExpressionNode, ForExpressionNode, ConstBlockNode, ClosureParametersNode, LabelNode, BreakExpressionNode, ContinueExpressionNode, IndexExpressionNode, AwaitExpressionNode, FieldExpressionNode, UnsafeBlockNode, AsyncBlockNode, GenBlockNode, TryBlockNode, BlockNode, GenericPatternNode, TuplePatternNode, SlicePatternNode, TupleStructPatternNode, StructPatternNode, RemainingFieldPatternNode, MutPatternNode, RefPatternNode, CapturedPatternNode, ReferencePatternNode, NegativeLiteralNode, StringLiteralNode, StringOpenNode, RawStringLiteralNode, BooleanLiteralEnum, LineCommentNode, InnerLineDocCommentMarkerNode, OuterLineDocCommentMarkerNode, BlockCommentNode, IdentifierNode, ShebangNode, Self_Node, SuperNode, CrateNode, MetavariableNode, PrimitiveTypeEnum, MacroRulesNode, EnumVariantListElementsNode, FieldDeclarationListElementsNode, OrderedFieldDeclarationListElementsNode, WherePredicatesNode, TypeParametersElementsNode, UseClausesNode, ParametersElementsNode, UseBoundsElementsNode, TypeArgumentsElementsNode, ArgumentsElementsNode, FieldInitializerListElementsNode, PatternsNode, StructPatternElementsNode, UseWildcardGroupNode, OrPatternElementsNode, DynamicTypeElementsNode, AbstractTypeElementsNode, BoundedTypeElementsNode, ParenthesizedTypeNode, TupleTypeElementsNode, SliceTypeNode, TokenTreePunctuationEnum, TokenKeywordsEnum, ClosureParametersElementsNode, LabeledBlockNode, AttributedElementNode, ArrayExpressionListElementsNode, TupleExpressionElementsNode, AttributedParameterNode, ImplItemUnsafeMarkerNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, IntegerLiteralOctalNode, CharLiteralPlainNode, CharLiteralEmptyNode, CharLiteralEscapedSimpleNode, CharLiteralEscapedUnicodeFixedNode, CharLiteralEscapedUnicodeBracedNode, CharLiteralEscapedHexNode, EscapeSequenceSimpleNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeBracedNode, EscapeSequenceHexNode, AttributeInputNode, ClosureExpressionBlockNode, ClosureExpressionExprNode, ReferenceExpressionRawNode, ReferenceExpressionRawMutableNode, ReferenceExpressionMutableNode, ReferenceExpressionBareNode, ImplItemPositiveClauseNode, ImplItemNegativeClauseNode, VisibilityModifierPublicScopePathNode, VisibilityModifierPublicScopeNode, VisibilityModifierPublicNode, FunctionTypeTraitNode, FunctionTypePointerNode, WherePredicateLifetimeNode, WherePredicateTypeBoundNode, ModItemExternalNode, ModItemInlineNode, PointerTypeImmutableNode, PointerTypeMutableNode, _RangeExpressionUnboundedNode, RangeExpressionBoundedNode, RangeExpressionLowerBoundedNode, RangeExpressionUpperBoundedNode, RangeExpressionUnboundedNode, ExpressionStatementTerminatedNode, MatchArmExpressionNode, MatchArmBlockNode, LineCommentExtraSlashesNode, LineCommentDocOuterNode, LineCommentDocInnerNode, LineCommentRegularNode, BlockCommentDocOuterNode, BlockCommentDocInnerNode, BlockCommentRegularNode, DelimTokenTreeParenNode, DelimTokenTreeBracketNode, DelimTokenTreeBraceNode, FieldPatternShorthandNode, FieldPatternNamedNode, MacroDefinitionParenNode, MacroDefinitionBracketNode, MacroDefinitionBraceNode, RangePatternUpperBoundedNode, RangePatternBoundedNode, RangePatternLowerBoundedNode, AttributedFieldDeclarationNode, AttributedEnumVariantNode, ArgumentNode, AttributedOrderedFieldNode, TypeArgumentNode, MatchBlockArmsNode, ParenthesizedTraitBoundNode, WildcardPatternNode, ParenthesizedPatternNode, OrPatternListNode, OrPatternPrefixNode, TuplePatternElementsNode, ArrayExpressionRepeatNode, ArrayExpressionListNode, StructItemNamedNode, StructItemTupleNode, StructItemUnitNode, AttributedTypeParameterNode, FloatLiteralNode, StringContentNode, RawStringLiteralContentNode, OuterDocCommentMarkerNode, InnerDocCommentMarkerNode, RawStringLiteralStartNode, RawStringLiteralEndNode, DocCommentNode, BlockCommentContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, TraitInterfaceDeclarationBodyNode, ExtensionDeclarationBodyNode, ReceiverParameterDeclarationNode, AttributedParameterReceiverNode, ParametersElementsReceiverNode, ParametersElementsReceiverGroupNode, ErrorSentinelNode, ParenTokenTreeMacroNode, BracketTokenTreeMacroNode, BraceTokenTreeMacroNode, QualifiedIdentifierNode, ClosureParameterNode, SemiNode, EqGtNode, ColonNode, DollarNode, LparenNode, RparenNode, PlusNode, StarNode, QmarkNode, BlockKeywordNode, ExprKeywordNode, Expr2021KeywordNode, IdentKeywordNode, ItemKeywordNode, LifetimeKeywordNode, LiteralKeywordNode, MetaKeywordNode, PatKeywordNode, PatParamKeywordNode, PathKeywordNode, StmtKeywordNode, TtKeywordNode, TyKeywordNode, VisKeywordNode, PoundNode, LbrackNode, RbrackNode, BangNode, UnsafeKeywordNode, LbraceNode, RbraceNode, UnionKeywordNode, EnumKeywordNode, EqNode, ExternKeywordNode, AsKeywordNode, ConstKeywordNode, SafeKeywordNode, StaticKeywordNode, RefKeywordNode, TypeKeywordNode, DefaultKeywordNode, AsyncKeywordNode, FnKeywordNode, DashGtNode, WhereKeywordNode, ImplKeywordNode, TraitKeywordNode, ForKeywordNode, LtNode, GtNode, LetKeywordNode, ElseKeywordNode, UseKeywordNode, ColonColonNode, AmpNode, DotDotDotNode, SquoteNode, DynKeywordNode, DashNode, AmpAmpNode, PipePipeNode, PipeNode, CaretNode, EqEqNode, BangEqNode, LtEqNode, GtEqNode, LtLtNode, GtGtNode, SlashNode, PercentNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, PipeEqNode, CaretEqNode, LtLtEqNode, GtGtEqNode, ReturnKeywordNode, YieldKeywordNode, DotDotNode, IfKeywordNode, MatchKeywordNode, CommaNode, WhileKeywordNode, LoopKeywordNode, InKeywordNode, BreakKeywordNode, ContinueKeywordNode, DotNode, AwaitKeywordNode, MoveKeywordNode, GenKeywordNode, TryKeywordNode, AtNode, StringCloseNode, TrueKeywordNode, FalseKeywordNode, SlashSlashNode, SlashStarNode, StarSlashNode, U8KeywordNode, I8KeywordNode, U16KeywordNode, I16KeywordNode, U32KeywordNode, I32KeywordNode, U64KeywordNode, I64KeywordNode, U128KeywordNode, I128KeywordNode, IsizeKeywordNode, UsizeKeywordNode, F32KeywordNode, F64KeywordNode, BoolKeywordNode, StrKeywordNode, CharKeywordNode, UnderscoreNode, DotDotEqNode, TildeNode, ModKeywordNode, PubKeywordNode, StructKeywordNode, RawKeywordNode, MacroRulesBangNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractTypeElementsNode>() == 48, "AbstractTypeElementsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -56452,9 +56452,9 @@ const _: () = assert!(::core::mem::size_of::<IsizeKeywordNode>() == 0, "IsizeKey
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ItemKeywordNode>() == 0, "ItemKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<LabelBlockExpressionNode>() == 112, "LabelBlockExpressionNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<LabelNode>() == 56, "LabelNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<LabeledBlockNode>() == 112, "LabeledBlockNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<LastMatchArmAttributesNodeSlot>() == 16, "LastMatchArmAttributesNodeSlot is not the 16 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

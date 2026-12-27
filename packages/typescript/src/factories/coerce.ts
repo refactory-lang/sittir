@@ -12657,6 +12657,7 @@ export function coerceToConstructorDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [input], undefined, true);
 	return F.buildConstructorDeclaration({
+		attributes: _each(input?.attributes, _resolve_decorator, 'ConstructorDeclaration.attributes'),
 		accessibilityModifier: _resolve_accessibility_modifier(
 			input?.accessibilityModifier,
 			'ConstructorDeclaration.accessibilityModifier'
@@ -12699,6 +12700,7 @@ export function coerceToConstructorSignature(
 	currentHandle()?.admit?.(TSKindId.ConstructorSignature, [input], undefined, true);
 	return F.buildConstructorSignature(
 		{
+			attributes: _each(input?.attributes, _resolve_decorator, 'ConstructorSignature.attributes'),
 			accessibilityModifier: _resolve_accessibility_modifier(
 				input?.accessibilityModifier,
 				'ConstructorSignature.accessibilityModifier'
@@ -14875,7 +14877,7 @@ export function coerceToExportDeclarationNamespace(
 	return F.buildExportDeclarationNamespace(
 		{
 			typeOnly: typeof input.typeOnly === 'string' ? true : input.typeOnly,
-			exportClause: _resolve_namespace_export(input.exportClause, 'ExportDeclarationNamespace.exportClause'),
+			names: _resolve_namespace_export(input.names, 'ExportDeclarationNamespace.names'),
 			source: _resolve_string(input.source, 'ExportDeclarationNamespace.source')
 		},
 		options

@@ -269,7 +269,7 @@ function _resolve0(v: unknown, where: string): any {
 	return _refuse(
 		v,
 		where,
-		'expression_statement_terminated, unsafe_block, async_block, gen_block, try_block, block, if_expression, match_expression, while_expression, loop_expression, for_expression, const_block, label_block_expression'
+		'expression_statement_terminated, unsafe_block, async_block, gen_block, try_block, block, if_expression, match_expression, while_expression, loop_expression, for_expression, const_block, labeled_block'
 	);
 }
 
@@ -2285,7 +2285,7 @@ function _resolve12(v: unknown, where: string): any {
 			}
 			break;
 	}
-	return _refuse(v, where, 'block, identifier, _literal, negative_literal, label_block_expression');
+	return _refuse(v, where, 'block, identifier, _literal, negative_literal, labeled_block');
 }
 
 function _resolve_lifetime(v: unknown, where: string): any {
@@ -3411,7 +3411,7 @@ function _resolve23(v: unknown, where: string): any {
 	return _refuse(
 		v,
 		where,
-		'unary_expression, reference_expression, try_expression, binary_expression, assignment_expression, compound_assignment_expr, type_cast_expression, call_expression, return_expression, yield_expression, _literal, identifier, self, qualified_identifier, generic_function, await_expression, field_expression, array_expression, tuple_expression, macro_invocation, unit_expression, break_expression, continue_expression, index_expression, closure_expression, parenthesized_expression, struct_expression, unsafe_block, async_block, gen_block, try_block, block, if_expression, match_expression, while_expression, loop_expression, for_expression, const_block, label_block_expression'
+		'unary_expression, reference_expression, try_expression, binary_expression, assignment_expression, compound_assignment_expr, type_cast_expression, call_expression, return_expression, yield_expression, _literal, identifier, self, qualified_identifier, generic_function, await_expression, field_expression, array_expression, tuple_expression, macro_invocation, unit_expression, break_expression, continue_expression, index_expression, closure_expression, parenthesized_expression, struct_expression, unsafe_block, async_block, gen_block, try_block, block, if_expression, match_expression, while_expression, loop_expression, for_expression, const_block, labeled_block'
 	);
 }
 
@@ -5197,7 +5197,7 @@ function _resolve51(v: unknown, where: string): any {
 	return _refuse(
 		v,
 		where,
-		'unsafe_block, async_block, gen_block, try_block, block, if_expression, match_expression, while_expression, loop_expression, for_expression, const_block, label_block_expression'
+		'unsafe_block, async_block, gen_block, try_block, block, if_expression, match_expression, while_expression, loop_expression, for_expression, const_block, labeled_block'
 	);
 }
 
@@ -7168,8 +7168,8 @@ function _tagged38(
 			return coerceToStringLiteral(v as never);
 		case TSKindId.RawStringLiteral:
 			return coerceToRawStringLiteral(v as never);
-		case TSKindId.LabelBlockExpression:
-			return coerceToLabelBlockExpression(v as never);
+		case TSKindId.LabeledBlock:
+			return coerceToLabeledBlock(v as never);
 		default:
 			return _tagged83(v, where);
 	}
@@ -9177,8 +9177,8 @@ function _tagged109(v: { readonly $type?: unknown; readonly text?: unknown }): a
 			return coerceToGenBlock(v as never);
 		case TSKindId.TryBlock:
 			return coerceToTryBlock(v as never);
-		case TSKindId.LabelBlockExpression:
-			return coerceToLabelBlockExpression(v as never);
+		case TSKindId.LabeledBlock:
+			return coerceToLabeledBlock(v as never);
 		default:
 			return _tagged72(v);
 	}
@@ -13461,21 +13461,19 @@ export function coerceToClosureParametersElements(
 	return F.buildClosureParametersElements(options, ..._each(_elems, _resolve44, 'ClosureParametersElements.items'));
 }
 
-export function coerceToLabelBlockExpression<const I extends T.LabelBlockExpression.Loose>(
-	input: RefusingInput<I, T.LabelBlockExpression.Loose>
-): ReturnType<typeof F.buildLabelBlockExpression>;
+export function coerceToLabeledBlock<const I extends T.LabeledBlock.Loose>(
+	input: RefusingInput<I, T.LabeledBlock.Loose>
+): ReturnType<typeof F.buildLabeledBlock>;
 
-export function coerceToLabelBlockExpression(
-	input: T.LabelBlockExpression.Loose
-): ReturnType<typeof F.buildLabelBlockExpression> {
-	if (!_isLooseConfig<T.LabelBlockExpression.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.LabelBlockExpression, input);
-		return input as unknown as ReturnType<typeof F.buildLabelBlockExpression>;
+export function coerceToLabeledBlock(input: T.LabeledBlock.Loose): ReturnType<typeof F.buildLabeledBlock> {
+	if (!_isLooseConfig<T.LabeledBlock.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.LabeledBlock, input);
+		return input as unknown as ReturnType<typeof F.buildLabeledBlock>;
 	}
-	currentHandle()?.admit?.(TSKindId.LabelBlockExpression, [input], undefined, true);
-	return F.buildLabelBlockExpression({
-		label: _resolve_label1(input.label, 'LabelBlockExpression.label'),
-		body: _resolve_block(input.body, 'LabelBlockExpression.body') ?? F.buildBlock()
+	currentHandle()?.admit?.(TSKindId.LabeledBlock, [input], undefined, true);
+	return F.buildLabeledBlock({
+		label: _resolve_label1(input.label, 'LabeledBlock.label'),
+		body: _resolve_block(input.body, 'LabeledBlock.body') ?? F.buildBlock()
 	});
 }
 

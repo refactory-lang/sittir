@@ -9,6 +9,8 @@ const memberOf = (source: string) => {
 	return declaration.body()[0]!;
 };
 
+const spaceless = (node: unknown): string => String(node).replace(/\s+/g, '');
+
 describe('a constructor declaration', () => {
 	it('builds from its parameters and body, the constructor name stamped and spaced as a method name, and reads back as itself', () => {
 		const built = ts.build.constructorDeclaration({ parameters: ts.build.formalParameters({}), body: ts.build.statementBlock({}) });
@@ -32,5 +34,14 @@ describe('a constructor declaration', () => {
 		const member = memberOf(`class A { ${text} }`);
 		expect(member.$type).toBe(ts.kinds.ConstructorSignature);
 		expect(member.$render().toString()).toBe(text);
+	});
+
+	it('holds its decorators, with a body or without, and stands in the class body by itself', () => {
+		const declared = ts.build.constructorDeclaration({ attributes: ['d'], parameters: [], body: [] });
+		expect(String(declared)).toBe('@d\nconstructor() {}');
+		expect(spaceless(ts.build.classBody(declared))).toBe('{@dconstructor(){}}');
+		const signature = ts.build.constructorSignature({ attributes: ['d', 'e'], parameters: ['a'] }, { terminator: ts.kinds.Semi });
+		expect(String(signature)).toBe('@d\n@e\nconstructor(a);');
+		for (const [source, kind] of [['@d constructor() {}', ts.kinds.ConstructorDeclaration], ['@d constructor(a: A);', ts.kinds.ConstructorSignature]] as const) expect(memberOf(`class A { ${source} }`).$type).toBe(kind);
 	});
 });

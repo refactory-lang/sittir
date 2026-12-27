@@ -14604,6 +14604,7 @@ export function wrapConstructorDeclaration(
 		...data,
 		$type: TSKindId.ConstructorDeclaration as const,
 		$with: undefined as unknown as object,
+		attributes: O.objectConstructorDeclaration$attributes,
 		accessibilityModifier: O.objectConstructorDeclaration$accessibilityModifier,
 		parameters: O.objectConstructorDeclaration$parameters,
 		body: O.objectConstructorDeclaration$body,
@@ -14624,6 +14625,7 @@ export function wrapConstructorDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		attributes: O.objectConstructorDeclaration$with$attributes,
 		accessibilityModifier: O.objectConstructorDeclaration$with$accessibilityModifier,
 		parameters: O.objectConstructorDeclaration$with$parameters,
 		body: O.objectConstructorDeclaration$with$body,
@@ -14637,6 +14639,34 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 	const data = node[INPUT] as T.ConstructorDeclaration;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...v: NonNullable<T.ConstructorDeclaration['_attributes']>[number][]) =>
+						rebuilt(node, handle, () =>
+							wrapConstructorDeclaration(
+								{
+									...$edited(data),
+									_attributes: admitSlot(handle, TSKindId.ConstructorDeclaration, 'attributes', restItems(v))
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildDecorator(RAW.place33(v)), TSKindId.Decorator)),
+				(kind) => kind === TSKindId.Decorator
+			);
 		case 'accessibilityModifier':
 			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>) =>
 				rebuilt(node, handle, () =>
@@ -14737,6 +14767,11 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 	throw new Error(`constructor_declaration has no $with.${setter}`);
 }
 
+function wrapConstructorDeclaration$attributes$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
+}
+
 function wrapConstructorDeclaration$parameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<{
@@ -14754,6 +14789,7 @@ export function wrapConstructorSignature(
 		...data,
 		$type: TSKindId.ConstructorSignature as const,
 		$with: undefined as unknown as object,
+		attributes: O.objectConstructorSignature$attributes,
 		accessibilityModifier: O.objectConstructorSignature$accessibilityModifier,
 		parameters: O.objectConstructorSignature$parameters,
 		terminator: O.objectConstructorSignature$terminator,
@@ -14774,6 +14810,7 @@ export function wrapConstructorSignature(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
+		attributes: O.objectConstructorSignature$with$attributes,
 		accessibilityModifier: O.objectConstructorSignature$with$accessibilityModifier,
 		parameters: O.objectConstructorSignature$with$parameters,
 		terminator: O.objectConstructorSignature$with$terminator,
@@ -14787,6 +14824,34 @@ function wrapConstructorSignature$with(node: Held, setter: string, args: readonl
 	const data = node[INPUT] as T.ConstructorSignature;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
+		case 'attributes':
+			return hoistedWith(
+				node,
+				'attributes',
+				'_attributes',
+				'expression',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...v: NonNullable<T.ConstructorSignature['_attributes']>[number][]) =>
+						rebuilt(node, handle, () =>
+							wrapConstructorSignature(
+								{
+									...$edited(data),
+									_attributes: admitSlot(handle, TSKindId.ConstructorSignature, 'attributes', restItems(v))
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildDecorator(RAW.place33(v)), TSKindId.Decorator)),
+				(kind) => kind === TSKindId.Decorator
+			);
 		case 'accessibilityModifier':
 			return applySetter(args, (v: NonNullable<T.ConstructorSignature['_accessibility_modifier']>) =>
 				rebuilt(node, handle, () =>
@@ -14869,6 +14934,11 @@ function wrapConstructorSignature$with(node: Held, setter: string, args: readonl
 			);
 	}
 	throw new Error(`constructor_signature has no $with.${setter}`);
+}
+
+function wrapConstructorSignature$attributes$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlots<T.Decorator>(this, '_attributes', tree);
 }
 
 function wrapConstructorSignature$parameters$native(this: object) {
@@ -21331,7 +21401,7 @@ export function wrapExportDeclarationNamespace(
 		$type: TSKindId.ExportDeclarationNamespace as const,
 		$with: undefined as unknown as object,
 		typeOnly: O.objectExportDeclarationNamespace$typeOnly,
-		exportClause: O.objectExportDeclarationNamespace$exportClause,
+		names: O.objectExportDeclarationNamespace$names,
 		source: O.objectExportDeclarationNamespace$source,
 		terminator: O.objectExportDeclarationNamespace$terminator,
 		$render: objectRender,
@@ -21352,7 +21422,7 @@ export function wrapExportDeclarationNamespace(
 	};
 	node.$with = {
 		typeOnly: O.objectExportDeclarationNamespace$with$typeOnly,
-		exportClause: O.objectExportDeclarationNamespace$with$exportClause,
+		names: O.objectExportDeclarationNamespace$with$names,
 		source: O.objectExportDeclarationNamespace$with$source,
 		terminator: O.objectExportDeclarationNamespace$with$terminator,
 		[RECEIVER]: node
@@ -21374,14 +21444,14 @@ function wrapExportDeclarationNamespace$with(node: Held, setter: string, args: r
 					)
 				)
 			);
-		case 'exportClause':
+		case 'names':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						node,
 						args,
 						{
-							slot: 'exportClause',
+							slot: 'names',
 							kind: TSKindId.NamespaceExport as const,
 							items: 'moduleExportName',
 							optional: false,
@@ -21390,11 +21460,11 @@ function wrapExportDeclarationNamespace$with(node: Held, setter: string, args: r
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(v: NonNullable<T.ExportDeclarationNamespace['_export_clause']>) =>
+						(v: NonNullable<T.ExportDeclarationNamespace['_names']>) =>
 							wrapExportDeclarationNamespace(
 								{
 									...$edited(data),
-									_export_clause: admitSlot(handle, TSKindId.ExportDeclarationNamespace, 'exportClause', RAW.place87(v))
+									_names: admitSlot(handle, TSKindId.ExportDeclarationNamespace, 'names', RAW.place87(v))
 								},
 								tree
 							)
@@ -29834,15 +29904,27 @@ function viewMappedType(data: RecordPosition, tree: TreeHandle): T.MappedType.Pa
 	return node as unknown as T.MappedType.Parsed;
 }
 
+function viewConstructorDeclaration$attributes(this: RecordHandle) {
+	return hoistRead(
+		viewSlots<T.Decorator>(this, 2, true),
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+				this,
+				2
+			);
+		},
+		true
+	);
+}
 function viewConstructorDeclaration$accessibilityModifier(this: RecordHandle) {
-	return childSlot(this, 2);
+	return childSlot(this, 3);
 }
 function viewConstructorDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<{
 			readonly $type: TSKindId.FormalParameters;
 			readonly elements: () => T.FormalParametersElements | undefined;
-		}>(this, 3),
+		}>(this, 4),
 		function (this: RecordHandle): unknown {
 			return viewSlot<T.FormalParametersElements | T.FormalParametersElementsReceiver | undefined>(this, 2);
 		},
@@ -29850,13 +29932,16 @@ function viewConstructorDeclaration$parameters(this: RecordHandle) {
 	);
 }
 function viewConstructorDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.StatementBlock>(this, 4);
+	return viewSlot<T.StatementBlock>(this, 5);
+}
+function viewConstructorDeclaration$attributes$native(this: RecordHandle) {
+	return viewSlots<T.Decorator>(this, 2, true);
 }
 function viewConstructorDeclaration$parameters$native(this: RecordHandle) {
 	return viewSlot<{
 		readonly $type: TSKindId.FormalParameters;
 		readonly elements: () => T.FormalParametersElements | undefined;
-	}>(this, 3);
+	}>(this, 4);
 }
 function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.ConstructorDeclaration.Parsed {
 	const node = {
@@ -29866,6 +29951,7 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		attributes: viewConstructorDeclaration$attributes,
 		accessibilityModifier: viewConstructorDeclaration$accessibilityModifier,
 		parameters: viewConstructorDeclaration$parameters,
 		body: viewConstructorDeclaration$body,
@@ -29881,6 +29967,7 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
+		attributes: $with$attributes,
 		accessibilityModifier: $with$accessibilityModifier,
 		parameters: $with$parameters,
 		body: $with$body,
@@ -29890,15 +29977,27 @@ function viewConstructorDeclaration(data: RecordPosition, tree: TreeHandle): T.C
 	return node as unknown as T.ConstructorDeclaration.Parsed;
 }
 
+function viewConstructorSignature$attributes(this: RecordHandle) {
+	return hoistRead(
+		viewSlots<T.Decorator>(this, 2, true),
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Identifier | T.QualifiedIdentifier | T.DecoratorCallExpression | T.ParenthesizedExpression>(
+				this,
+				2
+			);
+		},
+		true
+	);
+}
 function viewConstructorSignature$accessibilityModifier(this: RecordHandle) {
-	return childSlot(this, 2);
+	return childSlot(this, 3);
 }
 function viewConstructorSignature$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<{
 			readonly $type: TSKindId.FormalParameters;
 			readonly elements: () => T.FormalParametersElements | undefined;
-		}>(this, 3),
+		}>(this, 4),
 		function (this: RecordHandle): unknown {
 			return viewSlot<T.FormalParametersElements | T.FormalParametersElementsReceiver | undefined>(this, 2);
 		},
@@ -29906,13 +30005,16 @@ function viewConstructorSignature$parameters(this: RecordHandle) {
 	);
 }
 function viewConstructorSignature$terminator(this: RecordHandle) {
-	return childSlot(this, 4);
+	return childSlot(this, 5);
+}
+function viewConstructorSignature$attributes$native(this: RecordHandle) {
+	return viewSlots<T.Decorator>(this, 2, true);
 }
 function viewConstructorSignature$parameters$native(this: RecordHandle) {
 	return viewSlot<{
 		readonly $type: TSKindId.FormalParameters;
 		readonly elements: () => T.FormalParametersElements | undefined;
-	}>(this, 3);
+	}>(this, 4);
 }
 function viewConstructorSignature(data: RecordPosition, tree: TreeHandle): T.ConstructorSignature.Parsed {
 	const node = {
@@ -29922,6 +30024,7 @@ function viewConstructorSignature(data: RecordPosition, tree: TreeHandle): T.Con
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
+		attributes: viewConstructorSignature$attributes,
 		accessibilityModifier: viewConstructorSignature$accessibilityModifier,
 		parameters: viewConstructorSignature$parameters,
 		terminator: viewConstructorSignature$terminator,
@@ -29937,6 +30040,7 @@ function viewConstructorSignature(data: RecordPosition, tree: TreeHandle): T.Con
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
+		attributes: $with$attributes,
 		accessibilityModifier: $with$accessibilityModifier,
 		parameters: $with$parameters,
 		terminator: $with$terminator,
@@ -32862,7 +32966,7 @@ function viewExportDeclarationFrom(data: RecordPosition, tree: TreeHandle): T.Ex
 function viewExportDeclarationNamespace$typeOnly(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
-function viewExportDeclarationNamespace$exportClause(this: RecordHandle) {
+function viewExportDeclarationNamespace$names(this: RecordHandle) {
 	return viewSlot<T.NamespaceExport>(this, 3);
 }
 function viewExportDeclarationNamespace$source(this: RecordHandle) {
@@ -32880,7 +32984,7 @@ function viewExportDeclarationNamespace(data: RecordPosition, tree: TreeHandle):
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		typeOnly: viewExportDeclarationNamespace$typeOnly,
-		exportClause: viewExportDeclarationNamespace$exportClause,
+		names: viewExportDeclarationNamespace$names,
 		source: viewExportDeclarationNamespace$source,
 		terminator: viewExportDeclarationNamespace$terminator,
 		$with: undefined as unknown as object,
@@ -32896,7 +33000,7 @@ function viewExportDeclarationNamespace(data: RecordPosition, tree: TreeHandle):
 	};
 	node.$with = {
 		typeOnly: $with$typeOnly,
-		exportClause: $with$exportClause,
+		names: $with$names,
 		source: $with$source,
 		terminator: $with$terminator,
 		[RECEIVER]: node
@@ -33764,6 +33868,9 @@ function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown
 }
 function $with$nameType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.nameType'), _wrap, 'nameType', args);
+}
+function $with$names(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.names'), _wrap, 'names', args);
 }
 function $with$object(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.object'), _wrap, 'object', args);
@@ -35012,6 +35119,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ConstructorDeclaration]: Object.freeze({
+		attributes(this: object) {
+			return isRecordPosition(this)
+				? viewConstructorDeclaration$attributes$native.call(this as unknown as RecordHandle)
+				: wrapConstructorDeclaration$attributes$native.call(this);
+		},
 		parameters(this: object) {
 			return isRecordPosition(this)
 				? viewConstructorDeclaration$parameters$native.call(this as unknown as RecordHandle)
@@ -35019,6 +35131,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.ConstructorSignature]: Object.freeze({
+		attributes(this: object) {
+			return isRecordPosition(this)
+				? viewConstructorSignature$attributes$native.call(this as unknown as RecordHandle)
+				: wrapConstructorSignature$attributes$native.call(this);
+		},
 		parameters(this: object) {
 			return isRecordPosition(this)
 				? viewConstructorSignature$parameters$native.call(this as unknown as RecordHandle)

@@ -4292,7 +4292,7 @@
                   54
                 ],
                 "slots": {
-                  "408": 0
+                  "408": 1
                 }
               }
             },
@@ -4303,7 +4303,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "408": 0
+                  "408": 1
                 }
               }
             }
@@ -4327,7 +4327,7 @@
                   54
                 ],
                 "slots": {
-                  "408": 0
+                  "408": 1
                 }
               }
             },
@@ -4338,7 +4338,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "408": 0
+                  "408": 1
                 }
               }
             }
@@ -4362,7 +4362,7 @@
                   54
                 ],
                 "slots": {
-                  "408": 0
+                  "408": 1
                 }
               }
             },
@@ -4373,7 +4373,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "408": 0
+                  "408": 1
                 }
               }
             }
@@ -4381,6 +4381,17 @@
         }
       ],
       "slots": [
+        {
+          "name": "attributes",
+          "route": "slot",
+          "slot": "attributes",
+          "path": [
+            {
+              "owner": "constructor_declaration",
+              "slot": "attributes"
+            }
+          ]
+        },
         {
           "name": "parameters",
           "route": "nested",
@@ -4464,7 +4475,7 @@
                   54
                 ],
                 "slots": {
-                  "409": 0
+                  "409": 1
                 }
               }
             },
@@ -4475,7 +4486,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "409": 0
+                  "409": 1
                 }
               }
             }
@@ -4499,7 +4510,7 @@
                   54
                 ],
                 "slots": {
-                  "409": 0
+                  "409": 1
                 }
               }
             },
@@ -4510,7 +4521,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "409": 0
+                  "409": 1
                 }
               }
             }
@@ -4534,7 +4545,7 @@
                   54
                 ],
                 "slots": {
-                  "409": 0
+                  "409": 1
                 }
               }
             },
@@ -4545,7 +4556,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "409": 0
+                  "409": 1
                 }
               }
             }
@@ -4560,6 +4571,17 @@
         }
       ],
       "slots": [
+        {
+          "name": "attributes",
+          "route": "slot",
+          "slot": "attributes",
+          "path": [
+            {
+              "owner": "constructor_signature",
+              "slot": "attributes"
+            }
+          ]
+        },
         {
           "name": "parameters",
           "route": "nested",
@@ -5194,43 +5216,6 @@
       ]
     },
     "export_clause": {
-      "vocab": "clause.export",
-      "read": [
-        {
-          "vocab": "clause.export",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "specifiers",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "export_specifiers",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "export_specifiers",
-          "slot": "item",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "export_clause",
-              "slot": "export_specifiers"
-            },
-            {
-              "owner": "export_specifiers",
-              "slot": "item"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "export_specifiers",
         "kinds": [
@@ -5291,17 +5276,6 @@
       ],
       "slots": [
         {
-          "name": "exportClause",
-          "route": "slot",
-          "slot": "export_clause",
-          "path": [
-            {
-              "owner": "export_declaration_from",
-              "slot": "export_clause"
-            }
-          ]
-        },
-        {
           "name": "module",
           "route": "slot",
           "slot": "source",
@@ -5324,6 +5298,41 @@
             }
           ],
           "modifier": true
+        },
+        {
+          "name": "names",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "reexport_specifiers",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "reexport_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "reexport_specifiers",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "export_declaration_from",
+              "slot": "export_clause"
+            },
+            {
+              "owner": "reexport_clause",
+              "slot": "specifiers"
+            },
+            {
+              "owner": "reexport_specifiers",
+              "slot": "item"
+            }
+          ]
         }
       ]
     },
@@ -5340,17 +5349,6 @@
       ],
       "slots": [
         {
-          "name": "exportClause",
-          "route": "slot",
-          "slot": "export_clause",
-          "path": [
-            {
-              "owner": "export_declaration_named",
-              "slot": "export_clause"
-            }
-          ]
-        },
-        {
           "name": "typeOnly",
           "route": "presence",
           "via": [],
@@ -5362,6 +5360,41 @@
             }
           ],
           "modifier": true
+        },
+        {
+          "name": "names",
+          "route": "nested",
+          "via": [
+            {
+              "field": null,
+              "kind": "export_specifiers",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": null,
+              "kind": "export_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "export_specifiers",
+          "slot": "item",
+          "multiple": true,
+          "path": [
+            {
+              "owner": "export_declaration_named",
+              "slot": "export_clause"
+            },
+            {
+              "owner": "export_clause",
+              "slot": "export_specifiers"
+            },
+            {
+              "owner": "export_specifiers",
+              "slot": "item"
+            }
+          ]
         }
       ]
     },
@@ -5378,13 +5411,13 @@
       ],
       "slots": [
         {
-          "name": "exportClause",
+          "name": "names",
           "route": "slot",
-          "slot": "export_clause",
+          "slot": "names",
           "path": [
             {
               "owner": "export_declaration_namespace",
-              "slot": "export_clause"
+              "slot": "names"
             }
           ]
         },
@@ -14356,43 +14389,6 @@
       ]
     },
     "reexport_clause": {
-      "vocab": "clause.export",
-      "read": [
-        {
-          "vocab": "clause.export",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "specifiers",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "reexport_specifiers",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "reexport_specifiers",
-          "slot": "item",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "reexport_clause",
-              "slot": "specifiers"
-            },
-            {
-              "owner": "reexport_specifiers",
-              "slot": "item"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "specifiers",
         "kinds": [
@@ -17183,8 +17179,8 @@
       },
       {
         "depth": 2,
-        "paths": 74,
-        "kinds": 114,
+        "paths": 73,
+        "kinds": 112,
         "refinements": 3
       },
       {

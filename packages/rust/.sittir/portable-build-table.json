@@ -103,7 +103,7 @@
 		"integerLiteralHex": "config",
 		"integerLiteralOctal": "config",
 		"label": "forwarded",
-		"labelBlockExpression": "config",
+		"labeledBlock": "config",
 		"lastMatchArm": "config",
 		"letChain": "config",
 		"letCondition": "config",
@@ -102340,7 +102340,7 @@
 				},
 				{
 					"kind": 373,
-					"builder": "labelBlockExpression",
+					"builder": "labeledBlock",
 					"slots": [
 						{
 							"name": "label",

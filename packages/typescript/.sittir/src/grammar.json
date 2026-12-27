@@ -13443,6 +13443,20 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "attributes",
+            "content": {
+              "type": "SYMBOL",
+              "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        },
+        {
           "type": "SYMBOL",
           "name": "_constructor_head"
         },
@@ -13462,6 +13476,20 @@
     "constructor_signature": {
       "type": "SEQ",
       "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "FIELD",
+            "name": "attributes",
+            "content": {
+              "type": "SYMBOL",
+              "name": "decorator"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        },
         {
           "type": "SYMBOL",
           "name": "_constructor_head"
@@ -22636,7 +22664,7 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "export_clause",
+              "name": "names",
               "content": {
                 "type": "SYMBOL",
                 "name": "namespace_export"
@@ -23692,6 +23720,8 @@
       "_parameter_name_set_accessor_signature"
     ],
     [
+      "constructor_declaration",
+      "constructor_signature",
       "class_body_member_method",
       "public_field_definition_plain",
       "public_field_definition_accessor",

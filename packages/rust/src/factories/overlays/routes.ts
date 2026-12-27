@@ -71,8 +71,8 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildConstBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$labelBlockExpression: Seat<
-		ArgsOf<Builders['buildLabelBlockExpression']>,
+	readonly expressionStatement$labeledBlock: Seat<
+		ArgsOf<Builders['buildLabeledBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement: Builders['buildExpressionStatement'] & {
@@ -88,7 +88,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly loopExpression: Overlay.Routes<Builders>['expressionStatement$loopExpression'];
 		readonly forExpression: Overlay.Routes<Builders>['expressionStatement$forExpression'];
 		readonly constBlock: Overlay.Routes<Builders>['expressionStatement$constBlock'];
-		readonly labelBlockExpression: Overlay.Routes<Builders>['expressionStatement$labelBlockExpression'];
+		readonly labeledBlock: Overlay.Routes<Builders>['expressionStatement$labeledBlock'];
 	};
 	readonly rawStringLiteral: Builders['rawStringLiteral$seated'];
 	readonly attributeInput: Builders['attributeInput$seated'];
@@ -811,7 +811,7 @@ export const expressionStatement$constBlock =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const expressionStatement$labelBlockExpression =
+export const expressionStatement$labeledBlock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));

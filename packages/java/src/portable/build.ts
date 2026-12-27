@@ -8240,7 +8240,12 @@ const argument_named$230_value = (value: argument_named$Slots['value']) => {
 				value.type === undefined
 			)
 				return expression_collection_list$232(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -8567,7 +8572,12 @@ const attribute$228_arguments$item = (value: attribute$Slots['arguments']) => {
 				value.type === undefined
 			)
 				return expression_collection_list$232(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -8880,7 +8890,12 @@ const clause_case_switch$194_guard = (value: clause_case_switch$Slots['guard']) 
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -9165,7 +9180,12 @@ const clause_case_switch$194_labels$1 = (value: clause_case_switch$Slots['labels
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -9937,7 +9957,12 @@ const clause_case_switch_rule$306_body = (value: clause_case_switch_rule$306$Slo
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -10223,7 +10248,12 @@ const clause_case_switch_rule$306_guard = (value: clause_case_switch_rule$306$Sl
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -10508,7 +10538,12 @@ const clause_case_switch_rule$306_labels$1 = (value: clause_case_switch_rule$306
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -11302,7 +11337,12 @@ const clause_case_switch_rule$307_guard = (value: clause_case_switch_rule$307$Sl
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -11587,7 +11627,12 @@ const clause_case_switch_rule$307_labels$1 = (value: clause_case_switch_rule$307
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -16586,7 +16631,12 @@ const declaration_member_enum_member$249_arguments = (value: declaration_member_
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -20048,7 +20098,12 @@ const declaration_member_method_signature$270_defaultValue = (
 				value.type === undefined
 			)
 				return expression_collection_list$232(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -20861,7 +20916,12 @@ const declaration_member_method_signature_abstract$270_defaultValue = (
 				value.type === undefined
 			)
 				return expression_collection_list$232(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -22094,7 +22154,12 @@ const declaration_member_method_signature_abstract_public$270_defaultValue = (
 				value.type === undefined
 			)
 				return expression_collection_list$232(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -23716,7 +23781,12 @@ const declaration_member_method_signature_public$270_defaultValue = (
 				value.type === undefined
 			)
 				return expression_collection_list$232(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -37000,7 +37070,12 @@ const declaration_variable$277_value = (value: declaration_variable$277$Slots['v
 				value.type === undefined
 			)
 				return expression_collection_list$279(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -37638,7 +37713,12 @@ const declaration_variable$333$221_value = (value: declaration_variable$333$221$
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -38282,7 +38362,12 @@ const declaration_variable_constant$333$221_value = (value: declaration_variable
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -38607,7 +38692,12 @@ const expression_assignment$169_right = (value: expression_assignment$Slots['rig
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -38932,7 +39022,12 @@ const expression_assignment_compound_add$169_right = (value: expression_assignme
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -39266,7 +39361,12 @@ const expression_assignment_compound_bitwise_and$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -39600,7 +39700,12 @@ const expression_assignment_compound_bitwise_or$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -39934,7 +40039,12 @@ const expression_assignment_compound_bitwise_xor$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -40261,7 +40371,12 @@ const expression_assignment_compound_divide$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -40588,7 +40703,12 @@ const expression_assignment_compound_modulo$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -40922,7 +41042,12 @@ const expression_assignment_compound_multiply$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -41256,7 +41381,12 @@ const expression_assignment_compound_shift_left$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -41590,7 +41720,12 @@ const expression_assignment_compound_shift_right$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -41924,7 +42059,12 @@ const expression_assignment_compound_shift_right_unsigned$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -42258,7 +42398,12 @@ const expression_assignment_compound_subtract$169_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -42544,7 +42689,12 @@ const expression_binary_arithmetic_add$170_left = (value: expression_binary_arit
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -42830,7 +42980,12 @@ const expression_binary_arithmetic_add$170_right = (value: expression_binary_ari
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -43116,7 +43271,12 @@ const expression_binary_arithmetic_divide$170_left = (value: expression_binary_a
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -43402,7 +43562,12 @@ const expression_binary_arithmetic_divide$170_right = (value: expression_binary_
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -43688,7 +43853,12 @@ const expression_binary_arithmetic_modulo$170_left = (value: expression_binary_a
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -43974,7 +44144,12 @@ const expression_binary_arithmetic_modulo$170_right = (value: expression_binary_
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -44260,7 +44435,12 @@ const expression_binary_arithmetic_multiply$170_left = (value: expression_binary
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -44548,7 +44728,12 @@ const expression_binary_arithmetic_multiply$170_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -44834,7 +45019,12 @@ const expression_binary_arithmetic_subtract$170_left = (value: expression_binary
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -45122,7 +45312,12 @@ const expression_binary_arithmetic_subtract$170_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -45408,7 +45603,12 @@ const expression_binary_bitwise_and$170_left = (value: expression_binary_bitwise
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -45694,7 +45894,12 @@ const expression_binary_bitwise_and$170_right = (value: expression_binary_bitwis
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -45980,7 +46185,12 @@ const expression_binary_bitwise_or$170_left = (value: expression_binary_bitwise_
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -46266,7 +46476,12 @@ const expression_binary_bitwise_or$170_right = (value: expression_binary_bitwise
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -46552,7 +46767,12 @@ const expression_binary_bitwise_xor$170_left = (value: expression_binary_bitwise
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -46838,7 +47058,12 @@ const expression_binary_bitwise_xor$170_right = (value: expression_binary_bitwis
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -47124,7 +47349,12 @@ const expression_binary_comparison_equal$170_left = (value: expression_binary_co
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -47410,7 +47640,12 @@ const expression_binary_comparison_equal$170_right = (value: expression_binary_c
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -47696,7 +47931,12 @@ const expression_binary_comparison_greater$170_left = (value: expression_binary_
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -47982,7 +48222,12 @@ const expression_binary_comparison_greater$170_right = (value: expression_binary
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -48271,7 +48516,12 @@ const expression_binary_comparison_greater_equal$170_left = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -48560,7 +48810,12 @@ const expression_binary_comparison_greater_equal$170_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -48846,7 +49101,12 @@ const expression_binary_comparison_less$170_left = (value: expression_binary_com
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -49132,7 +49392,12 @@ const expression_binary_comparison_less$170_right = (value: expression_binary_co
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -49421,7 +49686,12 @@ const expression_binary_comparison_less_equal$170_left = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -49710,7 +49980,12 @@ const expression_binary_comparison_less_equal$170_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -49998,7 +50273,12 @@ const expression_binary_comparison_not_equal$170_left = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -50287,7 +50567,12 @@ const expression_binary_comparison_not_equal$170_right = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -50573,7 +50858,12 @@ const expression_binary_logical_and$170_left = (value: expression_binary_logical
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -50859,7 +51149,12 @@ const expression_binary_logical_and$170_right = (value: expression_binary_logica
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -51145,7 +51440,12 @@ const expression_binary_logical_or$170_left = (value: expression_binary_logical_
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -51431,7 +51731,12 @@ const expression_binary_logical_or$170_right = (value: expression_binary_logical
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -51720,7 +52025,12 @@ const expression_binary_membership_instanceof$171_left = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -52075,7 +52385,12 @@ const expression_binary_shift_left$170_count = (value: expression_binary_shift_l
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -52361,7 +52676,12 @@ const expression_binary_shift_left$170_operand = (value: expression_binary_shift
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -52647,7 +52967,12 @@ const expression_binary_shift_right$170_count = (value: expression_binary_shift_
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -52933,7 +53258,12 @@ const expression_binary_shift_right$170_operand = (value: expression_binary_shif
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -53222,7 +53552,12 @@ const expression_binary_shift_right_unsigned$170_count = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -53511,7 +53846,12 @@ const expression_binary_shift_right_unsigned$170_operand = (
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -53798,7 +54138,12 @@ const expression_call$187_arguments = (value: expression_call$187_329$Slots['arg
 			return b.argumentList(expression_cast$168(value));
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return b.argumentList(expression_collection_list$324(value));
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return b.argumentList(expression_collection_list$323(value));
@@ -54085,7 +54430,12 @@ const expression_call$187_arguments$item = (value: expression_call$187_329$Slots
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -54394,7 +54744,12 @@ const expression_call$329_arguments = (value: expression_call$187_329$Slots['arg
 			return b.argumentList(expression_cast$168(value));
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return b.argumentList(expression_collection_list$324(value));
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return b.argumentList(expression_collection_list$323(value));
@@ -54681,7 +55036,12 @@ const expression_call$329_arguments$item = (value: expression_call$187_329$Slots
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -55046,7 +55406,12 @@ const expression_call_construct$183_arguments = (value: expression_call_construc
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -55642,7 +56007,12 @@ const expression_call_construct$332$182_arguments$item = (value: expression_call
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -56081,7 +56451,12 @@ const expression_call_construct$332$182_object = (value: expression_call_constru
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -56395,7 +56770,12 @@ const expression_call_member$187_arguments = (value: expression_call_member$Slot
 			return b.argumentList(expression_cast$168(value));
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return b.argumentList(expression_collection_list$324(value));
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return b.argumentList(expression_collection_list$323(value));
@@ -56682,7 +57062,12 @@ const expression_call_member$187_arguments$item = (value: expression_call_member
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -57074,7 +57459,12 @@ const expression_call_member$330_arguments = (value: expression_call_member$Slot
 			return b.argumentList(expression_cast$168(value));
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return b.argumentList(expression_collection_list$324(value));
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return b.argumentList(expression_collection_list$323(value));
@@ -57361,7 +57751,12 @@ const expression_call_member$330_arguments$item = (value: expression_call_member
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -57661,7 +58056,12 @@ const expression_call_template$185_callee = (value: expression_call_template$Slo
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -57818,7 +58218,12 @@ const expression_cast$168_expression = (value: expression_cast$Slots['expression
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -58171,7 +58576,12 @@ const expression_collection_list$232_elements = (
 				value.type === undefined
 			)
 				return expression_collection_list$232(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -58466,7 +58876,12 @@ const expression_collection_list$279_elements = (
 				value.type === undefined
 			)
 				return expression_collection_list$279(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -58807,7 +59222,12 @@ const expression_collection_list$323_lengths = (value: expression_collection_lis
 			return b.dimensionsExpr({ length: expression_cast$168(value) });
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return b.dimensionsExpr({ length: expression_collection_list$324(value) });
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return b.dimensionsExpr({ length: expression_collection_list$323(value) });
@@ -59205,7 +59625,12 @@ const expression_collection_list$324_elements = (
 				value.type === undefined
 			)
 				return expression_collection_list$279(value);
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -59538,7 +59963,12 @@ const expression_conditional$174_alternative = (value: expression_conditional$Sl
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -59824,7 +60254,12 @@ const expression_conditional$174_condition = (value: expression_conditional$Slot
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -60110,7 +60545,12 @@ const expression_conditional$174_consequence = (value: expression_conditional$Sl
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -60396,7 +60836,12 @@ const expression_interpolation$165_expression = (value: expression_interpolation
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -60681,7 +61126,12 @@ const expression_lambda$172_body = (value: expression_lambda$Slots['body']) => {
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -61211,7 +61661,12 @@ const expression_member$184_object = (value: expression_member$320_321_184$Slots
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -61387,7 +61842,12 @@ const expression_member$313_object = (value: expression_member$313_328$187$Slots
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -61602,7 +62062,12 @@ const expression_member$328$187_object = (value: expression_member$313_328$187$S
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -61831,7 +62296,12 @@ const expression_member_reference$189_object = (value: expression_member_referen
 		case 'expression.call.template':
 			return expression_call_template$185(value);
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -62155,7 +62625,12 @@ const expression_parenthesized$180_expression = (value: expression_parenthesized
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -62441,7 +62916,12 @@ const expression_subscript$186_index = (value: expression_subscript$Slots['index
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -62627,7 +63107,12 @@ const expression_subscript$186_object = (value: expression_subscript$Slots['obje
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -62905,7 +63390,12 @@ const expression_switch$193_value = (value: expression_switch$Slots['value']) =>
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -63191,7 +63681,12 @@ const expression_unary_bitwise_not$175_argument = (value: expression_unary_bitwi
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -63477,7 +63972,12 @@ const expression_unary_negation$175_argument = (value: expression_unary_negation
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -63763,7 +64263,12 @@ const expression_unary_not$175_argument = (value: expression_unary_not$Slots['ar
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -64049,7 +64554,12 @@ const expression_unary_plus$175_argument = (value: expression_unary_plus$Slots['
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -64235,7 +64745,12 @@ const expression_update_decrement$338_argument = (value: expression_update_decre
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -64495,7 +65010,12 @@ const expression_update_decrement$339_argument = (value: expression_update_decre
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -64681,7 +65201,12 @@ const expression_update_increment$338_argument = (value: expression_update_incre
 			return expression_call_template$185(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -64941,7 +65466,12 @@ const expression_update_increment$339_argument = (value: expression_update_incre
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -66296,7 +66826,12 @@ const statement_assert$206_condition = (value: statement_assert$Slots['condition
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -66582,7 +67117,12 @@ const statement_assert$206_message = (value: statement_assert$Slots['message']) 
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -67129,7 +67669,12 @@ const statement_break$211_expression = (value: statement_break$Slots['expression
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -68510,7 +69055,12 @@ const statement_lock$212_value = (value: statement_lock$Slots['value']) => {
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -68796,7 +69346,12 @@ const statement_loop_counted$224$1_condition = (value: statement_loop_counted$Sl
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -69473,7 +70028,12 @@ const statement_loop_counted$224_condition = (value: statement_loop_counted$Slot
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -70419,7 +70979,12 @@ const statement_loop_for_each$225_iterable = (value: statement_loop_for_each$Slo
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -71768,7 +72333,12 @@ const statement_return$210_expression = (value: statement_return$Slots['expressi
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -72078,7 +72648,12 @@ const statement_switch$342_value = (value: statement_switch$Slots['value']) => {
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -72364,7 +72939,12 @@ const statement_throw$213_expression = (value: statement_throw$Slots['expression
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -73555,7 +74135,12 @@ const type_element_dimension$179_length = (value: type_element_dimension$179$Slo
 			return expression_cast$168(value);
 		case 'list':
 		case 'expression.collection.list':
-			if (value.dimensions !== undefined && value.type !== undefined && value.lengths === undefined)
+			if (
+				value.dimensions !== undefined &&
+				value.elements !== undefined &&
+				value.type !== undefined &&
+				value.lengths === undefined
+			)
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
@@ -81886,6 +82471,7 @@ const expression_collection_list$324 = (
 ): ReturnType<typeof b.arrayCreationExpressionInitialized> => {
 	refuseUnheld('expression.collection.list', input, ['attributes', 'dimensions', 'elements', 'type']);
 	if (input.dimensions === undefined) return missing('expression.collection.list.dimensions');
+	if (input.elements === undefined) return missing('expression.collection.list.elements');
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.arrayCreationExpressionInitialized({

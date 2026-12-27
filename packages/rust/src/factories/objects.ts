@@ -232,7 +232,7 @@ export function placeStatement<T>(value: T): T {
 		case TSKindId.Block:
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
 		case TSKindId.ReferenceExpressionRaw:
@@ -268,7 +268,7 @@ export function place0<T>(value: T): T {
 		case TSKindId.GenBlock:
 		case TSKindId.TryBlock:
 		case TSKindId.Block:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ExpressionStatementTerminated:
 			return value;
 		case TSKindId.Identifier:
@@ -2019,7 +2019,7 @@ export function place36<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.ArgumentsElements:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
 		case TSKindId.ReferenceExpressionRaw:
@@ -2094,7 +2094,7 @@ export function place37<T>(value: T): T {
 		case TSKindId.Block:
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
 		case TSKindId.ReferenceExpressionRaw:
@@ -2170,7 +2170,7 @@ export function place38<T>(value: T): T {
 		case TSKindId.Block:
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.AttributedElement:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
@@ -2250,7 +2250,7 @@ export function place39<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.FieldInitializerListElements:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
 		case TSKindId.ReferenceExpressionRaw:
@@ -2328,7 +2328,7 @@ export function place40<T>(value: T): T {
 		case TSKindId.Block:
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
 		case TSKindId.ReferenceExpressionRaw:
@@ -2911,7 +2911,7 @@ export function place57<T>(value: T): T {
 		case TSKindId.Block:
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
 		case TSKindId.ReferenceExpressionRaw:
@@ -2991,7 +2991,7 @@ export function place58<T>(value: T): T {
 		case TSKindId.Block:
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
 		case TSKindId.ReferenceExpressionRaw:
@@ -3580,7 +3580,7 @@ export function place74<T>(value: T): T {
 		case TSKindId.Block:
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
-		case TSKindId.LabelBlockExpression:
+		case TSKindId.LabeledBlock:
 		case TSKindId.AttributedElement:
 		case TSKindId.ClosureExpressionBlock:
 		case TSKindId.ClosureExpressionExpr:
@@ -3949,7 +3949,7 @@ export function buildExpressionStatement<
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-		| T.LabelBlockExpression
+		| T.LabeledBlock
 	>
 >(value: V & RefuseUndeclared<V>): T.ExpressionStatement.Bound;
 export function buildExpressionStatement(
@@ -3966,7 +3966,7 @@ export function buildExpressionStatement(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
-		| T.LabelBlockExpression
+		| T.LabeledBlock
 	>
 ): T.ExpressionStatement.Bound {
 	const _content = value;
@@ -4014,7 +4014,7 @@ function buildExpressionStatement$with(node: Held, setter: string, args: readonl
 						| T.LoopExpression
 						| T.ForExpression
 						| T.ConstBlock
-						| T.LabelBlockExpression
+						| T.LabeledBlock
 					>
 				) => rebuilt(node, handle, () => buildExpressionStatement(place0(value)))
 			);
@@ -21242,26 +21242,24 @@ export function objectClosureParametersElements$with$delimiter(this: WithMembers
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildLabelBlockExpression<
-	LabelSlot extends T.LabelBlockExpression.Config['label'],
-	BodySlot extends T.LabelBlockExpression.Config['body']
->(
-	config: RefusingConfig<T.LabelBlockExpression.Config, { label: LabelSlot; body: BodySlot }>
-): T.LabelBlockExpression.Bound;
-export function buildLabelBlockExpression(config: T.LabelBlockExpression.Config): T.LabelBlockExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.LabelBlockExpression, [config]);
+export function buildLabeledBlock<
+	LabelSlot extends T.LabeledBlock.Config['label'],
+	BodySlot extends T.LabeledBlock.Config['body']
+>(config: RefusingConfig<T.LabeledBlock.Config, { label: LabelSlot; body: BodySlot }>): T.LabeledBlock.Bound;
+export function buildLabeledBlock(config: T.LabeledBlock.Config): T.LabeledBlock.Bound {
+	currentHandle()?.admit?.(TSKindId.LabeledBlock, [config]);
 	const _label = config.label;
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'label_block_expression', { label: _label, body: _body });
+	if (handle !== undefined) admitChildren(handle, 'labeled_block', { label: _label, body: _body });
 	const node = {
-		$type: TSKindId.LabelBlockExpression as const,
+		$type: TSKindId.LabeledBlock as const,
 		_label,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		label: objectLabelBlockExpression$label,
-		body: objectLabelBlockExpression$body,
+		label: objectLabeledBlock$label,
+		body: objectLabeledBlock$body,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -21271,43 +21269,39 @@ export function buildLabelBlockExpression(config: T.LabelBlockExpression.Config)
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
 		[INPUT]: config,
-		[WITH]: buildLabelBlockExpression$with,
+		[WITH]: buildLabeledBlock$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		label: objectLabelBlockExpression$with$label,
-		body: objectLabelBlockExpression$with$body,
-		[RECEIVER]: node
-	};
+	node.$with = { label: objectLabeledBlock$with$label, body: objectLabeledBlock$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.LabelBlockExpression.Bound;
+	return node as unknown as T.LabeledBlock.Bound;
 }
 
-function buildLabelBlockExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function buildLabeledBlock$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.LabelBlockExpression.Config;
+	const config = node[INPUT] as T.LabeledBlock.Config;
 	switch (setter) {
 		case 'label':
 			return applySetter(args, (value: Admit<T.Label>) =>
-				rebuilt(node, handle, () => buildLabelBlockExpression({ ...config, label: place46(value) }))
+				rebuilt(node, handle, () => buildLabeledBlock({ ...config, label: place46(value) }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.Block>) =>
-				rebuilt(node, handle, () => buildLabelBlockExpression({ ...config, body: value }))
+				rebuilt(node, handle, () => buildLabeledBlock({ ...config, body: value }))
 			);
 	}
-	throw new Error(`label_block_expression has no $with.${setter}`);
+	throw new Error(`labeled_block has no $with.${setter}`);
 }
-export function objectLabelBlockExpression$label(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectLabeledBlock$label(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_label');
 }
-export function objectLabelBlockExpression$body(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectLabeledBlock$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
 }
-export function objectLabelBlockExpression$with$label(this: WithMembers, ...args: unknown[]): unknown {
+export function objectLabeledBlock$with$label(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'label', args);
 }
-export function objectLabelBlockExpression$with$body(this: WithMembers, ...args: unknown[]): unknown {
+export function objectLabeledBlock$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
 }
 
@@ -25396,7 +25390,7 @@ function buildMatchArmBlock$with(node: Held, setter: string, args: readonly unkn
 						| T.LoopExpression
 						| T.ForExpression
 						| T.ConstBlock
-						| T.LabelBlockExpression
+						| T.LabeledBlock
 					>
 				) => rebuilt(node, handle, () => buildMatchArmBlock({ ...config, body: value }))
 			);
@@ -31730,7 +31724,7 @@ export type FluentKindMap = {
 	tuple_type_elements: T.TupleTypeElements.Bound;
 	slice_type: T.SliceType.Bound;
 	closure_parameters_elements: T.ClosureParametersElements.Bound;
-	label_block_expression: T.LabelBlockExpression.Bound;
+	labeled_block: T.LabeledBlock.Bound;
 	attributed_element: T.AttributedElement.Bound;
 	array_expression_list_elements: T.ArrayExpressionListElements.Bound;
 	tuple_expression_elements: T.TupleExpressionElements.Bound;
@@ -32008,7 +32002,7 @@ export const _factoryMap = {
 	tuple_type_elements: buildTupleTypeElements,
 	slice_type: buildSliceType,
 	closure_parameters_elements: buildClosureParametersElements,
-	label_block_expression: buildLabelBlockExpression,
+	labeled_block: buildLabeledBlock,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,

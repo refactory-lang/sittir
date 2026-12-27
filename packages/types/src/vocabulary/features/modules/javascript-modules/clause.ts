@@ -2,11 +2,6 @@ import type { GrammarMap, Slot } from '../../../map.ts';
 import type { SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Clause {
-	export interface Export<G extends GrammarMap, K extends Under<'clause.export'> = 'clause.export'> extends SubKindOf<V.Clause<G, K>> {
-		// claimed by t
-		readonly $path: K;
-		readonly specifiers?: Slot<G, K, 'specifiers', V.Declaration.Export.Specifier<G>>[];
-	}
 	export namespace Import {
 		export interface Attributes<G extends GrammarMap, K extends Under<'clause.import.attributes'> = 'clause.import.attributes'> extends SubKindOf<V.Clause.Import<G, K>> {
 			// claimed by t

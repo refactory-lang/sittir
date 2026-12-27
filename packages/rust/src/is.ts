@@ -144,7 +144,7 @@ export interface KindMembers {
 		| TSKindId.LoopExpression
 		| TSKindId.ForExpression
 		| TSKindId.ConstBlock
-		| TSKindId.LabelBlockExpression
+		| TSKindId.LabeledBlock
 		| TSKindId.RangeExpressionBounded
 		| TSKindId.RangeExpressionLowerBounded
 		| TSKindId.RangeExpressionUpperBounded
@@ -3065,7 +3065,7 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.ClosureParametersElements;
 	};
-	labelBlockExpression<
+	labeledBlock<
 		T extends
 			| {
 					readonly $type: number;
@@ -3079,7 +3079,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.LabelBlockExpression;
+		readonly $type: TSKindId.LabeledBlock;
 	};
 	attributedElement<
 		T extends
@@ -7122,7 +7122,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TupleTypeElements_guard = _g(TSKindId.TupleTypeElements);
 	const _kind_SliceType_guard = _g(TSKindId.SliceType);
 	const _kind_ClosureParametersElements_guard = _g(TSKindId.ClosureParametersElements);
-	const _kind_LabelBlockExpression_guard = _g(TSKindId.LabelBlockExpression);
+	const _kind_LabeledBlock_guard = _g(TSKindId.LabeledBlock);
 	const _kind_AttributedElement_guard = _g(TSKindId.AttributedElement);
 	const _kind_ArrayExpressionListElements_guard = _g(TSKindId.ArrayExpressionListElements);
 	const _kind_TupleExpressionElements_guard = _g(TSKindId.TupleExpressionElements);
@@ -7507,7 +7507,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		tupleTypeElements: _kind_TupleTypeElements_guard,
 		sliceType: _kind_SliceType_guard,
 		closureParametersElements: _kind_ClosureParametersElements_guard,
-		labelBlockExpression: _kind_LabelBlockExpression_guard,
+		labeledBlock: _kind_LabeledBlock_guard,
 		attributedElement: _kind_AttributedElement_guard,
 		arrayExpressionListElements: _kind_ArrayExpressionListElements_guard,
 		tupleExpressionElements: _kind_TupleExpressionElements_guard,

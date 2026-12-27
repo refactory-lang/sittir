@@ -2361,3 +2361,99 @@ y = a?.b ? c : d;
           (identifier))
         (identifier)
         (identifier)))))
+
+================================================================================
+Decorated constructors
+================================================================================
+
+class A { @d constructor() {} }
+class B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (decorator
+          (identifier))
+        (identifier)
+        (formal_parameters)
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_signature
+        (decorator
+          (identifier))
+        (decorator
+          (decorator_call_expression
+            (identifier)
+            (arguments)))
+        (accessibility_modifier)
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (required_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type))))))
+      (constructor_declaration
+        (decorator
+          (identifier))
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (optional_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))))
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon)))
+
+================================================================================
+Exports of nothing, of everything and of names
+================================================================================
+
+export {};
+export {} from "m";
+export * from "m";
+export * as ns from "m";
+export { a };
+export { a } from "m";
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_declaration_named
+    (export_clause))
+  (export_declaration_from
+    (reexport_clause)
+    (string_double
+      (string_fragment)))
+  (export_declaration_all
+    (string_double
+      (string_fragment)))
+  (export_declaration_namespace
+    (namespace_export
+      (identifier))
+    (string_double
+      (string_fragment)))
+  (export_declaration_named
+    (export_clause
+      (export_specifiers
+        (export_specifier
+          (identifier)))))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))))
+    (string_double
+      (string_fragment))))

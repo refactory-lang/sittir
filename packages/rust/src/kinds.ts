@@ -373,7 +373,7 @@ export enum TSKindId {
 	TokenTreePunctuation = 370,
 	TokenKeywords = 371,
 	ClosureParametersElements = 372,
-	LabelBlockExpression = 373,
+	LabeledBlock = 373,
 	AttributedElement = 374,
 	ArrayExpressionListElements = 375,
 	TupleExpressionElements = 376,
