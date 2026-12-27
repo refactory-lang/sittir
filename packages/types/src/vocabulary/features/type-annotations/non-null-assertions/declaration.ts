@@ -1,5 +1,5 @@
 import type { GrammarMap } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Declaration {
 	export namespace Member {
@@ -17,7 +17,7 @@ export namespace Declaration {
 		}
 	}
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
-		readonly definite?: Flag;
+		readonly definite?: Modifier;
 		// t only
 	}
 }

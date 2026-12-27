@@ -1774,10 +1774,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -1928,7 +1936,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -2057,7 +2064,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.member.method.private': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -2181,12 +2187,11 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.protected': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -2310,12 +2315,11 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.public': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -2439,7 +2443,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -2526,7 +2530,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -2765,7 +2768,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -2890,7 +2892,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<
-				'name',
+				'attributes' | 'name',
 				'defaultValue',
 				{
 					readonly returnType:
@@ -2923,7 +2925,6 @@ export interface JavaMap extends V.GrammarMap {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly defaultValue: never;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -3047,7 +3048,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.signature.abstract.public': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -3134,7 +3135,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -3259,7 +3259,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<
-				'name',
+				'attributes' | 'name',
 				'defaultValue',
 				{
 					readonly returnType:
@@ -3288,11 +3288,10 @@ export interface JavaMap extends V.GrammarMap {
 				}
 			>;
 		};
-		readonly 'declaration.member.method.signature.private': {
+		readonly 'declaration.member.method.signature.extern': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly defaultValue: never;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -3416,13 +3415,528 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.extern.private': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.extern.protected': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.extern.public': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.private': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.signature.protected': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly defaultValue: never;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -3546,7 +4060,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.signature.public': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
@@ -3633,7 +4147,6 @@ export interface JavaMap extends V.GrammarMap {
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -3758,7 +4271,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
 			readonly $forms: V.Form<
-				'name',
+				'attributes' | 'name',
 				'defaultValue',
 				{
 					readonly returnType:
@@ -3791,7 +4304,6 @@ export interface JavaMap extends V.GrammarMap {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly defaultValue: never;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -3915,13 +4427,528 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.static.extern': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.static.extern.private': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.static.extern.protected': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
+		};
+		readonly 'declaration.member.method.signature.static.extern.public': {
+			readonly attributes: V.Read<JavaMap, 'attribute'>;
+			readonly defaultValue: never;
+			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
+			readonly name: V.Read<JavaMap, 'identifier'>;
+			readonly parameters:
+				| V.Read<JavaMap, 'declaration.parameter'>
+				| V.Read<JavaMap, 'declaration.parameter.constant'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic'>
+				| V.Read<JavaMap, 'declaration.parameter.variadic.constant'>
+				| T.FormalParameter.Parsed
+				| T.SpreadParameter.Parsed;
+			readonly receiver: V.Read<JavaMap, 'declaration.parameter.receiver'>;
+			readonly returnType:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| V.Text<JavaMap, 'type.primitive.void'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short'
+				| 'void';
+			readonly statements:
+				| V.Read<JavaMap, 'declaration.module'>
+				| V.Read<JavaMap, 'declaration.type.class'>
+				| V.Read<JavaMap, 'declaration.type.class.private'>
+				| V.Read<JavaMap, 'declaration.type.class.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.public'>
+				| V.Read<JavaMap, 'declaration.type.class.record'>
+				| V.Read<JavaMap, 'declaration.type.class.record.private'>
+				| V.Read<JavaMap, 'declaration.type.class.record.protected'>
+				| V.Read<JavaMap, 'declaration.type.class.record.public'>
+				| V.Read<JavaMap, 'declaration.type.enum'>
+				| V.Read<JavaMap, 'declaration.type.enum.private'>
+				| V.Read<JavaMap, 'declaration.type.enum.protected'>
+				| V.Read<JavaMap, 'declaration.type.enum.public'>
+				| V.Read<JavaMap, 'declaration.type.interface'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.annotation.public'>
+				| V.Read<JavaMap, 'declaration.type.interface.private'>
+				| V.Read<JavaMap, 'declaration.type.interface.protected'>
+				| V.Read<JavaMap, 'declaration.type.interface.public'>
+				| V.Read<JavaMap, 'declaration.variable', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'declaration.variable.constant', 'local_variable_declaration'>
+				| V.Read<JavaMap, 'expression.assignment'>
+				| V.Read<JavaMap, 'expression.assignment.compound.add'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<JavaMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<JavaMap, 'expression.assignment.compound.divide'>
+				| V.Read<JavaMap, 'expression.assignment.compound.modulo'>
+				| V.Read<JavaMap, 'expression.assignment.compound.multiply'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<JavaMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<JavaMap, 'expression.assignment.compound.subtract'>
+				| V.Read<JavaMap, 'expression.call', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.call.construct'>
+				| V.Read<JavaMap, 'expression.call.member', 'method_invocation'>
+				| V.Read<JavaMap, 'expression.update.decrement'>
+				| V.Read<JavaMap, 'expression.update.increment'>
+				| V.Read<JavaMap, 'statement.assert'>
+				| V.Read<JavaMap, 'statement.block'>
+				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.continue'>
+				| V.Text<JavaMap, 'statement.empty'>
+				| V.Read<JavaMap, 'statement.if'>
+				| V.Read<JavaMap, 'statement.import'>
+				| V.Read<JavaMap, 'statement.import.module'>
+				| V.Read<JavaMap, 'statement.labeled'>
+				| V.Read<JavaMap, 'statement.lock'>
+				| V.Read<JavaMap, 'statement.loop.counted'>
+				| V.Read<JavaMap, 'statement.loop.do_while'>
+				| V.Read<JavaMap, 'statement.loop.for_each'>
+				| V.Read<JavaMap, 'statement.loop.while'>
+				| V.Read<JavaMap, 'statement.resource'>
+				| V.Read<JavaMap, 'statement.return'>
+				| V.Read<JavaMap, 'statement.switch'>
+				| V.Read<JavaMap, 'statement.throw'>
+				| V.Read<JavaMap, 'statement.try'>
+				| ';'
+				| T.AnnotationTypeDeclaration.Parsed
+				| T.ClassDeclaration.Parsed
+				| T.EnumDeclaration.Parsed
+				| T.ForStatement.Parsed
+				| T.InterfaceDeclaration.Parsed
+				| T.LocalVariableDeclaration.Parsed
+				| T.RecordDeclaration.Parsed;
+			readonly thrown:
+				| V.Read<JavaMap, 'identifier'>
+				| V.Read<JavaMap, 'identifier.qualified'>
+				| V.Read<JavaMap, 'type.element.attributed'>
+				| V.Read<JavaMap, 'type.expression.collection.list'>
+				| V.Read<JavaMap, 'type.expression.instantiation'>
+				| V.Text<JavaMap, 'type.primitive.boolean'>
+				| V.Text<JavaMap, 'type.primitive.character'>
+				| V.Text<JavaMap, 'type.primitive.floating.float32'>
+				| V.Text<JavaMap, 'type.primitive.floating.float64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int16'>
+				| V.Text<JavaMap, 'type.primitive.integral.int32'>
+				| V.Text<JavaMap, 'type.primitive.integral.int64'>
+				| V.Text<JavaMap, 'type.primitive.integral.int8'>
+				| 'boolean'
+				| 'byte'
+				| 'char'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'short';
+			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.signature.static.private': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly defaultValue: never;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -4045,13 +5072,12 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.signature.static.protected': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly defaultValue: never;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -4175,13 +5201,12 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.signature.static.public': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly defaultValue: never;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -4305,12 +5330,11 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.static': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -4434,12 +5458,11 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.static.private': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -4563,12 +5586,11 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.static.protected': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -4692,12 +5714,11 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.method.static.public': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly dimensions: V.Read<JavaMap, 'type.element.dimension', 'dimension'>;
-			readonly extern: V.Text<JavaMap, 'modifier.extern'> | 'native';
 			readonly name: V.Read<JavaMap, 'identifier'>;
 			readonly parameters:
 				| V.Read<JavaMap, 'declaration.parameter'>
@@ -4821,7 +5842,7 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly typeParameters: V.Read<JavaMap, 'declaration.type_parameter'>;
-			readonly $forms: V.Form<'name' | 'returnType'>;
+			readonly $forms: V.Form<'attributes' | 'name' | 'returnType'>;
 		};
 		readonly 'declaration.member.static_block': {
 			readonly statements:
@@ -5106,10 +6127,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -5243,10 +6272,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -5380,10 +6417,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -5517,10 +6562,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -5633,10 +6686,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -5735,10 +6796,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -5837,10 +6906,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -5939,10 +7016,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6041,10 +7126,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6135,10 +7228,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6229,10 +7330,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6323,10 +7432,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6407,10 +7524,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6669,10 +7794,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6771,10 +7904,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -6873,10 +8014,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -11895,10 +13044,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -14432,10 +15589,18 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.abstract.public'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.private'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.protected'>
+				| V.Read<JavaMap, 'declaration.member.method.signature.static.extern.public'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.private'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.protected'>
 				| V.Read<JavaMap, 'declaration.member.method.signature.static.public'>
@@ -14636,9 +15801,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly multiline_string_fragment: V.Form<'$value', 'elements'>;
 				readonly string_fragment: V.Form<'$value', 'elements'>;
 			};
-		};
-		readonly 'modifier.extern': {
-			readonly $text: PortableTexts['modifier.extern'];
 		};
 		readonly 'pattern.declaration.variable': {
 			readonly name: V.Read<JavaMap, 'identifier'>;
@@ -16822,12 +17984,20 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'declaration.member.method.signature.abstract.public':
 				| TSKindId.AnnotationTypeElementDeclaration
 				| TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.extern': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.extern.private': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.extern.protected': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.extern.public': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.private': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.protected': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.public':
 				| TSKindId.AnnotationTypeElementDeclaration
 				| TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.static': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.static.extern': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.static.extern.private': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.static.extern.protected': TSKindId.MethodDeclaration;
+			readonly 'declaration.member.method.signature.static.extern.public': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.static.private': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.static.protected': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.method.signature.static.public': TSKindId.MethodDeclaration;
@@ -16967,7 +18137,6 @@ export interface JavaMap extends V.GrammarMap {
 				| TSKindId.EscapeSequenceUnicodeFixed;
 			readonly 'literal.string.multiline': TSKindId.StringLiteralTextBlock;
 			readonly 'literal.string.text': TSKindId.MultilineStringFragment | TSKindId.StringFragment;
-			readonly 'modifier.extern': TSKindId.NativeModifier;
 			readonly 'pattern.declaration.variable': TSKindId.TypePattern;
 			readonly 'pattern.declaration.variable.constant': TSKindId.TypePattern;
 			readonly 'pattern.expression.call.construct': TSKindId.RecordPattern;
@@ -17055,10 +18224,30 @@ export interface JavaMap extends V.GrammarMap {
 			| 'strictfp'
 			| 'synchronized';
 		readonly 'declaration.member.method.signature.abstract.public': 'default' | 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature.extern': 'default' | 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature.extern.private': 'default' | 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature.extern.protected': 'default' | 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature.extern.public': 'default' | 'final' | 'strictfp' | 'synchronized';
 		readonly 'declaration.member.method.signature.private': 'default' | 'final' | 'strictfp' | 'synchronized';
 		readonly 'declaration.member.method.signature.protected': 'default' | 'final' | 'strictfp' | 'synchronized';
 		readonly 'declaration.member.method.signature.public': 'default' | 'final' | 'strictfp' | 'synchronized';
 		readonly 'declaration.member.method.signature.static': 'default' | 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature.static.extern': 'default' | 'final' | 'strictfp' | 'synchronized';
+		readonly 'declaration.member.method.signature.static.extern.private':
+			| 'default'
+			| 'final'
+			| 'strictfp'
+			| 'synchronized';
+		readonly 'declaration.member.method.signature.static.extern.protected':
+			| 'default'
+			| 'final'
+			| 'strictfp'
+			| 'synchronized';
+		readonly 'declaration.member.method.signature.static.extern.public':
+			| 'default'
+			| 'final'
+			| 'strictfp'
+			| 'synchronized';
 		readonly 'declaration.member.method.signature.static.private': 'default' | 'final' | 'strictfp' | 'synchronized';
 		readonly 'declaration.member.method.signature.static.protected': 'default' | 'final' | 'strictfp' | 'synchronized';
 		readonly 'declaration.member.method.signature.static.public': 'default' | 'final' | 'strictfp' | 'synchronized';
@@ -17173,7 +18362,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'literal.string.escape': never;
 		readonly 'literal.string.multiline': never;
 		readonly 'literal.string.text': never;
-		readonly 'modifier.extern': never;
 		readonly 'pattern.declaration.variable': never;
 		readonly 'pattern.declaration.variable.constant': never;
 		readonly 'pattern.expression.call.construct': never;
@@ -17333,6 +18521,30 @@ export interface JavaMap extends V.GrammarMap {
 			readonly receiver: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
 		};
+		readonly 'declaration.member.method.signature.extern': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.extern.private': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.extern.protected': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.extern.public': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly attributes: 'attribute';
 			readonly dimensions: 'type.element.dimension';
@@ -17352,6 +18564,30 @@ export interface JavaMap extends V.GrammarMap {
 			readonly typeParameters: 'declaration.type_parameter';
 		};
 		readonly 'declaration.member.method.signature.static': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static.extern': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static.extern.private': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static.extern.protected': {
+			readonly attributes: 'attribute';
+			readonly dimensions: 'type.element.dimension';
+			readonly receiver: 'declaration.parameter.receiver';
+			readonly typeParameters: 'declaration.type_parameter';
+		};
+		readonly 'declaration.member.method.signature.static.extern.public': {
 			readonly attributes: 'attribute';
 			readonly dimensions: 'type.element.dimension';
 			readonly receiver: 'declaration.parameter.receiver';
@@ -18843,10 +20079,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -19731,6 +20975,318 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
+		readonly 'declaration.member.method.signature.extern': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
+		readonly 'declaration.member.method.signature.extern.private': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
+		readonly 'declaration.member.method.signature.extern.protected': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
+		readonly 'declaration.member.method.signature.extern.public': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
 		readonly 'declaration.member.method.signature.private': {
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
@@ -20033,6 +21589,318 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.static': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
+		readonly 'declaration.member.method.signature.static.extern': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
+		readonly 'declaration.member.method.signature.static.extern.private': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
+		readonly 'declaration.member.method.signature.static.extern.protected': {
+			readonly parameters: {
+				readonly 'declaration.parameter': 'parameter';
+				readonly 'declaration.parameter.constant': 'parameter.constant';
+				readonly 'declaration.parameter.variadic': 'variadic';
+				readonly 'declaration.parameter.variadic.constant': 'variadic.constant';
+			};
+			readonly returnType: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+			readonly statements: {
+				readonly 'declaration.type.class': 'class';
+				readonly 'declaration.type.class.private': 'class.private';
+				readonly 'declaration.type.class.protected': 'class.protected';
+				readonly 'declaration.type.class.public': 'class.public';
+				readonly 'declaration.type.class.record': 'record';
+				readonly 'declaration.type.class.record.private': 'record.private';
+				readonly 'declaration.type.class.record.protected': 'record.protected';
+				readonly 'declaration.type.class.record.public': 'record.public';
+				readonly 'declaration.type.enum': 'enum';
+				readonly 'declaration.type.enum.private': 'enum.private';
+				readonly 'declaration.type.enum.protected': 'enum.protected';
+				readonly 'declaration.type.enum.public': 'enum.public';
+				readonly 'declaration.type.interface': 'interface';
+				readonly 'declaration.type.interface.annotation': 'annotation';
+				readonly 'declaration.type.interface.annotation.private': 'annotation.private';
+				readonly 'declaration.type.interface.annotation.protected': 'annotation.protected';
+				readonly 'declaration.type.interface.annotation.public': 'annotation.public';
+				readonly 'declaration.type.interface.private': 'interface.private';
+				readonly 'declaration.type.interface.protected': 'interface.protected';
+				readonly 'declaration.type.interface.public': 'interface.public';
+				readonly 'declaration.variable': 'variable';
+				readonly 'declaration.variable.constant': 'constant';
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.divide': 'divide';
+				readonly 'expression.assignment.compound.modulo': 'modulo';
+				readonly 'expression.assignment.compound.multiply': 'multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'subtract';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.member': 'member';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'statement.assert': 'assert';
+				readonly 'statement.block': 'block';
+				readonly 'statement.break': 'break';
+				readonly 'statement.continue': 'continue';
+				readonly 'statement.if': 'if';
+				readonly 'statement.import': 'import';
+				readonly 'statement.import.module': 'import.module';
+				readonly 'statement.labeled': 'labeled';
+				readonly 'statement.lock': 'lock';
+				readonly 'statement.loop.counted': 'counted';
+				readonly 'statement.loop.do_while': 'do_while';
+				readonly 'statement.loop.for_each': 'for_each';
+				readonly 'statement.loop.while': 'while';
+				readonly 'statement.resource': 'resource';
+				readonly 'statement.return': 'return';
+				readonly 'statement.switch': 'switch';
+				readonly 'statement.throw': 'throw';
+				readonly 'statement.try': 'try';
+			};
+			readonly thrown: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'type.element.attributed': 'attributed';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
+		readonly 'declaration.member.method.signature.static.extern.public': {
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.constant': 'parameter.constant';
@@ -20797,10 +22665,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -20872,10 +22748,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -20947,10 +22831,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21022,10 +22914,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21091,10 +22991,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21160,10 +23068,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21229,10 +23145,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21298,10 +23222,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21368,10 +23300,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21432,10 +23372,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21496,10 +23444,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21560,10 +23516,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21614,10 +23578,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21780,10 +23752,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21838,10 +23818,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -21896,10 +23884,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -25946,10 +27942,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';
@@ -27567,10 +29571,18 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'declaration.member.method.signature.abstract': 'abstract';
 				readonly 'declaration.member.method.signature.abstract.protected': 'abstract.protected';
 				readonly 'declaration.member.method.signature.abstract.public': 'abstract.public';
+				readonly 'declaration.member.method.signature.extern': 'signature.extern';
+				readonly 'declaration.member.method.signature.extern.private': 'signature.extern.private';
+				readonly 'declaration.member.method.signature.extern.protected': 'signature.extern.protected';
+				readonly 'declaration.member.method.signature.extern.public': 'signature.extern.public';
 				readonly 'declaration.member.method.signature.private': 'signature.private';
 				readonly 'declaration.member.method.signature.protected': 'signature.protected';
 				readonly 'declaration.member.method.signature.public': 'signature.public';
 				readonly 'declaration.member.method.signature.static': 'signature.static';
+				readonly 'declaration.member.method.signature.static.extern': 'static.extern';
+				readonly 'declaration.member.method.signature.static.extern.private': 'static.extern.private';
+				readonly 'declaration.member.method.signature.static.extern.protected': 'static.extern.protected';
+				readonly 'declaration.member.method.signature.static.extern.public': 'static.extern.public';
 				readonly 'declaration.member.method.signature.static.private': 'signature.static.private';
 				readonly 'declaration.member.method.signature.static.protected': 'signature.static.protected';
 				readonly 'declaration.member.method.signature.static.public': 'signature.static.public';

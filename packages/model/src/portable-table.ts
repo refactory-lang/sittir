@@ -85,6 +85,7 @@ export interface PortablePreset {
 	readonly presence?: true;
 	readonly text?: string;
 	readonly among?: readonly string[];
+	readonly amongKinds?: readonly number[];
 	readonly builder?: string;
 }
 

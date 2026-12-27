@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Expression {
 	export namespace Assignment {
@@ -58,7 +58,7 @@ export namespace Expression {
 		// claimed by t
 		readonly $path: K;
 		readonly argument: Slot<G, K, 'argument', V.Expression.Any<G>>;
-		readonly prefix?: Flag;
+		readonly prefix?: Modifier;
 	}
 	export namespace Update {
 		export interface Decrement<G extends GrammarMap, K extends Under<'expression.update.decrement'> = 'expression.update.decrement'> extends SubKindOf<V.Expression.Update<G, K>> {

@@ -462,3 +462,77 @@ dict((a, b) for a, b in d)
                     (integer_decimal_plain)
                     (integer_decimal_plain)))))))))
     (newline)))
+
+================================================================================
+Methods with a private name
+================================================================================
+
+class A:
+    def __a(self):
+        pass
+
+    @staticmethod
+    def __b(x):
+        pass
+
+    @classmethod
+    def __c(cls, x):
+        pass
+
+--------------------------------------------------------------------------------
+
+(module
+  (class_definition
+    (identifier)
+    (suite_block_class_declaration
+      (indent)
+      (block_class_declaration
+        (method_declaration
+          (identifier)
+          (parameters
+            (parameters_elements
+              (identifier)))
+          (suite_block
+            (indent)
+            (block
+              (simple_statements
+                (simple_statements_elements
+                  (pass_statement))
+                (newline))
+              (dedent))))
+        (decorated_definition_class_declaration
+          (decorator_plain
+            (identifier)
+            (newline))
+          (method_declaration
+            (identifier)
+            (parameters
+              (parameters_elements
+                (identifier)))
+            (suite_block
+              (indent)
+              (block
+                (simple_statements
+                  (simple_statements_elements
+                    (pass_statement))
+                  (newline))
+                (dedent)))))
+        (decorated_definition_class_declaration
+          (decorator_plain
+            (identifier)
+            (newline))
+          (method_declaration
+            (identifier)
+            (parameters
+              (parameters_elements
+                (identifier)
+                (identifier)))
+            (suite_block
+              (indent)
+              (block
+                (simple_statements
+                  (simple_statements_elements
+                    (pass_statement))
+                  (newline))
+                (dedent)))))
+        (dedent)))))

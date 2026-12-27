@@ -456,9 +456,21 @@ The members of a supertype union whose `$with` setter for a slot admits a given 
 
 A builder's own public overloads are generic, and a generic parameter gives no contextual type to its argument, so a coercer's inner helper whose result is inferred from the parameter it fills (`_keywordOr`) would infer `unknown`. The first signature takes any overload's arguments, so a call with none, or a forwarding builder's first form, still resolves; the last is the builder's own last overload, so `Parameters<typeof F.buildX>` and `ReturnType<typeof F.buildX>` read what they read on the builder itself.
 
-### `packages/types/src/vocabulary/utils.ts::Flag`
+### `packages/types/src/vocabulary/utils.ts::Modifier`
 
-The marker a vocabulary interface declares a yes/no fact with: `readonly static?: Flag`. `Flag` is a unique symbol, so no value satisfies the marker and a structure can only leave it out. A flag is a name carried in the node's `$modifiers`, tested by `is` and set by a builder step or a structure's `$modifiers`, never a member. A `boolean` member is data, as a python complex pattern's `sign` is. The inventory reads the marker, and the generator emits its guard and step.
+Marks a modifier. `readonly async?: Modifier` declares one that a node's `$modifiers` lists; a guard tests it (`is`), and a builder step or a structure's `$modifiers` sets it. It is never a member of a structure. A `boolean` member is data, as the `sign` of a python complex pattern is.
+
+`readonly accessLevel?: Modifier<Values>` says instead that a kind takes a fact its path keeps (`PathFacts`): the kind, and every kind beneath it, has a path for each of the values. `Modifier<V.AccessLevel.Any<G>>` takes every value and `Modifier<V.AccessLevel.PrivateName<G>>` that one. `never` in its place says that a kind beneath takes none.
+
+No value satisfies the marker, so a structure can only leave the member out.
+
+### `packages/types/src/vocabulary/utils.ts::PathFacts`
+
+The facts a path keeps rather than a slot or a modifier, in the order the path writes them: `declaration.function.extern.public`. A value of a fact is declared once, in a namespace with the fact's name (`AccessLevel.Public`), and the paths are derived from the kinds that take it (`bindings/path-facts.ts::pathFacts`).
+
+### `packages/types/src/vocabulary/utils.ts::RefinedBy`
+
+A kind that takes one value of a fact its path keeps: the kind's own members, and the value's in place of those the value declares. A value adds a member (`Restricted` adds `path`), or leaves one out by declaring it `never` (`PrivateName` leaves `computed` out). Only the generated augmentation writes it.
 
 ### `packages/types/src/keyword-presence.ts::BooleanKeyword`
 
@@ -836,10 +848,6 @@ The synonym that stands for the canonical `multiline` in this vocabulary: 'tripl
 
 The synonym that stands for the canonical `null` in this vocabulary: 'none' | 'nil'.
 
-### `packages/types/src/vocabulary/modifier.ts::ModifierSynonyms::internal`
-
-The synonym that stands for the canonical `internal` in this vocabulary: 'crate'.
-
 ### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms::list`
 
 The synonym that stands for the canonical `list` in this vocabulary: 'array' | 'slice'.
@@ -900,13 +908,21 @@ The synonym that stands for the canonical `reference` in this vocabulary: 'borro
 
 The synonym that stands for the canonical `spread` in this vocabulary: 'splat' | 'unpack'.
 
+### `packages/types/src/vocabulary/statement.ts::StatementSynonyms::internal`
+
+The synonym that stands for the canonical `internal` in this vocabulary: 'crate'.
+
 ### `packages/types/src/vocabulary/type.ts::TypeSynonyms::string`
 
 The synonym that stands for the canonical `string` in this vocabulary: 'str'.
 
-### `packages/types/src/vocabulary/utils.ts::FlagSynonyms`
+### `packages/types/src/vocabulary/utils.ts::ModifierSynonyms`
 
-The synonyms of the vocabulary's flags: each flag's alternative spellings.
+The other words for the vocabulary's modifiers. A claim may write one, and the modifier keeps its own name.
+
+### `packages/types/src/vocabulary/utils.ts::ModifierFeatures`
+
+For each path, the modifiers a feature adds to it and that feature. The generated augmentation fills it, so a grammar without the feature doesn't list the modifier.
 
 ### `packages/types/src/vocabulary/argument.ts::ArgumentSynonyms`
 
@@ -963,10 +979,6 @@ The synonyms the `Literal` vocabulary resolves: each canonical kind mapped to th
 ### `packages/types/src/vocabulary/macro.ts::Macro`
 
 The base vocabulary type of the macro namespace: a macro's own syntax, as rustc's macro parser holds it, beneath a root of its own rather than in the host's levels. Each feature adds its macro variants.
-
-### `packages/types/src/vocabulary/modifier.ts::ModifierSynonyms`
-
-The synonyms the `Modifier` vocabulary resolves: each canonical kind mapped to the spellings that stand for it.
 
 ### `packages/types/src/vocabulary/pattern.ts::PatternSynonyms`
 
@@ -2342,127 +2354,91 @@ The members a form names in `O` alone, each typed `AtMostOneOf` its type. One th
 
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/index.ts::ScopedVisibility`
 
-The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `Restricted` modifier's `path` slot, not on this marker.
+The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `path` slot of the level `Restricted` (`access-level.ts::AccessLevel`), not on this marker.
 
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration`
+### `packages/types/src/vocabulary/features/visibility/scoped-visibility/access-level.ts::AccessLevel`
 
-The namespace of the declarations scoped visibility restricts: for each declaration kind that takes module visibility, `Public.Restricted`, the kind refined by the `Restricted` modifier. They are declared beside the modifier, since a kind refined by a value of a feature the language lacks would be a path nothing can write (`vocabulary/plan.ts::plan`).
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Constant`
-
-A constant restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) const`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Type`
-
-The type declarations scoped visibility restricts: enums, traits, structs with their tuple and unit shapes, type aliases and unions, each as `Public.Restricted`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Member`
-
-The members scoped visibility restricts: enum members with their struct and tuple shapes, fields, and methods and method signatures, static ones included. Each holds `Public.Restricted`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Function`
-
-A function restricted to a named module, `Public.Restricted`, and its `Signature`, a function without a body, restricted the same way.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Import`
-
-The import declaration scoped visibility restricts: `Package.Public.Restricted`, rust's `pub(in a::b) extern crate`. An import statement is under `Statement`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Module`
-
-A module restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) mod`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Variable`
-
-A variable restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) static`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/statement.ts::Statement`
-
-The namespace of the statements scoped visibility restricts. `Import` is the only one.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/statement.ts::Statement::Import`
-
-An import statement restricted to a named module: `Public.Restricted`, rust's `pub(in a::b) use`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier`
-
-The namespace of the scoped-visibility modifier. It holds `Visibility.Public.Restricted`, the one restricted form, whose `path` slot names the module the visibility is limited to. A language without the feature has no such level.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/modifier.ts::Modifier::Visibility`
-
-The visibility namespace of the scoped-visibility modifier. Its only member is `Public`, which nests the single `Restricted` form.
+The `AccessLevel` namespace of scoped visibility: the value `Public.Restricted`, a declaration visible in the module its `path` names. Rust writes it `pub(super)`, or `pub(in a::b)`. A language without the feature has no such level.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/index.ts::ModuleVisibility`
 
 The module-visibility feature's marker: the `module-visibility` flag on a type that extends `Visibility` and the kinds that take module visibility (structs, enumerations, algebraic data types, traits, module declarations, untagged unions and import trees).
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier`
+### `packages/types/src/vocabulary/features/visibility/module-visibility/access-level.ts::AccessLevel`
 
-The namespace of the module-visibility modifier. It holds `Visibility.Public` and its `Internal` and `Parent` refinements, each keyed by its `modifier.visibility.public.*` path.
+The `AccessLevel` namespace of module visibility: the value `Public.Internal`, a declaration visible in its own compilation unit. Rust writes it `pub(crate)`.
 
-### `packages/types/src/vocabulary/features/visibility/module-visibility/modifier.ts::Modifier::Visibility`
+### `packages/types/src/vocabulary/features/visibility/class-visibility/access-level.ts::AccessLevel`
 
-The visibility namespace of the module-visibility modifier. It holds `Public`, which nests `Internal` and `Parent`; the restricted level is scoped visibility's. The `Private` modifier the declarations refine is not declared here; it comes from the shared visibility modifier.
+The `AccessLevel` namespace of class visibility: the value `Protected`, a member its subclasses see. Its `K` names the declarations it applies to: a class's members, a constructor's parameters, and the types a class can hold.
+
+### `packages/types/src/vocabulary/features/visibility/access-level.ts::AccessLevel`
+
+The access levels every language with visibility has: `Public` and `Private`. A level is a value of the fact `accessLevel` (`utils.ts::PathFacts`), not a kind: a declaration that takes it has a path of its own for each level (`declaration.function.public`). Narrower features add the levels between them, each in its own `access-level.ts`.
+
+### `packages/types/src/vocabulary/features/encapsulation/access-level.ts::AccessLevel`
+
+The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member whose name itself hides it from code outside the class. TypeScript writes `#x` and Python `__x`, and the member reads as `declaration.member.field.private_name` with the name `x`. Its `K` leaves the abstract members out, which no language lets have such a name, and its members `abstract`, `ambient` and `computed` are `never`, so its paths have none of the three.
+
+### `packages/types/src/vocabulary/features/foreign-function-interface/extern.ts::Extern`
+
+The one value of the fact `extern` (`utils.ts::PathFacts`): a function another language implements or calls. Rust's `extern "C" fn f()` reads as `declaration.function.extern` with the ABI in `abi`, and Java's `native void f()` as `declaration.member.method.signature.extern`, which names none.
+
+### `packages/types/src/vocabulary/features/foreign-function-interface/type.ts::Type`
+
+The function types that take `extern`: `type.expression.function.extern` is rust's `extern "C" fn(i32)`. A constructor type takes none.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement`
 
-The namespace of the module-visibility import statement. It nests `Import`, whose visibility variants are the `Package` import and the direct `Private` and `Public` forms.
+The statements that take an access level under module visibility: `Import`, rust's `use`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/statement.ts::Statement::Import`
 
-The import statement under module visibility. `Private` and `Public` refine the import with the shared visibility modifiers, and `Public` nests `Internal` and `Parent`.
+The import statement under module visibility. It takes every access level the language has, so rust's `pub(crate) use a::b` reads as `statement.import.public.internal`. The forms that import `from` a module, a future feature or a module as a whole say `never`: no language marks those.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration`
 
-The namespace of module-visibility declarations. For each declaration kind it gives the kind's visibility variants: `Private` and `Public` refine the kind with the shared visibility modifiers, and `Public` nests `Internal` and `Parent`. Each variant's `$path` is the `declaration.*` path of that combination. The restricted level of each kind is scoped visibility's, beside the modifier it refines the kind by.
+The declarations that take an access level under module visibility: each says `accessLevel?: Modifier<V.AccessLevel.Any<G>>`, which gives it, and every kind beneath it, a path for each level the language has (`bindings/path-facts.ts::pathFacts`). A kind beneath that no language marks says `never`.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Constant`
 
-Constant declarations under module visibility. `Private` and `Public` refine the constant kind, and `Public` nests `Internal` and `Parent`.
+Constant declarations take every access level: rust's `pub const A`, and a Go constant whose name begins with a capital.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Enum`
 
-Enum declarations under module visibility. `Private` and `Public` refine the enum kind, and `Public` nests `Internal` and `Parent`.
+Enum declarations take every access level.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::EnumMember`
 
-Enum members under module visibility. The bare member takes `Private` or `Public` (with its `Internal` and `Parent` refinements). The `Struct` and `Tuple` member shapes each repeat that set.
-
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::Field`
-
-Field declarations under module visibility. Only `Public` is offered, and it nests `Internal` and `Parent`; there is no `Private` field variant.
+Enum members take every access level, the ones with fields (`struct`, `tuple`) included.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Function`
 
-Function declarations under module visibility. `Private` and `Public` refine the function kind, with `Public` nesting `Internal` and `Parent`. The `Signature` shape (a function without a body) repeats that set.
+Functions take every access level, and so does a function without a body (`Signature`).
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Interface`
 
-Interface declarations under module visibility. Only the `Trait` shape carries visibility: it takes `Private` or `Public`, with `Public` nesting `Internal` and `Parent`.
-
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Member::Method`
-
-Method declarations under module visibility. Only `Public` is offered, nesting `Internal` and `Parent`; there is no `Private` method variant. The `Signature` shape repeats the `Public` set.
+Of the interfaces, a trait takes every access level.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Module`
 
-Module declarations under module visibility. `Private` and `Public` refine the module kind, and `Public` nests `Internal` and `Parent`.
+Modules take every access level. A module that only names a file or a package (`External`), a block of foreign functions (`Foreign`) and the global scope (`Global`) take none.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Struct`
 
-Struct declarations under module visibility. The bare struct takes `Private` or `Public` (with `Internal` and `Parent`). The `Tuple` and `Unit` struct shapes each repeat that set.
+Struct declarations take every access level, the tuple and unit ones included.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::TypeAlias`
 
-Type alias declarations under module visibility. `Private` and `Public` refine the alias kind, and `Public` nests `Internal` and `Parent`.
+Type aliases take every access level. An associated type takes none, since the trait's level decides.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Type::Union`
 
-Union declarations under module visibility. `Private` and `Public` refine the union kind, and `Public` nests `Internal` and `Parent`.
+Untagged unions take every access level.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Variable`
 
-Variable declarations under module visibility. `Private` and `Public` refine the variable kind, and `Public` nests `Internal` and `Parent`.
+Variables take every access level: rust's `pub static A`, and a Go variable whose name begins with a capital. A local constant, a pattern and a reassignable variable take none.
 
 ### `packages/types/src/query.ts::NativeSlotReader`
 
@@ -3556,42 +3532,6 @@ The `expression.cast.non_null` node: typescript's postfix `x!`, asserting that a
 
 The non-null-assertions vocabulary feature: asserting that a value, or a variable before its assignment, is not null. It defines the postfix `x!` (`expression.cast.non_null`), the definite field `x!: T` (`declaration.member.field.definite`), the definite auto-accessor `accessor x!: T` (`declaration.member.property.definite`) and the variable's `definite` flag. It extends type annotations, and of the grammars only typescript composes it.
 
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Private`
-
-The `declaration.member.field.definite.private` node: a class field with a definite assignment assertion and an access level, `private x!: number;`. The mark comes before the level in the path. It holds what a field holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Protected`
-
-The `declaration.member.field.definite.protected` node: a class field with a definite assignment assertion and an access level, `protected x!: number;`. The mark comes before the level in the path. It holds what a field holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Definite::Public`
-
-The `declaration.member.field.definite.public` node: a class field with a definite assignment assertion and an access level, `public x!: number;`. The mark comes before the level in the path. It holds what a field holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Private`
-
-The `declaration.member.field.optional.private` node: a class field with an optional mark and an access level, `private x?: number;`. The mark comes before the level in the path. It holds what a field holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Protected`
-
-The `declaration.member.field.optional.protected` node: a class field with an optional mark and an access level, `protected x?: number;`. The mark comes before the level in the path. It holds what a field holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Field::Optional::Public`
-
-The `declaration.member.field.optional.public` node: a class field with an optional mark and an access level, `public x?: number;`. The mark comes before the level in the path. It holds what a field holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Private`
-
-The `declaration.member.property.definite.private` node: a class's auto-accessor with a definite assignment assertion and an access level, `private accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Protected`
-
-The `declaration.member.property.definite.protected` node: a class's auto-accessor with a definite assignment assertion and an access level, `protected accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
-
-### `packages/types/src/vocabulary/features/visibility/class-visibility/declaration.ts::Declaration::Member::Property::Definite::Public`
-
-The `declaration.member.property.definite.public` node: a class's auto-accessor with a definite assignment assertion and an access level, `public accessor x!: number;`. The mark comes before the level in the path. It holds what a property holds.
-
 ### `packages/types/src/vocabulary/features/type-annotations/optional-members/declaration.ts::Declaration::Member::Field::Optional`
 
 The `declaration.member.field.optional` node: a class field marked optional, `x?: number;`, whose value may be absent. It holds what a field holds. A signature in an interface or object type, and a method or parameter, carries optionality as the `optional` flag instead.
@@ -3694,31 +3634,11 @@ The `declaration.import.package` node: rust's `extern crate`, an item in rustc t
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import`
 
-The `Import` namespace of module visibility: the visibility levels of an import that is a declaration.
+The imports that are declarations: `Package` takes an access level.
 
 ### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package`
 
-The `Package` namespace of module visibility: `declaration.import.package` refined by each visibility level, so `pub extern crate serde;` reads `declaration.import.package.public`.
-
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Private`
-
-The `declaration.import.package.private` node: an `extern crate` refined by the private visibility level, rust's `pub(self)`.
-
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public`
-
-The `declaration.import.package.public` node: an `extern crate` refined by the public visibility level, rust's `pub`. Its namespace holds the narrower public levels.
-
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Internal`
-
-The `declaration.import.package.public.internal` node: an `extern crate` visible in its compilation unit, rust's `pub(crate)`.
-
-### `packages/types/src/vocabulary/features/visibility/module-visibility/declaration.ts::Declaration::Import::Package::Public::Parent`
-
-The `declaration.import.package.public.parent` node: an `extern crate` visible in its parent module, rust's `pub(super)`.
-
-### `packages/types/src/vocabulary/features/visibility/scoped-visibility/declaration.ts::Declaration::Import::Package::Public::Restricted`
-
-The `declaration.import.package.public.restricted` node: an `extern crate` visible in the module its restriction names, rust's `pub(in a::b)`.
+A package import takes every access level, so rust's `pub extern crate serde;` reads as `declaration.import.package.public`.
 
 ### `packages/types/src/vocabulary/features/go-statements/declaration.ts::Declaration`
 

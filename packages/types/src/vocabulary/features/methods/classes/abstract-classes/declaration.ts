@@ -1,16 +1,16 @@
 import type { GrammarMap, Slot } from '../../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../../utils.ts';
 import type * as V from '../../../../index.ts';
 export namespace Declaration {
 	export namespace Type {
 		export interface Class<G extends GrammarMap, K extends Under<'declaration.type.class'> = 'declaration.type.class'> {
-			readonly abstract?: Flag;
+			readonly abstract?: Modifier;
 			// t only
 		}
 	}
 	export namespace Member {
 		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> {
-			readonly abstract?: Flag;
+			readonly abstract?: Modifier;
 			// t only
 		}
 		export namespace Method {
@@ -25,7 +25,7 @@ export namespace Declaration {
 		}
 		export namespace Signature {
 			export interface Construct<G extends GrammarMap, K extends Under<'declaration.member.signature.construct'> = 'declaration.member.signature.construct'> {
-				readonly abstract?: Flag;
+				readonly abstract?: Modifier;
 			}
 		}
 	}

@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
 	export namespace Type {
@@ -89,7 +89,7 @@ export namespace Declaration {
 	export interface TypeParameter<G extends GrammarMap, K extends Under<'declaration.type_parameter'> = 'declaration.type_parameter'> extends SubKindOf<V.Declaration<G, K>> {
 		// claimed by prt
 		readonly $path: K;
-		readonly const?: Flag;
+		readonly const?: Modifier;
 		// t only
 		readonly default?: Slot<G, K, 'default', V.Type.AnyWithExpression<G>>;
 		// rt only

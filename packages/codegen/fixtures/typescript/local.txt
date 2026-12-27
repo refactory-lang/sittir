@@ -2452,3 +2452,104 @@ export { a } from "m";
           (identifier))))
     (string_double
       (string_fragment))))
+
+================================================================================
+Members with a private name
+================================================================================
+
+class A {
+  #a = 1;
+  #b?: number;
+  #c!: number;
+  static #d = 1;
+  accessor #e = 1;
+  accessor #f!: number;
+  get #g() {
+    return 1;
+  }
+  set #g(v) {}
+  #h(): void;
+  #h() {}
+  static #i(): void;
+  static #i() {}
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (private_property_identifier)
+          (number_decimal)))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (private_property_identifier)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (private_property_identifier)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (private_property_identifier)
+          (number_decimal)))
+      (class_body_member_declaration
+        (public_field_definition_accessor
+          (private_property_identifier)
+          (number_decimal)))
+      (class_body_member_declaration
+        (public_field_definition_accessor_definite
+          (private_property_identifier)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_method
+        (method_definition_getter
+          (private_property_identifier)
+          (formal_parameters)
+          (statement_block
+            (return_statement
+              (number_decimal))
+            (automatic_semicolon)))
+        (automatic_semicolon))
+      (class_body_member_method
+        (method_definition_setter
+          (private_property_identifier)
+          (setter_parameters
+            (setter_parameter
+              (lhs_expression
+                (identifier))))
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (method_signature_plain
+          (private_property_identifier)
+          (formal_parameters)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_method
+        (method_definition_plain
+          (private_property_identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (method_signature_plain
+          (private_property_identifier)
+          (formal_parameters)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_method
+        (method_definition_plain
+          (private_property_identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon)))

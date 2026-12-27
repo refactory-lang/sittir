@@ -124,10 +124,10 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ ...member, $modifiers: ['privateName'] }))).toBe('a.#b');
 	});
 
-	it('spells a method\'s name by its flag', () => {
+	it('spells a method\'s name by its path and its flag', () => {
 		const method = { $path: 'declaration.member.method', name: 'x', parameters: [], statements: [] } as const;
 		expect(render(runtime.build(method))).toBe('x() {}');
-		expect(render(runtime.build({ ...method, $modifiers: ['privateName'] }))).toBe('#x() {}');
+		expect(render(runtime.build({ ...method, $path: 'declaration.member.method.private_name' }))).toBe('#x() {}');
 		expect(render(runtime.build({ ...method, $modifiers: ['computed'] }))).toBe('[x]() {}');
 	});
 

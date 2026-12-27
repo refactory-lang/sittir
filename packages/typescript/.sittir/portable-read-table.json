@@ -109,12 +109,12 @@
 		},
 		"declaration": {
 			"ids": [
-				479,
-				477,
+				480,
+				478,
 				313,
-				493,
-				492,
 				494,
+				493,
+				495,
 				360,
 				247,
 				248,
@@ -139,32 +139,32 @@
 				252,
 				253,
 				388,
-				490,
 				491,
+				492,
 				201,
 				205,
 				367,
 				319,
 				315,
 				210,
-				484,
-				483,
 				485,
-				487,
+				484,
 				486,
 				488,
+				487,
+				489,
 				314,
 				194,
 				203,
 				328,
 				361,
-				496,
 				497,
-				495,
-				513,
+				498,
+				496,
+				514,
 				392,
 				327,
-				460,
+				461,
 				324,
 				363,
 				211,
@@ -228,8 +228,8 @@
 		},
 		"declaration.import": {
 			"ids": [
-				490,
 				491,
+				492,
 				201,
 				205,
 				203
@@ -237,8 +237,8 @@
 		},
 		"declaration.import.alias": {
 			"ids": [
-				490,
-				491
+				491,
+				492
 			]
 		},
 		"declaration.import.clause": {
@@ -258,10 +258,10 @@
 		},
 		"declaration.member": {
 			"ids": [
-				479,
-				493,
-				492,
+				480,
 				494,
+				493,
+				495,
 				360,
 				291,
 				366,
@@ -270,172 +270,194 @@
 				323,
 				378,
 				367,
-				484,
-				483,
 				485,
-				487,
+				484,
 				486,
 				488,
+				487,
+				489,
 				361,
-				496,
 				497,
-				495
+				498,
+				496
 			],
 			"namespace": true
 		},
 		"declaration.member.accessor": {
 			"ids": [
-				493,
 				494,
-				484,
+				495,
 				485,
-				487,
-				488
+				486,
+				488,
+				489
 			],
 			"namespace": true
 		},
 		"declaration.member.accessor.getter": {
 			"ids": [
-				493,
-				484,
-				487
+				494,
+				485,
+				488
 			]
 		},
 		"declaration.member.accessor.getter.private": {
 			"ids": [
-				493,
-				484,
-				487
+				494,
+				485,
+				488
+			]
+		},
+		"declaration.member.accessor.getter.private_name": {
+			"ids": [
+				485,
+				488
 			]
 		},
 		"declaration.member.accessor.getter.protected": {
 			"ids": [
-				493,
-				484,
-				487
+				494,
+				485,
+				488
 			]
 		},
 		"declaration.member.accessor.getter.public": {
 			"ids": [
-				493,
-				484,
-				487
+				494,
+				485,
+				488
 			]
 		},
 		"declaration.member.accessor.getter.signature": {
 			"ids": [
-				493,
-				487
+				494,
+				488
 			]
 		},
 		"declaration.member.accessor.getter.signature.abstract": {
 			"ids": [
-				493
+				494
 			]
 		},
 		"declaration.member.accessor.getter.signature.abstract.private": {
 			"ids": [
-				493
+				494
 			]
 		},
 		"declaration.member.accessor.getter.signature.abstract.protected": {
 			"ids": [
-				493
+				494
 			]
 		},
 		"declaration.member.accessor.getter.signature.abstract.public": {
 			"ids": [
-				493
+				494
 			]
 		},
 		"declaration.member.accessor.getter.signature.private": {
 			"ids": [
-				493,
-				487
+				494,
+				488
+			]
+		},
+		"declaration.member.accessor.getter.signature.private_name": {
+			"ids": [
+				488
 			]
 		},
 		"declaration.member.accessor.getter.signature.protected": {
 			"ids": [
-				493,
-				487
+				494,
+				488
 			]
 		},
 		"declaration.member.accessor.getter.signature.public": {
 			"ids": [
-				493,
-				487
+				494,
+				488
 			]
 		},
 		"declaration.member.accessor.setter": {
 			"ids": [
-				494,
-				485,
-				488
+				495,
+				486,
+				489
 			]
 		},
 		"declaration.member.accessor.setter.private": {
 			"ids": [
-				494,
-				485,
-				488
+				495,
+				486,
+				489
+			]
+		},
+		"declaration.member.accessor.setter.private_name": {
+			"ids": [
+				486,
+				489
 			]
 		},
 		"declaration.member.accessor.setter.protected": {
 			"ids": [
-				494,
-				485,
-				488
+				495,
+				486,
+				489
 			]
 		},
 		"declaration.member.accessor.setter.public": {
 			"ids": [
-				494,
-				485,
-				488
+				495,
+				486,
+				489
 			]
 		},
 		"declaration.member.accessor.setter.signature": {
 			"ids": [
-				494,
-				488
+				495,
+				489
 			]
 		},
 		"declaration.member.accessor.setter.signature.abstract": {
 			"ids": [
-				494
+				495
 			]
 		},
 		"declaration.member.accessor.setter.signature.abstract.private": {
 			"ids": [
-				494
+				495
 			]
 		},
 		"declaration.member.accessor.setter.signature.abstract.protected": {
 			"ids": [
-				494
+				495
 			]
 		},
 		"declaration.member.accessor.setter.signature.abstract.public": {
 			"ids": [
-				494
+				495
 			]
 		},
 		"declaration.member.accessor.setter.signature.private": {
 			"ids": [
-				494,
-				488
+				495,
+				489
+			]
+		},
+		"declaration.member.accessor.setter.signature.private_name": {
+			"ids": [
+				489
 			]
 		},
 		"declaration.member.accessor.setter.signature.protected": {
 			"ids": [
-				494,
-				488
+				495,
+				489
 			]
 		},
 		"declaration.member.accessor.setter.signature.public": {
 			"ids": [
-				494,
-				488
+				495,
+				489
 			]
 		},
 		"declaration.member.constructor": {
@@ -491,65 +513,81 @@
 		"declaration.member.field": {
 			"ids": [
 				361,
-				495
+				496
 			]
 		},
 		"declaration.member.field.definite": {
 			"ids": [
-				495
+				496
 			]
 		},
 		"declaration.member.field.definite.private": {
 			"ids": [
-				495
+				496
+			]
+		},
+		"declaration.member.field.definite.private_name": {
+			"ids": [
+				496
 			]
 		},
 		"declaration.member.field.definite.protected": {
 			"ids": [
-				495
+				496
 			]
 		},
 		"declaration.member.field.definite.public": {
 			"ids": [
-				495
+				496
 			]
 		},
 		"declaration.member.field.optional": {
 			"ids": [
-				495
+				496
 			]
 		},
 		"declaration.member.field.optional.private": {
 			"ids": [
-				495
+				496
+			]
+		},
+		"declaration.member.field.optional.private_name": {
+			"ids": [
+				496
 			]
 		},
 		"declaration.member.field.optional.protected": {
 			"ids": [
-				495
+				496
 			]
 		},
 		"declaration.member.field.optional.public": {
 			"ids": [
-				495
+				496
 			]
 		},
 		"declaration.member.field.private": {
 			"ids": [
 				361,
-				495
+				496
+			]
+		},
+		"declaration.member.field.private_name": {
+			"ids": [
+				361,
+				496
 			]
 		},
 		"declaration.member.field.protected": {
 			"ids": [
 				361,
-				495
+				496
 			]
 		},
 		"declaration.member.field.public": {
 			"ids": [
 				361,
-				495
+				496
 			]
 		},
 		"declaration.member.field.signature": {
@@ -558,6 +596,11 @@
 			]
 		},
 		"declaration.member.field.signature.private": {
+			"ids": [
+				361
+			]
+		},
+		"declaration.member.field.signature.private_name": {
 			"ids": [
 				361
 			]
@@ -574,177 +617,210 @@
 		},
 		"declaration.member.method": {
 			"ids": [
-				492,
-				483,
-				486
+				493,
+				484,
+				487
 			]
 		},
 		"declaration.member.method.private": {
 			"ids": [
-				492,
-				483,
-				486
+				493,
+				484,
+				487
+			]
+		},
+		"declaration.member.method.private_name": {
+			"ids": [
+				484,
+				487
 			]
 		},
 		"declaration.member.method.protected": {
 			"ids": [
-				492,
-				483,
-				486
+				493,
+				484,
+				487
 			]
 		},
 		"declaration.member.method.public": {
 			"ids": [
-				492,
-				483,
-				486
+				493,
+				484,
+				487
 			]
 		},
 		"declaration.member.method.signature": {
 			"ids": [
-				492,
-				486
+				493,
+				487
 			]
 		},
 		"declaration.member.method.signature.abstract": {
 			"ids": [
-				492
+				493
 			]
 		},
 		"declaration.member.method.signature.abstract.private": {
 			"ids": [
-				492
+				493
 			]
 		},
 		"declaration.member.method.signature.abstract.protected": {
 			"ids": [
-				492
+				493
 			]
 		},
 		"declaration.member.method.signature.abstract.public": {
 			"ids": [
-				492
+				493
 			]
 		},
 		"declaration.member.method.signature.private": {
 			"ids": [
-				492,
-				486
+				493,
+				487
+			]
+		},
+		"declaration.member.method.signature.private_name": {
+			"ids": [
+				487
 			]
 		},
 		"declaration.member.method.signature.protected": {
 			"ids": [
-				492,
-				486
+				493,
+				487
 			]
 		},
 		"declaration.member.method.signature.public": {
 			"ids": [
-				492,
-				486
+				493,
+				487
 			]
 		},
 		"declaration.member.method.signature.static": {
 			"ids": [
-				486
+				487
 			]
 		},
 		"declaration.member.method.signature.static.private": {
 			"ids": [
-				486
+				487
+			]
+		},
+		"declaration.member.method.signature.static.private_name": {
+			"ids": [
+				487
 			]
 		},
 		"declaration.member.method.signature.static.protected": {
 			"ids": [
-				486
+				487
 			]
 		},
 		"declaration.member.method.signature.static.public": {
 			"ids": [
-				486
+				487
 			]
 		},
 		"declaration.member.method.static": {
 			"ids": [
-				483,
-				486
+				484,
+				487
 			]
 		},
 		"declaration.member.method.static.private": {
 			"ids": [
-				483,
-				486
+				484,
+				487
+			]
+		},
+		"declaration.member.method.static.private_name": {
+			"ids": [
+				484,
+				487
 			]
 		},
 		"declaration.member.method.static.protected": {
 			"ids": [
-				483,
-				486
+				484,
+				487
 			]
 		},
 		"declaration.member.method.static.public": {
 			"ids": [
-				483,
-				486
+				484,
+				487
 			]
 		},
 		"declaration.member.property": {
 			"ids": [
-				496,
-				497
+				497,
+				498
 			]
 		},
 		"declaration.member.property.definite": {
 			"ids": [
-				497
+				498
 			]
 		},
 		"declaration.member.property.definite.private": {
 			"ids": [
-				497
+				498
+			]
+		},
+		"declaration.member.property.definite.private_name": {
+			"ids": [
+				498
 			]
 		},
 		"declaration.member.property.definite.protected": {
 			"ids": [
-				497
+				498
 			]
 		},
 		"declaration.member.property.definite.public": {
 			"ids": [
-				497
+				498
 			]
 		},
 		"declaration.member.property.private": {
 			"ids": [
-				496,
-				497
+				497,
+				498
+			]
+		},
+		"declaration.member.property.private_name": {
+			"ids": [
+				497,
+				498
 			]
 		},
 		"declaration.member.property.protected": {
 			"ids": [
-				496,
-				497
+				497,
+				498
 			]
 		},
 		"declaration.member.property.public": {
 			"ids": [
-				496,
-				497
+				497,
+				498
 			]
 		},
 		"declaration.member.property.signature": {
 			"ids": [
-				496
+				497
 			]
 		},
 		"declaration.member.property.signature.abstract": {
 			"ids": [
-				496
+				497
 			]
 		},
 		"declaration.member.signature": {
 			"ids": [
-				479,
+				480,
 				360,
 				366,
 				367
@@ -752,7 +828,7 @@
 		},
 		"declaration.member.signature.call": {
 			"ids": [
-				479,
+				480,
 				360
 			]
 		},
@@ -790,44 +866,44 @@
 		},
 		"declaration.parameter": {
 			"ids": [
-				477,
+				478,
 				328,
-				513,
+				514,
 				327,
-				460
+				461
 			]
 		},
 		"declaration.parameter.private": {
 			"ids": [
-				477,
+				478,
 				328,
-				513,
+				514,
 				327,
-				460
+				461
 			]
 		},
 		"declaration.parameter.protected": {
 			"ids": [
-				477,
+				478,
 				328,
-				513,
+				514,
 				327,
-				460
+				461
 			]
 		},
 		"declaration.parameter.public": {
 			"ids": [
-				477,
+				478,
 				328,
-				513,
+				514,
 				327,
-				460
+				461
 			]
 		},
 		"declaration.parameter.receiver": {
 			"ids": [
-				477,
-				513,
+				478,
+				514,
 				327
 			]
 		},
@@ -915,7 +991,7 @@
 		},
 		"element": {
 			"ids": [
-				472,
+				473,
 				295,
 				269,
 				341
@@ -923,7 +999,7 @@
 		},
 		"element.pair": {
 			"ids": [
-				472,
+				473,
 				295
 			]
 		},
@@ -944,10 +1020,10 @@
 		},
 		"expression": {
 			"ids": [
-				482,
-				474,
+				483,
+				475,
 				171,
-				481,
+				482,
 				244,
 				254,
 				306,
@@ -1377,9 +1453,9 @@
 		},
 		"expression.identifier": {
 			"ids": [
+				483,
+				475,
 				482,
-				474,
-				481,
 				7,
 				1,
 				246,
@@ -1546,9 +1622,9 @@
 		},
 		"identifier": {
 			"ids": [
+				483,
+				475,
 				482,
-				474,
-				481,
 				7,
 				1,
 				246,
@@ -1561,9 +1637,9 @@
 		},
 		"identifier.qualified": {
 			"ids": [
+				483,
+				475,
 				482,
-				474,
-				481,
 				246,
 				318,
 				348
@@ -1776,41 +1852,12 @@
 				108
 			]
 		},
-		"modifier": {
-			"ids": [
-				53,
-				54,
-				52
-			]
-		},
-		"modifier.visibility": {
-			"ids": [
-				53,
-				54,
-				52
-			]
-		},
-		"modifier.visibility.private": {
-			"ids": [
-				53
-			]
-		},
-		"modifier.visibility.protected": {
-			"ids": [
-				54
-			]
-		},
-		"modifier.visibility.public": {
-			"ids": [
-				52
-			]
-		},
 		"pattern": {
 			"ids": [
-				482,
-				474,
+				483,
+				475,
 				171,
-				481,
+				482,
 				245,
 				242,
 				7,
@@ -1908,9 +1955,9 @@
 		},
 		"pattern.identifier": {
 			"ids": [
+				483,
+				475,
 				482,
-				474,
-				481,
 				7,
 				1,
 				246,
@@ -1962,16 +2009,16 @@
 		},
 		"statement": {
 			"ids": [
-				479,
-				482,
-				474,
-				477,
+				480,
+				483,
+				475,
+				478,
 				171,
-				481,
+				482,
 				313,
-				493,
-				492,
 				494,
+				493,
+				495,
 				244,
 				254,
 				306,
@@ -2000,16 +2047,16 @@
 				378,
 				321,
 				109,
-				504,
 				505,
-				503,
-				501,
-				500,
+				506,
+				504,
 				502,
+				501,
+				503,
 				196,
 				432,
+				508,
 				507,
-				506,
 				284,
 				418,
 				448,
@@ -2029,8 +2076,8 @@
 				1,
 				215,
 				199,
-				490,
 				491,
+				492,
 				201,
 				205,
 				200,
@@ -2044,12 +2091,12 @@
 				261,
 				446,
 				445,
-				484,
-				483,
 				485,
-				487,
+				484,
 				486,
 				488,
+				487,
+				489,
 				314,
 				194,
 				203,
@@ -2075,10 +2122,10 @@
 				236,
 				116,
 				361,
-				496,
 				497,
-				495,
-				513,
+				498,
+				496,
+				514,
 				392,
 				278,
 				115,
@@ -2087,7 +2134,7 @@
 				227,
 				307,
 				274,
-				460,
+				461,
 				213,
 				436,
 				437,
@@ -2151,12 +2198,12 @@
 		},
 		"statement.declaration": {
 			"ids": [
-				479,
-				477,
+				480,
+				478,
 				313,
-				493,
-				492,
 				494,
+				493,
+				495,
 				360,
 				247,
 				248,
@@ -2181,32 +2228,32 @@
 				252,
 				253,
 				388,
-				490,
 				491,
+				492,
 				201,
 				205,
 				367,
 				319,
 				315,
 				210,
-				484,
-				483,
 				485,
-				487,
+				484,
 				486,
 				488,
+				487,
+				489,
 				314,
 				194,
 				203,
 				328,
 				361,
-				496,
 				497,
-				495,
-				513,
+				498,
+				496,
+				514,
 				392,
 				327,
-				460,
+				461,
 				324,
 				363,
 				211,
@@ -2228,34 +2275,34 @@
 		},
 		"statement.export": {
 			"ids": [
-				504,
 				505,
-				503,
-				501,
-				500,
+				506,
+				504,
 				502,
+				501,
+				503,
 				432,
-				507,
-				506
+				508,
+				507
 			]
 		},
 		"statement.export.assignment": {
 			"ids": [
-				504,
-				505
+				505,
+				506
 			]
 		},
 		"statement.export.default": {
 			"ids": [
-				507
+				508
 			]
 		},
 		"statement.expression": {
 			"ids": [
-				482,
-				474,
+				483,
+				475,
 				171,
-				481,
+				482,
 				244,
 				254,
 				306,
@@ -2407,10 +2454,10 @@
 		},
 		"type": {
 			"ids": [
-				482,
-				474,
+				483,
+				475,
 				171,
-				481,
+				482,
 				58,
 				368,
 				331,
@@ -2469,7 +2516,7 @@
 				342,
 				276,
 				281,
-				551,
+				552,
 				283,
 				334,
 				369,
@@ -2738,9 +2785,9 @@
 		},
 		"type.identifier": {
 			"ids": [
+				483,
+				475,
 				482,
-				474,
-				481,
 				7,
 				1,
 				246,
@@ -2892,7 +2939,7 @@
 		},
 		"type.receiver": {
 			"ids": [
-				551
+				552
 			]
 		},
 		"type.template": {
@@ -2937,51 +2984,6 @@
 			},
 			{
 				"path": "type.primitive",
-				"within": [],
-				"test": []
-			}
-		],
-		"52": [
-			{
-				"path": "modifier.visibility.public",
-				"within": [],
-				"test": [],
-				"refines": [
-					"modifier.visibility"
-				]
-			},
-			{
-				"path": "modifier.visibility",
-				"within": [],
-				"test": []
-			}
-		],
-		"53": [
-			{
-				"path": "modifier.visibility.private",
-				"within": [],
-				"test": [],
-				"refines": [
-					"modifier.visibility"
-				]
-			},
-			{
-				"path": "modifier.visibility",
-				"within": [],
-				"test": []
-			}
-		],
-		"54": [
-			{
-				"path": "modifier.visibility.protected",
-				"within": [],
-				"test": [],
-				"refines": [
-					"modifier.visibility"
-				]
-			},
-			{
-				"path": "modifier.visibility",
 				"within": [],
 				"test": []
 			}
@@ -5145,6 +5147,28 @@
 				]
 			},
 			{
+				"path": "declaration.member.field.signature.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"361": 4
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field.signature"
+				]
+			},
+			{
 				"path": "declaration.member.field.signature",
 				"within": [],
 				"test": []
@@ -6812,7 +6836,7 @@
 				"test": []
 			}
 		],
-		"460": [
+		"461": [
 			{
 				"path": "declaration.parameter.private",
 				"within": [],
@@ -6829,7 +6853,7 @@
 								54
 							],
 							"slots": {
-								"460": 1
+								"461": 1
 							}
 						}
 					},
@@ -6840,7 +6864,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"460": 1
+								"461": 1
 							}
 						}
 					}
@@ -6865,7 +6889,7 @@
 								54
 							],
 							"slots": {
-								"460": 1
+								"461": 1
 							}
 						}
 					},
@@ -6876,7 +6900,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"460": 1
+								"461": 1
 							}
 						}
 					}
@@ -6901,7 +6925,7 @@
 								54
 							],
 							"slots": {
-								"460": 1
+								"461": 1
 							}
 						}
 					},
@@ -6912,7 +6936,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"460": 1
+								"461": 1
 							}
 						}
 					}
@@ -6927,21 +6951,21 @@
 				"test": []
 			}
 		],
-		"472": [
+		"473": [
 			{
 				"path": "element.pair",
 				"within": [],
 				"test": []
 			}
 		],
-		"474": [
+		"475": [
 			{
 				"path": "identifier.qualified",
 				"within": [],
 				"test": []
 			}
 		],
-		"477": [
+		"478": [
 			{
 				"path": "declaration.parameter.private",
 				"within": [],
@@ -6958,7 +6982,7 @@
 								54
 							],
 							"slots": {
-								"477": 1
+								"478": 1
 							}
 						}
 					},
@@ -6969,7 +6993,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"477": 1
+								"478": 1
 							}
 						}
 					}
@@ -6994,7 +7018,7 @@
 								54
 							],
 							"slots": {
-								"477": 1
+								"478": 1
 							}
 						}
 					},
@@ -7005,7 +7029,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"477": 1
+								"478": 1
 							}
 						}
 					}
@@ -7030,7 +7054,7 @@
 								54
 							],
 							"slots": {
-								"477": 1
+								"478": 1
 							}
 						}
 					},
@@ -7041,7 +7065,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"477": 1
+								"478": 1
 							}
 						}
 					}
@@ -7063,7 +7087,7 @@
 								281
 							],
 							"slots": {
-								"477": 4
+								"478": 4
 							}
 						}
 					}
@@ -7078,16 +7102,9 @@
 				"test": []
 			}
 		],
-		"479": [
+		"480": [
 			{
 				"path": "declaration.member.signature.call",
-				"within": [],
-				"test": []
-			}
-		],
-		"481": [
-			{
-				"path": "identifier.qualified",
 				"within": [],
 				"test": []
 			}
@@ -7101,6 +7118,13 @@
 		],
 		"483": [
 			{
+				"path": "identifier.qualified",
+				"within": [],
+				"test": []
+			}
+		],
+		"484": [
+			{
 				"path": "declaration.member.method.static.private",
 				"within": [],
 				"test": [
@@ -7110,7 +7134,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"483": 1
+								"484": 1
 							}
 						}
 					},
@@ -7126,7 +7150,7 @@
 								54
 							],
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					},
@@ -7137,7 +7161,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					}
@@ -7158,7 +7182,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"483": 1
+								"484": 1
 							}
 						}
 					},
@@ -7174,7 +7198,7 @@
 								54
 							],
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					},
@@ -7185,7 +7209,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					}
@@ -7206,7 +7230,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"483": 1
+								"484": 1
 							}
 						}
 					},
@@ -7222,7 +7246,7 @@
 								54
 							],
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					},
@@ -7233,7 +7257,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					}
@@ -7260,7 +7284,7 @@
 								54
 							],
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					},
@@ -7271,7 +7295,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					}
@@ -7296,7 +7320,7 @@
 								54
 							],
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					},
@@ -7307,7 +7331,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					}
@@ -7332,7 +7356,7 @@
 								54
 							],
 							"slots": {
-								"483": 0
+								"484": 0
 							}
 						}
 					},
@@ -7343,7 +7367,63 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"483": 0
+								"484": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method"
+				]
+			},
+			{
+				"path": "declaration.member.method.static.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "present",
+							"slots": {
+								"484": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"484": 6
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method.private_name",
+					"declaration.member.method.static",
+					"declaration.member.method"
+				]
+			},
+			{
+				"path": "declaration.member.method.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"484": 6
 							}
 						}
 					}
@@ -7362,7 +7442,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"483": 1
+								"484": 1
 							}
 						}
 					}
@@ -7377,7 +7457,7 @@
 				"test": []
 			}
 		],
-		"484": [
+		"485": [
 			{
 				"path": "declaration.member.accessor.getter.private",
 				"within": [],
@@ -7394,7 +7474,7 @@
 								54
 							],
 							"slots": {
-								"484": 0
+								"485": 0
 							}
 						}
 					},
@@ -7405,7 +7485,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"484": 0
+								"485": 0
 							}
 						}
 					}
@@ -7430,7 +7510,7 @@
 								54
 							],
 							"slots": {
-								"484": 0
+								"485": 0
 							}
 						}
 					},
@@ -7441,7 +7521,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"484": 0
+								"485": 0
 							}
 						}
 					}
@@ -7466,7 +7546,7 @@
 								54
 							],
 							"slots": {
-								"484": 0
+								"485": 0
 							}
 						}
 					},
@@ -7477,7 +7557,29 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"484": 0
+								"485": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.accessor.getter"
+				]
+			},
+			{
+				"path": "declaration.member.accessor.getter.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"485": 3
 							}
 						}
 					}
@@ -7492,7 +7594,7 @@
 				"test": []
 			}
 		],
-		"485": [
+		"486": [
 			{
 				"path": "declaration.member.accessor.setter.private",
 				"within": [],
@@ -7509,7 +7611,7 @@
 								54
 							],
 							"slots": {
-								"485": 0
+								"486": 0
 							}
 						}
 					},
@@ -7520,7 +7622,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"485": 0
+								"486": 0
 							}
 						}
 					}
@@ -7545,7 +7647,7 @@
 								54
 							],
 							"slots": {
-								"485": 0
+								"486": 0
 							}
 						}
 					},
@@ -7556,7 +7658,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"485": 0
+								"486": 0
 							}
 						}
 					}
@@ -7581,7 +7683,7 @@
 								54
 							],
 							"slots": {
-								"485": 0
+								"486": 0
 							}
 						}
 					},
@@ -7592,7 +7694,29 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"485": 0
+								"486": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.accessor.setter"
+				]
+			},
+			{
+				"path": "declaration.member.accessor.setter.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"486": 3
 							}
 						}
 					}
@@ -7607,7 +7731,7 @@
 				"test": []
 			}
 		],
-		"486": [
+		"487": [
 			{
 				"path": "declaration.member.method.signature.static.private",
 				"within": [],
@@ -7618,7 +7742,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"486": 1
+								"487": 1
 							}
 						}
 					},
@@ -7634,7 +7758,7 @@
 								54
 							],
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					},
@@ -7645,7 +7769,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					}
@@ -7666,7 +7790,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"486": 1
+								"487": 1
 							}
 						}
 					},
@@ -7682,7 +7806,7 @@
 								54
 							],
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					},
@@ -7693,7 +7817,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					}
@@ -7714,7 +7838,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"486": 1
+								"487": 1
 							}
 						}
 					},
@@ -7730,7 +7854,7 @@
 								54
 							],
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					},
@@ -7741,7 +7865,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					}
@@ -7768,7 +7892,7 @@
 								54
 							],
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					},
@@ -7779,7 +7903,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					}
@@ -7804,7 +7928,7 @@
 								54
 							],
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					},
@@ -7815,7 +7939,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					}
@@ -7840,7 +7964,7 @@
 								54
 							],
 							"slots": {
-								"486": 0
+								"487": 0
 							}
 						}
 					},
@@ -7851,7 +7975,63 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"486": 0
+								"487": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method.signature"
+				]
+			},
+			{
+				"path": "declaration.member.method.signature.static.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "present",
+							"slots": {
+								"487": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"487": 6
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method.signature.private_name",
+					"declaration.member.method.signature.static",
+					"declaration.member.method.signature"
+				]
+			},
+			{
+				"path": "declaration.member.method.signature.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"487": 6
 							}
 						}
 					}
@@ -7870,7 +8050,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"486": 1
+								"487": 1
 							}
 						}
 					}
@@ -7885,7 +8065,7 @@
 				"test": []
 			}
 		],
-		"487": [
+		"488": [
 			{
 				"path": "declaration.member.accessor.getter.signature.private",
 				"within": [],
@@ -7902,7 +8082,7 @@
 								54
 							],
 							"slots": {
-								"487": 0
+								"488": 0
 							}
 						}
 					},
@@ -7913,7 +8093,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"487": 0
+								"488": 0
 							}
 						}
 					}
@@ -7938,7 +8118,7 @@
 								54
 							],
 							"slots": {
-								"487": 0
+								"488": 0
 							}
 						}
 					},
@@ -7949,7 +8129,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"487": 0
+								"488": 0
 							}
 						}
 					}
@@ -7974,7 +8154,7 @@
 								54
 							],
 							"slots": {
-								"487": 0
+								"488": 0
 							}
 						}
 					},
@@ -7985,7 +8165,29 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"487": 0
+								"488": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.accessor.getter.signature"
+				]
+			},
+			{
+				"path": "declaration.member.accessor.getter.signature.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"488": 3
 							}
 						}
 					}
@@ -8000,7 +8202,7 @@
 				"test": []
 			}
 		],
-		"488": [
+		"489": [
 			{
 				"path": "declaration.member.accessor.setter.signature.private",
 				"within": [],
@@ -8017,7 +8219,7 @@
 								54
 							],
 							"slots": {
-								"488": 0
+								"489": 0
 							}
 						}
 					},
@@ -8028,7 +8230,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"488": 0
+								"489": 0
 							}
 						}
 					}
@@ -8053,7 +8255,7 @@
 								54
 							],
 							"slots": {
-								"488": 0
+								"489": 0
 							}
 						}
 					},
@@ -8064,7 +8266,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"488": 0
+								"489": 0
 							}
 						}
 					}
@@ -8089,7 +8291,7 @@
 								54
 							],
 							"slots": {
-								"488": 0
+								"489": 0
 							}
 						}
 					},
@@ -8100,7 +8302,29 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"488": 0
+								"489": 0
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.accessor.setter.signature"
+				]
+			},
+			{
+				"path": "declaration.member.accessor.setter.signature.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"489": 3
 							}
 						}
 					}
@@ -8115,13 +8339,6 @@
 				"test": []
 			}
 		],
-		"490": [
-			{
-				"path": "declaration.import.alias",
-				"within": [],
-				"test": []
-			}
-		],
 		"491": [
 			{
 				"path": "declaration.import.alias",
@@ -8130,6 +8347,13 @@
 			}
 		],
 		"492": [
+			{
+				"path": "declaration.import.alias",
+				"within": [],
+				"test": []
+			}
+		],
+		"493": [
 			{
 				"path": "declaration.member.method.signature.abstract.private",
 				"within": [],
@@ -8146,7 +8370,7 @@
 								54
 							],
 							"slots": {
-								"492": 0
+								"493": 0
 							}
 						}
 					},
@@ -8157,7 +8381,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"492": 0
+								"493": 0
 							}
 						}
 					}
@@ -8182,7 +8406,7 @@
 								54
 							],
 							"slots": {
-								"492": 0
+								"493": 0
 							}
 						}
 					},
@@ -8193,7 +8417,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"492": 0
+								"493": 0
 							}
 						}
 					}
@@ -8218,7 +8442,7 @@
 								54
 							],
 							"slots": {
-								"492": 0
+								"493": 0
 							}
 						}
 					},
@@ -8229,7 +8453,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"492": 0
+								"493": 0
 							}
 						}
 					}
@@ -8244,7 +8468,7 @@
 				"test": []
 			}
 		],
-		"493": [
+		"494": [
 			{
 				"path": "declaration.member.accessor.getter.signature.abstract.private",
 				"within": [],
@@ -8261,7 +8485,7 @@
 								54
 							],
 							"slots": {
-								"493": 0
+								"494": 0
 							}
 						}
 					},
@@ -8272,7 +8496,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"493": 0
+								"494": 0
 							}
 						}
 					}
@@ -8297,7 +8521,7 @@
 								54
 							],
 							"slots": {
-								"493": 0
+								"494": 0
 							}
 						}
 					},
@@ -8308,7 +8532,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"493": 0
+								"494": 0
 							}
 						}
 					}
@@ -8333,7 +8557,7 @@
 								54
 							],
 							"slots": {
-								"493": 0
+								"494": 0
 							}
 						}
 					},
@@ -8344,7 +8568,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"493": 0
+								"494": 0
 							}
 						}
 					}
@@ -8359,7 +8583,7 @@
 				"test": []
 			}
 		],
-		"494": [
+		"495": [
 			{
 				"path": "declaration.member.accessor.setter.signature.abstract.private",
 				"within": [],
@@ -8376,7 +8600,7 @@
 								54
 							],
 							"slots": {
-								"494": 0
+								"495": 0
 							}
 						}
 					},
@@ -8387,7 +8611,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"494": 0
+								"495": 0
 							}
 						}
 					}
@@ -8412,7 +8636,7 @@
 								54
 							],
 							"slots": {
-								"494": 0
+								"495": 0
 							}
 						}
 					},
@@ -8423,7 +8647,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"494": 0
+								"495": 0
 							}
 						}
 					}
@@ -8448,7 +8672,7 @@
 								54
 							],
 							"slots": {
-								"494": 0
+								"495": 0
 							}
 						}
 					},
@@ -8459,7 +8683,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"494": 0
+								"495": 0
 							}
 						}
 					}
@@ -8474,7 +8698,7 @@
 				"test": []
 			}
 		],
-		"495": [
+		"496": [
 			{
 				"path": "declaration.member.field.optional.private",
 				"within": [],
@@ -8486,7 +8710,7 @@
 							"op": "eq",
 							"text": "?",
 							"slots": {
-								"495": 8
+								"496": 8
 							}
 						}
 					},
@@ -8502,7 +8726,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8513,7 +8737,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8535,7 +8759,7 @@
 							"op": "eq",
 							"text": "?",
 							"slots": {
-								"495": 8
+								"496": 8
 							}
 						}
 					},
@@ -8551,7 +8775,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8562,7 +8786,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8584,7 +8808,7 @@
 							"op": "eq",
 							"text": "?",
 							"slots": {
-								"495": 8
+								"496": 8
 							}
 						}
 					},
@@ -8600,7 +8824,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8611,7 +8835,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8633,7 +8857,7 @@
 							"op": "eq",
 							"text": "!",
 							"slots": {
-								"495": 8
+								"496": 8
 							}
 						}
 					},
@@ -8649,7 +8873,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8660,7 +8884,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8682,7 +8906,7 @@
 							"op": "eq",
 							"text": "!",
 							"slots": {
-								"495": 8
+								"496": 8
 							}
 						}
 					},
@@ -8698,7 +8922,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8709,7 +8933,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8731,7 +8955,7 @@
 							"op": "eq",
 							"text": "!",
 							"slots": {
-								"495": 8
+								"496": 8
 							}
 						}
 					},
@@ -8747,7 +8971,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8758,7 +8982,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8766,6 +8990,76 @@
 				"refines": [
 					"declaration.member.field.public",
 					"declaration.member.field.definite",
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.optional.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "?",
+							"slots": {
+								"496": 8
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"496": 7
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field.optional",
+					"declaration.member.field.private_name",
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.definite.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "!",
+							"slots": {
+								"496": 8
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"496": 7
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field.definite",
+					"declaration.member.field.private_name",
 					"declaration.member.field"
 				]
 			},
@@ -8785,7 +9079,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8796,7 +9090,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8821,7 +9115,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8832,7 +9126,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8857,7 +9151,7 @@
 								54
 							],
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					},
@@ -8868,7 +9162,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"495": 2
+								"496": 2
 							}
 						}
 					}
@@ -8888,7 +9182,7 @@
 							"op": "eq",
 							"text": "?",
 							"slots": {
-								"495": 8
+								"496": 8
 							}
 						}
 					}
@@ -8908,7 +9202,29 @@
 							"op": "eq",
 							"text": "!",
 							"slots": {
-								"495": 8
+								"496": 8
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.field"
+				]
+			},
+			{
+				"path": "declaration.member.field.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"496": 7
 							}
 						}
 					}
@@ -8923,7 +9239,7 @@
 				"test": []
 			}
 		],
-		"496": [
+		"497": [
 			{
 				"path": "declaration.member.property.private",
 				"within": [],
@@ -8940,7 +9256,7 @@
 								54
 							],
 							"slots": {
-								"496": 1
+								"497": 1
 							}
 						}
 					},
@@ -8951,7 +9267,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"496": 1
+								"497": 1
 							}
 						}
 					}
@@ -8976,7 +9292,7 @@
 								54
 							],
 							"slots": {
-								"496": 1
+								"497": 1
 							}
 						}
 					},
@@ -8987,7 +9303,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"496": 1
+								"497": 1
 							}
 						}
 					}
@@ -9012,7 +9328,7 @@
 								54
 							],
 							"slots": {
-								"496": 1
+								"497": 1
 							}
 						}
 					},
@@ -9023,7 +9339,29 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"496": 1
+								"497": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.property"
+				]
+			},
+			{
+				"path": "declaration.member.property.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"497": 5
 							}
 						}
 					}
@@ -9042,7 +9380,7 @@
 						"plan": {
 							"op": "present",
 							"slots": {
-								"496": 3
+								"497": 3
 							}
 						}
 					}
@@ -9057,7 +9395,7 @@
 				"test": []
 			}
 		],
-		"497": [
+		"498": [
 			{
 				"path": "declaration.member.property.definite.private",
 				"within": [],
@@ -9074,7 +9412,7 @@
 								54
 							],
 							"slots": {
-								"497": 1
+								"498": 1
 							}
 						}
 					},
@@ -9085,7 +9423,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"497": 1
+								"498": 1
 							}
 						}
 					}
@@ -9110,7 +9448,7 @@
 								54
 							],
 							"slots": {
-								"497": 1
+								"498": 1
 							}
 						}
 					},
@@ -9121,7 +9459,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"497": 1
+								"498": 1
 							}
 						}
 					}
@@ -9146,7 +9484,7 @@
 								54
 							],
 							"slots": {
-								"497": 1
+								"498": 1
 							}
 						}
 					},
@@ -9157,7 +9495,29 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"497": 1
+								"498": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.property.definite"
+				]
+			},
+			{
+				"path": "declaration.member.property.definite.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								116
+							],
+							"slots": {
+								"498": 3
 							}
 						}
 					}
@@ -9168,13 +9528,6 @@
 			},
 			{
 				"path": "declaration.member.property.definite",
-				"within": [],
-				"test": []
-			}
-		],
-		"500": [
-			{
-				"path": "statement.export",
 				"within": [],
 				"test": []
 			}
@@ -9202,7 +9555,7 @@
 		],
 		"504": [
 			{
-				"path": "statement.export.assignment",
+				"path": "statement.export",
 				"within": [],
 				"test": []
 			}
@@ -9216,19 +9569,26 @@
 		],
 		"506": [
 			{
-				"path": "statement.export",
+				"path": "statement.export.assignment",
 				"within": [],
 				"test": []
 			}
 		],
 		"507": [
 			{
+				"path": "statement.export",
+				"within": [],
+				"test": []
+			}
+		],
+		"508": [
+			{
 				"path": "statement.export.default",
 				"within": [],
 				"test": []
 			}
 		],
-		"513": [
+		"514": [
 			{
 				"path": "declaration.parameter.receiver",
 				"within": [],
@@ -9253,7 +9613,7 @@
 								54
 							],
 							"slots": {
-								"513": 1
+								"514": 1
 							}
 						}
 					},
@@ -9264,7 +9624,7 @@
 							"op": "eq",
 							"text": "private",
 							"slots": {
-								"513": 1
+								"514": 1
 							}
 						}
 					}
@@ -9289,7 +9649,7 @@
 								54
 							],
 							"slots": {
-								"513": 1
+								"514": 1
 							}
 						}
 					},
@@ -9300,7 +9660,7 @@
 							"op": "eq",
 							"text": "protected",
 							"slots": {
-								"513": 1
+								"514": 1
 							}
 						}
 					}
@@ -9325,7 +9685,7 @@
 								54
 							],
 							"slots": {
-								"513": 1
+								"514": 1
 							}
 						}
 					},
@@ -9336,7 +9696,7 @@
 							"op": "eq",
 							"text": "public",
 							"slots": {
-								"513": 1
+								"514": 1
 							}
 						}
 					}
@@ -9351,7 +9711,7 @@
 				"test": []
 			}
 		],
-		"551": [
+		"552": [
 			{
 				"path": "type.receiver",
 				"within": [],
@@ -9527,8 +9887,8 @@
 		"431": "?.",
 		"445": "new.target",
 		"446": "import.meta",
-		"458": "()",
-		"551": "this"
+		"459": "()",
+		"552": "this"
 	},
 	"literals": [
 		284,
@@ -9775,15 +10135,6 @@
 					"361": 5
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"361": 4
-				}
-			},
 			"computed": {
 				"op": "is",
 				"types": [
@@ -9880,104 +10231,63 @@
 				"of": []
 			}
 		},
-		"460": {
+		"461": {
 			"override": {
 				"op": "present",
 				"slots": {
-					"460": 2
+					"461": 2
 				}
 			},
 			"readonly": {
 				"op": "present",
 				"slots": {
-					"460": 3
+					"461": 3
 				}
 			}
 		},
-		"477": {
+		"478": {
 			"override": {
 				"op": "present",
 				"slots": {
-					"477": 2
+					"478": 2
 				}
 			},
 			"readonly": {
 				"op": "present",
 				"slots": {
-					"477": 3
-				}
-			}
-		},
-		"483": {
-			"override": {
-				"op": "present",
-				"slots": {
-					"483": 2
-				}
-			},
-			"readonly": {
-				"op": "present",
-				"slots": {
-					"483": 3
-				}
-			},
-			"async": {
-				"op": "present",
-				"slots": {
-					"483": 4
-				}
-			},
-			"optional": {
-				"op": "present",
-				"slots": {
-					"483": 7
-				}
-			},
-			"generator": {
-				"op": "present",
-				"slots": {
-					"483": 5
-				}
-			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"483": 6
-				}
-			},
-			"computed": {
-				"op": "is",
-				"types": [
-					298
-				],
-				"slots": {
-					"483": 6
+					"478": 3
 				}
 			}
 		},
 		"484": {
-			"static": {
-				"op": "present",
-				"slots": {
-					"484": 1
-				}
-			},
 			"override": {
 				"op": "present",
 				"slots": {
 					"484": 2
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
+			"readonly": {
+				"op": "present",
 				"slots": {
 					"484": 3
+				}
+			},
+			"async": {
+				"op": "present",
+				"slots": {
+					"484": 4
+				}
+			},
+			"optional": {
+				"op": "present",
+				"slots": {
+					"484": 7
+				}
+			},
+			"generator": {
+				"op": "present",
+				"slots": {
+					"484": 5
 				}
 			},
 			"computed": {
@@ -9986,7 +10296,7 @@
 					298
 				],
 				"slots": {
-					"484": 3
+					"484": 6
 				}
 			}
 		},
@@ -10003,15 +10313,6 @@
 					"485": 2
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"485": 3
-				}
-			},
 			"computed": {
 				"op": "is",
 				"types": [
@@ -10023,75 +10324,57 @@
 			}
 		},
 		"486": {
+			"static": {
+				"op": "present",
+				"slots": {
+					"486": 1
+				}
+			},
 			"override": {
 				"op": "present",
 				"slots": {
 					"486": 2
 				}
 			},
-			"readonly": {
-				"op": "present",
-				"slots": {
-					"486": 3
-				}
-			},
-			"async": {
-				"op": "present",
-				"slots": {
-					"486": 4
-				}
-			},
-			"optional": {
-				"op": "present",
-				"slots": {
-					"486": 7
-				}
-			},
-			"generator": {
-				"op": "present",
-				"slots": {
-					"486": 5
-				}
-			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"486": 6
-				}
-			},
 			"computed": {
 				"op": "is",
 				"types": [
 					298
 				],
 				"slots": {
-					"486": 6
+					"486": 3
 				}
 			}
 		},
 		"487": {
-			"static": {
-				"op": "present",
-				"slots": {
-					"487": 1
-				}
-			},
 			"override": {
 				"op": "present",
 				"slots": {
 					"487": 2
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
+			"readonly": {
+				"op": "present",
 				"slots": {
 					"487": 3
+				}
+			},
+			"async": {
+				"op": "present",
+				"slots": {
+					"487": 4
+				}
+			},
+			"optional": {
+				"op": "present",
+				"slots": {
+					"487": 7
+				}
+			},
+			"generator": {
+				"op": "present",
+				"slots": {
+					"487": 5
 				}
 			},
 			"computed": {
@@ -10100,7 +10383,7 @@
 					298
 				],
 				"slots": {
-					"487": 3
+					"487": 6
 				}
 			}
 		},
@@ -10117,15 +10400,6 @@
 					"488": 2
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"488": 3
-				}
-			},
 			"computed": {
 				"op": "is",
 				"types": [
@@ -10136,49 +10410,34 @@
 				}
 			}
 		},
-		"491": {
-			"typeOnly": {
+		"489": {
+			"static": {
 				"op": "present",
 				"slots": {
-					"491": 0
+					"489": 1
+				}
+			},
+			"override": {
+				"op": "present",
+				"slots": {
+					"489": 2
+				}
+			},
+			"computed": {
+				"op": "is",
+				"types": [
+					298
+				],
+				"slots": {
+					"489": 3
 				}
 			}
 		},
 		"492": {
-			"override": {
+			"typeOnly": {
 				"op": "present",
 				"slots": {
-					"492": 1
-				}
-			},
-			"optional": {
-				"op": "present",
-				"slots": {
-					"492": 4
-				}
-			},
-			"generator": {
-				"op": "present",
-				"slots": {
-					"492": 2
-				}
-			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"492": 3
-				}
-			},
-			"computed": {
-				"op": "is",
-				"types": [
-					298
-				],
-				"slots": {
-					"492": 3
+					"492": 0
 				}
 			}
 		},
@@ -10189,11 +10448,14 @@
 					"493": 1
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
+			"optional": {
+				"op": "present",
+				"slots": {
+					"493": 4
+				}
+			},
+			"generator": {
+				"op": "present",
 				"slots": {
 					"493": 2
 				}
@@ -10204,7 +10466,7 @@
 					298
 				],
 				"slots": {
-					"493": 2
+					"493": 3
 				}
 			}
 		},
@@ -10213,15 +10475,6 @@
 				"op": "present",
 				"slots": {
 					"494": 1
-				}
-			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"494": 2
 				}
 			},
 			"computed": {
@@ -10235,43 +10488,10 @@
 			}
 		},
 		"495": {
-			"static": {
-				"op": "present",
-				"slots": {
-					"495": 3
-				}
-			},
-			"abstract": {
-				"op": "present",
-				"slots": {
-					"495": 4
-				}
-			},
 			"override": {
 				"op": "present",
 				"slots": {
-					"495": 5
-				}
-			},
-			"readonly": {
-				"op": "present",
-				"slots": {
-					"495": 6
-				}
-			},
-			"ambient": {
-				"op": "present",
-				"slots": {
 					"495": 1
-				}
-			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
-				"slots": {
-					"495": 7
 				}
 			},
 			"computed": {
@@ -10280,7 +10500,7 @@
 					298
 				],
 				"slots": {
-					"495": 7
+					"495": 2
 				}
 			}
 		},
@@ -10288,22 +10508,31 @@
 			"static": {
 				"op": "present",
 				"slots": {
-					"496": 2
+					"496": 3
 				}
 			},
-			"override": {
+			"abstract": {
 				"op": "present",
 				"slots": {
 					"496": 4
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
+			"override": {
+				"op": "present",
 				"slots": {
 					"496": 5
+				}
+			},
+			"readonly": {
+				"op": "present",
+				"slots": {
+					"496": 6
+				}
+			},
+			"ambient": {
+				"op": "present",
+				"slots": {
+					"496": 1
 				}
 			},
 			"computed": {
@@ -10312,24 +10541,21 @@
 					298
 				],
 				"slots": {
-					"496": 5
+					"496": 7
 				}
 			}
 		},
 		"497": {
-			"override": {
+			"static": {
 				"op": "present",
 				"slots": {
 					"497": 2
 				}
 			},
-			"privateName": {
-				"op": "is",
-				"types": [
-					116
-				],
+			"override": {
+				"op": "present",
 				"slots": {
-					"497": 3
+					"497": 4
 				}
 			},
 			"computed": {
@@ -10338,15 +10564,24 @@
 					298
 				],
 				"slots": {
-					"497": 3
+					"497": 5
 				}
 			}
 		},
-		"500": {
-			"typeOnly": {
+		"498": {
+			"override": {
 				"op": "present",
 				"slots": {
-					"500": 0
+					"498": 2
+				}
+			},
+			"computed": {
+				"op": "is",
+				"types": [
+					298
+				],
+				"slots": {
+					"498": 3
 				}
 			}
 		},
@@ -10374,23 +10609,31 @@
 				}
 			}
 		},
-		"505": {
+		"504": {
+			"typeOnly": {
+				"op": "present",
+				"slots": {
+					"504": 0
+				}
+			}
+		},
+		"506": {
 			"equals": {
 				"op": "and",
 				"of": []
 			}
 		},
-		"513": {
+		"514": {
 			"override": {
 				"op": "present",
 				"slots": {
-					"513": 2
+					"514": 2
 				}
 			},
 			"readonly": {
 				"op": "present",
 				"slots": {
-					"513": 3
+					"514": 3
 				}
 			}
 		}
@@ -10428,7 +10671,7 @@
 				},
 				"equals": {
 					"types": [
-						505
+						506
 					],
 					"kinds": []
 				},
@@ -10442,11 +10685,11 @@
 					"types": [],
 					"kinds": [
 						200,
-						491,
-						500,
+						492,
 						501,
 						502,
-						503
+						503,
+						504
 					]
 				}
 			}
@@ -10552,7 +10795,7 @@
 				},
 				"equals": {
 					"types": [
-						505
+						506
 					],
 					"kinds": []
 				},
@@ -10566,11 +10809,11 @@
 					"types": [],
 					"kinds": [
 						200,
-						491,
-						500,
+						492,
 						501,
 						502,
-						503
+						503,
+						504
 					]
 				}
 			}
@@ -12352,7 +12595,7 @@
 				"typeOnly": {
 					"types": [],
 					"kinds": [
-						491
+						492
 					]
 				}
 			}
@@ -12782,7 +13025,7 @@
 				},
 				"equals": {
 					"types": [
-						505
+						506
 					],
 					"kinds": []
 				},
@@ -12796,11 +13039,11 @@
 					"types": [],
 					"kinds": [
 						200,
-						491,
-						500,
+						492,
 						501,
 						502,
-						503
+						503,
+						504
 					]
 				}
 			}
@@ -12856,47 +13099,38 @@
 				"async": {
 					"types": [],
 					"kinds": [
-						486
+						487
 					]
 				},
 				"computed": {
 					"types": [],
 					"kinds": [
 						361,
-						486,
 						487,
-						488
+						488,
+						489
 					]
 				},
 				"generator": {
 					"types": [],
 					"kinds": [
-						486
+						487
 					]
 				},
 				"optional": {
 					"types": [],
 					"kinds": [
 						361,
-						486
+						487
 					]
 				},
 				"override": {
 					"types": [],
 					"kinds": [
 						361,
-						486,
 						487,
-						488
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						361,
-						486,
-						487,
-						488
+						488,
+						489
 					]
 				},
 				"readonly": {
@@ -12904,15 +13138,15 @@
 					"kinds": [
 						361,
 						367,
-						486
+						487
 					]
 				},
 				"static": {
 					"types": [],
 					"kinds": [
 						361,
-						487,
-						488
+						488,
+						489
 					]
 				}
 			}
@@ -13074,56 +13308,48 @@
 				"async": {
 					"types": [],
 					"kinds": [
-						483
+						484
 					]
 				},
 				"computed": {
 					"types": [],
 					"kinds": [
-						483,
 						484,
-						485
+						485,
+						486
 					]
 				},
 				"generator": {
 					"types": [],
 					"kinds": [
-						483
+						484
 					]
 				},
 				"optional": {
 					"types": [],
 					"kinds": [
-						483
+						484
 					]
 				},
 				"override": {
 					"types": [],
 					"kinds": [
-						483,
 						484,
-						485
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						483,
-						484,
-						485
+						485,
+						486
 					]
 				},
 				"readonly": {
 					"types": [],
 					"kinds": [
-						483
+						484
 					]
 				},
 				"static": {
 					"types": [],
 					"kinds": [
-						484,
-						485
+						485,
+						486
 					]
 				}
 			}
@@ -13133,56 +13359,48 @@
 				"async": {
 					"types": [],
 					"kinds": [
-						486
+						487
 					]
 				},
 				"computed": {
 					"types": [],
 					"kinds": [
-						486,
 						487,
-						488
+						488,
+						489
 					]
 				},
 				"generator": {
 					"types": [],
 					"kinds": [
-						486
+						487
 					]
 				},
 				"optional": {
 					"types": [],
 					"kinds": [
-						486
+						487
 					]
 				},
 				"override": {
 					"types": [],
 					"kinds": [
-						486,
 						487,
-						488
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						486,
-						487,
-						488
+						488,
+						489
 					]
 				},
 				"readonly": {
 					"types": [],
 					"kinds": [
-						486
+						487
 					]
 				},
 				"static": {
 					"types": [],
 					"kinds": [
-						487,
-						488
+						488,
+						489
 					]
 				}
 			}
@@ -13192,92 +13410,78 @@
 				"abstract": {
 					"types": [],
 					"kinds": [
-						495
+						496
 					]
 				},
 				"ambient": {
 					"types": [],
 					"kinds": [
-						495
+						496
 					]
 				},
 				"async": {
 					"types": [],
 					"kinds": [
-						486
+						487
 					]
 				},
 				"computed": {
 					"types": [],
 					"kinds": [
-						486,
 						487,
 						488,
-						492,
+						489,
 						493,
 						494,
 						495,
 						496,
-						497
+						497,
+						498
 					]
 				},
 				"generator": {
 					"types": [],
 					"kinds": [
-						486,
-						492
+						487,
+						493
 					]
 				},
 				"optional": {
 					"types": [],
 					"kinds": [
-						486,
-						492
+						487,
+						493
 					]
 				},
 				"override": {
 					"types": [],
 					"kinds": [
-						486,
 						487,
 						488,
-						492,
+						489,
 						493,
 						494,
 						495,
 						496,
-						497
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						486,
-						487,
-						488,
-						492,
-						493,
-						494,
-						495,
-						496,
-						497
+						497,
+						498
 					]
 				},
 				"readonly": {
 					"types": [],
 					"kinds": [
 						367,
-						486,
-						495
+						487,
+						496
 					]
 				},
 				"static": {
 					"types": [],
 					"kinds": [
-						487,
 						488,
-						495,
-						496
+						489,
+						496,
+						497
 					]
 				}
 			}
@@ -13564,23 +13768,23 @@
 				}
 			}
 		},
-		"459": {
+		"460": {
 			"parameter": {
 				"override": {
 					"types": [],
 					"kinds": [
-						460
+						461
 					]
 				},
 				"readonly": {
 					"types": [],
 					"kinds": [
-						460
+						461
 					]
 				}
 			}
 		},
-		"472": {
+		"473": {
 			"value": {
 				"async": {
 					"types": [],
@@ -13619,7 +13823,7 @@
 				}
 			}
 		},
-		"476": {
+		"477": {
 			"items": {
 				"optional": {
 					"types": [
@@ -13643,46 +13847,7 @@
 				}
 			}
 		},
-		"477": {
-			"value": {
-				"async": {
-					"types": [],
-					"kinds": [
-						250,
-						252,
-						254
-					]
-				},
-				"generator": {
-					"types": [
-						252
-					],
-					"kinds": []
-				},
-				"optionalChain": {
-					"types": [
-						435
-					],
-					"kinds": [
-						261,
-						262
-					]
-				},
-				"prefix": {
-					"types": [
-						439
-					],
-					"kinds": []
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						261
-					]
-				}
-			}
-		},
-		"495": {
+		"478": {
 			"value": {
 				"async": {
 					"types": [],
@@ -13760,77 +13925,7 @@
 				}
 			}
 		},
-		"498": {
-			"items": {
-				"async": {
-					"types": [],
-					"kinds": [
-						483
-					]
-				},
-				"computed": {
-					"types": [],
-					"kinds": [
-						295,
-						483,
-						484,
-						485
-					]
-				},
-				"generator": {
-					"types": [],
-					"kinds": [
-						483
-					]
-				},
-				"optional": {
-					"types": [],
-					"kinds": [
-						483
-					]
-				},
-				"override": {
-					"types": [],
-					"kinds": [
-						483,
-						484,
-						485
-					]
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						483,
-						484,
-						485
-					]
-				},
-				"readonly": {
-					"types": [],
-					"kinds": [
-						483
-					]
-				},
-				"static": {
-					"types": [],
-					"kinds": [
-						484,
-						485
-					]
-				}
-			}
-		},
-		"499": {
-			"items": {
-				"computed": {
-					"types": [],
-					"kinds": [
-						296
-					]
-				}
-			}
-		},
-		"504": {
+		"497": {
 			"value": {
 				"async": {
 					"types": [],
@@ -13865,6 +13960,68 @@
 					"types": [],
 					"kinds": [
 						261
+					]
+				}
+			}
+		},
+		"499": {
+			"items": {
+				"async": {
+					"types": [],
+					"kinds": [
+						484
+					]
+				},
+				"computed": {
+					"types": [],
+					"kinds": [
+						295,
+						484,
+						485,
+						486
+					]
+				},
+				"generator": {
+					"types": [],
+					"kinds": [
+						484
+					]
+				},
+				"optional": {
+					"types": [],
+					"kinds": [
+						484
+					]
+				},
+				"override": {
+					"types": [],
+					"kinds": [
+						484,
+						485,
+						486
+					]
+				},
+				"readonly": {
+					"types": [],
+					"kinds": [
+						484
+					]
+				},
+				"static": {
+					"types": [],
+					"kinds": [
+						485,
+						486
+					]
+				}
+			}
+		},
+		"500": {
+			"items": {
+				"computed": {
+					"types": [],
+					"kinds": [
+						296
 					]
 				}
 			}
@@ -13909,66 +14066,6 @@
 			}
 		},
 		"506": {
-			"declaration": {
-				"abstract": {
-					"types": [
-						313
-					],
-					"kinds": []
-				},
-				"async": {
-					"types": [],
-					"kinds": [
-						251,
-						253,
-						304
-					]
-				},
-				"const": {
-					"types": [],
-					"kinds": [
-						321
-					]
-				},
-				"generator": {
-					"types": [
-						253
-					],
-					"kinds": []
-				},
-				"typeOnly": {
-					"types": [],
-					"kinds": [
-						491
-					]
-				}
-			}
-		},
-		"507": {
-			"declaration": {
-				"abstract": {
-					"types": [
-						313
-					],
-					"kinds": []
-				},
-				"async": {
-					"types": [],
-					"kinds": [
-						251,
-						253,
-						304
-					]
-				},
-				"generator": {
-					"types": [
-						253
-					],
-					"kinds": []
-				}
-			}
-		},
-		"513": {
 			"value": {
 				"async": {
 					"types": [],
@@ -14007,18 +14104,117 @@
 				}
 			}
 		},
+		"507": {
+			"declaration": {
+				"abstract": {
+					"types": [
+						313
+					],
+					"kinds": []
+				},
+				"async": {
+					"types": [],
+					"kinds": [
+						251,
+						253,
+						304
+					]
+				},
+				"const": {
+					"types": [],
+					"kinds": [
+						321
+					]
+				},
+				"generator": {
+					"types": [
+						253
+					],
+					"kinds": []
+				},
+				"typeOnly": {
+					"types": [],
+					"kinds": [
+						492
+					]
+				}
+			}
+		},
+		"508": {
+			"declaration": {
+				"abstract": {
+					"types": [
+						313
+					],
+					"kinds": []
+				},
+				"async": {
+					"types": [],
+					"kinds": [
+						251,
+						253,
+						304
+					]
+				},
+				"generator": {
+					"types": [
+						253
+					],
+					"kinds": []
+				}
+			}
+		},
 		"514": {
+			"value": {
+				"async": {
+					"types": [],
+					"kinds": [
+						250,
+						252,
+						254
+					]
+				},
+				"generator": {
+					"types": [
+						252
+					],
+					"kinds": []
+				},
+				"optionalChain": {
+					"types": [
+						435
+					],
+					"kinds": [
+						261,
+						262
+					]
+				},
+				"prefix": {
+					"types": [
+						439
+					],
+					"kinds": []
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						261
+					]
+				}
+			}
+		},
+		"515": {
 			"receiver": {
 				"override": {
 					"types": [],
 					"kinds": [
-						513
+						514
 					]
 				},
 				"readonly": {
 					"types": [],
 					"kinds": [
-						513
+						514
 					]
 				}
 			}

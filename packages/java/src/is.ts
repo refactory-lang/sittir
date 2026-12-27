@@ -4915,15 +4915,6 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, TSKindId.DefaultCaseLabel>;
-	nativeModifier<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is NarrowTo<T, TSKindId.NativeModifier>;
 	textBlockWhiteSpace<
 		T extends
 			| {
@@ -5239,7 +5230,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_FloatingPointType_guard = _mg(TSKindId.FloatingPointType);
 	const _kind_BooleanType_guard = _mg(TSKindId.BooleanType);
 	const _kind_VoidType_guard = _mg(TSKindId.VoidType);
-	const _kind_NativeModifier_guard = _mg(TSKindId.NativeModifier);
 	const _kind_TextBlockWhiteSpace_guard = _g(TSKindId.TextBlockWhiteSpace);
 	const _form_ObjectCreationExpression_guard = _vg(_g(TSKindId.ObjectCreationExpression), {
 		unqualifiedObjectCreationExpression: _at(
@@ -5629,7 +5619,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		identifier: _kind_Identifier_guard,
 		emptyStatement: _kind_EmptyStatement_guard,
 		defaultCaseLabel: _kind_DefaultCaseLabel_guard,
-		nativeModifier: _kind_NativeModifier_guard,
 		textBlockWhiteSpace: _kind_TextBlockWhiteSpace_guard
 	}) as unknown as IsGuards;
 }

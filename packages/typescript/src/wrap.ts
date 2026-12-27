@@ -3188,7 +3188,7 @@ function wrapObject$with(node: Held, setter: string, args: readonly unknown[]): 
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildObjectProperties as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place83)
+											...RAW.placeEach(items, RAW.place84)
 										)
 								},
 								(v: NonNullable<T.Object['_properties']>) =>
@@ -3205,7 +3205,7 @@ function wrapObject$with(node: Held, setter: string, args: readonly unknown[]): 
 						v.length === 0
 							? undefined
 							: (RAW.buildObjectProperties as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place83) as never[])
+									...(RAW.placeEach(v, RAW.place84) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.ObjectProperties,
@@ -3318,7 +3318,7 @@ function wrapObjectPattern$with(node: Held, setter: string, args: readonly unkno
 									optional: true,
 									make: (...items: never[]) =>
 										(RAW.buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-											...RAW.placeEach(items, RAW.place84)
+											...RAW.placeEach(items, RAW.place85)
 										)
 								},
 								(v: NonNullable<T.ObjectPattern['_properties']>) =>
@@ -3335,7 +3335,7 @@ function wrapObjectPattern$with(node: Held, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: (RAW.buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-									...(RAW.placeEach(v, RAW.place84) as never[])
+									...(RAW.placeEach(v, RAW.place85) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.ObjectPatternProperties,
@@ -19848,7 +19848,7 @@ function wrapAbstractMethodSignaturePlain$with(node: Held, setter: string, args:
 							wrapAbstractMethodSignaturePlain(
 								{
 									...$edited(data),
-									_name: admitSlot(handle, TSKindId.AbstractMethodSignaturePlain, 'name', RAW.place35(v))
+									_name: admitSlot(handle, TSKindId.AbstractMethodSignaturePlain, 'name', RAW.place83(v))
 								},
 								tree
 							)
@@ -20098,7 +20098,7 @@ function wrapAbstractMethodSignatureGetter$with(node: Held, setter: string, args
 							wrapAbstractMethodSignatureGetter(
 								{
 									...$edited(data),
-									_name: admitSlot(handle, TSKindId.AbstractMethodSignatureGetter, 'name', RAW.place35(v))
+									_name: admitSlot(handle, TSKindId.AbstractMethodSignatureGetter, 'name', RAW.place83(v))
 								},
 								tree
 							)
@@ -20210,7 +20210,7 @@ function wrapAbstractMethodSignatureSetter$with(node: Held, setter: string, args
 							wrapAbstractMethodSignatureSetter(
 								{
 									...$edited(data),
-									_name: admitSlot(handle, TSKindId.AbstractMethodSignatureSetter, 'name', RAW.place35(v))
+									_name: admitSlot(handle, TSKindId.AbstractMethodSignatureSetter, 'name', RAW.place83(v))
 								},
 								tree
 							)
@@ -20956,7 +20956,7 @@ function wrapObjectProperties$with(node: Held, setter: string, args: readonly un
 											handle,
 											TSKindId.ObjectProperties,
 											'items',
-											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place83)
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place84)
 										)
 									},
 									tree
@@ -20966,7 +20966,7 @@ function wrapObjectProperties$with(node: Held, setter: string, args: readonly un
 						: wrapObjectProperties(
 								{
 									...$edited(data),
-									_item: admitSlot(handle, TSKindId.ObjectProperties, 'items', RAW.placeEach(restItems(v), RAW.place83))
+									_item: admitSlot(handle, TSKindId.ObjectProperties, 'items', RAW.placeEach(restItems(v), RAW.place84))
 								},
 								tree
 							)
@@ -21075,7 +21075,7 @@ function wrapObjectPatternProperties$with(node: Held, setter: string, args: read
 											handle,
 											TSKindId.ObjectPatternProperties,
 											'items',
-											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place84)
+											RAW.placeEach(restItems(v.slice(1)) as unknown as typeof v, RAW.place85)
 										)
 									},
 									tree
@@ -21089,7 +21089,7 @@ function wrapObjectPatternProperties$with(node: Held, setter: string, args: read
 										handle,
 										TSKindId.ObjectPatternProperties,
 										'items',
-										RAW.placeEach(restItems(v), RAW.place84)
+										RAW.placeEach(restItems(v), RAW.place85)
 									)
 								},
 								tree
@@ -21464,7 +21464,7 @@ function wrapExportDeclarationNamespace$with(node: Held, setter: string, args: r
 							wrapExportDeclarationNamespace(
 								{
 									...$edited(data),
-									_names: admitSlot(handle, TSKindId.ExportDeclarationNamespace, 'names', RAW.place87(v))
+									_names: admitSlot(handle, TSKindId.ExportDeclarationNamespace, 'names', RAW.place88(v))
 								},
 								tree
 							)
@@ -21833,7 +21833,7 @@ function wrapExportedDeclarationPlain$with(node: Held, setter: string, args: rea
 					wrapExportedDeclarationPlain(
 						{
 							...$edited(data),
-							_declaration: admitSlot(handle, TSKindId.ExportedDeclarationPlain, 'declaration', RAW.place88(v))
+							_declaration: admitSlot(handle, TSKindId.ExportedDeclarationPlain, 'declaration', RAW.place89(v))
 						},
 						tree
 					)
@@ -22179,7 +22179,7 @@ function wrapFormalParametersElementsReceiver$with(node: Held, setter: string, a
 										handle,
 										TSKindId.FormalParametersElementsReceiver,
 										'formalParametersElementsReceiverGroup',
-										RAW.place89(v)
+										RAW.place90(v)
 									)
 								},
 								tree
@@ -32273,7 +32273,7 @@ function viewAbstractMethodSignaturePlain$generator(this: RecordHandle) {
 	return recordFlag(this, 2, 1);
 }
 function viewAbstractMethodSignaturePlain$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(this, 4);
+	return viewSlot<T.Identifier | T.String | T.Number | T.ComputedPropertyName>(this, 4);
 }
 function viewAbstractMethodSignaturePlain$optional(this: RecordHandle) {
 	return recordFlag(this, 2, 2);
@@ -32357,7 +32357,7 @@ function viewAbstractMethodSignatureGetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewAbstractMethodSignatureGetter$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(this, 4);
+	return viewSlot<T.Identifier | T.String | T.Number | T.ComputedPropertyName>(this, 4);
 }
 function viewAbstractMethodSignatureGetter$type(this: RecordHandle) {
 	return viewSlot<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation | undefined>(this, 5);
@@ -32406,7 +32406,7 @@ function viewAbstractMethodSignatureSetter$override(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewAbstractMethodSignatureSetter$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>(this, 4);
+	return viewSlot<T.Identifier | T.String | T.Number | T.ComputedPropertyName>(this, 4);
 }
 function viewAbstractMethodSignatureSetter$parameter(this: RecordHandle) {
 	return hoistRead(
@@ -34133,11 +34133,11 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapDecoratorCallExpression(d as unknown as T.DecoratorCallExpression, t),
 	[TSKindId.ClassBody]: (d, t) => wrapClassBody(d as unknown as T.ClassBody, t),
 	[TSKindId.FormalParameters]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
-	[475]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
+	[476]: (d, t) => wrapFormalParameters(d as unknown as T.FormalParameters, t),
 	[TSKindId.ClassStaticBlock]: (d, t) => wrapClassStaticBlock(d as unknown as T.ClassStaticBlock, t),
 	[TSKindId.RestPattern]: (d, t) => wrapRestPattern(d as unknown as T.RestPattern, t),
 	[TSKindId.Pair]: (d, t) => wrapPair(d as unknown as T.Pair, t),
-	[472]: (d, t) => wrapPair(d as unknown as T.Pair, t),
+	[473]: (d, t) => wrapPair(d as unknown as T.Pair, t),
 	[TSKindId.PairPattern]: (d, t) => wrapPairPattern(d as unknown as T.PairPattern, t),
 	[TSKindId.ComputedPropertyName]: (d, t) => wrapComputedPropertyName(d as unknown as T.ComputedPropertyName, t),
 	[TSKindId.NonNullExpression]: (d, t) => wrapNonNullExpression(d as unknown as T.NonNullExpression, t),
@@ -34162,7 +34162,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.EnumAssignment]: (d, t) => wrapEnumAssignment(d as unknown as T.EnumAssignment, t),
 	[TSKindId.TypeAliasDeclaration]: (d, t) => wrapTypeAliasDeclaration(d as unknown as T.TypeAliasDeclaration, t),
 	[TSKindId.RequiredParameter]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
-	[477]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
+	[478]: (d, t) => wrapRequiredParameter(d as unknown as T.RequiredParameter, t),
 	[TSKindId.OptionalParameter]: (d, t) => wrapOptionalParameter(d as unknown as T.OptionalParameter, t),
 	[TSKindId.TypeAnnotation]: (d, t) => wrapTypeAnnotation(d as unknown as T.TypeAnnotation, t),
 	[TSKindId.Asserts]: (d, t) => wrapAsserts(d as unknown as T.Asserts, t),
@@ -34194,7 +34194,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.ObjectType]: (d, t) => wrapObjectType(d as unknown as T.ObjectType, t),
 	[TSKindId.CallSignature]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
-	[479]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
+	[480]: (d, t) => wrapCallSignature(d as unknown as T.CallSignature, t),
 	[TSKindId.PropertySignature]: (d, t) => wrapPropertySignature(d as unknown as T.PropertySignature, t),
 	[TSKindId.TypeParameters]: (d, t) => wrapTypeParameters(d as unknown as T.TypeParameters, t),
 	[TSKindId.TypeParameter]: (d, t) => wrapTypeParameter(d as unknown as T.TypeParameter, t),
@@ -34210,7 +34210,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ImportSpecifiers]: (d, t) => wrapImportSpecifiers(d as unknown as T.ImportSpecifiers, t),
 	[TSKindId.FormalParametersElements]: (d, t) =>
 		wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
-	[476]: (d, t) => wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
+	[477]: (d, t) => wrapFormalParametersElements(d as unknown as T.FormalParametersElements, t),
 	[TSKindId.EnumBodyElementName]: (d, t) => wrapEnumBodyElementName(d as unknown as T.EnumBodyElementName, t),
 	[TSKindId.EnumBodyElements]: (d, t) => wrapEnumBodyElements(d as unknown as T.EnumBodyElements, t),
 	[TSKindId.Types]: (d, t) => wrapTypes(d as unknown as T.Types, t),
@@ -34345,9 +34345,9 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapFormalParametersElementsReceiverGroup(d as unknown as T.FormalParametersElementsReceiverGroup, t),
 	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[481]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
-	[474]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[482]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[475]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[483]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.OrTypeExpression]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
 	[TSKindId.UnionTypePrefix]: (d, t) => wrapOrTypeExpression(d as unknown as T.OrTypeExpression, t),
@@ -34439,11 +34439,11 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.DecoratorCallExpression]: viewDecoratorCallExpression,
 	[TSKindId.ClassBody]: viewClassBody,
 	[TSKindId.FormalParameters]: viewFormalParameters,
-	[475]: viewFormalParameters,
+	[476]: viewFormalParameters,
 	[TSKindId.ClassStaticBlock]: viewClassStaticBlock,
 	[TSKindId.RestPattern]: viewRestPattern,
 	[TSKindId.Pair]: viewPair,
-	[472]: viewPair,
+	[473]: viewPair,
 	[TSKindId.PairPattern]: viewPairPattern,
 	[TSKindId.ComputedPropertyName]: viewComputedPropertyName,
 	[TSKindId.NonNullExpression]: viewNonNullExpression,
@@ -34466,7 +34466,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.EnumAssignment]: viewEnumAssignment,
 	[TSKindId.TypeAliasDeclaration]: viewTypeAliasDeclaration,
 	[TSKindId.RequiredParameter]: viewRequiredParameter,
-	[477]: viewRequiredParameter,
+	[478]: viewRequiredParameter,
 	[TSKindId.OptionalParameter]: viewOptionalParameter,
 	[TSKindId.TypeAnnotation]: viewTypeAnnotation,
 	[TSKindId.Asserts]: viewAsserts,
@@ -34494,7 +34494,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.ObjectType]: viewObjectType,
 	[TSKindId.CallSignature]: viewCallSignature,
-	[479]: viewCallSignature,
+	[480]: viewCallSignature,
 	[TSKindId.PropertySignature]: viewPropertySignature,
 	[TSKindId.TypeParameters]: viewTypeParameters,
 	[TSKindId.TypeParameter]: viewTypeParameter,
@@ -34509,7 +34509,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ExportSpecifiers]: viewExportSpecifiers,
 	[TSKindId.ImportSpecifiers]: viewImportSpecifiers,
 	[TSKindId.FormalParametersElements]: viewFormalParametersElements,
-	[476]: viewFormalParametersElements,
+	[477]: viewFormalParametersElements,
 	[TSKindId.EnumBodyElementName]: viewEnumBodyElementName,
 	[TSKindId.EnumBodyElements]: viewEnumBodyElements,
 	[TSKindId.Types]: viewTypes,
@@ -34605,9 +34605,9 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.FormalParametersElementsReceiverGroup]: viewFormalParametersElementsReceiverGroup,
 	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.NestedTypeIdentifier]: viewQualifiedIdentifier,
-	[481]: viewQualifiedIdentifier,
-	[474]: viewQualifiedIdentifier,
 	[482]: viewQualifiedIdentifier,
+	[475]: viewQualifiedIdentifier,
+	[483]: viewQualifiedIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody,
 	[TSKindId.OrTypeExpression]: viewOrTypeExpression,
 	[TSKindId.UnionTypePrefix]: viewOrTypeExpression,
@@ -34912,7 +34912,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapRequiredParameter$type$native.call(this);
 		}
 	}),
-	[477]: Object.freeze({
+	[478]: Object.freeze({
 		attributes(this: object) {
 			return isRecordPosition(this)
 				? viewRequiredParameter$attributes$native.call(this as unknown as RecordHandle)
@@ -35002,7 +35002,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapCallSignature$parameters$native.call(this);
 		}
 	}),
-	[479]: Object.freeze({
+	[480]: Object.freeze({
 		typeParameters(this: object) {
 			return isRecordPosition(this)
 				? viewCallSignature$typeParameters$native.call(this as unknown as RecordHandle)

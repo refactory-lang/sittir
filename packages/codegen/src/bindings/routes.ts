@@ -5,7 +5,7 @@ import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
+import { type BoundNaming, leavesOut, textValued, type Vocabulary } from './vocabulary.ts';
 import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
 import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
 
@@ -1351,7 +1351,9 @@ function slotsOf(
 			continue;
 		}
 		const path = pathTo(slot);
-		const part = interiorPartOf(input.model, read, claimed);
+		const pinnedHere = (other: ReadEntry): readonly string[] => concreteKinds(input.model, guaranteedBy(input.model, other).present(pathTo(slot)) ?? []);
+		const tellsKind = captured && present.length === 1 && entries.every((other) => other.vocab !== entry.vocab || pinnedHere(other).join() === present[0]);
+		const part = tellsKind ? interiorPartOf(input.model, { ...read, kinds: present }, () => false) : interiorPartOf(input.model, read, claimed);
 		if (part !== undefined) {
 			routes.push({ route: 'slot', name, slot: part.slot, path: [...path, part.step], ...flag });
 			continue;
@@ -1408,7 +1410,7 @@ function slotsOf(
 	}
 	const built = oneBuildPerSlot(input.model, excludingSiblings(input.model, splittingHolds(joined)), (route) => declaredArity(input, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
 	refuseUnwrittenFirst(kind, entry.vocab, built, guaranteed);
-	return inStatedOrder(kind, built, deep);
+	return inStatedOrder(kind, built.filter((route) => route.modifier !== true || !leavesOut(input.vocabulary, entry.vocab, route.name)), deep);
 }
 
 function refuseUnwrittenFirst(kind: string, vocab: string, routes: readonly SlotRoute[], guaranteed: Guaranteed): void {
@@ -1477,7 +1479,18 @@ function oneBuildPerSlot(model: SlotModel, routes: readonly SlotRoute[], listed:
 		const forms = group.map(formOf);
 		if (forms.some((form, i) => forms.some((other, j) => j > i && form.some((k) => other.includes(k))))) continue;
 		const listedMany = (route: SlotRoute): boolean => listed(route) && holdsList(route);
-		if (!group.some(listedMany)) continue;
+		if (!group.some(listedMany)) {
+			const within = (path: readonly SlotStep[]): string => JSON.stringify([path.slice(0, shared), path[shared]?.owner]);
+			const forms = new Set(paths.filter((path) => path.length > shared).map(within));
+			if (routes.some((other) => !group.includes(other) && other.path !== undefined && forms.has(within(other.path)))) continue;
+			const stated = new Set(group.flatMap((route) => concreteKinds(model, route.route === 'slot' ? named(route) : route.route === 'nested' && !capturesAny(route) ? landedKinds(model, route) : [])));
+			for (const route of group) {
+				if (route.route !== 'nested' || !capturesAny(route)) continue;
+				const kinds = concreteKinds(model, landedKinds(model, route)).filter((kind) => stated.has(kind));
+				if (kinds.length > 0) split.set(route, [{ ...route, except: [...(route.except ?? []), ...kinds].sort() }, { ...route, kinds, readOnly: true as const }]);
+			}
+			continue;
+		}
 		for (const route of group) {
 			if (listedMany(route)) continue;
 			if (route.route === 'nested') {

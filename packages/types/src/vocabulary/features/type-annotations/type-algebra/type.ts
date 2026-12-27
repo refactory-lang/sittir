@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot, Text } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Type {
 	export namespace Declaration {
@@ -160,7 +160,7 @@ export namespace Type {
 		// claimed by t
 		readonly $path: K;
 		readonly parameter?: Slot<G, K, 'parameter', V.Identifier.Any<G> | V.Type.Primitive<G>>;
-		readonly asserts?: Flag;
+		readonly asserts?: Modifier;
 		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	export namespace Primitive {

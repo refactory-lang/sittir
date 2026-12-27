@@ -80,13 +80,21 @@
 ((method_declaration (modifiers "abstract" "protected") !body) @declaration.member.method.signature.abstract.protected)
 ((method_declaration (modifiers "abstract") !body) @declaration.member.method.signature.abstract)
 ((method_declaration (modifiers "static" "public") !body) @declaration.member.method.signature.static.public)
+((method_declaration (modifiers "static" "public" "native") !body) @declaration.member.method.signature.static.extern.public)
 ((method_declaration (modifiers "static" "protected") !body) @declaration.member.method.signature.static.protected)
+((method_declaration (modifiers "static" "protected" "native") !body) @declaration.member.method.signature.static.extern.protected)
 ((method_declaration (modifiers "static" "private") !body) @declaration.member.method.signature.static.private)
+((method_declaration (modifiers "static" "private" "native") !body) @declaration.member.method.signature.static.extern.private)
 ((method_declaration (modifiers "static") !body) @declaration.member.method.signature.static)
+((method_declaration (modifiers "static" "native") !body) @declaration.member.method.signature.static.extern)
 ((method_declaration (modifiers "public") !body) @declaration.member.method.signature.public)
+((method_declaration (modifiers "public" "native") !body) @declaration.member.method.signature.extern.public)
 ((method_declaration (modifiers "protected") !body) @declaration.member.method.signature.protected)
+((method_declaration (modifiers "protected" "native") !body) @declaration.member.method.signature.extern.protected)
 ((method_declaration (modifiers "private") !body) @declaration.member.method.signature.private)
+((method_declaration (modifiers "private" "native") !body) @declaration.member.method.signature.extern.private)
 ((method_declaration !body) @declaration.member.method.signature)
+((method_declaration (modifiers "native") !body) @declaration.member.method.signature.extern)
 ((method_declaration (modifiers "static" "public") body: (block)) @declaration.member.method.static.public)
 ((method_declaration (modifiers "static" "protected") body: (block)) @declaration.member.method.static.protected)
 ((method_declaration (modifiers "static" "private") body: (block)) @declaration.member.method.static.private)
@@ -102,7 +110,9 @@
 (method_declaration dimensions: (dimensions (dimension) @dimensions))
 (method_declaration thrown: (_) @thrown)
 (method_declaration body: (block statements: (_) @statements))
-(method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes (native_modifier)? @extern))
+(method_declaration (modifiers [(annotation) (marker_annotation)]* @attributes))
+((method_declaration (modifiers "native" @dropped) body: (block)) (#set! reason "javac refuses a body on a native method"))
+((method_declaration (modifiers "abstract" "native" @dropped)) (#set! reason "javac refuses native on an abstract method"))
 (method_declaration (modifiers "default" @default))
 (method_declaration (modifiers "final" @final))
 (method_declaration (modifiers "synchronized" @synchronized))
@@ -476,9 +486,6 @@
 (scoped_type_identifier) @identifier.qualified
 (this) @identifier.receiver
 (super) @identifier.super
-
-; ── modifier ───────────────────────────────────────────────────────────────────
-(native_modifier) @modifier.extern
 
 ; ── attribute ──────────────────────────────────────────────────────────────────
 (annotation) @attribute

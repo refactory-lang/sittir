@@ -7168,7 +7168,7 @@
 											"order": 12
 										}
 									],
-									"kind": 127
+									"kind": 128
 								}
 							]
 						},
@@ -7187,7 +7187,7 @@
 											"order": 13
 										}
 									],
-									"kind": 128
+									"kind": 129
 								}
 							]
 						}
@@ -7221,7 +7221,7 @@
 								114,
 								125,
 								126,
-								129,
+								127,
 								130
 							]
 						}
@@ -7425,7 +7425,7 @@
 											"order": 12
 										}
 									],
-									"kind": 127
+									"kind": 128
 								}
 							]
 						},
@@ -7444,7 +7444,7 @@
 											"order": 13
 										}
 									],
-									"kind": 128
+									"kind": 129
 								}
 							]
 						}
@@ -7481,7 +7481,7 @@
 								123,
 								125,
 								126,
-								129,
+								127,
 								130
 							]
 						}
@@ -7685,7 +7685,7 @@
 											"order": 12
 										}
 									],
-									"kind": 127
+									"kind": 128
 								}
 							]
 						},
@@ -7704,7 +7704,7 @@
 											"order": 13
 										}
 									],
-									"kind": 128
+									"kind": 129
 								}
 							]
 						}
@@ -7741,7 +7741,7 @@
 								124,
 								125,
 								126,
-								129,
+								127,
 								130
 							]
 						}
@@ -7945,7 +7945,7 @@
 											"order": 12
 										}
 									],
-									"kind": 127
+									"kind": 128
 								}
 							]
 						},
@@ -7964,7 +7964,7 @@
 											"order": 13
 										}
 									],
-									"kind": 128
+									"kind": 129
 								}
 							]
 						}
@@ -8001,7 +8001,7 @@
 								124,
 								125,
 								126,
-								129,
+								127,
 								130
 							]
 						}
@@ -8525,41 +8525,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers",
-									"optional": true
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -8572,8 +8537,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -8585,8 +8549,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [],
@@ -8698,9 +8661,9 @@
 								123,
 								124,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -9222,40 +9185,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -9268,8 +9197,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -9281,8 +9209,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [
@@ -9393,6 +9320,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -9417,9 +9345,9 @@
 								122,
 								123,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -9941,40 +9869,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -9987,8 +9881,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -10000,8 +9893,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [
@@ -10112,6 +10004,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -10136,9 +10029,9 @@
 								122,
 								124,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -10660,40 +10553,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -10706,8 +10565,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -10719,8 +10577,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [
@@ -10831,6 +10688,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -10855,9 +10713,9 @@
 								123,
 								124,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -11157,7 +11015,6 @@
 						},
 						{
 							"absent": [
-								"extern",
 								"parameters",
 								"receiver",
 								"thrown",
@@ -11612,41 +11469,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers",
-									"optional": true
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -11658,8 +11480,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -11670,8 +11491,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [],
@@ -11819,9 +11639,9 @@
 							],
 							"kinds": [
 								114,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -12136,7 +11956,6 @@
 						},
 						{
 							"absent": [
-								"extern",
 								"parameters",
 								"receiver",
 								"thrown",
@@ -12591,40 +12410,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -12636,8 +12421,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -12648,8 +12432,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -12774,6 +12557,7 @@
 								"defaultValue"
 							],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -12815,9 +12599,9 @@
 								86,
 								114,
 								124,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -13239,40 +13023,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -13284,8 +13034,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -13296,8 +13045,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -13414,6 +13162,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -13438,9 +13187,9 @@
 								114,
 								122,
 								124,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -13770,7 +13519,6 @@
 						},
 						{
 							"absent": [
-								"extern",
 								"parameters",
 								"receiver",
 								"thrown",
@@ -14225,40 +13973,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -14270,8 +13984,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -14282,8 +13995,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -14423,6 +14135,7 @@
 								"defaultValue"
 							],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -14465,9 +14178,2344 @@
 								114,
 								123,
 								124,
-								127,
 								128,
-								129
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.extern": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								125,
+								128,
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.extern.private": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 4
+								}
+							],
+							"kind": 124
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								122,
+								123,
+								125,
+								128,
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.extern.protected": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 3
+								}
+							],
+							"kind": 123
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								122,
+								124,
+								125,
+								128,
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.extern.public": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 2
+								}
+							],
+							"kind": 122
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								123,
+								124,
+								125,
+								128,
+								129,
+								130
 							]
 						}
 					]
@@ -14889,40 +16937,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -14934,8 +16948,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -14946,8 +16959,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -15049,6 +17061,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -15073,9 +17086,9 @@
 								122,
 								123,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -15497,40 +17510,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -15542,8 +17521,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -15554,8 +17532,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -15657,6 +17634,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -15680,9 +17658,9 @@
 								114,
 								122,
 								124,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -15997,7 +17975,6 @@
 						},
 						{
 							"absent": [
-								"extern",
 								"parameters",
 								"receiver",
 								"thrown",
@@ -16452,40 +18429,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -16497,8 +18440,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -16509,8 +18451,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -16635,6 +18576,7 @@
 								"defaultValue"
 							],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -16676,9 +18618,9 @@
 								114,
 								123,
 								124,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -17100,40 +19042,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -17145,8 +19053,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -17157,8 +19064,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -17260,6 +19166,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -17282,9 +19189,2404 @@
 							"kinds": [
 								114,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.static.extern": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 6
+								}
+							],
+							"kind": 86
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								125,
+								128,
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.static.extern.private": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 6
+								}
+							],
+							"kind": 86
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 4
+								}
+							],
+							"kind": 124
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								122,
+								123,
+								125,
+								128,
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.static.extern.protected": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 6
+								}
+							],
+							"kind": 86
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 3
+								}
+							],
+							"kind": 123
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								122,
+								124,
+								125,
+								128,
+								129,
+								130
+							]
+						}
+					]
+				}
+			],
+			"modifiers": [
+				"readonly",
+				"strictfp",
+				"synchronized",
+				"final",
+				"default"
+			]
+		},
+		"declaration.member.method.signature.static.extern.public": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 296,
+					"builder": "methodDeclaration",
+					"slots": [
+						{
+							"name": "typeParameters",
+							"steps": [
+								{
+									"key": "typeParameters",
+									"stored": "_type_parameters",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"typeParameters"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										252,
+										"typeParameters"
+									],
+									"kinds": [
+										253
+									],
+									"within": [
+										{
+											"builder": "typeParameters",
+											"key": "typeParameters"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers"
+								},
+								{
+									"key": "elements",
+									"order": 0
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										251,
+										"elements"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"reads": [
+								227,
+								228
+							]
+						},
+						{
+							"name": "returnType",
+							"steps": [
+								{
+									"key": "returnType"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"returnType"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										110,
+										281,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 10,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103,
+										"void": 110
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "name",
+							"steps": [
+								{
+									"key": "name"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										296,
+										"name"
+									],
+									"kinds": [
+										1
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 11,
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									}
+								}
+							]
+						},
+						{
+							"name": "thrown",
+							"steps": [
+								{
+									"key": "thrown",
+									"stored": "_thrown",
+									"optional": true
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"thrown"
+									],
+									"kinds": []
+								},
+								{
+									"at": [
+										294,
+										"types"
+									],
+									"kinds": [
+										1,
+										102,
+										103,
+										104,
+										105,
+										106,
+										107,
+										108,
+										109,
+										280,
+										281,
+										282,
+										283,
+										284,
+										285,
+										286,
+										287
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 12,
+									"tokens": {
+										"boolean": 109,
+										"byte": 102,
+										"char": 106,
+										"double": 108,
+										"float": 107,
+										"int": 104,
+										"long": 105,
+										"short": 103
+									},
+									"pattern": {
+										"source": "^(?:(?:[\\p{XID_Start}_$][\\p{XID_Continue}\\u00A2_$]*))$",
+										"flags": "u"
+									},
+									"within": [
+										{
+											"builder": "throws",
+											"key": "types"
+										}
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElements",
+									"optional": true,
+									"kinds": [
+										314
+									]
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "parameters",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "formalParametersElementsReceiverGroup",
+									"stored": "_formal_parameters_elements_receiver_group",
+									"optional": true,
+									"seated": "forwarded"
+								},
+								{
+									"key": "elements",
+									"stored": "_elements",
+									"builder": "formalParametersElements"
+								},
+								{
+									"key": "items"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										314,
+										"items"
+									],
+									"kinds": [
+										291,
+										293
+									],
+									"many": true
+								}
+							],
+							"requires": [
+								[
+									"receiver"
+								]
+							]
+						},
+						{
+							"name": "receiver",
+							"steps": [
+								{
+									"key": "parameters",
+									"stored": "_parameters",
+									"builder": "formalParameters"
+								},
+								{
+									"key": "elements",
+									"builder": "formalParametersElementsReceiver",
+									"optional": true,
+									"kinds": [
+										347
+									]
+								},
+								{
+									"key": "receiver"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										347,
+										"receiver"
+									],
+									"kinds": [
+										292
+									]
+								}
+							]
+						},
+						{
+							"name": "dimensions",
+							"steps": [
+								{
+									"key": "dimensions",
+									"stored": "_dimensions",
+									"builder": "dimensions",
+									"optional": true
+								},
+								{
+									"key": "dimensions"
+								}
+							],
+							"multiple": false,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										192,
+										"dimensions"
+									],
+									"kinds": [
+										316
+									],
+									"many": true
+								}
+							]
+						},
+						{
+							"name": "attributes",
+							"steps": [
+								{
+									"key": "attributes",
+									"optional": true
+								}
+							],
+							"multiple": true,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										296,
+										"attributes"
+									],
+									"kinds": [
+										227,
+										228
+									],
+									"many": true
+								}
+							],
+							"split": "split"
+						}
+					],
+					"owners": [
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							5,
+							8,
+							9
+						],
+						[
+							0,
+							1,
+							2,
+							3,
+							4,
+							6,
+							7,
+							8,
+							9
+						]
+					],
+					"presets": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 6
+								}
+							],
+							"kind": 86
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 2
+								}
+							],
+							"kind": 122
+						},
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"builder": "modifiers",
+									"optional": true
+								},
+								{
+									"key": "elements",
+									"many": true,
+									"order": 11
+								}
+							],
+							"kind": 127
+						}
+					],
+					"modifiers": {
+						"default": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 9
+										}
+									],
+									"kind": 100
+								}
+							]
+						},
+						"final": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 7
+										}
+									],
+									"kind": 119
+								}
+							]
+						},
+						"synchronized": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 10
+										}
+									],
+									"kind": 75
+								}
+							]
+						},
+						"strictfp": {
+							"presets": [
+								{
+									"steps": [
+										{
+											"key": "modifiers",
+											"builder": "modifiers",
+											"optional": true
+										},
+										{
+											"key": "elements",
+											"many": true,
+											"order": 8
+										}
+									],
+									"kind": 126
+								}
+							]
+						}
+					},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"attributes",
+								"name",
+								"returnType"
+							]
+						}
+					],
+					"valueless": true,
+					"unreadTokens": [
+						{
+							"steps": [
+								{
+									"key": "modifiers",
+									"kinds": [
+										251
+									]
+								},
+								{
+									"key": "elements"
+								}
+							],
+							"kinds": [
+								114,
+								123,
+								124,
+								125,
+								128,
+								129,
+								130
 							]
 						}
 					]
@@ -17706,40 +22008,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -17751,8 +22019,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -17763,8 +22030,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -17881,6 +22147,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -17905,9 +22172,9 @@
 								122,
 								123,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -18329,40 +22596,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -18374,8 +22607,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -18386,8 +22618,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -18504,6 +22735,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -18528,9 +22760,9 @@
 								122,
 								124,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -18952,40 +23184,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -18997,8 +23195,7 @@
 							4,
 							5,
 							8,
-							9,
-							10
+							9
 						],
 						[
 							0,
@@ -19009,8 +23206,7 @@
 							6,
 							7,
 							8,
-							9,
-							10
+							9
 						]
 					],
 					"presets": [
@@ -19127,6 +23323,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -19151,9 +23348,9 @@
 								123,
 								124,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -19675,40 +23872,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -19721,8 +23884,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -19734,8 +23896,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [
@@ -19846,6 +24007,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -19868,9 +24030,9 @@
 							"kinds": [
 								114,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -20392,40 +24554,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -20438,8 +24566,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -20451,8 +24578,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [
@@ -20578,6 +24704,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -20602,9 +24729,9 @@
 								122,
 								123,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -21126,40 +25253,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -21172,8 +25265,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -21185,8 +25277,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [
@@ -21312,6 +25403,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -21336,9 +25428,9 @@
 								122,
 								124,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -21860,40 +25952,6 @@
 								}
 							],
 							"split": "split"
-						},
-						{
-							"name": "extern",
-							"steps": [
-								{
-									"key": "modifiers",
-									"builder": "modifiers"
-								},
-								{
-									"key": "elements",
-									"order": 11,
-									"optional": true
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										251,
-										"elements"
-									],
-									"kinds": [
-										130
-									],
-									"tokens": {
-										"native": 130
-									},
-									"many": true
-								}
-							],
-							"reads": [
-								130
-							]
 						}
 					],
 					"owners": [
@@ -21906,8 +25964,7 @@
 							5,
 							8,
 							9,
-							10,
-							11
+							10
 						],
 						[
 							0,
@@ -21919,8 +25976,7 @@
 							7,
 							8,
 							9,
-							10,
-							11
+							10
 						]
 					],
 					"presets": [
@@ -22046,6 +26102,7 @@
 						{
 							"absent": [],
 							"required": [
+								"attributes",
 								"name",
 								"returnType"
 							]
@@ -22070,9 +26127,9 @@
 								123,
 								124,
 								125,
-								127,
 								128,
-								129
+								129,
+								130
 							]
 						}
 					]
@@ -23811,7 +27868,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -23844,7 +27901,7 @@
 								100,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -24368,7 +28425,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -24404,7 +28461,7 @@
 								123,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -24928,7 +28985,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -24964,7 +29021,7 @@
 								124,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -25488,7 +29545,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -25524,7 +29581,7 @@
 								124,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -28518,7 +32575,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -28552,7 +32609,7 @@
 								119,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -29728,7 +33785,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -29765,7 +33822,7 @@
 								123,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -30155,7 +34212,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -30192,7 +34249,7 @@
 								124,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -30582,7 +34639,7 @@
 											"order": 15
 										}
 									],
-									"kind": 129
+									"kind": 130
 								}
 							]
 						}
@@ -30619,7 +34676,7 @@
 								124,
 								127,
 								128,
-								130
+								129
 							]
 						}
 					]
@@ -47599,19 +51656,6 @@
 							"elements"
 						]
 					]
-				}
-			]
-		},
-		"modifier.extern": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 130,
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [],
-					"valueless": true
 				}
 			]
 		},

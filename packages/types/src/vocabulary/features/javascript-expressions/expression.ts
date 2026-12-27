@@ -10,25 +10,11 @@ export namespace Expression {
 				G,
 				K,
 				'properties',
-				| V.Declaration.Member.Method<G>
+				| V.Declaration.Member.Accessor.Any<G>
+				| V.Declaration.Member.Method.Any<G>
 				| V.Element.Any<G>
-				| string
-				| V.Declaration.Member.Accessor.Getter<G>
-				| V.Declaration.Member.Accessor.Setter<G>
 				| V.Identifier.Any<G>
-				| V.Declaration.Member.Method.Private<G>
-				| V.Declaration.Member.Method.Protected<G>
-				| V.Declaration.Member.Method.Public<G>
-				| V.Declaration.Member.Method.Static<G>
-				| V.Declaration.Member.Method.Static.Private<G>
-				| V.Declaration.Member.Method.Static.Protected<G>
-				| V.Declaration.Member.Method.Static.Public<G>
-				| V.Declaration.Member.Accessor.Getter.Private<G>
-				| V.Declaration.Member.Accessor.Getter.Protected<G>
-				| V.Declaration.Member.Accessor.Getter.Public<G>
-				| V.Declaration.Member.Accessor.Setter.Private<G>
-				| V.Declaration.Member.Accessor.Setter.Protected<G>
-				| V.Declaration.Member.Accessor.Setter.Public<G>
+				| string
 			>[];
 		}
 	}
@@ -36,17 +22,7 @@ export namespace Expression {
 		// claimed by t
 		readonly $path: K;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly parameters: Slot<
-			G,
-			K,
-			'parameters',
-			| V.Declaration.Parameter<G>
-			| V.Declaration.Parameter.Private<G>
-			| V.Declaration.Parameter.Protected<G>
-			| V.Declaration.Parameter.Public<G>
-			| V.Declaration.Parameter.Receiver<G>
-			| V.Declaration.Parameter.Variadic<G>
-		>[];
+		readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
 		readonly statements: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 	}
 	export interface Meta<G extends GrammarMap, K extends Under<'expression.meta'> = 'expression.meta'> extends SubKindOf<V.Expression<G, K>> {

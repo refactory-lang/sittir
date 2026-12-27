@@ -154,9 +154,10 @@ import {
 	place81,
 	place83,
 	place84,
-	place87,
+	place85,
 	place88,
-	place89
+	place89,
+	place90
 } from './objects.js';
 
 import {
@@ -4832,7 +4833,7 @@ function withObject(node: object, setter: string, args: readonly unknown[]): unk
 									items: 'items',
 									optional: true,
 									make: (...items: never[]) =>
-										(buildObjectProperties as unknown as (...items: never[]) => never)(...placeEach(items, place83))
+										(buildObjectProperties as unknown as (...items: never[]) => never)(...placeEach(items, place84))
 								},
 								(value?: Admit<NonNullable<T.ObjectProperties>>) => _buildObject$patch(node, value)
 							)
@@ -4844,7 +4845,7 @@ function withObject(node: object, setter: string, args: readonly unknown[]): unk
 						v.length === 0
 							? undefined
 							: (buildObjectProperties as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place83) as never[])
+									...(placeEach(v, place84) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.ObjectProperties,
@@ -4967,7 +4968,7 @@ function withObjectPattern(node: object, setter: string, args: readonly unknown[
 									optional: true,
 									make: (...items: never[]) =>
 										(buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-											...placeEach(items, place84)
+											...placeEach(items, place85)
 										)
 								},
 								(value?: Admit<NonNullable<T.ObjectPatternProperties>>) => _buildObjectPattern$patch(node, value)
@@ -4980,7 +4981,7 @@ function withObjectPattern(node: object, setter: string, args: readonly unknown[
 						v.length === 0
 							? undefined
 							: (buildObjectPatternProperties as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place84) as never[])
+									...(placeEach(v, place85) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.ObjectPatternProperties,
@@ -31002,8 +31003,8 @@ function withAbstractMethodSignaturePlain(node: object, setter: string, args: re
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignaturePlain$set(node, 'name', { name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignaturePlain$set(node, 'name', { name: place83(value) })
 					)
 				)
 			);
@@ -31296,8 +31297,8 @@ function withAbstractMethodSignatureGetter(node: object, setter: string, args: r
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignatureGetter$set(node, 'name', { name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureGetter$set(node, 'name', { name: place83(value) })
 					)
 				)
 			);
@@ -31495,8 +31496,8 @@ function withAbstractMethodSignatureSetter(node: object, setter: string, args: r
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
-							buildAbstractMethodSignatureSetter$set(node, 'name', { name: place35(value) })
+						(value: Admit<T.Identifier | T.String | T.Number | T.ComputedPropertyName>) =>
+							buildAbstractMethodSignatureSetter$set(node, 'name', { name: place83(value) })
 					)
 				)
 			);
@@ -32742,11 +32743,11 @@ function withObjectProperties(node: object, setter: string, args: readonly unkno
 									_buildObjectProperties$set(
 										node,
 										'items',
-										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place83)
+										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place84)
 									),
 									vs[0] as object
 								)
-							: _buildObjectProperties$set(node, 'items', placeEach(restItems(vs), place83))
+							: _buildObjectProperties$set(node, 'items', placeEach(restItems(vs), place84))
 					)
 			);
 		case 'delimiter':
@@ -32911,11 +32912,11 @@ function withObjectPatternProperties(node: object, setter: string, args: readonl
 									_buildObjectPatternProperties$set(
 										node,
 										'items',
-										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place84)
+										placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place85)
 									),
 									vs[0] as object
 								)
-							: _buildObjectPatternProperties$set(node, 'items', placeEach(restItems(vs), place84))
+							: _buildObjectPatternProperties$set(node, 'items', placeEach(restItems(vs), place85))
 					)
 			);
 		case 'delimiter':
@@ -33612,7 +33613,7 @@ function withExportDeclarationNamespace(node: object, setter: string, args: read
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.NamespaceExport>) =>
-							buildExportDeclarationNamespace$set(node, 'names', { names: place87(value) })
+							buildExportDeclarationNamespace$set(node, 'names', { names: place88(value) })
 					)
 				)
 			);
@@ -34227,7 +34228,7 @@ function withExportedDeclarationPlain(node: object, setter: string, args: readon
 		case 'declaration':
 			return applySetter(args, (value: Admit<Exclude<T.Declaration, T.UsingDeclaration>>) =>
 				rebuilt(node, handle, () =>
-					buildExportedDeclarationPlain$set(node, 'declaration', { declaration: place88(value) })
+					buildExportedDeclarationPlain$set(node, 'declaration', { declaration: place89(value) })
 				)
 			);
 	}
@@ -34951,7 +34952,7 @@ function withFormalParametersElementsReceiver(node: object, setter: string, args
 						},
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver$set(node, 'formalParametersElementsReceiverGroup', {
-								formalParametersElementsReceiverGroup: place89(value)
+								formalParametersElementsReceiverGroup: place90(value)
 							})
 					)
 				)
@@ -36436,36 +36437,36 @@ export const builtViews: BuiltViews = Object.freeze({
 		452: withForInitializerDisposable,
 		453: withOrTypeExpression,
 		455: withAndTypeExpression,
-		459: withSetterParameters,
-		460: withSetterParameter,
-		483: withMethodDefinitionPlain,
-		484: withMethodDefinitionGetter,
-		485: withMethodDefinitionSetter,
-		486: withMethodSignaturePlain,
-		487: withMethodSignatureGetter,
-		488: withMethodSignatureSetter,
-		490: withImportAliasEntityName,
-		491: withImportAliasExternalModuleReference,
-		492: withAbstractMethodSignaturePlain,
-		493: withAbstractMethodSignatureGetter,
-		494: withAbstractMethodSignatureSetter,
-		495: withPublicFieldDefinitionPlain,
-		496: withPublicFieldDefinitionAccessor,
-		497: withPublicFieldDefinitionAccessorDefinite,
-		498: withObjectProperties,
-		499: withObjectPatternProperties,
-		500: withExportDeclarationNamed,
-		501: withExportDeclarationFrom,
-		502: withExportDeclarationNamespace,
-		503: withExportDeclarationAll,
-		504: withExportAssignmentDefault,
-		505: withExportAssignmentEquals,
-		506: withExportedDeclarationPlain,
-		507: withExportedDeclarationDefault,
-		513: withReceiverParameterDeclaration,
-		514: withFormalParametersElementsReceiver,
-		515: withFormalParametersElementsReceiverGroup,
-		549: withInterfaceBody
+		460: withSetterParameters,
+		461: withSetterParameter,
+		484: withMethodDefinitionPlain,
+		485: withMethodDefinitionGetter,
+		486: withMethodDefinitionSetter,
+		487: withMethodSignaturePlain,
+		488: withMethodSignatureGetter,
+		489: withMethodSignatureSetter,
+		491: withImportAliasEntityName,
+		492: withImportAliasExternalModuleReference,
+		493: withAbstractMethodSignaturePlain,
+		494: withAbstractMethodSignatureGetter,
+		495: withAbstractMethodSignatureSetter,
+		496: withPublicFieldDefinitionPlain,
+		497: withPublicFieldDefinitionAccessor,
+		498: withPublicFieldDefinitionAccessorDefinite,
+		499: withObjectProperties,
+		500: withObjectPatternProperties,
+		501: withExportDeclarationNamed,
+		502: withExportDeclarationFrom,
+		503: withExportDeclarationNamespace,
+		504: withExportDeclarationAll,
+		505: withExportAssignmentDefault,
+		506: withExportAssignmentEquals,
+		507: withExportedDeclarationPlain,
+		508: withExportedDeclarationDefault,
+		514: withReceiverParameterDeclaration,
+		515: withFormalParametersElementsReceiver,
+		516: withFormalParametersElementsReceiverGroup,
+		550: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -36674,36 +36675,36 @@ export const builtViews: BuiltViews = Object.freeze({
 		452: 4,
 		453: 3,
 		455: 3,
-		459: 4,
-		460: 7,
-		483: 9,
-		484: 7,
+		460: 4,
+		461: 7,
+		484: 9,
 		485: 7,
-		486: 8,
-		487: 6,
+		486: 7,
+		487: 8,
 		488: 6,
-		490: 5,
-		491: 6,
-		492: 8,
-		493: 6,
+		489: 6,
+		491: 5,
+		492: 6,
+		493: 8,
 		494: 6,
-		495: 9,
-		496: 8,
-		497: 7,
-		498: 3,
+		495: 6,
+		496: 9,
+		497: 8,
+		498: 7,
 		499: 3,
-		500: 5,
-		501: 6,
+		500: 3,
+		501: 5,
 		502: 6,
-		503: 5,
+		503: 6,
 		504: 5,
-		505: 4,
+		505: 5,
 		506: 4,
 		507: 4,
-		513: 7,
-		514: 4,
-		515: 3,
-		549: 3
+		508: 4,
+		514: 7,
+		515: 4,
+		516: 3,
+		550: 3
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -36912,36 +36913,36 @@ export const builtViews: BuiltViews = Object.freeze({
 		452: 3,
 		453: 2,
 		455: 2,
-		459: 2,
-		460: 3,
-		483: 3,
+		460: 2,
+		461: 3,
 		484: 3,
 		485: 3,
 		486: 3,
 		487: 3,
 		488: 3,
-		490: 2,
-		491: 3,
+		489: 3,
+		491: 2,
 		492: 3,
 		493: 3,
 		494: 3,
 		495: 3,
 		496: 3,
 		497: 3,
-		498: 2,
+		498: 3,
 		499: 2,
-		500: 3,
+		500: 2,
 		501: 3,
 		502: 3,
 		503: 3,
-		504: 2,
+		504: 3,
 		505: 2,
 		506: 2,
 		507: 2,
-		513: 3,
-		514: 2,
+		508: 2,
+		514: 3,
 		515: 2,
-		549: 2
+		516: 2,
+		550: 2
 	}),
 	places: Object.freeze({
 		2: [[2, false, '_content']],
@@ -37646,11 +37647,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_types'],
 			['side', true, false]
 		],
-		459: [
+		460: [
 			[2, false, '_parameter'],
 			[3, false, '_trailing_comma']
 		],
-		460: [
+		461: [
 			[3, true, '_decorator'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -37658,7 +37659,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_pattern'],
 			[6, false, '_type']
 		],
-		483: [
+		484: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -37672,7 +37673,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_return_type'],
 			[8, false, '_body']
 		],
-		484: [
+		485: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -37680,7 +37681,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_body']
 		],
-		485: [
+		486: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -37688,7 +37689,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_parameter'],
 			[6, false, '_body']
 		],
-		486: [
+		487: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
@@ -37701,32 +37702,32 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		487: [
+		488: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		488: [
+		489: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
 			[2, 1, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		490: [
+		491: [
 			[2, false, '_name'],
 			[3, false, '_path'],
 			[4, false, '_terminator']
 		],
-		491: [
+		492: [
 			[2, 0, '_type_only'],
 			[3, false, '_name'],
 			[4, false, '_module'],
 			[5, false, '_terminator']
 		],
-		492: [
+		493: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[2, 1, '_generator'],
@@ -37736,19 +37737,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_parameters'],
 			[7, false, '_return_type']
 		],
-		493: [
+		494: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_type']
 		],
-		494: [
+		495: [
 			[3, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[4, false, '_name'],
 			[5, false, '_parameter']
 		],
-		495: [
+		496: [
 			[3, true, '_attributes'],
 			[2, 0, '_ambient'],
 			[4, false, '_accessibility_modifier'],
@@ -37761,7 +37762,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, false, '_type'],
 			[8, false, '_value']
 		],
-		496: [
+		497: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_static'],
@@ -37771,61 +37772,61 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_type'],
 			[7, false, '_value']
 		],
-		497: [
+		498: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
 			[5, false, '_name'],
 			[6, false, '_type']
 		],
-		498: [
-			[2, true, '_item'],
-			['side', true, false]
-		],
 		499: [
 			[2, true, '_item'],
 			['side', true, false]
 		],
 		500: [
-			[2, 0, '_type_only'],
-			[3, false, '_export_clause'],
-			[4, false, '_terminator']
+			[2, true, '_item'],
+			['side', true, false]
 		],
 		501: [
 			[2, 0, '_type_only'],
 			[3, false, '_export_clause'],
-			[4, false, '_source'],
-			[5, false, '_terminator']
+			[4, false, '_terminator']
 		],
 		502: [
 			[2, 0, '_type_only'],
-			[3, false, '_names'],
+			[3, false, '_export_clause'],
 			[4, false, '_source'],
 			[5, false, '_terminator']
 		],
 		503: [
 			[2, 0, '_type_only'],
+			[3, false, '_names'],
+			[4, false, '_source'],
+			[5, false, '_terminator']
+		],
+		504: [
+			[2, 0, '_type_only'],
 			[3, false, '_source'],
 			[4, false, '_terminator']
 		],
-		504: [
+		505: [
 			[2, true, '_attributes'],
 			[3, false, '_value'],
 			[4, false, '_terminator']
 		],
-		505: [
+		506: [
 			[2, false, '_value'],
 			[3, false, '_terminator']
-		],
-		506: [
-			[2, true, '_attributes'],
-			[3, false, '_declaration']
 		],
 		507: [
 			[2, true, '_attributes'],
 			[3, false, '_declaration']
 		],
-		513: [
+		508: [
+			[2, true, '_attributes'],
+			[3, false, '_declaration']
+		],
+		514: [
 			[3, true, '_attributes'],
 			[4, false, '_accessibility_modifier'],
 			[2, 0, '_override'],
@@ -37833,12 +37834,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, false, '_type'],
 			[6, false, '_value']
 		],
-		514: [
+		515: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		515: [[2, false, '_elements']],
-		549: [[2, false, '_members']]
+		516: [[2, false, '_elements']],
+		550: [[2, false, '_members']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

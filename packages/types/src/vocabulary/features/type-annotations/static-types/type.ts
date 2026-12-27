@@ -18,8 +18,6 @@ export namespace Type {
 		export interface Function<G extends GrammarMap, K extends Under<'type.expression.function'> = 'type.expression.function'> extends SubKindOf<V.Type.Expression<G, K>> {
 			// claimed by rt
 			readonly $path: K;
-			readonly extern?: Slot<G, K, 'extern', V.Modifier.Extern<G> | Text<G, 'modifier.extern'>>;
-			// r only
 			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithType<G> | string>[];
 			readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
 			readonly trait?: Slot<G, K, 'trait', V.Identifier<G> | V.Identifier.Qualified<G> | V.Identifier.Any<G>>;

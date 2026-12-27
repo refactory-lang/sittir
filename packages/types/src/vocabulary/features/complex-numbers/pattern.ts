@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Pattern {
 	export namespace Expression {
@@ -39,7 +39,7 @@ export namespace Pattern {
 					| V.Literal.Number.Integer.Imaginary<G>
 					| V.Literal.Number.Integer.Octal<G>
 				>;
-				readonly negative?: Flag;
+				readonly negative?: Modifier;
 			}
 			export namespace Arithmetic {
 				export interface Add<G extends GrammarMap, K extends Under<'pattern.expression.binary.arithmetic.add'> = 'pattern.expression.binary.arithmetic.add'> extends SubKindOf<V.Pattern.Expression.Binary.Arithmetic<G, K>> {

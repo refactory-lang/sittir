@@ -4,6 +4,7 @@ import { type BindingFacts, type ClaimFact, isNamedSlot, type SlotFact, type Nam
 import { capturePaths, envelopeTargets, kindVocabs, slotTargets, readsByKind, refinedContainers } from './routes.ts';
 import { boundKindName, camel, snake } from './names.ts';
 import { grammarDisplayName } from '../grammars.ts';
+import { type PathFacts, pathFacts, withoutFacts } from './path-facts.ts';
 import { runPinned } from './read.ts';
 
 export const AUGMENTATION = 'augment.ts';
@@ -11,18 +12,21 @@ export const COMPOSITIONS = 'compositions.ts';
 
 export const compositionOf = (grammar: string): string => `${grammarDisplayName(grammar)}Features`;
 export const FEATURES = 'features';
-export const FLAG = 'Flag';
-export const FLAGGED = 'Modified';
+export const MODIFIED = 'Modified';
+export const MODIFIER = 'Modifier';
 export const TEXT = 'Text';
 export const TEXTS = 'texts';
 export const TEXT_PATHS = 'TextPaths';
 export const SLOT = 'Slot';
 export const GATED = 'gate.In';
 export const REFINED_BY = 'RefinedBy';
+export const PATH_FACTS = 'PathFacts';
 export const SUB_KIND_OF = 'SubKindOf';
 export const SYNONYMS = 'Synonyms';
 export const ANY_WITH = 'AnyWith';
-const NEVER = 'never';
+export const NEVER = 'never';
+export const EXCLUDE = 'Exclude';
+export const ANY = 'Any';
 
 export interface DeclaredSlot {
 	readonly name: string;
@@ -35,19 +39,22 @@ export interface DeclaredSlot {
 	readonly keys?: readonly string[];
 	readonly slotted?: true;
 	readonly admitsNull?: true;
+	readonly fact?: true;
 }
 
 export interface Declared {
 	readonly qname: string;
 	readonly path: string | undefined;
 	readonly parent: string | undefined;
-	readonly refines: string | undefined;
 	readonly heritage: readonly string[];
 	readonly restated: readonly string[];
 	readonly slots: readonly DeclaredSlot[];
 	readonly text?: true;
 	readonly target?: string;
 	readonly shared?: true;
+	readonly within?: readonly string[];
+	readonly without?: readonly string[];
+	readonly facts?: readonly string[];
 }
 
 export interface DeclaredKind extends Declared {
@@ -94,6 +101,7 @@ export interface VocabularySource {
 	readonly modules: ReadonlyMap<string, string>;
 	readonly synonyms: Synonyms;
 	readonly features: readonly Feature[];
+	readonly facts: PathFacts;
 	readonly compositions: ReadonlyMap<string, readonly string[]>;
 	readonly texts: readonly string[];
 }
@@ -131,9 +139,9 @@ export interface VocabularyKind {
 	readonly name: string;
 	readonly own: ReadonlyMap<string, VocabularySlot>;
 	readonly parent: string | undefined;
-	readonly refines: string | undefined;
 	readonly text?: true;
 	readonly feature?: string;
+	readonly owner?: string;
 }
 
 export interface Vocabulary {
@@ -185,9 +193,10 @@ export async function readVocabularySource(dir: string): Promise<VocabularySourc
 	const aliases: DeclaredAlias[] = [];
 	const modules = new Map<string, string>();
 	const levels = new Map<string, SynonymTable>();
-	const flags: Declared[] = [];
+	const modifiers: Declared[] = [];
 	const compositions = new Map<string, readonly string[]>();
 	const texts: string[] = [];
+	const orders: (readonly string[])[] = [];
 	const declared = await Promise.all(files.map((file) => declaredIn(dir, file)));
 	for (const [i, file] of files.entries()) {
 		const all = declared[i] ?? [];
@@ -202,18 +211,22 @@ export async function readVocabularySource(dir: string): Promise<VocabularySourc
 			const level = levelOf.get(d.qname);
 			if (level !== undefined && levels.has(level)) throw new Error(`vocabulary: ${d.qname} is declared more than once; a level has one table`);
 			if (level !== undefined) levels.set(level, synonymTable(d));
-			if (d.qname === `${FLAG}${SYNONYMS}`) flags.push(d);
+			if (d.qname === `${MODIFIER}${SYNONYMS}`) modifiers.push(d);
+			if (d.qname === PATH_FACTS) orders.push(d.facts ?? []);
 			if (d.qname === TEXT_PATHS) texts.push(...(d.slots.find((slot) => slot.name === TEXTS)?.keys ?? []));
 		}
 	}
-	if (flags.length > 1) throw new Error(`vocabulary: ${FLAG}${SYNONYMS} is declared ${flags.length} times; the modifiers have one table`);
+	if (modifiers.length > 1) throw new Error(`vocabulary: ${MODIFIER}${SYNONYMS} is declared ${modifiers.length} times; the modifiers have one table`);
 	const root = join(dir, FEATURES);
+	const features = existsSync(root) ? await readFeatures(dir, sources) : [];
+	const order = orders.flat();
 	return {
-		kinds,
+		kinds: withoutFacts(kinds, order),
 		aliases,
 		modules,
-		synonyms: { levels, modifiers: flags[0] === undefined ? new Map() : synonymTable(flags[0]) },
-		features: existsSync(root) ? await readFeatures(dir, sources) : [],
+		synonyms: { levels, modifiers: modifiers[0] === undefined ? new Map() : synonymTable(modifiers[0]) },
+		features: features.map((feature) => ({ ...feature, stubs: withoutFacts(feature.stubs, order) })),
+		facts: pathFacts(order, declared.flat(), features),
 		compositions,
 		texts: texts.sort(byCodepoint)
 	};
@@ -253,19 +266,15 @@ async function readFeature(dir: string, at: string, sources: readonly string[]):
 
 export function lineageOf(
 	path: string,
-	kindOf: (path: string) => { readonly parent: string | undefined; readonly refines: string | undefined } | undefined
+	kindOf: (path: string) => { readonly parent: string | undefined } | undefined
 ): string[] {
 	const out: string[] = [];
-	const line = (from: string | undefined): void => {
-		for (let at = from; at !== undefined; ) {
-			const kind = kindOf(at);
-			if (kind === undefined) return;
-			out.push(at);
-			line(kind.refines);
-			at = kind.parent;
-		}
-	};
-	line(path);
+	for (let at: string | undefined = path; at !== undefined; ) {
+		const kind = kindOf(at);
+		if (kind === undefined) return out;
+		out.push(at);
+		at = kind.parent;
+	}
 	return out;
 }
 
@@ -335,7 +344,7 @@ export function namePaths(kinds: Iterable<{ readonly qname: string; readonly pat
 }
 
 export function declaredAliases(source: VocabularySource): readonly VocabularyAlias[] {
-	const pathOf = namePaths([...source.kinds, ...source.features.flatMap((feature) => feature.stubs.filter(isKind))]);
+	const pathOf = namePaths([...source.kinds, ...source.features.flatMap((feature) => feature.stubs.filter(isKind)), ...source.facts.derived]);
 	const resolved = (d: DeclaredAlias, feature: string | undefined): VocabularyAlias => ({
 		name: d.qname,
 		path: pathOf(d.qname),
@@ -409,8 +418,11 @@ export function boundNameCollisions(kinds: Iterable<string>, naming: BoundNaming
 export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	const source = await readVocabularySource(dir);
 	const stubs = source.features.flatMap((feature) => feature.stubs);
-	const declared = [...source.kinds, ...stubs.filter(isKind)];
-	const featureOf = new Map(source.features.flatMap((feature) => feature.stubs.filter(isKind).map((stub) => [stub.qname, feature.name] as const)));
+	const declared = [...source.kinds, ...stubs.filter(isKind), ...source.facts.derived];
+	const featureOf = new Map([
+		...source.features.flatMap((feature) => feature.stubs.filter(isKind).map((stub) => [stub.qname, feature.name] as const)),
+		...source.facts.derived.flatMap((kind) => kind.features.slice(-1).map((feature) => [kind.qname, feature] as const))
+	]);
 	const pathByName = new Map(declared.map((d) => [d.qname, d.path]));
 	const slotOf = (m: DeclaredSlot, held?: VocabularySlot): VocabularySlot => {
 		const arity = m.arity ?? held?.arity;
@@ -441,9 +453,11 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 			if (own.get(d.qname)?.has(name) !== true) throw new Error(`vocabulary: ${d.qname} restates ${name}, which it does not declare`);
 	const kinds = new Map<string, VocabularyKind>();
 	const pathOf = (qname: string | undefined): string | undefined => (qname === undefined ? undefined : pathByName.get(qname));
+	const ownerOf = new Map(source.facts.derived.map(({ path, owner }) => [path, owner]));
 	for (const d of declared) {
 		const feature = featureOf.get(d.qname);
-		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), refines: pathOf(d.refines), ...(d.text === true ? { text: true as const } : {}), ...(feature === undefined ? {} : { feature }) });
+		const owner = ownerOf.get(d.path);
+		kinds.set(d.path, { name: d.qname, own: own.get(d.qname) ?? new Map(), parent: pathOf(d.parent), ...(d.text === true ? { text: true as const } : {}), ...(feature === undefined ? {} : { feature }), ...(owner === undefined ? {} : { owner }) });
 	}
 	const slotsWithin = (composed: ReadonlySet<string> | undefined) => (path: string): ReadonlyMap<string, VocabularySlot> => {
 		const all = new Map<string, VocabularySlot>();
@@ -476,6 +490,13 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 		composedAs: (composition) => view(featuresOf(composition))
 	});
 	return view(undefined);
+}
+
+export const writtenPath = (vocabulary: Pick<Vocabulary, 'kinds'>, path: string): string => vocabulary.kinds.get(path)?.owner ?? path;
+
+export function leavesOut(vocabulary: Pick<Vocabulary, 'kinds'>, path: string, name: string): boolean {
+	const at = lineageOf(path, (line) => vocabulary.kinds.get(line)).find((line) => vocabulary.kinds.get(line)!.own.has(name));
+	return at !== undefined && vocabulary.kinds.get(at)!.own.get(name)!.excluded === true;
 }
 
 export const declaredModifiers = (vocabulary: Vocabulary, path: string): readonly string[] =>

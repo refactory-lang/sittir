@@ -24,8 +24,8 @@ The planner. It works in five parts.
 - a kind a feature declares in a namespace no base file declares, since only the base adds a namespace and its key in the context;
 - a parent that is not a kind;
 - a parent that is not a level above the kind (a prefix of its path);
-- a value the kind is refined by that is not a kind, such as a level's `Any`, which would leave the value's members off the kind;
-- a value the kind is refined by that another feature adds, unless the kind's own feature extends that one. A language could compose the kind's feature alone, and the kind would then be refined by a value the language has no node for, which leaves it impossible to write;
+- a fact a path keeps that no feature declares a value of, or that no kind takes;
+- a line that names what is no value of its fact, or that takes no value where no kind above it takes one;
 - a path segment that the path before it declares as a flag (`flagSegments`);
 - two unrelated features that declare one flag, at the kind and at a kind beneath it (`flagOwners`);
 - a base kind under a kind a feature adds.
@@ -121,6 +121,7 @@ The augmentation.
 - **Feature kinds:** each kind a feature adds is declared again in its namespace's module, extending the feature's stub (`interface X<G> extends alias.Q<G> {}`), so the base namespace exports it.
 - **Owned members:** each member a feature owns at a kind is merged into that kind as `readonly m?: gate.In<G, features.F, alias.Q<G>['m']>`. Its type is the stub's, and it is present only in a context that composes the feature.
 - **Levels:** every level gets `type Any<G>`, the union of its arms.
+- **Facts a path keeps:** each value is declared in its namespace (`AccessLevel.Public<G, K>`), and each path a fact gives as an interface that extends `gate.RefinedBy` with the kind that takes the value and the value. A path needs every feature of its `Kind::gates`.
 
 Entries are grouped by the module of their top-level namespace and nested into namespace blocks by `nest`. The imports name only what the file uses.
 
@@ -187,19 +188,23 @@ The gate: the plan's issues, or the drift when there are none. Empty means the v
 
 ### `packages/tools/src/vocabulary/index.ts::restatedSources`
 
-Every vocabulary file that holds a `SubKindOf` heritage, with the restated keys `restatedHeritage` writes from the plan. Returning each one lets `--check` report an authored heritage whose list is out of date and `--write` fix it. It throws when a kind restates members and no `SubKindOf` heritage declares it, as for a kind declared with `RefinedBy`, which has no list to write them into.
+Every vocabulary file that holds a `SubKindOf` heritage, with the restated keys `restatedHeritage` writes from the plan. Returning each one lets `--check` report an authored heritage whose list is out of date and `--write` fix it. It throws when a kind restates members and no `SubKindOf` heritage declares it, which leaves no list to write them into.
 
 ### `packages/tools/src/vocabulary/index.ts::restatedTests`
 
 The restated-member test (`restatedTest`) of each binding grammar whose composition the vocabulary declares, written to `tests/vocabulary-restated.test-d.ts` in the grammar's package, which the package's own type-check covers. Its key is relative to the vocabulary folder, like every other file the tool writes. It reads the expected failures (`UnfitRestated`) and refuses an entry that names no restated member, or that no grammar's test checks.
 
-### `packages/tools/src/vocabulary/plan.ts::Kind::refines`
-
-The kind a vocabulary kind refines.
-
 ### `packages/tools/src/vocabulary/plan.ts::Owned`
 
 A vocabulary entry owned by a kind.
+
+### `packages/tools/src/vocabulary/plan.ts::Kind::gates`
+
+The features a grammar needs for the kind's path to exist: the one that adds the kind, or for a derived path the narrowest of those of its kind, of the line that takes the value and of the value.
+
+### `packages/tools/src/vocabulary/plan.ts::Kind::value`
+
+The value a derived path takes, which no declared kind has.
 
 ### `packages/tools/src/vocabulary/plan.ts::Plan`
 
@@ -207,7 +212,7 @@ The plan that builds a vocabulary.
 
 ### `packages/tools/src/vocabulary/plan.ts::restatedAt`
 
-The members a kind restates, which become its `Kind::restated`: those declared at the kind (its own, and those member-only stubs add there) that a kind above it on its inheritance line also declares, its refined-by value's line included, in codepoint order. They are exactly the keys of its parent type that it redeclares, base and augmentations together, so they are the keys its `SubKindOf` heritage names. Naming them stops TypeScript relating each one to the parent's member at the declaration, a check over deferred `Slot` types whose cost grows with everything else the checker has related; each grammar's restated-member test makes that check instead, at the grammar's concrete map.
+The members a kind restates, which become its `Kind::restated`: those declared at the kind (its own, and those member-only stubs add there) that a kind above it on its inheritance line also declares, in codepoint order. They are exactly the keys of its parent type that it redeclares, base and augmentations together, so they are the keys its `SubKindOf` heritage names. Naming them stops TypeScript relating each one to the parent's member at the declaration, a check over deferred `Slot` types whose cost grows with everything else the checker has related; each grammar's restated-member test makes that check instead, at the grammar's concrete map.
 
 ### `packages/tools/src/vocabulary/plan.ts::crossingsOf`
 

@@ -1,5 +1,5 @@
+export type * from './access-level.ts';
 export type * from './declaration.ts';
-export type * from './modifier.ts';
 
 import type { Visibility } from '../index.ts';
 import type { Classes } from '../../methods/classes/index.ts';

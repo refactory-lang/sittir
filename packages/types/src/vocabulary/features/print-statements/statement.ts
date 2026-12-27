@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Statement {
 	export interface Print<G extends GrammarMap, K extends Under<'statement.print'> = 'statement.print'> extends SubKindOf<V.Statement<G, K>> {
@@ -23,6 +23,6 @@ export namespace Statement {
 			| V.Literal.Any<G>
 			| V.Pattern.Any<G>
 		>;
-		readonly suppressNewline?: Flag;
+		readonly suppressNewline?: Modifier;
 	}
 }

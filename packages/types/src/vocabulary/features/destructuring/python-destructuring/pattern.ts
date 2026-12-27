@@ -1,5 +1,5 @@
 import type { GrammarMap } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Pattern {
 	export namespace Element {
@@ -16,7 +16,7 @@ export namespace Pattern {
 				export interface Bare<G extends GrammarMap, K extends Under<'pattern.expression.collection.tuple.bare'> = 'pattern.expression.collection.tuple.bare'> extends SubKindOf<V.Pattern.Expression.Collection.Tuple<G, K>> {
 					// claimed by p
 					readonly $path: K;
-					readonly trailingComma?: Flag;
+					readonly trailingComma?: Modifier;
 				}
 			}
 		}
