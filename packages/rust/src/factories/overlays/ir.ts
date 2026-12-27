@@ -145,6 +145,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parenthesizedType: Builders['buildParenthesizedType'];
 	readonly tupleTypeElements: Builders['buildTupleTypeElements'];
 	readonly sliceType: Builders['buildSliceType'];
+	readonly closureParametersElements: Builders['buildClosureParametersElements'];
+	readonly labeledBlock: Builders['buildLabeledBlock'];
 	readonly attributedElement: Builders['buildAttributedElement'];
 	readonly arrayExpressionListElements: Builders['buildArrayExpressionListElements'];
 	readonly tupleExpressionElements: Builders['buildTupleExpressionElements'];
@@ -173,7 +175,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly pointerTypeMutable: Builders['buildPointerTypeMutable'];
 	readonly rangeExpressionBounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
 	readonly rangeExpressionLowerBounded: Builders['buildRangeExpressionLowerBounded'];
-	readonly rangeExpressionUpperBounded: Builders['buildRangeExpressionUpperBounded'];
+	readonly rangeExpressionUpperBounded: Overlay.Routes<Builders>['rangeExpressionUpperBounded'];
 	readonly rangeExpressionUnbounded: Builders['buildRangeExpressionUnbounded'];
 	readonly matchArmExpression: Overlay.Routes<Builders>['matchArmExpression'];
 	readonly matchArmBlock: Overlay.Routes<Builders>['matchArmBlock'];
@@ -188,9 +190,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly rangePatternUpperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'];
 	readonly rangePatternBounded: Overlay.Routes<Builders>['rangePatternBounded'];
 	readonly rangePatternLowerBounded: Builders['buildRangePatternLowerBounded'];
-	readonly structItemNamed: Builders['buildStructItemNamed'];
-	readonly structItemTuple: Builders['buildStructItemTuple'];
-	readonly structItemUnit: Builders['buildStructItemUnit'];
 	readonly parenthesizedTraitBound: Builders['buildParenthesizedTraitBound'];
 	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
 	readonly orPatternList: Builders['buildOrPatternList'];
@@ -198,6 +197,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
 	readonly arrayExpressionRepeat: Builders['buildArrayExpressionRepeat'];
 	readonly arrayExpressionList: Builders['buildArrayExpressionList'];
+	readonly structItemNamed: Builders['buildStructItemNamed'];
+	readonly structItemTuple: Builders['buildStructItemTuple'];
+	readonly structItemUnit: Builders['buildStructItemUnit'];
 	readonly floatLiteral: Builders['buildFloatLiteral'];
 	readonly traitInterfaceDeclarationBody: Builders['buildTraitInterfaceDeclarationBody'];
 	readonly extensionDeclarationBody: Builders['buildExtensionDeclarationBody'];
@@ -305,6 +307,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$forExpression(F.buildExpressionStatement, $at('buildForExpression'));
 	const expressionStatement$constBlock: Overlay.Routes<Builders>['expressionStatement$constBlock'] =
 		K.expressionStatement$constBlock(F.buildExpressionStatement, $at('buildConstBlock'));
+	const expressionStatement$labeledBlock: Overlay.Routes<Builders>['expressionStatement$labeledBlock'] =
+		K.expressionStatement$labeledBlock(F.buildExpressionStatement, $at('buildLabeledBlock'));
 	const expressionStatement: Overlay.Routes<Builders>['expressionStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildExpressionStatement')), {
 			terminated: expressionStatement$terminated,
@@ -318,7 +322,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			whileExpression: expressionStatement$whileExpression,
 			loopExpression: expressionStatement$loopExpression,
 			forExpression: expressionStatement$forExpression,
-			constBlock: expressionStatement$constBlock
+			constBlock: expressionStatement$constBlock,
+			labeledBlock: expressionStatement$labeledBlock
 		} as const)
 	);
 	const rawStringLiteral: Overlay.Routes<Builders>['rawStringLiteral'] = $at('rawStringLiteral$seated');
@@ -622,6 +627,26 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			legacy: rangeExpressionBounded$legacy
 		} as const)
 	);
+	const rangeExpressionUpperBounded$exclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$exclusive'] =
+		K.rangeExpressionUpperBounded$exclusive(
+			$at('buildRangeExpressionUpperBounded'),
+			TSKindId.RangeExpressionUpperBounded,
+			{ operator: TSKindId.DotDot },
+			$loose
+		);
+	const rangeExpressionUpperBounded$inclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$inclusive'] =
+		K.rangeExpressionUpperBounded$inclusive(
+			$at('buildRangeExpressionUpperBounded'),
+			TSKindId.RangeExpressionUpperBounded,
+			{ operator: TSKindId.DotDotEq },
+			$loose
+		);
+	const rangeExpressionUpperBounded: Overlay.Routes<Builders>['rangeExpressionUpperBounded'] = Object.freeze(
+		Object.assign(delegate($at('rangeExpressionUpperBounded$seated')), {
+			exclusive: rangeExpressionUpperBounded$exclusive,
+			inclusive: rangeExpressionUpperBounded$inclusive
+		} as const)
+	);
 	const matchArmExpression: Overlay.Routes<Builders>['matchArmExpression'] = $at('matchArmExpression$seated');
 	const matchArmBlock: Overlay.Routes<Builders>['matchArmBlock'] = $at('matchArmBlock$seated');
 	const macroDefinitionParen: Overlay.Routes<Builders>['macroDefinitionParen'] = $at('macroDefinitionParen$seated');
@@ -772,7 +797,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const rangeExpression: Overlay.Routes<Builders>['rangeExpression'] = Object.freeze({
 		bounded: rangeExpressionBounded,
 		lowerBounded: $at('buildRangeExpressionLowerBounded'),
-		upperBounded: $at('buildRangeExpressionUpperBounded'),
+		upperBounded: rangeExpressionUpperBounded,
 		unbounded: $at('buildRangeExpressionUnbounded')
 	} as const);
 	const referenceExpression: Overlay.Routes<Builders>['referenceExpression'] = Object.freeze({
@@ -1154,6 +1179,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesizedType: $at('buildParenthesizedType'),
 		tupleTypeElements: $at('buildTupleTypeElements'),
 		sliceType: $at('buildSliceType'),
+		closureParametersElements: $at('buildClosureParametersElements'),
+		labeledBlock: $at('buildLabeledBlock'),
 		attributedElement: $at('buildAttributedElement'),
 		arrayExpressionListElements: $at('buildArrayExpressionListElements'),
 		tupleExpressionElements: $at('buildTupleExpressionElements'),
@@ -1182,7 +1209,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		pointerTypeMutable: $at('buildPointerTypeMutable'),
 		rangeExpressionBounded: rangeExpressionBounded,
 		rangeExpressionLowerBounded: $at('buildRangeExpressionLowerBounded'),
-		rangeExpressionUpperBounded: $at('buildRangeExpressionUpperBounded'),
+		rangeExpressionUpperBounded: rangeExpressionUpperBounded,
 		rangeExpressionUnbounded: $at('buildRangeExpressionUnbounded'),
 		matchArmExpression: matchArmExpression,
 		matchArmBlock: matchArmBlock,
@@ -1197,9 +1224,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		rangePatternUpperBounded: rangePatternUpperBounded,
 		rangePatternBounded: rangePatternBounded,
 		rangePatternLowerBounded: $at('buildRangePatternLowerBounded'),
-		structItemNamed: $at('buildStructItemNamed'),
-		structItemTuple: $at('buildStructItemTuple'),
-		structItemUnit: $at('buildStructItemUnit'),
 		parenthesizedTraitBound: $at('buildParenthesizedTraitBound'),
 		parenthesizedPattern: $at('buildParenthesizedPattern'),
 		orPatternList: $at('buildOrPatternList'),
@@ -1207,6 +1231,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		tuplePatternElements: $at('buildTuplePatternElements'),
 		arrayExpressionRepeat: $at('buildArrayExpressionRepeat'),
 		arrayExpressionList: $at('buildArrayExpressionList'),
+		structItemNamed: $at('buildStructItemNamed'),
+		structItemTuple: $at('buildStructItemTuple'),
+		structItemUnit: $at('buildStructItemUnit'),
 		floatLiteral: $at('buildFloatLiteral'),
 		traitInterfaceDeclarationBody: $at('buildTraitInterfaceDeclarationBody'),
 		extensionDeclarationBody: $at('buildExtensionDeclarationBody'),
@@ -1356,6 +1383,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			loop: $at('buildLoopExpression'),
 			for: $at('buildForExpression'),
 			constBlock: $at('buildConstBlock'),
+			labeledBlock: $at('buildLabeledBlock'),
 			range: rangeExpression
 		} as const),
 		pattern: Object.freeze({ or: orPattern } as const),

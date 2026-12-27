@@ -11,23 +11,23 @@ describe('a starred type is the rest type, and only * stars a type, as CPython r
 		expect(() => runtime.engine.parse(source, { errors: 'throw' })).toThrow();
 	});
 
-	it('reads a starred type argument as type.rest', () => {
+	it('reads a starred type argument as type.element.spread', () => {
 		expect(readOf('x: tuple[*Ts]\n')).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.variable","name":"x","type":{"$path":"type.expression.instantiation","type":"tuple","typeArguments":[{"$path":"type.rest","type":"Ts"}]}}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.variable","name":"x","type":{"$path":"type.expression.instantiation","type":"tuple","typeArguments":[{"$path":"type.element.spread","type":"Ts"}]}}]}'
 		);
 	});
 
-	it('reads a starred parameter annotation as type.rest', () => {
+	it('reads a starred parameter annotation as type.element.spread', () => {
 		expect(readOf('def f(*args: *Ts): pass\n')).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.function","name":"f","parameters":[{"$path":"declaration.parameter","name":{"$path":"pattern.element.spread","pattern":"args"},"type":{"$path":"type.rest","type":"Ts"}}],"statements":["pass"]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.function","name":"f","parameters":[{"$path":"declaration.parameter","name":{"$path":"pattern.element.spread","pattern":"args"},"type":{"$path":"type.element.spread","type":"Ts"}}],"statements":["pass"]}]}'
 		);
 	});
 
-	it('builds type.rest through the portable surface', () => {
+	it('builds type.element.spread through the portable surface', () => {
 		const built = runtime.build({
 			$path: 'declaration.variable',
 			name: 'x',
-			type: { $path: 'type.expression.instantiation', type: 'tuple', typeArguments: [{ $path: 'type.rest', type: 'Ts' }] }
+			type: { $path: 'type.expression.instantiation', type: 'tuple', typeArguments: [{ $path: 'type.element.spread', type: 'Ts' }] }
 		} as never);
 		expect(String(runtime.engine.render(built as never))).toBe('x: tuple[*Ts]');
 	});

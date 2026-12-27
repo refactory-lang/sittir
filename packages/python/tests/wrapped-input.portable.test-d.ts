@@ -27,16 +27,16 @@ type Expect<X extends true> = X;
 type Equal<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 
 declare const build: (typeof import('../src/portable/build.ts'))['portableBuild'];
-declare const listed: readonly 'd'[];
+declare const listed: readonly { readonly $path: 'attribute'; readonly path: 'd' }[];
 declare const decorating: boolean;
 declare const whole: V.PathInput<PythonMap, 'declaration.function'>;
 declare const untyped: any;
 
 const bare = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'] });
-const none = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: [] });
-const one = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: ['d'] });
-const some = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: listed });
-const either = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorators: decorating ? ['d'] : undefined });
+const none = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], attributes: [] });
+const one = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], attributes: [{ $path: 'attribute', path: 'd' }] });
+const some = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], attributes: listed });
+const either = build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], attributes: decorating ? [{ $path: 'attribute', path: 'd' }] : undefined });
 const open = build.declaration.function(whole as Extract<typeof whole, { readonly $path: 'declaration.function' }>);
 const anything = build.declaration.function(untyped);
 const nothing = build.declaration.function(untyped as never);
@@ -66,9 +66,9 @@ export type ReturnedMethods = [
 // @ts-expect-error an unknown member is refused, as on every other builder
 build.declaration.function({ name: 'f', parameters: [], statements: ['pass'], decorator: ['d'] });
 // @ts-expect-error a slot refuses what it does not hold, beside a decorator too
-build.declaration.function({ name: 'f', parameters: [], statements: [{ $path: 'clause.catch' }], decorators: ['d'] });
+build.declaration.function({ name: 'f', parameters: [], statements: [{ $path: 'clause.catch' }], attributes: [{ $path: 'attribute', path: 'd' }] });
 
-const decoratedClass = build.declaration.type.class({ name: 'A', members: [], decorators: ['d'] });
+const decoratedClass = build.declaration.type.class({ name: 'A', members: [], attributes: [{ $path: 'attribute', path: 'd' }] });
 export type ReturnedClass = Expect<Equal<typeof decoratedClass, T.DecoratedDefinition.Bound>>;
 export const classInFile: Statement = decoratedClass;
 // @ts-expect-error a decorated class built by itself is the definition a file holds, which a class refuses at run time too

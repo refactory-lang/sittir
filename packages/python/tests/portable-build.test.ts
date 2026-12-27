@@ -152,8 +152,13 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'literal.number.float.scientific', $value: 0.001 }))).toBe('1e-3');
 	});
 
+	it('builds a function given its attributes by itself in the decorated definition that writes them', () => {
+		const alone = runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: ['pass'], attributes: [{ $path: 'attribute', path: 'cache' }] } as never);
+		expect(render(alone)).toBe('@cache\ndef f():\n    pass\n');
+	});
+
 	it('builds a decorated class as the definition a file holds, which another class refuses', () => {
-		const alone = runtime.build({ $path: 'declaration.type.class', name: 'B', members: [], decorators: ['d'] } as never);
+		const alone = runtime.build({ $path: 'declaration.type.class', name: 'B', members: [], attributes: [{ $path: 'attribute', path: 'd' }] } as never);
 		expect(render(runtime.build({ $path: 'file', statements: [alone] } as never))).toBe('@d\nclass B:\n');
 		expect(() => runtime.build({ $path: 'declaration.type.class', name: 'A', members: [alone] } as never)).toThrow('declaration.type.class.members has no seat');
 	});

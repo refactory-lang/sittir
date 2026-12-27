@@ -232,6 +232,7 @@
 ; ── statement ──────────────────────────────────────────────────────────────────
 (import_declaration) @statement.import
 (import_declaration static: "static" @static)
+(module_import_declaration) @statement.import.module
 (asterisk) @clause.import.wildcard
 (block) @statement.block
 (expression_statement expression: (_) @element)

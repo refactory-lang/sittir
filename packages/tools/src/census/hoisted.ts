@@ -32,8 +32,8 @@ export interface CensusModel {
 /**
  * Split hoisted kinds by whether they have a public spelling: a parent slot
  * seat, a list element seat, or a builder path codegen publishes
- * (`builderPath`). An unseated kind is reachable only through the raw
- * builders.
+ * (`builderPath`). A kind folded into one of these is spelled as that kind
+ * is. An unseated kind is reachable only through the raw builders.
  */
 export function hoistedCensus(model: CensusModel): HoistedCensus {
 	const nodes = Array.isArray(model.nodes) ? model.nodes : Object.values(model.nodes);
@@ -48,7 +48,7 @@ export function hoistedCensus(model: CensusModel): HoistedCensus {
 		}
 		for (const seat of n.elementSeats ?? []) seatedSet.add(seat.kind);
 	}
-	for (const n of nodes) if (n.builderPath !== undefined) for (const kind of [n.kind, ...(n.foldedKinds ?? [])]) seatedSet.add(kind);
+	for (const n of nodes) if (n.builderPath !== undefined || seatedSet.has(n.kind)) for (const kind of [n.kind, ...(n.foldedKinds ?? [])]) seatedSet.add(kind);
 	return {
 		hoisted,
 		seated: hoisted.filter((k) => seatedSet.has(k)),

@@ -4038,7 +4038,7 @@
                   251
                 ],
                 "slots": {
-                  "316": 0
+                  "317": 0
                 }
               }
             },
@@ -4047,7 +4047,7 @@
               "via": [
                 {
                   "slots": {
-                    "316": 0
+                    "317": 0
                   }
                 }
               ],
@@ -7787,7 +7787,7 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  327
+                  328
                 ],
                 "slots": {
                   "187": 0
@@ -8030,6 +8030,31 @@
             }
           ],
           "modifier": true
+        }
+      ]
+    },
+    "module_import_declaration": {
+      "vocab": "statement.import.module",
+      "read": [
+        {
+          "vocab": "statement.import.module",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "argument",
+          "route": "slot",
+          "slot": "argument",
+          "path": [
+            {
+              "owner": "module_import_declaration",
+              "slot": "argument"
+            }
+          ]
         }
       ]
     },
@@ -8939,7 +8964,7 @@
                   251
                 ],
                 "slots": {
-                  "332": 0
+                  "333": 0
                 }
               }
             },
@@ -8948,7 +8973,7 @@
               "via": [
                 {
                   "slots": {
-                    "332": 0
+                    "333": 0
                   }
                 }
               ],
@@ -10971,7 +10996,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "337": 1
+                  "338": 1
                 }
               }
             }
@@ -10996,7 +11021,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "337": 1
+                  "338": 1
                 }
               }
             }
@@ -11056,7 +11081,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "338": 0
+                  "339": 0
                 }
               }
             }
@@ -11081,7 +11106,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "338": 0
+                  "339": 0
                 }
               }
             }
@@ -11418,9 +11443,9 @@
       },
       {
         "depth": 3,
-        "paths": 63,
-        "kinds": 66,
-        "refinements": 26
+        "paths": 64,
+        "kinds": 67,
+        "refinements": 27
       },
       {
         "depth": 4,

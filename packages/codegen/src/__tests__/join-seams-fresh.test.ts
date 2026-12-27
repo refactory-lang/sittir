@@ -22,7 +22,7 @@ describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
 		'are what the derivation gives from its parser now',
 		async () => {
 			const { nodeMap, evaluated, generatedIdTables } = await compile();
-			const derived = printJoinSeams(deriveJoinSeams(joinSeamInputOf(nodeMap, evaluated.rules, generatedIdTables, grammar)));
+			const derived = printJoinSeams(deriveJoinSeams(joinSeamInputOf(nodeMap, evaluated, generatedIdTables, grammar)));
 			expect(
 				derived,
 				`${grammar}: delete packages/${grammar}/.sittir/${JOIN_SEAMS_FILE} and regenerate ${grammar}`
@@ -36,7 +36,7 @@ describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
 		async () => {
 			const { raw, nodeMap, evaluated, generatedIdTables } = await compile();
 			const { seams, ...file } = readJoinSeams(sittirDirOf(pkg))!;
-			const facts = joinFactsOf({ seams, ...file }, joinSeamInputOf(nodeMap, evaluated.rules, generatedIdTables, grammar));
+			const facts = joinFactsOf({ seams, ...file }, joinSeamInputOf(nodeMap, evaluated, generatedIdTables, grammar));
 			const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 			const { tight, tightAfter } = facts;
 			const renderRules = resolveRenderRules(

@@ -71,9 +71,13 @@ export const fromImportNames: V.BuildInput<PythonMap, 'statement.import.from'>['
 export const fromImportContent: V.BuildInput<PythonMap, 'statement.import.from'>['content'] = [aliasRead];
 
 declare const memberRead: V.Read<PythonMap, 'expression.member'>;
-export const classDecorators: V.Read<PythonMap, 'declaration.type.class'>['decorators'] = ['cache', memberRead];
-// @ts-expect-error a decorator reads as its expression, so no path names the decorator
-export const decoratorPath: V.Read<PythonMap, 'attribute.decorator'> = { $path: 'attribute.decorator' };
+export const classAttributes: V.BuildInput<PythonMap, 'declaration.type.class'>['attributes'] = [
+	{ $path: 'attribute', path: 'cache' },
+	{ $path: 'attribute', path: 'cache', arguments: [memberRead] },
+	{ $path: 'attribute', expression: memberRead }
+];
+// @ts-expect-error a decorator is an attribute, not the expression it holds
+export const bareDecorator: V.BuildInput<PythonMap, 'declaration.type.class'>['attributes'] = [memberRead];
 
 export const annotation: V.BuildInput<PythonMap, 'declaration.variable'>['type'] = 'int';
 export const annotationMember: V.BuildInput<PythonMap, 'declaration.function'>['returnType'] = memberRead;
@@ -128,3 +132,6 @@ export const importedExport: ImportSpecifier = { $path: 'declaration.import.spec
 // @ts-expect-error a specifier names an export of the statement's module, and a path belongs to rust's import trees
 export const importedPath: ImportSpecifier = { $path: 'declaration.import.specifier', path: dottedRead, name: 'y' };
 export const importedModule: V.BuildInput<PythonMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: dottedRead, name: 'n' };
+
+type HoldsDoc<P extends 'declaration.function' | 'declaration.member.method' | 'declaration.type.class'> = 'doc' extends keyof V.BuildInput<PythonMap, P> ? true : false;
+export type DocstringHolders = Expect<[HoldsDoc<'declaration.function'>, HoldsDoc<'declaration.member.method'>, HoldsDoc<'declaration.type.class'>] extends [true, true, true] ? true : false>;

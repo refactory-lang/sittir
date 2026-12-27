@@ -65,3 +65,35 @@ The census tool's options: one grammar's generated files (all of them, and the t
 ### `packages/tools/src/census/rebuild-gaps.ts::run`
 
 The census tool's entry. It lists the tracked files under each grammar's generated roots (`generatedRootsFor`) that carry a generated-file mark, with the tools generators' outputs, sends each file to the pinned child (`rebuildFile`), formats `.ts` items as the project does before comparing, and prints the pin, the workspace commit, the change to the pinned packages since the pin, the totals and the refusals grouped by message. A file the pinned parser refuses is one refused item that names the parse error.
+
+### `packages/tools/src/census/rust-ranges.ts::module`
+
+The statements in which a rust range is compared with rustc's reading of it, shared by the recorder (`scripts/record-rust-ranges.ts`) and the test (`rust-ranges.test.ts`). What follows `..` is its end wherever it can begin an expression, except `{` where a struct literal can't stand, so the reading depends on the operand and on the place. The statements are every start, operator and end in every place.
+
+### `packages/tools/src/census/rust-ranges.ts::RangeContext`
+
+The name of a place a range stands in, a key of the statement templates: a condition, an argument, an index and so on.
+
+### `packages/tools/src/census/rust-ranges.ts::RANGE_CONTEXTS`
+
+Every `RangeContext`, in the order of the templates.
+
+### `packages/tools/src/census/rust-ranges.ts::RANGE_TEXTS`
+
+The text of every range: each start, none included, with each operator and each end. An end that starts with `=` or `.` has a space before it, or it would join the dots.
+
+### `packages/tools/src/census/rust-ranges.ts::rangeStatement`
+
+The statement that holds a range's text in a place.
+
+### `packages/tools/src/census/rust-ranges.ts::inFunction`
+
+A statement as the one statement of a function, the source that rustc and the generated parser both read.
+
+### `packages/tools/src/census/rust-ranges.ts::RangeReadings`
+
+The recorded fixture: the rustc version, per range text the places of each reading, and the statements given one by one with the ranges rustc reads in them. A statement rustc refuses is left out.
+
+### `packages/tools/src/census/rust-ranges.ts::readingKey`
+
+A reading as one text: the source texts of the statement's ranges, sorted, since rustc's tree and the parser's list nested ranges in different orders.

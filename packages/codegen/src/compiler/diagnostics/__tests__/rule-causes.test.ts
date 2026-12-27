@@ -745,6 +745,16 @@ describe('unverifiedRuleNames counts a vocabulary helper only when every rule re
 		expect(unverifiedRuleNames(raw(causes, references, ['source'], { _named_copy: 'source' }))).toEqual([]);
 	});
 
+	it('asks the rules that reach a copy about a reference its source does not make, and the source about one it does', () => {
+		const causes = { verified, helper: { kind: 'vocabulary' } };
+		const edited = [
+			{ from: 'verified', to: '_source_copy' },
+			{ from: '_source_copy', to: 'helper' }
+		];
+		expect(unverifiedRuleNames(raw(causes, edited, ['source'], { _source_copy: 'source' }))).toEqual([]);
+		expect(unverifiedRuleNames(raw(causes, [...edited, { from: 'source', to: 'helper' }], ['source'], { _source_copy: 'source' }))).toEqual(['helper']);
+	});
+
 	it('does not count a helper reached only through helpers that verified rules reach', () => {
 		const causes = { verified, outer: { kind: 'vocabulary' }, inner: { kind: 'vocabulary' } };
 		const references = [

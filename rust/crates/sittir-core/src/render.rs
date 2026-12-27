@@ -626,19 +626,71 @@ pub enum LineHold {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct JoinArm {
     pub previous: bool,
-    pub next: bool,
+    pub next: TokenEnds,
 }
 
 impl JoinArm {
-    pub const NONE: Self = Self { previous: false, next: false };
-    pub const PREVIOUS: Self = Self { previous: true, next: false };
-    pub const NEXT: Self = Self { previous: false, next: true };
-    pub const BOTH: Self = Self { previous: true, next: true };
+    pub const NONE: Self = Self { previous: false, next: TokenEnds::NONE };
+    pub const PREVIOUS: Self = Self { previous: true, next: TokenEnds::NONE };
+    pub const NEXT: Self = Self { previous: false, next: TokenEnds::ANY };
+    pub const BOTH: Self = Self { previous: true, next: TokenEnds::ANY };
+
+    /// This arm with its `next` only for a last token that ends in one of the
+    /// characters of `ends`, all of them ASCII punctuation. A slot that holds
+    /// either `..` or `&&a` joins what follows only after the dots.
+    ///
+    /// # Panics
+    ///
+    /// When a character of `ends` is not ASCII punctuation.
+    #[must_use]
+    pub const fn ending(self, ends: &str) -> Self {
+        Self { previous: self.previous, next: TokenEnds::of(ends) }
+    }
 
     /// Both arms' sides together.
     #[must_use]
     pub const fn or(self, other: Self) -> Self {
-        Self { previous: self.previous || other.previous, next: self.next || other.next }
+        Self { previous: self.previous || other.previous, next: TokenEnds(self.next.0 | other.next.0) }
+    }
+}
+
+/// The last characters of the tokens an arm's `next` stands for: a bit for
+/// each of the 32 ASCII punctuation characters, which are all a join pair
+/// starts with (`WordMatcher::is_join_pair`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct TokenEnds(u32);
+
+impl TokenEnds {
+    pub const NONE: Self = Self(0);
+    pub const ANY: Self = Self(u32::MAX);
+
+    const fn of(ends: &str) -> Self {
+        let bytes = ends.as_bytes();
+        let mut bits = 0;
+        let mut i = 0;
+        while i < bytes.len() {
+            let bit = Self::bit(bytes[i]);
+            assert!(bit != 0, "a join end is an ASCII punctuation character");
+            bits |= bit;
+            i += 1;
+        }
+        Self(bits)
+    }
+
+    /// Whether a token whose last character is `last` is one of them.
+    #[must_use]
+    pub const fn hold(self, last: char) -> bool {
+        last.is_ascii() && self.0 & Self::bit(last as u8) != 0
+    }
+
+    const fn bit(byte: u8) -> u32 {
+        match byte {
+            b'!'..=b'/' => 1 << (byte - b'!'),
+            b':'..=b'@' => 1 << (byte - b':' + 15),
+            b'['..=b'`' => 1 << (byte - b'[' + 22),
+            b'{'..=b'~' => 1 << (byte - b'{' + 28),
+            _ => 0,
+        }
     }
 }
 

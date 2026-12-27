@@ -163,9 +163,12 @@ export {
 	coerceToParenthesizedType as buildParenthesizedType,
 	coerceToTupleTypeElements as buildTupleTypeElements,
 	coerceToSliceType as buildSliceType,
+	coerceToClosureParametersElements as buildClosureParametersElements,
+	coerceToLabeledBlock as buildLabeledBlock,
 	coerceToAttributedElement as buildAttributedElement,
 	coerceToArrayExpressionListElements as buildArrayExpressionListElements,
 	coerceToTupleExpressionElements as buildTupleExpressionElements,
+	coerceToAttributedParameter as buildAttributedParameter,
 	coerceToIntegerLiteralDecimal as buildIntegerLiteralDecimal,
 	coerceToIntegerLiteralHex as buildIntegerLiteralHex,
 	coerceToIntegerLiteralBinary as buildIntegerLiteralBinary,
@@ -225,12 +228,8 @@ export {
 	coerceToRangePatternUpperBounded as buildRangePatternUpperBounded,
 	coerceToRangePatternBounded as buildRangePatternBounded,
 	coerceToRangePatternLowerBounded as buildRangePatternLowerBounded,
-	coerceToStructItemNamed as buildStructItemNamed,
-	coerceToStructItemTuple as buildStructItemTuple,
-	coerceToStructItemUnit as buildStructItemUnit,
 	coerceToAttributedFieldDeclaration as buildAttributedFieldDeclaration,
 	coerceToAttributedEnumVariant as buildAttributedEnumVariant,
-	coerceToAttributedParameter as buildAttributedParameter,
 	coerceToArgument as buildArgument,
 	coerceToAttributedOrderedField as buildAttributedOrderedField,
 	coerceToTypeArgument as buildTypeArgument,
@@ -243,6 +242,9 @@ export {
 	coerceToTuplePatternElements as buildTuplePatternElements,
 	coerceToArrayExpressionRepeat as buildArrayExpressionRepeat,
 	coerceToArrayExpressionList as buildArrayExpressionList,
+	coerceToStructItemNamed as buildStructItemNamed,
+	coerceToStructItemTuple as buildStructItemTuple,
+	coerceToStructItemUnit as buildStructItemUnit,
 	coerceToAttributedTypeParameter as buildAttributedTypeParameter,
 	coerceToFloatLiteral as buildFloatLiteral,
 	coerceToStringContent as buildStringContent,
@@ -394,15 +396,18 @@ export const typeArgumentsElements$seated: Seat<
 	ShadowedTextsAt<T.TypeArgumentsElements, 'items'>
 > = K.typeArgumentsElements$items(C.coerceToTypeArgumentsElements, C.coerceToTypeArgument);
 
-export const typeArguments$seated: Seat<
-	T.TypeArguments.LooseArgs,
-	ReturnType<typeof C.coerceToTypeArguments>,
-	false,
-	undefined,
-	{},
-	never,
-	ShadowedTextsAt<T.TypeArguments, 'elements'>
-> = K.typeArguments$items(C.coerceToTypeArguments, C.coerceToTypeArgument);
+export const typeArguments$seated: EmptyForm<
+	T.EmptyTypeArguments,
+	Seat<
+		T.TypeArguments.LooseArgs,
+		ReturnType<typeof C.coerceToTypeArguments>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.TypeArguments, 'elements'>
+	>
+> = withEmptyForm(K.typeArguments$items(C.coerceToTypeArguments, C.coerceToTypeArgument));
 
 export const argumentsElements$seated: Seat<
 	T.ArgumentsElements.LooseArgs,
@@ -451,6 +456,15 @@ export const parametersElements$seated: Seat<
 	never,
 	ShadowedTextsAt<T.ParametersElements, 'items'>
 > = K.parametersElements$items(C.coerceToParametersElements, C.coerceToAttributedParameter);
+
+export const rangeExpressionUpperBounded$seated: Seat<
+	T.RangeExpressionUpperBounded.LooseArgs,
+	ReturnType<typeof C.coerceToRangeExpressionUpperBounded>
+> = K.rangeExpressionUpperBounded$$default(
+	C.coerceToRangeExpressionUpperBounded,
+	TSKindId.RangeExpressionUpperBounded,
+	{}
+);
 
 export const matchArmExpression$seated: Seat<
 	T.MatchArmExpression.LooseArgs,

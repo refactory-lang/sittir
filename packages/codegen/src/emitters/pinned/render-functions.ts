@@ -2,7 +2,7 @@ import { Delimiter } from '@sittir/model/delimiter';
 import type * as Rust from '@sittir/rust';
 import type {
 	FixedLiteralFunctionInput,
-	JoinArmMember,
+	JoinArmInput,
 	LeafFunctionInput,
 	RenderFunctionInput,
 	RenderListInput,
@@ -24,7 +24,7 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 	const inLayout = (name: string) => coreMember('layout', 'BodyLayout', name);
 	const ofItems = (name: string) => coreMember('view', 'SlotItems', name);
 	const maybeOption = (name: string | undefined) => (name === undefined ? 'None' : some(option(name)));
-	const joinArm = (arm: JoinArmMember) => coreMember('render', 'JoinArm', arm);
+	const joinArm = ({ arm, ends }: JoinArmInput) => (ends === undefined ? coreMember('render', 'JoinArm', arm) : on(coreMember('render', 'JoinArm', arm), 'ending', str(ends)));
 	const kindSlice = (ids: readonly number[]) => ref(array(ids.map(kindId)));
 	const sinkRead = () => ref(t.unaryExpression({ operator: kinds.Star, argument: 'w' }));
 
@@ -51,7 +51,7 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 			case 'text':
 				return [tried(sink('text', str(statement.text)))];
 			case 'joinArm':
-				return [done(sink('join_arm', joinArm(statement.arm)))];
+				return [done(sink('join_arm', joinArm(statement)))];
 			case 'seam':
 				return [done(sink(statement.lexeme === true ? 'lexeme_seam' : 'seam', layoutKinds(statement.kinds)))];
 			case 'site':

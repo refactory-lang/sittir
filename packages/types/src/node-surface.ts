@@ -263,25 +263,37 @@ type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
  * A node of a kind the slot holds reads as itself, a config as the node it builds, with the slots of a fold read the same
  * way, and text and scalars as the kinds they build. A list item that may be `undefined` reads as `undefined` too, which
  * no list of nodes takes. A wrapper the slot reads through reads as what its own accessor gives. What the types can't tell
- * reads as the slot does, `Read`: a config of such a wrapper, or a config with no kind. A fold's config more than four configs down reads as the slot's node of
+ * reads as the slot does, `Read`: a config of such a wrapper, a config with no kind, or an array where the slot names no list for one. A fold's config more than four configs down reads as the slot's node of
  * that fold; the builder's parameter has already refused one the slot doesn't hold. A value typed `any` reads as `any`,
  * which passes everywhere. An array of unknown length may be empty: where the slot may be absent it reads as absent or as
  * the slot's list, and elsewhere as an array of any length, which a slot that needs an item doesn't take. Text known only
  * at run time reads as the leaf text builds, though it may spell a keyword.
  *
  * @typeParam V - the value given.
- * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds. `through` names, by kind id, the accessor of a wrapper the slot reads through.
+ * @typeParam Slot - what text builds there: `texts` maps a keyword's text to its kind id, and `leaf` is the leaf other text builds. `through` names, by kind id, the accessor of a wrapper the slot reads through. `list` is the kind id of the list an array builds there.
  * @typeParam Read - what the slot reads: on any node of the fold, or on the node a config was given for where a config is nested.
  * @typeParam Facts - the grammar's nodes by kind id, its leaves' scalars, and its folds' slots.
  * @typeParam Depth - the configs of folds already opened on the way to this value.
  */
 export type FoldRead<V, Slot, Read, Facts extends FoldFacts, Depth extends FoldDepth = []> = 0 extends 1 & V
 	? V
-	: [ListIn<Read>] extends [never]
+	: Slot extends { readonly list: infer Id }
 		? V extends unknown
-			? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+			? V extends { readonly $type: unknown }
+				? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+				: V extends readonly unknown[]
+					? FoldListed<V, Id, Slot, Read, Facts, Depth>
+					: FoldValue<V, Slot, Read, Facts, Read, Depth>
 			: never
-		: FoldList<V, Slot, Read, ListIn<Read>, Facts, Depth>;
+		: [ListIn<Read>] extends [never]
+			? V extends unknown
+				? FoldThrough<V, Slot, FoldValue<V, Slot, Read, Facts, Read, Depth>>
+				: never
+			: FoldList<V, Slot, Read, ListIn<Read>, Facts, Depth>;
+type FoldListed<V extends readonly unknown[], Id, Slot, Read, Facts extends FoldFacts, Depth extends FoldDepth> = V extends readonly never[]
+	? OrElse<EmptyIn<Read>, Read>
+	: FoldValue<{ readonly $type: Id } & { readonly [P in keyof FoldMember<Facts['slots'], Id>]: V }, Slot, Read, Facts, Read, Depth> | ([] extends V ? EmptyIn<Read> : never);
+type EmptyIn<Read> = Extract<Read, undefined | readonly never[]>;
 type FoldThrough<V, Slot, Otherwise> = Slot extends { readonly through: infer Through }
 	? V extends NodeMarker & { readonly $type: infer Id extends keyof Through }
 		? ReadAt<V, Through[Id] & PropertyKey>
@@ -381,14 +393,16 @@ type FoldSpread<A, Self> = A extends readonly unknown[]
 type FoldSelf<Id, SelfHeld extends boolean> = SelfHeld extends true ? { readonly $type: Id } & { readonly [K in keyof HoldsSource | keyof HoldsTree]?: never } : { readonly $type: Id };
 /** What the arguments of a fold builder over a list give, as a config of its one slot `Slot`: past a leading options object when `Options`, the arguments, one array of them, or a lone config holding them when `Keyed`. A lone node or config of the fold `Id` itself is given as it is; where the fold holds its own kind (`SelfHeld`), such a node is an item. */
 export type FoldItems<A, Id, Slot extends PropertyKey, Options extends boolean = false, Keyed extends boolean = false, SelfHeld extends boolean = false> = FoldArguments<AfterOptions<A, Options, Slot>, Id, Slot, Keyed, SelfHeld>;
-/** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
+/** What the one value of a fold builder over one slot `Slot` gives, as a config of that slot. A config that holds the slot, and a node or config of the fold `Id` itself, are given as they are; a config with no keys gives nothing; where the fold holds its own kind (`SelfHeld`), such a node is the slot's value. */
 export type FoldGiven<I, Id, Slot extends PropertyKey, SelfHeld extends boolean = false> = I extends FoldSelf<Id, SelfHeld>
 	? I
 	: I extends { readonly $type: unknown } | string
 		? { readonly [P in Slot]: I }
 		: I extends { readonly [P in Slot]: unknown }
 			? I
-			: { readonly [P in Slot]: I };
+			: [keyof I] extends [never]
+				? {}
+				: { readonly [P in Slot]: I };
 /** What a fold builder returns for the slots `Given`: the node of the fold `Id` with each slot read as {@link FoldRead} reads it, `Given` itself when it is already such a node, and any node of the fold when nothing is known of the input. */
 export type FoldBuilt<Given, Id, Facts extends FoldFacts> = [Given] extends [infer Known] ? FoldBuiltFrom<Known, Id, Facts> : never;
 type FoldBuiltFrom<Given, Id, Facts extends FoldFacts> = [Given] extends [never]
@@ -994,7 +1008,7 @@ type KeySetter<G, K, Result> = K extends keyof SlotHintsOf<G>
 	? SlotRest<G, K> extends true
 		? SlotInput<G, K> extends infer Rest extends readonly unknown[]
 			? Admit<WidenElements<Rest, PlacedItemAt<G, K>>> extends infer Admitted extends readonly unknown[]
-				? AdmitsEach<Admitted, Result, SetterWordsAt<G, K>>
+				? AdmitsEach<Admitted, Result, SetterWordsAt<G, K>> & AdmitsList<ListItems<Admitted>, Result, SetterWordsAt<G, K>>
 				: never
 			: never
 		: SlotOptional<G, K> extends true

@@ -20,7 +20,8 @@ const fns = engine.parse('async fn a() {}').$query().$descendants.ofType(engine.
 declare const items: View<T.FunctionItem.Parsed | T.TraitItem.Parsed>;
 
 export function flags(): unknown[] {
-	expectTrue<Equals<ModifierNameOf<T.FunctionItem.Parsed>, 'async' | 'const' | 'unsafe' | 'default'>>();
+	expectTrue<Equals<ModifierNameOf<T.FunctionItem.Parsed>, 'async' | 'const' | 'unsafe'>>();
+	expectTrue<Equals<ModifierNameOf<T.MethodDeclaration.Parsed>, 'async' | 'const' | 'unsafe' | 'default'>>();
 	expectTrue<Equals<ModifierNameOf<T.FunctionItem.Parsed | T.TraitItem.Parsed>, 'unsafe'>>();
 	expectTrue<Equals<ModifierNameOf<T.Block.Parsed>, never>>();
 	return [

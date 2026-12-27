@@ -40,7 +40,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -72,11 +76,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "body"
 		},
 		{
 			"kind": "seam",
@@ -277,7 +277,8 @@
 							"name": "optional",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "?"
 							}
 						},
 						{
@@ -429,28 +430,6 @@
 			"field": "ambient_declaration_after"
 		}
 	],
-	"ambient_declaration_global": [
-		{
-			"kind": "seam",
-			"field": "ambient_declaration_global_before"
-		},
-		{
-			"kind": "text",
-			"text": "global"
-		},
-		{
-			"kind": "seam",
-			"field": "global_keyword_after"
-		},
-		{
-			"kind": "slot",
-			"name": "body"
-		},
-		{
-			"kind": "seam",
-			"field": "ambient_declaration_global_after"
-		}
-	],
 	"and_type_expression": [
 		{
 			"kind": "seam",
@@ -458,11 +437,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "types"
 		},
 		{
 			"kind": "seam",
@@ -487,7 +462,8 @@
 			"name": "elements",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -521,7 +497,8 @@
 			"name": "elements",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -552,11 +529,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "elements",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "elements"
 		},
 		{
 			"kind": "seam",
@@ -633,7 +606,8 @@
 			"name": "content",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "<"
 			}
 		},
 		{
@@ -653,7 +627,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -690,11 +665,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -755,7 +726,8 @@
 			"name": "left",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "!"
 			}
 		},
 		{
@@ -779,7 +751,8 @@
 			"name": "right",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -797,7 +770,8 @@
 			"name": "name",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "!"
 			}
 		},
 		{
@@ -821,7 +795,8 @@
 			"name": "default",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -855,7 +830,8 @@
 			"name": "right",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -881,7 +857,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "!+-/<"
 			}
 		},
 		{
@@ -925,7 +902,8 @@
 			"name": "operator",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": true,
+				"ends": "+-/<"
 			}
 		},
 		{
@@ -955,7 +933,8 @@
 			"name": "right",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -989,7 +968,8 @@
 			"name": "right",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -1053,7 +1033,8 @@
 							"name": "type_arguments",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "<"
 							}
 						}
 					]
@@ -1282,7 +1263,11 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "name"
+							"name": "name",
+							"join": {
+								"previous": true,
+								"next": false
+							}
 						}
 					]
 				}
@@ -1318,11 +1303,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "body"
 		},
 		{
 			"kind": "seam",
@@ -1450,7 +1431,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -1482,11 +1467,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "body"
 		},
 		{
 			"kind": "if",
@@ -1628,7 +1609,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -1667,11 +1649,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "extends_type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "extends_type"
 		},
 		{
 			"kind": "seam",
@@ -1694,7 +1672,7 @@
 			"name": "consequence",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": false
 			}
 		},
 		{
@@ -1711,11 +1689,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "alternative",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "alternative"
 		},
 		{
 			"kind": "seam",
@@ -1733,11 +1707,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -1822,11 +1792,19 @@
 			"field": "constructor_declaration_before"
 		},
 		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
 					"test": "accessibility_modifier",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_before"
+						},
 						{
 							"kind": "slot",
 							"name": "accessibility_modifier"
@@ -1857,6 +1835,57 @@
 		{
 			"kind": "seam",
 			"field": "constructor_declaration_after"
+		}
+	],
+	"constructor_signature": [
+		{
+			"kind": "seam",
+			"field": "constructor_signature_before"
+		},
+		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "accessibility_modifier",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_before"
+						},
+						{
+							"kind": "slot",
+							"name": "accessibility_modifier"
+						},
+						{
+							"kind": "seam",
+							"field": "accessibility_modifier_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "text",
+			"text": "constructor"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "parameters"
+		},
+		{
+			"kind": "slot",
+			"name": "terminator"
+		},
+		{
+			"kind": "seam",
+			"field": "constructor_signature_after"
 		}
 	],
 	"constructor_type": [
@@ -1902,11 +1931,7 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "type_parameters",
-							"join": {
-								"previous": false,
-								"next": true
-							}
+							"name": "type_parameters"
 						}
 					]
 				}
@@ -1930,11 +1955,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -2068,11 +2089,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -2097,7 +2114,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2153,7 +2171,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2187,7 +2206,8 @@
 			"name": "value",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2316,6 +2336,100 @@
 			"name": "content"
 		}
 	],
+	"export_assignment_default": [
+		{
+			"kind": "seam",
+			"field": "export_assignment_default_before"
+		},
+		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "export"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_after"
+		},
+		{
+			"kind": "seam",
+			"field": "default_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "default"
+		},
+		{
+			"kind": "seam",
+			"field": "default_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "value",
+			"join": {
+				"previous": false,
+				"next": true,
+				"ends": "+-"
+			}
+		},
+		{
+			"kind": "slot",
+			"name": "terminator"
+		},
+		{
+			"kind": "seam",
+			"field": "export_assignment_default_after"
+		}
+	],
+	"export_assignment_equals": [
+		{
+			"kind": "seam",
+			"field": "export_assignment_equals_before"
+		},
+		{
+			"kind": "text",
+			"text": "export"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_after"
+		},
+		{
+			"kind": "seam",
+			"field": "equals_before"
+		},
+		{
+			"kind": "text",
+			"text": "="
+		},
+		{
+			"kind": "seam",
+			"field": "equals_after"
+		},
+		{
+			"kind": "slot",
+			"name": "value",
+			"join": {
+				"previous": false,
+				"next": true,
+				"ends": "+-"
+			}
+		},
+		{
+			"kind": "slot",
+			"name": "terminator"
+		},
+		{
+			"kind": "seam",
+			"field": "export_assignment_equals_after"
+		}
+	],
 	"export_clause": [
 		{
 			"kind": "seam",
@@ -2356,10 +2470,18 @@
 			"field": "export_clause_after"
 		}
 	],
-	"export_specifier": [
+	"export_declaration_all": [
 		{
 			"kind": "seam",
-			"field": "export_specifier_before"
+			"field": "export_declaration_all_before"
+		},
+		{
+			"kind": "text",
+			"text": "export"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_after"
 		},
 		{
 			"kind": "if",
@@ -2367,6 +2489,10 @@
 				{
 					"test": "type_only",
 					"body": [
+						{
+							"kind": "seam",
+							"field": "type_only_before"
+						},
 						{
 							"kind": "slot",
 							"name": "type_only"
@@ -2380,96 +2506,32 @@
 			]
 		},
 		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "alias",
-					"body": [
-						{
-							"kind": "seam",
-							"field": "as_keyword_before"
-						},
-						{
-							"kind": "text",
-							"text": "as"
-						},
-						{
-							"kind": "seam",
-							"field": "as_keyword_after"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "alias",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "alias"
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"kind": "seam",
-			"field": "export_specifier_after"
-		}
-	],
-	"export_specifiers": [
-		{
-			"kind": "seam",
-			"field": "export_specifiers_before"
-		},
-		{
-			"kind": "slot",
-			"name": "item"
-		},
-		{
-			"kind": "seam",
-			"field": "export_specifiers_after"
-		}
-	],
-	"export_statement_assignment": [
-		{
-			"kind": "seam",
-			"field": "export_statement_assignment_before"
+			"field": "star_before"
 		},
 		{
 			"kind": "text",
-			"text": "export"
+			"text": "*"
 		},
 		{
 			"kind": "seam",
-			"field": "export_keyword_after"
+			"field": "star_after"
 		},
 		{
 			"kind": "seam",
-			"field": "eq_before"
+			"field": "from_keyword_before"
 		},
 		{
 			"kind": "text",
-			"text": "="
+			"text": "from"
 		},
 		{
 			"kind": "seam",
-			"field": "eq_after"
+			"field": "from_keyword_after"
 		},
 		{
 			"kind": "slot",
-			"name": "value",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "source"
 		},
 		{
 			"kind": "slot",
@@ -2477,87 +2539,13 @@
 		},
 		{
 			"kind": "seam",
-			"field": "export_statement_assignment_after"
+			"field": "export_declaration_all_after"
 		}
 	],
-	"export_statement_default_declaration": [
+	"export_declaration_from": [
 		{
 			"kind": "seam",
-			"field": "export_statement_default_declaration_before"
-		},
-		{
-			"kind": "slot",
-			"name": "attributes"
-		},
-		{
-			"kind": "seam",
-			"field": "export_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "export"
-		},
-		{
-			"kind": "seam",
-			"field": "export_keyword_after"
-		},
-		{
-			"kind": "slot",
-			"name": "content"
-		},
-		{
-			"kind": "seam",
-			"field": "export_statement_default_declaration_after"
-		}
-	],
-	"export_statement_default_declaration_default": [
-		{
-			"kind": "seam",
-			"field": "export_statement_default_declaration_default_before"
-		},
-		{
-			"kind": "text",
-			"text": "default"
-		},
-		{
-			"kind": "seam",
-			"field": "default_keyword_after"
-		},
-		{
-			"kind": "slot",
-			"name": "content",
-			"join": {
-				"previous": false,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "export_statement_default_declaration_default_after"
-		}
-	],
-	"export_statement_default_declaration_default_value": [
-		{
-			"kind": "seam",
-			"field": "export_statement_default_declaration_default_value_before"
-		},
-		{
-			"kind": "slot",
-			"name": "value"
-		},
-		{
-			"kind": "slot",
-			"name": "automatic_semicolon"
-		},
-		{
-			"kind": "seam",
-			"field": "export_statement_default_declaration_default_value_after"
-		}
-	],
-	"export_statement_default_from": [
-		{
-			"kind": "seam",
-			"field": "export_statement_default_from_before"
+			"field": "export_declaration_from_before"
 		},
 		{
 			"kind": "text",
@@ -2591,7 +2579,23 @@
 		},
 		{
 			"kind": "slot",
-			"name": "content"
+			"name": "export_clause"
+		},
+		{
+			"kind": "seam",
+			"field": "from_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "from"
+		},
+		{
+			"kind": "seam",
+			"field": "from_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "source"
 		},
 		{
 			"kind": "slot",
@@ -2599,101 +2603,95 @@
 		},
 		{
 			"kind": "seam",
-			"field": "export_statement_default_from_after"
+			"field": "export_declaration_from_after"
 		}
 	],
-	"export_statement_default_from_all": [
+	"export_declaration_named": [
 		{
 			"kind": "seam",
-			"field": "export_statement_default_from_all_before"
+			"field": "export_declaration_named_before"
 		},
 		{
 			"kind": "text",
-			"text": "*"
+			"text": "export"
 		},
 		{
 			"kind": "seam",
-			"field": "star_after"
-		},
-		{
-			"kind": "seam",
-			"field": "from_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "from"
-		},
-		{
-			"kind": "seam",
-			"field": "from_keyword_after"
-		},
-		{
-			"kind": "slot",
-			"name": "source"
-		},
-		{
-			"kind": "seam",
-			"field": "export_statement_default_from_all_after"
-		}
-	],
-	"export_statement_default_from_named": [
-		{
-			"kind": "seam",
-			"field": "export_statement_default_from_named_before"
-		},
-		{
-			"kind": "slot",
-			"name": "export_clause"
+			"field": "export_keyword_after"
 		},
 		{
 			"kind": "if",
 			"arms": [
 				{
-					"test": "source",
+					"test": "type_only",
 					"body": [
 						{
 							"kind": "seam",
-							"field": "from_keyword_before"
+							"field": "type_only_before"
 						},
 						{
-							"kind": "text",
-							"text": "from"
+							"kind": "slot",
+							"name": "type_only"
 						},
 						{
 							"kind": "seam",
-							"field": "from_keyword_after"
-						},
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "source",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "source"
-										}
-									]
-								}
-							]
+							"field": "type_only_after"
 						}
 					]
 				}
 			]
 		},
 		{
-			"kind": "seam",
-			"field": "export_statement_default_from_named_after"
-		}
-	],
-	"export_statement_default_from_namespace": [
-		{
-			"kind": "seam",
-			"field": "export_statement_default_from_namespace_before"
+			"kind": "slot",
+			"name": "export_clause"
 		},
 		{
 			"kind": "slot",
-			"name": "namespace_export"
+			"name": "terminator"
+		},
+		{
+			"kind": "seam",
+			"field": "export_declaration_named_after"
+		}
+	],
+	"export_declaration_namespace": [
+		{
+			"kind": "seam",
+			"field": "export_declaration_namespace_before"
+		},
+		{
+			"kind": "text",
+			"text": "export"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_after"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "type_only",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "type_only_before"
+						},
+						{
+							"kind": "slot",
+							"name": "type_only"
+						},
+						{
+							"kind": "seam",
+							"field": "type_only_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "slot",
+			"name": "names"
 		},
 		{
 			"kind": "seam",
@@ -2712,8 +2710,94 @@
 			"name": "source"
 		},
 		{
+			"kind": "slot",
+			"name": "terminator"
+		},
+		{
 			"kind": "seam",
-			"field": "export_statement_default_from_namespace_after"
+			"field": "export_declaration_namespace_after"
+		}
+	],
+	"export_specifier": [
+		{
+			"kind": "seam",
+			"field": "export_specifier_before"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "type_only",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "type_only"
+						},
+						{
+							"kind": "seam",
+							"field": "type_only_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "local",
+					"body": [
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "local",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "local"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "seam",
+							"field": "as_keyword_before"
+						},
+						{
+							"kind": "text",
+							"text": "as"
+						},
+						{
+							"kind": "seam",
+							"field": "as_keyword_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "export_specifier_after"
+		}
+	],
+	"export_specifiers": [
+		{
+			"kind": "seam",
+			"field": "export_specifiers_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item"
+		},
+		{
+			"kind": "seam",
+			"field": "export_specifiers_after"
 		}
 	],
 	"export_statement_namespace_export": [
@@ -2766,6 +2850,78 @@
 			"field": "export_statement_namespace_export_after"
 		}
 	],
+	"exported_declaration_default": [
+		{
+			"kind": "seam",
+			"field": "exported_declaration_default_before"
+		},
+		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "export"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_after"
+		},
+		{
+			"kind": "seam",
+			"field": "default_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "default"
+		},
+		{
+			"kind": "seam",
+			"field": "default_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "declaration"
+		},
+		{
+			"kind": "seam",
+			"field": "exported_declaration_default_after"
+		}
+	],
+	"exported_declaration_plain": [
+		{
+			"kind": "seam",
+			"field": "exported_declaration_plain_before"
+		},
+		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_before"
+		},
+		{
+			"kind": "text",
+			"text": "export"
+		},
+		{
+			"kind": "seam",
+			"field": "export_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "declaration"
+		},
+		{
+			"kind": "seam",
+			"field": "exported_declaration_plain_after"
+		}
+	],
 	"expression_statement": [
 		{
 			"kind": "seam",
@@ -2776,7 +2932,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2806,7 +2963,8 @@
 			"name": "types",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -2834,7 +2992,8 @@
 							"name": "type_arguments",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "<"
 							}
 						}
 					]
@@ -3080,7 +3239,8 @@
 			"name": "iterable",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -3100,7 +3260,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -3226,7 +3387,8 @@
 			"name": "initializer",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -3261,7 +3423,8 @@
 			"name": "condition",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -3301,7 +3464,8 @@
 							"name": "increment",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "+-"
 							}
 						}
 					]
@@ -3325,7 +3489,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -3354,11 +3519,7 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "elements",
-							"join": {
-								"previous": false,
-								"next": true
-							}
+							"name": "elements"
 						}
 					]
 				}
@@ -3753,11 +3914,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "return_type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "return_type"
 		},
 		{
 			"kind": "seam",
@@ -3979,19 +4136,46 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "type",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "slot",
 			"name": "type_arguments",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "<"
 			}
 		},
 		{
 			"kind": "seam",
 			"field": "generic_type_after"
+		}
+	],
+	"global_module_declaration": [
+		{
+			"kind": "seam",
+			"field": "global_module_declaration_before"
+		},
+		{
+			"kind": "text",
+			"text": "global"
+		},
+		{
+			"kind": "seam",
+			"field": "global_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "body"
+		},
+		{
+			"kind": "seam",
+			"field": "global_module_declaration_after"
 		}
 	],
 	"hash_bang_line": [
@@ -4029,7 +4213,8 @@
 			"name": "consequence",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -4066,11 +4251,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -4337,10 +4518,10 @@
 			"field": "import_clause_group_after"
 		}
 	],
-	"import_specifier_name": [
+	"import_specifier": [
 		{
 			"kind": "seam",
-			"field": "import_specifier_name_before"
+			"field": "import_specifier_before"
 		},
 		{
 			"kind": "if",
@@ -4361,32 +4542,36 @@
 			]
 		},
 		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "import_specifier_name_after"
-		}
-	],
-	"import_specifier_renamed": [
-		{
-			"kind": "seam",
-			"field": "import_specifier_renamed_before"
-		},
-		{
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_only",
+					"test": "export",
 					"body": [
 						{
-							"kind": "slot",
-							"name": "type_only"
+							"kind": "if",
+							"arms": [
+								{
+									"test": "export",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "export"
+										}
+									]
+								}
+							]
 						},
 						{
 							"kind": "seam",
-							"field": "type_only_after"
+							"field": "as_keyword_before"
+						},
+						{
+							"kind": "text",
+							"text": "as"
+						},
+						{
+							"kind": "seam",
+							"field": "as_keyword_after"
 						}
 					]
 				}
@@ -4394,27 +4579,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "export"
-		},
-		{
-			"kind": "seam",
-			"field": "as_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "as"
-		},
-		{
-			"kind": "seam",
-			"field": "as_keyword_after"
-		},
-		{
-			"kind": "slot",
 			"name": "name"
 		},
 		{
 			"kind": "seam",
-			"field": "import_specifier_renamed_after"
+			"field": "import_specifier_after"
 		}
 	],
 	"import_specifiers": [
@@ -4647,7 +4816,8 @@
 							"name": "type_arguments",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "<"
 							}
 						}
 					]
@@ -4815,11 +4985,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "index_type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "index_type"
 		},
 		{
 			"kind": "seam",
@@ -4857,11 +5023,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -4883,7 +5045,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -4911,11 +5077,7 @@
 									"body": [
 										{
 											"kind": "slot",
-											"name": "bounds",
-											"join": {
-												"previous": false,
-												"next": true
-											}
+											"name": "bounds"
 										}
 									]
 								}
@@ -4944,7 +5106,8 @@
 			"name": "type_arguments",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "<"
 			}
 		},
 		{
@@ -4958,16 +5121,12 @@
 			"field": "object_type_before"
 		},
 		{
-			"kind": "slot",
-			"name": "opening",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"kind": "text",
+			"text": "{"
 		},
 		{
 			"kind": "seam",
-			"field": "opening_after"
+			"field": "lbrace_after"
 		},
 		{
 			"kind": "if",
@@ -4985,15 +5144,11 @@
 		},
 		{
 			"kind": "seam",
-			"field": "closing_before"
+			"field": "rbrace_before"
 		},
 		{
-			"kind": "slot",
-			"name": "closing",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"kind": "text",
+			"text": "}"
 		},
 		{
 			"kind": "seam",
@@ -5015,7 +5170,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -5047,11 +5206,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "body",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "body"
 		},
 		{
 			"kind": "seam",
@@ -5120,7 +5275,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -5205,11 +5361,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "index_type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "index_type"
 		},
 		{
 			"kind": "seam",
@@ -5294,11 +5446,7 @@
 									"body": [
 										{
 											"kind": "slot",
-											"name": "name_type",
-											"join": {
-												"previous": false,
-												"next": true
-											}
+											"name": "name_type"
 										}
 									]
 								}
@@ -5458,7 +5606,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -5474,11 +5626,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "bounds",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "bounds"
 		},
 		{
 			"kind": "seam",
@@ -5769,7 +5917,8 @@
 							"name": "optional",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "?"
 							}
 						},
 						{
@@ -5791,7 +5940,8 @@
 							"name": "type_parameters",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "<"
 							}
 						}
 					]
@@ -6179,7 +6329,8 @@
 							"name": "optional",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "?"
 							}
 						},
 						{
@@ -6355,6 +6506,59 @@
 			"field": "module_after"
 		}
 	],
+	"module_block": [
+		{
+			"kind": "seam",
+			"field": "module_block_before"
+		},
+		{
+			"kind": "text",
+			"text": "{"
+		},
+		{
+			"kind": "seam",
+			"field": "lbrace_after"
+		},
+		{
+			"kind": "slot",
+			"name": "statements",
+			"join": {
+				"previous": false,
+				"next": true,
+				"ends": "!+-/<"
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "rbrace_before"
+		},
+		{
+			"kind": "text",
+			"text": "}"
+		},
+		{
+			"kind": "seam",
+			"field": "rbrace_after"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "terminator",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "terminator"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "module_block_after"
+		}
+	],
 	"named_imports": [
 		{
 			"kind": "seam",
@@ -6478,11 +6682,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "callee",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "callee"
 		},
 		{
 			"kind": "if",
@@ -6495,7 +6695,8 @@
 							"name": "type_arguments",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "<"
 							}
 						}
 					]
@@ -6919,7 +7120,8 @@
 			"name": "default",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -7001,16 +7203,12 @@
 			"field": "object_type_before"
 		},
 		{
-			"kind": "slot",
-			"name": "opening",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"kind": "text",
+			"text": "{"
 		},
 		{
 			"kind": "seam",
-			"field": "opening_after"
+			"field": "lbrace_after"
 		},
 		{
 			"kind": "if",
@@ -7028,15 +7226,11 @@
 		},
 		{
 			"kind": "seam",
-			"field": "closing_before"
+			"field": "rbrace_before"
 		},
 		{
-			"kind": "slot",
-			"name": "closing",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"kind": "text",
+			"text": "}"
 		},
 		{
 			"kind": "seam",
@@ -7129,7 +7323,8 @@
 			"name": "name",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "/"
 			}
 		},
 		{
@@ -7191,7 +7386,8 @@
 											"name": "value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -7222,11 +7418,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "?",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "?"
 		},
 		{
 			"kind": "seam",
@@ -7274,11 +7466,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "types",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "types"
 		},
 		{
 			"kind": "seam",
@@ -7311,7 +7499,8 @@
 			"name": "value",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -7342,11 +7531,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "value"
 		},
 		{
 			"kind": "seam",
@@ -7371,7 +7556,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -7405,7 +7591,8 @@
 			"name": "type",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "-"
 			}
 		},
 		{
@@ -7458,7 +7645,8 @@
 			"name": "statements",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "!+-/<"
 			}
 		},
 		{
@@ -7574,7 +7762,8 @@
 							"name": "optional",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "?"
 							}
 						},
 						{
@@ -7760,7 +7949,8 @@
 											"name": "value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -8060,7 +8250,8 @@
 											"name": "value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -8121,11 +8312,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -8254,7 +8441,8 @@
 											"name": "value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -8268,6 +8456,128 @@
 		{
 			"kind": "seam",
 			"field": "receiver_parameter_declaration_after"
+		}
+	],
+	"reexport_clause": [
+		{
+			"kind": "seam",
+			"field": "reexport_clause_before"
+		},
+		{
+			"kind": "text",
+			"text": "{"
+		},
+		{
+			"kind": "seam",
+			"field": "lbrace_after"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "specifiers",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "specifiers"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "rbrace_before"
+		},
+		{
+			"kind": "text",
+			"text": "}"
+		},
+		{
+			"kind": "seam",
+			"field": "reexport_clause_after"
+		}
+	],
+	"reexport_specifier": [
+		{
+			"kind": "seam",
+			"field": "reexport_specifier_before"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "type_only",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "type_only"
+						},
+						{
+							"kind": "seam",
+							"field": "type_only_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "export",
+					"body": [
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "export",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "export"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "seam",
+							"field": "as_keyword_before"
+						},
+						{
+							"kind": "text",
+							"text": "as"
+						},
+						{
+							"kind": "seam",
+							"field": "as_keyword_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "reexport_specifier_after"
+		}
+	],
+	"reexport_specifiers": [
+		{
+			"kind": "seam",
+			"field": "reexport_specifiers_before"
+		},
+		{
+			"kind": "slot",
+			"name": "item"
+		},
+		{
+			"kind": "seam",
+			"field": "reexport_specifiers_after"
 		}
 	],
 	"regex": [
@@ -8284,11 +8594,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "pattern",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "pattern"
 		},
 		{
 			"kind": "text",
@@ -8385,7 +8691,8 @@
 			"name": "name",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "/"
 			}
 		},
 		{
@@ -8435,7 +8742,8 @@
 											"name": "value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -8466,11 +8774,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "lhs_expression",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "lhs_expression"
 		},
 		{
 			"kind": "seam",
@@ -8495,7 +8799,8 @@
 			"name": "type",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "-"
 			}
 		},
 		{
@@ -8527,7 +8832,8 @@
 							"name": "expression",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "+-"
 							}
 						}
 					]
@@ -8566,11 +8872,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -8587,7 +8889,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -8747,7 +9050,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -8773,7 +9077,8 @@
 			"name": "statements",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "!+-/<"
 			}
 		},
 		{
@@ -8905,7 +9210,8 @@
 			"name": "index",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -8969,7 +9275,8 @@
 			"name": "labels",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -8989,7 +9296,8 @@
 			"name": "statements",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "!+-/<"
 			}
 		},
 		{
@@ -9027,7 +9335,8 @@
 			"name": "statements",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "!+-/<"
 			}
 		},
 		{
@@ -9125,7 +9434,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -9151,7 +9461,8 @@
 			"name": "type",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "-"
 			}
 		},
 		{
@@ -9178,11 +9489,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "?",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "?"
 		},
 		{
 			"kind": "seam",
@@ -9193,7 +9500,8 @@
 			"name": "consequence",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -9213,7 +9521,8 @@
 			"name": "alternative",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -9239,7 +9548,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -9343,7 +9653,8 @@
 							"name": "tuple_type_members",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "-"
 							}
 						}
 					]
@@ -9370,11 +9681,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "item",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "item"
 		},
 		{
 			"kind": "seam",
@@ -9396,7 +9703,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -9426,11 +9737,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "value"
 		},
 		{
 			"kind": "slot",
@@ -9459,7 +9766,8 @@
 			"name": "type",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "-"
 			}
 		},
 		{
@@ -9489,7 +9797,8 @@
 			"name": "types",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": true,
+				"ends": "-"
 			}
 		},
 		{
@@ -9523,7 +9832,7 @@
 			"name": "type",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": false
 			}
 		},
 		{
@@ -9543,7 +9852,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -9575,8 +9885,56 @@
 			]
 		},
 		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "contravariant",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "contravariant_before"
+						},
+						{
+							"kind": "slot",
+							"name": "contravariant"
+						},
+						{
+							"kind": "seam",
+							"field": "contravariant_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "covariant",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "covariant_before"
+						},
+						{
+							"kind": "slot",
+							"name": "covariant"
+						},
+						{
+							"kind": "seam",
+							"field": "covariant_after"
+						}
+					]
+				}
+			]
+		},
+		{
 			"kind": "slot",
-			"name": "name"
+			"name": "name",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "if",
@@ -9678,11 +10036,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "type"
 		},
 		{
 			"kind": "seam",
@@ -9747,7 +10101,8 @@
 			"name": "type_arguments",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "<"
 			}
 		},
 		{
@@ -9844,11 +10199,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "item",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "item"
 		},
 		{
 			"kind": "seam",
@@ -9865,7 +10216,8 @@
 			"name": "operator",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -9897,7 +10249,8 @@
 			"name": "argument",
 			"join": {
 				"previous": true,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -9945,7 +10298,8 @@
 			"name": "argument",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -10109,7 +10463,8 @@
 											"name": "value",
 											"join": {
 												"previous": false,
-												"next": true
+												"next": true,
+												"ends": "+-"
 											}
 										}
 									]
@@ -10147,7 +10502,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -10177,7 +10533,8 @@
 			"name": "body",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{
@@ -10209,7 +10566,8 @@
 							"name": "expression",
 							"join": {
 								"previous": false,
-								"next": true
+								"next": true,
+								"ends": "+-/<"
 							}
 						}
 					]
@@ -10239,7 +10597,8 @@
 			"name": "expression",
 			"join": {
 				"previous": false,
-				"next": true
+				"next": true,
+				"ends": "+-"
 			}
 		},
 		{

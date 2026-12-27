@@ -183,7 +183,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('namedImports builds the parent', () => {
 			const node = ir.importClause.namedImports(
 				ir.importSpecifiers({
-					$type: TSKindId.ImportSpecifierName,
+					$type: TSKindId.ImportSpecifier,
 					name: { $type: TSKindId.Identifier, text: 'test' } as never
 				} as never) as never
 			);
@@ -223,7 +223,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
 				importClauseGroup: [
 					ir.importSpecifiers({
-						$type: TSKindId.ImportSpecifierName,
+						$type: TSKindId.ImportSpecifier,
 						name: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never) as never
 				]
@@ -257,6 +257,29 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render does not throw on minimal config', () => {
 			const node = ir.namedImports();
 			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
+	describe('import_specifier', () => {
+		it('factory produces correct type', () => {
+			const node = ir.importSpecifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.ImportSpecifier);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.importSpecifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('import_specifier sub-factories', () => {
+		it('default builds the parent', () => {
+			const node = ir.importSpecifier.default({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.ImportSpecifier);
+			const seated = (node as any).export();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -1922,7 +1945,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('ambient_declaration', () => {
 		it('factory produces correct type', () => {
 			const node = ir.ambientDeclaration({
-				$type: TSKindId.AmbientDeclarationGlobal,
+				$type: TSKindId.GlobalModuleDeclaration,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
 			} as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
@@ -1930,7 +1953,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.ambientDeclaration({
-				$type: TSKindId.AmbientDeclarationGlobal,
+				$type: TSKindId.GlobalModuleDeclaration,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
 			} as never);
 			const rendered = node.$render!();
@@ -2067,16 +2090,21 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('interface builds the parent', () => {
 			const node = ir.ambientDeclaration.interface({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+				body: [
+					{ $type: TSKindId.PropertySignature, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
 			});
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.InterfaceDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('global builds the parent', () => {
-			const node = ir.ambientDeclaration.global({ $type: TSKindId.StatementBlock, statements: [] } as never);
+		it('globalModuleDeclaration builds the parent', () => {
+			const node = ir.ambientDeclaration.globalModuleDeclaration({
+				$type: TSKindId.StatementBlock,
+				statements: []
+			} as never);
 			expect(node.$type).toBe(TSKindId.AmbientDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclarationGlobal);
+			expect((node as any).content()?.$type).toBe(TSKindId.GlobalModuleDeclaration);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -2130,7 +2158,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.interfaceDeclaration({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+				body: [
+					{ $type: TSKindId.PropertySignature, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
 			});
 			expect(node.$type).toBe(TSKindId.InterfaceDeclaration);
 			expectBuiltNode(node);
@@ -2138,7 +2168,9 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.interfaceDeclaration({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
+				body: [
+					{ $type: TSKindId.PropertySignature, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+				]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2263,12 +2295,16 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('optional_parameter', () => {
 		it('factory produces correct type', () => {
-			const node = ir.optionalParameter({ name: TSKindId.This as never });
+			const node = ir.optionalParameter({
+				name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+			});
 			expect(node.$type).toBe(TSKindId.OptionalParameter);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.optionalParameter({ name: TSKindId.This as never });
+			const node = ir.optionalParameter({
+				name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -2832,35 +2868,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('object_type', () => {
 		it('factory produces correct type', () => {
-			const node = ir.objectType({ opening: '{', closing: '}' });
+			const node = ir.objectType();
 			expect(node.$type).toBe(TSKindId.ObjectType);
 			expectBuiltNode(node);
 		});
-		it('render produces non-empty string', () => {
-			const node = ir.objectType({ opening: '{', closing: '}' });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('object_type sub-factories', () => {
-		it('curly builds the parent', () => {
-			const node = ir.objectType.curly();
-			expect(node.$type).toBe(TSKindId.ObjectType);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('flow builds the parent', () => {
-			const node = ir.objectType.flow();
-			expect(node.$type).toBe(TSKindId.ObjectType);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
+		it('render does not throw on minimal config', () => {
+			const node = ir.objectType();
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 
@@ -3120,18 +3134,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('import_specifiers', () => {
 		it('factory produces correct type', () => {
 			const node = ir.importSpecifiers(
-				...[
-					{ $type: TSKindId.ImportSpecifierName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-				]
+				...[{ $type: TSKindId.ImportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
 			);
 			expect(node.$type).toBe(TSKindId.ImportSpecifiers);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.importSpecifiers(
-				...[
-					{ $type: TSKindId.ImportSpecifierName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-				]
+				...[{ $type: TSKindId.ImportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
 			);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
@@ -3239,6 +3249,39 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('global_module_declaration', () => {
+		it('factory produces correct type', () => {
+			const node = ir.globalModuleDeclaration({
+				$type: TSKindId.StatementBlock,
+				statements: [],
+				terminator: TSKindId.AutomaticSemicolon
+			} as never);
+			expect(node.$type).toBe(TSKindId.GlobalModuleDeclaration);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.globalModuleDeclaration({
+				$type: TSKindId.StatementBlock,
+				statements: [],
+				terminator: TSKindId.AutomaticSemicolon
+			} as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('module_block', () => {
+		it('factory produces correct type', () => {
+			const node = ir.moduleBlock();
+			expect(node.$type).toBe(TSKindId.ModuleBlock);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.moduleBlock();
+			expect(() => node.$render!()).not.toThrow();
+		});
+	});
+
 	describe('import_attribute_elements', () => {
 		it('factory produces correct type', () => {
 			const node = ir.importAttributeElements(
@@ -3264,6 +3307,47 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				]
 			);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('reexport_specifier', () => {
+		it('factory produces correct type', () => {
+			const node = ir.reexportSpecifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			expect(node.$type).toBe(TSKindId.ReexportSpecifier);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.reexportSpecifier({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('reexport_specifiers', () => {
+		it('factory produces correct type', () => {
+			const node = ir.reexportSpecifiers(
+				...[{ $type: TSKindId.ReexportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
+			);
+			expect(node.$type).toBe(TSKindId.ReexportSpecifiers);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.reexportSpecifiers(
+				...[{ $type: TSKindId.ReexportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
+			);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('reexport_clause', () => {
+		it('factory produces correct type', () => {
+			const node = ir.reexportClause();
+			expect(node.$type).toBe(TSKindId.ReexportClause);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.reexportClause();
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 
@@ -3358,6 +3442,64 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						bounds: { $type: TSKindId.Identifier, text: 'test' } as never
 					} as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('constructor_declaration', () => {
+		it('factory produces correct type', () => {
+			const node = ir.constructorDeclaration({
+				parameters: ir.formalParametersElements({
+					$type: TSKindId.RequiredParameter,
+					attributes: [],
+					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+				} as never) as never,
+				body: { $type: TSKindId.StatementBlock, statements: [] } as never
+			});
+			expect(node.$type).toBe(TSKindId.ConstructorDeclaration);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.constructorDeclaration({
+				parameters: ir.formalParametersElements({
+					$type: TSKindId.RequiredParameter,
+					attributes: [],
+					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+				} as never) as never,
+				body: { $type: TSKindId.StatementBlock, statements: [] } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('constructor_signature', () => {
+		it('factory produces correct type', () => {
+			const node = ir.constructorSignature(
+				{
+					parameters: ir.formalParametersElements({
+						$type: TSKindId.RequiredParameter,
+						attributes: [],
+						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+					} as never) as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ConstructorSignature);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.constructorSignature(
+				{
+					parameters: ir.formalParametersElements({
+						$type: TSKindId.RequiredParameter,
+						attributes: [],
+						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+					} as never) as never
 				},
 				{ terminator: TSKindId.AutomaticSemicolon }
 			);
@@ -3822,66 +3964,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('import_specifier_name', () => {
-		it('factory produces correct type', () => {
-			const node = ir.importSpecifierName({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.ImportSpecifierName);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.importSpecifierName({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('import_specifier_renamed', () => {
-		it('factory produces correct type', () => {
-			const node = ir.importSpecifierRenamed({
-				export: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ImportSpecifierRenamed);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.importSpecifierRenamed({
-				export: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('import_specifier_renamed sub-factories', () => {
-		it('default builds the parent', () => {
-			const node = ir.importSpecifierRenamed.default({ name: { $type: TSKindId.Identifier, text: 'test' } as never });
-			expect(node.$type).toBe(TSKindId.ImportSpecifierRenamed);
-			const seated = (node as any).export();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DefaultKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('export_statement_assignment', () => {
-		it('factory produces correct type', () => {
-			const node = ir.exportStatementAssignment(TSKindId.Undefined as never, {
-				terminator: TSKindId.AutomaticSemicolon
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementAssignment);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.exportStatementAssignment(TSKindId.Undefined as never, {
-				terminator: TSKindId.AutomaticSemicolon
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('undefined');
-		});
-	});
-
 	describe('export_statement_namespace_export', () => {
 		it('factory produces correct type', () => {
 			const node = ir.exportStatementNamespaceExport({ $type: TSKindId.Identifier, text: 'test' } as never, {
@@ -4004,540 +4086,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.updateExpressionPrefix({ operator: '++', argument: TSKindId.Undefined as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('export_statement_default_from', () => {
-		it('factory produces correct type', () => {
-			const node = ir.exportStatementDefaultFrom(
-				{
-					content: {
-						$type: TSKindId.ExportStatementDefaultFromAll,
-						source: { $type: TSKindId.StringDouble, elements: [] } as never
-					} as never
-				},
-				{ terminator: TSKindId.AutomaticSemicolon }
-			);
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultFrom);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.exportStatementDefaultFrom(
-				{
-					content: {
-						$type: TSKindId.ExportStatementDefaultFromAll,
-						source: { $type: TSKindId.StringDouble, elements: [] } as never
-					} as never
-				},
-				{ terminator: TSKindId.AutomaticSemicolon }
-			);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('export_statement_default_from sub-factories', () => {
-		it('all builds the parent', () => {
-			const node = ir.exportStatementDefaultFrom
-				.all({ content: { $type: TSKindId.StringDouble, elements: [] } as never })
-				.$with.terminator(TSKindId.AutomaticSemicolon);
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultFrom);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultFromAll);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('namespace builds the parent', () => {
-			const node = ir.exportStatementDefaultFrom
-				.namespace({
-					namespaceExport: {
-						$type: TSKindId.NamespaceExport,
-						moduleExportName: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never,
-					source: { $type: TSKindId.StringDouble, elements: [] } as never
-				})
-				.$with.terminator(TSKindId.AutomaticSemicolon);
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultFrom);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultFromNamespace);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('named builds the parent', () => {
-			const node = ir.exportStatementDefaultFrom
-				.named({
-					exportClause: [
-						{ $type: TSKindId.ExportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-					]
-				})
-				.$with.terminator(TSKindId.AutomaticSemicolon);
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultFrom);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultFromNamed);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('export_statement_default_declaration', () => {
-		it('factory produces correct type', () => {
-			const node = ir.exportStatementDefaultDeclaration({
-				content: {
-					$type: TSKindId.ExportStatementDefaultDeclarationDefault,
-					content: {
-						$type: TSKindId.ExportStatementDefaultDeclarationDefaultValue,
-						value: TSKindId.Undefined as never,
-						automaticSemicolon: TSKindId.AutomaticSemicolon
-					} as never
-				} as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.exportStatementDefaultDeclaration({
-				content: {
-					$type: TSKindId.ExportStatementDefaultDeclarationDefault,
-					content: {
-						$type: TSKindId.ExportStatementDefaultDeclarationDefaultValue,
-						value: TSKindId.Undefined as never,
-						automaticSemicolon: TSKindId.AutomaticSemicolon
-					} as never
-				} as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('export_statement_default_declaration sub-factories', () => {
-		it('function builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.function({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: ir.formalParametersElements({
-					$type: TSKindId.RequiredParameter,
-					attributes: [],
-					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-				} as never) as never,
-				body: { $type: TSKindId.StatementBlock, statements: [] } as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.FunctionDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('generatorFunction builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.generatorFunction({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: ir.formalParametersElements({
-					$type: TSKindId.RequiredParameter,
-					attributes: [],
-					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-				} as never) as never,
-				body: { $type: TSKindId.StatementBlock, statements: [] } as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.GeneratorFunctionDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('class builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.class({
-				content: { name: { $type: TSKindId.Identifier, text: 'test' } as never, body: [TSKindId.EmptyMember as never] }
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ClassDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('lexical builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.lexical({
-				kind: 'let',
-				declarators: [
-					{
-						$type: TSKindId.VariableDeclaratorPlain,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.LexicalDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('variable builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.variable({
-				content: [
-					{
-						$type: TSKindId.VariableDeclaratorPlain,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.VariableDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('functionSignature builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.functionSignature({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: ir.formalParametersElements({
-					$type: TSKindId.RequiredParameter,
-					attributes: [],
-					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-				} as never) as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.FunctionSignature);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('abstractClass builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.abstractClass({
-				content: { name: { $type: TSKindId.Identifier, text: 'test' } as never, body: [TSKindId.EmptyMember as never] }
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AbstractClassDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('module builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.module({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.Module);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('internalModule builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.internalModule({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.InternalModule);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('typeAlias builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.typeAlias({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				value: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.TypeAliasDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('enum builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.enum({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: [
-					{ $type: TSKindId.EnumBodyElementName, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.EnumDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('interface builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.interface({
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.InterfaceDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient({
-				content: {
-					$type: TSKindId.AmbientDeclarationGlobal,
-					body: { $type: TSKindId.StatementBlock, statements: [] } as never
-				} as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default({
-				content: {
-					$type: TSKindId.ExportStatementDefaultDeclarationDefaultValue,
-					value: TSKindId.Undefined as never,
-					automaticSemicolon: TSKindId.AutomaticSemicolon
-				} as never
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.function builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.function({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						parameters: ir.formalParametersElements({
-							$type: TSKindId.RequiredParameter,
-							attributes: [],
-							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-						} as never) as never,
-						body: { $type: TSKindId.StatementBlock, statements: [] } as never
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.generatorFunction builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.generatorFunction({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						parameters: ir.formalParametersElements({
-							$type: TSKindId.RequiredParameter,
-							attributes: [],
-							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-						} as never) as never,
-						body: { $type: TSKindId.StatementBlock, statements: [] } as never
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.class builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.class({
-				content: [
-					{ name: { $type: TSKindId.Identifier, text: 'test' } as never, body: [TSKindId.EmptyMember as never] }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.lexical builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.lexical({
-				content: [
-					{
-						kind: 'let',
-						declarators: [
-							{
-								$type: TSKindId.VariableDeclaratorPlain,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					},
-					{ terminator: TSKindId.AutomaticSemicolon }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.variable builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.variable({
-				content: [
-					{
-						$type: TSKindId.VariableDeclaratorPlain,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.functionSignature builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.functionSignature({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						parameters: ir.formalParametersElements({
-							$type: TSKindId.RequiredParameter,
-							attributes: [],
-							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-						} as never) as never
-					},
-					{ terminator: TSKindId.AutomaticSemicolon }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.abstractClass builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.abstractClass({
-				content: [
-					{ name: { $type: TSKindId.Identifier, text: 'test' } as never, body: [TSKindId.EmptyMember as never] }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.module builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.module({
-				content: [{ name: { $type: TSKindId.Identifier, text: 'test' } as never }]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.internalModule builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.internalModule({
-				content: [{ name: { $type: TSKindId.Identifier, text: 'test' } as never }]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.typeAlias builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.typeAlias({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						value: { $type: TSKindId.Identifier, text: 'test' } as never
-					},
-					{ terminator: TSKindId.AutomaticSemicolon }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.enum builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.enum({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						body: [
-							{
-								$type: TSKindId.EnumBodyElementName,
-								name: { $type: TSKindId.Identifier, text: 'test' } as never
-							} as never
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.interface builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.interface({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('ambient.global builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.ambient.global({
-				content: [{ $type: TSKindId.StatementBlock, statements: [] } as never]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.AmbientDeclaration);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.function builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.function({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						parameters: ir.formalParametersElements({
-							$type: TSKindId.RequiredParameter,
-							attributes: [],
-							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-						} as never) as never,
-						body: { $type: TSKindId.StatementBlock, statements: [] } as never
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.generatorFunction builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.generatorFunction({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						parameters: ir.formalParametersElements({
-							$type: TSKindId.RequiredParameter,
-							attributes: [],
-							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-						} as never) as never,
-						body: { $type: TSKindId.StatementBlock, statements: [] } as never
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.class builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.class({
-				content: [
-					{ name: { $type: TSKindId.Identifier, text: 'test' } as never, body: [TSKindId.EmptyMember as never] }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.functionSignature builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.functionSignature({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						parameters: ir.formalParametersElements({
-							$type: TSKindId.RequiredParameter,
-							attributes: [],
-							name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-						} as never) as never
-					},
-					{ terminator: TSKindId.AutomaticSemicolon }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.abstractClass builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.abstractClass({
-				content: [
-					{ name: { $type: TSKindId.Identifier, text: 'test' } as never, body: [TSKindId.EmptyMember as never] }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.interface builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.interface({
-				content: [
-					{
-						name: { $type: TSKindId.Identifier, text: 'test' } as never,
-						body: { $type: TSKindId.InterfaceBody, opening: TSKindId.Lbrace, closing: TSKindId.Rbrace } as never
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.value builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.value({ content: [TSKindId.Undefined as never] });
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.value.automaticSemicolon builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.value.automaticSemicolon({
-				content: [TSKindId.Undefined as never]
-			});
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('default.value.semi builds the parent', () => {
-			const node = ir.exportStatementDefaultDeclaration.default.value.semi({ content: [TSKindId.Undefined as never] });
-			expect(node.$type).toBe(TSKindId.ExportStatementDefaultDeclaration);
-			expect((node as any).content()?.$type).toBe(TSKindId.ExportStatementDefaultDeclarationDefault);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -5085,6 +4633,215 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('export_declaration_named', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportDeclarationNamed(
+				{
+					exportClause: [
+						{ $type: TSKindId.ExportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					]
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ExportDeclarationNamed);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportDeclarationNamed(
+				{
+					exportClause: [
+						{ $type: TSKindId.ExportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					]
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('export_declaration_from', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportDeclarationFrom(
+				{
+					exportClause: [
+						{ $type: TSKindId.ReexportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					],
+					source: { $type: TSKindId.StringDouble, elements: [] } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ExportDeclarationFrom);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportDeclarationFrom(
+				{
+					exportClause: [
+						{ $type: TSKindId.ReexportSpecifier, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					],
+					source: { $type: TSKindId.StringDouble, elements: [] } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('export_declaration_namespace', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportDeclarationNamespace(
+				{
+					names: {
+						$type: TSKindId.NamespaceExport,
+						moduleExportName: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never,
+					source: { $type: TSKindId.StringDouble, elements: [] } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ExportDeclarationNamespace);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportDeclarationNamespace(
+				{
+					names: {
+						$type: TSKindId.NamespaceExport,
+						moduleExportName: { $type: TSKindId.Identifier, text: 'test' } as never
+					} as never,
+					source: { $type: TSKindId.StringDouble, elements: [] } as never
+				},
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('export_declaration_all', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportDeclarationAll(
+				{ source: { $type: TSKindId.StringDouble, elements: [] } as never },
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ExportDeclarationAll);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportDeclarationAll(
+				{ source: { $type: TSKindId.StringDouble, elements: [] } as never },
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('export_assignment_default', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportAssignmentDefault(
+				{ value: TSKindId.Undefined as never },
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			expect(node.$type).toBe(TSKindId.ExportAssignmentDefault);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportAssignmentDefault(
+				{ value: TSKindId.Undefined as never },
+				{ terminator: TSKindId.AutomaticSemicolon }
+			);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('export_assignment_equals', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportAssignmentEquals(TSKindId.Undefined as never, { terminator: TSKindId.AutomaticSemicolon });
+			expect(node.$type).toBe(TSKindId.ExportAssignmentEquals);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportAssignmentEquals(TSKindId.Undefined as never, { terminator: TSKindId.AutomaticSemicolon });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('undefined');
+		});
+	});
+
+	describe('exported_declaration_plain', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportedDeclarationPlain({
+				declaration: {
+					$type: TSKindId.FunctionDeclaration,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					parameters: ir.formalParametersElements({
+						$type: TSKindId.RequiredParameter,
+						attributes: [],
+						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+					} as never) as never,
+					body: { $type: TSKindId.StatementBlock, statements: [] } as never
+				} as never
+			});
+			expect(node.$type).toBe(TSKindId.ExportedDeclarationPlain);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportedDeclarationPlain({
+				declaration: {
+					$type: TSKindId.FunctionDeclaration,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					parameters: ir.formalParametersElements({
+						$type: TSKindId.RequiredParameter,
+						attributes: [],
+						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+					} as never) as never,
+					body: { $type: TSKindId.StatementBlock, statements: [] } as never
+				} as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('exported_declaration_default', () => {
+		it('factory produces correct type', () => {
+			const node = ir.exportedDeclarationDefault({
+				declaration: {
+					$type: TSKindId.FunctionDeclaration,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					parameters: ir.formalParametersElements({
+						$type: TSKindId.RequiredParameter,
+						attributes: [],
+						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+					} as never) as never,
+					body: { $type: TSKindId.StatementBlock, statements: [] } as never
+				} as never
+			});
+			expect(node.$type).toBe(TSKindId.ExportedDeclarationDefault);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.exportedDeclarationDefault({
+				declaration: {
+					$type: TSKindId.FunctionDeclaration,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					parameters: ir.formalParametersElements({
+						$type: TSKindId.RequiredParameter,
+						attributes: [],
+						name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
+					} as never) as never,
+					body: { $type: TSKindId.StatementBlock, statements: [] } as never
+				} as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('html_comment', () => {
 		it('factory produces correct type', () => {
 			const node = ir.htmlComment('<!-- ?-->');
@@ -5118,36 +4875,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('_function_signature_automatic_semicolon', () => {
+	describe('out_modifier', () => {
 		it('is the kind id', () => {
-			expect(ir.functionSignatureAutomaticSemicolon).toBe(TSKindId.FunctionSignatureAutomaticSemicolon);
+			expect(ir.outModifier).toBe(TSKindId.OutModifier);
 		});
 	});
 
-	describe('constructor_declaration', () => {
-		it('factory produces correct type', () => {
-			const node = ir.constructorDeclaration({
-				parameters: ir.formalParametersElements({
-					$type: TSKindId.RequiredParameter,
-					attributes: [],
-					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-				} as never) as never,
-				body: { $type: TSKindId.StatementBlock, statements: [] } as never
-			});
-			expect(node.$type).toBe(TSKindId.ConstructorDeclaration);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.constructorDeclaration({
-				parameters: ir.formalParametersElements({
-					$type: TSKindId.RequiredParameter,
-					attributes: [],
-					name: { $type: TSKindId.LhsExpression, content: TSKindId.Undefined as never } as never
-				} as never) as never,
-				body: { $type: TSKindId.StatementBlock, statements: [] } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
+	describe('_function_signature_automatic_semicolon', () => {
+		it('is the kind id', () => {
+			expect(ir.functionSignatureAutomaticSemicolon).toBe(TSKindId.FunctionSignatureAutomaticSemicolon);
 		});
 	});
 
@@ -5201,35 +4937,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('interface_body', () => {
 		it('factory produces correct type', () => {
-			const node = ir.interfaceBody({ opening: '{', closing: '}' });
+			const node = ir.interfaceBody();
 			expect(node.$type).toBe(TSKindId.InterfaceBody);
 			expectBuiltNode(node);
 		});
-		it('render produces non-empty string', () => {
-			const node = ir.interfaceBody({ opening: '{', closing: '}' });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('interface_body sub-factories', () => {
-		it('curly builds the parent', () => {
-			const node = ir.interfaceBody.curly();
-			expect(node.$type).toBe(TSKindId.InterfaceBody);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.Lbrace);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.Rbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('flow builds the parent', () => {
-			const node = ir.interfaceBody.flow();
-			expect(node.$type).toBe(TSKindId.InterfaceBody);
-			const opening = (node as any).opening();
-			expect(opening?.$text?.() ?? opening).toBe(TSKindId.LbracePipe);
-			const closing = (node as any).closing();
-			expect(closing?.$text?.() ?? closing).toBe(TSKindId.PipeRbrace);
-			expect(node.$render!().length).toBeGreaterThan(0);
+		it('render does not throw on minimal config', () => {
+			const node = ir.interfaceBody();
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 

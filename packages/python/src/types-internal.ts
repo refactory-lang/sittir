@@ -17,7 +17,6 @@ import type {
 	BareTuplePattern,
 	SpreadPattern,
 	MapSpreadPattern,
-	LambdaExpression,
 	Identifier,
 	IntegerDecimalPlain,
 	Expression,
@@ -26,15 +25,9 @@ import type {
 	TSKindId
 } from './types.js';
 export type * from './types.js';
-export type ExpressionWithinForInClause = Expression | LambdaExpression;
-
 export type RightHandSide = Expression | ExpressionList | BareTuplePattern.PatternElements | Yield;
 
 export type FExpression = Expression | ExpressionList | BareTuplePattern.PatternElements | Yield;
-
-export namespace ExpressionWithinForInClause {
-	export type Kind = '_expression_within_for_in_clause';
-}
 
 export namespace RightHandSide {
 	export type Kind = '_right_hand_side';
@@ -82,38 +75,8 @@ export interface FoldFacts {
 					| DottedName;
 			};
 		};
-		readonly [TSKindId.BareTuplePattern]: {
-			readonly elements: {
-				readonly texts: {};
-				readonly leaf: Identifier;
-			};
-		};
-		readonly [TSKindId.SpreadPattern]: {
-			readonly pattern: {
-				readonly texts: {
-					readonly _: TSKindId.Underscore;
-				};
-				readonly leaf: Identifier;
-			};
-		};
-		readonly [TSKindId.MapSpreadPattern]: {
-			readonly pattern: {
-				readonly texts: {};
-				readonly leaf: Identifier;
-			};
-		};
-		readonly [TSKindId.LambdaExpression]: {
-			readonly parameters: {
-				readonly texts: {
-					readonly '*': TSKindId.KeywordSeparator;
-					readonly '/': TSKindId.PositionalSeparator;
-				};
-				readonly leaf: Identifier;
-				readonly through: {
-					readonly [TSKindId.LambdaParameters]: 'parametersElements';
-				};
-			};
-			readonly body: {
+		readonly [TSKindId.Type]: {
+			readonly content: {
 				readonly texts: {
 					readonly True: TSKindId.True;
 					readonly False: TSKindId.False;
@@ -136,6 +99,26 @@ export interface FoldFacts {
 					| FloatScientific;
 			};
 		};
+		readonly [TSKindId.BareTuplePattern]: {
+			readonly elements: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.SpreadPattern]: {
+			readonly pattern: {
+				readonly texts: {
+					readonly _: TSKindId.Underscore;
+				};
+				readonly leaf: Identifier;
+			};
+		};
+		readonly [TSKindId.MapSpreadPattern]: {
+			readonly pattern: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+		};
 	};
 }
 
@@ -152,6 +135,10 @@ export interface SubBuilderRowKind {
 	'compoundStatement.try': TSKindId.TryStatement;
 	'compoundStatement.while': TSKindId.WhileStatement;
 	'compoundStatement.with': TSKindId.WithStatement;
+	decorator: TSKindId.DecoratorPlain;
+	'decorator.call': TSKindId.DecoratorCall;
+	'decorator.expression': TSKindId.DecoratorExpression;
+	'decorator.plain': TSKindId.DecoratorPlain;
 	escapeSequence: TSKindId.EscapeSequenceSimple;
 	'escapeSequence.hex': TSKindId.EscapeSequenceHex;
 	'escapeSequence.lineBreak': TSKindId.EscapeSequenceLineBreak;
@@ -163,7 +150,7 @@ export interface SubBuilderRowKind {
 	'expression.boolean': TSKindId.BooleanOperator;
 	'expression.comparison': TSKindId.ComparisonOperator;
 	'expression.conditional': TSKindId.ConditionalExpression;
-	'expression.lambda': TSKindId.LambdaExpression;
+	'expression.lambda': TSKindId.Lambda;
 	'expression.named': TSKindId.NamedExpression;
 	'expression.not': TSKindId.NotOperator;
 	'expression.primary.attribute': TSKindId.Attribute;
@@ -338,8 +325,6 @@ export interface SubBuilderRowKind {
 }
 
 export type ListSplatPattern = SpreadPattern.Assignable;
-
-export type Lambda = LambdaExpression.ExpressionBody;
 
 export type PatternList = BareTuplePattern.PatternElements;
 

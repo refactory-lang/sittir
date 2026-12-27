@@ -55,10 +55,10 @@ describe('the node model record is its shapes written out', () => {
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it('classifies a registered choice slot by its storage without any other emitter having run', async () => {
-		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('python') });
+		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage('rust') });
 		const record = buildNodeModel(nodeMap, generatedIdTables);
-		const forIn = record.nodes.find((node) => node.kind === 'for_in_clause');
-		const slot = forIn !== undefined && 'slots' in forIn ? forIn.slots.find((candidate) => candidate.name === 'trailing_comma') : undefined;
+		const arm = record.nodes.find((node) => node.kind === 'last_match_arm');
+		const slot = arm !== undefined && 'slots' in arm ? arm.slots.find((candidate) => candidate.name === 'trailing_comma') : undefined;
 		expect(slot?.storageInfo).toBe('kindEnum');
 	}, FULL_PIPELINE_TIMEOUT);
 

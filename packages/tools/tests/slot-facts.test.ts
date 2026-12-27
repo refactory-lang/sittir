@@ -224,7 +224,7 @@ describe('a slot fact that no longer matches the model', async () => {
 		["a keyword's kind", 'presence = kind::ASYNC_KEYWORD', 'presence = kind::STAR', /^function_definition\._async: Rust reads kind 8 as the keyword, which is "\*"$/],
 		['a keyword read as a node', 'pub async_: bool', 'pub async_: Option<Node>', /^function_definition\._async: the cardinality is "keyword" in the model and "optional" in Rust$/],
 		['a count read as a flag', 'pub dot: u32', 'pub dot: bool', /^import_prefix\._dot: the cardinality is "counted keyword" in the model and "keyword" in Rust$/],
-		['a list that may be empty', '::sittir_core::NonEmptyVec<', 'Vec<', /^decorated_definition\._decorator: the cardinality is "list of one or more" in the model and "list" in Rust$/]
+		['a list that may be empty', '::sittir_core::NonEmptyVec<', 'Vec<', /^decorated_definition\._decorators: the cardinality is "list of one or more" in the model and "list" in Rust$/]
 	] as const)('is reported when the Rust struct has another: %s', async (_, from, to, report) => {
 		const changed = source.replace(from, to);
 		expect(changed).not.toBe(source);

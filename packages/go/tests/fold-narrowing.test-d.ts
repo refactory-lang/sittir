@@ -1,13 +1,17 @@
 /**
- * Type-level pins for the embedded field's copy of `pointer_type`, a fold into
- * `pointer_type`: the field takes a pointer only to a type name, and
- * `pointerType` returns the exact type of its input.
+ * Type-level pins for two folds. The embedded field's copy of `pointer_type`:
+ * the field takes a pointer only to a type name, and `pointerType` returns the
+ * exact type of its input. `parameter_declaration`, a list beside another slot:
+ * each slot reads as what it was given, and a setter leaves the other's read.
  *
  * Compile-time only: `pnpm --filter @sittir/go type-check`.
  */
 
 import go from '../src/index.ts';
-import type { FieldDeclarationEmbedded, Identifier, PointerType, SliceType as SliceTypeNode } from '../src/types.ts';
+import type { FieldDeclarationEmbedded, Identifier, ParameterDeclaration, PointerType, SliceType as SliceTypeNode } from '../src/types.ts';
+import type { FoldFacts } from '../src/types-internal.ts';
+import type { TSKindId } from '../src/kinds.ts';
+import type { FoldBuilt } from '@sittir/types';
 import { createEngine } from '@sittir/common';
 
 const engine = await createEngine(go);
@@ -111,4 +115,76 @@ export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
 	engine.build.fieldDeclaration.embedded({ type: engine.build.pointerType({ type: unchecked }) });
 	engine.build.fieldDeclaration.embedded({ type: engine.build.pointerType(unchecked) });
 	strict.build.fieldDeclaration.embedded({ type: strict.build.pointerType(unchecked) });
+}
+
+export function aSetterOnAParameterKeepsItsOtherReads(): void {
+	const ir = strict.build;
+	const [a, b] = [ir.identifier('a'), ir.identifier('b')] as const;
+	const parameter = ir.parameterDeclaration({ type: b });
+	const set = parameter.$with.type(a);
+	expectTrue<Equals<ReturnType<typeof set.type>, Identifier.Bound>>();
+	const again = set.$with.type(ir.pointerType(b));
+	expectTrue<Equals<ReturnType<ReturnType<typeof again.type>['type']>, Identifier.Bound>>();
+	const [cleared, one, two, array] = [parameter.$with.names(), parameter.$with.names(a), parameter.$with.names(a, b), parameter.$with.names([a, b])];
+	expectTrue<Equals<ReturnType<typeof cleared.type>, Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof one.type>, Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof two.type>, Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof array.type>, Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof two.names>, readonly [Identifier.Bound, Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof array.names>, readonly Identifier.Bound[]>>();
+	const wide: ParameterDeclaration.Bound[] = [parameter, set, again, cleared, one, two, array];
+	void wide;
+}
+
+export function namesGivenAsTextReadAsWhatTheyBuild(ids: readonly Identifier.Bound[], given: ParameterDeclaration.LooseConfig): void {
+	const ir = engine.build;
+	const [two, one, none, empty] = [
+		ir.parameterDeclaration({ names: ['a', 'b'], type: 'T' }),
+		ir.parameterDeclaration({ names: 'a', type: 'T' }),
+		ir.parameterDeclaration({ type: 'T' }),
+		ir.parameterDeclaration({ names: [], type: 'T' })
+	];
+	expectTrue<Equals<ReturnType<typeof two.names>, readonly [Identifier.Bound, Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof one.names>, readonly [Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof none.names>, readonly []>>();
+	expectTrue<Equals<ReturnType<typeof empty.names>, readonly []>>();
+	const any = ir.parameterDeclaration({ names: ids, type: 'T' });
+	expectTrue<Equals<ReturnType<typeof any.names>, readonly Identifier.Bound[]>>();
+	const wide: ParameterDeclaration.Bound[] = [two, one, none, empty, any, ir.parameterDeclaration(given)];
+	void wide;
+}
+
+export function aListSlotGivenWhatIsNoItemIsNotSaidToBuildItsKind(maybe: 'a' | undefined, noNames: readonly undefined[] & { readonly length: 0 }): void {
+	const ir = engine.build;
+	// @ts-expect-error an item that may be undefined may leave a gap
+	const gap: ParameterDeclaration.Bound = ir.parameterDeclaration({ names: ['b', maybe], type: 'T' });
+	// @ts-expect-error an array of undefined holds no names, however long it is
+	const without: ParameterDeclaration.Bound = ir.parameterDeclaration({ names: noNames, type: 'T' });
+	const noneGiven: ParameterDeclaration.Bound = ir.parameterDeclaration({ names: [], type: 'T' });
+	void [gap, without, noneGiven];
+}
+
+export function aStrictParameterReadsTheNodesItIsGiven(given: ParameterDeclaration.Config): void {
+	const { build: ir, kinds } = strict;
+	const [a, b] = [ir.identifier('a'), ir.identifier('b')];
+	const parameter = ir.parameterDeclaration({ names: [a, b] as const, type: kinds.StringKeyword });
+	expectTrue<Equals<ReturnType<typeof parameter.names>, readonly [Identifier.Bound, Identifier.Bound]>>();
+	expectTrue<Equals<ReturnType<typeof parameter.type>, typeof kinds.StringKeyword>>();
+	// @ts-expect-error the strict surface takes nodes, not text
+	ir.parameterDeclaration({ names: ['a', 'b'], type: a });
+	// @ts-expect-error the strict surface takes a node, not a config
+	ir.parameterDeclaration({ type: { $type: kinds.PointerType, type: a } });
+	const wide: ParameterDeclaration.Bound[] = [parameter, ir.parameterDeclaration(given)];
+	void wide;
+}
+
+type OpenParameter = FoldBuilt<{ readonly names: {} | undefined; readonly type: Identifier.Bound }, TSKindId.ParameterDeclaration, FoldFacts>;
+
+type Read = ReturnType<ParameterDeclaration.Bound['names']>;
+
+export function aSlotStatedAsOpenReadsAsTheKindReadsIt(): void {
+	type Fits<A, B> = [A] extends [B] ? true : false;
+	const names: [Fits<ReturnType<OpenParameter['names']>, Read>, Fits<Read, ReturnType<OpenParameter['names']>>] = [true, true];
+	const type: Equals<ReturnType<OpenParameter['type']>, ReturnType<ParameterDeclaration.Bound['type']>> = false;
+	void [names, type];
 }

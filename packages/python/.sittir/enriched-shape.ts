@@ -7039,15 +7039,17 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '[0-9]+_?'
-						}
-					},
-					{
-						type: 'PATTERN',
-						value: '[Ll]'
+						type: 'SEQ',
+						members: [
+							{
+								type: 'PATTERN',
+								value: '[1-9](_?[0-9])*|0(_?0)*'
+							},
+							{
+								type: 'PATTERN',
+								value: '[Ll]'
+							}
+						]
 					}
 				]
 			},
@@ -7062,15 +7064,17 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '[0-9]+_?'
-						}
-					},
-					{
-						type: 'PATTERN',
-						value: '[jJ]'
+						type: 'SEQ',
+						members: [
+							{
+								type: 'PATTERN',
+								value: '[0-9](_?[0-9])*'
+							},
+							{
+								type: 'PATTERN',
+								value: '[jJ]'
+							}
+						]
 					}
 				]
 			},
@@ -7085,11 +7089,8 @@ export const pythonEnrichedShape = {
 				type: 'SEQ',
 				members: [
 					{
-						type: 'REPEAT1',
-						content: {
-							type: 'PATTERN',
-							value: '[0-9]+_?'
-						}
+						type: 'PATTERN',
+						value: '[1-9](_?[0-9])*|0(_?0)*'
 					}
 				]
 			},

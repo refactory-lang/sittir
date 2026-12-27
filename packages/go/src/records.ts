@@ -24,12 +24,13 @@ export const records = {
 		body: { word: 6 }
 	},
 	MethodDeclarationNode: {
-		words: 7,
+		words: 8,
 		receiver: { word: 2 },
 		name: { word: 3 },
-		parameters: { word: 4 },
-		results: { word: 5 },
-		body: { word: 6 }
+		type_parameters: { word: 4 },
+		parameters: { word: 5 },
+		results: { word: 6 },
+		body: { word: 7 }
 	},
 	TypeParameterListNode: { words: 3, type_parameter_declarations: { word: 2 } },
 	TypeParameterDeclarationNode: { words: 4, name: { word: 2, run: true }, bounds: { word: 3 } },

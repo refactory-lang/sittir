@@ -6,8 +6,7 @@
  * where the scan starts, as tree-sitter-javascript 0.25.0's scanner does in
  * the same loop (src/scanner.c, scan_automatic_semicolon, the lookahead '/'
  * branch; MIT licence, Copyright (c) 2014 Max Brunsfeld), so the semicolon
- * lands before a same-line comment, not after it. A block comment that
- * reaches a line break ends the scan with no semicolon. A comment never
+ * lands before a same-line comment, not after it. A comment never
  * accepts the semicolon by itself, as javascript's comment_condition branch
  * does: the first character of the next line still decides, so a union that
  * continues with `|` on the next line stays one type.
@@ -25,6 +24,43 @@
  *    `_type_member_automatic_semicolon`. Only it is withheld before `}` and
  *    `:`, on the same line or the next, so those braces read as an object
  *    pattern; a statement before `}` always gets its semicolon.
+ *
+ * 4. rejects-valid-syntax, a NUL character in a template's text (a
+ *    template_string): upstream ends the text at any character 0. Here only
+ *    the end of the file does.
+ *
+ * 5. rejects-valid-syntax, `type T = {\n<A>(): A\n<B>(): B\n}` (an
+ *    object_type), and misreads-valid-syntax, `type T = {\nm\n(): A\n}` (a
+ *    method_signature): upstream never inserts a semicolon before a `<` on the
+ *    next line, and always does before a `(` in a type. The grammar places the
+ *    never-emitted external `_after_member_name` where a member may end after
+ *    its name; only there do `<` and `(` continue the member. Elsewhere in a
+ *    type both start the next one.
+ *
+ * 6. rejects-valid-syntax, `interface I<out T> {}` (a type_parameter):
+ *    `_out_modifier` is the word `out` with a name after it. Any other `out`
+ *    is the type parameter's own name.
+ *
+ * 7. rejects-valid-syntax, `interface I {\na: string\nin_x: number\n}` (an
+ *    object_type): upstream takes `in_x`, `in1` and `instanceof_x` for the
+ *    operators `in` and `instanceof`. A word here ends where a name does, and
+ *    is an operator only where a binary operator can follow; a member may be
+ *    named `in`.
+ *
+ * 8. rejects-valid-syntax, two statements on one line with a block comment
+ *    between them that holds a line break (a program): upstream gives no
+ *    semicolon for that line break.
+ *
+ * 9. accepts-invalid-syntax, `(a)\n=> a` (an arrow_function), and
+ *    `throw\nx;` (a throw_statement); misreads-valid-syntax,
+ *    `return\n+x;` (a return_statement). A line break before `=>` is a token
+ *    of its own, `_line_break_before_arrow`, and the grammar lets only the
+ *    never-emitted external `_refused` follow it. After `throw` and `return`
+ *    it places the never-emitted `_no_line_break`: where that is valid, any
+ *    line break ends the statement, and a `throw` needs its value.
+ *
+ * 10. rejects-valid-syntax, `x = a?.5:b;` (a ternary_expression): upstream
+ *     takes every `?.` for optional chaining, also before a digit.
  */
 #include "tree_sitter/parser.h"
 
@@ -56,6 +92,17 @@ enum TokenType {
     AFTER_LET,
     // The separator after an object type's last member, before its `}`.
     TYPE_MEMBER_AUTOMATIC_SEMICOLON,
+    // Never emitted: valid only where the parser has just read a member's name.
+    AFTER_MEMBER_NAME,
+    // `out` before a type parameter's name.
+    OUT_MODIFIER,
+    // Never emitted: no parse goes on where only this may follow.
+    REFUSED,
+    // Never emitted: valid only where a line break ends the statement.
+    NO_LINE_BREAK,
+    // The line break before an arrow function's `=>`, which no parse goes on
+    // after.
+    LINE_BREAK_BEFORE_ARROW,
 };
 
 static void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
@@ -70,7 +117,11 @@ static bool scan_template_chars(TSLexer *lexer) {
             case '`':
                 return has_content;
             case '\0':
-                return false;
+                if (lexer->eof(lexer)) {
+                    return false;
+                }
+                advance(lexer);
+                break;
             case '$':
                 advance(lexer);
                 if (lexer->lookahead == '{') {
@@ -85,32 +136,36 @@ static bool scan_template_chars(TSLexer *lexer) {
     }
 }
 
-static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment) {
+static bool pass_whitespace_and_comments(TSLexer *lexer, void (*pass)(TSLexer *), bool *scanned_comment,
+                                         bool *line_break) {
     for (;;) {
         while (iswspace(lexer->lookahead)) {
-            skip(lexer);
+            *line_break |= lexer->lookahead == '\n';
+            pass(lexer);
         }
 
         if (lexer->lookahead == '/') {
-            skip(lexer);
+            pass(lexer);
 
             if (lexer->lookahead == '/') {
-                skip(lexer);
+                pass(lexer);
                 while (lexer->lookahead != 0 && lexer->lookahead != '\n') {
-                    skip(lexer);
+                    pass(lexer);
                 }
                 *scanned_comment = true;
             } else if (lexer->lookahead == '*') {
-                skip(lexer);
+                pass(lexer);
+                *scanned_comment = true;
                 while (lexer->lookahead != 0) {
+                    *line_break |= lexer->lookahead == '\n';
                     if (lexer->lookahead == '*') {
-                        skip(lexer);
+                        pass(lexer);
                         if (lexer->lookahead == '/') {
-                            skip(lexer);
+                            pass(lexer);
                             break;
                         }
                     } else {
-                        skip(lexer);
+                        pass(lexer);
                     }
                 }
             } else {
@@ -120,6 +175,10 @@ static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment) 
             return true;
         }
     }
+}
+
+static bool scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment, bool *line_break) {
+    return pass_whitespace_and_comments(lexer, skip, scanned_comment, line_break);
 }
 
 // The words ECMAScript reserves, which no binding can be named.
@@ -194,7 +253,8 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
     lexer->result_symbol = AUTOMATIC_SEMICOLON;
     lexer->mark_end(lexer);
 
-    for (;;) {
+    bool line_break = false;
+    while (!line_break) {
         if (lexer->lookahead == 0) {
             return true;
         }
@@ -210,9 +270,10 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             } else if (lexer->lookahead == '*') {
                 skip(lexer);
                 for (;;) {
-                    if (lexer->lookahead == 0 || lexer->lookahead == '\n') {
+                    if (lexer->lookahead == 0) {
                         return false;
                     }
+                    line_break |= lexer->lookahead == '\n';
                     if (lexer->lookahead == '*') {
                         skip(lexer);
                         if (lexer->lookahead == '/') {
@@ -232,15 +293,15 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         if (!iswspace(lexer->lookahead)) {
             return false;
         }
-        if (lexer->lookahead == '\n') {
-            break;
-        }
+        line_break = lexer->lookahead == '\n';
         skip(lexer);
     }
 
-    skip(lexer);
-
-    if (!scan_whitespace_and_comments(lexer, scanned_comment)) {
+    bool at_token = scan_whitespace_and_comments(lexer, scanned_comment, &line_break);
+    if (valid_symbols[NO_LINE_BREAK] && !valid_symbols[ERROR_RECOVERY]) {
+        return true;
+    }
+    if (!at_token) {
         return false;
     }
 
@@ -269,8 +330,6 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         case '*':
         case '%':
         case '>':
-        case '<':
-        case '=':
         case '?':
         case '^':
         case '|':
@@ -285,15 +344,26 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             }
             break;
 
-            // Don't insert a semicolon before a '[' or '(', unless we're parsing
+            // Don't insert a semicolon before a '[', '(' or '<', unless we're parsing
             // a type. Detect whether we're parsing a type or an expression using
-            // the validity of a binary operator token.
+            // the validity of a binary operator token. After a member's name, '('
+            // and '<' start the signature of a method of that name.
         case '(':
+        case '<':
+            if (valid_symbols[AFTER_MEMBER_NAME]) {
+                return false;
+            }
+            // fall through
         case '[':
             if (valid_symbols[LOGICAL_OR]) {
                 return false;
             }
             break;
+
+            // No line break may come before `=>`.
+        case '=':
+            skip(lexer);
+            return lexer->lookahead == '>';
 
             // Insert a semicolon before `--` and `++`, but not before binary `+` or `-`.
         case '+':
@@ -308,9 +378,13 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             skip(lexer);
             return lexer->lookahead != '=';
 
-            // Don't insert a semicolon before `in` or `instanceof`, but do insert one
-            // before an identifier.
+            // Don't insert a semicolon before the operators `in` and `instanceof`,
+            // but do insert one before a longer word, and before a name where no
+            // operator can follow.
         case 'i':
+            if (!valid_symbols[LOGICAL_OR]) {
+                break;
+            }
             skip(lexer);
 
             if (lexer->lookahead != 'n') {
@@ -318,7 +392,7 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             }
             skip(lexer);
 
-            if (!iswalpha(lexer->lookahead)) {
+            if (!is_identifier_part(lexer->lookahead)) {
                 return false;
             }
 
@@ -329,13 +403,62 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
                 skip(lexer);
             }
 
-            if (!iswalpha(lexer->lookahead)) {
-                return false;
-            }
-            break;
+            return is_identifier_part(lexer->lookahead);
     }
 
     return true;
+}
+
+// `out` is a variance modifier only where a name follows it: `<out T>`, and
+// not `<out>`, `<out, U>` or `<out = T>`, where it is the name. No parameter
+// is named `extends`, so `<out extends A ? B : C>x` keeps its type `out`.
+static bool scan_out_modifier(TSLexer *lexer) {
+    while (iswspace(lexer->lookahead)) {
+        skip(lexer);
+    }
+    for (unsigned i = 0; i < 3; i++) {
+        if (lexer->lookahead != "out"[i]) {
+            return false;
+        }
+        advance(lexer);
+    }
+    if (is_identifier_part(lexer->lookahead)) {
+        return false;
+    }
+    lexer->mark_end(lexer);
+    lexer->result_symbol = OUT_MODIFIER;
+    bool scanned_comment = false;
+    bool line_break = false;
+    // `skip` would move the token's start behind the word.
+    if (!pass_whitespace_and_comments(lexer, advance, &scanned_comment, &line_break) ||
+        !is_identifier_part(lexer->lookahead)) {
+        return false;
+    }
+    for (unsigned i = 0; i < 7; i++) {
+        if (lexer->lookahead != "extends"[i]) {
+            return true;
+        }
+        advance(lexer);
+    }
+    return is_identifier_part(lexer->lookahead);
+}
+
+// Reads up to the next token. False with `read_on` set where that token is
+// not one another scan could still start from.
+static bool scan_line_break_before_arrow(TSLexer *lexer, bool *read_on) {
+    bool line_break = false;
+    lexer->mark_end(lexer);
+    if (!scan_whitespace_and_comments(lexer, read_on, &line_break)) {
+        *read_on = true;
+        return false;
+    }
+    if (!line_break || lexer->lookahead != '=') {
+        return false;
+    }
+    *read_on = true;
+    skip(lexer);
+    lexer->result_symbol = LINE_BREAK_BEFORE_ARROW;
+    return lexer->lookahead == '>';
 }
 
 static bool scan_ternary_qmark(TSLexer *lexer) {
@@ -349,13 +472,18 @@ static bool scan_ternary_qmark(TSLexer *lexer) {
     if (lexer->lookahead == '?') {
         advance(lexer);
 
-        /* Optional chaining. */
-        if (lexer->lookahead == '?' || lexer->lookahead == '.') {
+        if (lexer->lookahead == '?') {
             return false;
         }
 
         lexer->mark_end(lexer);
         lexer->result_symbol = TERNARY_QMARK;
+
+        /* Optional chaining, unless a number starts with the point. */
+        if (lexer->lookahead == '.') {
+            advance(lexer);
+            return iswdigit(lexer->lookahead);
+        }
 
         /* TypeScript optional arguments contain the ?: sequence, possibly
            with whitespace. */
@@ -472,6 +600,10 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
         return true;
     }
 
+    if (valid_symbols[OUT_MODIFIER] && !valid_symbols[ERROR_RECOVERY]) {
+        return scan_out_modifier(lexer);
+    }
+
     if (valid_symbols[AUTOMATIC_SEMICOLON] || valid_symbols[FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON] ||
         valid_symbols[TYPE_MEMBER_AUTOMATIC_SEMICOLON]) {
         bool scanned_comment = false;
@@ -480,6 +612,15 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
             return scan_ternary_qmark(lexer);
         }
         return ret;
+    }
+    if (valid_symbols[LINE_BREAK_BEFORE_ARROW]) {
+        bool read_on = false;
+        if (scan_line_break_before_arrow(lexer, &read_on)) {
+            return true;
+        }
+        if (read_on) {
+            return false;
+        }
     }
     if (valid_symbols[TERNARY_QMARK]) {
         return scan_ternary_qmark(lexer);

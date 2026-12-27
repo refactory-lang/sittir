@@ -16,7 +16,7 @@ describe('list storage in the emitted types', () => {
 
 	it('types a list storage key as an array, never optional', () => {
 		expect(types).toContain('readonly _handlers: readonly (ExceptClause)[];');
-		expect(types).toContain('readonly _decorator: NonEmptyArray<Decorator>;');
+		expect(types).toContain('readonly _decorators: NonEmptyArray<Decorator>;');
 		expect(types).not.toMatch(/readonly _\w+\?: (readonly|NonEmptyArray)/);
 	});
 

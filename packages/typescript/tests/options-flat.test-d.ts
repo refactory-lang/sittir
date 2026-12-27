@@ -39,11 +39,6 @@ export const heldTwoDeep: T.StatementBlock.LooseConfig = {
 
 export const heldDefaultForm: T.InterfaceDeclaration.LooseConfig = { name: 'A', body: { members: [] } };
 
-export const heldOtherForm: T.InterfaceDeclaration.LooseConfig = { name: 'A', body: { opening: '{|', members: [], closing: '|}' } };
-
-// @ts-expect-error a form's braces go together
-export const heldHalfForm: T.InterfaceDeclaration.LooseConfig = { name: 'A', body: { opening: '{|', members: [] } };
-
 // @ts-expect-error an expression statement needs its expression
 export const heldMissing: T.StatementBlock.LooseConfig = { statements: [{ $type: TSKindId.ExpressionStatement }] };
 

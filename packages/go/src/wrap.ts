@@ -1019,6 +1019,7 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 		$with: undefined as unknown as object,
 		receiver: O.objectMethodDeclaration$receiver,
 		name: O.objectMethodDeclaration$name,
+		typeParameters: O.objectMethodDeclaration$typeParameters,
 		parameters: O.objectMethodDeclaration$parameters,
 		results: O.objectMethodDeclaration$results,
 		body: O.objectMethodDeclaration$body,
@@ -1041,6 +1042,7 @@ export function wrapMethodDeclaration(data: T.MethodDeclaration, tree: TreeHandl
 	node.$with = {
 		receiver: O.objectMethodDeclaration$with$receiver,
 		name: O.objectMethodDeclaration$with$name,
+		typeParameters: O.objectMethodDeclaration$with$typeParameters,
 		parameters: O.objectMethodDeclaration$with$parameters,
 		results: O.objectMethodDeclaration$with$results,
 		body: O.objectMethodDeclaration$with$body,
@@ -1114,6 +1116,56 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 						tree
 					)
 				)
+			);
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'typeParameterDeclarations',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameterDeclarations',
+									optional: true,
+									make: RAW.buildTypeParameterList,
+									inner: TSKindId.TypeParameterDeclarations
+								},
+								(v: NonNullable<T.MethodDeclaration['_type_parameters']>) =>
+									wrapMethodDeclaration(
+										{
+											...$edited(data),
+											_type_parameters: admitSlot(handle, TSKindId.MethodDeclaration, 'typeParameters', v)
+										},
+										tree
+									)
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: RAW.buildTypeParameterList(
+									isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+										? (v as never)
+										: (RAW.buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParameterDeclarations))
+				],
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterDeclarations
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -1234,6 +1286,11 @@ function wrapMethodDeclaration$receiver$native(this: object) {
 		readonly $type: TSKindId.ParameterList;
 		readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
 	}>(this, '_receiver', tree);
+}
+
+function wrapMethodDeclaration$typeParameters$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlot<T.TypeParameterList | undefined>(this, '_type_parameters', tree);
 }
 
 function wrapMethodDeclaration$parameters$native(this: object) {
@@ -13445,9 +13502,20 @@ function viewMethodDeclaration$receiver(this: RecordHandle) {
 function viewMethodDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
 }
+function viewMethodDeclaration$typeParameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TypeParameterList | undefined>(this, 4),
+		function (this: RecordHandle): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['typeParameterDeclarations']!(), 'items')
+			);
+		},
+		true
+	);
+}
 function viewMethodDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ParameterList>(this, 4),
+		viewSlot<T.ParameterList>(this, 5),
 		function (this: RecordHandle): unknown {
 			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
 		},
@@ -13466,10 +13534,10 @@ function viewMethodDeclaration$results(this: RecordHandle) {
 				readonly type: () => T.SimpleType;
 		  }
 		| undefined
-	>(this, 5);
+	>(this, 6);
 }
 function viewMethodDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.Block | undefined>(this, 6);
+	return viewSlot<T.Block | undefined>(this, 7);
 }
 function viewMethodDeclaration$receiver$native(this: RecordHandle) {
 	return viewSlot<{
@@ -13477,8 +13545,11 @@ function viewMethodDeclaration$receiver$native(this: RecordHandle) {
 		readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
 	}>(this, 2);
 }
+function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParameterList | undefined>(this, 4);
+}
 function viewMethodDeclaration$parameters$native(this: RecordHandle) {
-	return viewSlot<T.ParameterList>(this, 4);
+	return viewSlot<T.ParameterList>(this, 5);
 }
 function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.MethodDeclaration.Parsed {
 	const node = {
@@ -13490,6 +13561,7 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		$_layout: data.$_layout,
 		receiver: viewMethodDeclaration$receiver,
 		name: viewMethodDeclaration$name,
+		typeParameters: viewMethodDeclaration$typeParameters,
 		parameters: viewMethodDeclaration$parameters,
 		results: viewMethodDeclaration$results,
 		body: viewMethodDeclaration$body,
@@ -13507,6 +13579,7 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 	node.$with = {
 		receiver: $with$receiver,
 		name: $with$name,
+		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
 		results: $with$results,
 		body: $with$body,
@@ -19152,7 +19225,7 @@ function viewRuneLiteralEscapedUnicodeWide(
 }
 
 function viewRuneLiteralEscapedSimple$content(this: RecordHandle) {
-	return viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(this, 2);
+	return viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">(this, 2);
 }
 function viewRuneLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedSimple.Parsed {
 	const node = {
@@ -20311,6 +20384,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewMethodDeclaration$receiver$native.call(this as unknown as RecordHandle)
 				: wrapMethodDeclaration$receiver$native.call(this);
+		},
+		typeParameters(this: object) {
+			return isRecordPosition(this)
+				? viewMethodDeclaration$typeParameters$native.call(this as unknown as RecordHandle)
+				: wrapMethodDeclaration$typeParameters$native.call(this);
 		},
 		parameters(this: object) {
 			return isRecordPosition(this)

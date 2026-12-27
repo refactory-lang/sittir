@@ -33,10 +33,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly parenthesizedImportList: Overlay.Routes<Builders>['futureImportStatement$parenthesizedImportList'];
 	};
 	readonly importFromStatement$wildcardImport: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>, 'module'>
+		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildImportFromStatement']>[0]>, 'content'>
 	>(
-		value: V &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildImportFromStatement']>[0], 'content'>, 'module'>>,
+		config: V & RefuseUndeclared<V, OmitEach<ConfigObject<ArgsOf<Builders['buildImportFromStatement']>[0]>, 'content'>>,
 		options?: OptionsArg<Builders['buildImportFromStatement']>
 	) => ReturnType<Builders['buildImportFromStatement']>;
 	readonly importFromStatement$importList: <
@@ -180,6 +179,11 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly withClause: Builders['buildWithClauseBare'] & {
 		readonly bare: Builders['buildWithClauseBare'];
 		readonly parenthesized: Builders['buildWithClauseParenthesized'];
+	};
+	readonly decorator: Builders['buildDecoratorPlain'] & {
+		readonly plain: Builders['buildDecoratorPlain'];
+		readonly call: Builders['buildDecoratorCall'];
+		readonly expression: Builders['buildDecoratorExpression'];
 	};
 	readonly suite: Builders['buildSuiteBlock'] & {
 		readonly inline: Builders['buildSuiteInline'];
@@ -1814,10 +1818,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
-		ReturnType<typeof F.buildYieldFromClause>
-	>;
+	readonly yieldFromClause$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildYieldFromClause>>;
 	readonly yieldFromClause$conditional: Seat<
 		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildYieldFromClause>
@@ -1940,7 +1941,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly yield_$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$boolean: Seat<ArgsOf<Builders['buildBooleanOperator']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$lambda: Seat<ArgsOf<Builders['buildLambdaExpression']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$conditional: Seat<ArgsOf<Builders['buildConditionalExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named: Seat<ArgsOf<Builders['buildNamedExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$expressionList: Seat<ArgsOf<Builders['buildExpressionList']>, ReturnType<typeof F.buildYield>>;
@@ -2179,7 +2180,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
+		ArgsOf<Builders['buildLambda']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$conditional: Seat<
@@ -2674,10 +2675,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
-		ReturnType<typeof F.buildReturnStatement>
-	>;
+	readonly returnStatement$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildReturnStatement>>;
 	readonly returnStatement$conditional: Seat<
 		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildReturnStatement>
@@ -2807,10 +2805,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$lambda: Seat<
-		ArgsOf<Builders['buildLambdaExpression']>,
-		ReturnType<typeof F.buildDeleteStatement>
-	>;
+	readonly deleteStatement$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildDeleteStatement>>;
 	readonly deleteStatement$conditional: Seat<
 		ArgsOf<Builders['buildConditionalExpression']>,
 		ReturnType<typeof F.buildDeleteStatement>
@@ -2971,13 +2966,13 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildRaiseStatement']>;
 	readonly raiseStatement$lambda: <
 		const V extends OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
-			ConfigObject<ArgsOf<Builders['buildLambdaExpression']>[0]>
+			ConfigObject<ArgsOf<Builders['buildLambda']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildRaiseStatement']>[0], 'expressions'> &
-					ConfigObject<ArgsOf<Builders['buildLambdaExpression']>[0]>
+					ConfigObject<ArgsOf<Builders['buildLambda']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildRaiseStatement']>
 	) => ReturnType<Builders['buildRaiseStatement']>;
@@ -3348,56 +3343,139 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly type$comparison: Seat<
 		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
-		ReturnType<typeof F.buildType>
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['comparisonOperator']> },
+			TSKindId.Type,
+			T.FoldFacts
+		>
 	>;
-	readonly type$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$boolean: Seat<ArgsOf<Builders['buildBooleanOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$lambda: Seat<ArgsOf<Builders['buildLambdaExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$conditional: Seat<ArgsOf<Builders['buildConditionalExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$named: Seat<ArgsOf<Builders['buildNamedExpression']>, ReturnType<typeof F.buildType>>;
-	readonly type$splatType: Seat<ArgsOf<Builders['buildSplatType']>, ReturnType<typeof F.buildType>>;
-	readonly type$genericType: Seat<ArgsOf<Builders['buildGenericType']>, ReturnType<typeof F.buildType>>;
-	readonly type$unionType: Seat<ArgsOf<Builders['buildUnionType']>, ReturnType<typeof F.buildType>>;
-	readonly type$constrainedType: Seat<ArgsOf<Builders['buildConstrainedType']>, ReturnType<typeof F.buildType>>;
-	readonly type$memberType: Seat<ArgsOf<Builders['buildMemberType']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$await: Seat<ArgsOf<Builders['buildAwait']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$binary: Seat<ArgsOf<Builders['buildBinaryOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$string: Seat<ArgsOf<Overlay.Routes<Builders>['string']>, ReturnType<typeof F.buildType>>;
+	readonly type$not: Seat<
+		ArgsOf<Builders['buildNotOperator']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildNotOperator']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$boolean: Seat<
+		ArgsOf<Builders['buildBooleanOperator']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildBooleanOperator']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$lambda: Seat<
+		ArgsOf<Builders['buildLambda']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildLambda']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$conditional: Seat<
+		ArgsOf<Builders['buildConditionalExpression']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildConditionalExpression']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$named: Seat<
+		ArgsOf<Builders['buildNamedExpression']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildNamedExpression']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$splatType: Seat<
+		ArgsOf<Builders['buildSplatType']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildSplatType']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$genericType: Seat<
+		ArgsOf<Builders['buildGenericType']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildGenericType']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$unionType: Seat<
+		ArgsOf<Builders['buildUnionType']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildUnionType']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$constrainedType: Seat<
+		ArgsOf<Builders['buildConstrainedType']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildConstrainedType']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$memberType: Seat<
+		ArgsOf<Builders['buildMemberType']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildMemberType']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$await: Seat<
+		ArgsOf<Builders['buildAwait']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildAwait']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$binary: Seat<
+		ArgsOf<Builders['buildBinaryOperator']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildBinaryOperator']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$identifier: Seat<
+		ArgsOf<Builders['buildIdentifier']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildIdentifier']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$string: Seat<
+		ArgsOf<Overlay.Routes<Builders>['string']>,
+		FoldBuilt<{ readonly content: ReturnType<Overlay.Routes<Builders>['string']> }, TSKindId.Type, T.FoldFacts>
+	>;
 	readonly type$primary$concatenatedString: Seat<
 		ArgsOf<Builders['buildConcatenatedString']>,
-		ReturnType<typeof F.buildType>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildConcatenatedString']> }, TSKindId.Type, T.FoldFacts>
 	>;
-	readonly type$primary$integer: Seat<ArgsOf<Overlay.Routes<Builders>['integer']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$float: Seat<ArgsOf<Overlay.Routes<Builders>['float']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$unary: Seat<ArgsOf<Builders['buildUnaryOperator']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$attribute: Seat<ArgsOf<Builders['buildAttribute']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$subscript: Seat<ArgsOf<Overlay.Routes<Builders>['subscript']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$call: Seat<ArgsOf<Builders['buildCall']>, ReturnType<typeof F.buildType>>;
-	readonly type$primary$list: Seat<ArgsOf<Builders['buildList']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$integer: Seat<
+		ArgsOf<Overlay.Routes<Builders>['integer']>,
+		FoldBuilt<{ readonly content: ReturnType<Overlay.Routes<Builders>['integer']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$float: Seat<
+		ArgsOf<Overlay.Routes<Builders>['float']>,
+		FoldBuilt<{ readonly content: ReturnType<Overlay.Routes<Builders>['float']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$unary: Seat<
+		ArgsOf<Builders['buildUnaryOperator']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildUnaryOperator']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$attribute: Seat<
+		ArgsOf<Builders['buildAttribute']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildAttribute']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$subscript: Seat<
+		ArgsOf<Overlay.Routes<Builders>['subscript']>,
+		FoldBuilt<{ readonly content: ReturnType<Overlay.Routes<Builders>['subscript']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$call: Seat<
+		ArgsOf<Builders['buildCall']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildCall']> }, TSKindId.Type, T.FoldFacts>
+	>;
+	readonly type$primary$list: Seat<
+		ArgsOf<Builders['buildList']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildList']> }, TSKindId.Type, T.FoldFacts>
+	>;
 	readonly type$primary$listComprehension: Seat<
 		ArgsOf<Builders['buildListComprehension']>,
-		ReturnType<typeof F.buildType>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildListComprehension']> }, TSKindId.Type, T.FoldFacts>
 	>;
-	readonly type$primary$dictionary: Seat<ArgsOf<Builders['buildDictionary']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$dictionary: Seat<
+		ArgsOf<Builders['buildDictionary']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildDictionary']> }, TSKindId.Type, T.FoldFacts>
+	>;
 	readonly type$primary$dictionaryComprehension: Seat<
 		ArgsOf<Builders['buildDictionaryComprehension']>,
-		ReturnType<typeof F.buildType>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildDictionaryComprehension']> }, TSKindId.Type, T.FoldFacts>
 	>;
-	readonly type$primary$set: Seat<ArgsOf<Builders['buildSet']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$set: Seat<
+		ArgsOf<Builders['buildSet']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildSet']> }, TSKindId.Type, T.FoldFacts>
+	>;
 	readonly type$primary$setComprehension: Seat<
 		ArgsOf<Builders['buildSetComprehension']>,
-		ReturnType<typeof F.buildType>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildSetComprehension']> }, TSKindId.Type, T.FoldFacts>
 	>;
-	readonly type$primary$tuple: Seat<ArgsOf<Builders['buildTuple']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$tuple: Seat<
+		ArgsOf<Builders['buildTuple']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildTuple']> }, TSKindId.Type, T.FoldFacts>
+	>;
 	readonly type$primary$parenthesized: Seat<
 		ArgsOf<Builders['buildParenthesizedExpression']>,
-		ReturnType<typeof F.buildType>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildParenthesizedExpression']> }, TSKindId.Type, T.FoldFacts>
 	>;
-	readonly type$primary$generator: Seat<ArgsOf<Builders['buildGeneratorExpression']>, ReturnType<typeof F.buildType>>;
+	readonly type$primary$generator: Seat<
+		ArgsOf<Builders['buildGeneratorExpression']>,
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildGeneratorExpression']> }, TSKindId.Type, T.FoldFacts>
+	>;
 	readonly type$named$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['namedExpression$identifier']>,
-		ReturnType<typeof F.buildType>
+		FoldBuilt<
+			{ readonly content: ReturnType<Overlay.Routes<Builders>['namedExpression$identifier']> },
+			TSKindId.Type,
+			T.FoldFacts
+		>
 	>;
 	readonly type: Builders['buildType'] & {
 		readonly comparison: Overlay.Routes<Builders>['type$comparison'];
@@ -3458,7 +3536,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly comparison: Overlay.Routes<Builders>['comparisonOperator'];
 		readonly not: Builders['buildNotOperator'];
 		readonly boolean: Builders['buildBooleanOperator'];
-		readonly lambda: Builders['buildLambdaExpression'];
+		readonly lambda: Builders['buildLambda'];
 		readonly primary: Overlay.Routes<Builders>['primaryExpression'];
 		readonly conditional: Builders['buildConditionalExpression'];
 		readonly named: Overlay.Routes<Builders>['namedExpression'];
@@ -3495,19 +3573,9 @@ export const futureImportStatement$parenthesizedImportList =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const importFromStatement$wildcardImport =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'module', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { module: value, content: pins.content },
-			options
-		);
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), content: pins.content }, options);
 
 export const importFromStatement$importList =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -6362,161 +6430,257 @@ export const raiseStatement$named$identifier =
 	};
 
 export const type$comparison =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$not =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$boolean =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$lambda =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$conditional =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$named =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$splatType =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$genericType =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$unionType =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$constrainedType =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$memberType =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$await =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$binary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$identifier =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$string =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$concatenatedString =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$integer =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$float =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$unary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$attribute =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$subscript =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$call =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$list =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$listComprehension =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$dictionary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$dictionaryComprehension =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$set =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$setComprehension =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$tuple =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$parenthesized =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$primary$generator =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));
 
 export const type$named$identifier =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		child: CF
+	) =>
+	(...args: ArgsOf<CF>): R =>
+		_p<R>(parent)(_c(child)(...args));

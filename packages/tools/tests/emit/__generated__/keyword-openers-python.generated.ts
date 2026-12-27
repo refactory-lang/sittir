@@ -65,7 +65,7 @@ export function rebuildKeywordOpenersPythonGenerated() {
 					py.build.expressionStatement(
 						py.build.assignmentUntyped({
 							name: py.build.identifier('g'),
-							value: py.build.lambdaExpression({ body: py.build.parenthesizedExpression(py.build.identifier('x')) })
+							value: py.build.lambda({ body: py.build.parenthesizedExpression(py.build.identifier('x')) })
 						})
 					)
 				),
@@ -108,7 +108,7 @@ export function rebuildKeywordOpenersPythonGenerated() {
 								clauses: py.build.comprehensionClauses(
 									py.build.forInClause({
 										target: py.build.identifier('i'),
-										iterables: [py.build.parenthesizedExpression(py.build.identifier('a'))]
+										iterable: py.build.parenthesizedExpression(py.build.identifier('a'))
 									}),
 									py.build.ifClause(py.build.parenthesizedExpression(py.build.identifier('i')))
 								)

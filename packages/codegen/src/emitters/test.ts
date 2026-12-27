@@ -74,7 +74,8 @@ function rendersText(
 	layout: ReadonlySet<string>,
 	seen: ReadonlySet<string>
 ): boolean {
-	if (seen.has(kind) || layout.has(kind)) return false;
+	if (layout.has(kind)) return false;
+	if (seen.has(kind)) return true;
 	const within = new Set([...seen, kind]);
 	const node = nodeMap.nodes.get(kind);
 	const storage = node === undefined ? undefined : layoutNodeOf(node);

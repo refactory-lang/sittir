@@ -7,8 +7,6 @@ export namespace Declaration {
 			// claimed by pt
 			readonly $path: K;
 			readonly members: Slot<G, K, 'members', V.Declaration.Member.AnyWithStatement<G>>[];
-			readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
-			// p only
 			readonly name: Slot<G, K, 'name', V.Identifier.Any<G>>;
 		}
 	}

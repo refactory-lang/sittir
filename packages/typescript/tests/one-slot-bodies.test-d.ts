@@ -1,7 +1,6 @@
 /**
- * Type-level pins: a form that leaves one slot, and a bare builder whose default form does, take that slot's value.
- * The loose surface takes the config beside it, and neither takes a field the form sets. The node a form builds reads what
- * the form sets.
+ * Type-level pins: a body in braces has one slot, so its builder takes that slot's value, and the loose surface takes the
+ * config beside it. No form takes a field it sets, and the node a form builds reads what the form sets.
  *
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
  */
@@ -19,72 +18,54 @@ const strict = await createEngine(typescript, { api: 'strict' });
 
 const member = loose.build.propertySignature({ name: 'x' });
 const strictMember = strict.build.propertySignature({ name: strict.build.identifier('x') });
-const content = strict.build.objectType(strictMember).members();
+const content = strict.build.objectType(strictMember).members()!;
 
 export function takesTheMembers(): unknown[] {
 	return [
 		loose.build.objectType(member, member),
 		loose.build.objectType([member, member]),
 		loose.build.objectType(content),
-		loose.build.objectType.curly(member),
-		loose.build.objectType.flow(),
 		loose.build.interfaceBody(member),
-		loose.build.interfaceBody.curly([member]),
-		loose.build.interfaceBody.flow(content),
+		loose.build.interfaceBody([member]),
+		loose.build.interfaceBody(content),
 		strict.build.objectType(strictMember, strictMember),
 		strict.build.objectType([strictMember]),
 		strict.build.objectType(content),
 		strict.build.objectType(),
-		strict.build.objectType.flow(strictMember),
 		strict.build.interfaceBody(strictMember),
-		strict.build.interfaceBody.curly(content)
+		strict.build.interfaceBody(content)
 	];
 }
 
 export function theLooseSurfaceTakesTheConfigToo(): unknown[] {
 	return [
 		loose.build.objectType({ members: [member] }),
-		loose.build.objectType.curly({ members: [member] }),
-		loose.build.interfaceBody.flow({ members: content }),
+		loose.build.interfaceBody({ members: content }),
 		loose.build.memberExpression.optional({ object: 'a', property: 'b' })
 	];
 }
 
 export function theStrictSurfaceTakesTheValueOnly(): unknown[] {
 	return [
-		// @ts-expect-error the form leaves one slot, so it takes the members
-		strict.build.objectType.curly({ members: content }),
-		// @ts-expect-error the form leaves one slot, so it takes the members
-		strict.build.interfaceBody.flow({ members: content }),
-		// @ts-expect-error a config gives the braces too
+		// @ts-expect-error the body has one slot, so it takes the members
 		strict.build.objectType({ members: content }),
-		// @ts-expect-error a config gives the braces too
+		// @ts-expect-error the body has one slot, so it takes the members
 		strict.build.interfaceBody({ members: content })
 	];
 }
 
 export function aFieldTheFormSetsIsRefused(): unknown[] {
 	return [
-		// @ts-expect-error the form sets the braces
-		loose.build.objectType.curly({ members: [member], opening: '{' }),
-		// @ts-expect-error the form sets the braces
-		loose.build.interfaceBody.flow({ members: [member], closing: '|}' }),
 		// @ts-expect-error the form sets the operator
 		loose.build.memberExpression.optional({ object: 'a', property: 'b', operator: '.' }),
 		// @ts-expect-error the kind has no options
 		loose.build.memberExpression.dot({ object: 'a', property: 'b' }, 1),
 		// @ts-expect-error a statement is no member
-		loose.build.objectType.curly(loose.build.breakStatement())
+		loose.build.objectType(loose.build.breakStatement())
 	];
 }
 
 export type EveryFormReadsWhatItSets = [
-	Expect<FormReads<typeof strictIr.objectType.curly, 'opening', TSKindId.Lbrace>>,
-	Expect<FormReads<typeof strictIr.objectType.curly, 'closing', TSKindId.Rbrace>>,
-	Expect<FormReads<typeof looseIr.objectType.flow, 'opening', TSKindId.LbracePipe>>,
-	Expect<FormReads<typeof looseIr.objectType.flow, 'closing', TSKindId.PipeRbrace>>,
-	Expect<FormReads<typeof strictIr.interfaceBody.curly, 'opening', TSKindId.Lbrace>>,
-	Expect<FormReads<typeof looseIr.interfaceBody.flow, 'closing', TSKindId.PipeRbrace>>,
 	Expect<FormReads<typeof strictIr.memberExpression.dot, 'operator', TSKindId.Dot>>,
 	Expect<FormReads<typeof strictIr.memberExpression.optional, 'operator', TSKindId.OptionalChain>>,
 	Expect<FormReads<typeof looseIr.memberExpression.optional, 'operator', TSKindId.OptionalChain>>

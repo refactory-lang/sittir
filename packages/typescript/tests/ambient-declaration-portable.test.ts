@@ -36,9 +36,12 @@ describe.each(['object', 'arena'] as const)('an ambient declaration built from i
 		expect(render(build({ $path: 'statement.block', statements: [structure] }))).toBe(['{', ...lines, '}'].join('\n'));
 	});
 
-	it('a global augmentation is refused without its modifier, which only a declare writes', () => {
+	it('a global augmentation without its modifier stands in a declared module, and in no block', () => {
 		const global = { $path: 'declaration.module.global', statements: [] };
-		for (const structure of [global, { $path: 'statement.block', statements: [global] }])
-			expect(() => build(structure)).toThrow(/declaration\.module\.global needs ambient in its \$modifiers/);
+		expect(render(build(global))).toBe('global {}');
+		const module = read('declare module "m" { global {} }');
+		expect(module).toMatchObject({ $path: 'declaration.module.external', statements: [global] });
+		expect(render(build(module))).toBe('declare module "m" {\n  global {}\n}');
+		expect(() => build({ $path: 'statement.block', statements: [global] })).toThrow(/declaration\.module\.global needs ambient in its \$modifiers/);
 	});
 });
