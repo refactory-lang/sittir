@@ -1,6 +1,6 @@
 {
     "backend": "native",
-    "commit": "9eaa235",
+    "commit": "cbd4a6f",
     "grammars": {
         "python": {
             "kinds": [
@@ -3209,7 +3209,7 @@
             "parityFixtures": {
                 "casesByKind": {
                     "_lhs_expression": 98,
-                    "abstract_class_declaration": 5,
+                    "abstract_class_declaration": 6,
                     "abstract_method_signature_getter": 1,
                     "abstract_method_signature_plain": 3,
                     "ambient_declaration": 27,
@@ -3233,8 +3233,8 @@
                     "catch_clause": 2,
                     "catch_clause_group": 2,
                     "class": 1,
-                    "class_body": 54,
-                    "class_body_member_declaration": 39,
+                    "class_body": 55,
+                    "class_body_member_declaration": 43,
                     "class_body_member_method": 23,
                     "class_body_member_method_sig": 2,
                     "class_declaration": 48,
@@ -3349,9 +3349,9 @@
                     "parenthesized_expression": 11,
                     "parenthesized_type": 11,
                     "private_property_identifier": 13,
-                    "program": 135,
+                    "program": 136,
                     "property_signature": 41,
-                    "public_field_definition_accessor": 1,
+                    "public_field_definition_accessor": 5,
                     "public_field_definition_accessor_definite": 1,
                     "public_field_definition_plain": 25,
                     "qualified_identifier": 10,
@@ -3387,7 +3387,7 @@
                     "tuple_type": 9,
                     "tuple_type_members": 8,
                     "type_alias_declaration": 85,
-                    "type_annotation": 240,
+                    "type_annotation": 244,
                     "type_arguments": 68,
                     "type_assertion": 2,
                     "type_parameter": 63,
@@ -3409,15 +3409,15 @@
                 "failingByKind": {},
                 "formatDeferredByKind": {},
                 "leftOutByKind": {},
-                "pass": 3051,
-                "total": 3051
+                "pass": 3066,
+                "total": 3066
             },
             "validators": {
                 "builtRenderParse": {
-                    "astMatchPass": 3015,
+                    "astMatchPass": 3027,
                     "casesByKind": {
                         "_lhs_expression": 76,
-                        "abstract_class_declaration": 6,
+                        "abstract_class_declaration": 8,
                         "abstract_method_signature_getter": 2,
                         "abstract_method_signature_plain": 4,
                         "ambient_declaration": 24,
@@ -3441,8 +3441,8 @@
                         "catch_clause": 4,
                         "catch_clause_group": 2,
                         "class": 2,
-                        "class_body": 66,
-                        "class_body_member_declaration": 24,
+                        "class_body": 68,
+                        "class_body_member_declaration": 26,
                         "class_body_member_method": 30,
                         "class_body_member_method_sig": 2,
                         "class_declaration": 62,
@@ -3557,9 +3557,9 @@
                         "parenthesized_expression": 16,
                         "parenthesized_type": 14,
                         "private_property_identifier": 4,
-                        "program": 270,
+                        "program": 272,
                         "property_signature": 32,
-                        "public_field_definition_accessor": 2,
+                        "public_field_definition_accessor": 4,
                         "public_field_definition_accessor_definite": 2,
                         "public_field_definition_plain": 20,
                         "qualified_identifier": 20,
@@ -3595,7 +3595,7 @@
                         "tuple_type": 8,
                         "tuple_type_members": 8,
                         "type_alias_declaration": 70,
-                        "type_annotation": 128,
+                        "type_annotation": 130,
                         "type_arguments": 62,
                         "type_assertion": 2,
                         "type_parameter": 40,
@@ -3616,8 +3616,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 3015,
-                    "total": 3015
+                    "pass": 3027,
+                    "total": 3027
                 },
                 "coverage": {
                     "casesByKind": {
@@ -3847,10 +3847,10 @@
                     "total": 219
                 },
                 "factoryStorage": {
-                    "astMatchPass": 1518,
+                    "astMatchPass": 1524,
                     "casesByKind": {
                         "_lhs_expression": 38,
-                        "abstract_class_declaration": 3,
+                        "abstract_class_declaration": 4,
                         "abstract_method_signature_getter": 1,
                         "abstract_method_signature_plain": 2,
                         "ambient_declaration": 12,
@@ -3874,8 +3874,8 @@
                         "catch_clause": 2,
                         "catch_clause_group": 2,
                         "class": 1,
-                        "class_body": 33,
-                        "class_body_member_declaration": 12,
+                        "class_body": 34,
+                        "class_body_member_declaration": 13,
                         "class_body_member_method": 15,
                         "class_body_member_method_sig": 1,
                         "class_declaration": 31,
@@ -3990,9 +3990,9 @@
                         "parenthesized_expression": 8,
                         "parenthesized_type": 7,
                         "private_property_identifier": 2,
-                        "program": 135,
+                        "program": 136,
                         "property_signature": 16,
-                        "public_field_definition_accessor": 1,
+                        "public_field_definition_accessor": 2,
                         "public_field_definition_accessor_definite": 1,
                         "public_field_definition_plain": 10,
                         "qualified_identifier": 10,
@@ -4028,7 +4028,7 @@
                         "tuple_type": 4,
                         "tuple_type_members": 4,
                         "type_alias_declaration": 35,
-                        "type_annotation": 64,
+                        "type_annotation": 65,
                         "type_arguments": 31,
                         "type_assertion": 1,
                         "type_parameter": 20,
@@ -4049,8 +4049,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 1518,
-                    "total": 1518
+                    "pass": 1524,
+                    "total": 1524
                 },
                 "from": {
                     "casesByKind": {
@@ -4276,18 +4276,18 @@
                     "total": 215
                 },
                 "roundtrip": {
-                    "astMatchPass": 135,
+                    "astMatchPass": 136,
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 135,
-                    "total": 146
+                    "pass": 136,
+                    "total": 147
                 }
             }
         }
     },
     "totals": {
         "fail": 16,
-        "pass": 29102,
-        "total": 29118
+        "pass": 29136,
+        "total": 29152
     }
 }

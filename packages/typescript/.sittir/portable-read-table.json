@@ -818,6 +818,21 @@
 				497
 			]
 		},
+		"declaration.member.property.signature.abstract.private": {
+			"ids": [
+				497
+			]
+		},
+		"declaration.member.property.signature.abstract.protected": {
+			"ids": [
+				497
+			]
+		},
+		"declaration.member.property.signature.abstract.public": {
+			"ids": [
+				497
+			]
+		},
 		"declaration.member.signature": {
 			"ids": [
 				480,
@@ -9241,6 +9256,150 @@
 		],
 		"497": [
 			{
+				"path": "declaration.member.property.signature.abstract.private",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "present",
+							"slots": {
+								"497": 3
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								325,
+								52,
+								53,
+								54
+							],
+							"slots": {
+								"497": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "private",
+							"slots": {
+								"497": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.property.private",
+					"declaration.member.property.signature.abstract",
+					"declaration.member.property"
+				]
+			},
+			{
+				"path": "declaration.member.property.signature.abstract.protected",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "present",
+							"slots": {
+								"497": 3
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								325,
+								52,
+								53,
+								54
+							],
+							"slots": {
+								"497": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "protected",
+							"slots": {
+								"497": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.property.protected",
+					"declaration.member.property.signature.abstract",
+					"declaration.member.property"
+				]
+			},
+			{
+				"path": "declaration.member.property.signature.abstract.public",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "present",
+							"slots": {
+								"497": 3
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "is",
+							"types": [
+								325,
+								52,
+								53,
+								54
+							],
+							"slots": {
+								"497": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "eq",
+							"text": "public",
+							"slots": {
+								"497": 1
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.property.public",
+					"declaration.member.property.signature.abstract",
+					"declaration.member.property"
+				]
+			},
+			{
 				"path": "declaration.member.property.private",
 				"within": [],
 				"test": [
@@ -9349,6 +9508,25 @@
 				]
 			},
 			{
+				"path": "declaration.member.property.signature.abstract",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "present",
+							"slots": {
+								"497": 3
+							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.property"
+				]
+			},
+			{
 				"path": "declaration.member.property.private_name",
 				"within": [],
 				"test": [
@@ -9362,25 +9540,6 @@
 							],
 							"slots": {
 								"497": 5
-							}
-						}
-					}
-				],
-				"refines": [
-					"declaration.member.property"
-				]
-			},
-			{
-				"path": "declaration.member.property.signature.abstract",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "present",
-							"slots": {
-								"497": 3
 							}
 						}
 					}

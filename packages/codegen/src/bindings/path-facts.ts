@@ -22,7 +22,7 @@ export interface FactLine {
 export interface DerivedKind extends DeclaredKind {
 	readonly owner: string;
 	readonly value: string;
-	readonly line: string | undefined;
+	readonly line: FactLine;
 	readonly feature: string;
 }
 
@@ -119,7 +119,7 @@ function derivedKinds(order: readonly string[], values: readonly FactValue[], li
 							slots: value.slots,
 							owner: kind.path,
 							value: value.qname,
-							line: taken.feature,
+							line: taken,
 							feature: value.feature
 						}
 					];

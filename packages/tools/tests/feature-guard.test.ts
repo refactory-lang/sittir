@@ -67,6 +67,16 @@ describe('feature guard', () => {
 		expect(missing.filter(({ path, slot }) => path === 'declaration.type.type_alias' && slot === 'split')).toHaveLength(1);
 	}, 600_000);
 
+	it('asks for a path that each line gave, not for any path with a value of its fact', async () => {
+		const held = await heldBy('typescript');
+		const composed = vocabulary.featuresOf('TypeScriptFeatures');
+		const paths = new Set([...held.paths].filter((path) => !(path.startsWith('declaration.member.method.') && path.endsWith('.private_name'))));
+		expect([...paths]).toEqual(expect.arrayContaining(['declaration.member.method.private', 'declaration.member.field.private_name']));
+		const lines = (at: ReadonlySet<string>) => guardRows(p, vocabulary, composed, { ...held, paths: at }).filter(({ slot }) => slot === 'accessLevel');
+		expect(lines(held.paths)).toEqual([]);
+		expect(lines(paths)).toEqual([{ feature: 'Encapsulation', path: 'declaration.member.method', slot: 'accessLevel', side: 'composed-not-claimed' }]);
+	}, 600_000);
+
 	it('exempts only owned slots that no grammar holds', async () => {
 		const owned = new Set([...p.owned].flatMap(([path, slots]) => [...slots.keys()].map((slot) => `${path}.${slot}`)));
 		expect(UNHELD_SLOTS.filter((key) => !owned.has(key))).toEqual([]);

@@ -770,7 +770,6 @@
 			"declaration.member.property.private",
 			"declaration.member.property.protected",
 			"declaration.member.property.public",
-			"declaration.member.property.signature.abstract",
 			"declaration.variable.pattern",
 			"element.spread",
 			"expression.assignment.compound.and",

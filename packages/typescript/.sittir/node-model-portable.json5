@@ -13290,6 +13290,159 @@
       "vocab": "declaration.member.property",
       "read": [
         {
+          "vocab": "declaration.member.property.signature.abstract.private",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "abstract",
+              "slot": "abstract",
+              "text": "abstract"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "497": 3
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  325,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "497": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "private",
+                "slots": {
+                  "497": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.property.signature.abstract.protected",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "abstract",
+              "slot": "abstract",
+              "text": "abstract"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "497": 3
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  325,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "497": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "protected",
+                "slots": {
+                  "497": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.property.signature.abstract.public",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "abstract",
+              "slot": "abstract",
+              "text": "abstract"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "present",
+                "slots": {
+                  "497": 3
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  325,
+                  52,
+                  53,
+                  54
+                ],
+                "slots": {
+                  "497": 1
+                }
+              }
+            },
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "public",
+                "slots": {
+                  "497": 1
+                }
+              }
+            }
+          ]
+        },
+        {
           "vocab": "declaration.member.property.private",
           "toplevel": true,
           "within": [],
@@ -13395,27 +13548,6 @@
           ]
         },
         {
-          "vocab": "declaration.member.property.private_name",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  116
-                ],
-                "slots": {
-                  "497": 5
-                }
-              }
-            }
-          ]
-        },
-        {
           "vocab": "declaration.member.property.signature.abstract",
           "toplevel": true,
           "within": [],
@@ -13434,6 +13566,27 @@
                 "op": "present",
                 "slots": {
                   "497": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.member.property.private_name",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  116
+                ],
+                "slots": {
+                  "497": 5
                 }
               }
             }
@@ -17497,9 +17650,9 @@
       },
       {
         "depth": 6,
-        "paths": 21,
-        "kinds": 7,
-        "refinements": 21
+        "paths": 24,
+        "kinds": 8,
+        "refinements": 24
       },
       {
         "depth": 7,

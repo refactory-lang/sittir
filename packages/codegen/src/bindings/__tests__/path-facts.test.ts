@@ -77,7 +77,7 @@ describe('the paths a fact kept in the path gives', () => {
 			parent: 'Declaration.Method.Static.Public',
 			owner: 'declaration.method.static',
 			value: 'AccessLevel.Public.Restricted',
-			line: 'Methods',
+			line: { path: 'declaration.method', fact: 'accessLevel', feature: 'Methods' },
 			feature: 'Levels',
 			slots: [{ name: 'path' }]
 		});
@@ -93,7 +93,7 @@ describe('the paths a fact kept in the path gives', () => {
 
 	it('take the feature of the nearest line that names the value, and of the nearest that takes any value otherwise', async () => {
 		const { derived } = await factsOf({ methods: method(EVERY), hiding: method('accessLevel?: Modifier<V.AccessLevel.Hidden<G>>') });
-		expect(derived.filter(({ owner }) => owner === 'declaration.method').map(({ path, line, feature }) => [path, line, feature])).toEqual([
+		expect(derived.filter(({ owner }) => owner === 'declaration.method').map(({ path, line, feature }) => [path, line.feature, feature])).toEqual([
 			['declaration.method.public', 'Methods', 'Levels'],
 			['declaration.method.hidden', 'Hiding', 'Levels'],
 			['declaration.method.public.restricted', 'Methods', 'Levels']

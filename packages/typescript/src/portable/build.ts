@@ -5536,6 +5536,45 @@ type _I28 =
 			declaration_member_property_signature_abstract$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.member.property.signature.abstract.private'>,
+			declaration_member_property_signature_abstract_private$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				TypeScriptMap,
+				'declaration.member.property.signature.abstract.private',
+				'property.signature.abstract.private'
+			>,
+			declaration_member_property_signature_abstract_private$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract.private']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.member.property.signature.abstract.protected'>,
+			declaration_member_property_signature_abstract_protected$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				TypeScriptMap,
+				'declaration.member.property.signature.abstract.protected',
+				'property.signature.abstract.protected'
+			>,
+			declaration_member_property_signature_abstract_protected$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract.protected']
+	| ArmInput<
+			BuildInput<TypeScriptMap, 'declaration.member.property.signature.abstract.public'>,
+			declaration_member_property_signature_abstract_public$Slots
+	  >
+	| ArmInput<
+			TailInput<
+				TypeScriptMap,
+				'declaration.member.property.signature.abstract.public',
+				'property.signature.abstract.public'
+			>,
+			declaration_member_property_signature_abstract_public$Slots
+	  >
+	| TypeScriptMap['nodes']['declaration.member.property.signature.abstract.public']
 	| ArmInput<BuildInput<TypeScriptMap, 'declaration.member.signature.index'>, declaration_member_signature_index$Slots>
 	| ArmInput<
 			TailInput<TypeScriptMap, 'declaration.member.signature.index', 'index'>,
@@ -11674,6 +11713,24 @@ type declaration_member_property_signature_abstract$Slots = {
 	readonly name: declaration_member_property_signature_abstract$497_name$Item;
 	readonly type: declaration_member_property_signature_abstract$497_type$Item;
 	readonly value: declaration_member_property_signature_abstract$497_value$Item;
+};
+type declaration_member_property_signature_abstract_private$Slots = {
+	readonly attributes: declaration_member_property_signature_abstract_private$497_attributes$Item;
+	readonly name: declaration_member_property_signature_abstract_private$497_name$Item;
+	readonly type: declaration_member_property_signature_abstract_private$497_type$Item;
+	readonly value: declaration_member_property_signature_abstract_private$497_value$Item;
+};
+type declaration_member_property_signature_abstract_protected$Slots = {
+	readonly attributes: declaration_member_property_signature_abstract_protected$497_attributes$Item;
+	readonly name: declaration_member_property_signature_abstract_protected$497_name$Item;
+	readonly type: declaration_member_property_signature_abstract_protected$497_type$Item;
+	readonly value: declaration_member_property_signature_abstract_protected$497_value$Item;
+};
+type declaration_member_property_signature_abstract_public$Slots = {
+	readonly attributes: declaration_member_property_signature_abstract_public$497_attributes$Item;
+	readonly name: declaration_member_property_signature_abstract_public$497_name$Item;
+	readonly type: declaration_member_property_signature_abstract_public$497_type$Item;
+	readonly value: declaration_member_property_signature_abstract_public$497_value$Item;
 };
 type declaration_member_signature_call$Slots = {
 	readonly parameters:
@@ -93416,7 +93473,7 @@ const declaration_member_property_signature_abstract$497_attributes = (
 			return unbuilt('declaration.member.property.signature.abstract.attributes', value);
 	}
 };
-type declaration_member_property_signature_abstract$497_name$Item = _I19;
+type declaration_member_property_signature_abstract$497_name$Item = _I20;
 const declaration_member_property_signature_abstract$497_name = (
 	value: declaration_member_property_signature_abstract$Slots['name']
 ) => {
@@ -93464,7 +93521,7 @@ const declaration_member_property_signature_abstract$497_name = (
 			return b.computedPropertyName(literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 421, 436, 437]))
+		if (seated(value, [1, 116, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 421, 436, 437]))
 			return value;
 		if (
 			seated(
@@ -94393,6 +94450,3030 @@ const declaration_member_property_signature_abstract$497_value = (
 			return unbuilt('declaration.member.property.signature.abstract.value', value);
 		default:
 			return unbuilt('declaration.member.property.signature.abstract.value', value);
+	}
+};
+type declaration_member_property_signature_abstract_private$497_attributes$Item = _I18;
+const declaration_member_property_signature_abstract_private$497_attributes = (
+	value: declaration_member_property_signature_abstract_private$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.property.signature.abstract.private.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.property.signature.abstract.private.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.property.signature.abstract.private.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.private.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.property.signature.abstract.private.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.private.attributes', value);
+	}
+};
+type declaration_member_property_signature_abstract_private$497_name$Item = _I20;
+const declaration_member_property_signature_abstract_private$497_name = (
+	value: declaration_member_property_signature_abstract_private$Slots['name']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return b.computedPropertyName(446);
+			case 'new.target':
+				return b.computedPropertyName(445);
+			case 'super':
+				return b.computedPropertyName(282);
+			case 'this':
+				return b.computedPropertyName(281);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.computedPropertyName(
+						b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+					);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$145({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$139({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$135({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.computedPropertyName(literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.computedPropertyName(literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 116, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 421, 436, 437]))
+			return value;
+		if (
+			seated(
+				value,
+				[
+					117, 236, 237, 238, 239, 240, 244, 247, 250, 252, 254, 258, 259, 260, 261, 262, 264, 266, 270, 271, 272, 273,
+					276, 278, 280, 281, 282, 283, 284, 285, 301, 305, 306, 307, 308, 422, 423, 433, 434, 435, 438, 439, 445, 446
+				]
+			)
+		)
+			return b.computedPropertyName(value);
+		return unseated('declaration.member.property.signature.abstract.private.name', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.private.name', value);
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.computedPropertyName(expression_assignment$264(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.computedPropertyName(expression_assignment_compound_add$266(value));
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return b.computedPropertyName(expression_assignment_compound_and$266(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_and$266(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_or$266(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_xor$266(value));
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return b.computedPropertyName(expression_assignment_compound_coalesce$266(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.computedPropertyName(expression_assignment_compound_divide$266(value));
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return b.computedPropertyName(expression_assignment_compound_exponent$266(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.computedPropertyName(expression_assignment_compound_modulo$266(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.computedPropertyName(expression_assignment_compound_multiply$266(value));
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return b.computedPropertyName(expression_assignment_compound_or$266(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.computedPropertyName(expression_assignment_compound_shift_left$266(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.computedPropertyName(expression_assignment_compound_shift_right$266(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.computedPropertyName(expression_assignment_compound_shift_right_unsigned$266(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.computedPropertyName(expression_assignment_compound_subtract$266(value));
+		case 'await':
+		case 'expression.await':
+			return b.computedPropertyName(expression_await$260(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.computedPropertyName(expression_binary_arithmetic_add$423(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.computedPropertyName(expression_binary_arithmetic_divide$423(value));
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.computedPropertyName(expression_binary_arithmetic_exponent$423(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.computedPropertyName(expression_binary_arithmetic_modulo$423(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.computedPropertyName(expression_binary_arithmetic_multiply$423(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.computedPropertyName(expression_binary_arithmetic_subtract$423(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.computedPropertyName(expression_binary_bitwise_and$423(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.computedPropertyName(expression_binary_bitwise_or$423(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.computedPropertyName(expression_binary_bitwise_xor$423(value));
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return b.computedPropertyName(expression_binary_coalesce$423(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.computedPropertyName(expression_binary_comparison_equal$423(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.computedPropertyName(expression_binary_comparison_greater$423(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.computedPropertyName(expression_binary_comparison_greater_equal$423(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.computedPropertyName(expression_binary_comparison_less$423(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.computedPropertyName(expression_binary_comparison_less_equal$423(value));
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return b.computedPropertyName(expression_binary_comparison_loose_equal$423(value));
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return b.computedPropertyName(expression_binary_comparison_loose_not_equal$423(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.computedPropertyName(expression_binary_comparison_not_equal$423(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.computedPropertyName(expression_binary_logical_and$423(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.computedPropertyName(expression_binary_logical_or$423(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.computedPropertyName(expression_binary_membership_in$422(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.computedPropertyName(expression_binary_membership_instanceof$423(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.computedPropertyName(expression_binary_shift_left$423(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.computedPropertyName(expression_binary_shift_right$423(value));
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return b.computedPropertyName(expression_binary_shift_right_unsigned$423(value));
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return b.computedPropertyName(expression_call$435(value));
+			return b.computedPropertyName(expression_call$433(value));
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined)
+				return b.computedPropertyName(expression_call_construct$259(value));
+			return unbuilt('declaration.member.property.signature.abstract.private.name', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return b.computedPropertyName(expression_call_construct_bare$259(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return b.computedPropertyName(expression_call_member$433(value));
+		case 'template':
+		case 'expression.call.template':
+			return b.computedPropertyName(expression_call_template$434(value));
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return b.computedPropertyName(expression_cast_assertion$306(value));
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return b.computedPropertyName(expression_cast_assertion_angle_bracket$305(value));
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.computedPropertyName(expression_cast_non_null$301(value));
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return b.computedPropertyName(expression_cast_satisfies$307(value));
+		case 'class':
+		case 'expression.class':
+			return b.computedPropertyName(expression_class$247(value));
+		case 'list':
+		case 'expression.collection.list':
+			return b.computedPropertyName(expression_collection_list$244(value));
+		case 'object':
+		case 'expression.collection.object':
+			return b.computedPropertyName(expression_collection_object$240(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.computedPropertyName(expression_conditional$270(value));
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return b.computedPropertyName(expression_function$252(value));
+			return b.computedPropertyName(expression_function$250(value));
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.computedPropertyName(expression_instantiation$308(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.computedPropertyName(expression_lambda$254(value));
+		case 'expression.member':
+			return b.computedPropertyName(expression_member$261(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.computedPropertyName(expression_parenthesized$236(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.computedPropertyName(expression_subscript$262(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.computedPropertyName(expression_unary_bitwise_not$272(value));
+		case 'delete':
+		case 'expression.unary.delete':
+			return b.computedPropertyName(expression_unary_delete$272(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.computedPropertyName(expression_unary_negation$272(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.computedPropertyName(expression_unary_not$272(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.computedPropertyName(expression_unary_plus$272(value));
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return b.computedPropertyName(expression_unary_typeof$272(value));
+		case 'void':
+		case 'expression.unary.void':
+			return b.computedPropertyName(expression_unary_void$272(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.computedPropertyName(expression_update_decrement$439(value));
+			return b.computedPropertyName(expression_update_decrement$438(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.computedPropertyName(expression_update_increment$439(value));
+			return b.computedPropertyName(expression_update_increment$438(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.computedPropertyName(expression_yield$239(value));
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return b.computedPropertyName(expression_yield_delegate$239(value));
+		case 'identifier':
+			return identifier$1(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.computedPropertyName(literal_boolean_false$284(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.computedPropertyName(literal_boolean_true$283(value));
+		case 'null':
+		case 'literal.null':
+			return b.computedPropertyName(literal_null$285(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.computedPropertyName(literal_null_undefined$117(value));
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$135(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$136(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$137(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$139(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$145(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$143(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$142(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$144(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$140(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$134(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$141(value);
+		case 'regex':
+		case 'literal.regex':
+			return b.computedPropertyName(literal_regex$278(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$436(value);
+			return literal_string$437(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.computedPropertyName(literal_string_interpolated$276(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('declaration.member.property.signature.abstract.private.name', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.private.name', value);
+	}
+};
+const declaration_member_property_signature_abstract_private$497_name$computedPropertyName = (value: string) => {
+	switch (value) {
+		case 'import.meta':
+			return b.computedPropertyName(446);
+		case 'new.target':
+			return b.computedPropertyName(445);
+		case 'super':
+			return b.computedPropertyName(282);
+		case 'this':
+			return b.computedPropertyName(281);
+		default:
+			if (
+				/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+					value
+				)
+			)
+				return b.computedPropertyName(
+					b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+				);
+			return b.computedPropertyName(
+				b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+			);
+	}
+};
+type declaration_member_property_signature_abstract_private$497_type$Item = _I3;
+const declaration_member_property_signature_abstract_private$497_type = (
+	value: declaration_member_property_signature_abstract_private$Slots['type']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'bigint':
+				return b.typeAnnotation(72);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(128);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(552);
+			case 'unique symbol':
+				return b.typeAnnotation(126);
+			case 'unknown':
+				return b.typeAnnotation(127);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$145({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$139({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$135({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 126, 127, 128, 318, 333, 339, 340, 342, 343, 344, 345, 351, 352, 353,
+					356, 357, 359, 368, 369, 370, 371, 372, 373, 402, 407, 453, 455, 552
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 283, 284, 285, 420, 421, 436, 437]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('declaration.member.property.signature.abstract.private.type', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.private.type', value);
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$318(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$284(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$283(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$285(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$135(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$136(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$137(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$139(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$145(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$143(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$142(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$144(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$140(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$134(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$141(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$420$354(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$436(value)));
+			return b.typeAnnotation(b.literalType(literal_string$437(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$343(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$455(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$453(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$402(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$368(value));
+		case 'object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$359(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$369(value));
+		case 'map':
+		case 'type.expression.comprehension.map':
+			return b.typeAnnotation(type_expression_comprehension_map$407(value));
+		case 'mutable':
+		case 'type.expression.comprehension.map.mutable':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable$407(value));
+		case 'mutable.optional':
+		case 'type.expression.comprehension.map.mutable.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$407(value));
+		case 'mutable.required':
+		case 'type.expression.comprehension.map.mutable.required':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$407(value));
+		case 'map.optional':
+		case 'type.expression.comprehension.map.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_optional$407(value));
+		case 'map.readonly':
+		case 'type.expression.comprehension.map.readonly':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly$407(value));
+		case 'readonly.optional':
+		case 'type.expression.comprehension.map.readonly.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$407(value));
+		case 'readonly.required':
+		case 'type.expression.comprehension.map.readonly.required':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$407(value));
+		case 'map.required':
+		case 'type.expression.comprehension.map.required':
+			return b.typeAnnotation(type_expression_comprehension_map_required$407(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$344(value));
+		case 'function':
+		case 'type.expression.function':
+			return b.typeAnnotation(type_expression_function$373(value));
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return b.typeAnnotation(type_expression_function_constructor$339(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$345(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$356(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$353(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$352(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$370(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$351(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$342(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$145({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$139({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$135({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.member.property.signature.abstract.private.type', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.private.type', value);
+	}
+};
+type declaration_member_property_signature_abstract_private$497_value$Item = _I19;
+const declaration_member_property_signature_abstract_private$497_value = (
+	value: declaration_member_property_signature_abstract_private$Slots['value']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return 446;
+			case 'new.target':
+				return 445;
+			case 'super':
+				return 282;
+			case 'this':
+				return 281;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(admittedWord(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$145({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$139({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$135({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 236, 237, 238, 239, 240, 244, 247, 250,
+					252, 254, 258, 259, 260, 261, 262, 264, 266, 270, 271, 272, 273, 275, 276, 278, 279, 280, 281, 282, 283, 284,
+					285, 301, 305, 306, 307, 308, 421, 422, 423, 433, 434, 435, 436, 437, 438, 439, 445, 446
+				]
+			)
+		)
+			return value;
+		return unseated('declaration.member.property.signature.abstract.private.value', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.private.value', value);
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$264(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$266(value);
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return expression_assignment_compound_and$266(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$266(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$266(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$266(value);
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return expression_assignment_compound_coalesce$266(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$266(value);
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return expression_assignment_compound_exponent$266(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$266(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$266(value);
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return expression_assignment_compound_or$266(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$266(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$266(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$266(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$266(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$260(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$423(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$423(value);
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$423(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$423(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$423(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$423(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$423(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$423(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$423(value);
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return expression_binary_coalesce$423(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$423(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$423(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$423(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$423(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$423(value);
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return expression_binary_comparison_loose_equal$423(value);
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return expression_binary_comparison_loose_not_equal$423(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$423(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$423(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$423(value);
+		case 'in':
+		case 'expression.binary.membership.in':
+			return expression_binary_membership_in$422(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$423(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$423(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$423(value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return expression_binary_shift_right_unsigned$423(value);
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return expression_call$435(value);
+			return expression_call$433(value);
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$259(value);
+			return unbuilt('declaration.member.property.signature.abstract.private.value', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return expression_call_construct_bare$259(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$433(value);
+		case 'template':
+		case 'expression.call.template':
+			return expression_call_template$434(value);
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return expression_cast_assertion$306(value);
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return expression_cast_assertion_angle_bracket$305(value);
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return expression_cast_non_null$301(value);
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return expression_cast_satisfies$307(value);
+		case 'class':
+		case 'expression.class':
+			return expression_class$247(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$244(value);
+		case 'object':
+		case 'expression.collection.object':
+			return expression_collection_object$240(value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$270(value);
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return expression_function$252(value);
+			return expression_function$250(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$308(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$254(value);
+		case 'expression.member':
+			return expression_member$261(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$236(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$262(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$272(value);
+		case 'delete':
+		case 'expression.unary.delete':
+			return expression_unary_delete$272(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$272(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$272(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$272(value);
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return expression_unary_typeof$272(value);
+		case 'void':
+		case 'expression.unary.void':
+			return expression_unary_void$272(value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_decrement$439(value);
+			return expression_update_decrement$438(value);
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_increment$439(value);
+			return expression_update_increment$438(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$239(value);
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return expression_yield_delegate$239(value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$284(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$283(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$285(value);
+		case 'undefined':
+		case 'literal.null.undefined':
+			return literal_null_undefined$117(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$135(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$136(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$137(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$139(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$145(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$143(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$142(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$144(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$140(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$134(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$141(value);
+		case 'regex':
+		case 'literal.regex':
+			return literal_regex$278(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$436(value);
+			return literal_string$437(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$276(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('declaration.member.property.signature.abstract.private.value', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.private.value', value);
+	}
+};
+type declaration_member_property_signature_abstract_protected$497_attributes$Item = _I18;
+const declaration_member_property_signature_abstract_protected$497_attributes = (
+	value: declaration_member_property_signature_abstract_protected$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.property.signature.abstract.protected.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.property.signature.abstract.protected.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.property.signature.abstract.protected.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.protected.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.property.signature.abstract.protected.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.protected.attributes', value);
+	}
+};
+type declaration_member_property_signature_abstract_protected$497_name$Item = _I20;
+const declaration_member_property_signature_abstract_protected$497_name = (
+	value: declaration_member_property_signature_abstract_protected$Slots['name']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return b.computedPropertyName(446);
+			case 'new.target':
+				return b.computedPropertyName(445);
+			case 'super':
+				return b.computedPropertyName(282);
+			case 'this':
+				return b.computedPropertyName(281);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.computedPropertyName(
+						b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+					);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$145({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$139({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$135({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.computedPropertyName(literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.computedPropertyName(literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 116, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 421, 436, 437]))
+			return value;
+		if (
+			seated(
+				value,
+				[
+					117, 236, 237, 238, 239, 240, 244, 247, 250, 252, 254, 258, 259, 260, 261, 262, 264, 266, 270, 271, 272, 273,
+					276, 278, 280, 281, 282, 283, 284, 285, 301, 305, 306, 307, 308, 422, 423, 433, 434, 435, 438, 439, 445, 446
+				]
+			)
+		)
+			return b.computedPropertyName(value);
+		return unseated('declaration.member.property.signature.abstract.protected.name', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.protected.name', value);
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.computedPropertyName(expression_assignment$264(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.computedPropertyName(expression_assignment_compound_add$266(value));
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return b.computedPropertyName(expression_assignment_compound_and$266(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_and$266(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_or$266(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_xor$266(value));
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return b.computedPropertyName(expression_assignment_compound_coalesce$266(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.computedPropertyName(expression_assignment_compound_divide$266(value));
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return b.computedPropertyName(expression_assignment_compound_exponent$266(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.computedPropertyName(expression_assignment_compound_modulo$266(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.computedPropertyName(expression_assignment_compound_multiply$266(value));
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return b.computedPropertyName(expression_assignment_compound_or$266(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.computedPropertyName(expression_assignment_compound_shift_left$266(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.computedPropertyName(expression_assignment_compound_shift_right$266(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.computedPropertyName(expression_assignment_compound_shift_right_unsigned$266(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.computedPropertyName(expression_assignment_compound_subtract$266(value));
+		case 'await':
+		case 'expression.await':
+			return b.computedPropertyName(expression_await$260(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.computedPropertyName(expression_binary_arithmetic_add$423(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.computedPropertyName(expression_binary_arithmetic_divide$423(value));
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.computedPropertyName(expression_binary_arithmetic_exponent$423(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.computedPropertyName(expression_binary_arithmetic_modulo$423(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.computedPropertyName(expression_binary_arithmetic_multiply$423(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.computedPropertyName(expression_binary_arithmetic_subtract$423(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.computedPropertyName(expression_binary_bitwise_and$423(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.computedPropertyName(expression_binary_bitwise_or$423(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.computedPropertyName(expression_binary_bitwise_xor$423(value));
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return b.computedPropertyName(expression_binary_coalesce$423(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.computedPropertyName(expression_binary_comparison_equal$423(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.computedPropertyName(expression_binary_comparison_greater$423(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.computedPropertyName(expression_binary_comparison_greater_equal$423(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.computedPropertyName(expression_binary_comparison_less$423(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.computedPropertyName(expression_binary_comparison_less_equal$423(value));
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return b.computedPropertyName(expression_binary_comparison_loose_equal$423(value));
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return b.computedPropertyName(expression_binary_comparison_loose_not_equal$423(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.computedPropertyName(expression_binary_comparison_not_equal$423(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.computedPropertyName(expression_binary_logical_and$423(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.computedPropertyName(expression_binary_logical_or$423(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.computedPropertyName(expression_binary_membership_in$422(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.computedPropertyName(expression_binary_membership_instanceof$423(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.computedPropertyName(expression_binary_shift_left$423(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.computedPropertyName(expression_binary_shift_right$423(value));
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return b.computedPropertyName(expression_binary_shift_right_unsigned$423(value));
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return b.computedPropertyName(expression_call$435(value));
+			return b.computedPropertyName(expression_call$433(value));
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined)
+				return b.computedPropertyName(expression_call_construct$259(value));
+			return unbuilt('declaration.member.property.signature.abstract.protected.name', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return b.computedPropertyName(expression_call_construct_bare$259(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return b.computedPropertyName(expression_call_member$433(value));
+		case 'template':
+		case 'expression.call.template':
+			return b.computedPropertyName(expression_call_template$434(value));
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return b.computedPropertyName(expression_cast_assertion$306(value));
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return b.computedPropertyName(expression_cast_assertion_angle_bracket$305(value));
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.computedPropertyName(expression_cast_non_null$301(value));
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return b.computedPropertyName(expression_cast_satisfies$307(value));
+		case 'class':
+		case 'expression.class':
+			return b.computedPropertyName(expression_class$247(value));
+		case 'list':
+		case 'expression.collection.list':
+			return b.computedPropertyName(expression_collection_list$244(value));
+		case 'object':
+		case 'expression.collection.object':
+			return b.computedPropertyName(expression_collection_object$240(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.computedPropertyName(expression_conditional$270(value));
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return b.computedPropertyName(expression_function$252(value));
+			return b.computedPropertyName(expression_function$250(value));
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.computedPropertyName(expression_instantiation$308(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.computedPropertyName(expression_lambda$254(value));
+		case 'expression.member':
+			return b.computedPropertyName(expression_member$261(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.computedPropertyName(expression_parenthesized$236(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.computedPropertyName(expression_subscript$262(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.computedPropertyName(expression_unary_bitwise_not$272(value));
+		case 'delete':
+		case 'expression.unary.delete':
+			return b.computedPropertyName(expression_unary_delete$272(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.computedPropertyName(expression_unary_negation$272(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.computedPropertyName(expression_unary_not$272(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.computedPropertyName(expression_unary_plus$272(value));
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return b.computedPropertyName(expression_unary_typeof$272(value));
+		case 'void':
+		case 'expression.unary.void':
+			return b.computedPropertyName(expression_unary_void$272(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.computedPropertyName(expression_update_decrement$439(value));
+			return b.computedPropertyName(expression_update_decrement$438(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.computedPropertyName(expression_update_increment$439(value));
+			return b.computedPropertyName(expression_update_increment$438(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.computedPropertyName(expression_yield$239(value));
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return b.computedPropertyName(expression_yield_delegate$239(value));
+		case 'identifier':
+			return identifier$1(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.computedPropertyName(literal_boolean_false$284(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.computedPropertyName(literal_boolean_true$283(value));
+		case 'null':
+		case 'literal.null':
+			return b.computedPropertyName(literal_null$285(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.computedPropertyName(literal_null_undefined$117(value));
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$135(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$136(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$137(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$139(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$145(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$143(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$142(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$144(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$140(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$134(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$141(value);
+		case 'regex':
+		case 'literal.regex':
+			return b.computedPropertyName(literal_regex$278(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$436(value);
+			return literal_string$437(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.computedPropertyName(literal_string_interpolated$276(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('declaration.member.property.signature.abstract.protected.name', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.protected.name', value);
+	}
+};
+const declaration_member_property_signature_abstract_protected$497_name$computedPropertyName = (value: string) => {
+	switch (value) {
+		case 'import.meta':
+			return b.computedPropertyName(446);
+		case 'new.target':
+			return b.computedPropertyName(445);
+		case 'super':
+			return b.computedPropertyName(282);
+		case 'this':
+			return b.computedPropertyName(281);
+		default:
+			if (
+				/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+					value
+				)
+			)
+				return b.computedPropertyName(
+					b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+				);
+			return b.computedPropertyName(
+				b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+			);
+	}
+};
+type declaration_member_property_signature_abstract_protected$497_type$Item = _I3;
+const declaration_member_property_signature_abstract_protected$497_type = (
+	value: declaration_member_property_signature_abstract_protected$Slots['type']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'bigint':
+				return b.typeAnnotation(72);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(128);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(552);
+			case 'unique symbol':
+				return b.typeAnnotation(126);
+			case 'unknown':
+				return b.typeAnnotation(127);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$145({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$139({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$135({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 126, 127, 128, 318, 333, 339, 340, 342, 343, 344, 345, 351, 352, 353,
+					356, 357, 359, 368, 369, 370, 371, 372, 373, 402, 407, 453, 455, 552
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 283, 284, 285, 420, 421, 436, 437]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('declaration.member.property.signature.abstract.protected.type', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.protected.type', value);
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$318(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$284(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$283(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$285(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$135(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$136(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$137(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$139(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$145(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$143(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$142(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$144(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$140(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$134(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$141(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$420$354(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$436(value)));
+			return b.typeAnnotation(b.literalType(literal_string$437(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$343(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$455(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$453(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$402(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$368(value));
+		case 'object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$359(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$369(value));
+		case 'map':
+		case 'type.expression.comprehension.map':
+			return b.typeAnnotation(type_expression_comprehension_map$407(value));
+		case 'mutable':
+		case 'type.expression.comprehension.map.mutable':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable$407(value));
+		case 'mutable.optional':
+		case 'type.expression.comprehension.map.mutable.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$407(value));
+		case 'mutable.required':
+		case 'type.expression.comprehension.map.mutable.required':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$407(value));
+		case 'map.optional':
+		case 'type.expression.comprehension.map.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_optional$407(value));
+		case 'map.readonly':
+		case 'type.expression.comprehension.map.readonly':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly$407(value));
+		case 'readonly.optional':
+		case 'type.expression.comprehension.map.readonly.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$407(value));
+		case 'readonly.required':
+		case 'type.expression.comprehension.map.readonly.required':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$407(value));
+		case 'map.required':
+		case 'type.expression.comprehension.map.required':
+			return b.typeAnnotation(type_expression_comprehension_map_required$407(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$344(value));
+		case 'function':
+		case 'type.expression.function':
+			return b.typeAnnotation(type_expression_function$373(value));
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return b.typeAnnotation(type_expression_function_constructor$339(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$345(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$356(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$353(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$352(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$370(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$351(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$342(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$145({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$139({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$135({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.member.property.signature.abstract.protected.type', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.protected.type', value);
+	}
+};
+type declaration_member_property_signature_abstract_protected$497_value$Item = _I19;
+const declaration_member_property_signature_abstract_protected$497_value = (
+	value: declaration_member_property_signature_abstract_protected$Slots['value']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return 446;
+			case 'new.target':
+				return 445;
+			case 'super':
+				return 282;
+			case 'this':
+				return 281;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(admittedWord(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$145({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$139({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$135({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 236, 237, 238, 239, 240, 244, 247, 250,
+					252, 254, 258, 259, 260, 261, 262, 264, 266, 270, 271, 272, 273, 275, 276, 278, 279, 280, 281, 282, 283, 284,
+					285, 301, 305, 306, 307, 308, 421, 422, 423, 433, 434, 435, 436, 437, 438, 439, 445, 446
+				]
+			)
+		)
+			return value;
+		return unseated('declaration.member.property.signature.abstract.protected.value', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.protected.value', value);
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$264(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$266(value);
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return expression_assignment_compound_and$266(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$266(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$266(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$266(value);
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return expression_assignment_compound_coalesce$266(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$266(value);
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return expression_assignment_compound_exponent$266(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$266(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$266(value);
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return expression_assignment_compound_or$266(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$266(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$266(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$266(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$266(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$260(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$423(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$423(value);
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$423(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$423(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$423(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$423(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$423(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$423(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$423(value);
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return expression_binary_coalesce$423(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$423(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$423(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$423(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$423(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$423(value);
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return expression_binary_comparison_loose_equal$423(value);
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return expression_binary_comparison_loose_not_equal$423(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$423(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$423(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$423(value);
+		case 'in':
+		case 'expression.binary.membership.in':
+			return expression_binary_membership_in$422(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$423(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$423(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$423(value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return expression_binary_shift_right_unsigned$423(value);
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return expression_call$435(value);
+			return expression_call$433(value);
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$259(value);
+			return unbuilt('declaration.member.property.signature.abstract.protected.value', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return expression_call_construct_bare$259(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$433(value);
+		case 'template':
+		case 'expression.call.template':
+			return expression_call_template$434(value);
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return expression_cast_assertion$306(value);
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return expression_cast_assertion_angle_bracket$305(value);
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return expression_cast_non_null$301(value);
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return expression_cast_satisfies$307(value);
+		case 'class':
+		case 'expression.class':
+			return expression_class$247(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$244(value);
+		case 'object':
+		case 'expression.collection.object':
+			return expression_collection_object$240(value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$270(value);
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return expression_function$252(value);
+			return expression_function$250(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$308(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$254(value);
+		case 'expression.member':
+			return expression_member$261(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$236(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$262(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$272(value);
+		case 'delete':
+		case 'expression.unary.delete':
+			return expression_unary_delete$272(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$272(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$272(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$272(value);
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return expression_unary_typeof$272(value);
+		case 'void':
+		case 'expression.unary.void':
+			return expression_unary_void$272(value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_decrement$439(value);
+			return expression_update_decrement$438(value);
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_increment$439(value);
+			return expression_update_increment$438(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$239(value);
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return expression_yield_delegate$239(value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$284(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$283(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$285(value);
+		case 'undefined':
+		case 'literal.null.undefined':
+			return literal_null_undefined$117(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$135(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$136(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$137(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$139(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$145(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$143(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$142(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$144(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$140(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$134(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$141(value);
+		case 'regex':
+		case 'literal.regex':
+			return literal_regex$278(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$436(value);
+			return literal_string$437(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$276(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('declaration.member.property.signature.abstract.protected.value', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.protected.value', value);
+	}
+};
+type declaration_member_property_signature_abstract_public$497_attributes$Item = _I18;
+const declaration_member_property_signature_abstract_public$497_attributes = (
+	value: declaration_member_property_signature_abstract_public$Slots['attributes']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.property.signature.abstract.public.attributes', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.property.signature.abstract.public.attributes',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [287])) return value;
+		return unseated('declaration.member.property.signature.abstract.public.attributes', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.public.attributes', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value))
+				return unbuilt('declaration.member.property.signature.abstract.public.attributes', value);
+		case 'attribute':
+			return attribute$287(value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.public.attributes', value);
+	}
+};
+type declaration_member_property_signature_abstract_public$497_name$Item = _I20;
+const declaration_member_property_signature_abstract_public$497_name = (
+	value: declaration_member_property_signature_abstract_public$Slots['name']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return b.computedPropertyName(446);
+			case 'new.target':
+				return b.computedPropertyName(445);
+			case 'super':
+				return b.computedPropertyName(282);
+			case 'this':
+				return b.computedPropertyName(281);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(value);
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.computedPropertyName(
+						b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+					);
+				return b.identifier(value);
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$145({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$139({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$135({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.computedPropertyName(literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.computedPropertyName(literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 116, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 421, 436, 437]))
+			return value;
+		if (
+			seated(
+				value,
+				[
+					117, 236, 237, 238, 239, 240, 244, 247, 250, 252, 254, 258, 259, 260, 261, 262, 264, 266, 270, 271, 272, 273,
+					276, 278, 280, 281, 282, 283, 284, 285, 301, 305, 306, 307, 308, 422, 423, 433, 434, 435, 438, 439, 445, 446
+				]
+			)
+		)
+			return b.computedPropertyName(value);
+		return unseated('declaration.member.property.signature.abstract.public.name', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.public.name', value);
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.computedPropertyName(expression_assignment$264(value));
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return b.computedPropertyName(expression_assignment_compound_add$266(value));
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return b.computedPropertyName(expression_assignment_compound_and$266(value));
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_and$266(value));
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_or$266(value));
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return b.computedPropertyName(expression_assignment_compound_bitwise_xor$266(value));
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return b.computedPropertyName(expression_assignment_compound_coalesce$266(value));
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return b.computedPropertyName(expression_assignment_compound_divide$266(value));
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return b.computedPropertyName(expression_assignment_compound_exponent$266(value));
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return b.computedPropertyName(expression_assignment_compound_modulo$266(value));
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return b.computedPropertyName(expression_assignment_compound_multiply$266(value));
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return b.computedPropertyName(expression_assignment_compound_or$266(value));
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return b.computedPropertyName(expression_assignment_compound_shift_left$266(value));
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return b.computedPropertyName(expression_assignment_compound_shift_right$266(value));
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return b.computedPropertyName(expression_assignment_compound_shift_right_unsigned$266(value));
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return b.computedPropertyName(expression_assignment_compound_subtract$266(value));
+		case 'await':
+		case 'expression.await':
+			return b.computedPropertyName(expression_await$260(value));
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return b.computedPropertyName(expression_binary_arithmetic_add$423(value));
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.computedPropertyName(expression_binary_arithmetic_divide$423(value));
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.computedPropertyName(expression_binary_arithmetic_exponent$423(value));
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.computedPropertyName(expression_binary_arithmetic_modulo$423(value));
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.computedPropertyName(expression_binary_arithmetic_multiply$423(value));
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.computedPropertyName(expression_binary_arithmetic_subtract$423(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.computedPropertyName(expression_binary_bitwise_and$423(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.computedPropertyName(expression_binary_bitwise_or$423(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.computedPropertyName(expression_binary_bitwise_xor$423(value));
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return b.computedPropertyName(expression_binary_coalesce$423(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.computedPropertyName(expression_binary_comparison_equal$423(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.computedPropertyName(expression_binary_comparison_greater$423(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.computedPropertyName(expression_binary_comparison_greater_equal$423(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.computedPropertyName(expression_binary_comparison_less$423(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.computedPropertyName(expression_binary_comparison_less_equal$423(value));
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return b.computedPropertyName(expression_binary_comparison_loose_equal$423(value));
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return b.computedPropertyName(expression_binary_comparison_loose_not_equal$423(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.computedPropertyName(expression_binary_comparison_not_equal$423(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.computedPropertyName(expression_binary_logical_and$423(value));
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return b.computedPropertyName(expression_binary_logical_or$423(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.computedPropertyName(expression_binary_membership_in$422(value));
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return b.computedPropertyName(expression_binary_membership_instanceof$423(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.computedPropertyName(expression_binary_shift_left$423(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.computedPropertyName(expression_binary_shift_right$423(value));
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return b.computedPropertyName(expression_binary_shift_right_unsigned$423(value));
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return b.computedPropertyName(expression_call$435(value));
+			return b.computedPropertyName(expression_call$433(value));
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined)
+				return b.computedPropertyName(expression_call_construct$259(value));
+			return unbuilt('declaration.member.property.signature.abstract.public.name', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return b.computedPropertyName(expression_call_construct_bare$259(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return b.computedPropertyName(expression_call_member$433(value));
+		case 'template':
+		case 'expression.call.template':
+			return b.computedPropertyName(expression_call_template$434(value));
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return b.computedPropertyName(expression_cast_assertion$306(value));
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return b.computedPropertyName(expression_cast_assertion_angle_bracket$305(value));
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return b.computedPropertyName(expression_cast_non_null$301(value));
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return b.computedPropertyName(expression_cast_satisfies$307(value));
+		case 'class':
+		case 'expression.class':
+			return b.computedPropertyName(expression_class$247(value));
+		case 'list':
+		case 'expression.collection.list':
+			return b.computedPropertyName(expression_collection_list$244(value));
+		case 'object':
+		case 'expression.collection.object':
+			return b.computedPropertyName(expression_collection_object$240(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.computedPropertyName(expression_conditional$270(value));
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return b.computedPropertyName(expression_function$252(value));
+			return b.computedPropertyName(expression_function$250(value));
+		case 'instantiation':
+		case 'expression.instantiation':
+			return b.computedPropertyName(expression_instantiation$308(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.computedPropertyName(expression_lambda$254(value));
+		case 'expression.member':
+			return b.computedPropertyName(expression_member$261(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.computedPropertyName(expression_parenthesized$236(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.computedPropertyName(expression_subscript$262(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.computedPropertyName(expression_unary_bitwise_not$272(value));
+		case 'delete':
+		case 'expression.unary.delete':
+			return b.computedPropertyName(expression_unary_delete$272(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.computedPropertyName(expression_unary_negation$272(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.computedPropertyName(expression_unary_not$272(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.computedPropertyName(expression_unary_plus$272(value));
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return b.computedPropertyName(expression_unary_typeof$272(value));
+		case 'void':
+		case 'expression.unary.void':
+			return b.computedPropertyName(expression_unary_void$272(value));
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.computedPropertyName(expression_update_decrement$439(value));
+			return b.computedPropertyName(expression_update_decrement$438(value));
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return b.computedPropertyName(expression_update_increment$439(value));
+			return b.computedPropertyName(expression_update_increment$438(value));
+		case 'yield':
+		case 'expression.yield':
+			return b.computedPropertyName(expression_yield$239(value));
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return b.computedPropertyName(expression_yield_delegate$239(value));
+		case 'identifier':
+			return identifier$1(value);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.computedPropertyName(literal_boolean_false$284(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.computedPropertyName(literal_boolean_true$283(value));
+		case 'null':
+		case 'literal.null':
+			return b.computedPropertyName(literal_null$285(value));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.computedPropertyName(literal_null_undefined$117(value));
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$135(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$136(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$137(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$139(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$145(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$143(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$142(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$144(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$140(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$134(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$141(value);
+		case 'regex':
+		case 'literal.regex':
+			return b.computedPropertyName(literal_regex$278(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$436(value);
+			return literal_string$437(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.computedPropertyName(literal_string_interpolated$276(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('declaration.member.property.signature.abstract.public.name', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.public.name', value);
+	}
+};
+const declaration_member_property_signature_abstract_public$497_name$computedPropertyName = (value: string) => {
+	switch (value) {
+		case 'import.meta':
+			return b.computedPropertyName(446);
+		case 'new.target':
+			return b.computedPropertyName(445);
+		case 'super':
+			return b.computedPropertyName(282);
+		case 'this':
+			return b.computedPropertyName(281);
+		default:
+			if (
+				/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+					value
+				)
+			)
+				return b.computedPropertyName(
+					b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+				);
+			return b.computedPropertyName(
+				b.identifier(admittedWord(value, refusedWords0, 'ComputedPropertyName.expression'))
+			);
+	}
+};
+type declaration_member_property_signature_abstract_public$497_type$Item = _I3;
+const declaration_member_property_signature_abstract_public$497_type = (
+	value: declaration_member_property_signature_abstract_public$Slots['type']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'any':
+				return b.typeAnnotation(58);
+			case 'bigint':
+				return b.typeAnnotation(72);
+			case 'boolean':
+				return b.typeAnnotation(60);
+			case 'const':
+				return b.typeAnnotation(12);
+			case 'never':
+				return b.typeAnnotation(128);
+			case 'number':
+				return b.typeAnnotation(59);
+			case 'object':
+				return b.typeAnnotation(63);
+			case 'string':
+				return b.typeAnnotation(61);
+			case 'symbol':
+				return b.typeAnnotation(62);
+			case 'this':
+				return b.typeAnnotation(552);
+			case 'unique symbol':
+				return b.typeAnnotation(126);
+			case 'unknown':
+				return b.typeAnnotation(127);
+			case 'void':
+				return b.typeAnnotation(39);
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+				return b.typeAnnotation(b.identifier(admittedWord(value, refusedWords0, 'TypeAnnotation.type')));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return b.typeAnnotation(b.literalType(literal_number$145({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.typeAnnotation(b.literalType(literal_number$139({ $path: 'literal.number', $value: value })));
+		}
+		return b.typeAnnotation(b.literalType(literal_number$135({ $path: 'literal.number', $value: value })));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value }))
+			);
+		if (value === false)
+			return b.typeAnnotation(
+				b.literalType(literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value }))
+			);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 12, 39, 58, 59, 60, 61, 62, 63, 72, 126, 127, 128, 318, 333, 339, 340, 342, 343, 344, 345, 351, 352, 353,
+					356, 357, 359, 368, 369, 370, 371, 372, 373, 402, 407, 453, 455, 552
+				]
+			)
+		)
+			return b.typeAnnotation(value);
+		if (
+			seated(
+				value,
+				[117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 275, 279, 283, 284, 285, 420, 421, 436, 437]
+			)
+		)
+			return b.typeAnnotation(b.literalType(value));
+		return unseated('declaration.member.property.signature.abstract.public.type', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.public.type', value);
+	switch (value.$path) {
+		case 'identifier':
+			return b.typeAnnotation(identifier$1(admittedStructure(value, refusedWords0, 'TypeAnnotation.type')));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.typeAnnotation(identifier_qualified$318(value));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.typeAnnotation(b.literalType(literal_boolean_false$284(value)));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.typeAnnotation(b.literalType(literal_boolean_true$283(value)));
+		case 'null':
+		case 'literal.null':
+			return b.typeAnnotation(b.literalType(literal_null$285(value)));
+		case 'undefined':
+		case 'literal.null.undefined':
+			return b.typeAnnotation(b.literalType(literal_null_undefined$117(value)));
+		case 'float':
+		case 'literal.number.float':
+			return b.typeAnnotation(b.literalType(literal_number_float$135(value)));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.typeAnnotation(b.literalType(literal_number_float_leading_point$136(value)));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.typeAnnotation(b.literalType(literal_number_float_scientific$137(value)));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.typeAnnotation(b.literalType(literal_number_integer$139(value)));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big$145(value)));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_binary$143(value)));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_hex$142(value)));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_big_octal$144(value)));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.typeAnnotation(b.literalType(literal_number_integer_binary$140(value)));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.typeAnnotation(b.literalType(literal_number_integer_hex$134(value)));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.typeAnnotation(b.literalType(literal_number_integer_octal$141(value)));
+		case 'negative':
+		case 'literal.number.negative':
+			return b.typeAnnotation(literal_number_negative$420$354(value));
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return b.typeAnnotation(b.literalType(literal_string$436(value)));
+			return b.typeAnnotation(b.literalType(literal_string$437(value)));
+		case 'type_parameter':
+		case 'type.declaration.type_parameter':
+			return b.typeAnnotation(type_declaration_type_parameter$343(value));
+		case 'and':
+		case 'type.expression.binary.logical.and':
+			return b.typeAnnotation(type_expression_binary_logical_and$455(value));
+		case 'or':
+		case 'type.expression.binary.logical.or':
+			return b.typeAnnotation(type_expression_binary_logical_or$453(value));
+		case 'import':
+		case 'type.expression.call.import':
+			return b.typeAnnotation(type_expression_call_import$402(value));
+		case 'list':
+		case 'type.expression.collection.list':
+			return b.typeAnnotation(type_expression_collection_list$368(value));
+		case 'object':
+		case 'type.expression.collection.object':
+			return b.typeAnnotation(type_expression_collection_object$359(value));
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return b.typeAnnotation(type_expression_collection_tuple$369(value));
+		case 'map':
+		case 'type.expression.comprehension.map':
+			return b.typeAnnotation(type_expression_comprehension_map$407(value));
+		case 'mutable':
+		case 'type.expression.comprehension.map.mutable':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable$407(value));
+		case 'mutable.optional':
+		case 'type.expression.comprehension.map.mutable.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable_optional$407(value));
+		case 'mutable.required':
+		case 'type.expression.comprehension.map.mutable.required':
+			return b.typeAnnotation(type_expression_comprehension_map_mutable_required$407(value));
+		case 'map.optional':
+		case 'type.expression.comprehension.map.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_optional$407(value));
+		case 'map.readonly':
+		case 'type.expression.comprehension.map.readonly':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly$407(value));
+		case 'readonly.optional':
+		case 'type.expression.comprehension.map.readonly.optional':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly_optional$407(value));
+		case 'readonly.required':
+		case 'type.expression.comprehension.map.readonly.required':
+			return b.typeAnnotation(type_expression_comprehension_map_readonly_required$407(value));
+		case 'map.required':
+		case 'type.expression.comprehension.map.required':
+			return b.typeAnnotation(type_expression_comprehension_map_required$407(value));
+		case 'conditional':
+		case 'type.expression.conditional':
+			return b.typeAnnotation(type_expression_conditional$344(value));
+		case 'function':
+		case 'type.expression.function':
+			return b.typeAnnotation(type_expression_function$373(value));
+		case 'constructor':
+		case 'type.expression.function.constructor':
+			return b.typeAnnotation(type_expression_function_constructor$339(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.typeAnnotation(type_expression_instantiation$345(value));
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return b.typeAnnotation(type_expression_parenthesized$356(value));
+		case 'subscript':
+		case 'type.expression.subscript':
+			return b.typeAnnotation(type_expression_subscript$353(value));
+		case 'keyof':
+		case 'type.expression.unary.keyof':
+			return b.typeAnnotation(type_expression_unary_keyof$352(value));
+		case 'unary.readonly':
+		case 'type.expression.unary.readonly':
+			return b.typeAnnotation(type_expression_unary_readonly$370(value));
+		case 'typeof':
+		case 'type.expression.unary.typeof':
+			return b.typeAnnotation(type_expression_unary_typeof$351(value));
+		case 'template':
+		case 'type.template':
+			return b.typeAnnotation(type_template$342(value));
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return b.typeAnnotation(b.literalType(literal_number$145({ $path: 'literal.number', $value: value.$value })));
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return b.typeAnnotation(b.literalType(literal_number$139({ $path: 'literal.number', $value: value.$value })));
+				}
+				return b.typeAnnotation(b.literalType(literal_number$135({ $path: 'literal.number', $value: value.$value })));
+			}
+			return unbuilt('declaration.member.property.signature.abstract.public.type', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.public.type', value);
+	}
+};
+type declaration_member_property_signature_abstract_public$497_value$Item = _I19;
+const declaration_member_property_signature_abstract_public$497_value = (
+	value: declaration_member_property_signature_abstract_public$Slots['value']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'import.meta':
+				return 446;
+			case 'new.target':
+				return 445;
+			case 'super':
+				return 282;
+			case 'this':
+				return 281;
+			default:
+				if (
+					/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
+						value
+					)
+				)
+					return b.identifier(admittedWord(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+		}
+	}
+	if (typeof value === 'bigint') {
+		return literal_number$145({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return literal_number$139({ $path: 'literal.number', $value: value });
+		}
+		return literal_number$135({ $path: 'literal.number', $value: value });
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return literal_boolean_true$283({ $path: 'literal.boolean.true', $value: value });
+		if (value === false) return literal_boolean_false$284({ $path: 'literal.boolean.false', $value: value });
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 236, 237, 238, 239, 240, 244, 247, 250,
+					252, 254, 258, 259, 260, 261, 262, 264, 266, 270, 271, 272, 273, 275, 276, 278, 279, 280, 281, 282, 283, 284,
+					285, 301, 305, 306, 307, 308, 421, 422, 423, 433, 434, 435, 436, 437, 438, 439, 445, 446
+				]
+			)
+		)
+			return value;
+		return unseated('declaration.member.property.signature.abstract.public.value', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.property.signature.abstract.public.value', value);
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return expression_assignment$264(value);
+		case 'compound.add':
+		case 'expression.assignment.compound.add':
+			return expression_assignment_compound_add$266(value);
+		case 'compound.and':
+		case 'expression.assignment.compound.and':
+			return expression_assignment_compound_and$266(value);
+		case 'bitwise_and':
+		case 'expression.assignment.compound.bitwise_and':
+			return expression_assignment_compound_bitwise_and$266(value);
+		case 'bitwise_or':
+		case 'expression.assignment.compound.bitwise_or':
+			return expression_assignment_compound_bitwise_or$266(value);
+		case 'bitwise_xor':
+		case 'expression.assignment.compound.bitwise_xor':
+			return expression_assignment_compound_bitwise_xor$266(value);
+		case 'compound.coalesce':
+		case 'expression.assignment.compound.coalesce':
+			return expression_assignment_compound_coalesce$266(value);
+		case 'compound.divide':
+		case 'expression.assignment.compound.divide':
+			return expression_assignment_compound_divide$266(value);
+		case 'compound.exponent':
+		case 'expression.assignment.compound.exponent':
+			return expression_assignment_compound_exponent$266(value);
+		case 'compound.modulo':
+		case 'expression.assignment.compound.modulo':
+			return expression_assignment_compound_modulo$266(value);
+		case 'compound.multiply':
+		case 'expression.assignment.compound.multiply':
+			return expression_assignment_compound_multiply$266(value);
+		case 'compound.or':
+		case 'expression.assignment.compound.or':
+			return expression_assignment_compound_or$266(value);
+		case 'shift_left':
+		case 'expression.assignment.compound.shift_left':
+			return expression_assignment_compound_shift_left$266(value);
+		case 'shift_right':
+		case 'expression.assignment.compound.shift_right':
+			return expression_assignment_compound_shift_right$266(value);
+		case 'shift_right_unsigned':
+		case 'expression.assignment.compound.shift_right_unsigned':
+			return expression_assignment_compound_shift_right_unsigned$266(value);
+		case 'compound.subtract':
+		case 'expression.assignment.compound.subtract':
+			return expression_assignment_compound_subtract$266(value);
+		case 'await':
+		case 'expression.await':
+			return expression_await$260(value);
+		case 'arithmetic.add':
+		case 'expression.binary.arithmetic.add':
+			return expression_binary_arithmetic_add$423(value);
+		case 'arithmetic.divide':
+		case 'expression.binary.arithmetic.divide':
+			return expression_binary_arithmetic_divide$423(value);
+		case 'arithmetic.exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return expression_binary_arithmetic_exponent$423(value);
+		case 'arithmetic.modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return expression_binary_arithmetic_modulo$423(value);
+		case 'arithmetic.multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return expression_binary_arithmetic_multiply$423(value);
+		case 'arithmetic.subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return expression_binary_arithmetic_subtract$423(value);
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return expression_binary_bitwise_and$423(value);
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return expression_binary_bitwise_or$423(value);
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return expression_binary_bitwise_xor$423(value);
+		case 'binary.coalesce':
+		case 'expression.binary.coalesce':
+			return expression_binary_coalesce$423(value);
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return expression_binary_comparison_equal$423(value);
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return expression_binary_comparison_greater$423(value);
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return expression_binary_comparison_greater_equal$423(value);
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return expression_binary_comparison_less$423(value);
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return expression_binary_comparison_less_equal$423(value);
+		case 'loose_equal':
+		case 'expression.binary.comparison.loose_equal':
+			return expression_binary_comparison_loose_equal$423(value);
+		case 'loose_not_equal':
+		case 'expression.binary.comparison.loose_not_equal':
+			return expression_binary_comparison_loose_not_equal$423(value);
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return expression_binary_comparison_not_equal$423(value);
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return expression_binary_logical_and$423(value);
+		case 'logical.or':
+		case 'expression.binary.logical.or':
+			return expression_binary_logical_or$423(value);
+		case 'in':
+		case 'expression.binary.membership.in':
+			return expression_binary_membership_in$422(value);
+		case 'instanceof':
+		case 'expression.binary.membership.instanceof':
+			return expression_binary_membership_instanceof$423(value);
+		case 'left':
+		case 'expression.binary.shift.left':
+			return expression_binary_shift_left$423(value);
+		case 'right':
+		case 'expression.binary.shift.right':
+			return expression_binary_shift_right$423(value);
+		case 'right_unsigned':
+		case 'expression.binary.shift.right_unsigned':
+			return expression_binary_shift_right_unsigned$423(value);
+		case 'call':
+		case 'expression.call':
+			if (
+				(value.$modifiers ?? []).includes('optionalChain') &&
+				value.arguments !== undefined &&
+				value.callee !== undefined
+			)
+				return expression_call$435(value);
+			return expression_call$433(value);
+		case 'construct':
+		case 'expression.call.construct':
+			if (value.arguments !== undefined && value.callee !== undefined) return expression_call_construct$259(value);
+			return unbuilt('declaration.member.property.signature.abstract.public.value', value);
+		case 'bare':
+		case 'expression.call.construct.bare':
+			return expression_call_construct_bare$259(value);
+		case 'call.member':
+		case 'expression.call.member':
+			return expression_call_member$433(value);
+		case 'template':
+		case 'expression.call.template':
+			return expression_call_template$434(value);
+		case 'assertion':
+		case 'expression.cast.assertion':
+			return expression_cast_assertion$306(value);
+		case 'angle_bracket':
+		case 'expression.cast.assertion.angle_bracket':
+			return expression_cast_assertion_angle_bracket$305(value);
+		case 'non_null':
+		case 'expression.cast.non_null':
+			return expression_cast_non_null$301(value);
+		case 'satisfies':
+		case 'expression.cast.satisfies':
+			return expression_cast_satisfies$307(value);
+		case 'class':
+		case 'expression.class':
+			return expression_class$247(value);
+		case 'list':
+		case 'expression.collection.list':
+			return expression_collection_list$244(value);
+		case 'object':
+		case 'expression.collection.object':
+			return expression_collection_object$240(value);
+		case 'conditional':
+		case 'expression.conditional':
+			return expression_conditional$270(value);
+		case 'function':
+		case 'expression.function':
+			if ((value.$modifiers ?? []).includes('generator')) return expression_function$252(value);
+			return expression_function$250(value);
+		case 'instantiation':
+		case 'expression.instantiation':
+			return expression_instantiation$308(value);
+		case 'lambda':
+		case 'expression.lambda':
+			return expression_lambda$254(value);
+		case 'expression.member':
+			return expression_member$261(value);
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return expression_parenthesized$236(value);
+		case 'subscript':
+		case 'expression.subscript':
+			return expression_subscript$262(value);
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return expression_unary_bitwise_not$272(value);
+		case 'delete':
+		case 'expression.unary.delete':
+			return expression_unary_delete$272(value);
+		case 'negation':
+		case 'expression.unary.negation':
+			return expression_unary_negation$272(value);
+		case 'not':
+		case 'expression.unary.not':
+			return expression_unary_not$272(value);
+		case 'plus':
+		case 'expression.unary.plus':
+			return expression_unary_plus$272(value);
+		case 'typeof':
+		case 'expression.unary.typeof':
+			return expression_unary_typeof$272(value);
+		case 'void':
+		case 'expression.unary.void':
+			return expression_unary_void$272(value);
+		case 'decrement':
+		case 'expression.update.decrement':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_decrement$439(value);
+			return expression_update_decrement$438(value);
+		case 'increment':
+		case 'expression.update.increment':
+			if ((value.$modifiers ?? []).includes('prefix') && value.argument !== undefined)
+				return expression_update_increment$439(value);
+			return expression_update_increment$438(value);
+		case 'yield':
+		case 'expression.yield':
+			return expression_yield$239(value);
+		case 'delegate':
+		case 'expression.yield.delegate':
+			return expression_yield_delegate$239(value);
+		case 'identifier':
+			return identifier$1(admittedStructure(value, refusedWords0, 'PublicFieldDefinitionAccessor.value'));
+		case 'false':
+		case 'literal.boolean.false':
+			return literal_boolean_false$284(value);
+		case 'true':
+		case 'literal.boolean.true':
+			return literal_boolean_true$283(value);
+		case 'null':
+		case 'literal.null':
+			return literal_null$285(value);
+		case 'undefined':
+		case 'literal.null.undefined':
+			return literal_null_undefined$117(value);
+		case 'float':
+		case 'literal.number.float':
+			return literal_number_float$135(value);
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return literal_number_float_leading_point$136(value);
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return literal_number_float_scientific$137(value);
+		case 'integer':
+		case 'literal.number.integer':
+			return literal_number_integer$139(value);
+		case 'big':
+		case 'literal.number.integer.big':
+			return literal_number_integer_big$145(value);
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return literal_number_integer_big_binary$143(value);
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return literal_number_integer_big_hex$142(value);
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return literal_number_integer_big_octal$144(value);
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return literal_number_integer_binary$140(value);
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return literal_number_integer_hex$134(value);
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return literal_number_integer_octal$141(value);
+		case 'regex':
+		case 'literal.regex':
+			return literal_regex$278(value);
+		case 'string':
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$436(value);
+			return literal_string$437(value);
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return literal_string_interpolated$276(value);
+		case 'literal.number':
+			if (typeof value.$value === 'bigint') {
+				return literal_number$145({ $path: 'literal.number', $value: value.$value });
+			}
+			if (typeof value.$value === 'number') {
+				if (Number.isSafeInteger(value.$value)) {
+					return literal_number$139({ $path: 'literal.number', $value: value.$value });
+				}
+				return literal_number$135({ $path: 'literal.number', $value: value.$value });
+			}
+			return unbuilt('declaration.member.property.signature.abstract.public.value', value);
+		default:
+			return unbuilt('declaration.member.property.signature.abstract.public.value', value);
 	}
 };
 type declaration_member_signature_call$360_parameters$Item = _I23;
@@ -108951,6 +112032,15 @@ const declaration_type_class$248_members$item = (value: declaration_type_class$S
 		case 'property.signature.abstract':
 		case 'declaration.member.property.signature.abstract':
 			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$497(value));
+		case 'property.signature.abstract.private':
+		case 'declaration.member.property.signature.abstract.private':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$497(value));
+		case 'property.signature.abstract.protected':
+		case 'declaration.member.property.signature.abstract.protected':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$497(value));
+		case 'property.signature.abstract.public':
+		case 'declaration.member.property.signature.abstract.public':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$497(value));
 		case 'index':
 		case 'declaration.member.signature.index':
 			return b.classBodyMemberDeclaration(declaration_member_signature_index$367(value));
@@ -109873,6 +112963,15 @@ const declaration_type_class$313_members$item = (value: declaration_type_class$S
 		case 'property.signature.abstract':
 		case 'declaration.member.property.signature.abstract':
 			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$497(value));
+		case 'property.signature.abstract.private':
+		case 'declaration.member.property.signature.abstract.private':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$497(value));
+		case 'property.signature.abstract.protected':
+		case 'declaration.member.property.signature.abstract.protected':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$497(value));
+		case 'property.signature.abstract.public':
+		case 'declaration.member.property.signature.abstract.public':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$497(value));
 		case 'index':
 		case 'declaration.member.signature.index':
 			return b.classBodyMemberDeclaration(declaration_member_signature_index$367(value));
@@ -146257,6 +149356,15 @@ const expression_class$247_members$item = (value: expression_class$Slots['member
 		case 'property.signature.abstract':
 		case 'declaration.member.property.signature.abstract':
 			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract$497(value));
+		case 'property.signature.abstract.private':
+		case 'declaration.member.property.signature.abstract.private':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_private$497(value));
+		case 'property.signature.abstract.protected':
+		case 'declaration.member.property.signature.abstract.protected':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_protected$497(value));
+		case 'property.signature.abstract.public':
+		case 'declaration.member.property.signature.abstract.public':
+			return b.classBodyMemberDeclaration(declaration_member_property_signature_abstract_public$497(value));
 		case 'index':
 		case 'declaration.member.signature.index':
 			return b.classBodyMemberDeclaration(declaration_member_signature_index$367(value));
@@ -189034,6 +192142,118 @@ const declaration_member_property_signature_abstract$497 = (
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
+const declaration_member_property_signature_abstract_private$497 = (
+	input: ArmInput<
+		PathInput<
+			TypeScriptMap,
+			'declaration.member.property.signature.abstract.private',
+			'property.signature.abstract.private'
+		>,
+		declaration_member_property_signature_abstract_private$Slots
+	>
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
+	refuseUnheld(
+		'declaration.member.property.signature.abstract.private',
+		input,
+		['attributes', 'name', 'type', 'value'],
+		['computed', 'override', 'static']
+	);
+	return b.publicFieldDefinitionAccessor({
+		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_private$497_attributes),
+		name:
+			typeof input.name === 'string'
+				? (input.$modifiers ?? []).includes('computed')
+					? declaration_member_property_signature_abstract_private$497_name$computedPropertyName(input.name)
+					: declaration_member_property_signature_abstract_private$497_name(input.name)
+				: declaration_member_property_signature_abstract_private$497_name(input.name),
+		type:
+			input.type === undefined
+				? undefined
+				: declaration_member_property_signature_abstract_private$497_type(input.type),
+		value:
+			input.value === undefined
+				? undefined
+				: declaration_member_property_signature_abstract_private$497_value(input.value),
+		abstract: true,
+		accessibilityModifier: 53,
+		static: (input.$modifiers ?? []).includes('static'),
+		override: (input.$modifiers ?? []).includes('override')
+	});
+};
+const declaration_member_property_signature_abstract_protected$497 = (
+	input: ArmInput<
+		PathInput<
+			TypeScriptMap,
+			'declaration.member.property.signature.abstract.protected',
+			'property.signature.abstract.protected'
+		>,
+		declaration_member_property_signature_abstract_protected$Slots
+	>
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
+	refuseUnheld(
+		'declaration.member.property.signature.abstract.protected',
+		input,
+		['attributes', 'name', 'type', 'value'],
+		['computed', 'override', 'static']
+	);
+	return b.publicFieldDefinitionAccessor({
+		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_protected$497_attributes),
+		name:
+			typeof input.name === 'string'
+				? (input.$modifiers ?? []).includes('computed')
+					? declaration_member_property_signature_abstract_protected$497_name$computedPropertyName(input.name)
+					: declaration_member_property_signature_abstract_protected$497_name(input.name)
+				: declaration_member_property_signature_abstract_protected$497_name(input.name),
+		type:
+			input.type === undefined
+				? undefined
+				: declaration_member_property_signature_abstract_protected$497_type(input.type),
+		value:
+			input.value === undefined
+				? undefined
+				: declaration_member_property_signature_abstract_protected$497_value(input.value),
+		abstract: true,
+		accessibilityModifier: 54,
+		static: (input.$modifiers ?? []).includes('static'),
+		override: (input.$modifiers ?? []).includes('override')
+	});
+};
+const declaration_member_property_signature_abstract_public$497 = (
+	input: ArmInput<
+		PathInput<
+			TypeScriptMap,
+			'declaration.member.property.signature.abstract.public',
+			'property.signature.abstract.public'
+		>,
+		declaration_member_property_signature_abstract_public$Slots
+	>
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
+	refuseUnheld(
+		'declaration.member.property.signature.abstract.public',
+		input,
+		['attributes', 'name', 'type', 'value'],
+		['computed', 'override', 'static']
+	);
+	return b.publicFieldDefinitionAccessor({
+		attributes: (input.attributes ?? []).map(declaration_member_property_signature_abstract_public$497_attributes),
+		name:
+			typeof input.name === 'string'
+				? (input.$modifiers ?? []).includes('computed')
+					? declaration_member_property_signature_abstract_public$497_name$computedPropertyName(input.name)
+					: declaration_member_property_signature_abstract_public$497_name(input.name)
+				: declaration_member_property_signature_abstract_public$497_name(input.name),
+		type:
+			input.type === undefined ? undefined : declaration_member_property_signature_abstract_public$497_type(input.type),
+		value:
+			input.value === undefined
+				? undefined
+				: declaration_member_property_signature_abstract_public$497_value(input.value),
+		abstract: true,
+		accessibilityModifier: 52,
+		static: (input.$modifiers ?? []).includes('static'),
+		override: (input.$modifiers ?? []).includes('override')
+	});
+};
 const declaration_member_signature_call$360 = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.signature.call', 'call'>,
@@ -194480,6 +197700,33 @@ const declaration_member_property_signature_abstract = (
 	refuseOtherPath('declaration.member.property.signature.abstract', input);
 	return declaration_member_property_signature_abstract$497(input);
 };
+const declaration_member_property_signature_abstract_private = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract.private'>,
+		declaration_member_property_signature_abstract_private$Slots
+	>
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
+	refuseOtherPath('declaration.member.property.signature.abstract.private', input);
+	return declaration_member_property_signature_abstract_private$497(input);
+};
+const declaration_member_property_signature_abstract_protected = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract.protected'>,
+		declaration_member_property_signature_abstract_protected$Slots
+	>
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
+	refuseOtherPath('declaration.member.property.signature.abstract.protected', input);
+	return declaration_member_property_signature_abstract_protected$497(input);
+};
+const declaration_member_property_signature_abstract_public = (
+	input: ArmInput<
+		PathInput<TypeScriptMap, 'declaration.member.property.signature.abstract.public'>,
+		declaration_member_property_signature_abstract_public$Slots
+	>
+): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
+	refuseOtherPath('declaration.member.property.signature.abstract.public', input);
+	return declaration_member_property_signature_abstract_public$497(input);
+};
 const declaration_member_signature_call = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.signature.call'>,
@@ -196188,7 +199435,13 @@ export const portableBuild = {
 				private_name: declaration_member_property_private_name,
 				protected: declaration_member_property_protected,
 				public: declaration_member_property_public,
-				signature: { abstract: declaration_member_property_signature_abstract }
+				signature: {
+					abstract: Object.assign(declaration_member_property_signature_abstract, {
+						private: declaration_member_property_signature_abstract_private,
+						protected: declaration_member_property_signature_abstract_protected,
+						public: declaration_member_property_signature_abstract_public
+					})
+				}
 			}),
 			signature: {
 				call: declaration_member_signature_call,

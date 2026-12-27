@@ -15461,7 +15461,7 @@ const declaration_member_property_signature_abstract$497 = (
 	if (own !== undefined)
 		return spelledText(node, own, mode, false, 'declaration.member.property.signature.abstract', carried);
 	const attributes_seated = route95(node);
-	const name_seated = route96(node);
+	const name_seated = route103(node);
 	const type_seated = route97(node);
 	const value_seated = route98(node);
 	const node_static = node.static();
@@ -15488,6 +15488,162 @@ const declaration_member_property_signature_abstract$497 = (
 	const unread = lostIn(node_accessibilityModifier, true)
 		? 'accessibilityModifier'
 		: lostIn(node_static, false) && !flags.includes('static')
+			? 'static'
+			: lostIn(node_override, false) && !flags.includes('override')
+				? 'override'
+				: undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
+	return structure0;
+};
+const declaration_member_property_signature_abstract_private$497 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const node_abstract = node.abstract();
+	const preset0_0 = node_abstract;
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 70)
+		return kept(node, { reason: 'preset' }, carried);
+	const node_accessibilityModifier = node.accessibilityModifier();
+	const preset1_0 = node_accessibilityModifier;
+	if (!Array.isArray(preset1_0) && valueKind(preset1_0) !== -1 && valueKind(preset1_0) !== 53)
+		return kept(node, { reason: 'preset' }, carried);
+	const own = nodeText(node);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.member.property.signature.abstract.private', carried);
+	const attributes_seated = route95(node);
+	const name_seated = route103(node);
+	const type_seated = route97(node);
+	const value_seated = route98(node);
+	const node_static = node.static();
+	const node_override = node.override();
+	const node_name = node.name();
+	const flags = [
+		...(keywordItems(node_static, 'static', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['static']
+			: []),
+		...(keywordItems(node_override, 'override', 326).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['override']
+			: []),
+		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 298) ? ['computed'] : [])
+	];
+	const structure0 = {
+		$path: 'declaration.member.property.signature.abstract.private',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
+		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1),
+		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
+		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) })
+	};
+	const unread =
+		lostIn(node_static, false) && !flags.includes('static')
+			? 'static'
+			: lostIn(node_override, false) && !flags.includes('override')
+				? 'override'
+				: undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
+	return structure0;
+};
+const declaration_member_property_signature_abstract_protected$497 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const node_abstract = node.abstract();
+	const preset0_0 = node_abstract;
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 70)
+		return kept(node, { reason: 'preset' }, carried);
+	const node_accessibilityModifier = node.accessibilityModifier();
+	const preset1_0 = node_accessibilityModifier;
+	if (!Array.isArray(preset1_0) && valueKind(preset1_0) !== -1 && valueKind(preset1_0) !== 54)
+		return kept(node, { reason: 'preset' }, carried);
+	const own = nodeText(node);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.member.property.signature.abstract.protected', carried);
+	const attributes_seated = route95(node);
+	const name_seated = route103(node);
+	const type_seated = route97(node);
+	const value_seated = route98(node);
+	const node_static = node.static();
+	const node_override = node.override();
+	const node_name = node.name();
+	const flags = [
+		...(keywordItems(node_static, 'static', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['static']
+			: []),
+		...(keywordItems(node_override, 'override', 326).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['override']
+			: []),
+		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 298) ? ['computed'] : [])
+	];
+	const structure0 = {
+		$path: 'declaration.member.property.signature.abstract.protected',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
+		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1),
+		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
+		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) })
+	};
+	const unread =
+		lostIn(node_static, false) && !flags.includes('static')
+			? 'static'
+			: lostIn(node_override, false) && !flags.includes('override')
+				? 'override'
+				: undefined;
+	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
+	return structure0;
+};
+const declaration_member_property_signature_abstract_public$497 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const node_abstract = node.abstract();
+	const preset0_0 = node_abstract;
+	if (!Array.isArray(preset0_0) && valueKind(preset0_0) !== -1 && valueKind(preset0_0) !== 70)
+		return kept(node, { reason: 'preset' }, carried);
+	const node_accessibilityModifier = node.accessibilityModifier();
+	const preset1_0 = node_accessibilityModifier;
+	if (!Array.isArray(preset1_0) && valueKind(preset1_0) !== -1 && valueKind(preset1_0) !== 52)
+		return kept(node, { reason: 'preset' }, carried);
+	const own = nodeText(node);
+	if (own !== undefined)
+		return spelledText(node, own, mode, false, 'declaration.member.property.signature.abstract.public', carried);
+	const attributes_seated = route95(node);
+	const name_seated = route103(node);
+	const type_seated = route97(node);
+	const value_seated = route98(node);
+	const node_static = node.static();
+	const node_override = node.override();
+	const node_name = node.name();
+	const flags = [
+		...(keywordItems(node_static, 'static', 68).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['static']
+			: []),
+		...(keywordItems(node_override, 'override', 326).some((item0: any) => valueText(item0, fixedText) !== undefined)
+			? ['override']
+			: []),
+		...(presentItems(node_name).some((item0: any) => valueKind(item0) === 298) ? ['computed'] : [])
+	];
+	const structure0 = {
+		$path: 'declaration.member.property.signature.abstract.public',
+		...(flags.length === 0 ? {} : { $modifiers: flags }),
+		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1),
+		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
+		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
+		...(value_seated === undefined ? {} : { value: read(value_seated, carried, 1) })
+	};
+	const unread =
+		lostIn(node_static, false) && !flags.includes('static')
 			? 'static'
 			: lostIn(node_override, false) && !flags.includes('override')
 				? 'override'
@@ -26832,6 +26988,12 @@ const read497 = (
 			return declaration_member_property_public$497(node, held, placed, carried, mode, extra);
 		case 'declaration.member.property.signature.abstract':
 			return declaration_member_property_signature_abstract$497(node, held, placed, carried, mode, extra);
+		case 'declaration.member.property.signature.abstract.private':
+			return declaration_member_property_signature_abstract_private$497(node, held, placed, carried, mode, extra);
+		case 'declaration.member.property.signature.abstract.protected':
+			return declaration_member_property_signature_abstract_protected$497(node, held, placed, carried, mode, extra);
+		case 'declaration.member.property.signature.abstract.public':
+			return declaration_member_property_signature_abstract_public$497(node, held, placed, carried, mode, extra);
 		default:
 			return unclaimed(node, carried, mode === 2);
 	}

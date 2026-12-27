@@ -127,12 +127,15 @@
 (public_field_definition_plain (accessibility_modifier "protected") "!") @declaration.member.field.definite.protected
 (public_field_definition_plain (accessibility_modifier "public") "!") @declaration.member.field.definite.public
 (public_field_definition_accessor) @declaration.member.property
+(public_field_definition_accessor "abstract") @declaration.member.property.signature.abstract
+(public_field_definition_accessor (accessibility_modifier "private") "abstract") @declaration.member.property.signature.abstract.private
+(public_field_definition_accessor (accessibility_modifier "protected") "abstract") @declaration.member.property.signature.abstract.protected
+(public_field_definition_accessor (accessibility_modifier "public") "abstract") @declaration.member.property.signature.abstract.public
 (public_field_definition_accessor name: (private_property_identifier) @name) @declaration.member.property.private_name
 (public_field_definition_accessor name: (computed_property_name) @name @computed)
 (public_field_definition_accessor (accessibility_modifier "private")) @declaration.member.property.private
 (public_field_definition_accessor (accessibility_modifier "protected")) @declaration.member.property.protected
 (public_field_definition_accessor (accessibility_modifier "public")) @declaration.member.property.public
-(public_field_definition_accessor abstract: "abstract") @declaration.member.property.signature.abstract
 (public_field_definition_accessor_definite) @declaration.member.property.definite
 (public_field_definition_accessor_definite name: (private_property_identifier) @name) @declaration.member.property.definite.private_name
 (public_field_definition_accessor_definite name: (computed_property_name) @name @computed)

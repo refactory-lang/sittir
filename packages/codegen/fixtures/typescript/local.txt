@@ -2553,3 +2553,44 @@ class A {
             (automatic_semicolon)))
         (automatic_semicolon)))
     (automatic_semicolon)))
+
+================================================================================
+Abstract auto-accessors with an access level
+================================================================================
+
+abstract class A {
+  abstract accessor a: number;
+  private abstract accessor b: number;
+  protected abstract accessor c: number;
+  public abstract accessor d: number;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (abstract_class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_declaration
+        (public_field_definition_accessor
+          (identifier)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_declaration
+        (public_field_definition_accessor
+          (accessibility_modifier)
+          (identifier)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_declaration
+        (public_field_definition_accessor
+          (accessibility_modifier)
+          (identifier)
+          (type_annotation
+            (predefined_type))))
+      (class_body_member_declaration
+        (public_field_definition_accessor
+          (accessibility_modifier)
+          (identifier)
+          (type_annotation
+            (predefined_type)))))))

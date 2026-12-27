@@ -995,21 +995,33 @@ export const pathOf496 = (node: any): any => {
 export const pathOf497 = (node: any): any => {
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const node_accessibilityModifier_items = presentItems(node_accessibilityModifier);
-	const held0 = holds5(node_accessibilityModifier_items);
-	if (held0) return 'declaration.member.property.private';
-	const held1 = holds6(node_accessibilityModifier_items);
-	if (held1) return 'declaration.member.property.protected';
-	const held2 = holds7(node_accessibilityModifier_items);
-	if (held2) return 'declaration.member.property.public';
-	const node_name = node.name();
-	const node_name_items = presentItems(node_name);
-	const held3 = holds9(node_name_items);
-	if (held3) return 'declaration.member.property.private_name';
 	const node_abstract = node.abstract();
-	const held4 = keywordItems(node_abstract, 'abstract', 70).some(
+	const held0 =
+		holds5(node_accessibilityModifier_items) &&
+		keywordItems(node_abstract, 'abstract', 70).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	if (held0) return 'declaration.member.property.signature.abstract.private';
+	const held1 =
+		holds6(node_accessibilityModifier_items) &&
+		keywordItems(node_abstract, 'abstract', 70).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	if (held1) return 'declaration.member.property.signature.abstract.protected';
+	const held2 =
+		holds7(node_accessibilityModifier_items) &&
+		keywordItems(node_abstract, 'abstract', 70).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	if (held2) return 'declaration.member.property.signature.abstract.public';
+	const held3 = holds5(node_accessibilityModifier_items);
+	if (held3) return 'declaration.member.property.private';
+	const held4 = holds6(node_accessibilityModifier_items);
+	if (held4) return 'declaration.member.property.protected';
+	const held5 = holds7(node_accessibilityModifier_items);
+	if (held5) return 'declaration.member.property.public';
+	const held6 = keywordItems(node_abstract, 'abstract', 70).some(
 		(item0: any) => valueText(item0, fixedText) !== undefined
 	);
-	if (held4) return 'declaration.member.property.signature.abstract';
+	if (held6) return 'declaration.member.property.signature.abstract';
+	const node_name = node.name();
+	const node_name_items = presentItems(node_name);
+	const held7 = holds9(node_name_items);
+	if (held7) return 'declaration.member.property.private_name';
 	return 'declaration.member.property';
 };
 

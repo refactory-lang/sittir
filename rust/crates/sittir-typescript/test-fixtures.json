@@ -146535,5 +146535,707 @@
     "sourceIn": "static #i() {}",
     "wrappedOffset": 30,
     "wrappedText": "let _ = { m(this: string) {}, static #i() {}\n };"
+  },
+  {
+    "expectedOutput": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$errors": [],
+      "$type": 192,
+      "_statements": [
+        {
+          "$type": 313,
+          "_attributes": [],
+          "_body": {
+            "$type": 289,
+            "_members": [
+              {
+                "$type": 428,
+                "_member": {
+                  "$type": 497,
+                  "_abstract": true,
+                  "_attributes": [],
+                  "_name": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_override": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 59
+                  }
+                },
+                "_terminator": 48
+              },
+              {
+                "$type": 428,
+                "_member": {
+                  "$type": 497,
+                  "_abstract": true,
+                  "_accessibility_modifier": 53,
+                  "_attributes": [],
+                  "_name": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_override": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 59
+                  }
+                },
+                "_terminator": 48
+              },
+              {
+                "$type": 428,
+                "_member": {
+                  "$type": 497,
+                  "_abstract": true,
+                  "_accessibility_modifier": 54,
+                  "_attributes": [],
+                  "_name": {
+                    "$text": "c",
+                    "$type": 1
+                  },
+                  "_override": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 59
+                  }
+                },
+                "_terminator": 48
+              },
+              {
+                "$type": 428,
+                "_member": {
+                  "$type": 497,
+                  "_abstract": true,
+                  "_accessibility_modifier": 52,
+                  "_attributes": [],
+                  "_name": {
+                    "$text": "d",
+                    "$type": 1
+                  },
+                  "_override": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 59
+                  }
+                },
+                "_terminator": 48
+              }
+            ]
+          },
+          "_name": {
+            "$text": "A",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program statements: (abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_accessor name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))))))",
+    "expectedSourceOut": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "expectedOutput": "abstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 313,
+      "_attributes": [],
+      "_body": {
+        "$type": 289,
+        "_members": [
+          {
+            "$type": 428,
+            "_member": {
+              "$type": 497,
+              "_abstract": true,
+              "_attributes": [],
+              "_name": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_override": false,
+              "_static": false,
+              "_type": {
+                "$type": 330,
+                "_type": 59
+              }
+            },
+            "_terminator": 48
+          },
+          {
+            "$type": 428,
+            "_member": {
+              "$type": 497,
+              "_abstract": true,
+              "_accessibility_modifier": 53,
+              "_attributes": [],
+              "_name": {
+                "$text": "b",
+                "$type": 1
+              },
+              "_override": false,
+              "_static": false,
+              "_type": {
+                "$type": 330,
+                "_type": 59
+              }
+            },
+            "_terminator": 48
+          },
+          {
+            "$type": 428,
+            "_member": {
+              "$type": 497,
+              "_abstract": true,
+              "_accessibility_modifier": 54,
+              "_attributes": [],
+              "_name": {
+                "$text": "c",
+                "$type": 1
+              },
+              "_override": false,
+              "_static": false,
+              "_type": {
+                "$type": 330,
+                "_type": 59
+              }
+            },
+            "_terminator": 48
+          },
+          {
+            "$type": 428,
+            "_member": {
+              "$type": 497,
+              "_abstract": true,
+              "_accessibility_modifier": 52,
+              "_attributes": [],
+              "_name": {
+                "$text": "d",
+                "$type": 1
+              },
+              "_override": false,
+              "_static": false,
+              "_type": {
+                "$type": 330,
+                "_type": 59
+              }
+            },
+            "_terminator": 48
+          }
+        ]
+      },
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "abstract_class_declaration",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_accessor name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type))))))",
+    "expectedSourceOut": "abstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "abstract_class_declaration",
+    "sourceIn": "abstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "abstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}"
+  },
+  {
+    "expectedOutput": "{\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 289,
+      "_members": [
+        {
+          "$type": 428,
+          "_member": {
+            "$type": 497,
+            "_abstract": true,
+            "_attributes": [],
+            "_name": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_override": false,
+            "_static": false,
+            "_type": {
+              "$type": 330,
+              "_type": 59
+            }
+          },
+          "_terminator": 48
+        },
+        {
+          "$type": 428,
+          "_member": {
+            "$type": 497,
+            "_abstract": true,
+            "_accessibility_modifier": 53,
+            "_attributes": [],
+            "_name": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_override": false,
+            "_static": false,
+            "_type": {
+              "$type": 330,
+              "_type": 59
+            }
+          },
+          "_terminator": 48
+        },
+        {
+          "$type": 428,
+          "_member": {
+            "$type": 497,
+            "_abstract": true,
+            "_accessibility_modifier": 54,
+            "_attributes": [],
+            "_name": {
+              "$text": "c",
+              "$type": 1
+            },
+            "_override": false,
+            "_static": false,
+            "_type": {
+              "$type": 330,
+              "_type": 59
+            }
+          },
+          "_terminator": 48
+        },
+        {
+          "$type": 428,
+          "_member": {
+            "$type": 497,
+            "_abstract": true,
+            "_accessibility_modifier": 52,
+            "_attributes": [],
+            "_name": {
+              "$text": "d",
+              "$type": 1
+            },
+            "_override": false,
+            "_static": false,
+            "_type": {
+              "$type": 330,
+              "_type": 59
+            }
+          },
+          "_terminator": 48
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "class_body",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_accessor name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))) members: (class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))))",
+    "expectedSourceOut": "{\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body",
+    "sourceIn": "{\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}",
+    "wrappedOffset": 9,
+    "wrappedText": "class _C {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}"
+  },
+  {
+    "expectedOutput": "abstract accessor a: number;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 428,
+      "_member": {
+        "$type": 497,
+        "_abstract": true,
+        "_attributes": [],
+        "_name": {
+          "$text": "a",
+          "$type": 1
+        },
+        "_override": false,
+        "_static": false,
+        "_type": {
+          "$type": 330,
+          "_type": 59
+        }
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "class_body_member_declaration",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_accessor name: (identifier) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "abstract accessor a: number;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_declaration",
+    "sourceIn": "abstract accessor a: number;",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract accessor a: number;\n}"
+  },
+  {
+    "expectedOutput": "private abstract accessor b: number;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 428,
+      "_member": {
+        "$type": 497,
+        "_abstract": true,
+        "_accessibility_modifier": 53,
+        "_attributes": [],
+        "_name": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_override": false,
+        "_static": false,
+        "_type": {
+          "$type": 330,
+          "_type": 59
+        }
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "class_body_member_declaration",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "private abstract accessor b: number;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_declaration",
+    "sourceIn": "private abstract accessor b: number;",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private abstract accessor b: number;\n}"
+  },
+  {
+    "expectedOutput": "protected abstract accessor c: number;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 428,
+      "_member": {
+        "$type": 497,
+        "_abstract": true,
+        "_accessibility_modifier": 54,
+        "_attributes": [],
+        "_name": {
+          "$text": "c",
+          "$type": 1
+        },
+        "_override": false,
+        "_static": false,
+        "_type": {
+          "$type": 330,
+          "_type": 59
+        }
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "class_body_member_declaration",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "protected abstract accessor c: number;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_declaration",
+    "sourceIn": "protected abstract accessor c: number;",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  protected abstract accessor c: number;\n}"
+  },
+  {
+    "expectedOutput": "public abstract accessor d: number;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 428,
+      "_member": {
+        "$type": 497,
+        "_abstract": true,
+        "_accessibility_modifier": 52,
+        "_attributes": [],
+        "_name": {
+          "$text": "d",
+          "$type": 1
+        },
+        "_override": false,
+        "_static": false,
+        "_type": {
+          "$type": 330,
+          "_type": 59
+        }
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "class_body_member_declaration",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "public abstract accessor d: number;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_declaration",
+    "sourceIn": "public abstract accessor d: number;",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public abstract accessor d: number;\n}"
+  },
+  {
+    "expectedOutput": "abstract accessor a: number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 497,
+      "_abstract": true,
+      "_attributes": [],
+      "_name": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_override": false,
+      "_static": false,
+      "_type": {
+        "$type": 330,
+        "_type": 59
+      }
+    },
+    "kind": "render",
+    "pattern": "public_field_definition_accessor",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(public_field_definition_accessor name: (identifier) type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "abstract accessor a: number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "public_field_definition_accessor",
+    "sourceIn": "abstract accessor a: number",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract accessor a: number;\n}"
+  },
+  {
+    "expectedOutput": "private abstract accessor b: number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 497,
+      "_abstract": true,
+      "_accessibility_modifier": 53,
+      "_attributes": [],
+      "_name": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_override": false,
+      "_static": false,
+      "_type": {
+        "$type": 330,
+        "_type": 59
+      }
+    },
+    "kind": "render",
+    "pattern": "public_field_definition_accessor",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "private abstract accessor b: number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "public_field_definition_accessor",
+    "sourceIn": "private abstract accessor b: number",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private abstract accessor b: number;\n}"
+  },
+  {
+    "expectedOutput": "protected abstract accessor c: number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 497,
+      "_abstract": true,
+      "_accessibility_modifier": 54,
+      "_attributes": [],
+      "_name": {
+        "$text": "c",
+        "$type": 1
+      },
+      "_override": false,
+      "_static": false,
+      "_type": {
+        "$type": 330,
+        "_type": 59
+      }
+    },
+    "kind": "render",
+    "pattern": "public_field_definition_accessor",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "protected abstract accessor c: number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "public_field_definition_accessor",
+    "sourceIn": "protected abstract accessor c: number",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  protected abstract accessor c: number;\n}"
+  },
+  {
+    "expectedOutput": "public abstract accessor d: number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 497,
+      "_abstract": true,
+      "_accessibility_modifier": 52,
+      "_attributes": [],
+      "_name": {
+        "$text": "d",
+        "$type": 1
+      },
+      "_override": false,
+      "_static": false,
+      "_type": {
+        "$type": 330,
+        "_type": 59
+      }
+    },
+    "kind": "render",
+    "pattern": "public_field_definition_accessor",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(public_field_definition_accessor accessibility_modifier: (accessibility_modifier) name: (identifier) type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "public abstract accessor d: number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "public_field_definition_accessor",
+    "sourceIn": "public abstract accessor d: number",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public abstract accessor d: number;\n}"
+  },
+  {
+    "expectedOutput": ": number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 59
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": number",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: number;"
+  },
+  {
+    "expectedOutput": ": number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 59
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": number",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: number;"
+  },
+  {
+    "expectedOutput": ": number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 59
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": number",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: number;"
+  },
+  {
+    "expectedOutput": ": number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 59
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nabstract class A {\n  abstract accessor a: number;\n  private abstract accessor b: number;\n  protected abstract accessor c: number;\n  public abstract accessor d: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": number",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: number;"
   }
 ]

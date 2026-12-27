@@ -328,7 +328,7 @@ What one kind says about a fact: that it takes values, all of them or the ones n
 
 ### `packages/codegen/src/bindings/path-facts.ts::DerivedKind`
 
-A path that a fact gives: a kind like a declared one, with the kind that takes the value (`owner`), the value, the feature that adds the line taking it (`line`, absent for a line of a base file), and the feature that declares the value.
+A path that a fact gives: a kind like a declared one, with the kind that takes the value (`owner`), the value, the line that takes it (`line`), and the feature that declares the value.
 
 ### `packages/codegen/src/bindings/path-facts.ts::PathFacts`
 

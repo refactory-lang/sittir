@@ -71,7 +71,7 @@ export function plan(source: VocabularySource): Plan {
 	const declaredKinds: { readonly d: DeclaredKind; readonly feature: Feature | undefined; readonly line?: Feature; readonly value?: string }[] = [
 		...source.kinds.map((d) => ({ d, feature: undefined })),
 		...[...features.values()].flatMap((feature) => feature.stubs.filter(isKind).map((d) => ({ d, feature }))),
-		...source.facts.derived.map((d) => ({ d, feature: features.get(d.feature), line: features.get(d.line ?? ''), value: d.value }))
+		...source.facts.derived.map((d) => ({ d, feature: features.get(d.feature), line: features.get(d.line.feature ?? ''), value: d.value }))
 	];
 	const addedAt = new Map(declaredKinds.map(({ d, feature, line }) => [d.path, [line, feature].filter((adding) => adding !== undefined)]));
 	const pathOf = new Map<string, { readonly path: string; readonly feature: Feature | undefined }>();
