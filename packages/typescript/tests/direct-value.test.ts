@@ -28,8 +28,12 @@ describe.each(engines)("a builder given its one slot's value ($nodeStorage stora
 		expect(String(build.newExpression({ callee: made }))).not.toBe(String(made));
 	});
 
-	it('writes a list of another kind whole, given alone or in its config, and never as loose items', () => {
-		const object = build.object('a', 'b');
-		for (const made of [build.class(object as never), build.class({ body: object as never })]) expect(String(made)).toContain(String(object));
+	it('keeps a list of another kind whole, given alone or in its config: a parsed one is written as it stands, a built one refused by name', () => {
+		const [parsed] = engine.parse('x = { a, b };').$query().$descendants.filter(engine.is.object);
+		const built = build.object('a', 'b');
+		for (const given of [(node: unknown) => build.class(node as never), (node: unknown) => build.class({ body: node as never })]) {
+			expect(String(given(parsed))).toContain('{ a, b }');
+			expect(() => String(given(built))).toThrow(/\(object\) in ClassBodyMember/);
+		}
 	});
 });
