@@ -18,6 +18,7 @@ import type {
 	Declaration,
 	Elisions,
 	Expression,
+	FieldsAndModifiers,
 	ForEachTargets,
 	File,
 	Assert,
@@ -77,11 +78,16 @@ export function getterWithAccessor(name: Declaration.Member.Accessor.Getter<Comp
 	};
 }
 
-// A field's `?` is its path, which `optional-members` owns, and a contract without the feature has no such path.
-type Optional = Contract<OptionalMembers>;
+// A field's `?` is its path, which `optional-members` owns beneath the field of `fields-and-modifiers`: a contract has it only with both features.
+type Optional = Contract<FieldsAndModifiers & OptionalMembers>;
 export function optionalField(name: Declaration.Member.Field<Optional>['name']): Paths<Optional>['declaration.member.field.optional'] {
 	return { $path: 'declaration.member.field.optional', name };
 }
+export const optionalWithoutField: Paths<Contract<OptionalMembers>>['declaration.member.field.optional'] = {
+	// @ts-expect-error a contract without fields has no optional field
+	$path: 'declaration.member.field.optional',
+	name: { $path: 'identifier', $value: 'x' }
+};
 export const bareOptional: Paths<Bare>['declaration.member.field.optional'] = {
 	// @ts-expect-error a context without optional members has no optional field
 	$path: 'declaration.member.field.optional',

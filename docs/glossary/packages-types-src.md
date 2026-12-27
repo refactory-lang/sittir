@@ -3620,43 +3620,47 @@ The `type.element.tuple.member` node: a named member of a tuple type, `a: A` in 
 
 The `type.element.tuple.member.optional` node: a member a tuple may lack, `b?: B` with its `name` and `B?` without one.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/index.ts::MappedTypes`
+
+Mapped types, `{ [K in T]: V }`: the paths of `type.expression.comprehension`. A feature of its own beside `TypeAlgebra`, whose other forms a language can have without it: Java has intersections of types, Go has type assertions, and neither has a mapped type.
+
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension`
 
 The `type.expression.comprehension` node: a type computed once for each key of another type.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map`
 
 The `type.expression.comprehension.map` node: a mapped type, `{ [K in T]: V }`. It holds the `typeParameter` it iterates, the member `type`, and the `nameType` an `as` clause gives the members. It is the type-level counterpart of a map comprehension: one entry per key. `Type.Mapped` is another name for it, after tsc's `MappedType`.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Mutable`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Mutable`
 
 The `type.expression.comprehension.map.mutable` node: a mapped type whose members drop `readonly`, `{ -readonly [K in T]: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier, as it does for every mapped refinement. Its `Optional` and `Required` refinements also set the members' optionality. The two axes are the two modifiers tsc keeps on a mapped type, its readonly token and its question token.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Mutable::Optional`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Mutable::Optional`
 
 The `type.expression.comprehension.map.mutable.optional` node: a mapped type whose members drop `readonly` and become optional, `{ -readonly [K in T]?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Mutable::Required`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Mutable::Required`
 
 The `type.expression.comprehension.map.mutable.required` node: a mapped type whose members drop both `readonly` and optionality, `{ -readonly [K in T]-?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Readonly`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Readonly`
 
 The `type.expression.comprehension.map.readonly` node: a mapped type whose members become readonly, `{ readonly [K in T]: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier. Its `Optional` and `Required` refinements also set the members' optionality.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Readonly::Optional`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Readonly::Optional`
 
 The `type.expression.comprehension.map.readonly.optional` node: a mapped type whose members become readonly and optional, `{ readonly [K in T]?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Readonly::Required`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Readonly::Required`
 
 The `type.expression.comprehension.map.readonly.required` node: a mapped type whose members become readonly and drop optionality, `{ readonly [K in T]-?: V }`. It holds what `type.expression.comprehension.map` holds; the path tells both modifiers.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Optional`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Optional`
 
 The `type.expression.comprehension.map.optional` node: a mapped type whose members become optional, `{ [K in T]?: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier.
 
-### `packages/types/src/vocabulary/features/type-annotations/type-algebra/type.ts::Type::Expression::Comprehension::Map::Required`
+### `packages/types/src/vocabulary/features/type-annotations/type-algebra/mapped-types/type.ts::Type::Expression::Comprehension::Map::Required`
 
 The `type.expression.comprehension.map.required` node: a mapped type whose members drop optionality, `{ [K in T]-?: V }`. It holds what `type.expression.comprehension.map` holds; the path, not a slot, tells the modifier.
 

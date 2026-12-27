@@ -4,7 +4,7 @@ import { featureGuard, guardRows, heldBy, holdsSlot, UNHELD_SLOTS } from '../src
 import type { GrammarName } from '@sittir/model/grammars';
 import { plan, type Plan } from '../src/vocabulary/plan.ts';
 
-const CEILINGS: Readonly<Record<string, number>> = { go: 179, java: 233, python: 0, rust: 0, typescript: 0 };
+const CEILINGS: Readonly<Record<string, number>> = { go: 159, java: 185, python: 0, rust: 0, typescript: 0 };
 
 describe('feature guard', () => {
 	let p: Plan;
@@ -48,6 +48,16 @@ describe('feature guard', () => {
 		const annotated = rows.filter((row) => row.feature === 'AccessorAnnotations' && row.slot === 'type').map(({ path }) => path);
 		expect(annotated).toContain('declaration.member.accessor.getter');
 		expect(annotated).not.toContain('declaration.member.property');
+	});
+
+	it('asks no claim for a refinement whose parent the grammar does not compose, and gives a claim of one a row for the missing feature', () => {
+		const java = vocabulary.featuresOf('JavaFeatures');
+		const path = 'declaration.member.property.private';
+		expect(p.kinds.get(path)!.gates.map(({ name }) => name)).toEqual(['AutoAccessors', 'ClassVisibility']);
+		expect([java.has('AutoAccessors'), java.has('ClassVisibility')]).toEqual([false, true]);
+		const rowsAt = (paths: readonly string[]) => guardRows(p, vocabulary, java, { paths: new Set(paths), slots: new Set() }).filter((row) => row.path === path && row.slot === undefined);
+		expect(rowsAt([])).toEqual([]);
+		expect(rowsAt([path])).toEqual([{ feature: 'AutoAccessors', path, side: 'claimed-not-composed' }]);
 	});
 
 	it("holds the split count a path's reads divide a list by, and not where no read counts one", async () => {
