@@ -100,12 +100,12 @@ describe('applyMerges refusals', () => {
 		expect(taken.rules).toEqual(rules);
 	});
 
-	it('records the places of its kinds, and refuses a place of a kind it does not name or one place for two kinds', () => {
+	it('records the narrowing each kind names, and refuses a name for a kind it does not hold or one name for two kinds', () => {
 		const ctx = ctxOf(rules);
-		applyMerges([{ name: 'ab', kinds: ['a', 'b'], places: { a: 'type', b: 'expression' } }], ctx);
-		expect(ctx.effects.at(-1)).toEqual({ kind: 'merge', name: 'ab', kinds: ['a', 'b'], places: { a: 'type', b: 'expression' } });
-		expect(refused({ name: 'ab', kinds: ['a', 'b'], places: { taken: 'type' } }, rules).messages).toEqual([['merge-invalid', "merge 'ab': 'taken' has a place but is none of its kinds"]]);
-		expect(refused({ name: 'ab', kinds: ['a', 'b'], places: { a: 'type', b: 'type' } }, rules).messages).toEqual([['merge-invalid', "merge 'ab': 'a' and 'b' have the same place 'type'"]]);
+		applyMerges([{ name: 'ab', kinds: ['a', 'b'], places: { a: 'TypePath', b: 'Path' } }], ctx);
+		expect(ctx.effects.at(-1)).toEqual({ kind: 'merge', name: 'ab', kinds: ['a', 'b'], places: { a: 'TypePath', b: 'Path' } });
+		expect(refused({ name: 'ab', kinds: ['a', 'b'], places: { taken: 'TypePath' } }, rules).messages).toEqual([['merge-invalid', "merge 'ab': 'taken' has a name for its narrowing but is none of its kinds"]]);
+		expect(refused({ name: 'ab', kinds: ['a', 'b'], places: { a: 'TypePath', b: 'TypePath' } }, rules).messages).toEqual([['merge-invalid', "merge 'ab': 'a' and 'b' both name their narrowing 'TypePath'"]]);
 	});
 });
 

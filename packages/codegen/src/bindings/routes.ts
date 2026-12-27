@@ -5,7 +5,7 @@ import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
+import { takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
 import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
 import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
 
@@ -54,6 +54,7 @@ export interface ReadEntry {
 	readonly inherited?: true;
 	readonly splitCopy?: string;
 	readonly empty?: true;
+	readonly emptySlots?: readonly string[];
 }
 
 export interface ReadGuards {
@@ -1204,8 +1205,12 @@ function slotsOf(
 	const deep = shaping.filter((m) => attaches(m, inherited));
 	const paths = new Map(shaping.flatMap((m) => (isDeep(m) ? [[m, deepRoutes(m)] as const] : [])));
 	const counted = new Set([...paths.values()].flat().flatMap((route) => route.path?.filter((step) => step.owner === holder && step.anchor === 'only').map((step) => step.slot) ?? []));
+	const modelled = (at: string | null): boolean => at === null || at === WILDCARD || modelNode(input.model, at) !== undefined;
+	const unplaced = (route: SlotRoute): boolean => route.route === 'nested' && route.path === undefined && modelled(route.parent) && route.via.every((step) => modelled(step.kind));
+	const leftOutOfCopy = (m: DeepSlot, route: SlotRoute): boolean =>
+		node.splitFrom !== null && unplaced(route) && formsOf(input.model, m.owner).some((form) => form !== kind && deepRoutesOf(input.model, form, m).some((source) => source.path !== undefined));
 	const reached = new Map([...paths].flatMap(([m, routes]) => {
-		const held = routes.filter((route) => guaranteed.holds(route.path));
+		const held = routes.filter((route) => guaranteed.holds(route.path) && !leftOutOfCopy(m, route));
 		return held.length === 0 ? [] : [[m, held] as const];
 	}));
 	const via = new Set(
@@ -1383,8 +1388,7 @@ function slotsOf(
 		const known = new Set(routes.map((route) => JSON.stringify(route)));
 		const own = slot.claims?.includes(entry.index) === true;
 		const held = reached.get(slot) ?? [];
-		const modelled = (at: string | null): boolean => at === null || at === WILDCARD || modelNode(input.model, at) !== undefined;
-		if (held.some((route) => route.route === 'nested' && route.path === undefined && modelled(route.parent) && route.via.every((step) => modelled(step.kind))))
+		if (held.some(unplaced))
 			throw reachesNoSlot(
 				kind,
 				slot.name,
@@ -1953,6 +1957,19 @@ export function envelopeTargets(model: SlotModel, container: ContainerFact, voca
 	];
 }
 
+export const wrappedSlots = ({ model, bindings }: Pick<GrammarInput, 'model' | 'bindings'>, { readEntries }: Pick<GrammarRoutes, 'readEntries'>): readonly WrappedSlot[] => {
+	const forms = new Map([...readEntries.keys()].map((kind) => [kind, kind]));
+	return bindings.containers.flatMap((container) =>
+		envelopeTargets(model, container, forms).flatMap((kind) => (readEntries.get(kind) ?? []).flatMap((entry) => container.captures.map((capture) => ({ container, entry, name: camel(capture.name) }))))
+	);
+};
+
+export interface WrappedSlot {
+	readonly container: ContainerFact;
+	readonly entry: ReadEntry;
+	readonly name: string;
+}
+
 export interface ContainerSlot {
 	readonly capture: ContainerCapture;
 	readonly name: string;
@@ -2223,6 +2240,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		const entries = (readEntries.get(target) ?? []).filter(untested).map((entry): ReadEntry => ({ ...entry, kind, absent: [], template: undefined, slots: [], empty: true }));
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
+	stateEmptySlots(input, readEntries);
 	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath));
 
 	for (const entries of readEntries.values()) for (const entry of entries) refuseAnchoredCaptures(input.model, entry);
@@ -2465,8 +2483,30 @@ export const uncapturedKindsText = ({ names, holder, slot, kinds, line }: Omit<U
 	return `the claim at bindings.scm line ${line} reads ${holder}'s ${slot} slot as ${names.map((name) => `@${name}`).join(' and ')}, but the slot also holds ${listed}, which a read would leave out. Capture ${kinds.length === 1 ? 'it' : 'them'}, mark ${kinds.length === 1 ? 'it' : 'them'} @dropped, or bar ${kinds.length === 1 ? 'it' : 'them'} from the claim with #not-kind-eq?`;
 };
 
+function stateEmptySlots({ bindings: { emptySlots = [] }, model, vocabulary }: GrammarInput, readEntries: Map<string, ReadEntry[]>): void {
+	for (const { owner, name, line } of emptySlots) {
+		const forms = formsOf(model, owner).filter((form) => (readEntries.get(form) ?? []).length > 0);
+		const refused = (reason: string): Error => new Error(`bindings.scm line ${line}: #set! empty names ${name} of ${owner}, ${reason}`);
+		if (forms.length === 0) throw refused('a kind no claim reads');
+		for (const form of forms) {
+			const entries = readEntries.get(form)!;
+			for (const { vocab, slots } of entries) {
+				if (!takesLists(vocabulary.slots(vocab).get(name))) throw refused(`and ${vocab} has no list slot of that name`);
+				if (slots.some((route) => route.name === name)) throw refused('which the claims of that kind read from its content');
+			}
+			readEntries.set(form, entries.map((entry) => ({ ...entry, emptySlots: [...(entry.emptySlots ?? []), name] })));
+		}
+	}
+}
+
 export const unwrittenModifierText = ({ kind, modifier, line }: { readonly kind: string; readonly modifier: string; readonly line: number }): string =>
 	`the claim on ${kind} at bindings.scm line ${line} reads the modifier ${modifier}, but no builder has a place to write it. Capture the one token or kind that stands for it, or capture what it holds as a slot`;
+
+export const undeclaredSlotText = ({ kind, slot, line }: { readonly kind: string; readonly slot: string; readonly line: number }): string =>
+	`the claim on ${kind} at bindings.scm line ${line} reads the slot ${slot}, which the vocabulary does not declare on this path in the features the language composes, so no type shows it. Declare it, compose its feature, or capture it under a name the path has`;
+
+export const unreadSlotText = ({ kind, slot, line }: { readonly kind: string; readonly slot: string; readonly line: number }): string =>
+	`the vocabulary requires the slot ${slot} on this path, and the claim on ${kind} at bindings.scm line ${line} does not read it from every ${kind}, so a read can lack what its type promises. Capture it, state it with #set! empty where the kind never holds the list, or declare it optional`;
 
 export function unenteredForms(input: GrammarInput, routes: GrammarRoutes): string[] {
 	return input.bindings.claims.flatMap((claim, index) => {

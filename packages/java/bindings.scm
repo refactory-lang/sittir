@@ -108,6 +108,7 @@
 (method_declaration (modifiers "synchronized" @synchronized))
 (method_declaration (modifiers "strictfp" @strictfp))
 (annotation_type_element_declaration) @declaration.member.method.signature
+((annotation_type_element_declaration) (#set! empty parameters))
 ((annotation_type_element_declaration (modifiers "abstract" "public")) @declaration.member.method.signature.abstract.public)
 ((annotation_type_element_declaration (modifiers "abstract")) @declaration.member.method.signature.abstract)
 ((annotation_type_element_declaration (modifiers "public")) @declaration.member.method.signature.public)
@@ -231,6 +232,7 @@
 ; ── statement ──────────────────────────────────────────────────────────────────
 (import_declaration) @statement.import
 (import_declaration static: "static" @static)
+(module_import_declaration) @statement.import.module
 (asterisk) @clause.import.wildcard
 (block) @statement.block
 (expression_statement expression: (_) @element)

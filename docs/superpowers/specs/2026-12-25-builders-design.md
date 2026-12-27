@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except [a direct value](#a-direct-value) beside optional slots ([issue 1769](https://github.com/refactory-lang/sittir/issues/1769)), most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -71,7 +71,10 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 
 - **It is one value,** and it becomes what the config's slot makes of it: a text, a number, a node, a kind id or an array.
 - **A plain object is always the builder's own config.** A config for what the slot holds stands under the slot's name, so nothing is guessed from an object's keys.
-- **A slot the config may leave out isn't needed,** also where the grammar requires it and a default fills it.
+- **The needed slot is the one the grammar requires,** also where a default fills it: rust's `loopExpression(body)`. A slot of fixed text doesn't count, and neither does one the default form fixes. Where the grammar requires more, the builder takes its config, also where defaults would fill the others, since the config's type asks for them.
+- **A slot that only opens or closes is never given directly,** as the quote that opens rust's `stringLiteral`. Such a builder takes its config.
+- **A literal that reads its own text goes on doing so:** rust's `floatLiteral('1.5f32')` is the whole literal, suffix included.
+- **A node of the builder's own kind comes back as it is,** also where the needed slot could hold it. So `newExpression(aNewExpression)` is that node, and `new (new Foo)` needs `{ callee }`.
 - **Beside optional slots, only the default builders take it** (the user, 2026-12-26). The strict and the portable ones take their config.
 
 ### Enum members, words and numbers
@@ -87,7 +90,7 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 The first of these that applies decides, in the types and at run time alike:
 
 1. **Its own kind.** The slot holds it: the node goes in as it is.
-2. **The one kind that can hold it.** A kind that writes text of its own gives way to the slot's declared default where both hold some of the same nodes: there the default says which of them stand in the slot, and the others are refused. The arm of a java `switch` that runs statements takes a call, as an expression statement, and refuses `x + 1`, which only a `throw` could hold.
+2. **The one kind that can hold it,** if it takes a bare node by [what it writes around it](#what-a-kind-may-write-around-it); if not, the node is refused. The arm of a java `switch` that runs statements takes a call, as an expression statement, and refuses `x + 1`, which only a `throw` could hold. A node that several kinds can hold isn't given to one of them because the others are refused: C#'s `a?…` given `b` is neither `a?.b` nor `a?[b]`.
 3. **The one that writes nothing of its own,** all the way down, where several can hold it. What prints is then the node's own text. A comment before the node ends its line. So where that kind stays on the line it opens on, and the slot also holds a list that starts on a new one, the node goes into the list: python's `whileStatement({ condition, body: foo })` is `while a: foo`, and with `# note` before `foo` it is a block that holds both.
 4. **The slot's declared default,** where it is no list and can hold the node. In java, C# and typescript an expression given where a statement goes becomes an expression statement this way (the user, 2026-12-23): typescript's `ifStatement({ condition, consequence: call })` is `if (c) f();`.
 5. **The only item of the list** that an array at the slot builds: `node` means `[node]` (the user, 2026-12-24). Python's `whileStatement({ condition, body: ifStatement })` is a loop with that one statement in it, and go's `returnType: (Map)` is `((Map))`. A slot takes what the list's own builder takes. A kind of the slot that takes one item of its list this way takes every item that no other kind of the slot can hold: go's `ifStatement({ …, alternative: call })` is `else { a() }`, as it is for a name.
@@ -110,7 +113,7 @@ A kind takes a bare node only in one of these cases (the user, 2026-12-26):
 
 Otherwise the types refuse the node, and the caller names the kind. So rust's `{ ..g() }`, python's `{**x}` and go's `default: a()` are never written for a bare `g()`, `x` or `a()`. A line break or an indent that a kind brings with it is layout, not text.
 
-The generator reads all of this from the grammar; no slot or kind is listed by name. Today the builders hold back only a word that a kind folds into itself: rust's `lineComment` takes no bare doc comment, `visibilityModifier` no bare path, and java's `parenthesizedExpression` no `a.b` for `(a.b.this)` (the user, 2026-11-08: "Approve both", then "Keep it general (Recommended)"). The rest is [being built](https://github.com/refactory-lang/sittir/issues/1710).
+The generator reads all of this from the grammar; no slot or kind is listed by name. A word that a kind folds into itself is never written for a bare node, not even at a slot of one kind: rust's `lineComment` takes no bare doc comment, `visibilityModifier` no bare path, and java's `parenthesizedExpression` no `a.b` for `(a.b.this)` (the user, 2026-11-08: "Approve both", then "Keep it general (Recommended)").
 
 ### Texts, numbers and booleans
 
@@ -294,7 +297,7 @@ It holds wherever its three conditions do (the user, 2026-11-15: "The rule where
 
 The model decides the rule once per holder slot and stamps the slot with its chain, the wrapper kinds from the outside in. Getters, setters, builders, guards and the portable reader read the stamp. It is a view of the JavaScript side only (the user, 2026-11-15: "Here this has to be client side only"): the grammar, the tree, the kind ids and the crates don't change, and cursors and queries still meet the wrapper as a node.
 
-- **Get.** The slot's name stays. The read goes through each wrapper and returns the last one's content: a list when any step holds a list. A list whose wrapper is there with no items reads as `[]`; `undefined` means that the wrapper is absent (the user, 2026-11-18). A list that is never empty reads as a non-empty array.
+- **Get.** The slot's name stays. The read goes through each wrapper and returns the last one's content: a list when any step holds a list. A list without items reads as `[]`. An optional wrapper around a list that is never empty means zero or more items, as `OPTIONAL(REPEAT1(…))` does within one rule, so the slot reads `[]` without the wrapper too: python's `[]` has `elements()` = `[]`, and java's `class A {}` has `implements()` = `[]` (the user, 2026-12-26: "optional over repeat is flattened to repeat", "Multiplicity = zero or more"). Where the wrapper may itself be empty its presence says something, as in `new Foo` and `new Foo()`, and the slot is `undefined` without it. *Not built: these slots read `undefined` today ([issue 1770](https://github.com/refactory-lang/sittir/issues/1770)).* A list that always has an item reads as a non-empty array.
 - **Set.** The setter takes what is inside, `$with.parameters(a, b)` or `$with.parameters([a, b])` (the user, 2026-12-17: "Both: items or one array"). One array is the list of items, never one item. When the wrapper is there, the setter replaces what it holds and leaves the wrapper with its own facts: `$with.parameters(a, b, c)` on `def f(a, b,):` gives `def f(a, b, c,):` (the user, 2026-11-15: "Set through the existing wrapper"). When it isn't, the setter builds it with its own builder.
 - **The wrapper itself is input too** (the user, 2026-11-18: "Input also admits the wrapper"). A builder and a setter take a wrapper of the chain whole, with what it holds.
 - **Build.** A builder takes what is inside, on both surfaces.
@@ -573,6 +576,8 @@ A setter changes one slot, and nothing else is cleared for it (October 2026: "No
 - The portable builders add the parentheses, in a build and in a set inside a transform.
 - The strict and the loose builders refuse the operand by type where the types know its operator, so a built node's type carries the operator it was given. Where they don't, the operand is written as it is, and `'runtime'` throws.
 - A type that can't stand bare in its place, such as a union in an array type, is refused and never wrapped.
+
+To be decided with it (the user, 2026-12-27): whether the loose builders [choose the only kind that fits a bare node](https://github.com/refactory-lang/sittir/issues/1777), so that `g()` in a rust struct body is `..g()`. Until then the caller names the kind, as [section 2](#what-a-kind-may-write-around-it) says.
 
 ## 12. The portable surface
 

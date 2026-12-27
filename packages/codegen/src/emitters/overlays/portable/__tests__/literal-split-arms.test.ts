@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ALIAS, CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types';
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
-import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
+import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
@@ -26,7 +26,7 @@ const RULES = {
 const portableOf = async (claims: readonly string[]) => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(RULES, { splitFrom: { constructor_declaration: 'meth' } });
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: RULES, supertypes: [] });
-	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
+	const input = { grammar: 'g', bindings: await readBindings(claims.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: declaredVocabulary({ 'declaration.method': { name: false, body: false }, 'declaration.constructor': { body: false }, 'declaration.class': { body: false } }) };
 	return emitPortable(input, nodeMap, collectKindEntries(nodeMap, generatedIdTables), new Map());
 };
 

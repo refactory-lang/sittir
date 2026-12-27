@@ -81,7 +81,7 @@ describe('a name beneath a sub-grammar ends in the sub-grammar and the sub-names
 		'type.mapped.optional',
 		'type.primitive',
 		'type.primitive.boolean',
-		'type.rest'
+		'type.template'
 	];
 	const naming: BoundNaming = {
 		shortened: new Set(['pattern.element', 'pattern.expression', 'pattern.expression.collection', 'type.declaration', 'type.expression.binary', 'type.expression.binary.logical', 'type.expression.collection']),
@@ -104,7 +104,7 @@ describe('a name beneath a sub-grammar ends in the sub-grammar and the sub-names
 		expect(boundKindName('type.literal', false, naming)).toBe('literal_type');
 		expect(boundKindName('type.mapped.optional', false, naming)).toBe('optional_mapped_type');
 		expect(boundKindName('type.primitive.boolean', false, naming)).toBe('boolean_primitive_type');
-		expect(boundKindName('type.rest', false, naming)).toBe('rest_type');
+		expect(boundKindName('type.template', false, naming)).toBe('template_type');
 		expect(boundKindName('type.declaration.interface', false, naming)).toBe('interface_type');
 		expect(boundKindName('pattern.element.spread.map', false, naming)).toBe('map_spread_pattern');
 		expect(boundKindName('pattern.expression.collection.tuple', false, naming)).toBe('tuple_pattern');
@@ -116,7 +116,7 @@ describe('a name beneath a sub-grammar ends in the sub-grammar and the sub-names
 		expect(boundKindName('type.expression.collection.list', false, vocabulary)).toBe('list_type_expression');
 		expect(boundKindName('type.expression.reference.raw', false, vocabulary)).toBe('raw_reference_type_expression');
 		expect(boundKindName('type.literal', false, vocabulary)).toBe('literal_type');
-		expect(boundKindName('type.mapped.optional', false, vocabulary)).toBe('optional_mapped_type');
+		expect(boundKindName('type.expression.comprehension.map.optional', false, vocabulary)).toBe('optional_map_comprehension_type_expression');
 		expect(boundKindName('pattern.element.spread.map', false, vocabulary)).toBe('map_spread_pattern');
 	});
 });

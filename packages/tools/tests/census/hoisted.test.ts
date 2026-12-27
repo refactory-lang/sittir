@@ -33,6 +33,17 @@ describe('hoistedCensus', () => {
 		expect(hoistedCensus(model)).toEqual({ hoisted: ['parent_eq'], seated: ['parent_eq'], unseated: [] });
 	});
 
+	it('counts a kind folded into a seated kind as seated', () => {
+		const model: CensusModel = {
+			nodes: [
+				{ kind: 'items', modelType: 'list', elementSeats: [{ kind: 'item' }] },
+				{ kind: 'item', seated: true, foldedKinds: ['_narrow_item', 'item'], slots: [] },
+				{ kind: '_narrow_item', seated: true, slots: [] }
+			]
+		};
+		expect(hoistedCensus(model)).toEqual({ hoisted: ['_narrow_item', 'item'], seated: ['_narrow_item', 'item'], unseated: [] });
+	});
+
 	it('accepts a keyed node map', () => {
 		const model: CensusModel = { nodes: { a: { kind: 'a', seated: true }, b: { kind: 'b' } } };
 		expect(hoistedCensus(model).hoisted).toEqual(['a']);

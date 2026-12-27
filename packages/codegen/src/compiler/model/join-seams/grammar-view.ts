@@ -85,6 +85,7 @@ export class GrammarView {
 	readonly conflicted: ReadonlySet<string>;
 	readonly externals: ReadonlySet<string>;
 	readonly extrasOnly: ReadonlySet<string>;
+	readonly sentinels: ReadonlySet<string>;
 	readonly keyOf = new Map<GrammarRule, string>();
 	readonly ownerOf = new Map<GrammarRule, string>();
 	readonly isWordChar: (char: string) => boolean;
@@ -121,6 +122,7 @@ export class GrammarView {
 		this.inline = new Set(grammar.inline ?? []);
 		this.conflicted = new Set((grammar.conflicts ?? []).flat());
 		this.externals = new Set((grammar.externals ?? []).flatMap((rule) => (rule.type === 'SYMBOL' ? [rule.name] : [])));
+		this.sentinels = new Set([...externalTokens.roles].flatMap(([name, role]) => (role === 'sentinel' ? [name] : [])));
 		this.isWordChar = wordCharClass(wordMatcher);
 		const tokens: [string, GrammarRule][] = [];
 		forEachSeamKey(grammar.rules, (rule, owner, key) => {

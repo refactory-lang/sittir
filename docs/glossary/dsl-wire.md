@@ -1177,7 +1177,7 @@ The lift name → final name view of `liftNames`, in the shape `renameRule` and 
 /** Per-rule form declarations registered by refine(). Ordered list
 	 *  — the first form is the default the bare factory call routes to.
 	 *  Emitters consume this to generate namespace-keyed factories
-	 *  (`ir.interfaceBody.curly(...)`) with narrowed Configs. The rule
+	 *  (`ir.memberExpression.optional(...)`) with narrowed Configs. The rule
 	 *  tree itself is unchanged by refine(); tree-sitter parses with
 	 *  the original shape. */
 ```

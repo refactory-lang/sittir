@@ -968,6 +968,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "array_access"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "parenthesized_expression"
                 }
               ]
             }
@@ -4499,6 +4503,15 @@
               "variantOf": "declaration",
               "definedBy": "enrich"
             }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "module_import_declaration",
+            "annotations": {
+              "variant": "module_import",
+              "variantOf": "declaration",
+              "definedBy": "enrich"
+            }
           }
         ]
       }
@@ -4660,8 +4673,22 @@
           "type": "FIELD",
           "name": "module",
           "content": {
-            "type": "SYMBOL",
-            "name": "_name"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_name"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "transitive"
+                },
+                "named": true,
+                "value": "identifier"
+              }
+            ]
           }
         },
         {
@@ -8513,6 +8540,34 @@
     "default_case_label": {
       "type": "STRING",
       "value": "default"
+    },
+    "module_import_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "import"
+        },
+        {
+          "type": "STRING",
+          "value": "module"
+        },
+        {
+          "type": "FIELD",
+          "name": "argument",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
     },
     "_wildcard_bound": {
       "type": "CHOICE",

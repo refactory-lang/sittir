@@ -140,6 +140,7 @@ export {
 	coerceToSwitchExpressionRule as buildSwitchExpressionRule,
 	coerceToSwitchStatementRule as buildSwitchStatementRule,
 	coerceToDefaultCaseLabel as buildDefaultCaseLabel,
+	coerceToModuleImportDeclaration as buildModuleImportDeclaration,
 	coerceToWildcardBound as buildWildcardBound,
 	coerceToNativeModifier as buildNativeModifier,
 	coerceToQualifiedSuperConstructor as buildQualifiedSuperConstructor,

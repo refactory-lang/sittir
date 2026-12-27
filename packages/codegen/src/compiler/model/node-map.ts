@@ -1671,6 +1671,16 @@ export class AssembledNonterminal implements SlotShape {
 		return this.bareRoutesFact;
 	}
 
+	private refusesBareDerive: (() => readonly string[]) | undefined;
+
+	stampRefusesBare(derive: () => readonly string[]): void {
+		this.refusesBareDerive = derive;
+	}
+
+	get refusesBare(): readonly string[] | undefined {
+		return this.refusesBareDerive?.();
+	}
+
 	private chainFact: { readonly chain: SlotChain | undefined } | undefined;
 
 	stampChain(chain: SlotChain | undefined): void {
@@ -2451,6 +2461,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 	readonly variantChildKinds: readonly VariantChild[];
 	fullForm?: FullForm;
 	delimited?: Delimited;
+	delimiterSlots?: readonly string[];
 	delimiterSamples?: ReadonlyMap<string, string>;
 	delimiterFacets?: DelimiterFacets;
 	delimiterPreference?: DelimiterPreference;

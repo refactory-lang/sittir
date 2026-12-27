@@ -185,15 +185,25 @@ describe('ofType selects an element by the kind it reads as', async () => {
 describe('ofType holds only for an element of the view\'s language, as the guards do', async () => {
 	const rs = await createEngine(rust);
 	const ts = await createEngine(typescript);
-	const foreign = [...descendants(ts, 'if (a) {}\n')].find((item) => kindOf(item) === rs.kinds.FunctionSignatureItem);
-	const mapped = (): View => descendants(rs, 'trait T { fn f(); }').map(() => foreign);
+	const foreign = [...descendants(ts, source('packages/common/src/portable/project-values.ts'))].filter((item) => typeof item !== 'number');
+	const name = new Map(Object.entries(rs.kinds as unknown as Record<string, unknown>).flatMap(([kind, id]) => (typeof id === 'number' ? [[id, kind] as const] : [])));
+	const mapped = (to: Item): View => descendants(rs, 'fn f() {}').map(() => to);
 
 	it('rejects a node of another language whose kind id the view\'s kind would accept', () => {
-		expect(foreign, "no typescript node in the source has rust function_signature_item's kind id: write the typescript kind that now shares it into the source").toBeTypeOf('object');
-		const is = rust.is as unknown as Record<string, Guard> & { portable: { declaration: { function: { signature: Guard } } } };
-		expect([is.functionSignatureItem!(foreign), is.portable.declaration.function.signature(foreign)]).toEqual([false, false]);
-		expect([...mapped().ofType(rs.kinds.FunctionSignatureItem)]).toEqual([]);
-		expect([...mapped().ofType(rsKinds.declaration.function.signature)]).toEqual([]);
+		const is = rust.is as unknown as Record<string, Guard> & { readonly portable: object };
+		const tried: string[] = [];
+		const taken: string[] = [];
+		for (const [path, { ids }] of Object.entries(readPortableReadTable('rust')!.paths)) {
+			const node = foreign.find((item) => ids.includes(kindOf(item)));
+			if (node === undefined) continue;
+			const kind = name.get(kindOf(node))!;
+			const guard = is[`${kind[0]!.toLowerCase()}${kind.slice(1)}`];
+			tried.push(path);
+			if (guard?.(node) || (reach(is.portable, path) as Guard)(node)) taken.push(`is ${path}`);
+			if ([...mapped(node).ofType(kindOf(node)), ...mapped(node).ofType(reach(rsKinds, path))].length > 0) taken.push(`ofType ${path}`);
+		}
+		expect(tried.length).toBeGreaterThan(0);
+		expect(taken).toEqual([]);
 	});
 });
 

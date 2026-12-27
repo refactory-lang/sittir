@@ -253,6 +253,22 @@ describe('FoldRead', () => {
 		expectTypeOf<FoldRead<Param.Bound, ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
 		expectTypeOf<FoldRead<Narrow, SuperSlot, HeldItems, Facts>>().toEqualTypeOf<HeldItems>();
 	});
+	it('reads an array as the list kind an array builds there, and an array that may be empty as absent too', () => {
+		interface ListedItems {
+			readonly texts: {};
+			readonly leaf: never;
+			readonly list: K.Items;
+		}
+		type Held = Items.Bound | Params.Bound | undefined;
+		expectTypeOf<FoldRead<[Param.Bound], ListedItems, Held, Facts>>().toEqualTypeOf<Items.Bound>();
+		expectTypeOf<FoldRead<Param.Bound[], ListedItems, Held, Facts>>().toEqualTypeOf<Items.Bound | undefined>();
+		expectTypeOf<FoldRead<[], ListedItems, Held, Facts>>().toEqualTypeOf<undefined>();
+		expectTypeOf<FoldRead<readonly never[], ListedItems, Held, Facts>>().toEqualTypeOf<undefined>();
+		expectTypeOf<FoldRead<[], ListedItems, Items.Bound | readonly never[], Facts>>().toEqualTypeOf<readonly never[]>();
+		expectTypeOf<FoldRead<[Param.Bound], ListedItems, Items.Bound | Params.Bound | readonly never[], Facts>>().toEqualTypeOf<Items.Bound>();
+		expectTypeOf<FoldRead<Params.Bound, ListedItems, Held, Facts>>().toEqualTypeOf<Params.Bound>();
+		expectTypeOf<FoldRead<[Param.Bound], SuperSlot, Held, Facts>>().toEqualTypeOf<Held>();
+	});
 	it('reads what it cannot tell as the slot does', () => {
 		expectTypeOf<FoldRead<'a', { readonly texts: {}; readonly leaf: never }, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();
 		expectTypeOf<FoldRead<{ readonly name: 'a' }, SuperSlot, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();

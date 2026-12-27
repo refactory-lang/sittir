@@ -23,6 +23,7 @@ describe('empty forms in the emitted types', () => {
 	it('gives a kind that realizes empty its Empty form and type-map entry, and a kind that cannot none', () => {
 		const types = emitTypes({ grammar: 'rust', nodeMap, generatedIdTables });
 		expect(types).toContain('export interface EmptyBlock extends Block.Bound {');
+		expect(types).toContain('readonly statements: Block.Bound["statements"] & (() => readonly []);\n  readonly trailingExpression: Block.Bound["trailingExpression"] & (() => undefined);');
 		expect(types).toContain('InnerTrivia<this>;');
 		expect(types).toContain('{ readonly node: Block; readonly empty: EmptyBlock }');
 		expect(types).not.toContain('EmptyFunctionItem');

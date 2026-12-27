@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '93ab1d19e1d27137880242189e8b5c4fdac20e745035937fb70df941166155ef';
+export const hash = '8fe4c211855f53b0ac88e6915001146c30d13075a4580fd84980a03034e6ad85';
 
 export const renames = {
 	program: 'file',
@@ -25,6 +25,7 @@ export const renames = {
 	switch_block_statement_group: 'switch_case_clause',
 	switch_statement_rule: 'rule_switch_case_clause',
 	import_declaration: 'import_statement',
+	module_import_declaration: 'module_import_statement',
 	asterisk: 'wildcard_import_clause',
 	block: 'block_statement',
 	while_statement: 'while_loop_statement',

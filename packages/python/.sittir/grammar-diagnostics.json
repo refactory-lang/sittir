@@ -28,14 +28,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
-    "message": "conflict between binary_operator, union_type on ':' resolved by AddConflict (default)",
+    "message": "conflict between binary_operator, _union_member on '|' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "binary_operator",
-          "union_type"
+          "_union_member"
         ]
       },
       "step": "default",
@@ -44,21 +44,20 @@
           "binary_operator"
         ],
         [
-          "union_type"
+          "_union_member",
+          "type"
         ]
       ],
       "conflict": {
         "symbolSequence": [
           "pattern",
           "':'",
-          "primary_expression",
-          "'|'",
           "primary_expression"
         ],
-        "lookahead": "':'",
+        "lookahead": "'|'",
         "interpretations": [
-          "union_type_repeat1",
-          "binary_operator"
+          "binary_operator",
+          "_union_member"
         ]
       }
     }
@@ -334,6 +333,82 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "python",
+    "message": "conflict between primary_expression, _decorator_keyword on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_decorator_keyword"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_decorator_keyword",
+          "dotted_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "'match'"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "primary_expression",
+          "_decorator_keyword"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, _decorator_qualifier on '.' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_decorator_qualifier"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_decorator_qualifier",
+          "dotted_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "identifier"
+        ],
+        "lookahead": "'.'",
+        "interpretations": [
+          "primary_expression",
+          "_decorator_qualifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
     "message": "conflict between primary_expression, _pattern_without_splat on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -363,6 +438,82 @@
         "interpretations": [
           "primary_expression",
           "_pattern_without_splat"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, decorator_call on '(' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "decorator_call"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "decorator_call",
+          "decorator"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "'match'"
+        ],
+        "lookahead": "'('",
+        "interpretations": [
+          "primary_expression",
+          "decorator_call"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "python",
+    "message": "conflict between primary_expression, decorator_plain on _newline resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "decorator_plain"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "decorator_plain",
+          "decorator"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'@'",
+          "'match'"
+        ],
+        "lookahead": "_newline",
+        "interpretations": [
+          "primary_expression",
+          "decorator_plain"
         ]
       }
     }
@@ -526,6 +677,45 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "python",
+    "ownerKind": "_right_hand_side",
+    "message": "the authored '_right_hand_side' changes its dynamic precedence from [] upstream to [-1]",
+    "canProceed": true,
+    "details": {
+      "rule": "_right_hand_side",
+      "upstream": [],
+      "landed": [
+        -1
+      ],
+      "landedIn": [
+        "_right_hand_side"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "python",
+    "ownerKind": "decorator",
+    "message": "the authored 'decorator' changes its dynamic precedence from [] upstream to [1, 1]",
+    "canProceed": true,
+    "details": {
+      "rule": "decorator",
+      "upstream": [],
+      "landed": [
+        1,
+        1
+      ],
+      "landedIn": [
+        "decorator"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
+    "grammar": "python",
     "ownerKind": "generic_type",
     "message": "the authored 'generic_type' changes its dynamic precedence from [] upstream to [1]",
     "canProceed": true,
@@ -622,7 +812,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.expression.collection.list.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: SpreadPatternInCase & SpreadPatternInTarget"
+    "message": "pattern.expression.collection.list.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -631,7 +821,7 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.expression.collection.tuple.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: SpreadPatternInCase & SpreadPatternInTarget"
+    "message": "pattern.expression.collection.tuple.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   },
   {
     "scope": "grammar",
@@ -640,6 +830,6 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "elements",
-    "message": "pattern.expression.collection.tuple.bare.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: SpreadPatternInCase & SpreadPatternInTarget"
+    "message": "pattern.expression.collection.tuple.bare.elements: each of its kinds holds pattern.element.spread under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
   }
 ]

@@ -4,6 +4,7 @@ import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { readFileSync } from 'node:fs';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { constructorHolderOf } from '../../compiler/model/factories.ts';
+import { isFoldedCopy } from '../../compiler/model/node-map.ts';
 import { elementConfigsOf, groupSeatHints, itemsElementConfigOf, listSlotHints, wrappedItemLists } from '../factories.ts';
 
 const read = (grammar: string, file: string): string => readFileSync(`packages/${grammar}/src/${file}`, 'utf8');
@@ -101,7 +102,7 @@ describe('an elements seat sets the element config objects its config surface ta
 		it(`${grammar}: every seat is stamped on its slot hint and applied where its setter is built, as is every list's item wrapper`, () => {
 			const nodeMap = nodeMaps[grammar]!;
 			const types = typeSources(grammar);
-			const seats = [...nodeMap.nodes.values()].flatMap((node) =>
+			const seats = [...nodeMap.nodes.values()].filter((node) => !isFoldedCopy(node)).flatMap((node) =>
 				elementConfigsOf(node, nodeMap).map((fact) => ({ node, fact }))
 			);
 			const compact = (text: string): string => text.replace(/\s+/g, '');

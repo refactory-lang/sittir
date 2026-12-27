@@ -201,7 +201,7 @@ export function unverifiedRuleNames(
 			for (const from of referrers.get(next) ?? []) {
 				if (seen.has(from)) continue;
 				seen.add(from);
-				const base = authored.has(from) ? from : copyBase(from);
+				const base = authored.has(from) || !referrers.get(next)!.includes(copyBase(from)) ? from : copyBase(from);
 				if (authored.has(base) || upstream.has(base)) found.push(base);
 				else pending.push(from);
 			}

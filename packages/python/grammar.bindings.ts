@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '441204d0b5903972d32bd9fe1e322e39b5ebfb2f82b2f64a54520d36c23b1a5b';
+export const hash = '808ccc3f34b894466a4ce6c74f15163954604b308ecf281d34038e1cd4deeeb6';
 
 export const renames = {
 	module: 'file',
@@ -43,6 +43,7 @@ export const renames = {
 	attribute: 'member_expression',
 	subscript: 'subscript_expression',
 	slice: 'slice_expression',
+	lambda: 'lambda_expression',
 	await: 'await_expression',
 	yield: 'yield_expression',
 	interpolation: 'interpolation_expression',
@@ -65,7 +66,7 @@ export const renames = {
 	complex_pattern: 'arithmetic_pattern',
 	generic_type: 'instantiation_type_expression',
 	union_type: 'or_type_expression',
-	splat_type: 'rest_type',
+	splat_type: 'spread_type',
 	string: 'string_literal',
 	escape_sequence: 'escape_string_literal',
 	concatenated_string: 'concatenated_string_literal',
@@ -85,6 +86,7 @@ export const renames = {
 	true: 'true_boolean_literal',
 	false: 'false_boolean_literal',
 	none: 'null_literal',
+	decorator_plain: 'attribute',
 	comment: 'line_comment'
 };
 
@@ -132,16 +134,16 @@ export default grammar(
 				{ '1': field('pattern') },
 				{
 					'.': merge('map_spread_pattern', ['dictionary_splat_pattern', 'splat_pattern_dictionary'], {
-						splat_pattern_dictionary: 'case'
+						splat_pattern_dictionary: 'Case'
 					})
 				}
 			],
 			expression_list: { '0': field('elements'), '1/1/0/0/1': field('elements') },
 			expression_statement_tuple: { '0': field('elements'), '1/0/1': field('elements') },
-			for_in_clause: { '2': field('target'), '4': field('iterables') },
+			for_in_clause: { '2': field('target'), '4': field('iterable') },
 			for_statement: { '2': field('target'), '4': field('iterable') },
 			generic_type: { '0': field('type') },
-			import_from_statement: { '1': field('module') },
+			import_from_statement: { '2': field('module') },
 			interpolation: { '3/0': field('conversion'), '4/0': field('format_spec') },
 			keyword_argument: { '0': field('parameter') },
 			keyword_pattern: { '0': field('member'), '2': field('pattern') },
@@ -151,8 +153,8 @@ export default grammar(
 				{ '1': field('pattern') },
 				{
 					'.': merge('spread_pattern', ['list_splat_pattern', 'splat_pattern_list'], {
-						list_splat_pattern: 'target',
-						splat_pattern_list: 'case'
+						list_splat_pattern: 'Assignable',
+						splat_pattern_list: 'Case'
 					})
 				}
 			],
@@ -163,8 +165,8 @@ export default grammar(
 				{ '0': field('elements'), '1/1/0/0/1': field('elements') },
 				{
 					'.': merge('bare_tuple_pattern', ['pattern_list', 'case_pattern_list'], {
-						pattern_list: 'target',
-						case_pattern_list: 'case'
+						pattern_list: 'PatternElements',
+						case_pattern_list: 'CaseElements'
 					})
 				}
 			],
@@ -179,10 +181,7 @@ export default grammar(
 			typed_default_parameter: { '4': field('default') },
 			union_pattern: { '0': field('patterns'), '1/0/1': field('patterns') },
 			union_type: { '0': field('types'), '1/0/1': field('types') },
-			with_statement: { '2': field('resources') },
-			lambda_within_for_in_clause: {
-				'.': merge('lambda_expression', ['lambda_within_for_in_clause', 'lambda'], { lambda: 'expression' })
-			}
+			with_statement: { '2': field('resources') }
 		}
 	})
 );

@@ -23,6 +23,7 @@ import {
 	token,
 	spellings,
 	reauthored,
+	replace,
 	vocabulary,
 	enrich,
 	wire,
@@ -119,7 +120,8 @@ const ASSIGNMENT_WITNESSES = [
 	{ text: 'x = y += 1\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'augmented_assignment' }], kind: 'assignment', production: ASSIGNMENT_PRODUCTION }
 ] as const;
 
-const TYPE_PARAM_PRODUCTION = 'CPython type_params: "[" ",".type_param+ [","] "]"; type_param: NAME [type_param_bound] | "*" NAME | "**" NAME';
+const TYPE_PARAM_PRODUCTION =
+	'CPython type_params: "[" ",".type_param+ [","] "]"; type_param: NAME [type_param_bound] [type_param_default] | "*" NAME [type_param_starred_default] | "**" NAME [type_param_default]';
 
 const FUNCTION_TYPE_PARAMS_WITNESSES = [
 	{
@@ -134,6 +136,15 @@ const FUNCTION_TYPE_PARAMS_WITNESSES = [
 		kind: 'function_definition',
 		production: TYPE_PARAM_PRODUCTION
 	}
+] as const;
+
+const FUNCTION_TYPE_FORM = ['def', { symbol: 'identifier' }, { symbol: 'type_parameter' }, { symbol: 'parameters' }, ':', { symbol: '_suite' }] as const;
+const FUNCTION_TYPE_DEFAULT_WITNESSES = [
+	{ text: 'def f[T = int](): pass\n', form: FUNCTION_TYPE_FORM, kind: 'function_definition' },
+	{ text: 'def f[**P = [int, str]](): pass\n', form: FUNCTION_TYPE_FORM, kind: 'function_definition' }
+] as const;
+const CLASS_TYPE_DEFAULT_WITNESSES = [
+	{ text: 'class C[*Ts = *tuple[int]]: pass\n', form: ['class', { symbol: 'identifier' }, { symbol: 'type_parameter' }, ':', { symbol: '_suite' }], kind: 'class_definition' }
 ] as const;
 
 const CLASS_TYPE_PARAMS_WITNESSES = [
@@ -215,6 +226,17 @@ const TYPE_ALIAS_WITNESSES = [
 	}
 ] as const;
 
+const COMPREHENSION_FOR_PRODUCTION =
+	"CPython for_if_clause: 'for' star_targets 'in' ~ disjunction ('if' disjunction)*: one iterable, which is a disjunction, with no comma after it";
+const comprehensionForWitness = (iterable: string, ...form: readonly (string | { readonly symbol: string })[]) =>
+	({ text: `[x for x in ${iterable}]\n`, form: ['for', { symbol: 'identifier' }, 'in', ...form], kind: 'for_in_clause', production: COMPREHENSION_FOR_PRODUCTION }) as const;
+const COMPREHENSION_FOR_WITNESSES = [
+	comprehensionForWitness('a, b', { symbol: 'identifier' }, ',', { symbol: 'identifier' }),
+	comprehensionForWitness('a,', { symbol: 'identifier' }, ','),
+	comprehensionForWitness('a, b,', { symbol: 'identifier' }, ',', { symbol: 'identifier' }, ','),
+	comprehensionForWitness('lambda: 0', { symbol: 'lambda' }),
+	comprehensionForWitness('y := z', { symbol: 'named_expression' })
+] as const;
 const ASYNC_AWAIT_PRODUCTION = "CPython keywords: 'async' and 'await' are reserved, so neither is a NAME";
 
 const ASYNC_AWAIT_WITNESSES = [
@@ -231,6 +253,23 @@ const LEGACY_OCTAL_WITNESSES = [
 
 const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 
+const DECIMAL_INTEGER_PRODUCTION =
+	'Python 3 decinteger: nonzerodigit (["_"] digit)* | "0"+ (["_"] "0")*; Python 2 decimalinteger: nonzerodigit digit* | "0": a decimal integer that starts with a zero holds only zeros, and an underscore stands between two digits';
+const DECIMAL_INTEGER_WITNESSES = [
+	{ text: 'x = 08\n', form: ['08'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 0389\n', form: ['0389'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 08L\n', form: ['08', 'L'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 0_7\n', form: ['0_', '7'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION },
+	{ text: 'x = 1_\n', form: ['1_'], kind: 'integer', production: DECIMAL_INTEGER_PRODUCTION }
+] as const;
+const DECIMAL_DIGITS = /[1-9](_?[0-9])*|0(_?0)*/;
+const IMAGINARY_DIGITS = /[0-9](_?[0-9])*/;
+
+const LAZY_IMPORT_WITNESSES = {
+	import: [{ text: 'lazy import json\n', form: ['lazy', 'import', { symbol: '_import_list' }], kind: 'import_statement' }],
+	from: [{ text: 'lazy from json import dumps\n', form: ['lazy', 'from', { symbol: 'dotted_name' }, 'import', { symbol: '_import_list' }], kind: 'import_from_statement' }]
+} as const;
+
 const AS_BINDING_PRODUCTION =
 	'CPython grammar: `as` binds a target only in a with item (with_item: expression "as" star_target), an except clause (except_block: "except" expression "as" NAME), an import alias (dotted_as_name, import_from_as_name) and a case pattern (as_pattern: or_pattern "as" pattern_capture_target); no expression rule holds `as`, so CPython rejects `x = a as b` and `f(a as b)` with "invalid syntax"';
 
@@ -238,6 +277,14 @@ const AS_OUTSIDE_WITH_WITNESSES = [
 	{ text: 'x = a as b\n', form: [{ symbol: '_left_hand_side' }, '=', { symbol: 'as_pattern' }], kind: 'assignment', production: AS_BINDING_PRODUCTION },
 	{ text: 'f(a as b)\n', form: ['(', { symbol: 'as_pattern' }, ')'], kind: 'argument_list', production: AS_BINDING_PRODUCTION }
 ] as const;
+
+const DECORATOR_NAME_WITNESSES = [
+	{ text: '@a.b\ndef f(): pass\n', form: ['@', { symbol: 'dotted_name' }], kind: 'dotted_name', read: 'attribute' },
+	{ text: '@a.b(x)\ndef f(): pass\n', form: ['@', { symbol: 'dotted_name' }, { symbol: 'argument_list' }], kind: 'dotted_name', read: 'attribute' }
+] as const;
+
+const decoratorQualifier = ($: any) => seq(choice(alias($._decorator_qualifier, $.dotted_name), alias($._decorator_keyword, $.dotted_name)), '.');
+const decoratorName = (name: string, body: any) => replace(copy('dotted_name', { name }), '.', prec(0, body));
 
 export default grammar(enrich(base), wire({
 	resolutions,
@@ -308,7 +355,9 @@ export default grammar(enrich(base), wire({
 		yield_from_clause: ($) => seq('from', $.expression)
 	},
 	options: {
-		decorator: { '"@"/after': preference('tight') },
+		decorator_plain: { '"@"/after': preference('tight') },
+		decorator_call: { '"@"/after': preference('tight') },
+		decorator_expression: { '"@"/after': preference('tight') },
 		indent: preference('    '),
 		gap: { separator: preference('tight') },
 		string_start: { 'quote:': preference('"') },
@@ -324,7 +373,6 @@ export default grammar(enrich(base), wire({
 		float_point: { 'marker:': preference('e') },
 		float_leading_point: { 'marker:': preference('e') },
 		float_scientific: { 'marker:': preference('e') },
-		for_in_clause: { 'trailing_comma:': preference('blank') },
 		module: {
 			'statements:/separator': preference('tight'),
 			'statements:/(function_definition)/after': preference('double_blankline'),
@@ -386,7 +434,7 @@ export default grammar(enrich(base), wire({
 
 		_labels: {
 			'block/statements:/separator': 'gap/separator',
-			'decorated_definition/decorator:/separator': 'gap/separator',
+			'decorated_definition/decorators:/separator': 'gap/separator',
 			'match_block/alternative:/separator': 'gap/separator',
 			'try_statement/except_clauses:/separator': 'gap/separator'
 		}
@@ -416,8 +464,8 @@ export default grammar(enrich(base), wire({
 			'1/0/0/2': field('marker', choice('L', 'l')),
 			'2/0/0/2': field('marker', choice('L', 'l')),
 			'3/0/0/2': field('marker', choice('L', 'l')),
-			'4/0/0/1': field('marker', choice('L', 'l')),
-			'4/1/0/1': field('marker', choice('j', 'J')),
+			'4/0/0/0/1': field('marker', choice('L', 'l')),
+			'4/1/0/0/1': field('marker', choice('j', 'J')),
 			0: variant('hex'),
 			'0/0': variant('long'),
 			'0/1': variant('plain', { default: true }),
@@ -519,9 +567,7 @@ export default grammar(enrich(base), wire({
 			2: field('constraint')
 		},
 
-		decorator: {
-			2: field('newline')
-		},
+		decorated_definition: { 0: field('decorators') },
 
 		dictionary: {
 			1: field('elements')
@@ -533,10 +579,6 @@ export default grammar(enrich(base), wire({
 			{ '2/0': variant('exception') },
 			{ 2: field('exception'), 4: field('body') }
 		],
-
-		for_in_clause: {
-			'5/0': field('trailing_comma')
-		},
 
 		finally_clause: {
 			2: field('body')
@@ -552,7 +594,7 @@ export default grammar(enrich(base), wire({
 		_aliased_import_import_statement: { 0: field('module'), 2: field('name') },
 		// See docs/python-grammar-sittir-glossary.md::import_from_statement
 		import_from_statement: [
-			{ '3/2': alias('parenthesized_import_list') }
+			{ '4/2': alias('parenthesized_import_list') }
 		],
 		future_import_statement: { '3/1': alias('parenthesized_import_list') },
 		// See docs/python-grammar-sittir-glossary.md::_parenthesized_import_list
@@ -593,13 +635,14 @@ export default grammar(enrich(base), wire({
 		},
 		if_statement: [
 			{ 4: ($) => optional(field('alternative', choice($.elif_clause, $.else_clause))), 5: blank() },
-			{ '4/0/0/0': arm.default }
+			{ '4/0/0/1': arm.default }
 		],
 		elif_clause: [
 			{ 3: ($) => seq(field('consequence', $._suite), optional(field('alternative', choice($.elif_clause, $.else_clause)))) },
-			{ '3/1/0/0/0': arm.default }
+			{ '3/1/0/0/1': arm.default }
 		],
 		if_clause: { 1: field('condition') },
+		print_statement: { '(print_statement_plain)': arm.default },
 
 		assignment: { '1/0': variant('untyped'), '1/1': variant('uninitialized'), '1/2': variant('typed') },
 
@@ -634,10 +677,24 @@ export default grammar(enrich(base), wire({
 		]
 	},
 	rules: {
-		integer: reauthored('semantic-gap', LEGACY_OCTAL_WITNESSES, ($, original) => {
-			const [hex, octal, binary, decimal] = original.content.members;
-			return token(choice(hex, octal, binary, seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)), decimal));
-		}),
+		integer: reauthored(
+			[
+				['semantic-gap', LEGACY_OCTAL_WITNESSES],
+				['accepts-invalid-syntax', DECIMAL_INTEGER_WITNESSES]
+			],
+			($, original) => {
+				const [hex, octal, binary] = original.content.members;
+				return token(
+					choice(
+						hex,
+						octal,
+						binary,
+						seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)),
+						seq(choice(seq(DECIMAL_DIGITS, /[Ll]/), seq(IMAGINARY_DIGITS, /[jJ]/), DECIMAL_DIGITS))
+					)
+				);
+			}
+		),
 		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
 		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>
@@ -645,8 +702,33 @@ export default grammar(enrich(base), wire({
 		),
 		_assert_statement_optional1: vocabulary(($) => seq(',', field('message', $.expression))),
 		keyword_identifier: reauthored('accepts-invalid-syntax', ASYNC_AWAIT_WITNESSES, ($) =>
-			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier))
+			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier), alias('lazy', $.identifier))
 		),
+		decorator: reauthored('misreads-valid-syntax', DECORATOR_NAME_WITNESSES, ($, original) => {
+			const [at, , newline] = original.members;
+			const path = field('path', choice($.identifier, $.keyword_identifier, alias($._decorator_dotted_name, $.dotted_name)));
+			const end = field('newline', alias(newline, $.newline));
+			return choice(
+				prec.dynamic(1, variant('plain', seq(at, path, end), { default: true })),
+				prec.dynamic(1, variant('call', seq(at, path, field('arguments', $.argument_list), end))),
+				variant('expression', seq(at, field('expression', $.expression), end))
+			);
+		}),
+		_decorator_dotted_name: vocabulary(($) => decoratorName('_decorator_dotted_name', seq(field('qualifier', decoratorQualifier($)), field('name', $.identifier)))),
+		_decorator_qualifier: vocabulary(($) =>
+			decoratorName('_decorator_qualifier', seq(field('qualifier', optional(decoratorQualifier($))), field('name', $.identifier)))
+		),
+		_decorator_keyword: vocabulary(($) => decoratorName('_decorator_keyword', field('name', $.keyword_identifier))),
+		import_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.import, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
+		import_from_statement: reauthored('rejects-valid-syntax', LAZY_IMPORT_WITNESSES.from, ($, original) => seq(field('lazy', optional('lazy')), ...original.members)),
+		_disjunction: vocabulary(() =>
+			edit(
+				copy('expression', { name: '_disjunction' }),
+				{ '.': narrow.except(match('conditional_expression'), match('lambda'), match('named_expression'), match('as_pattern')) },
+				{ '.': (_$, disjunction) => prec(1, disjunction) }
+			)
+		),
+		for_in_clause: reauthored('accepts-invalid-syntax', COMPREHENSION_FOR_WITNESSES, ($, original) => edit(original, { 4: field('right', $._disjunction), 5: blank() })),
 		match_statement: reauthored('rejects-valid-syntax', MATCH_SUBJECT_WITNESSES, ($, original) => edit(original, { 1: field('subject', $._expressions) })),
 		with_item: reauthored('misreads-valid-syntax', WITH_TUPLE_MISREAD, ($, original) =>
 			edit(original, { 0: field('value', edit(copy('expression', { name: '_expression_without_named' }), { '.': narrow.except(match('named_expression')) })) })
@@ -658,24 +740,35 @@ export default grammar(enrich(base), wire({
 			choice(...original.members.map((arm: any) => (arm.value in BITWISE_RANKS ? prec.left(BITWISE_RANKS[arm.value]!, arm.content) : arm)))
 		),
 		await: reauthored('misreads-valid-syntax', AWAIT_OPERAND_MISREAD, ($) => prec.right(UPSTREAM_CALL, seq('await', field('expression', $.primary_expression)))),
-		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) => choice($.expression, $.expression_list, $.pattern_list, $.yield)),
+		_right_hand_side: reauthored('accepts-invalid-syntax', RIGHT_HAND_SIDE_WITNESSES, ($) =>
+			choice($.expression, $.expression_list, prec.dynamic(-1, $.pattern_list), $.yield)
+		),
 		assignment: reauthored('accepts-invalid-syntax', ASSIGNMENT_WITNESSES, ($, original) =>
 			edit(original, { '1/0/1': field('right', choice($._right_hand_side, $.assignment)) })
 		),
-		function_definition: reauthored('accepts-invalid-syntax', FUNCTION_TYPE_PARAMS_WITNESSES, ($, original) =>
-			edit(original, { 3: field('type_parameters', optional($.type_params)) })
+		function_definition: reauthored(
+			[
+				['accepts-invalid-syntax', FUNCTION_TYPE_PARAMS_WITNESSES],
+				['rejects-valid-syntax', FUNCTION_TYPE_DEFAULT_WITNESSES]
+			],
+			($, original) => edit(original, { 3: field('type_parameters', optional($.type_params)) })
 		),
-		class_definition: reauthored('accepts-invalid-syntax', CLASS_TYPE_PARAMS_WITNESSES, ($, original) =>
-			edit(original, { 2: field('type_parameters', optional($.type_params)) })
+		class_definition: reauthored(
+			[
+				['accepts-invalid-syntax', CLASS_TYPE_PARAMS_WITNESSES],
+				['rejects-valid-syntax', CLASS_TYPE_DEFAULT_WITNESSES]
+			],
+			($, original) => edit(original, { 2: field('type_parameters', optional($.type_params)) })
 		),
 		type_param: vocabulary(($) =>
 			choice(
-				variant('type_var', seq(field('name', $.identifier), optional($._type_param_optional1))),
-				variant('type_var_tuple', seq('*', field('name', $.identifier))),
-				variant('param_spec', seq('**', field('name', $.identifier)))
+				variant('type_var', seq(field('name', $.identifier), optional($._type_param_optional1), optional($._type_param_default))),
+				variant('type_var_tuple', seq('*', field('name', $.identifier), optional($._type_param_default))),
+				variant('param_spec', seq('**', field('name', $.identifier), optional($._type_param_default)))
 			)
 		),
-		_type_param_optional1: vocabulary(($) => seq(':', $.type)),
+		_type_param_optional1: vocabulary(($) => seq(':', field('bound', $.type))),
+		_type_param_default: vocabulary(($) => seq('=', field('default', $.type))),
 		type_params: vocabulary(($) => seq('[', field('items', $.type_params_items), ']')),
 		type_params_items: vocabulary(($) =>
 			seq(field('item', $.type_param), repeat(seq(',', field('item', $.type_param))), optional(','))
@@ -684,9 +777,12 @@ export default grammar(enrich(base), wire({
 			choice(prec(1, edit(copy('expression', { name: '_annotation_expression' }), { '.': narrow.except(match('as_pattern')) })), ...original.members.slice(1))
 		),
 		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => {
-			const type = field('type', choice($.primary_expression, $.generic_type, $.member_type));
+			const type = field('type', alias($._union_member, $.type));
 			return prec.right(seq(type, repeat1(prec.dynamic(1, prec.left(UPSTREAM_BITWISE_OR, seq('|', type))))));
 		}),
+		_union_member: vocabulary(($) =>
+			replace(copy('type', { name: '_union_member' }), '.', choice(prec(UPSTREAM_BITWISE_OR, $.primary_expression), $.generic_type, $.member_type))
+		),
 		member_type: reauthored('misreads-valid-syntax', MEMBER_TYPE_MISREAD, ($, original) => edit(original, { 0: field('base_type', choice($.generic_type, $.member_type)), 2: field('name') })),
 		splat_type: reauthored(
 			[

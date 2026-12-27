@@ -114,7 +114,6 @@ export const buildArgumentList = /* @__PURE__ */ dispatched(() => records()?.bui
 export const buildDecoratedDefinition = /* @__PURE__ */ dispatched(
 	() => records()?.buildDecoratedDefinition ?? O.buildDecoratedDefinition
 );
-export const buildDecorator = /* @__PURE__ */ dispatched(() => records()?.buildDecorator ?? O.buildDecorator);
 export const buildBlock = /* @__PURE__ */ dispatched(() => records()?.buildBlock ?? O.buildBlock);
 export const buildExpressionList = /* @__PURE__ */ dispatched(
 	() => records()?.buildExpressionList ?? O.buildExpressionList
@@ -165,6 +164,7 @@ export const buildUnaryOperator = /* @__PURE__ */ dispatched(
 export const buildComparisonOperator = /* @__PURE__ */ dispatched(
 	() => records()?.buildComparisonOperator ?? O.buildComparisonOperator
 );
+export const buildLambda = /* @__PURE__ */ dispatched(() => records()?.buildLambda ?? O.buildLambda);
 export const buildAugmentedAssignment = /* @__PURE__ */ dispatched(
 	() => records()?.buildAugmentedAssignment ?? O.buildAugmentedAssignment
 );
@@ -418,6 +418,16 @@ export const buildCaseTuplePattern = /* @__PURE__ */ dispatched(
 export const buildCaseParenthesizedPattern = /* @__PURE__ */ dispatched(
 	() => records()?.buildCaseParenthesizedPattern ?? O.buildCaseParenthesizedPattern
 );
+export const buildDecoratorPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorPlain ?? O.buildDecoratorPlain
+);
+export const buildDecoratorCall = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorCall ?? O.buildDecoratorCall
+);
+export const buildDecoratorExpression = /* @__PURE__ */ dispatched(
+	() => records()?.buildDecoratorExpression ?? O.buildDecoratorExpression
+);
+export const buildNames = /* @__PURE__ */ dispatched(() => records()?.buildNames ?? O.buildNames);
 export const buildTypeParamTypeVar = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParamTypeVar ?? O.buildTypeParamTypeVar
 );
@@ -430,7 +440,6 @@ export const buildTypeParamParamSpec = /* @__PURE__ */ dispatched(
 export const buildParenthesizedPattern = /* @__PURE__ */ dispatched(
 	() => records()?.buildParenthesizedPattern ?? O.buildParenthesizedPattern
 );
-export const buildNames = /* @__PURE__ */ dispatched(() => records()?.buildNames ?? O.buildNames);
 export const buildStringStart = /* @__PURE__ */ dispatched(() => records()?.buildStringStart ?? O.buildStringStart);
 export const buildStringFragment = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringFragment ?? O.buildStringFragment
@@ -470,9 +479,6 @@ export const buildMapSpreadPattern = /* @__PURE__ */ dispatched(
 );
 export const buildAsPatternTarget = /* @__PURE__ */ dispatched(
 	() => records()?.buildAsPatternTarget ?? O.buildAsPatternTarget
-);
-export const buildLambdaExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildLambdaExpression ?? O.buildLambdaExpression
 );
 export const buildFormatExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildFormatExpression ?? O.buildFormatExpression

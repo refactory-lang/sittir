@@ -113,6 +113,7 @@ export interface SlotShape {
 	readonly nonEmpty: boolean;
 	readonly minimum?: 0 | 1 | 2;
 	readonly storageInfo?: StorageKind;
+	readonly refusesBare?: readonly string[];
 	readonly registered?: boolean;
 	readonly valueSource?: boolean;
 	readonly blank?: boolean;
@@ -305,7 +306,7 @@ export const TERMINAL_VALUE_KEYS = keysOf<TerminalValueShape>()({
 
 export const SLOT_KEYS = keysOf<SlotShape>()({
 	required: ['name', 'propertyName', 'required', 'multiple', 'nonEmpty', 'values'],
-	optional: ['minimum', 'storageInfo', 'registered', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'chain', 'spellings']
+	optional: ['minimum', 'storageInfo', 'refusesBare', 'registered', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'chain', 'spellings']
 });
 
 export const NODE_KEYS = keysOf<NodeShape>()({

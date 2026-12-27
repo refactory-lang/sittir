@@ -265,6 +265,8 @@ export default grammar(enrich(base), wire({
 		_bracketed_parameter_list_optional1: { '0/0/1': alias('parameter_array'), '1/0/1/0/1': alias('parameter_array') },
 		pattern: { '(constant_pattern)': arm.default },
 		statement: { '(expression_statement)': arm.default },
+		_function_body: { '1/0/0': arm.default },
+		_select_or_group_clause: { '(select_clause)': arm.default },
 		switch_statement: { '1/0': variant('parenthesized'), '1/1': variant('tuple') },
 		type_parameter_constraint: { 0: variant('class'), 1: variant('struct'), 2: variant('notnull'), 3: variant('unmanaged'), '*': variant('', { default: true }) },
 		real_literal: {
@@ -328,7 +330,7 @@ export default grammar(enrich(base), wire({
 		method_declaration: { '4/0': identifierOrContextualKeyword },
 		event_declaration: { '5/0': identifierOrContextualKeyword },
 		accessor_declaration: { '2/0/5': identifierOrContextualKeyword },
-		property_declaration: { '4/0': identifierOrContextualKeyword },
+		property_declaration: { '4/0': identifierOrContextualKeyword, '5/1/0/0': arm.default },
 		_parameter_array: { '3/0': identifierOrContextualKeyword },
 		tuple_pattern: { '1/0/0/0': ($) => $._identifier },
 		variable_declarator: { '0/0/0': identifierOrContextualKeyword, '0/1': (_$, original) => prec.dynamic(-2, original as AuthoringRule) },

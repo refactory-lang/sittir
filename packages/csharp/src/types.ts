@@ -6,6 +6,7 @@ import type {
 	LooseValue,
 	ArrayArgs,
 	BareArray,
+	DirectValue,
 	BareNodesAt,
 	NodeNs,
 	KeywordNs,
@@ -5315,6 +5316,7 @@ export interface OperatorDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -5530,6 +5532,7 @@ export interface ConversionOperatorDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -5785,6 +5788,9 @@ export interface ConstructorDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W0;
 	};
+	readonly __shadowedTexts__?: {
+		readonly body: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly modifiers: SlotHint<
@@ -5867,6 +5873,9 @@ export interface DestructorDeclaration {
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -6027,6 +6036,7 @@ export interface MethodDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly returns: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -6464,6 +6474,9 @@ export interface AccessorDeclaration {
 	readonly __refusedWords__?: {
 		readonly name: _W3;
 	};
+	readonly __shadowedTexts__?: {
+		readonly body: _W1;
+	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
 		readonly modifiers: SlotHint<
@@ -6850,6 +6863,7 @@ export interface PropertyDeclaration {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly content: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -9125,18 +9139,16 @@ export interface CatchClause {
 		)[];
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N6;
+		readonly elements: never;
 		readonly body: _N26;
 	};
 	readonly __placedIds__?: {
-		readonly elements: _N5;
 		readonly body: _N1;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<(T.CatchDeclaration | T.CatchFilterClause)[], true, true>;
 		readonly body: SlotHint<NonNullable<T.CatchClause.Config>['body']>;
 		readonly $placed: {
-			readonly elements: PlacedHint<T.CatchClause.LooseConfig['elements'], _N5, _N5>;
 			readonly body: PlacedHint<T.CatchClause.LooseConfig['body'], _N1, _N1>;
 		};
 		readonly $listSlots: {
@@ -9834,6 +9846,7 @@ export interface LocalFunctionStatement {
 	};
 	readonly __shadowedTexts__?: {
 		readonly type: _W2;
+		readonly body: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly attributeLists: SlotHint<(T.AttributeList | T.PreprocIfInAttributeList)[], true, true>;
@@ -11358,12 +11371,14 @@ export interface QueryExpression {
 		readonly _query_body_group: 'queryBodyGroups';
 	};
 	readonly __bareNodes__?: {
-		readonly query_clauses: _N6;
+		readonly query_clauses: never;
 		readonly select_or_group_clause: _N6;
 	};
 	readonly __placedIds__?: {
-		readonly query_clauses: _N5;
 		readonly select_or_group_clause: _N5;
+	};
+	readonly __shadowedTexts__?: {
+		readonly selectOrGroupClause: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly fromClause: SlotHint<T.FromClause>;
@@ -11375,7 +11390,6 @@ export interface QueryExpression {
 		readonly selectOrGroupClause: SlotHint<T.GroupClause | T.SelectClause>;
 		readonly queryBodyGroups: SlotHint<T.QueryBodyGroup[], true, true, T.QueryBodyGroup.Config>;
 		readonly $placed: {
-			readonly queryClauses: PlacedHint<T.QueryExpression.LooseConfig['queryClauses'], _N5, _N5>;
 			readonly selectOrGroupClause: PlacedHint<T.QueryExpression.LooseConfig['selectOrGroupClause'], _N5, never>;
 		};
 	};
@@ -15302,10 +15316,7 @@ export interface PreprocIfInExpression {
 	readonly __bareNodes__?: {
 		readonly condition: never;
 		readonly expression: never;
-		readonly alternative: _N6;
-	};
-	readonly __placedIds__?: {
-		readonly alternative: _N5;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15319,9 +15330,6 @@ export interface PreprocIfInExpression {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly expression: SlotHint<NonNullable<T.PreprocIfInExpression.Config>['expression'], true>;
 		readonly alternative: SlotHint<T.PreprocElseInExpression | T.PreprocElifInExpression, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocIfInExpression.LooseConfig['alternative'], _N5, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15413,10 +15421,7 @@ export interface PreprocElifInExpression {
 	readonly __bareNodes__?: {
 		readonly condition: never;
 		readonly expression: never;
-		readonly alternative: _N6;
-	};
-	readonly __placedIds__?: {
-		readonly alternative: _N5;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15430,9 +15435,6 @@ export interface PreprocElifInExpression {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly expression: SlotHint<NonNullable<T.PreprocElifInExpression.Config>['expression'], true>;
 		readonly alternative: SlotHint<T.PreprocElseInExpression | T.PreprocElifInExpression, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocElifInExpression.LooseConfig['alternative'], _N5, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15480,7 +15482,7 @@ export interface PreprocIfInEnumMemberDeclaration {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N47;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15496,7 +15498,6 @@ export interface PreprocIfInEnumMemberDeclaration {
 				never,
 				never
 			>;
-			readonly alternative: PlacedHint<T.PreprocIfInEnumMemberDeclaration.LooseConfig['alternative'], never, never>;
 		};
 	};
 	readonly condition: () =>
@@ -15564,7 +15565,7 @@ export interface PreprocElifInEnumMemberDeclaration {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N47;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15580,7 +15581,6 @@ export interface PreprocElifInEnumMemberDeclaration {
 				never,
 				never
 			>;
-			readonly alternative: PlacedHint<T.PreprocElifInEnumMemberDeclaration.LooseConfig['alternative'], never, never>;
 		};
 	};
 	readonly condition: () =>
@@ -15629,7 +15629,7 @@ export interface PreprocIfInAttributeList {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N48;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15639,9 +15639,6 @@ export interface PreprocIfInAttributeList {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly attributeList: SlotHint<T.AttributeList, true>;
 		readonly alternative: SlotHint<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocIfInAttributeList.LooseConfig['alternative'], never, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15701,7 +15698,7 @@ export interface PreprocElifInAttributeList {
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
-		readonly alternative: _N48;
+		readonly alternative: never;
 	};
 	readonly __refusedWords__?: {
 		readonly condition: _W0;
@@ -15711,9 +15708,6 @@ export interface PreprocElifInAttributeList {
 		readonly preprocIfText2: SlotHint<T.PreprocIfText2>;
 		readonly attributeList: SlotHint<T.AttributeList, true>;
 		readonly alternative: SlotHint<T.PreprocElseInAttributeList | T.PreprocElifInAttributeList, true>;
-		readonly $placed: {
-			readonly alternative: PlacedHint<T.PreprocElifInAttributeList.LooseConfig['alternative'], never, never>;
-		};
 	};
 	readonly condition: () =>
 		| Identifier
@@ -15968,7 +15962,7 @@ export interface PreprocLine {
 			| PreprocLineArm2;
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N49;
+		readonly content: _N47;
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<NonNullable<T.PreprocLine.Config>['content']>;
@@ -16930,15 +16924,17 @@ export interface QueryBodyGroup {
 		readonly _select_or_group_clause: 'selectOrGroupClause';
 	};
 	readonly __bareNodes__?: {
-		readonly query_clauses: _N6;
+		readonly query_clauses: never;
 		readonly select_or_group_clause: _N6;
 	};
 	readonly __placedIds__?: {
-		readonly query_clauses: _N5;
 		readonly select_or_group_clause: _N5;
 	};
 	readonly __refusedWords__?: {
 		readonly identifier: _W0;
+	};
+	readonly __shadowedTexts__?: {
+		readonly selectOrGroupClause: _W1;
 	};
 	readonly __slotHints__?: {
 		readonly identifier: SlotHint<T.Identifier>;
@@ -16949,7 +16945,6 @@ export interface QueryBodyGroup {
 		>;
 		readonly selectOrGroupClause: SlotHint<T.GroupClause | T.SelectClause>;
 		readonly $placed: {
-			readonly queryClauses: PlacedHint<T.QueryBodyGroup.LooseConfig['queryClauses'], _N5, _N5>;
 			readonly selectOrGroupClause: PlacedHint<T.QueryBodyGroup.LooseConfig['selectOrGroupClause'], _N5, never>;
 		};
 	};
@@ -20035,9 +20030,7 @@ type _N46 =
 	| TSKindId.StringLiteral
 	| TSKindId.RawStringLiteral
 	| TSKindId.PreprocIfInExpression;
-type _N47 = TSKindId.EnumMemberDeclaration;
-type _N48 = TSKindId.AttributeList;
-type _N49 = TSKindId.IntegerLiteralArm1 | TSKindId.IntegerLiteralArm2 | TSKindId.IntegerLiteralArm3;
+type _N47 = TSKindId.IntegerLiteralArm1 | TSKindId.IntegerLiteralArm2 | TSKindId.IntegerLiteralArm3;
 // Leaf node types
 export type AttributeTargetSpecifier = Terminal<TSKindId.AttributeTargetSpecifier, string>;
 
@@ -32012,7 +32005,7 @@ export namespace UsingDirective {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UsingDirective['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.UsingDirective>;
+	export type Loose = LooseFor<TSKindId.UsingDirective> | DirectValue<LooseConfig['content']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UsingDirective>;
 	export type BuildArgs = [config: ConfigOf<T.UsingDirective>];
 	export type LooseArgs = [config: T.UsingDirective.Loose];
@@ -32058,7 +32051,7 @@ export namespace Attribute {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Attribute['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.Attribute>;
+	export type Loose = LooseFor<TSKindId.Attribute> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Attribute>;
 	export type BuildArgs = [config: ConfigOf<T.Attribute>];
 	export type LooseArgs = [config: T.Attribute.Loose];
@@ -32121,7 +32114,7 @@ export namespace AttributeArgument {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AttributeArgument['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AttributeArgument>;
+	export type Loose = LooseFor<TSKindId.AttributeArgument> | DirectValue<LooseConfig['expression']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AttributeArgument>;
 	export type BuildArgs = [config: ConfigOf<T.AttributeArgument>];
 	export type LooseArgs = [config: T.AttributeArgument.Loose];
@@ -32140,7 +32133,7 @@ export namespace AttributeList {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AttributeList['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AttributeList>;
+	export type Loose = LooseFor<TSKindId.AttributeList> | DirectValue<LooseConfig['attributes']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AttributeList>;
 	export type BuildArgs = [
 		config:
@@ -32274,7 +32267,7 @@ export namespace EnumMemberDeclaration {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnumMemberDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.EnumMemberDeclaration>;
+	export type Loose = LooseFor<TSKindId.EnumMemberDeclaration> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.EnumMemberDeclaration>;
 	export type BuildArgs = [config: ConfigOf<T.EnumMemberDeclaration>];
 	export type LooseArgs = [config: T.EnumMemberDeclaration.Loose];
@@ -32408,7 +32401,7 @@ export namespace TypeParameter {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeParameter['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TypeParameter>;
+	export type Loose = LooseFor<TSKindId.TypeParameter> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TypeParameter>;
 	export type BuildArgs = [config: ConfigOf<T.TypeParameter>];
 	export type LooseArgs = [config: T.TypeParameter.Loose];
@@ -32604,7 +32597,7 @@ export namespace FieldDeclaration {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FieldDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.FieldDeclaration>;
+	export type Loose = LooseFor<TSKindId.FieldDeclaration> | DirectValue<LooseConfig['variableDeclaration']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FieldDeclaration>;
 	export type BuildArgs = [config: ConfigOf<T.FieldDeclaration>];
 	export type LooseArgs = [config: T.FieldDeclaration.Loose];
@@ -32718,7 +32711,7 @@ export namespace EventFieldDeclaration {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EventFieldDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.EventFieldDeclaration>;
+	export type Loose = LooseFor<TSKindId.EventFieldDeclaration> | DirectValue<LooseConfig['variableDeclaration']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.EventFieldDeclaration>;
 	export type BuildArgs = [config: ConfigOf<T.EventFieldDeclaration>];
 	export type LooseArgs = [config: T.EventFieldDeclaration.Loose];
@@ -32765,7 +32758,7 @@ export namespace AccessorDeclaration {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AccessorDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AccessorDeclaration>;
+	export type Loose = LooseFor<TSKindId.AccessorDeclaration> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AccessorDeclaration>;
 	export type BuildArgs = ArmRows<
 		[config: ConfigOf<T.AccessorDeclaration>],
@@ -32943,7 +32936,7 @@ export namespace Parameter {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Parameter['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.Parameter>;
+	export type Loose = LooseFor<TSKindId.Parameter> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Parameter>;
 	export type BuildArgs = [config: ConfigOf<T.Parameter>];
 	export type LooseArgs = [config: T.Parameter.Loose];
@@ -33096,7 +33089,7 @@ export namespace Argument {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Argument['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.Argument>;
+	export type Loose = LooseFor<TSKindId.Argument> | DirectValue<LooseConfig['content']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Argument>;
 	export type BuildArgs = [config: ConfigOf<T.Argument>];
 	export type LooseArgs = [config: T.Argument.Loose];
@@ -33231,7 +33224,7 @@ export namespace VariableDeclarator {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.VariableDeclarator['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.VariableDeclarator>;
+	export type Loose = LooseFor<TSKindId.VariableDeclarator> | DirectValue<LooseConfig['content']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.VariableDeclarator>;
 	export type BuildArgs = [config: ConfigOf<T.VariableDeclarator>];
 	export type LooseArgs = [config: T.VariableDeclarator.Loose];
@@ -33251,7 +33244,7 @@ export namespace UsingVariableDeclarator {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.UsingVariableDeclarator['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.UsingVariableDeclarator>;
+	export type Loose = LooseFor<TSKindId.UsingVariableDeclarator> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UsingVariableDeclarator>;
 	export type BuildArgs = [config: ConfigOf<T.UsingVariableDeclarator>];
 	export type LooseArgs = [config: T.UsingVariableDeclarator.Loose];
@@ -33506,7 +33499,7 @@ export namespace FunctionPointerType {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FunctionPointerType['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.FunctionPointerType>;
+	export type Loose = LooseFor<TSKindId.FunctionPointerType> | DirectValue<LooseConfig['returns']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FunctionPointerType>;
 	export type BuildArgs = [config: ConfigOf<T.FunctionPointerType>];
 	export type LooseArgs = [config: T.FunctionPointerType.Loose];
@@ -33545,7 +33538,7 @@ export namespace FunctionPointerParameter {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.FunctionPointerParameter['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.FunctionPointerParameter>;
+	export type Loose = LooseFor<TSKindId.FunctionPointerParameter> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FunctionPointerParameter>;
 	export type BuildArgs = [config: ConfigOf<T.FunctionPointerParameter>];
 	export type LooseArgs = [config: T.FunctionPointerParameter.Loose];
@@ -33564,7 +33557,7 @@ export namespace RefType {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RefType['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.RefType>;
+	export type Loose = LooseFor<TSKindId.RefType> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.RefType>;
 	export type BuildArgs = [config: ConfigOf<T.RefType>];
 	export type LooseArgs = [config: T.RefType.Loose];
@@ -33658,7 +33651,7 @@ export namespace TupleElement {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TupleElement['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TupleElement>;
+	export type Loose = LooseFor<TSKindId.TupleElement> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TupleElement>;
 	export type BuildArgs = [config: ConfigOf<T.TupleElement>];
 	export type LooseArgs = [config: T.TupleElement.Loose];
@@ -33764,7 +33757,7 @@ export namespace ForStatement {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ForStatement['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ForStatement>;
+	export type Loose = LooseFor<TSKindId.ForStatement> | DirectValue<LooseConfig['body']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ForStatement>;
 	export type BuildArgs = [
 		config:
@@ -33885,7 +33878,7 @@ export namespace SwitchSection {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchSection['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.SwitchSection>;
+	export type Loose = LooseFor<TSKindId.SwitchSection> | DirectValue<LooseConfig['switchSectionCase']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SwitchSection>;
 	export type BuildArgs = [config: ConfigOf<T.SwitchSection>];
 	export type LooseArgs = [config: T.SwitchSection.Loose];
@@ -33923,7 +33916,7 @@ export namespace TryStatement {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TryStatement['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TryStatement>;
+	export type Loose = LooseFor<TSKindId.TryStatement> | DirectValue<LooseConfig['body']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TryStatement>;
 	export type BuildArgs = [config?: Partial<ConfigOf<T.TryStatement>>];
 	export type LooseArgs = [config?: T.TryStatement.Loose];
@@ -33942,7 +33935,7 @@ export namespace CatchClause {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CatchClause['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.CatchClause>;
+	export type Loose = LooseFor<TSKindId.CatchClause> | DirectValue<LooseConfig['body']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CatchClause>;
 	export type BuildArgs = [config?: Partial<ConfigOf<T.CatchClause>>];
 	export type LooseArgs = [config?: T.CatchClause.Loose];
@@ -33961,7 +33954,7 @@ export namespace CatchDeclaration {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.CatchDeclaration['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.CatchDeclaration>;
+	export type Loose = LooseFor<TSKindId.CatchDeclaration> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CatchDeclaration>;
 	export type BuildArgs = [config: ConfigOf<T.CatchDeclaration>];
 	export type LooseArgs = [config: T.CatchDeclaration.Loose];
@@ -34152,7 +34145,7 @@ export namespace LocalDeclarationStatement {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.LocalDeclarationStatement['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.LocalDeclarationStatement>;
+	export type Loose = LooseFor<TSKindId.LocalDeclarationStatement> | DirectValue<LooseConfig['variableDeclaration']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.LocalDeclarationStatement>;
 	export type BuildArgs = [config: ConfigOf<T.LocalDeclarationStatement>];
 	export type LooseArgs = [config: T.LocalDeclarationStatement.Loose];
@@ -34512,7 +34505,7 @@ export namespace Subpattern {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Subpattern['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.Subpattern>;
+	export type Loose = LooseFor<TSKindId.Subpattern> | DirectValue<LooseConfig['pattern']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Subpattern>;
 	export type BuildArgs = [config: ConfigOf<T.Subpattern>];
 	export type LooseArgs = [config: T.Subpattern.Loose];
@@ -35269,7 +35262,7 @@ export namespace SwitchExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.SwitchExpression>;
+	export type Loose = LooseFor<TSKindId.SwitchExpression> | DirectValue<LooseConfig['expression']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SwitchExpression>;
 	export type BuildArgs = [
 		config:
@@ -35533,7 +35526,7 @@ export namespace ObjectCreationExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ObjectCreationExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ObjectCreationExpression>;
+	export type Loose = LooseFor<TSKindId.ObjectCreationExpression> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ObjectCreationExpression>;
 	export type BuildArgs = [config: ConfigOf<T.ObjectCreationExpression>];
 	export type LooseArgs = [config: T.ObjectCreationExpression.Loose];
@@ -35612,7 +35605,7 @@ export namespace ArrayCreationExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ArrayCreationExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ArrayCreationExpression>;
+	export type Loose = LooseFor<TSKindId.ArrayCreationExpression> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ArrayCreationExpression>;
 	export type BuildArgs = [config: ConfigOf<T.ArrayCreationExpression>];
 	export type LooseArgs = [config: T.ArrayCreationExpression.Loose];
@@ -35632,7 +35625,7 @@ export namespace AnonymousMethodExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AnonymousMethodExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AnonymousMethodExpression>;
+	export type Loose = LooseFor<TSKindId.AnonymousMethodExpression> | DirectValue<LooseConfig['block']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.AnonymousMethodExpression>;
 	export type BuildArgs = [config?: Partial<ConfigOf<T.AnonymousMethodExpression>>];
 	export type LooseArgs = [config?: T.AnonymousMethodExpression.Loose];
@@ -35677,7 +35670,9 @@ export namespace ImplicitArrayCreationExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ImplicitArrayCreationExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImplicitArrayCreationExpression>;
+	export type Loose =
+		| LooseFor<TSKindId.ImplicitArrayCreationExpression>
+		| DirectValue<LooseConfig['initializerExpression']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplicitArrayCreationExpression>;
 	export type BuildArgs = [config?: Partial<ConfigOf<T.ImplicitArrayCreationExpression>>];
 	export type LooseArgs = [config?: T.ImplicitArrayCreationExpression.Loose];
@@ -35698,7 +35693,7 @@ export namespace ImplicitObjectCreationExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ImplicitObjectCreationExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImplicitObjectCreationExpression>;
+	export type Loose = LooseFor<TSKindId.ImplicitObjectCreationExpression> | DirectValue<LooseConfig['argumentList']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplicitObjectCreationExpression>;
 	export type BuildArgs = [config?: Partial<ConfigOf<T.ImplicitObjectCreationExpression>>];
 	export type LooseArgs = [config?: T.ImplicitObjectCreationExpression.Loose];
@@ -35873,7 +35868,7 @@ export namespace WithExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.WithExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.WithExpression>;
+	export type Loose = LooseFor<TSKindId.WithExpression> | DirectValue<LooseConfig['expression']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.WithExpression>;
 	export type BuildArgs = [
 		config:
@@ -36039,7 +36034,7 @@ export namespace StackallocExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.StackallocExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.StackallocExpression>;
+	export type Loose = LooseFor<TSKindId.StackallocExpression> | DirectValue<LooseConfig['type']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.StackallocExpression>;
 	export type BuildArgs = [config: ConfigOf<T.StackallocExpression>];
 	export type LooseArgs = [config: T.StackallocExpression.Loose];
@@ -38012,7 +38007,7 @@ export namespace PreprocLineArm1 {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.PreprocLineArm1['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.PreprocLineArm1>;
+	export type Loose = LooseFor<TSKindId.PreprocLineArm1> | DirectValue<LooseConfig['integerLiteral']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.PreprocLineArm1>;
 	export type BuildArgs = [config: ConfigOf<T.PreprocLineArm1>];
 	export type LooseArgs = [config: T.PreprocLineArm1.Loose];
@@ -38050,7 +38045,7 @@ export namespace PreprocPragmaArm1 {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.PreprocPragmaArm1['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.PreprocPragmaArm1>;
+	export type Loose = LooseFor<TSKindId.PreprocPragmaArm1> | DirectValue<LooseConfig['operator']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.PreprocPragmaArm1>;
 	export type BuildArgs = [config: ConfigOf<T.PreprocPragmaArm1>];
 	export type LooseArgs = [config: T.PreprocPragmaArm1.Loose];
@@ -38109,7 +38104,7 @@ export namespace PropertyDeclarationArm {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.PropertyDeclarationArm['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.PropertyDeclarationArm>;
+	export type Loose = LooseFor<TSKindId.PropertyDeclarationArm> | DirectValue<LooseConfig['accessors']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.PropertyDeclarationArm>;
 	export type BuildArgs = [config?: Partial<ConfigOf<T.PropertyDeclarationArm>>];
 	export type LooseArgs = [config?: T.PropertyDeclarationArm.Loose];
@@ -38348,7 +38343,7 @@ export namespace Ordering {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.Ordering['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.Ordering>;
+	export type Loose = LooseFor<TSKindId.Ordering> | DirectValue<LooseConfig['expression']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Ordering>;
 	export type BuildArgs = [config: ConfigOf<T.Ordering>];
 	export type LooseArgs = [config: T.Ordering.Loose];
@@ -38454,7 +38449,7 @@ export namespace EnumDeclarationWithoutBody {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.EnumDeclarationWithoutBody['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.EnumDeclarationWithoutBody>;
+	export type Loose = LooseFor<TSKindId.EnumDeclarationWithoutBody> | DirectValue<LooseConfig['name']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.EnumDeclarationWithoutBody>;
 	export type BuildArgs = [config: ConfigOf<T.EnumDeclarationWithoutBody>];
 	export type LooseArgs = [config: T.EnumDeclarationWithoutBody.Loose];
@@ -38621,7 +38616,9 @@ export namespace RecordBasePrimaryConstructor {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.RecordBasePrimaryConstructor['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.RecordBasePrimaryConstructor>;
+	export type Loose =
+		| LooseFor<TSKindId.RecordBasePrimaryConstructor>
+		| DirectValue<LooseConfig['primaryConstructorBaseType']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.RecordBasePrimaryConstructor>;
 	export type BuildArgs = [config: ConfigOf<T.RecordBasePrimaryConstructor>];
 	export type LooseArgs = [config: T.RecordBasePrimaryConstructor.Loose];
@@ -38660,7 +38657,7 @@ export namespace SwitchSectionCase {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.SwitchSectionCase['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.SwitchSectionCase>;
+	export type Loose = LooseFor<TSKindId.SwitchSectionCase> | DirectValue<LooseConfig['pattern']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SwitchSectionCase>;
 	export type BuildArgs = [config: ConfigOf<T.SwitchSectionCase>];
 	export type LooseArgs = [config: T.SwitchSectionCase.Loose];
@@ -39706,6 +39703,8 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, CsharpTypeMap['trivia']>;
 
 export interface EmptyCompilationUnit extends CompilationUnit.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly shebangDirective: CompilationUnit.Bound['shebangDirective'] & (() => undefined);
+	readonly topLevelItems: CompilationUnit.Bound['topLevelItems'] & (() => readonly []);
 }
 
 export namespace EmptyCompilationUnit {
@@ -39716,6 +39715,7 @@ export namespace EmptyCompilationUnit {
 
 export interface EmptyAttributeArgumentList extends AttributeArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly attributeArguments: AttributeArgumentList.Bound['attributeArguments'] & (() => readonly []);
 }
 
 export namespace EmptyAttributeArgumentList {
@@ -39727,6 +39727,7 @@ export namespace EmptyAttributeArgumentList {
 
 export interface EmptyEnumMemberDeclarationList extends EnumMemberDeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: EnumMemberDeclarationList.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyEnumMemberDeclarationList {
@@ -39738,6 +39739,7 @@ export namespace EmptyEnumMemberDeclarationList {
 
 export interface EmptyDeclarationList extends DeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly declarations: DeclarationList.Bound['declarations'] & (() => readonly []);
 }
 
 export namespace EmptyDeclarationList {
@@ -39748,6 +39750,7 @@ export namespace EmptyDeclarationList {
 
 export interface EmptyAccessorList extends AccessorList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly accessorDeclarations: AccessorList.Bound['accessorDeclarations'] & (() => readonly []);
 }
 
 export namespace EmptyAccessorList {
@@ -39758,6 +39761,7 @@ export namespace EmptyAccessorList {
 
 export interface EmptyBracketedParameterList extends BracketedParameterList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: BracketedParameterList.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyBracketedParameterList {
@@ -39769,6 +39773,7 @@ export namespace EmptyBracketedParameterList {
 
 export interface EmptyParameterList extends ParameterList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ParameterList.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyParameterList {
@@ -39779,6 +39784,7 @@ export namespace EmptyParameterList {
 
 export interface EmptyArgumentList extends ArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly arguments: ArgumentList.Bound['arguments'] & (() => readonly []);
 }
 
 export namespace EmptyArgumentList {
@@ -39789,6 +39795,7 @@ export namespace EmptyArgumentList {
 
 export interface EmptyBlock extends Block.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly statements: Block.Bound['statements'] & (() => readonly []);
 }
 
 export namespace EmptyBlock {
@@ -39799,6 +39806,7 @@ export namespace EmptyBlock {
 
 export interface EmptyArrayRankSpecifier extends ArrayRankSpecifier.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly expressions: ArrayRankSpecifier.Bound['expressions'] & (() => readonly []);
 }
 
 export namespace EmptyArrayRankSpecifier {
@@ -39809,6 +39817,7 @@ export namespace EmptyArrayRankSpecifier {
 
 export interface EmptyReturnStatement extends ReturnStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly expression: ReturnStatement.Bound['expression'] & (() => undefined);
 }
 
 export namespace EmptyReturnStatement {
@@ -39819,6 +39828,7 @@ export namespace EmptyReturnStatement {
 
 export interface EmptyYieldStatement extends YieldStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly expression: YieldStatement.Bound['expression'] & (() => undefined);
 }
 
 export namespace EmptyYieldStatement {
@@ -39829,6 +39839,7 @@ export namespace EmptyYieldStatement {
 
 export interface EmptySwitchBody extends SwitchBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly switchSections: SwitchBody.Bound['switchSections'] & (() => readonly []);
 }
 
 export namespace EmptySwitchBody {
@@ -39839,6 +39850,7 @@ export namespace EmptySwitchBody {
 
 export interface EmptyThrowStatement extends ThrowStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly expression: ThrowStatement.Bound['expression'] & (() => undefined);
 }
 
 export namespace EmptyThrowStatement {
@@ -39849,6 +39861,8 @@ export namespace EmptyThrowStatement {
 
 export interface EmptyGotoStatement extends GotoStatement.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly operator: GotoStatement.Bound['operator'] & (() => undefined);
+	readonly expression: GotoStatement.Bound['expression'] & (() => undefined);
 }
 
 export namespace EmptyGotoStatement {
@@ -39859,6 +39873,8 @@ export namespace EmptyGotoStatement {
 
 export interface EmptyListPattern extends ListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ListPattern.Bound['elements'] & (() => undefined);
+	readonly variableDesignation: ListPattern.Bound['variableDesignation'] & (() => undefined);
 }
 
 export namespace EmptyListPattern {
@@ -39869,6 +39885,7 @@ export namespace EmptyListPattern {
 
 export interface EmptyPositionalPatternClause extends PositionalPatternClause.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly subpatterns: PositionalPatternClause.Bound['subpatterns'] & (() => readonly []);
 }
 
 export namespace EmptyPositionalPatternClause {
@@ -39880,6 +39897,7 @@ export namespace EmptyPositionalPatternClause {
 
 export interface EmptyPropertyPatternClause extends PropertyPatternClause.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly subpatterns: PropertyPatternClause.Bound['subpatterns'] & (() => undefined);
 }
 
 export namespace EmptyPropertyPatternClause {
@@ -39891,6 +39909,7 @@ export namespace EmptyPropertyPatternClause {
 
 export interface EmptyParenthesizedVariableDesignation extends ParenthesizedVariableDesignation.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly variableDesignations: ParenthesizedVariableDesignation.Bound['variableDesignations'] & (() => readonly []);
 }
 
 export namespace EmptyParenthesizedVariableDesignation {
@@ -39902,6 +39921,8 @@ export namespace EmptyParenthesizedVariableDesignation {
 
 export interface EmptyAnonymousObjectCreationExpression extends AnonymousObjectCreationExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly anonymousObjectMemberDeclarators: AnonymousObjectCreationExpression.Bound['anonymousObjectMemberDeclarators'] &
+		(() => undefined);
 }
 
 export namespace EmptyAnonymousObjectCreationExpression {
@@ -39913,6 +39934,7 @@ export namespace EmptyAnonymousObjectCreationExpression {
 
 export interface EmptyCollectionExpression extends CollectionExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly collectionElements: CollectionExpression.Bound['collectionElements'] & (() => readonly []);
 }
 
 export namespace EmptyCollectionExpression {
@@ -39923,6 +39945,7 @@ export namespace EmptyCollectionExpression {
 
 export interface EmptyInitializerExpression extends InitializerExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly expressions: InitializerExpression.Bound['expressions'] & (() => undefined);
 }
 
 export namespace EmptyInitializerExpression {

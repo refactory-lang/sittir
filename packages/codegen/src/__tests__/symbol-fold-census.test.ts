@@ -8,9 +8,9 @@ import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { grammarPackage, sittirDirOf } from '../grammars.ts';
 
 const PINS: Record<string, number> = {
-	rust: 9,
-	typescript: 15,
-	python: 7,
+	rust: 12,
+	typescript: 20,
+	python: 10,
 	scm: 4,
 	regex: 1
 };

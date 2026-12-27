@@ -222,6 +222,7 @@
 					"declaration.variable.name builds no integer number"
 				],
 				"declaration.variable.type, left out": [
+					"declaration.variable builds no modifier safe",
 					"declaration.variable builds no modifier static"
 				],
 				"pattern.declaration.variable.$modifiers, left out": [
@@ -237,6 +238,12 @@
 				],
 				"declaration.member.enum_member.tuple, a read": [
 					"declaration.member.enum_member.tuple has no slot attributes"
+				],
+				"declaration.parameter.receiver, a read": [
+					"declaration.parameter.receiver has no slot attributes"
+				],
+				"declaration.parameter.variadic, a read": [
+					"declaration.parameter.variadic has no slot attributes"
 				],
 				"declaration.type_parameter, a read": [
 					"declaration.type_parameter has no slot attributes"
@@ -339,7 +346,6 @@
 			"declaration.constant.public",
 			"declaration.constant.public.parent",
 			"declaration.constant.public.restricted",
-			"declaration.function.signature",
 			"declaration.function.signature.private",
 			"declaration.function.signature.public.internal",
 			"declaration.function.signature.public.parent",
@@ -389,7 +395,6 @@
 			"declaration.module.private",
 			"declaration.module.public.parent",
 			"declaration.module.public.restricted",
-			"declaration.type.enum",
 			"declaration.type.enum.private",
 			"declaration.type.enum.public.internal",
 			"declaration.type.enum.public.parent",
@@ -407,7 +412,6 @@
 			"declaration.type.struct.tuple.public.parent",
 			"declaration.type.struct.tuple.public.restricted",
 			"declaration.type.struct.unit.private",
-			"declaration.type.struct.unit.public",
 			"declaration.type.struct.unit.public.internal",
 			"declaration.type.struct.unit.public.parent",
 			"declaration.type.struct.unit.public.restricted",
@@ -422,7 +426,6 @@
 			"declaration.type.union.public.parent",
 			"declaration.type.union.public.restricted",
 			"declaration.variable.private",
-			"declaration.variable.public",
 			"declaration.variable.public.internal",
 			"declaration.variable.public.parent",
 			"declaration.variable.public.restricted",
@@ -434,13 +437,9 @@
 			"expression.assignment.compound.multiply",
 			"expression.assignment.compound.shift_left",
 			"expression.assignment.compound.shift_right",
-			"expression.assignment.compound.subtract",
 			"expression.binary.bitwise.and",
 			"expression.binary.bitwise.or",
 			"expression.binary.bitwise.xor",
-			"expression.binary.comparison.greater",
-			"expression.binary.comparison.greater_equal",
-			"expression.binary.comparison.not_equal",
 			"expression.range",
 			"expression.range.inclusive.legacy",
 			"expression.unit",
@@ -450,7 +449,6 @@
 			"macro.group",
 			"macro.identifier.metavariable.block",
 			"macro.identifier.metavariable.expression.edition_2021",
-			"macro.identifier.metavariable.identifier",
 			"macro.identifier.metavariable.item",
 			"macro.identifier.metavariable.lifetime",
 			"macro.identifier.metavariable.literal",
@@ -512,12 +510,6 @@
 				]
 			},
 			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
-				"declaration.module.global, a read": [
-					"portable build: declaration.module.global needs ambient in its $modifiers"
-				],
-				"declaration.module.global, only the path": [
-					"portable build: declaration.module.global needs ambient in its $modifiers"
-				],
 				"type.predicate.$modifiers, left out": [
 					"type.predicate.type is required"
 				],
@@ -533,17 +525,24 @@
 					"expression.lambda.parameters has no route that seats the text \"a\""
 				],
 				"expression.lambda.parameters, one item, no list": [
+					"expression.lambda.parameters takes no declaration.parameter",
 					"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters, returnType)"
 				],
 				"statement.export.module, left out": [
-					"portable build: no typescript form of statement.export builds this structure (slots exportClause, modifiers typeOnly)"
+					"statement.export.names takes no declaration.export.namespace"
 				]
 			}
 		},
 		"onlyBuild": {
 			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.float.leading_point.$value, its value as text": [
+					".5"
+				],
 				"literal.number.integer.$value, its value as text": [
 					"1"
+				],
+				"literal.number.integer.big.$value, its value as text": [
+					"1n"
 				],
 				"literal.number.integer.big.$value, only a number": [
 					"1n"
@@ -589,6 +588,9 @@
 				"type.primitive.floating.float64, only the path": [
 					"number"
 				],
+				"type.primitive.integral.big, only the path": [
+					"bigint"
+				],
 				"type.primitive.never, only the path": [
 					"never"
 				],
@@ -620,6 +622,77 @@
 				"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
 					"clause.case.switch.statements, declaration.import.alias": [
 						"portable build: declaration.import.alias needs ambient in its $modifiers"
+					],
+					"clause.case.switch.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"clause.catch.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.function.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.constructor.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.private.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.public.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.static.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.static_block.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.module.global.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.module.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"expression.function.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"file.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.block.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.export.declaration, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.if.alternative, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.if.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.counted.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.do_while.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.for_each.enumerate.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.try.finalizer, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.try.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					]
+				},
+				"the type names a path whose kind the slot's build has no route for": {
+					"expression.lambda.parameters, declaration.parameter.private": [
+						"expression.lambda.parameters takes no declaration.parameter.private"
 					]
 				},
 				"what one slot holds decides what another takes": {
@@ -633,9 +706,6 @@
 						"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters)"
 					],
 					"statement.loop.for_each.enumerate.target, declaration.variable.constant": [
-						"declaration.variable has no slot type"
-					],
-					"statement.loop.for_each.enumerate.target, declaration.variable.reassignable": [
 						"declaration.variable has no slot type"
 					]
 				}
@@ -705,7 +775,6 @@
 			"declaration.member.property.protected",
 			"declaration.member.property.public",
 			"declaration.member.property.signature.abstract",
-			"declaration.member.signature.construct",
 			"declaration.variable.pattern",
 			"element.spread",
 			"expression.assignment.compound.and",
@@ -729,28 +798,17 @@
 			"expression.binary.bitwise.and",
 			"expression.binary.bitwise.xor",
 			"expression.binary.coalesce",
-			"expression.binary.comparison.greater",
 			"expression.binary.comparison.greater_equal",
-			"expression.binary.comparison.less_equal",
-			"expression.binary.comparison.loose_equal",
 			"expression.binary.comparison.loose_not_equal",
 			"expression.binary.comparison.not_equal",
 			"expression.binary.logical.or",
-			"expression.binary.membership.in",
-			"expression.binary.membership.instanceof",
-			"expression.binary.shift.left",
-			"expression.binary.shift.right",
-			"expression.binary.shift.right_unsigned",
-			"expression.call.construct.bare",
 			"expression.call.import",
 			"expression.call.template",
 			"expression.meta",
 			"expression.sequence",
 			"expression.unary.bitwise_not",
 			"expression.unary.delete",
-			"expression.unary.negation",
 			"expression.unary.not",
-			"expression.unary.plus",
 			"expression.unary.void",
 			"expression.update.decrement",
 			"expression.yield.delegate",
@@ -759,18 +817,14 @@
 			"literal.boolean",
 			"literal.number",
 			"literal.number.float",
-			"literal.number.float.leading_point",
 			"literal.number.float.scientific",
-			"literal.number.integer.big",
 			"literal.number.integer.big.binary",
 			"literal.number.integer.big.hex",
 			"literal.number.integer.big.octal",
 			"literal.number.integer.binary",
 			"literal.number.integer.hex",
 			"literal.number.integer.octal",
-			"literal.regex",
 			"literal.regex.flags",
-			"literal.regex.pattern",
 			"modifier.visibility",
 			"modifier.visibility.private",
 			"modifier.visibility.protected",
@@ -781,15 +835,16 @@
 			"statement.loop.for_each",
 			"statement.loop.while",
 			"statement.scope",
+			"type.expression.comprehension.map.mutable.optional",
+			"type.expression.comprehension.map.mutable.required",
+			"type.expression.comprehension.map.readonly",
+			"type.expression.comprehension.map.readonly.optional",
+			"type.expression.comprehension.map.readonly.required",
 			"type.expression.unary.unique",
-			"type.mapped.mutable.optional",
-			"type.mapped.mutable.required",
-			"type.mapped.readonly",
-			"type.mapped.readonly.optional",
-			"type.mapped.readonly.required",
 			"type.primitive",
 			"type.primitive.boolean",
 			"type.primitive.floating.float64",
+			"type.primitive.integral.big",
 			"type.primitive.never",
 			"type.primitive.object",
 			"type.primitive.string",
@@ -937,17 +992,6 @@
 				"type.primitive.void, only the path": [
 					"void"
 				]
-			},
-			"java's annotation writes the `()` of its methods itself, so they read without parameters, and the type asks for the list": {
-				"declaration.type.interface.annotation.public, a read": [
-					"public @interface Reserved {\n    String module();\n}"
-				],
-				"declaration.type.interface.annotation.public.members, a list of two": [
-					"public @interface Reserved {\n    String module();\n    String module();\n}"
-				],
-				"declaration.type.interface.annotation.public.name, a string": [
-					"public @interface a {\n    String module();\n}"
-				]
 			}
 		},
 		"everyRead": {
@@ -963,6 +1007,9 @@
 				"the type names a path whose kind the slot's build has no route for": {
 					"expression.update.increment.argument, expression.assignment": [
 						"expression.update.increment.argument takes no expression.assignment"
+					],
+					"expression.update.increment.argument, expression.assignment.compound.add": [
+						"expression.update.increment.argument takes no expression.assignment.compound.add"
 					],
 					"expression.update.increment.argument, expression.binary.arithmetic.add": [
 						"expression.update.increment.argument takes no expression.binary.arithmetic.add"
@@ -1038,100 +1085,7 @@
 					]
 				}
 			},
-			"onlyBuild": {
-				"java's annotation writes the `()` of its methods itself, so they read without parameters, and the type asks for the list": {
-					"clause.case.switch.statements, declaration.type.interface.annotation.public": [
-						"case null, default:\npublic @interface Reserved {\n    String module();\n}"
-					],
-					"clause.catch.statements, declaration.type.interface.annotation.public": [
-						"catch (NumberFormatException _) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.constructor.compact.public.statements, declaration.type.interface.annotation.public": [
-						"public Person {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.constructor.public.statements, declaration.type.interface.annotation.public": [
-						"public B(A this) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.constructor.statements, declaration.type.interface.annotation.public": [
-						"Point() {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.public.statements, declaration.type.interface.annotation.public": [
-						"@bar\npublic void foo() {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.statements, declaration.type.interface.annotation.public": [
-						"void main() {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.static.public.statements, declaration.type.interface.annotation.public": [
-						"public static <S> void anotherMethod(S arg) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.member.method.static.statements, declaration.type.interface.annotation.public": [
-						"static void foo(boolean bar) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.members, declaration.type.interface.annotation.public": [
-						"class Point {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.private.members, declaration.type.interface.annotation.public": [
-						"private class Point {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.public.members, declaration.type.interface.annotation.public": [
-						"public class Point {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.record.members, declaration.type.interface.annotation.public": [
-						"record R() implements I {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.class.record.public.members, declaration.type.interface.annotation.public": [
-						"public record Foo(int bar) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.enum.members, declaration.type.interface.annotation.public": [
-						"enum HandSign {\n    ;\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.interface.annotation.members, declaration.member.method.signature": [
-						"@interface SelfRef {\n    String module();\n}"
-					],
-					"declaration.type.interface.annotation.members, declaration.type.interface.annotation.public": [
-						"@interface SelfRef {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.interface.annotation.public.attributes, attribute": [
-						"@A\npublic @interface Reserved {\n    String module();\n}"
-					],
-					"declaration.type.interface.annotation.public.members, declaration.type.interface.annotation.public": [
-						"public @interface Reserved {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"declaration.type.interface.annotation.public.name, identifier": [
-						"public @interface b {\n    String module();\n}"
-					],
-					"declaration.type.interface.members, declaration.type.interface.annotation.public": [
-						"interface Top {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"file.statements, declaration.type.interface.annotation.public": [
-						"package myVector;\npublic @interface Reserved {\n    String module();\n}\n"
-					],
-					"statement.block.statements, declaration.type.interface.annotation.public": [
-						"{\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.if.alternative, declaration.type.interface.annotation.public": [
-						"if (b) {\n    c();\n} else {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.if.statements, declaration.type.interface.annotation.public": [
-						"if (x) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.loop.counted.statements, declaration.type.interface.annotation.public": [
-						"for (int i = 0, _ = sideEffect(); i < 10; i++) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.loop.for_each.statements, declaration.type.interface.annotation.public": [
-						"for (Order _ : orders) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.loop.while.statements, declaration.type.interface.annotation.public": [
-						"while (count < 11) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.resource.statements, declaration.type.interface.annotation.public": [
-						"try (FileInputStream input = new FileInputStream(\"file.txt\")) {\n    public @interface Reserved {\n        String module();\n    }\n}"
-					],
-					"statement.try.statements, declaration.type.interface.annotation.public": [
-						"try {\n    public @interface Reserved {\n        String module();\n    }\n} catch (NumberFormatException _) {}"
-					]
-				}
-			}
+			"onlyBuild": {}
 		},
 		"unread": [
 			"clause.case.label.default",
@@ -1172,7 +1126,6 @@
 			"declaration.type.interface.private",
 			"declaration.type.interface.protected",
 			"declaration.type.interface.public",
-			"expression.assignment.compound.add",
 			"expression.assignment.compound.bitwise_and",
 			"expression.assignment.compound.bitwise_or",
 			"expression.assignment.compound.bitwise_xor",
@@ -1183,7 +1136,6 @@
 			"expression.assignment.compound.shift_right",
 			"expression.assignment.compound.shift_right_unsigned",
 			"expression.assignment.compound.subtract",
-			"expression.subscript",
 			"expression.unary.bitwise_not",
 			"expression.unary.negation",
 			"expression.unary.not",
@@ -1454,6 +1406,9 @@
 					"statement.loop.for_each.key, literal.character": [
 						"statement.loop.for_each.key takes no literal.character"
 					],
+					"statement.loop.for_each.key, literal.null": [
+						"statement.loop.for_each.key takes no literal.null"
+					],
 					"statement.loop.for_each.key, literal.number.float": [
 						"statement.loop.for_each.key takes no literal.number.float"
 					],
@@ -1547,6 +1502,9 @@
 					"statement.loop.for_each.value, literal.character": [
 						"statement.loop.for_each.value takes no literal.character"
 					],
+					"statement.loop.for_each.value, literal.null": [
+						"statement.loop.for_each.value takes no literal.null"
+					],
 					"statement.loop.for_each.value, literal.number.float": [
 						"statement.loop.for_each.value takes no literal.number.float"
 					],
@@ -1630,7 +1588,6 @@
 			"declaration.function.signature.public",
 			"declaration.member.field.public",
 			"declaration.member.method",
-			"declaration.member.method.private",
 			"declaration.type.definition",
 			"declaration.type.definition.public",
 			"declaration.type.interface",
@@ -1661,7 +1618,6 @@
 			"expression.unary.plus",
 			"literal.boolean",
 			"literal.boolean.false",
-			"literal.null",
 			"literal.number",
 			"literal.number.integer.binary",
 			"literal.number.integer.imaginary.binary",

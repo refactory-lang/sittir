@@ -11,7 +11,8 @@
 (function_item "async" @async)
 (function_item "const" @const)
 (function_item "unsafe" @unsafe)
-(function_item "default" @default)
+((function_item "default" @dropped) (#set! reason "rustc takes default on an item of an impl only, which reads as a method"))
+(method_declaration "default" @default)
 (function_item (extern_modifier) @extern)
 (function_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.function.private
 (function_item (visibility_modifier (visibility_modifier_public))) @declaration.function.public
@@ -23,7 +24,9 @@
 (function_signature_item "async" @async)
 (function_signature_item "const" @const)
 (function_signature_item "unsafe" @unsafe)
-(function_signature_item "default" @default)
+(function_signature_item "safe" @safe)
+((function_signature_item "default" @dropped) (#set! reason "rustc takes default on an item of an impl only, which reads as a method"))
+(signature_method_declaration "default" @default)
 (function_signature_item (extern_modifier) @extern)
 (function_signature_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.function.signature.private
 (function_signature_item (visibility_modifier (visibility_modifier_public))) @declaration.function.signature.public
@@ -41,7 +44,7 @@
 ((signature_method_declaration (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (crate))))) @declaration.member.method.signature.public.crate)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (super))))) @declaration.member.method.signature.public.parent)
 ((signature_method_declaration (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @path))))) @declaration.member.method.signature.public.restricted)
-(impl_item (declaration_list (function_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver))) @declaration.member.method))
+(impl_item (declaration_list (function_item (parameters (parameters_elements . (attributed_parameter content: (self_parameter)) @receiver))) @declaration.member.method))
 ((method_declaration (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.member.method.private)
 ((method_declaration (visibility_modifier (visibility_modifier_public))) @declaration.member.method.public)
 ((method_declaration (visibility_modifier (crate_visibility_modifier))) @declaration.member.method.public.crate)
@@ -173,6 +176,8 @@
 (let_declaration pattern: (_) @name) @declaration.variable
 (static_item) @declaration.variable
 (static_item "static" @static)
+(static_item "unsafe" @unsafe)
+(static_item "safe" @safe)
 (static_item ref: _ @byReference)
 (static_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.variable.private
 (static_item (visibility_modifier (visibility_modifier_public))) @declaration.variable.public
@@ -225,14 +230,12 @@
 (function_signature_item (parameters (parameters_elements item: (_)* @parameters)?))
 (function_type_trait (parameters (parameters_elements item: (_)* @parameters)?))
 (function_type_pointer (parameters (parameters_elements item: (_)* @parameters)?))
-(function_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver)))
-(function_item (parameters (parameters_elements . (attributed_parameter (parameter name: (self))) @receiver)))
+(function_item (parameters (parameters_elements . (attributed_parameter content: (self_parameter)) @receiver)))
+(function_item (parameters (parameters_elements . (attributed_parameter content: (parameter name: (self))) @receiver)))
 (function_item body: (block statements: (_) @statements))
 (function_item body: (block trailing_expression: (_) @trailingExpression))
-(function_signature_item (parameters (parameters_elements . (attributed_parameter (self_parameter)) @receiver)))
-(function_signature_item (parameters (parameters_elements . (attributed_parameter (parameter name: (self))) @receiver)))
-((function_type_trait (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
-((function_type_pointer (parameters (parameters_elements . (attributed_parameter (self_parameter)) @dropped))) (#set! reason "a function pointer type does not declare a receiver"))
+(function_signature_item (parameters (parameters_elements . (attributed_parameter content: (self_parameter)) @receiver)))
+(function_signature_item (parameters (parameters_elements . (attributed_parameter content: (parameter name: (self))) @receiver)))
 (extern_crate_declaration) @declaration.import.crate
 (extern_crate_declaration (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.import.crate.private
 (extern_crate_declaration (visibility_modifier (visibility_modifier_public))) @declaration.import.crate.public
@@ -245,6 +248,9 @@
 
 ; ── statement ──────────────────────────────────────────────────────────────────
 (block) @statement.block
+(labeled_block) @statement.block
+(labeled_block body: (block statements: (_) @statements))
+(labeled_block body: (block trailing_expression: (_) @trailingExpression))
 (if_expression) @statement.if
 (if_expression consequence: (block statements: (_) @statements))
 (if_expression consequence: (block trailing_expression: (_) @trailingExpression))
@@ -287,6 +293,7 @@
 (signature_method_declaration (where_clause (where_predicates item: (_) @bounds)))
 (struct_item_named (where_clause (where_predicates item: (_) @bounds)))
 (struct_item_tuple (where_clause (where_predicates item: (_) @bounds)))
+(struct_item_unit (where_clause (where_predicates item: (_) @bounds)))
 (enum_item (where_clause (where_predicates item: (_) @bounds)))
 (union_item (where_clause (where_predicates item: (_) @bounds)))
 (trait_item (where_clause (where_predicates item: (_) @bounds)))
@@ -333,14 +340,14 @@
 (type_binding) @element.type_binding
 (type_binding name: (_) @associatedType)
 (token_tree) @macro.token_tree
-((token_tree_paren) @macro.token_tree.paren (#set! place transcriber))
-((token_tree_bracket) @macro.token_tree.bracket (#set! place transcriber))
-((token_tree_brace) @macro.token_tree.brace (#set! place transcriber))
+(token_tree_paren) @macro.token_tree.paren.Transcriber
+(token_tree_bracket) @macro.token_tree.bracket.Transcriber
+(token_tree_brace) @macro.token_tree.brace.Transcriber
 (token_tree_pattern) @macro.token_tree
 (token_tree_pattern token_patterns: (_) @tokens)
-((token_tree_pattern_paren) @macro.token_tree.paren (#set! place matcher))
-((token_tree_pattern_bracket) @macro.token_tree.bracket (#set! place matcher))
-((token_tree_pattern_brace) @macro.token_tree.brace (#set! place matcher))
+(token_tree_pattern_paren) @macro.token_tree.paren.Matcher
+(token_tree_pattern_bracket) @macro.token_tree.bracket.Matcher
+(token_tree_pattern_brace) @macro.token_tree.brace.Matcher
 (delim_token_tree) @macro.group
 (delim_token_tree delim_tokens: (_) @tokens)
 (delim_token_tree_paren) @macro.group.paren
@@ -438,7 +445,8 @@
 (range_expression_bounded operator: "...") @expression.range.inclusive.legacy
 (range_expression_bounded operator: "..") @expression.range.exclusive
 (range_expression_lower_bounded !end) @expression.range.exclusive
-(range_expression_upper_bounded !start) @expression.range.exclusive
+(range_expression_upper_bounded operator: "..=") @expression.range.inclusive
+(range_expression_upper_bounded operator: "..") @expression.range.exclusive
 (range_expression_unbounded !start !end) @expression.range.exclusive
 (type_cast_expression) @expression.cast.conversion
 (type_cast_expression value: (_) @expression)
@@ -466,7 +474,7 @@
 (gen_block body: (block statements: (_) @statements))
 (gen_block body: (block trailing_expression: (_) @trailingExpression))
 (generic_function) @expression.instantiation
-((scoped_identifier) @identifier.scoped (#set! place expression))
+(scoped_identifier) @identifier.scoped.Path
 (scoped_identifier path: (_) @qualifier)
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
@@ -476,6 +484,8 @@
 (tuple_struct_pattern (patterns)? @arguments) @pattern.expression.call.construct
 (field_pattern ref: _? @byReference) @pattern.element.struct.field
 (field_pattern name: (_) @member)
+(field_pattern_shorthand (attribute_item)* @attributes)
+(field_pattern_named (attribute_item)* @attributes)
 (remaining_field_pattern) @pattern.element.struct.base
 (slice_pattern (patterns)? @elements) @pattern.expression.collection.slice
 (or_pattern_list) @pattern.expression.binary.logical.or
@@ -553,10 +563,10 @@
 (bounded_type) @type.dynamic.bare
 (bounded_type (bounded_type_elements item: (_) @bounds))
 (macro_type) @type.expression.call.macro
-(bracketed_type) @type.qualified
-((scoped_type_identifier) @identifier.scoped (#set! place type))
+(bracketed_type) @type.expression.member
+(scoped_type_identifier) @identifier.scoped.TypePath
 (scoped_type_identifier path: (_) @qualifier)
-((scoped_type_identifier_in_expression_position) @identifier.scoped (#set! place struct))
+(scoped_type_identifier_in_expression_position) @identifier.scoped.StructPath
 (scoped_type_identifier_in_expression_position path: (_) @qualifier)
 
 ; ── literal ────────────────────────────────────────────────────────────────────
@@ -630,7 +640,9 @@
 ["for" "while" "loop"] @keyword.repeat
 ["return" "break" "continue"] @keyword.return
 ["pub"] @keyword.visibility
-["async" "unsafe" "const" "static" "move" "dyn"] @keyword.modifier
+["async" "unsafe" "const" "static" "move"] @keyword.modifier
+(abstract_type "impl" @type.keyword.modifier)
+(dynamic_type "dyn" @type.keyword.modifier)
 (mutable_specifier) @keyword.modifier
 ["as" "in" "where"] @keyword.operator
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket

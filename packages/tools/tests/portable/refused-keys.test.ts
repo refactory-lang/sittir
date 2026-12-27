@@ -40,7 +40,7 @@ describe.each(['off', 'runtime'] as const)('a build refuses what its path does n
 		['typescript', "a class member's modifier", classOf({ ...TS_METHOD, $modifiers: ['asynch'] }), 'declaration.member.method builds no modifier asynch'],
 		['rust', 'a modifier no path has', { $path: 'declaration.function', name: 'f', parameters: [], statements: [], $modifiers: ['asynch'] }, 'declaration.function builds no modifier asynch'],
 		['python', 'a modifier on a value', { $path: 'literal.number.integer', $value: 1, $modifiers: ['nope'] }, 'literal.number.integer builds no modifier nope'],
-		['python', 'a fact no path has', { ...PY_FUNCTION, $at: { nope: { in: 'decorators', index: 0 } } }, 'declaration.function: $at names nope, which it does not set'],
+		['python', 'a fact no path has', { ...PY_FUNCTION, $at: { nope: { in: 'attributes', index: 0 } } }, 'declaration.function: $at names nope, which it does not set'],
 		['python', 'a misspelled key', { ...PY_FUNCTION, $modifers: ['async'] }, 'declaration.function has no slot $modifers']
 	])('%s: %s', async (grammar, _named, structure, message) => {
 		using engine = await portable(grammar);

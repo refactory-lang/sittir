@@ -65,4 +65,14 @@ describe('the generated test of a kind holding a child with a required choice', 
 		const render = block?.cases.find((each) => each.title === 'render produces non-empty string');
 		expect(render?.statements.map((statement) => (statement.kind === 'expectation' ? statement.matcher.kind : statement.kind))).toContain('toBeGreaterThanZero');
 	});
+
+	it('asserts it for a kind that may hold itself, since every node of it ends in text', () => {
+		const holding = (name: string, ...kinds: string[]) => ({ type: 'FIELD', name, content: choice(...kinds.map(sym)) });
+		const { nodeMap, generatedIdTables } = assemblePredicted(
+			predictedRawGrammarOf({ root: sym('host'), host: holding('content', 'word', 'pair'), pair: seq(holding('left', 'host'), holding('right', 'host')), word: { type: 'PATTERN', value: '[a-z]+' } } as never)
+		);
+		const renderBodies = new Map([['host', slot('content')], ['pair', [...slot('left'), ...slot('right')]]]);
+		const block = nodeTestsEmitInput({ grammar: 'synth', nodeMap, generatedIdTables, renderBodies }).blocks.find((each) => each.title === 'host');
+		expect(block?.cases.map((each) => each.title)).toContain('render produces non-empty string');
+	});
 });

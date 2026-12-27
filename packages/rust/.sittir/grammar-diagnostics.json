@@ -87,48 +87,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _attributed_parameter, _wildcard_pattern on ')' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_attributed_parameter",
-          "_wildcard_pattern"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_attributed_parameter"
-        ],
-        [
-          "_wildcard_pattern",
-          "_pattern"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'fn'",
-          "identifier",
-          "'('",
-          "identifier",
-          "'('",
-          "'_'"
-        ],
-        "lookahead": "')'",
-        "interpretations": [
-          "_attributed_parameter",
-          "_wildcard_pattern"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
     "message": "conflict between _dynamic_type_elements on '+' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -155,6 +113,44 @@
         "interpretations": [
           "_dynamic_type_elements",
           "_dynamic_type_elements"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _expression_except_range, shorthand_field_initializer on '}' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_expression_except_range",
+          "shorthand_field_initializer"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_expression_except_range"
+        ],
+        [
+          "shorthand_field_initializer"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'gen'",
+          "'{'",
+          "identifier"
+        ],
+        "lookahead": "'}'",
+        "interpretations": [
+          "_expression_except_range",
+          "shorthand_field_initializer"
         ]
       }
     }
@@ -228,8 +224,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'('",
           "'u8'"
@@ -272,8 +268,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'('",
           "'u8'"
@@ -282,6 +278,48 @@
         "interpretations": [
           "_primitive_type",
           "_pattern_without_range_or_rest"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _statement, shorthand_field_initializer, field_initializer on '#' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_statement",
+          "shorthand_field_initializer",
+          "field_initializer"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_statement"
+        ],
+        [
+          "shorthand_field_initializer"
+        ],
+        [
+          "field_initializer"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'gen'",
+          "'{'",
+          "attribute_item"
+        ],
+        "lookahead": "'#'",
+        "interpretations": [
+          "_statement",
+          "shorthand_field_initializer_repeat1"
         ]
       }
     }
@@ -359,11 +397,11 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'('",
-          "identifier"
+          "'union'"
         ],
         "lookahead": "')'",
         "interpretations": [
@@ -404,7 +442,7 @@
         "symbolSequence": [
           "'impl'",
           "'('",
-          "identifier"
+          "'union'"
         ],
         "lookahead": "')'",
         "interpretations": [
@@ -441,11 +479,11 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'('",
-          "identifier"
+          "'union'"
         ],
         "lookahead": "','",
         "interpretations": [
@@ -484,8 +522,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'('",
           "macro_invocation"
@@ -529,8 +567,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'('",
           "'&'",
@@ -542,6 +580,49 @@
           "_type",
           "_pattern_without_range",
           "mut_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _wildcard_pattern, _function_type_parameter on ')' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_wildcard_pattern",
+          "_function_type_parameter"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_wildcard_pattern",
+          "_pattern"
+        ],
+        [
+          "_function_type_parameter",
+          "attributed_parameter"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'impl'",
+          "'union'",
+          "'('",
+          "'union'",
+          "'('",
+          "'_'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_wildcard_pattern",
+          "_function_type_parameter"
         ]
       }
     }
@@ -582,6 +663,44 @@
         "interpretations": [
           "_binding_subpattern",
           "captured_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between field_initializer_list, block on ';' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "field_initializer_list",
+          "block"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "field_initializer_list"
+        ],
+        [
+          "block"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'gen'",
+          "'{'",
+          "'}'"
+        ],
+        "lookahead": "';'",
+        "interpretations": [
+          "field_initializer_list",
+          "block"
         ]
       }
     }
@@ -650,11 +769,11 @@
       "conflict": {
         "symbolSequence": [
           "'union'",
-          "identifier",
+          "'union'",
           "'where'",
           "_function_type_pointer_optional1",
           "'fn'",
-          "parameters"
+          "_function_type_parameters"
         ],
         "lookahead": "':'",
         "interpretations": [
@@ -691,7 +810,7 @@
       "conflict": {
         "symbolSequence": [
           "'union'",
-          "identifier",
+          "'union'",
           "'where'",
           "'for'",
           "type_parameters"
@@ -701,49 +820,8 @@
           "higher_ranked_trait_bound",
           "higher_ranked_trait_bound",
           "higher_ranked_trait_bound",
+          "higher_ranked_trait_bound",
           "_function_type_pointer_optional1"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "conflict between parameters, tuple_struct_pattern on ')' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "parameters",
-          "tuple_struct_pattern"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "parameters"
-        ],
-        [
-          "tuple_struct_pattern"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'fn'",
-          "identifier",
-          "'('",
-          "'('",
-          "identifier",
-          "'('",
-          "')'"
-        ],
-        "lookahead": "')'",
-        "interpretations": [
-          "parameters",
-          "tuple_struct_pattern"
         ]
       }
     }
@@ -774,16 +852,59 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'::'",
-          "identifier"
+          "'union'"
         ],
         "lookahead": "'('",
         "interpretations": [
           "scoped_identifier",
           "scoped_type_identifier"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between tuple_struct_pattern, _function_type_parameters on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "tuple_struct_pattern",
+          "_function_type_parameters"
+        ]
+      },
+      "step": "upstream-declared",
+      "sourceChains": [
+        [
+          "tuple_struct_pattern"
+        ],
+        [
+          "_function_type_parameters",
+          "parameters"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'impl'",
+          "'union'",
+          "'('",
+          "'('",
+          "'union'",
+          "'('",
+          "')'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_function_type_parameters",
+          "tuple_struct_pattern"
         ]
       }
     }
@@ -814,8 +935,8 @@
       ],
       "conflict": {
         "symbolSequence": [
-          "'fn'",
-          "identifier",
+          "'impl'",
+          "'union'",
           "'('",
           "'('",
           "'('",
@@ -860,13 +981,18 @@
       "conflict": {
         "symbolSequence": [
           "'struct'",
-          "identifier",
+          "'union'",
           "'('",
           "crate"
         ],
         "lookahead": "'::'",
         "interpretations": [
           "visibility_modifier",
+          "scoped_identifier",
+          "scoped_identifier",
+          "scoped_identifier",
+          "scoped_identifier",
+          "scoped_identifier",
           "scoped_identifier",
           "scoped_identifier",
           "scoped_type_identifier"
@@ -898,7 +1024,7 @@
       "conflict": {
         "symbolSequence": [
           "'struct'",
-          "identifier",
+          "'union'",
           "'('",
           "'pub'"
         ],
@@ -1223,38 +1349,6 @@
     "severity": "info",
     "canProceed": true,
     "slotName": "type",
-    "message": "pattern.expression.call.construct.type: each of its kinds holds identifier.qualified under a different narrowing, so it takes only what every one admits: QualifiedIdentifierInExpression & QualifiedIdentifierInStruct"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.binary is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.hex is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.struct.field.name: literal.number.integer.octal is a path the slot's type admits that arm 281's seats don't place, though another arm of element.struct.field does"
+    "message": "pattern.expression.call.construct.type: each of its kinds holds identifier.qualified under a different narrowing, so it takes only what every one admits: ScopedIdentifier & ScopedTypeIdentifierInExpressionPosition"
   }
 ]

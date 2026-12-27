@@ -327,6 +327,9 @@ export const buildSwitchStatementRule = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchStatementRule ?? O.buildSwitchStatementRule
 );
 export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
+export const buildModuleImportDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildModuleImportDeclaration ?? O.buildModuleImportDeclaration
+);
 export const buildWildcardBound = /* @__PURE__ */ dispatched(
 	() => records()?.buildWildcardBound ?? O.buildWildcardBound
 );

@@ -67,12 +67,12 @@ const z = `pre${x}mid\n${y}post`;
           (identifier))
         (string_fragment)))))
 
-==================================
+================================================================================
 Ambient declarations with for-let
-==================================
+================================================================================
 
 declare class Error {
-  constructor: Function
+  ctor: Function
 }
 
 declare var foo: number;
@@ -127,7 +127,7 @@ declare module Foo {
   finally { }
 }
 
----
+--------------------------------------------------------------------------------
 
 (program
   (ambient_declaration
@@ -214,16 +214,15 @@ declare module Foo {
     (class_declaration
       (identifier)
       (class_body
-        (class_body_member_declaration
-          (method_signature_plain
-            (identifier)
-            (formal_parameters
-              (formal_parameters_elements
-                (required_parameter
-                  (lhs_expression
-                    (identifier))
-                  (type_annotation
-                    (predefined_type)))))))
+        (constructor_signature
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type))))))
         (class_body_member_declaration
           (public_field_definition_plain
             (identifier)
@@ -241,8 +240,8 @@ declare module Foo {
       (qualified_identifier
         (identifier)
         (identifier))
-      (statement_block
-        (export_statement_default_declaration
+      (module_block
+        (exported_declaration_plain
           (variable_declaration
             (variable_declarator_plain
               (identifier)))))))
@@ -250,7 +249,7 @@ declare module Foo {
   (ambient_declaration
     (module
       (identifier)
-      (statement_block
+      (module_block
         (break_statement)
         (continue_statement)
         (debugger_statement)
@@ -375,10 +374,9 @@ export type * from './x.ts';
 ---
 
 (program
-  (export_statement_default_from
-    (export_statement_default_from_all
-      (string_single
-        (string_fragment)))))
+  (export_declaration_all
+    (string_single
+      (string_fragment))))
 
 =============================
 Type-only namespace re-export
@@ -389,12 +387,11 @@ export type * as ns from './y.ts';
 ---
 
 (program
-  (export_statement_default_from
-    (export_statement_default_from_namespace
-      (namespace_export
-        (identifier))
-      (string_single
-        (string_fragment)))))
+  (export_declaration_namespace
+    (namespace_export
+      (identifier))
+    (string_single
+      (string_fragment))))
 
 =====================================
 Type-only export clause with a source
@@ -405,14 +402,13 @@ export type { A } from './z.ts';
 ---
 
 (program
-  (export_statement_default_from
-    (export_statement_default_from_named
-      (export_clause
-        (export_specifiers
-          (export_specifier
-            (identifier))))
-      (string_single
-        (string_fragment)))))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))))
+    (string_single
+      (string_fragment))))
 
 =============================================================
 Unions and intersections, with and without a leading operator
@@ -552,9 +548,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_double
         (string_fragment))))
@@ -563,9 +559,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_double
         (string_fragment))))
@@ -574,7 +570,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_renamed
+            (import_specifier
               (identifier)
               (identifier)))))
       (string_double
@@ -587,9 +583,9 @@ import type, {addUser, type User} from './User.js';
           (import_clause_group
             (named_imports
               (import_specifiers
-                (import_specifier_name
+                (import_specifier
                   (identifier))
-                (import_specifier_name
+                (import_specifier
                   (identifier)))))))
       (string_single
         (string_fragment))))
@@ -608,7 +604,7 @@ import type, {addUser, type User} from './User.js';
           (import_clause_group
             (named_imports
               (import_specifiers
-                (import_specifier_name
+                (import_specifier
                   (identifier)))))))
       (string_single
         (string_fragment))))
@@ -617,7 +613,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_single
         (string_fragment))))
@@ -626,7 +622,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_renamed
+            (import_specifier
               (identifier)
               (identifier)))))
       (string_single
@@ -636,7 +632,7 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_renamed
+            (import_specifier
               (identifier)
               (identifier)))))
       (string_single
@@ -646,9 +642,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_single
         (string_fragment))))
@@ -657,9 +653,9 @@ import type, {addUser, type User} from './User.js';
       (import_clause
         (named_imports
           (import_specifiers
-            (import_specifier_name
+            (import_specifier
               (identifier))
-            (import_specifier_name
+            (import_specifier
               (identifier)))))
       (string_single
         (string_fragment))))
@@ -671,9 +667,9 @@ import type, {addUser, type User} from './User.js';
           (import_clause_group
             (named_imports
               (import_specifiers
-                (import_specifier_name
+                (import_specifier
                   (identifier))
-                (import_specifier_name
+                (import_specifier
                   (identifier)))))))
       (string_single
         (string_fragment)))))
@@ -896,12 +892,12 @@ import type z = require("m");
 --------------------------------------------------------------------------------
 
 (program
-  (export_statement_default_declaration
+  (exported_declaration_plain
     (import_alias_external_module_reference
       (identifier)
       (string_double
         (string_fragment))))
-  (export_statement_default_declaration
+  (exported_declaration_plain
     (import_alias_external_module_reference
       (identifier)
       (string_double
@@ -952,3 +948,1507 @@ const range = (document as any).selection.createRange()
           (identifier))
         (arguments)))
     (automatic_semicolon)))
+
+================================================================================
+Interface with a generic method signature, not an export
+================================================================================
+
+export interface Foo {
+  OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (exported_declaration_plain
+    (interface_declaration
+      (identifier)
+      (interface_body
+        (object_type_content
+          (method_signature_plain
+            (identifier)
+            (type_parameters
+              (type_parameters_elements
+                (type_parameter
+                  (identifier))
+                (type_parameter
+                  (identifier))))
+            (formal_parameters
+              (formal_parameters_elements
+                (required_parameter
+                  (lhs_expression
+                    (identifier))
+                  (type_annotation
+                    (generic_type
+                      (qualified_identifier
+                        (identifier)
+                        (identifier))
+                      (type_arguments
+                        (types
+                          (identifier)
+                          (identifier))))))))
+            (type_annotation
+              (generic_type
+                (identifier)
+                (type_arguments
+                  (types
+                    (identifier)
+                    (identifier)))))))))))
+
+================================================================================
+Object type with commas, not Flow's exact one
+================================================================================
+
+type BrowserStats = {
+  url: string,
+  ms: number
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (type_alias_declaration
+    (identifier)
+    (object_type
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)))
+    (automatic_semicolon)))
+
+================================================================================
+A minus before a minus in a template, and a negative number in a template type
+================================================================================
+
+x = a < (`${- -b}`);
+type T = D<`${-1}`>;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (template_string
+            (template_substitution
+              (unary_expression
+                (unary_expression
+                  (identifier)))))))))
+  (type_alias_declaration
+    (identifier)
+    (generic_type
+      (identifier)
+      (type_arguments
+        (types
+          (template_literal_type
+            (template_type
+              (literal_type
+                (literal_type_negative_number
+                  (number_decimal))))))))))
+
+================================================================================
+Type members on their own lines
+================================================================================
+
+interface I {
+  <T>(x: T): T
+  <U>(y: U): U
+}
+type T = {
+  x: number
+  <B>(y: B): B
+};
+type T = {
+  new (): Date
+  <B>(y: B): B
+};
+class C {
+  m
+  (x: number) {}
+}
+x = a
+<b;
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon)
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (type_alias_declaration
+    (identifier)
+    (object_type
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (type_alias_declaration
+    (identifier)
+    (object_type
+      (object_type_content
+        (construct_signature
+          (formal_parameters)
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon)
+        (call_signature
+          (type_parameters
+            (type_parameters_elements
+              (type_parameter
+                (identifier))))
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type)))))
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (identifier)))))
+
+================================================================================
+`bigint` as a built-in type and as a name
+================================================================================
+
+function f(bigint: bigint): bigint { return bigint; }
+let y = { bigint: 1n };
+type T = [bigint: string, bigint?: bigint];
+namespace bigint { export type A = 1 }
+let x: bigint.A;
+interface I extends bigint {}
+x = y as bigint < 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (formal_parameters
+      (formal_parameters_elements
+        (required_parameter
+          (lhs_expression
+            (identifier))
+          (type_annotation
+            (predefined_type)))))
+    (type_annotation
+      (predefined_type))
+    (statement_block
+      (return_statement
+        (identifier))
+      (automatic_semicolon))
+    (automatic_semicolon))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (object
+        (object_properties
+          (pair
+            (identifier)
+            (number_bigint_decimal))))))
+  (type_alias_declaration
+    (identifier)
+    (tuple_type
+      (tuple_type_members
+        (tuple_parameter
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (optional_tuple_parameter
+          (identifier)
+          (type_annotation
+            (predefined_type))))))
+  (internal_module
+    (identifier)
+    (statement_block
+      (exported_declaration_plain
+        (type_alias_declaration
+          (identifier)
+          (literal_type
+            (number_decimal))
+          (automatic_semicolon)))
+      (automatic_semicolon)))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (type_annotation
+        (qualified_identifier
+          (identifier)
+          (identifier)))))
+  (interface_declaration
+    (identifier)
+    (extends_type_clause
+      (identifier))
+    (interface_body))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (as_expression
+          (identifier)
+          (predefined_type))
+        (number_decimal)))))
+
+================================================================================
+`type`, `as` and `from` as exported and imported names
+================================================================================
+
+export { type } from "m";
+export { type as x } from "m";
+export { type as as } from "m";
+export { type as as as } from "m";
+export { type, x } from "m";
+import { type as } from "m";
+import { type as as x } from "m";
+import type from from "m";
+import type = N.x;
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier)
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier)
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier)
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))
+        (reexport_specifier
+          (identifier))))
+    (string_double
+      (string_fragment)))
+  (import_statement
+    (import_statement_clause
+      (import_clause
+        (named_imports
+          (import_specifiers
+            (import_specifier
+              (identifier)))))
+      (string_double
+        (string_fragment))))
+  (import_statement
+    (import_statement_clause
+      (import_clause
+        (named_imports
+          (import_specifiers
+            (import_specifier
+              (identifier)
+              (identifier)))))
+      (string_double
+        (string_fragment))))
+  (import_statement
+    (import_statement_clause
+      (import_clause
+        (import_clause_default_import
+          (identifier)))
+      (string_double
+        (string_fragment))))
+  (import_alias_entity_name
+    (identifier)
+    (qualified_identifier
+      (identifier)
+      (identifier))))
+
+================================================================================
+Variance annotations on type parameters
+================================================================================
+
+interface I<in T, out U, in out V> {}
+class C<const in T extends A, out U = B> {}
+class D<in const T, const out U> {}
+interface I<out, T = out> {}
+interface I<in out out> {}
+type M<T> = { [K in keyof T]: T[K] };
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (out_modifier)
+          (identifier))
+        (type_parameter
+          (out_modifier)
+          (identifier))))
+    (interface_body))
+  (class_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier)
+          (constraint
+            (identifier)))
+        (type_parameter
+          (out_modifier)
+          (identifier)
+          (default_type
+            (identifier)))))
+    (class_body)
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (out_modifier)
+          (identifier))))
+    (class_body)
+    (automatic_semicolon))
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))
+        (type_parameter
+          (identifier)
+          (default_type
+            (identifier)))))
+    (interface_body))
+  (interface_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (out_modifier)
+          (identifier))))
+    (interface_body))
+  (type_alias_declaration
+    (identifier)
+    (type_parameters
+      (type_parameters_elements
+        (type_parameter
+          (identifier))))
+    (mapped_type
+      (mapped_type_type_parameter
+        (identifier)
+        (index_type_query
+          (identifier)))
+      (type_annotation
+        (lookup_type
+          (identifier)
+          (identifier)))
+      (automatic_semicolon))))
+
+================================================================================
+`global` in a declared module
+================================================================================
+
+declare module "m" { global { let x: number; } }
+declare module "m" {
+  import a from "b";
+  global {
+    interface A {}
+  }
+  export { a };
+}
+declare module "m" { let global: number; interface A { global: number } }
+declare global { let x: number; }
+
+--------------------------------------------------------------------------------
+
+(program
+  (ambient_declaration
+    (module
+      (string_double
+        (string_fragment))
+      (module_block
+        (global_module_declaration
+          (statement_block
+            (lexical_declaration
+              (variable_declarator_plain
+                (identifier)
+                (type_annotation
+                  (predefined_type))))
+            (automatic_semicolon)))
+        (automatic_semicolon))))
+  (ambient_declaration
+    (module
+      (string_double
+        (string_fragment))
+      (module_block
+        (import_statement
+          (import_statement_clause
+            (import_clause
+              (import_clause_default_import
+                (identifier)))
+            (string_double
+              (string_fragment))))
+        (global_module_declaration
+          (statement_block
+            (interface_declaration
+              (identifier)
+              (interface_body))
+            (automatic_semicolon)))
+        (export_declaration_named
+          (export_clause
+            (export_specifiers
+              (export_specifier
+                (identifier)))))
+        (automatic_semicolon))))
+  (ambient_declaration
+    (module
+      (string_double
+        (string_fragment))
+      (module_block
+        (lexical_declaration
+          (variable_declarator_plain
+            (identifier)
+            (type_annotation
+              (predefined_type))))
+        (interface_declaration
+          (identifier)
+          (interface_body
+            (object_type_content
+              (property_signature
+                (identifier)
+                (type_annotation
+                  (predefined_type)))
+              (automatic_semicolon))))
+        (automatic_semicolon))))
+  (ambient_declaration
+    (global_module_declaration
+      (statement_block
+        (lexical_declaration
+          (variable_declarator_plain
+            (identifier)
+            (type_annotation
+              (predefined_type))))
+        (automatic_semicolon)))))
+
+================================================================================
+Type arguments before an operator
+================================================================================
+
+a<T> == b;
+a<T> && b;
+a<T> + b;
+a<T> <= b;
+a<T> << b;
+a<T>(b);
+x = a<T>;
+(a<T>) > b;
+new A<T>() > b;
+a<T>> b;
+new A<T>>> b;
+x = a<b<c>>;
+for (let i = 0; i < n >> 1; i++) {}
+f(a < b, c > d);
+x as B<T> > c;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (binary_expression_default
+        (identifier)
+        (identifier))
+      (unary_expression
+        (identifier))))
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))
+      (identifier)))
+  (expression_statement
+    (call_expression_call
+      (identifier)
+      (type_arguments
+        (types
+          (identifier)))
+      (arguments
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier))))))
+  (expression_statement
+    (binary_expression_default
+      (parenthesized_expression
+        (instantiation_expression
+          (identifier)
+          (type_arguments
+            (types
+              (identifier)))))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (new_expression
+        (identifier)
+        (type_arguments
+          (types
+            (identifier)))
+        (arguments))
+      (identifier)))
+  (expression_statement
+    (binary_expression_default
+      (identifier)
+      (binary_expression_default
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (binary_expression_default
+      (new_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (instantiation_expression
+        (identifier)
+        (type_arguments
+          (types
+            (generic_type
+              (identifier)
+              (type_arguments
+                (types
+                  (identifier)))))))))
+  (for_statement
+    (for_initializer_block_scoped
+      (variable_declarator_plain
+        (identifier)
+        (number_decimal)))
+    (binary_expression_default
+      (identifier)
+      (binary_expression_default
+        (identifier)
+        (number_decimal)))
+    (update_expression_postfix
+      (identifier))
+    (statement_block
+      (automatic_semicolon)))
+  (expression_statement
+    (call_expression_call
+      (identifier)
+      (arguments
+        (binary_expression_default
+          (identifier)
+          (identifier))
+        (binary_expression_default
+          (identifier)
+          (identifier)))))
+  (expression_statement
+    (binary_expression_default
+      (as_expression
+        (identifier)
+        (generic_type
+          (identifier)
+          (type_arguments
+            (types
+              (identifier)))))
+      (identifier))))
+
+================================================================================
+Receivers of functions
+================================================================================
+
+function f(this: string) {}
+let g = function (this: string) {};
+class C { m(this: C) {} }
+let o = { m(this: string) {}, constructor(this: string) {} };
+type F = (this: string) => void;
+interface I { (this: string): void; m(this: string): void }
+let f = (a: number) => this;
+
+--------------------------------------------------------------------------------
+
+(program
+  (function_declaration
+    (identifier)
+    (formal_parameters
+      (formal_parameters_elements_receiver
+        (receiver_parameter_declaration
+          (this)
+          (type_annotation
+            (predefined_type)))))
+    (statement_block
+      (automatic_semicolon))
+    (automatic_semicolon))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (function_expression
+        (formal_parameters
+          (formal_parameters_elements_receiver
+            (receiver_parameter_declaration
+              (this)
+              (type_annotation
+                (predefined_type)))))
+        (statement_block))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements_receiver
+              (receiver_parameter_declaration
+                (this)
+                (type_annotation
+                  (identifier)))))
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (object
+        (object_properties
+          (method_definition_plain
+            (identifier)
+            (formal_parameters
+              (formal_parameters_elements_receiver
+                (receiver_parameter_declaration
+                  (this)
+                  (type_annotation
+                    (predefined_type)))))
+            (statement_block))
+          (method_definition_plain
+            (identifier)
+            (formal_parameters
+              (formal_parameters_elements_receiver
+                (receiver_parameter_declaration
+                  (this)
+                  (type_annotation
+                    (predefined_type)))))
+            (statement_block
+              (automatic_semicolon)))))))
+  (type_alias_declaration
+    (identifier)
+    (function_type
+      (formal_parameters
+        (formal_parameters_elements_receiver
+          (receiver_parameter_declaration
+            (this)
+            (type_annotation
+              (predefined_type)))))
+      (predefined_type)))
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements_receiver
+              (receiver_parameter_declaration
+                (this)
+                (type_annotation
+                  (predefined_type)))))
+          (type_annotation
+            (predefined_type)))
+        (method_signature_plain
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements_receiver
+              (receiver_parameter_declaration
+                (this)
+                (type_annotation
+                  (predefined_type)))))
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (arrow_function
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type))))))
+        (this)))))
+
+================================================================================
+Constructors of classes
+================================================================================
+
+class C { constructor(private a: string, readonly b?: number) {} }
+class C { constructor(a: string); constructor(a?: string) {} }
+declare class C { private constructor(); }
+declare class D { protected constructor(a: string); }
+declare class E { public constructor(); }
+class C {
+  constructor
+  () {}
+}
+interface I { constructor: Function }
+let o = { constructor: 1 };
+x.constructor = 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (required_parameter
+              (accessibility_modifier)
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))
+            (optional_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))))
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_signature
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (required_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type))))))
+      (constructor_declaration
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (optional_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))))
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (ambient_declaration
+    (class_declaration
+      (identifier)
+      (class_body
+        (constructor_signature
+          (accessibility_modifier)
+          (identifier)
+          (formal_parameters)))
+      (automatic_semicolon)))
+  (ambient_declaration
+    (class_declaration
+      (identifier)
+      (class_body
+        (constructor_signature
+          (accessibility_modifier)
+          (identifier)
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))
+                (type_annotation
+                  (predefined_type)))))))
+      (automatic_semicolon)))
+  (ambient_declaration
+    (class_declaration
+      (identifier)
+      (class_body
+        (constructor_signature
+          (accessibility_modifier)
+          (identifier)
+          (formal_parameters)))
+      (automatic_semicolon)))
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (identifier)
+        (formal_parameters)
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (identifier)))
+        (automatic_semicolon))))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (object
+        (object_properties
+          (pair
+            (identifier)
+            (number_decimal))))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (member_expression
+          (identifier)
+          (identifier)))
+      (number_decimal))))
+
+================================================================================
+Line breaks before in, instanceof and after return
+================================================================================
+
+interface I {
+  a: string
+  in_x: number
+  in1: number
+  instanceof_x: number
+}
+interface I {
+  a: string
+  in: number
+  instanceof: number
+}
+class C {
+  a = 1
+  in_x = 2
+  b: number
+  in = 3
+  m(): void
+  instanceof() {}
+}
+a
+in_x = 1
+b
+instanceof1()
+x = a
+in b
+y = a
+instanceof b
+for (let x
+in y) {}
+for (var x
+in y) {}
+for (x
+in y) {}
+const f = (a) =>
+  a;
+const f = (a)
+: T => a;
+type F = (a: A)
+=> T;
+type G = (a)
+=> T;
+let x: ()
+=> T;
+type H = new (a)
+=> T;
+throw a
+  .b(
+    c
+  );
+function f() {
+  return
+  +x;
+  return
+  `x`;
+  return
+  /x/;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))))
+  (interface_declaration
+    (identifier)
+    (interface_body
+      (object_type_content
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon)
+        (property_signature
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (number_decimal))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (number_decimal))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (public_field_definition_plain
+          (identifier)
+          (number_decimal))
+        (automatic_semicolon))
+      (class_body_member_declaration
+        (method_signature_plain
+          (identifier)
+          (formal_parameters)
+          (type_annotation
+            (predefined_type)))
+        (automatic_semicolon))
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon))
+  (expression_statement
+    (identifier)
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (number_decimal))
+    (automatic_semicolon))
+  (expression_statement
+    (identifier)
+    (automatic_semicolon))
+  (expression_statement
+    (call_expression_call
+      (identifier)
+      (arguments))
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_in
+        (identifier)
+        (identifier)))
+    (automatic_semicolon))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (identifier)))
+    (automatic_semicolon))
+  (for_in_statement
+    (for_declaration_block_scoped
+      (for_binding
+        (identifier))
+      (automatic_semicolon))
+    (identifier)
+    (statement_block
+      (automatic_semicolon)))
+  (for_in_statement
+    (for_declaration_function_scoped
+      (for_binding
+        (identifier)))
+    (identifier)
+    (statement_block
+      (automatic_semicolon)))
+  (for_in_statement
+    (lhs_expression
+      (identifier))
+    (identifier)
+    (statement_block
+      (automatic_semicolon)))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (arrow_function
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier))))))
+        (identifier))))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (arrow_function
+        (call_signature
+          (formal_parameters
+            (formal_parameters_elements
+              (required_parameter
+                (lhs_expression
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
+        (identifier))))
+  (type_alias_declaration
+    (identifier)
+    (function_type
+      (formal_parameters
+        (formal_parameters_elements
+          (required_parameter
+            (lhs_expression
+              (identifier))
+            (type_annotation
+              (identifier)))))
+      (identifier)))
+  (type_alias_declaration
+    (identifier)
+    (function_type
+      (formal_parameters
+        (formal_parameters_elements
+          (required_parameter
+            (lhs_expression
+              (identifier)))))
+      (identifier)))
+  (lexical_declaration
+    (variable_declarator_plain
+      (identifier)
+      (type_annotation
+        (function_type
+          (formal_parameters)
+          (identifier)))))
+  (type_alias_declaration
+    (identifier)
+    (constructor_type
+      (formal_parameters
+        (formal_parameters_elements
+          (required_parameter
+            (lhs_expression
+              (identifier)))))
+      (identifier)))
+  (throw_statement
+    (call_expression_call
+      (member_expression
+        (identifier)
+        (identifier))
+      (arguments
+        (identifier))))
+  (function_declaration
+    (identifier)
+    (formal_parameters)
+    (statement_block
+      (return_statement
+        (automatic_semicolon))
+      (expression_statement
+        (unary_expression
+          (identifier)))
+      (return_statement
+        (automatic_semicolon))
+      (expression_statement
+        (template_string
+          (string_fragment)))
+      (return_statement
+        (automatic_semicolon))
+      (expression_statement
+        (regex
+          (regex_pattern)))
+      (automatic_semicolon))
+    (automatic_semicolon)))
+
+================================================================================
+Exports and constructions with a line break inside
+================================================================================
+
+export
+function f() {}
+export
+{ a };
+export
+default 1;
+x = new
+A();
+new
+A();
+x.export.new;
+y = { export: 1, new: 2 };
+class A {
+  export() {}
+  new() {}
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (exported_declaration_plain
+    (function_declaration
+      (identifier)
+      (formal_parameters)
+      (statement_block
+        (automatic_semicolon))
+      (automatic_semicolon)))
+  (export_declaration_named
+    (export_clause
+      (export_specifiers
+        (export_specifier
+          (identifier)))))
+  (export_assignment_default
+    (number_decimal))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (new_expression
+        (identifier)
+        (arguments))))
+  (expression_statement
+    (new_expression
+      (identifier)
+      (arguments)))
+  (expression_statement
+    (member_expression
+      (member_expression
+        (identifier)
+        (identifier))
+      (identifier)))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (object
+        (object_properties
+          (pair
+            (identifier)
+            (number_decimal))
+          (pair
+            (identifier)
+            (number_decimal))))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon))
+      (class_body_member_method
+        (method_definition_plain
+          (identifier)
+          (formal_parameters)
+          (statement_block
+            (automatic_semicolon)))
+        (automatic_semicolon)))
+    (automatic_semicolon)))
+
+================================================================================
+A conditional whose value starts with a point
+================================================================================
+
+x = a?.5:b;
+y = a?.b ? c : d;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (ternary_expression
+        (identifier)
+        (number_float_leading_point)
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (ternary_expression
+        (member_expression
+          (identifier)
+          (optional_chain)
+          (identifier))
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Decorated constructors
+================================================================================
+
+class A { @d constructor() {} }
+class B { @d @e() public constructor(a: string); @d constructor(a?: string) {} }
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (decorator
+          (identifier))
+        (identifier)
+        (formal_parameters)
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon))
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_signature
+        (decorator
+          (identifier))
+        (decorator
+          (decorator_call_expression
+            (identifier)
+            (arguments)))
+        (accessibility_modifier)
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (required_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type))))))
+      (constructor_declaration
+        (decorator
+          (identifier))
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (optional_parameter
+              (lhs_expression
+                (identifier))
+              (type_annotation
+                (predefined_type)))))
+        (statement_block
+          (automatic_semicolon))))
+    (automatic_semicolon)))
+
+================================================================================
+Exports of nothing, of everything and of names
+================================================================================
+
+export {};
+export {} from "m";
+export * from "m";
+export * as ns from "m";
+export { a };
+export { a } from "m";
+
+--------------------------------------------------------------------------------
+
+(program
+  (export_declaration_named
+    (export_clause))
+  (export_declaration_from
+    (reexport_clause)
+    (string_double
+      (string_fragment)))
+  (export_declaration_all
+    (string_double
+      (string_fragment)))
+  (export_declaration_namespace
+    (namespace_export
+      (identifier))
+    (string_double
+      (string_fragment)))
+  (export_declaration_named
+    (export_clause
+      (export_specifiers
+        (export_specifier
+          (identifier)))))
+  (export_declaration_from
+    (reexport_clause
+      (reexport_specifiers
+        (reexport_specifier
+          (identifier))))
+    (string_double
+      (string_fragment))))

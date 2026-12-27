@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../utils.ts';
+import type { SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Clause {
 	export interface Comprehension<G extends GrammarMap, K extends Under<'clause.comprehension'> = 'clause.comprehension'> extends SubKindOf<V.Clause<G, K>> {
@@ -10,16 +10,15 @@ export namespace Clause {
 		export interface For<G extends GrammarMap, K extends Under<'clause.comprehension.for'> = 'clause.comprehension.for'> extends SubKindOf<V.Clause.Comprehension<G, K>> {
 			// claimed by p
 			readonly $path: K;
-			readonly trailingComma?: Flag;
-			readonly iterables: Slot<
+			readonly iterable: Slot<
 				G,
 				K,
-				'iterables',
+				'iterable',
 				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
 				| V.Pattern.Any<G>
-			>[];
+			>;
 			readonly target: Slot<G, K, 'target', V.Pattern.AnyWithExpression<G>>;
 		}
 		export interface If<G extends GrammarMap, K extends Under<'clause.comprehension.if'> = 'clause.comprehension.if'> extends SubKindOf<V.Clause.Comprehension<G, K>> {

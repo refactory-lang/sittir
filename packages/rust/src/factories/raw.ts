@@ -339,6 +339,10 @@ export const buildTupleTypeElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildTupleTypeElements ?? O.buildTupleTypeElements
 );
 export const buildSliceType = /* @__PURE__ */ dispatched(() => records()?.buildSliceType ?? O.buildSliceType);
+export const buildClosureParametersElements = /* @__PURE__ */ dispatched(
+	() => records()?.buildClosureParametersElements ?? O.buildClosureParametersElements
+);
+export const buildLabeledBlock = /* @__PURE__ */ dispatched(() => records()?.buildLabeledBlock ?? O.buildLabeledBlock);
 export const buildAttributedElement = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedElement ?? O.buildAttributedElement
 );
@@ -347,6 +351,9 @@ export const buildArrayExpressionListElements = /* @__PURE__ */ dispatched(
 );
 export const buildTupleExpressionElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildTupleExpressionElements ?? O.buildTupleExpressionElements
+);
+export const buildAttributedParameter = /* @__PURE__ */ dispatched(
+	() => records()?.buildAttributedParameter ?? O.buildAttributedParameter
 );
 export const buildIntegerLiteralDecimal = /* @__PURE__ */ dispatched(
 	() => records()?.buildIntegerLiteralDecimal ?? O.buildIntegerLiteralDecimal
@@ -525,23 +532,11 @@ export const buildRangePatternBounded = /* @__PURE__ */ dispatched(
 export const buildRangePatternLowerBounded = /* @__PURE__ */ dispatched(
 	() => records()?.buildRangePatternLowerBounded ?? O.buildRangePatternLowerBounded
 );
-export const buildStructItemNamed = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemNamed ?? O.buildStructItemNamed
-);
-export const buildStructItemTuple = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemTuple ?? O.buildStructItemTuple
-);
-export const buildStructItemUnit = /* @__PURE__ */ dispatched(
-	() => records()?.buildStructItemUnit ?? O.buildStructItemUnit
-);
 export const buildAttributedFieldDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedFieldDeclaration ?? O.buildAttributedFieldDeclaration
 );
 export const buildAttributedEnumVariant = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedEnumVariant ?? O.buildAttributedEnumVariant
-);
-export const buildAttributedParameter = /* @__PURE__ */ dispatched(
-	() => records()?.buildAttributedParameter ?? O.buildAttributedParameter
 );
 export const buildArgument = /* @__PURE__ */ dispatched(() => records()?.buildArgument ?? O.buildArgument);
 export const buildAttributedOrderedField = /* @__PURE__ */ dispatched(
@@ -572,6 +567,15 @@ export const buildArrayExpressionRepeat = /* @__PURE__ */ dispatched(
 );
 export const buildArrayExpressionList = /* @__PURE__ */ dispatched(
 	() => records()?.buildArrayExpressionList ?? O.buildArrayExpressionList
+);
+export const buildStructItemNamed = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemNamed ?? O.buildStructItemNamed
+);
+export const buildStructItemTuple = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemTuple ?? O.buildStructItemTuple
+);
+export const buildStructItemUnit = /* @__PURE__ */ dispatched(
+	() => records()?.buildStructItemUnit ?? O.buildStructItemUnit
 );
 export const buildAttributedTypeParameter = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributedTypeParameter ?? O.buildAttributedTypeParameter

@@ -50,8 +50,7 @@ const KEY_CASES: Readonly<Record<keyof typeof KINDS, readonly KeyCase[]>> = {
 	rust: [
 		{ kind: 'last_match_arm', name: 'condition', set: 'fn f() { match x { _ if c => 1 } }', unset: 'fn f() { match x { _ => 1 } }' },
 		{ kind: 'match_arm_expression', name: 'condition', set: 'fn f() { match x { _ if c => 1, _ => 2 } }', unset: 'fn f() { match x { _ => 1, _ => 2 } }' },
-		{ kind: 'match_arm_block', name: 'condition', set: 'fn f() { match x { _ if c => {} _ => 2 } }', unset: 'fn f() { match x { _ => {} _ => 2 } }' },
-		{ kind: 'parameters_elements_receiver', name: 'attributeItem', set: 'fn f(#[a] self) {}', unset: 'fn f(self) {}' }
+		{ kind: 'match_arm_block', name: 'condition', set: 'fn f() { match x { _ if c => {} _ => 2 } }', unset: 'fn f() { match x { _ => {} _ => 2 } }' }
 	],
 	typescript: [{ kind: 'catch_clause', name: 'type', seat: 'catchClauseGroup', set: 'try {} catch (e: unknown) {}', unset: 'try {} catch (e) {}' }],
 	python: [

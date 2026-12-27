@@ -157,12 +157,8 @@ describe('evaluateForDerivation', () => {
 	});
 
 	it('follows a variant of a variant to the upstream rule', () => {
-		const typescript = evaluateForDerivation(grammarPackage('typescript')).base;
-		expect(sourceChain('export_statement_default_from', typescript.sourceEdges)).toEqual([
-			'export_statement_default_from',
-			'export_statement_default',
-			'export_statement'
-		]);
+		const { sourceEdges } = evaluateForDerivation(grammarPackage('rust')).base;
+		expect(sourceChain('visibility_modifier_public_scope', sourceEdges)).toEqual(['visibility_modifier_public_scope', 'visibility_modifier_public', 'visibility_modifier']);
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it("evaluates rust's layer 1 and top layer to the hashes its resolutions file keeps for them", () => {

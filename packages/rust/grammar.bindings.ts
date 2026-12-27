@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '45921bb85e9c57bfa60aa5e58a2da7f9b76f9079d1d9a0d2f5ef6fdd6c7d7441';
+export const hash = '686e3832b5e39ae228099017cb3b5f75dcd16510cce3e3e41cbb7ca1648b109f';
 
 export const renames = {
 	source_file: 'file',
@@ -95,6 +95,7 @@ export const renames = {
 	never_type: 'never_primitive_type',
 	function_type_trait: 'function_type_expression',
 	bounded_type: 'bare_dynamic_type',
+	bracketed_type: 'member_type_expression',
 	char_literal: 'character_literal',
 	escape_sequence: 'escape_string_literal',
 	string_content: 'text_string_literal',
@@ -117,7 +118,9 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
+			_function_type_parameter: { '0': field('attributes') },
 			attributed_element: { '0': field('attributes') },
+			attributed_parameter: { '0': field('attributes') },
 			const_parameter: { '4/0/1': field('default') },
 			delim_token_tree_brace: { '1': field('tokens') },
 			delim_token_tree_bracket: { '1': field('tokens') },
@@ -125,8 +128,8 @@ export default grammar(
 			extern_crate_declaration: { '3': field('module'), '4/0/1': field('name') },
 			field_expression: { '0': field('object'), '2': field('property') },
 			field_initializer: { '0': field('attributes'), '1': field('name') },
-			field_pattern_named: { '0/0': field('by_reference'), '2/0': field('member') },
-			field_pattern_shorthand: { '0/0': field('by_reference'), '2': field('member') },
+			field_pattern_named: { '0': field('attributes'), '1/0': field('by_reference'), '3/0': field('member') },
+			field_pattern_shorthand: { '0': field('attributes'), '1/0': field('by_reference'), '3': field('member') },
 			for_expression: { '2': field('target'), '4': field('iterable') },
 			generic_pattern: { '0': field('type') },
 			last_match_arm: { '3': field('body') },
@@ -152,9 +155,9 @@ export default grammar(
 						'qualified_identifier',
 						['scoped_identifier', 'scoped_type_identifier', 'scoped_type_identifier_in_expression_position'],
 						{
-							scoped_identifier: 'expression',
-							scoped_type_identifier: 'type',
-							scoped_type_identifier_in_expression_position: 'struct'
+							scoped_identifier: 'Path',
+							scoped_type_identifier: 'TypePath',
+							scoped_type_identifier_in_expression_position: 'StructPath'
 						}
 					)
 				}
@@ -162,7 +165,7 @@ export default grammar(
 			scoped_type_identifier: { '0': field('qualifier') },
 			scoped_type_identifier_in_expression_position: { '0': field('qualifier') },
 			slice_pattern: { '1/0': field('elements') },
-			static_item: { '1': field('static'), '2/0': field('by_reference') },
+			static_item: { '2': field('static'), '3/0': field('by_reference') },
 			struct_expression: { '0': field('type') },
 			token_repetition_pattern: { '2': field('tokens') },
 			token_tree_pattern_brace: { '1': field('tokens') },
@@ -180,30 +183,32 @@ export default grammar(
 			where_predicate_type_bound: { '1': field('bounded') },
 			token_tree_paren: {
 				'.': merge('paren_token_tree_macro', ['token_tree_paren', 'token_tree_pattern_paren'], {
-					token_tree_paren: 'transcriber',
-					token_tree_pattern_paren: 'matcher'
+					token_tree_paren: 'Transcriber',
+					token_tree_pattern_paren: 'Matcher'
 				})
 			},
 			token_tree_bracket: {
 				'.': merge('bracket_token_tree_macro', ['token_tree_bracket', 'token_tree_pattern_bracket'], {
-					token_tree_bracket: 'transcriber',
-					token_tree_pattern_bracket: 'matcher'
+					token_tree_bracket: 'Transcriber',
+					token_tree_pattern_bracket: 'Matcher'
 				})
 			},
 			token_tree_brace: {
 				'.': merge('brace_token_tree_macro', ['token_tree_brace', 'token_tree_pattern_brace'], {
-					token_tree_brace: 'transcriber',
-					token_tree_pattern_brace: 'matcher'
+					token_tree_brace: 'Transcriber',
+					token_tree_pattern_brace: 'Matcher'
 				})
 			},
 			parameters_elements: {
 				'.': lead(
 					'attributed_parameter',
 					'receiver',
-					match('attributed_parameter', [
-						match('self_parameter'),
-						match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
-					])
+					match('attributed_parameter', {
+						content: [
+							match('self_parameter'),
+							match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
+						]
+					})
 				)
 			},
 			trait_item: {
